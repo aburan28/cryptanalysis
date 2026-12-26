@@ -1,0 +1,206 @@
+{
+  "configuration": {
+    "large_primes": true,
+    "learn": true,
+    "max_descent_ops": 1073741824,
+    "max_ops": 4294967296,
+    "orbits_per_target": 0.5,
+    "orbits_requested": 0,
+    "relation_coordinates": "affine",
+    "relation_lanes": 1,
+    "relations_per_orbit": 1.5,
+    "rho_max_steps": 0,
+    "seed": 1,
+    "skip_rho": true,
+    "solver": "orbit",
+    "width": 2.0
+  },
+  "curve_type": "generic",
+  "descent": {
+    "learn": true,
+    "learned_large_primes": 687549,
+    "mean_ops": 341452.5,
+    "per_target": [
+      {
+        "expected": "53",
+        "learned": 262144,
+        "ops": 926918,
+        "oracle_ops": 898768,
+        "probe_ops": 28150,
+        "recovered": "53",
+        "restarts": 0,
+        "seconds": 0.07009555,
+        "target": {
+          "x": "2107966284895",
+          "y": "2105999505575"
+        },
+        "through_large_prime": true,
+        "trials": 28087,
+        "verified": true
+      },
+      {
+        "expected": "2019223295261",
+        "learned": 115199,
+        "ops": 118863,
+        "oracle_ops": 115200,
+        "probe_ops": 3663,
+        "recovered": "2019223295261",
+        "restarts": 0,
+        "seconds": 0.015761207,
+        "target": {
+          "x": "1113150215968",
+          "y": "1199229975809"
+        },
+        "through_large_prime": true,
+        "trials": 3600,
+        "verified": true
+      },
+      {
+        "expected": "3219955943098",
+        "learned": 72559,
+        "ops": 74891,
+        "oracle_ops": 72560,
+        "probe_ops": 2331,
+        "recovered": "3219955943098",
+        "restarts": 0,
+        "seconds": 0.014904622,
+        "target": {
+          "x": "1709857460234",
+          "y": "2686504019936"
+        },
+        "through_large_prime": true,
+        "trials": 2268,
+        "verified": true
+      },
+      {
+        "expected": "1650953380536",
+        "learned": 237647,
+        "ops": 245138,
+        "oracle_ops": 237648,
+        "probe_ops": 7490,
+        "recovered": "1650953380536",
+        "restarts": 0,
+        "seconds": 0.044853468,
+        "target": {
+          "x": "3293379671398",
+          "y": "332918101923"
+        },
+        "through_large_prime": true,
+        "trials": 7427,
+        "verified": true
+      }
+    ],
+    "through_large_primes": 4,
+    "total_ops": 1365810,
+    "verified": 4
+  },
+  "elapsed_seconds": 1.220869927,
+  "evidence_scope": "synthetic_known_answer",
+  "factor_base": {
+    "automorphism_order": 2,
+    "certified_orbits": 8,
+    "draws": 15,
+    "orbits": 8,
+    "orbits_per_target": 0.5,
+    "points": 16,
+    "sizing": "batch",
+    "width": 2.0
+  },
+  "instance": {
+    "a": "2901367977444",
+    "b": "2743796169444",
+    "cofactor": 1,
+    "curves_tried": 36,
+    "endomorphism": {
+      "automorphism_order": 2,
+      "cofactor": 1,
+      "cube_root_of_unity": null,
+      "glv_lambda": null,
+      "j_invariant": "0x84a0838261",
+      "rho_speedup": 1.4142135623730951,
+      "s3_zeta_equivariant": null,
+      "type": "generic"
+    },
+    "field_bits": 42,
+    "generator": {
+      "x": "0x3",
+      "y": "0x280891d5ae8"
+    },
+    "group_order": "3669297557221",
+    "order_certificate": {
+      "bsgs_steps": 2944,
+      "hasse_interval": [
+        "3669293693196",
+        "3669301355364"
+      ],
+      "method": "bsgs over the Hasse interval; N = h·r, r prime and wider than the interval, [h]P ≠ O"
+    },
+    "p": "3669297524279",
+    "seed": 1,
+    "subgroup_order": "3669297557221",
+    "type": "generic"
+  },
+  "limitations": [
+    "No imported target was used; the deployed curve's own discrete logarithm is never attempted.",
+    "With large primes, a bootstrap base and descents that learn, the whole batch of T targets costs on the order of sqrt(T r/|Aut|) group operations: rho's square-root scaling, not better, since the pipeline uses only group operations and abscissa lookups and so is a generic algorithm. The whole-process gain over rho is one growing database amortised over the T targets, about sqrt(|Aut| T) against independent unfolded walks; a rho sharing distinguished points between targets (Kuhn-Struik) amortises the same way, and whole_process_vs_batch_rho compares against its analytic expectation, folded and not.",
+    "Without large primes (the control) the precomputation costs about r/|Aut| group operations, linear in the subgroup order.",
+    "The rho baseline does not fold by the automorphism group; the folded expectation is analytic, and a charged comparison against it is reported separately.",
+    "Operation counts compare implementations only to within the cost of one affine addition on each side; wall time is reported beside them.",
+    "This run does not establish scaling beyond the sizes it ran, or challenge readiness."
+  ],
+  "logs": {
+    "certified_columns": 8,
+    "collection": "large_primes",
+    "collection_rounds": 1,
+    "combined_relations": 13,
+    "components": 1,
+    "determined_components": 1,
+    "distinct_large_primes": 6004379,
+    "full_relations": 0,
+    "inconsistent_components": 0,
+    "known_large_primes": 6004379,
+    "oracle_ops": 6004400,
+    "probe_ops": 752691,
+    "rank": 8,
+    "rejected_relations": 0,
+    "relations": 13,
+    "seconds": 1.035286365,
+    "solved_columns": 8,
+    "trials": 750550,
+    "uncertified_columns": 0,
+    "walk_restarts": 1
+  },
+  "named_curve": null,
+  "operation": "prime",
+  "resources": {
+    "cpu_seconds": 1.219766,
+    "peak_rss_bytes": 764780544,
+    "scope": "process counters sampled before report emission; peak resident memory, not allocated bytes"
+  },
+  "result": {
+    "expected": "53",
+    "recovered": "53",
+    "verified": true
+  },
+  "rho": null,
+  "schema_version": 1,
+  "scope": "A scaled-down curve of the requested type and shape with a certified group order and planted logarithms. The orbit solver precomputes one factor-base logarithm database over full automorphism orbits, descends every target against it and runs a batched rho on each; the semaev solver runs the reference S3 solvers. Every logarithm is accepted only after [d]G == Q. A named curve is inspected for structure only and is never solved.",
+  "shape": {
+    "a": "random",
+    "b": "random",
+    "max_cofactor": 1,
+    "type": "generic"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "bf6620af8e684bc5a89870a3818d668dd321cddb2683bf0f69b8c83dbebdaab5",
+    "git_commit": "4eb1a54cb54ebed72f05837ef619f8973c565b2b",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": true,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "solver": "orbit",
+  "status": "complete",
+  "vs_rho": null
+}

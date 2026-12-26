@@ -1,0 +1,14 @@
+{
+  "schema": "isogeny-labs/experiment-seeds/v1",
+  "study": "prime-m6-local-swap/1",
+  "prng": "SHA-256 FIPS 180-4, raw digest, stable domain-separated counter streams",
+  "target_seed_hex": "09ce9b7626daef6bc46b0d918fca9b3bebaffa38b2435f68088087ae0c8aabe5",
+  "blind_seed_hex": "d3e5a97ff012bb607893af9793afd4896ce1577bf474137fdf00ac4c7fcdf32a",
+  "control_seed_hex": "89f6a6c1e22083d0f821f7fb385fb8074f60f7746439d8b11cf42b4770a67f35",
+  "encoding": "seed32 || domain_utf8 || curve_index_u16be || target_index_u32be || blind_index_u32be || counter_u32be || extra; first 8 digest bytes as u64 big-endian, rejection at floor(2^64/m)*m, then reduce modulo m",
+  "domains": ["target-x/v1", "target-sign/v1", "blind/v1", "control/v1", "bootstrap/v1"],
+  "panel": {"curve_indices": [0, 1, 2, 3], "targets_per_curve": 32, "blinds_per_target": 32, "depth": 3},
+  "replicates": "one fixed public toy panel; deterministic replay is not an independent replicate",
+  "paired_arms": ["coordinate-score", "SHA-control", "score-A/A"],
+  "private_planting_key": null
+}

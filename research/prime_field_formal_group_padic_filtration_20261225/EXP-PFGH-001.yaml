@@ -1,0 +1,193 @@
+schema: crypto.experiment/v1
+id: EXP-PFGH-001
+version: 1
+title: Elliptic formal group law E_hat(p Z_p), exact p-adic filtration & formal logarithm — anomalous collapse vs ordinary one-time-pad wall
+status: draft
+owner: antigravity-wave86b
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - formal-group
+  - p-adic-filtration
+  - hensel-lifting
+  - smart-attack
+  - anomalous-curves
+  - lean4
+links:
+  protocol: research/prime_field_formal_group_padic_filtration_20261225/PROTOCOL.md
+  results: research/prime_field_formal_group_padic_filtration_20261225/REPORT.md
+question:
+  summary: >-
+    Test rigorously why the elliptic formal logarithm log_{E_hat} applied to [#E]tilde{P}
+    in E(Z/p^m Z) shatters anomalous (#E=p) curves in O(log p) invariant to Hensel lift,
+    yet forms a perfect Shannon one-time pad over F_p (0.000 bits across p^2, p^3, p^4) on
+    every cold ordinary prime-order E(F_p) curve (gcd(N, p) = 1) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does our zero-dep Z/p^4 Z projective curve and formal-logarithm engine achieve
+        2,400/2,400 exact additivity, recover 24/24 anomalous curves (12b..26b) in O(log p)
+        (OLS < 0.10) with 240/240 lift invariance, and beat matched W=16 rho [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 28 ordinary prime-order curves (12b..18b), does the planted zero-offset oracle
+        lift recover 28/28 keys in O(log p) (OLS < 0.10), isolating N * log_{E_hat}(U) as
+        the sole obstruction [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On the same 28 cold ordinary curves, do independent Hensel lifts yield 0/28 cold
+        recoveries at p^2, p^3, p^4, 100% exact affine shift bijection (20/20 distinct), and
+        AUC in [0.493, 0.507] with MI_bc <= 0.0002 bits across 28,000 cold targets [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Does lifting W=16 <-1>-Pollard rho into E(Z/p^2 Z) preserve the ~0.50 scaling slope
+        while imposing a strict > 4x arithmetic overhead over cold F_p Pollard rho [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can anomalous p^2-cancellation, ordinary one-time-pad bijectivity, higher-precision
+        p^m underdetermination, canonical-lift torsion annihilation, and formal-group filtration
+        closure be proved in core Lean 4 v4.34.1 with >= 105 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Exact formal-log additivity holds on 2,400/2,400 kernel pairs mod p^4; anomalous
+        Smart attack recovers 24/24 curves (12b..26b) with OLS < 0.10, 240/240 lift
+        invariance, and >50x ops speedup over matched W=16 rho at 24..26b [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Planted zero-offset lift recovers 28/28 ordinary curves (12b..18b) with OLS < 0.10,
+        AUC = 1.0000, and MI_bc = 1.0000 bits [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        Cold ordinary probe recovers 0/28 at p^2, p^3, p^4; affine p-shifts hit 20/20
+        distinct residues on 28/28 curves (560/560 exact); 28,000 cold targets yield AUC
+        in [0.493, 0.507] and MI_bc <= 0.0002 bits [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q4]
+      text: >-
+        Both cold_pollard_rho_w16_neg and padic_lifted_rho_w16 verify 112/112 solves with
+        OLS in [0.44, 0.58], and padic_lifted_rho_w16 incurs > 4x arithmetic overhead on
+        28/28 curves [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q5]
+      text: >-
+        lean/FormalGroupPadicFiltrationWall.lean builds cleanly under leanprover/lean4:v4.34.1
+        in < 15 s with >= 105 public theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-formal-group-padic-filtration-20261225
+paths:
+  root: research/prime_field_formal_group_padic_filtration_20261225
+  out: research/prime_field_formal_group_padic_filtration_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep formal-group p-adic crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_formal_group_padic_filtration_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_formal_group_padic_filtration_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_formal_group_padic_filtration_20261225/native/target/release/prime_formal_group_padic
+      - --seeds
+      - research/prime_field_formal_group_padic_filtration_20261225/SEEDS.json
+      - --out
+      - research/prime_field_formal_group_padic_filtration_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_formal_group_padic_filtration_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        2,400/2,400 formal-log additivity checks pass, 24/24 anomalous curves recover in
+        O(log p) (OLS < 0.10) with 240/240 lift invariance, and 28/28 planted zero-offset
+        ordinary lifts recover in O(log p) (OLS < 0.10) [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: formal logarithm shatters anomalous curves independent
+        of lift and shatters ordinary curves when U = O [pcc:unverified].
+    - id: R2
+      about: [Q3, Q4]
+      when: >-
+        Cold ordinary probe gets 0/28 at p^2, p^3, p^4, 560/560 affine shifts form exact
+        bijections, 28,000 cold targets yield AUC in [0.493, 0.507] and MI_bc <= 0.0002
+        bits, and 112/112 cold vs lifted rho confirm > 4x lifted overhead at ~0.50 slope [pcc:unverified].
+      verdict: >-
+        Negative cold-ordinary wall confirmed: gcd(N, p) = 1 turns N * log_{E_hat}(U) into
+        a perfect Shannon one-time pad across all p-adic precisions [pcc:unverified].
+    - id: R3
+      about: [Q5]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 105 public theorems, 0 sorry, and
+        standard axioms only [pcc:unverified].
+      verdict: >-
+        Anomalous cancellation, ordinary one-time-pad bijection, p^m underdetermination,
+        canonical-lift annihilation, and filtration closure certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any formal-log additivity mismatch in the 2,400 kernel pairs.
+    - Any failed [k_rec]G == Q verification on anomalous, zero-offset, cold rho, or lifted rho solves.
+    - Any sorry, custom axiom, or native_decide in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_formal_group_padic_filtration_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_formal_group_padic_filtration_20261225/REPORT.md
+    - research/prime_field_formal_group_padic_filtration_20261225/REPORT.svg
+    - research/prime_field_formal_group_padic_filtration_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-formal-group-padic-filtration
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

@@ -1,0 +1,130 @@
+{
+  "branch": "research/prime-joint-pair-mumford-20261222",
+  "closed_utc": "2026-12-23T00:28:07+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_joint_pair_mumford_20261222/native/target/release/joint_pair_mumford",
+        "--out",
+        "research/prime_field_joint_pair_mumford_20261222/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-23T00:23:13+00:00",
+      "wall_s": 60.512
+    }
+  ],
+  "commit": "a7f1ce7e3052f9e3cbc104a32bd35a846a475d5c",
+  "commit_dirty": false,
+  "created_utc": "2026-12-23T00:23:02+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_joint_pair_mumford_20261222"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261223T0023Z-joint-pair-mumford-20261222",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 152,
+      "name": "exact_recovery_rate",
+      "note": "152/152 verified blind solves (128 E(F_p) + 24 planted Jac(C) Cantor controls)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 4096,
+      "name": "noniso_max_corr_sigma",
+      "note": "Max standardized |z| correlation between x=log_G(Q) and joint-pair Cantor transport (<= 3.0 sigma falsifier)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.7015
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 8,
+      "name": "c20_self_glued_ops30_ratio_vs_rho",
+      "note": "E x E (2,2) self-gluing vs rho at p=1048573 (107175111.25 vs 91381.50 ops30)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1172.8316
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 8,
+      "name": "c20_twist_glued_ops30_ratio_vs_rho",
+      "note": "E x E^d (2,2) twist-gluing vs rho at p=1048573 (152201065.62 vs 91381.50 ops30)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1665.5567
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 32,
+      "name": "self_glued_ols_slope_16_20",
+      "note": "4-point OLS d log(ops30)/d log(p) across 16..20 bits",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.005638
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 32,
+      "name": "twist_glued_ols_slope_16_20",
+      "note": "4-point OLS d log(ops30)/d log(p) across 16..20 bits",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.821859
+    }
+  ],
+  "problem": "ecdlp-prime",
+  "raw": [
+    {
+      "bytes": 32519,
+      "path": "research/prime_field_joint_pair_mumford_20261222/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/26/2644745952237d9411b9a6146db81db29d2774a33f6a23ad9ece429479709c95",
+      "sha256": "2644745952237d9411b9a6146db81db29d2774a33f6a23ad9ece429479709c95",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_joint_pair_mumford_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_joint_pair_mumford_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "joint-pair-mumford-20261222",
+  "status": "measured",
+  "summary": "JOINT-PAIR-MUMFORD-PROJECTION-20261222 (LEAD-EXO-split-jacobian-projection): 152/152 exact blind solves in 60.51s; falsifier NOT triggered (0/4096 Cantor hom matches, max |z|=1.7015 sigma, c20 self_glued 1172.83x rho ops30, twist_glued 1665.56x rho ops30)",
+  "validation": null
+}

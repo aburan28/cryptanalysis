@@ -1,0 +1,6 @@
+name = "statisticalQueryParityMlLearnabilityEcWall"
+version = "0.1.0"
+defaultTargets = ["StatisticalQueryParityMlLearnabilityEcWall"]
+
+[[lean_lib]]
+name = "StatisticalQueryParityMlLearnabilityEcWall"

@@ -1,0 +1,5 @@
+name = "cyclic-cover-genus"
+defaultTargets = ["CyclicCoverGenus"]
+
+[[lean_lib]]
+name = "CyclicCoverGenus"

@@ -1,0 +1,8 @@
+{
+  "measurements_file": "measurements.json",
+  "measurements_sha256": "75f8f81ad4c61d021ed3834b48c279d89862aec9747020cff330ca4a17821952",
+  "lean_file": "YangBaxterMorseHdx.lean",
+  "lean_sha256": "432f676cf6e4171f4643bfc474b68afd281fa8beb6b3393046909a148c4d3618",
+  "lean_theorems": 43,
+  "falsifier_triggered": false
+}

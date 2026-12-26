@@ -1,0 +1,10 @@
+Source commit: 78b6512960
+Python: 3.12.14
+Command: timeout 120s python3 experiments/prime-field-subexponential/genus5_pair_pencil_control.py > experiments/prime-field-subexponential/genus5_pair_pencil_control.json
+Exit status: 0
+Source SHA-256: 7c0965b022b2c5f94aad7570d7dc1c84c15879587a68f74feba0f8fbc9f5875b
+Raw JSON SHA-256: 098ff5858d96c94507b5472b978b561546d4dfda0ef24c5e36f01564ca8e6005
+Replay command: timeout 120s python3 experiments/prime-field-subexponential/genus5_pair_pencil_control.py > /tmp/genus5_pair_pencil_control_replay.json
+Replay check: cmp experiments/prime-field-subexponential/genus5_pair_pencil_control.json /tmp/genus5_pair_pencil_control_replay.json exited 0.
+Independent first-fiber check: a separate direct enumeration verified rank-four diagonal, pair-line containment, all four points on C, and exactly those four rational plane intersections.
+Scope: deterministic finite control on a special diagonal curve, not a generic density estimate or end-to-end DLP benchmark.

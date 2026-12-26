@@ -1,0 +1,14 @@
+{
+  "schema": "isogeny-labs/experiment-seeds/v1",
+  "study": "prime-m6-wedge-incidence-20261221",
+  "replicate": "exploratory-0",
+  "master_hex": "6b19f2cd24a475f101aee44d2c3df6cb9062e8de731e40a754fa83c3124bde09",
+  "generator": "SHA-256 counter stream, version 1; no PRNG library",
+  "encoding": "UTF-8 ASCII labels; SHA-256(master bytes || 0x00 || study || 0x00 || curve-index decimal || 0x00 || domain || 0x00 || counter unsigned-64-big-endian); first 8 digest bytes as unsigned big-endian integer",
+  "domains": ["base", "target", "sample/<target-index-decimal>"],
+  "base_counter": "Global counter per curve; candidate x = digest_uint64 mod floor(p/3); accept six lists in list-major order, N points each; canonical even-y root",
+  "target_counter": "Separate global counter per curve; candidate x = ceil(2p/3) + digest_uint64 mod (p-ceil(2p/3)); accept 64 distinct points; canonical even-y root",
+  "sample_counter": "Per curve and target, SHA-256 domain sample with counter 0..255; digest_uint64 mod N^6 indexes ordered base-N six-tuples; duplicate indexes retained; direct hits added separately",
+  "arms": "Direct MITM and wedge share the same materialized coordinate inputs; no arm-specific randomness",
+  "replay": "All counters and accepted/rejected x values are recorded in raw output; no challenge logarithm or planting key exists"
+}

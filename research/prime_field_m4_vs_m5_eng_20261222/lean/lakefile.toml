@@ -1,0 +1,5 @@
+name = "m4_vs_m5_eng"
+defaultTargets = ["M4VsM5Eng"]
+
+[[lean_lib]]
+name = "M4VsM5Eng"

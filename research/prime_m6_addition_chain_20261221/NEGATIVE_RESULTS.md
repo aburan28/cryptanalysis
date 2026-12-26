@@ -1,0 +1,7 @@
+# Persistent negative result
+
+| Mechanism | Exact failure term | Scope |
+| --- | --- | --- |
+| Full-point affine six-summand chain with all intermediate points, slopes and denominator witnesses, solved by a fixed-degree `D=3` Macaulay truncation on a flat signed factor base | The six `B(x_i)` generators have degree `N`; the six signed interpolation generators have degree at least `ceil(N/2)` for `N>=4` by the root count of `L²-(x³+ax+b)`. On the four frozen rungs their actual degrees are `N-1`. No selection generator enters at `D=3`; the generic six-point sum fiber then has dimension five. The truncation has zero certified flat-base outputs and `cost_per_trial / p_verified = infinity` with `p_verified=0`. At `N=Theta(r^(1/6))`, generator-entry degree is `Omega(r^(1/6))`. This is not a lower bound on full-degree sparse solving. | Four reused public toy curves, exact `D=3` sparse ranks and Fp elimination ledgers in panel-aligned `raw-v2.csv`; distinct-signed-label *potential* support is borrowed from cryptanalysis PR #3238. `AMENDMENT-20261222.md` preserves the deviating first run. Exceptional charts, complete Gröbner bases and cold log recovery are untested. [pcc:unverified] |
+
+The unruled-out successor is a full-degree implicit sparse solver or a different factor-base encoding. It must include every auxiliary variable, independently verify roots and exceptional branches, and charge preprocessing, failed queries, root recovery, linear algebra, descent, verification and peak memory. [pcc:unverified]

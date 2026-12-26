@@ -1,0 +1,18 @@
+{
+  "experiment_id": "GLV6-BESTOFK-256BIT-COST-20261222",
+  "curve": "secp256k1",
+  "verdict": "REFUTED_256BIT_WALL",
+  "falsifier_pass": false,
+  "t_mul_ns_x100": 871,
+  "t_sqr_ns_x100": 837,
+  "t_inv_ns_x100": 392000,
+  "inv_mul_eq_x10": 4501,
+  "w16_fused_expected_cost_ppm": 987521,
+  "w64_fused_expected_cost_ppm": 1088938,
+  "w256_fused_expected_cost_ppm": 1309707,
+  "w1024_fused_expected_cost_ppm": 1263657,
+  "w16_k3_expected_cost_ppm": 1061392,
+  "w64_k3_expected_cost_ppm": 1364420,
+  "w256_k3_expected_cost_ppm": 1693021,
+  "w1024_k3_expected_cost_ppm": 1711860
+}

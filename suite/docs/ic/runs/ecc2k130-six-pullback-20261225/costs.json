@@ -1,0 +1,37 @@
+{
+  "schema": "ecc2k130.six_pullback_costs/v1",
+  "build_wall_s": {
+    "build": 586.0597384540015,
+    "rebuild": 482.39194587399834,
+    "ordinary-build": 356.4636492819991
+  },
+  "control_wall_s": {
+    "control": 9.100241868000012,
+    "control2": 11.073804476996884
+  },
+  "panel_wall_s": 0.019421429999056272,
+  "ordinary_branch_wall_s": 197.04502209399652,
+  "ordinary_branch_user_s": 182.48749,
+  "ordinary_branch_sys_s": 14.004304999999999,
+  "ordinary_setup_s_inside_process": 20.642923484,
+  "ordinary_search_s_inside_process": 175.349749925,
+  "peak_ordinary_branch_rss_kb": 577452,
+  "ordinary_attempts": 8,
+  "status_counts": {
+    "unknown": 8
+  },
+  "new_verified_relations": 0,
+  "new_independent_rank": 0,
+  "historical_weight5_factor_base": {
+    "signed_frobenius_columns": 1181807,
+    "signed_original_points": 309633434,
+    "shard_wall_s": 546.91,
+    "merge_wall_s": 2.461,
+    "audit_wall_s_approx": 0.958,
+    "output_bytes": 133704268
+  },
+  "isolated_build_dir_bytes_before_final_qa": 470336299,
+  "tracked_run_dir_bytes_before_final_report": 39641,
+  "raw_local_bytes_before_final_report": 40362,
+  "measured_candidate_process_wall_s_through_queries": 1642.1538234789914
+}

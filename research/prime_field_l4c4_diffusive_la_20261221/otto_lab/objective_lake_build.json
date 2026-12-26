@@ -1,0 +1,10 @@
+{
+  "type": "objective",
+  "statement": "Zero-dependency core Lean 4 package DiffusiveStopping.lean compiles via `lake build` and `lean DiffusiveStopping.lean` with exit code 0, zero sorry, and only standard axioms.",
+  "verifier": {
+    "kind": "certificate",
+    "checker": "check_lake_build.py",
+    "checker_sha256": "f3fd2875e29d01511873a888476f230ac368ebbb678c098b0d34b17c48612b6d",
+    "timeout_seconds": 180
+  }
+}

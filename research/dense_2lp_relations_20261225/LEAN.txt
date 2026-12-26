@@ -1,0 +1,8 @@
+Command: cd suite/research/s4_symbolic_20261213 && lake build Mathlib.Tactic.Ring && lake env lean /home/adamburan/work/wt-dense-2lp-relations-20261225/research/dense_2lp_relations_20261225/Dense2lp.lean
+Toolchain: Lean 4.35.0-rc4, x86_64-unknown-linux-gnu, commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364.
+Dependency: existing lake-manifest.json; mathlib revision 021c46bdd042f67b538b9f9871d556a93713a9a9.
+Build: completed successfully (762 jobs after cached resume; an initial 542/769-job timed-out attempt is retained in session evidence).
+'dense2lp_even_cycle_cancel' depends on axioms: [propext]
+'dense2lp_odd_cycle_anchor' depends on axioms: [propext]
+No sorry, admit, custom axioms, or native-evaluation bypasses are present.
+`lean4checker` is not installed on this host (`which lean4checker` returned no path).

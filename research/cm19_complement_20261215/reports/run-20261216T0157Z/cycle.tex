@@ -1,0 +1,24 @@
+\input{cycle-common}
+\begin{document}
+\heading{QUOTIENT CYCLE / FU--FZ}{One chain visits all 8,720 polarized classes}
+On the CM19 trace kernel over $\mathbf F_7$, a degree-eleven transition corrected by a unit descends through the exceptional graph quotients. Each step is a bijection on rational points. The full chain distinguishes three ways of comparing targets.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Objects compared in the five families & Count\\
+\midrule
+Graph planes with source recorded & 95,920\\
+Geometric polarized classes & 8,720\\
+Underlying varieties over $\mathbf F_7$ & 4,360\\
+Underlying varieties over the algebraic closure & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subhead{Why five sources suffice}
+Write $G^2=-11$, $g=-4-\pi$, $t=5+2\pi$. The \evidence{fu/tests.stdout}{relative norm} of $\theta=g\bar t+tG$ is $-g$. Total ramification and the residue at the opposite prime exclude smaller periods. Multiplying $\theta$ by $(uS_3S_5S_7S_9)^2$ gives the \evidence{fv/tests.stdout}{polarized return} $z$ with $z\bar z=\delta_0^5$.
+\subhead{Transporting the graphs}
+Plain transport misses the required norm. The \evidence{fw/tests.stdout}{unit correction} $S_3^2S_7S_9$ multiplies each graph parameter by $12732$. Include $z$ on the fifth transition. The \evidence{fx/tests.stdout}{five-step permutation} has a single orbit on the 19,184 planes of one source. Forgetting polarization allows the two signs on the ratio. Over the algebraic closure, every plane has an \evidence{fy/tests.stdout}{independent basis} over the elliptic residue field.
+\subhead{Changing the rational action}
+The short correction requires 3,097,736,400 transitions to return both the exact graph and the rational action. Two \evidence{fz/tests.stdout}{alternative units} keep the graph permutation and fix rational points in source coordinates at each step. Their exponents are large. Intermediate quotient coordinates and any advantage in solving discrete logarithms remain unproved.
+\finishreport
+\end{document}

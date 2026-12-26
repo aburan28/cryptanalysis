@@ -1,0 +1,73 @@
+{
+  "study_id": "PRIME-CLASSGROUP-IDEAL-ACTION-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T19:00:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612255201,
+  "streams": {
+    "panel1_discriminant_gen": 202612255211,
+    "panel1_group_law_triples": 202612255212,
+    "panel1_ic_walk": 202612255213,
+    "panel1_ic_targets": 202612255214,
+    "panel1_rho_walks": 202612255215,
+    "panel2_b1_curves": 202612255221,
+    "panel2_b1_points": 202612255222,
+    "panel2_b1_endos": 202612255223,
+    "panel2_b2_curves": 202612255231,
+    "panel2_b2_walks": 202612255232,
+    "panel2_b2_targets": 202612255233,
+    "panel2_b2_mi_scalars": 202612255234,
+    "panel2_b2_mi_perm_null": 202612255235,
+    "panel2_b2_fb": 202612255236,
+    "panel2_b3_targets": 202612255241,
+    "panel2_b3_planted_smooth": 202612255242,
+    "panel2_b3_rho_walks": 202612255243
+  },
+  "panel1_params": {
+    "discriminant_bits": [16, 16, 17, 18, 19, 20, 20, 21, 22, 23, 24, 24, 25, 26, 27, 28],
+    "group_law_triples_per_disc": 32,
+    "targets_per_disc": 2,
+    "rho_walk_width": 16,
+    "min_class_number": 17
+  },
+  "panel2_b1_params": {
+    "curve_bits": [
+      12, 12, 12, 12,
+      13, 13, 13, 13,
+      14, 14, 14, 14,
+      15, 15, 15, 15,
+      16, 16, 16, 16,
+      17, 17, 17, 17,
+      18, 18, 18, 18,
+      19, 19,
+      20, 20
+    ],
+    "points_per_curve": 320,
+    "endo_pairs_per_point": 4
+  },
+  "panel2_b2_params": {
+    "curve_bits": [
+      12, 12, 12, 12,
+      13, 13, 13, 13,
+      14, 14, 14, 14,
+      15, 15, 15, 15,
+      16, 16, 16, 16,
+      17, 17,
+      18, 18
+    ],
+    "allowed_isogeny_primes": [3, 5, 7, 11],
+    "walks_per_curve": 4,
+    "walk_steps": 5,
+    "targets_per_curve": 4,
+    "mi_scalars_per_curve": 64,
+    "mi_bins": 8,
+    "mi_perm_null_replicates": 8,
+    "fb_size": 24,
+    "loop_bfs_max_nodes": 512
+  },
+  "panel2_b3_params": {
+    "targets_per_curve": 4,
+    "planted_smooth_per_curve": 1,
+    "rho_walk_width": 16
+  }
+}

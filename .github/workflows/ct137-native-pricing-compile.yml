@@ -3,7 +3,6 @@ name: CT137 native CT126 compile and original/reuse source custody
 on:
   pull_request:
     paths:
-      - '.github/workflows/ct137-native-pricing-compile.yml'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/CT137_NATIVE_COMPILE_PROTOCOL.md'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/src/main.rs'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/Cargo.toml'
@@ -11,9 +10,16 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+# A newer push to the same pull request cancels this workflow's run for the
+# older commit. Every other event (push, schedule, dispatch) gets a group of
+# its own and is never cancelled, so a run that records results is never lost.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   native-price-compile:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 15
     steps:
       - name: Checkout exact cryptanalysis head, never merge ref
@@ -130,12 +136,13 @@ jobs:
             | tee ct137-evidence/reuse-self-test.txt
           sha256sum experiments/chained-transfer-public-target/fixed-jacobian-chain-{evaluator,reuse}-01/src/lib.rs \
             | tee ct137-evidence/source-sha256.txt
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.99.1
       - name: Pinned Rust toolchain and both native Cargo graph checks
         shell: bash
         run: |
           set -euo pipefail
-          rustup toolchain install 1.99.1 --profile minimal
-          rustup default 1.99.1
           { rustc -Vv; cargo -V; } | tee ct137-evidence/rust-toolchain.txt
           timeout 360s cargo check --release --manifest-path \
             experiments/chained-transfer-public-target/primitive-pricing-01/Cargo.toml \
@@ -150,4 +157,4 @@ jobs:
         with:
           name: ct137-original-reuse-native-compile-evidence
           path: ct137-evidence/
-          retention-days: 30
+          retention-days: 7

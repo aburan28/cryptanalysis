@@ -1,0 +1,25 @@
+{
+ "artifacts": [
+  {
+   "bytes": 5482,
+   "path": "experiments/glv-batch-escape-20261024/PROTOCOL.md",
+   "sha256": "85c66febe3d923d42ca5704e217dde8237cf4196f4842f1284e4bcbe4fc2145a"
+  },
+  {
+   "bytes": 4832,
+   "path": "experiments/glv-batch-escape-20261024/REPORT.md",
+   "sha256": "34e70562c7c092960c551fc795a99eb7066e3456435dadb8f4c370602da2aaf6"
+  }
+ ],
+ "attestation_id": "b027a80146ef0314e666d8f280b01dda6d85733270b2ec58dffd3edaad98d172",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "glv-batch-escape-20261024",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/glv-batch-escape-20261024/spec.yaml",
+  "sha256": "f5deb608e5cc3a9a74a2f12c38fa117d682f4597a1834d2a926b7017b2a806fe"
+ },
+ "zk_proof": false
+}

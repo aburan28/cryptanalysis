@@ -1,0 +1,4 @@
+native/target/
+lean/.lake/
+*.tmp
+__pycache__/

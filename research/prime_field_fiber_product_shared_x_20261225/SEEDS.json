@@ -1,0 +1,42 @@
+{
+  "study_id": "PRIME-FIBER-PRODUCT-SHARED-X-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T18:46:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612255102,
+  "streams": {
+    "panel1_anomalous_gen": 202612255111,
+    "panel1_supersingular_gen": 202612255112,
+    "panel1_target_curve_gen": 202612255113,
+    "panel2_shared_x_sample": 202612255121,
+    "panel2_mi_perm_null": 202612255122,
+    "panel2_aux_rel_harvest": 202612255123,
+    "panel2_jac_h_harvest": 202612255124,
+    "panel2_pos_control": 202612255125,
+    "panel3_sieve_trials": 202612255131,
+    "panel3_rho_targets": 202612255132,
+    "panel3_rho_walks": 202612255133
+  },
+  "bit_schedule": {
+    "anomalous": [12, 12, 12, 13, 13, 13, 14, 14, 14, 15, 15, 16, 16, 17, 17, 18],
+    "supersingular": [12, 12, 12, 13, 13, 13, 14, 14, 14, 15, 15, 16, 16, 17, 17, 18]
+  },
+  "anomalous_cm_discriminants": [-7, -11, -19, -43, -67],
+  "panel2_params": {
+    "max_shared_x_points_per_pair": 1000,
+    "mi_moduli": [2, 3, 4, 8],
+    "mi_perm_replicates": 20,
+    "aux_relations_per_pair": 2000,
+    "jac_h_divisors_per_pair": 1000,
+    "pos_control_relations_per_pair": 500
+  },
+  "panel3_params": {
+    "window_sqrt_multiplier": 2.5,
+    "m1_probe_trials": 4000,
+    "m2_probe_trials": 2000,
+    "m3_probe_trials": 1000,
+    "e2e_max_trials": 250000,
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4
+  }
+}

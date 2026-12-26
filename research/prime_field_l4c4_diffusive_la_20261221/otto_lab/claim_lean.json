@@ -1,0 +1,3 @@
+{
+  "proof": ":= by\n  have hbound : R tau <= tau := rank_le_steps hR tau\n  exact Nat.le_trans hstop hbound"
+}

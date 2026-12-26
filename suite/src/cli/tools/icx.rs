@@ -8,9 +8,11 @@
 //! - `icx estimate <curve>` — the generic-attack cost and the honest IC
 //!   picture for this size, with heuristics named;
 //! - `icx xedni [curve]` — audit xedni's lift domain and evidence gates;
+//! - `icx xedni-solve` — run one coordinate-target Xedni solve;
+//! - `icx xedni-coordinate-control` — evaluate every nonzero scalar on a finite subgroup;
 //! - `icx xedni-relations` — decode verified relations from supplied lifts;
 //! - `icx xedni-rank-control` — compare lift availability and relation yield;
-//! - `icx summation-gb` — compute a reduced S4 basis on an explicit grid;
+//! - `icx xedni-auxiliary-control` — test explicit isogeny relation transport;
 //! - `icx <curve>` — shorthand for `inspect`.
 //!
 //! `icx run` (execute the pipeline on an in-envelope curve or a same-family
@@ -21,13 +23,15 @@
 //! Every subcommand supports `--json` for a machine-readable report carrying a
 //! provenance block (binary hash, git commit, host, dispatched field backend).
 
+mod cover;
 mod isogeny_class;
 mod summation_gb;
 
+use std::ffi::{OsString};
 use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode};
 
-use clap::{Args, Parser, Subcommand};
+use clap::{Args, FromArgMatches, Parser, Subcommand};
 use serde_json::{json, Value};
 
 use crate::cryptanalysis::curve_catalog::{self, CatalogCurve, Family};
@@ -62,8 +66,12 @@ pub struct Cli {
 
 #[derive(Subcommand)]
 enum Action {
+    /// Check the complementary cubic map on the fixed CM19 curve over F7.
+    Cm19Complement,
     /// Compute the reduced lex S4 basis and field counts on a shared domain.
     SummationGb(summation_gb::SummationGbArgs),
+    /// Covers C -> E of a supplied curve by genus: same-field rational pullbacks and Frobenius fibre-product descents, verified; no solve, no speed claim.
+    Cover(cover::CoverArgs),
     /// Horizontal ℓ-isogeny class of a prime-field curve: verified
     /// neighbours, transported instance, model census, exact yield
     /// identity and the `ic bench --prime-curve` manifest.
@@ -82,10 +90,24 @@ enum Action {
     XedniLift(XedniLiftArgs),
     /// Run the end-to-end JKSST + multi-prime-kernel-LLL Xedni ECDLP solver.
     XedniSolve(XedniSolveArgs),
+    /// Evaluate every nonzero target scalar with coordinate-only solver inputs.
+    XedniCoordinateControl(XedniSolveArgs),
+    /// Screen signed relation sets for unexpected coordinate-level polynomial dependencies.
+    PrimeRelationHilbert(PrimeRelationHilbertArgs),
+    /// Test formal Lie/Coleman scalar ratios and free lift-correction gauge on every target.
+    LieColemanGauge(LieColemanGaugeArgs),
+    /// Certify compatible torsion lifts and test the p-adic Miller/EDS identities.
+    TorsionMillerGauge(TorsionMillerGaugeArgs),
+    /// Evaluate logarithmic-index periodic EDS values and compare them with Miller K2.
+    PeriodicEdsGauge(TorsionMillerGaugeArgs),
+    /// Screen quadratic EDS diagonal and first-deformation relations with exact controls.
+    DeformationEdsGauge(TorsionMillerGaugeArgs),
     /// Collect and verify source relations from supplied direct Weierstrass lifts.
     XedniRelations(XedniRelationsArgs),
     /// Compare bounded lift availability and exact relation yield by global rank.
     XedniRankControl(XedniRankControlArgs),
+    /// Compare exact relation yield across an explicit global two-isogeny.
+    XedniAuxiliaryControl(XedniAuxiliaryControlArgs),
     /// Run the index-calculus pipeline on the curve (or a same-family analogue).
     Run(RunArgs),
     /// Run the frozen two-summand split-graph shared-elimination discriminator.
@@ -98,6 +120,22 @@ enum Action {
     QqPrymRelations(prime_qq_prym_relations::QqPrymCliArgs),
     /// Emit prime-field m3 CDCL(T) development fixtures and exhaustive F_p ground truth.
     FpTrailTruth(prime_fp_trail_truth::FpTrailTruthArgs),
+    /// SHA-256 differential-trail CNF: two-copy step-reduced collision search with state-window,
+    /// support, zero-expanded, free-schedule and semi-free-start constraints; DIMACS export; verified witnesses.
+    Sha2Trail(crate::cryptanalysis::sha256_trail_cnf::Sha2TrailArgs),
+    /// SHA-256 MILP differential-trail search: find minimum-weight differential characteristics
+    /// using mixed-integer linear programming (HiGHS solver).
+    Sha2Milp(crate::cryptanalysis::sha256_milp::Sha2MilpArgs),
+
+    /// Verify a round-reduced SHA-256 collision witness (standard-IV or
+    /// semi-free-start) and extract its differential trail.
+    Sha2Witness(crate::cryptanalysis::sha256_witness::Sha2WitnessArgs),
+    /// SHA-256 message modification engine: neutral-bit search, sufficient conditions,
+    /// and differential collision search for step-reduced SHA-256.
+    Sha2MsgMod(crate::cryptanalysis::sha256_msgmod::Sha2MsgModArgs),
+    /// SHA-256 programmatic SAT collision search with IPASIR-UP external propagator.
+    #[cfg(feature = "cadical-progsat")]
+    Sha2ProgSat(crate::cryptanalysis::sha256_progsat::Sha256ProgSatArgs),
     /// Typed canonical IR checks and seeded development-census generation for the prime-field m3 screen.
     FpM3Ir(prime_fp_m3_ir::FpM3IrArgs),
     /// Run complete 8-sign m=3 cubic-quotient, Boolean-offset pencil, sublinear-p setup, and DLP S ratchet.
@@ -221,8 +259,11 @@ struct RunArgs {
     /// crossbred-f2 | fes-f2 | fes-f2-wide | sat-cdcl | buchberger-f2 | exhaustive).
     #[arg(long)]
     solver: Option<String>,
-    /// Relation matrix (incremental-gauss | structured-gauss).
-    #[arg(long, default_value = "incremental-gauss")]
+    /// Relation matrix (incremental-gauss | structured-gauss). Default
+    /// `structured-gauss` since increment 15: −9.4% instructions at the
+    /// degree-23 analogue with identical S and verified log; the
+    /// incremental-gauss arm stays selectable.
+    #[arg(long, default_value = "structured-gauss")]
     linalg: String,
     /// Analogue field degree for binary/Koblitz families.
     #[arg(long)]
@@ -304,6 +345,27 @@ struct XedniSolveArgs {
 }
 
 #[derive(Args)]
+struct PrimeRelationHilbertArgs {
+    /// JSON file specifying public curves, factor-base size and deterministic seed.
+    #[arg(long)]
+    input: std::path::PathBuf,
+}
+
+#[derive(Args)]
+struct LieColemanGaugeArgs {
+    /// JSON file specifying a public prime-field subgroup and p-adic precision.
+    #[arg(long)]
+    input: std::path::PathBuf,
+}
+
+#[derive(Args)]
+struct TorsionMillerGaugeArgs {
+    /// JSON file specifying a public prime-field subgroup and two p-adic precisions.
+    #[arg(long)]
+    input: std::path::PathBuf,
+}
+
+#[derive(Args)]
 struct XedniRelationsArgs {
     /// JSON file specifying the source curve, coordinate-only target, and supplied lifts.
     #[arg(long)]
@@ -313,6 +375,13 @@ struct XedniRelationsArgs {
 #[derive(Args)]
 struct XedniRankControlArgs {
     /// JSON file specifying global plane cubics, selected points, and search limits.
+    #[arg(long)]
+    input: std::path::PathBuf,
+}
+
+#[derive(Args)]
+struct XedniAuxiliaryControlArgs {
+    /// JSON file specifying an explicit short-Weierstrass two-isogeny control.
     #[arg(long)]
     input: std::path::PathBuf,
 }
@@ -546,6 +615,22 @@ fn xedni_lift_cmd(args: &XedniLiftArgs) -> Result<Value, String> {
     }))
 }
 
+fn xedni_auxiliary_control_cmd(args: &XedniAuxiliaryControlArgs) -> Result<Value, String> {
+    let bytes =
+        std::fs::read(&args.input).map_err(|e| format!("read {}: {e}", args.input.display()))?;
+    let cfg: xedni_solver::XedniAuxiliaryControlConfig = serde_json::from_slice(&bytes)
+        .map_err(|e| format!("parse {}: {e}", args.input.display()))?;
+    let report = xedni_solver::run_xedni_auxiliary_control(&cfg)?;
+    Ok(json!({
+        "schema_version": 1,
+        "operation": "xedni-auxiliary-control",
+        "status": "complete",
+        "scope": "explicit global two-isogeny transport and exact relation comparison; no natural-yield or ECDLP speedup claim",
+        "input": args.input,
+        "result": report,
+    }))
+}
+
 fn xedni_rank_control_cmd(args: &XedniRankControlArgs) -> Result<Value, String> {
     let bytes =
         std::fs::read(&args.input).map_err(|e| format!("read {}: {e}", args.input.display()))?;
@@ -578,6 +663,103 @@ fn xedni_relations_cmd(args: &XedniRelationsArgs) -> Result<Value, String> {
     }))
 }
 
+fn prime_relation_hilbert_cmd(args: &PrimeRelationHilbertArgs) -> Result<Value, String> {
+    let bytes =
+        std::fs::read(&args.input).map_err(|e| format!("read {}: {e}", args.input.display()))?;
+    let cfg: prime_relation_hilbert::HilbertConfig = serde_json::from_slice(&bytes)
+        .map_err(|e| format!("parse {}: {e}", args.input.display()))?;
+    let report = prime_relation_hilbert::run_hilbert_screen(&cfg)?;
+    Ok(json!({
+        "schema_version": 1,
+        "operation": "prime-relation-hilbert",
+        "status": "complete",
+        "scope": "bounded exact relation-rank diagnostic; any rank signal requires an explicit polynomial and a separate E2E cost test",
+        "input": args.input,
+        "result": report,
+    }))
+}
+
+fn lie_coleman_gauge_cmd(args: &LieColemanGaugeArgs) -> Result<Value, String> {
+    let bytes =
+        std::fs::read(&args.input).map_err(|e| format!("read {}: {e}", args.input.display()))?;
+    let cfg: lie_coleman_gauge::LieColemanConfig = serde_json::from_slice(&bytes)
+        .map_err(|e| format!("parse {}: {e}", args.input.display()))?;
+    let report = lie_coleman_gauge::run_lie_coleman_gauge(&cfg)?;
+    Ok(json!({
+        "schema_version": 1,
+        "operation": "lie-coleman-gauge",
+        "status": "complete",
+        "scope": "bounded formal Lie/Coleman scalar-identifiability diagnostic; free-gauge fits are not recoveries",
+        "input": args.input,
+        "result": report,
+    }))
+}
+
+fn torsion_miller_gauge_cmd(args: &TorsionMillerGaugeArgs) -> Result<Value, String> {
+    let bytes =
+        std::fs::read(&args.input).map_err(|e| format!("read {}: {e}", args.input.display()))?;
+    let cfg: torsion_miller_gauge::TorsionMillerConfig = serde_json::from_slice(&bytes)
+        .map_err(|e| format!("parse {}: {e}", args.input.display()))?;
+    let report = torsion_miller_gauge::run_torsion_miller_gauge(&cfg)?;
+    Ok(json!({
+        "schema_version": 1,
+        "operation": "torsion-miller-gauge",
+        "status": "complete",
+        "scope": "exact compatible-torsion and p-adic Miller/EDS diagnostic; identities are not scalar recovery without a charged coordinate-only EDS-ratio evaluator",
+        "input": args.input,
+        "result": report,
+    }))
+}
+
+fn periodic_eds_gauge_cmd(args: &TorsionMillerGaugeArgs) -> Result<Value, String> {
+    let bytes =
+        std::fs::read(&args.input).map_err(|e| format!("read {}: {e}", args.input.display()))?;
+    let cfg: torsion_miller_gauge::TorsionMillerConfig = serde_json::from_slice(&bytes)
+        .map_err(|e| format!("parse {}: {e}", args.input.display()))?;
+    let report = torsion_miller_gauge::periodic_eds::run_periodic_eds_gauge(&cfg)?;
+    Ok(json!({
+        "schema_version": 1,
+        "operation": "periodic-eds-gauge",
+        "status": "complete",
+        "scope": "logarithmic-index periodic EDS instrument; identities and stage-cost changes do not solve EDS Association or establish sub-rho ECDLP",
+        "input": args.input,
+        "result": report,
+    }))
+}
+
+fn deformation_eds_gauge_cmd(args: &TorsionMillerGaugeArgs) -> Result<Value, String> {
+    let bytes =
+        std::fs::read(&args.input).map_err(|e| format!("read {}: {e}", args.input.display()))?;
+    let cfg: torsion_miller_gauge::deformation_eds::DeformationEdsConfig =
+        serde_json::from_slice(&bytes)
+            .map_err(|e| format!("parse {}: {e}", args.input.display()))?;
+    let report = torsion_miller_gauge::deformation_eds::run_deformation_eds_gauge(&cfg)?;
+    Ok(json!({
+        "schema_version": 1,
+        "operation": "deformation-eds-gauge",
+        "status": "complete",
+        "scope": "bounded quadratic diagonal/deformation EDS relation diagnostic; explicit polynomial replay and fresh coordinate-only cost admission are required for any algorithm claim",
+        "input": args.input,
+        "result": report,
+    }))
+}
+
+fn xedni_coordinate_control_cmd(args: &XedniSolveArgs) -> Result<Value, String> {
+    let bytes =
+        std::fs::read(&args.input).map_err(|e| format!("read {}: {e}", args.input.display()))?;
+    let cfg: xedni_solver::XedniSolveConfig = serde_json::from_slice(&bytes)
+        .map_err(|e| format!("parse {}: {e}", args.input.display()))?;
+    let report = xedni_solver::evaluate_xedni_coordinate_control(&cfg)?;
+    Ok(json!({
+        "schema_version": 1,
+        "operation": "xedni-coordinate-control",
+        "status": "complete",
+        "scope": "exhaustive finite-subgroup coordinate-input machinery control; no natural-yield or algorithm claim",
+        "input": args.input,
+        "result": report,
+    }))
+}
+
 fn xedni_solve_cmd(args: &XedniSolveArgs) -> Result<Value, String> {
     let bytes =
         std::fs::read(&args.input).map_err(|e| format!("read {}: {e}", args.input.display()))?;
@@ -605,6 +787,7 @@ fn display(report: &Value) {
     match report["operation"].as_str() {
         Some("summation-gb") => summation_gb::display(report),
         Some("isogeny-class") => isogeny_class::display(report),
+        Some("cover") => cover::display(report),
         Some("solve") => crate::cryptanalysis::certicom_dlp_cli::display(report),
         Some("list") => {
             println!(
@@ -737,6 +920,17 @@ fn display(report: &Value) {
                     row["certified_relations_found"],
                 );
             }
+        }
+        Some("xedni-auxiliary-control") => {
+            let r = &report["result"];
+            println!(
+                "Xedni auxiliary two-isogeny: homomorphism_checks={}  relations source={} auxiliary={}  coefficient_bits source={} auxiliary={}",
+                r["homomorphism_checks"],
+                r["source_certified_relations_found"],
+                r["auxiliary_certified_relations_found"],
+                r["source_coefficient_bits"],
+                r["auxiliary_coefficient_bits"],
+            );
         }
         Some("run") => {
             let r = &report["result"];
@@ -1059,7 +1253,9 @@ fn update_cmd(args: &UpdateArgs) -> Result<Value, String> {
 
 fn execute(cli: &Cli) -> Result<Value, String> {
     match &cli.command {
+        Some(Action::Cm19Complement) => Ok(crate::cryptanalysis::cm19::check()),
         Some(Action::SummationGb(a)) => summation_gb::run(a),
+        Some(Action::Cover(a)) => cover::run(a),
         Some(Action::IsogenyClass(a)) => {
             let report = isogeny_class::run(a)?;
             if let Some(path) = &a.out {
@@ -1078,8 +1274,15 @@ fn execute(cli: &Cli) -> Result<Value, String> {
         Some(Action::Xedni(a)) => xedni_cmd(a),
         Some(Action::XedniLift(a)) => xedni_lift_cmd(a),
         Some(Action::XedniSolve(a)) => xedni_solve_cmd(a),
+        Some(Action::XedniCoordinateControl(a)) => xedni_coordinate_control_cmd(a),
+        Some(Action::PrimeRelationHilbert(a)) => prime_relation_hilbert_cmd(a),
+        Some(Action::LieColemanGauge(a)) => lie_coleman_gauge_cmd(a),
+        Some(Action::TorsionMillerGauge(a)) => torsion_miller_gauge_cmd(a),
+        Some(Action::PeriodicEdsGauge(a)) => periodic_eds_gauge_cmd(a),
+        Some(Action::DeformationEdsGauge(a)) => deformation_eds_gauge_cmd(a),
         Some(Action::XedniRelations(a)) => xedni_relations_cmd(a),
         Some(Action::XedniRankControl(a)) => xedni_rank_control_cmd(a),
+        Some(Action::XedniAuxiliaryControl(a)) => xedni_auxiliary_control_cmd(a),
         Some(Action::Run(a)) => run_cmd(a, cli.json),
         Some(Action::SplitGraph(a)) => prime_split_graph::run_from_paths(
             a.run_root.clone(),
@@ -1097,6 +1300,12 @@ fn execute(cli: &Cli) -> Result<Value, String> {
         }
         Some(Action::QqPrymRelations(a)) => prime_qq_prym_relations::run_cli(a),
         Some(Action::FpTrailTruth(a)) => prime_fp_trail_truth::run_cli(a),
+        Some(Action::Sha2Trail(a)) => crate::cryptanalysis::sha256_trail_cnf::run_cli(a),
+        Some(Action::Sha2Milp(a)) => crate::cryptanalysis::sha256_milp::run_cli(a),
+        Some(Action::Sha2Witness(a)) => crate::cryptanalysis::sha256_witness::run_cli(a),
+        Some(Action::Sha2MsgMod(a)) => crate::cryptanalysis::sha256_msgmod::run_cli(a),
+        #[cfg(feature = "cadical-progsat")]
+        Some(Action::Sha2ProgSat(a)) => crate::cryptanalysis::sha256_progsat::run_cli(a),
         Some(Action::FpM3Ir(a)) => prime_fp_m3_ir::run_cli(a),
         Some(Action::M3PencilRatchet(a)) => prime_m3_pencil_ratchet::run_cli(a),
         Some(Action::M4Ratchet(a)) => prime_m4_ratchet::run_cli(a),
@@ -1115,12 +1324,128 @@ fn execute(cli: &Cli) -> Result<Value, String> {
 
 /// Run the `ca-icx` command line on `args` (the first item is the program
 /// name, as in `std::env::args_os`).
+/// The subcommand names the lazy dispatcher knows: clap's kebab-case
+/// rendering of every `Action` variant.  `lazy_dispatch_covers_every_subcommand`
+/// checks this list against the tree that was actually built, so a variant
+/// that forgets its entry here falls back to the full parse rather than
+/// being silently skipped.
+const LAZY_SUBCOMMANDS: &[&str] = &[
+    "summation-gb",
+    "isogeny-class",
+    "solve",
+    "list",
+    "inspect",
+    "estimate",
+    "xedni",
+    "xedni-lift",
+    "xedni-solve",
+    "xedni-relations",
+    "xedni-rank-control",
+    "run",
+    "split-graph",
+    "split-graph-fresh",
+    "split-graph-verify",
+    "qq-prym-relations",
+    "fp-trail-truth",
+    "fp-m3-ir",
+    "m3-pencil-ratchet",
+    "m4-ratchet",
+    "fes",
+    "install",
+    "update",
+];
+
+/// The parent's `--json` flag, mirrored onto a subcommand tree: the
+/// parent declares it `global = true`, so the full parse accepts it
+/// anywhere in the subcommand's arguments; the lazy tree gets the same
+/// flag with the same semantics.
+fn json_arg() -> clap::Arg {
+    clap::Arg::new("json")
+        .long("json")
+        .global(true)
+        .action(clap::ArgAction::SetTrue)
+        .help("Emit a machine-readable JSON report.")
+}
+
+/// Increment 68: the run path builds only the one subcommand it was
+/// invoked with.  clap's derive builds the whole `Action` tree at every
+/// process start — ~0.8M instructions for a binary whose every run uses
+/// one subcommand (`--version`, which builds the tree and prints one
+/// line, costs 0.83M — a third of the degree-13 run).  This dispatcher
+/// recognises a known subcommand name, builds that subcommand's own
+/// tree plus the global `--json` flag, and parses against it; every
+/// other invocation — `--help`, `--version`, an unknown subcommand, a
+/// positional curve, a failed lazy parse — falls through to the full
+/// `Cli::parse_from`, so the help, error and suggestion behaviour is
+/// untouched.
+fn lazy_cli(argv: &[OsString]) -> Option<Cli> {
+    let name = argv.get(1)?.to_str()?;
+    if !LAZY_SUBCOMMANDS.contains(&name) {
+        return None;
+    }
+    let rest: Vec<OsString> = argv[2..].to_vec();
+    // One arm per variant: the name selects exactly one tree, so a
+    // subcommand's arguments are never parsed against another's.  A
+    // failed parse (or a failed arg extraction) yields `None` and the
+    // caller falls back to the full parse, which renders clap's own
+    // errors.
+    macro_rules! sub {
+        ($ty:ty, $variant:ident) => {{
+            let cmd = <$ty>::augment_args(clap::Command::new("icx")).arg(json_arg());
+            // clap's standalone parse expects the program name as the
+            // first element: the subcommand name stands in for it.
+            match cmd.try_get_matches_from(
+                std::iter::once(OsString::from(name)).chain(rest.iter().cloned()),
+            ) {
+                Ok(m) => {
+                    let json = m.get_flag("json");
+                    <$ty>::from_arg_matches(&m).ok().map(|args| Cli {
+                        command: Some(Action::$variant(args)),
+                        curve: None,
+                        json,
+                    })
+                }
+                Err(_) => None,
+            }
+        }};
+    }
+    match name {
+        "summation-gb" => sub!(summation_gb::SummationGbArgs, SummationGb),
+        "isogeny-class" => sub!(isogeny_class::IsogenyClassArgs, IsogenyClass),
+        "solve" => sub!(crate::cryptanalysis::certicom_dlp_cli::SolveArgs, Solve),
+        "list" => sub!(ListArgs, List),
+        "inspect" => sub!(CurveArg, Inspect),
+        "estimate" => sub!(EstimateArgs, Estimate),
+        "xedni" => sub!(XedniArgs, Xedni),
+        "xedni-lift" => sub!(XedniLiftArgs, XedniLift),
+        "xedni-solve" => sub!(XedniSolveArgs, XedniSolve),
+        "xedni-relations" => sub!(XedniRelationsArgs, XedniRelations),
+        "xedni-rank-control" => sub!(XedniRankControlArgs, XedniRankControl),
+        "run" => sub!(RunArgs, Run),
+        "split-graph" => sub!(SplitGraphArgs, SplitGraph),
+        "split-graph-fresh" => sub!(SplitGraphFreshArgs, SplitGraphFresh),
+        "split-graph-verify" => sub!(SplitGraphVerifyArgs, SplitGraphVerify),
+        "qq-prym-relations" => sub!(prime_qq_prym_relations::QqPrymCliArgs, QqPrymRelations),
+        "fp-trail-truth" => sub!(prime_fp_trail_truth::FpTrailTruthArgs, FpTrailTruth),
+        "fp-m3-ir" => sub!(prime_fp_m3_ir::FpM3IrArgs, FpM3Ir),
+        "m3-pencil-ratchet" => sub!(prime_m3_pencil_ratchet::M3PencilCliArgs, M3PencilRatchet),
+        "m4-ratchet" => sub!(prime_m4_ratchet::M4RatchetCliArgs, M4Ratchet),
+        "fes" => sub!(FesArgs, Fes),
+        "install" => sub!(InstallArgs, Install),
+        "update" => sub!(UpdateArgs, Update),
+        _ => None,
+    }
+}
+
 pub fn run_from<I, T>(args: I) -> ExitCode
 where
     I: IntoIterator<Item = T>,
     T: Into<std::ffi::OsString> + Clone,
 {
-    let cli = Cli::parse_from(args);
+    // Increment 68: lazy dispatch — the known-subcommand path builds
+    // one subcommand's tree; everything else takes the full parse.
+    let argv: Vec<OsString> = args.into_iter().map(Into::into).collect();
+    let cli = lazy_cli(&argv).unwrap_or_else(|| Cli::parse_from(argv.iter().cloned()));
     let mut report = match execute(&cli) {
         Ok(v) => v,
         Err(message) => json!({
@@ -1145,3 +1470,75 @@ where
         ExitCode::FAILURE
     }
 }
+
+#[cfg(test)]
+mod lazy_dispatch_tests {
+    use super::*;
+
+    /// The static name list must match the built tree exactly, so a
+    /// variant that forgets its entry here falls back to the full parse
+    /// rather than being silently skipped — and a renamed variant cannot
+    /// strand its lazy arm.
+    #[test]
+    fn lazy_dispatch_covers_every_subcommand() {
+        let cmd = <Action as Subcommand>::augment_subcommands(clap::Command::new("icx"));
+        let built: Vec<String> = cmd.get_subcommands().map(|s| s.get_name().to_string()).collect();
+        assert_eq!(
+            built.len(),
+            LAZY_SUBCOMMANDS.len(),
+            "subcommand count: built {built:?} vs lazy {LAZY_SUBCOMMANDS:?}"
+        );
+        for name in &built {
+            assert!(
+                LAZY_SUBCOMMANDS.contains(&name.as_str()),
+                "missing from LAZY_SUBCOMMANDS: {name}"
+            );
+        }
+    }
+
+    /// The lazy and the full parse must produce the same report for a
+    /// light subcommand — the dispatch may move the work, never the
+    /// outcome.
+    #[test]
+    fn lazy_and_full_agree_on_a_light_subcommand() {
+        let argv: Vec<OsString> = ["ca-icx", "list"].iter().map(|s| OsString::from(s)).collect();
+        let lazy = lazy_cli(&argv).expect("lazy dispatch must handle `list`");
+        let full = Cli::try_parse_from(argv.iter().cloned()).expect("full parse");
+        let r_lazy = execute(&lazy).expect("execute lazy");
+        let r_full = execute(&full).expect("execute full");
+        assert_eq!(r_lazy, r_full);
+    }
+
+    /// The global `--json` flag must survive the lazy path (the parent
+    /// declares it `global = true`; the lazy tree mirrors it).
+    #[test]
+    fn lazy_path_carries_the_json_flag() {
+        let argv: Vec<OsString> =
+            ["ca-icx", "list", "--json"].iter().map(|s| OsString::from(s)).collect();
+        let lazy = lazy_cli(&argv).expect("lazy dispatch");
+        assert!(lazy.json, "--json must reach the lazy parse");
+    }
+
+    /// Everything the lazy path does not claim falls through: unknown
+    /// subcommands, the help and version flags, and help rendered inside
+    /// a subcommand (a lazy parse of `--help` fails and the full parse
+    /// renders clap's own help).
+    #[test]
+    fn the_lazy_path_falls_through_when_it_does_not_claim() {
+        for argv in [
+            vec!["ca-icx"],
+            vec!["ca-icx", "--help"],
+            vec!["ca-icx", "--version"],
+            vec!["ca-icx", "nosuchsub"],
+            vec!["ca-icx", "run", "--help"],
+            vec!["ca-icx", "--json", "run", "ecc2-131"],
+        ] {
+            let os: Vec<OsString> = argv.iter().map(|s| OsString::from(s)).collect();
+            assert!(
+                lazy_cli(&os).is_none(),
+                "lazy must not claim {argv:?}"
+            );
+        }
+    }
+}
+

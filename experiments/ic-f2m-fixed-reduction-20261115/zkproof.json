@@ -1,0 +1,25 @@
+{
+ "artifacts": [
+  {
+   "bytes": 3026,
+   "path": "experiments/ic-f2m-fixed-reduction-20261115/PROTOCOL.md",
+   "sha256": "0a22f8141f18dae89ebd5d2bca7ba986d054b4165c45fb09e54f020a73a3eaed"
+  },
+  {
+   "bytes": 6875,
+   "path": "experiments/ic-f2m-fixed-reduction-20261115/REPORT.md",
+   "sha256": "2fca3cf9b60b4c7a9ebf99f026ed4e4cc643d01bbd6a5c1e64d7a1108a906524"
+  }
+ ],
+ "attestation_id": "c77cfa8e583ee6233e418af94d787189dce1949e0bf1d26b6b38e9df601285cc",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "ic-f2m-fixed-reduction-20261115",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/ic-f2m-fixed-reduction-20261115/spec.yaml",
+  "sha256": "2e350115913dafc122ef88eb80367c8fea7f8e8f4ad7fb1f76ee8f5378669a56"
+ },
+ "zk_proof": false
+}

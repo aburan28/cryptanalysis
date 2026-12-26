@@ -1,0 +1,135 @@
+{
+  "branch": "research/prime-nonkummer-artin-schreier-covers-20261225",
+  "closed_utc": "2026-12-25T15:53:13+00:00",
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "run",
+        "--release",
+        "--manifest-path",
+        "research/prime_field_nonkummer_artin_schreier_covers_20261225/native/Cargo.toml",
+        "--",
+        "--out",
+        "research/prime_field_nonkummer_artin_schreier_covers_20261225/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T15:49:51+00:00",
+      "wall_s": 21.597
+    }
+  ],
+  "commit": "aa0d019e66b82026303087d7a8d9349aaea7b9ed",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T15:49:51+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_nonkummer_artin_schreier_covers_20261225"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1549Z-nonkummer-artin-schreier-covers-20261225",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 60,
+      "name": "panel1_exact_covers",
+      "note": "60/60 odd-char cyclic ell-covers (ell in {3,5}, L(2O) & non-x-line L(3O)) exact RH + L_E|L_C (54/54 non-isogeny g>=ell>=3, 0 genus-2, 6/6 flex 3-isogenies)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 60.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 48,
+      "name": "panel2_exact_wild_covers",
+      "note": "48/48 wild odd-char Artin-Schreier & Weil-descent Galois-closed covers (p in {3,5,7}) exact Hasse-Arf + Deuring-Shafarevich (x-line g=4/7/10, Weil g=7..40)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 48.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 1920,
+      "name": "panel3_pushforwards_verified",
+      "note": "1920/1920 exact pi_*(pi^*(P-O))=[d]P and pi_*(div_C(z-c))=O checks across F_p and F_{3^n}/F_{5^n}",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1920.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 480,
+      "name": "panel3_exact_solves",
+      "note": "480/480 cold verified [x]P==Q solves (288 F_p 12b..18b + 192 F_{3^n}/F_{5^n}, 0 rho A/A drift) in 21.571s",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 480.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "panel3_fp_18b_cover_vs_rho_ops30",
+      "note": "F_p 18b non-x-line L(3O) cover IC / W=16 Pollard rho ops30 ratio (1.41x->2.55x->4.47x->9.28x across 12b..18b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 9.279755
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 8,
+      "name": "panel3_f37_as_ic_vs_rho_ops30",
+      "note": "F_{3^7} Artin-Schreier cover IC / W=16 rho ops30 ratio (177.98x vs MITM/BSGS; F_{5^5} 6.89x vs rho, 133.38x vs MITM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 7.994483
+    }
+  ],
+  "problem": "prime-field-ecdlp",
+  "raw": [
+    {
+      "bytes": 55914,
+      "path": "research/prime_field_nonkummer_artin_schreier_covers_20261225/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/d1/d1839ab870bf7e48970bcc51a3ec3090a6885e55494d8932795e6c1dd6106eb7",
+      "sha256": "d1839ab870bf7e48970bcc51a3ec3090a6885e55494d8932795e6c1dd6106eb7",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_nonkummer_artin_schreier_covers_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_nonkummer_artin_schreier_covers_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "nonkummer-artin-schreier-covers-20261225",
+  "status": "measured",
+  "summary": "NONKUMMER-ARTIN-SCHREIER-COVERS-20261225: CLOSED_OBSTRUCTED (falsifier=false, transfers_to_prime_field_fp=false); Panel 1 60/60 exact (0 genus-2, 6/6 flex 3-isogenies); Panel 2 48/48 exact Hasse-Arf + Deuring-Shafarevich (x-line g=4/7/10, Weil g=7..40); Panel 3 1920/1920 pushforwards + 480/480 exact solves (0 rho A/A drift, F_p cover IC/rho=1.41x-9.28x, F_{3^7}/F_{5^5}=6.89x-7.99x vs rho); 21.571s; Otto audit --reverify exit 0 (score 2400); Lean 4 36 theorems 0 sorries [pcc:unverified]",
+  "validation": null
+}

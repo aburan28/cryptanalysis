@@ -1,0 +1,3 @@
+# Dated rho control correction, 2026-12-22 18:05 UTC
+
+The frozen candidate and holdout outputs are unchanged. The first cold 32-jump negation-aware rho control required eight retries at the smallest order. Run an additional independently seeded three-partition classical Floyd rho against the same four coordinate-only targets. Charge jump setup, starts, failed retries, all field operations and independent verification. Report both controls, and take the cheaper observed scalar sum of M/S/A/I only as a descriptive toy comparator. This correction cannot change the precommitted scoped-negative decision or support sizes. [pcc:unverified]

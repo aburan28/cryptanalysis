@@ -1,0 +1,5 @@
+name = "m3-epsilon-parity"
+defaultTargets = ["EpsilonParity"]
+
+[[lean_lib]]
+name = "EpsilonParity"

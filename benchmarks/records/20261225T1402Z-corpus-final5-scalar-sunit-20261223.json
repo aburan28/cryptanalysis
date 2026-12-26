@@ -1,0 +1,128 @@
+{
+  "branch": "research/prime-corpus-final5-scalar-sunit-20261223",
+  "closed_utc": "2026-12-25T14:07:01+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_corpus_final5_scalar_sunit_20261223/native/target/release/corpus_final5_scalar_sunit",
+        "--out",
+        "research/prime_field_corpus_final5_scalar_sunit_20261223/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T14:02:48+00:00",
+      "wall_s": 2.126
+    }
+  ],
+  "commit": "f6337ab3a1988fea65c8f6848e9fb4c256744f97",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T14:02:47+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1402Z-corpus-final5-scalar-sunit-20261223",
+  "metrics": [
+    {
+      "baseline": 0.5,
+      "better": "lower",
+      "n": 80,
+      "name": "idea003_min_correspondence_kappa_plus_delta",
+      "note": "ECDLP-IDEA-003: minimum target-independent biquadratic/bicubic correspondence acquisition exponent kappa+delta = 1.0336 (bicubic 1.0902) across 80 ordinary curves (10..18b, 5,120 trials/fam) >> 0.50 gate vs 80/80 oracle Cheon O(N^0.24) positive control (5.84x < W=16 rho at 18b) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1.033586
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 80,
+      "name": "idea008_ordinary_self_weil_degenerate",
+      "note": "ECDLP-IDEA-008: 80/80 (100.0%) ordinary curves satisfy degenerate rational self-Weil pairing e_N(P,Q)=1 and addition-chain depth decay reaches Delta_18b = 0.5813 > 0.50 (t=11.62) vs 20/20 supersingular distortion controls [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 80.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "idea007_cold_sunit_18b_gae",
+      "note": "ECDLP-IDEA-007: mean 18-bit cold Miller S-unit SLP-certified descent counted ops (67,577.6 GAE = 22.42x matched W=16 rho 3,014.0 GAE; lambda_hat = 0.6223 >= 0.62 > 0.50; 0 evaluation-lattice shortcuts; 180/180 planted accept & 180/180 corrupted reject; 180/180 verified solves) [pcc:unverified]",
+      "reference": 3014.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "gae",
+      "value": 67577.6
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1440,
+      "name": "idea009_trace_excluded_points",
+      "note": "ECDLP-IDEA-009: 1,440/1,440 (100.0%) rational points across 144 ordinary (E,k) pairs (k in {2,3,5}, gcd(N,k)=1) satisfy Tr_k(i(R))=[k]R!=O and commutative End(E) yields 0 public distortion transfers vs 12/12 supersingular distortion & 12/12 MNT k=3 oracle controls [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1440.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "idea011_elliptic_period_18b_gae",
+      "note": "ECDLP-IDEA-011: mean 18-bit Couveignes-Lercier elliptic-period subgroup-chain ops (624,976.9 GAE = 199.80x matched W=16 rho 3,128.0 GAE; lambda_hat = 1.0313; 60/60 verified solves & >= (N-1)/2 orbit evals) vs sublinear F_N^* control (slope 0.1944, 60/60 verified) [pcc:unverified]",
+      "reference": 3128.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "gae",
+      "value": 624976.9
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 292,
+      "name": "suite_wall_clock",
+      "note": "Full 4-module deterministic preflight across 292 evaluated curves and 500/500 verified solves (< 40 s budget) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 2.122
+    }
+  ],
+  "problem": "prime-ecdlp-corpus-final5-scalar-sunit",
+  "raw": [
+    {
+      "bytes": 20480,
+      "path": "research/prime_field_corpus_final5_scalar_sunit_20261223/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/c9/c9b10da4d92536bb8986251ff28fb5ad93c7e5557302daa1b802d5f89c99b154",
+      "sha256": "c9b10da4d92536bb8986251ff28fb5ad93c7e5557302daa1b802d5f89c99b154",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_corpus_final5_scalar_sunit_20261223/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_corpus_final5_scalar_sunit_20261223/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "corpus-final5-scalar-sunit-20261223",
+  "status": "measured",
+  "summary": "All final 5 active ideas-corpus hypotheses falsified (ALL-FIVE-FINAL-CORPUS-HYPOTHESES-FALSIFIED) across 292 curves and 500/500 verified solves in 2.122 s while every planted positive control passed at 100%: IDEA-003 biquadratic/bicubic kappa+delta >= 1.034 vs 80/80 oracle Cheon O(N^0.24) (5.84x < rho @ 18b); IDEA-008 80/80 ordinary self-Weil e_N=1 & Delta_18b = 0.581 > 0.50 vs 20/20 supersingular distortion controls; IDEA-007 180/180 planted SLP accept & 180/180 corrupt reject, 0 lattice shortcuts, lambda_hat = 0.6223 (22.42x > rho @ 18b); IDEA-009 1,440/1,440 Tr_k(i(R))=[k]R!=O across 144 ordinary (E,k) pairs with 0 public commuting distortion transfers vs 24/24 controls; IDEA-011 60/60 verified I_H solves with >= (N-1)/2 orbit evals & slope 1.0313 (199.80x > rho @ 18b) vs sublinear F_N^* slope 0.1944 [pcc:unverified]",
+  "validation": "research/prime_field_corpus_final5_scalar_sunit_20261223/otto_lab/ledger.jsonl"
+}

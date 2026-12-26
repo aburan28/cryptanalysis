@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="480" y="26" text-anchor="middle" font-size="15" font-weight="bold" fill="#111">Wave 46B: Prime-Field Volcano O-Ideal Norm &amp; Elliptic AG Code Obstructions [pcc:unverified]</text>
+<text x="480" y="44" text-anchor="middle" font-size="11" fill="#555">Synthetic prime-order E(F_p) curves (12..22b) — both mechanisms locked to O(sqrt(N)) or worse; 40 Lean 4 theorems (0 sorry)</text>
+<rect x="62" y="68" width="383" height="292" fill="#fafafa" stroke="#ccc"/>
+<text x="253.5" y="60" text-anchor="middle" font-size="12" font-weight="bold" fill="#222">A. Arm A: Volcano/CM Lattice &amp; Rho Scaling (14..22b)</text>
+<line x1="102.3" y1="68" x2="102.3" y2="360" stroke="#e8e8e8"/>
+<text x="102.3" y="376" text-anchor="middle" font-size="10" fill="#444">14</text>
+<line x1="182.9" y1="68" x2="182.9" y2="360" stroke="#e8e8e8"/>
+<text x="182.9" y="376" text-anchor="middle" font-size="10" fill="#444">16</text>
+<line x1="263.6" y1="68" x2="263.6" y2="360" stroke="#e8e8e8"/>
+<text x="263.6" y="376" text-anchor="middle" font-size="10" fill="#444">18</text>
+<line x1="344.2" y1="68" x2="344.2" y2="360" stroke="#e8e8e8"/>
+<text x="344.2" y="376" text-anchor="middle" font-size="10" fill="#444">20</text>
+<line x1="424.8" y1="68" x2="424.8" y2="360" stroke="#e8e8e8"/>
+<text x="424.8" y="376" text-anchor="middle" font-size="10" fill="#444">22</text>
+<line x1="62" y1="340.5" x2="445" y2="340.5" stroke="#e8e8e8"/>
+<text x="56" y="343.5" text-anchor="end" font-size="10" fill="#444">6</text>
+<line x1="62" y1="262.7" x2="445" y2="262.7" stroke="#e8e8e8"/>
+<text x="56" y="265.7" text-anchor="end" font-size="10" fill="#444">8</text>
+<line x1="62" y1="184.8" x2="445" y2="184.8" stroke="#e8e8e8"/>
+<text x="56" y="187.8" text-anchor="end" font-size="10" fill="#444">10</text>
+<line x1="62" y1="106.9" x2="445" y2="106.9" stroke="#e8e8e8"/>
+<text x="56" y="109.9" text-anchor="end" font-size="10" fill="#444">12</text>
+<line x1="82.2" y1="276.3" x2="432.9" y2="106.9" stroke="#888" stroke-dasharray="5,4" stroke-width="1.3"/>
+<polyline fill="none" stroke="#111111" stroke-width="2.1" points="84.8,271.2 158.7,235.4 249.3,193.9 329.7,149.8 412.7,112.5"/>
+<circle cx="84.8" cy="271.2" r="3.2" fill="#111111"/>
+<circle cx="158.7" cy="235.4" r="3.2" fill="#111111"/>
+<circle cx="249.3" cy="193.9" r="3.2" fill="#111111"/>
+<circle cx="329.7" cy="149.8" r="3.2" fill="#111111"/>
+<circle cx="412.7" cy="112.5" r="3.2" fill="#111111"/>
+<polyline fill="none" stroke="#e66101" stroke-width="2.1" points="86.0,293.5 151.5,250.6 243.3,204.6 328.4,159.6 421.1,112.1"/>
+<circle cx="86.0" cy="293.5" r="3.2" fill="#e66101"/>
+<circle cx="151.5" cy="250.6" r="3.2" fill="#e66101"/>
+<circle cx="243.3" cy="204.6" r="3.2" fill="#e66101"/>
+<circle cx="328.4" cy="159.6" r="3.2" fill="#e66101"/>
+<circle cx="421.1" cy="112.1" r="3.2" fill="#e66101"/>
+<polyline fill="none" stroke="#2166ac" stroke-width="2.1" points="80.0,316.5 150.1,276.3 256.8,217.8 340.5,198.6 419.5,140.1"/>
+<circle cx="80.0" cy="316.5" r="3.2" fill="#2166ac"/>
+<circle cx="150.1" cy="276.3" r="3.2" fill="#2166ac"/>
+<circle cx="256.8" cy="217.8" r="3.2" fill="#2166ac"/>
+<circle cx="340.5" cy="198.6" r="3.2" fill="#2166ac"/>
+<circle cx="419.5" cy="140.1" r="3.2" fill="#2166ac"/>
+<polyline fill="none" stroke="#1b7837" stroke-width="2.1" points="88.4,330.5 162.5,274.0 259.3,232.8 322.5,197.9 424.5,142.6"/>
+<circle cx="88.4" cy="330.5" r="3.2" fill="#1b7837"/>
+<circle cx="162.5" cy="274.0" r="3.2" fill="#1b7837"/>
+<circle cx="259.3" cy="232.8" r="3.2" fill="#1b7837"/>
+<circle cx="322.5" cy="197.9" r="3.2" fill="#1b7837"/>
+<circle cx="424.5" cy="142.6" r="3.2" fill="#1b7837"/>
+<polyline fill="none" stroke="#762a83" stroke-width="2.1" points="84.8,318.3 158.7,282.5 249.3,240.3 329.7,200.6 412.7,157.4"/>
+<circle cx="84.8" cy="318.3" r="3.2" fill="#762a83"/>
+<circle cx="158.7" cy="282.5" r="3.2" fill="#762a83"/>
+<circle cx="249.3" cy="240.3" r="3.2" fill="#762a83"/>
+<circle cx="329.7" cy="200.6" r="3.2" fill="#762a83"/>
+<circle cx="412.7" cy="157.4" r="3.2" fill="#762a83"/>
+<text x="253.5" y="394" text-anchor="middle" font-size="10.5" fill="#333">log2(Prime Subgroup Order N)</text>
+<text x="18" y="214.0" text-anchor="middle" font-size="10.5" fill="#333" transform="rotate(-90 18 214.0)">log2(ops30 or 2D SVP norm)</text>
+<line x1="70" y1="82" x2="86" y2="82" stroke="#111111" stroke-width="2.2"/>
+<text x="90" y="85.5" font-size="9.2" fill="#222">Generic Rho (slope 0.504)</text>
+<line x1="70" y1="96" x2="86" y2="96" stroke="#e66101" stroke-width="2.2"/>
+<text x="90" y="99.5" font-size="9.2" fill="#222">Volcano D=-27 Orbit Rho</text>
+<line x1="70" y1="110" x2="86" y2="110" stroke="#2166ac" stroke-width="2.2"/>
+<text x="90" y="113.5" font-size="9.2" fill="#222">CM D=-4 Orbit Rho (1.98x)</text>
+<line x1="70" y1="124" x2="86" y2="124" stroke="#1b7837" stroke-width="2.2"/>
+<text x="90" y="127.5" font-size="9.2" fill="#222">CM D=-3 Orbit Rho (2.20x)</text>
+<line x1="70" y1="138" x2="86" y2="138" stroke="#762a83" stroke-width="2.2"/>
+<text x="90" y="141.5" font-size="9.2" fill="#222">2D O-Ideal SVP (slope 0.503)</text>
+<text x="439" y="352" text-anchor="end" font-size="9.2" fill="#444">r=3,4 LLL: 55/55 (100%) rank collapse</text>
+<rect x="525" y="68" width="405" height="292" fill="#fafafa" stroke="#ccc"/>
+<text x="727.5" y="60" text-anchor="middle" font-size="12" font-weight="bold" fill="#222">B. Arm B: Elliptic AG Code C_L(D, mO) Phase Transition</text>
+<line x1="525" y1="352.0" x2="930" y2="352.0" stroke="#e8e8e8"/>
+<text x="519" y="355.0" text-anchor="end" font-size="10" fill="#444">0%</text>
+<line x1="525" y1="284.0" x2="930" y2="284.0" stroke="#e8e8e8"/>
+<text x="519" y="287.0" text-anchor="end" font-size="10" fill="#444">25%</text>
+<line x1="525" y1="216.0" x2="930" y2="216.0" stroke="#e8e8e8"/>
+<text x="519" y="219.0" text-anchor="end" font-size="10" fill="#444">50%</text>
+<line x1="525" y1="148.0" x2="930" y2="148.0" stroke="#e8e8e8"/>
+<text x="519" y="151.0" text-anchor="end" font-size="10" fill="#444">75%</text>
+<line x1="525" y1="80.0" x2="930" y2="80.0" stroke="#e8e8e8"/>
+<text x="519" y="83.0" text-anchor="end" font-size="10" fill="#444">100%</text>
+<rect x="551.9" y="88.0" width="43.1" height="264.0" fill="#1b7837" opacity="0.88"/>
+<text x="573.5" y="83.0" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1b7837">600/600</text>
+<text x="573.5" y="374" text-anchor="middle" font-size="9" fill="#333">Planted</text>
+<text x="573.5" y="386" text-anchor="middle" font-size="9" fill="#333">t<=floor((m-2)/2)</text>
+<rect x="628.9" y="350.0" width="43.1" height="2.0" fill="#b2182b" opacity="0.88"/>
+<text x="650.5" y="345.0" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#b2182b">0/1200</text>
+<text x="650.5" y="374" text-anchor="middle" font-size="9" fill="#333">Real ECDLP</text>
+<text x="650.5" y="386" text-anchor="middle" font-size="9" fill="#333">AG Decode</text>
+<rect x="705.9" y="350.0" width="43.1" height="2.0" fill="#d6604d" opacity="0.88"/>
+<text x="727.5" y="345.0" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#d6604d">0/2000</text>
+<text x="727.5" y="374" text-anchor="middle" font-size="9" fill="#333">Sub-Dist</text>
+<text x="727.5" y="386" text-anchor="middle" font-size="9" fill="#333">t=m-2 Surv.</text>
+<rect x="782.9" y="88.0" width="43.1" height="264.0" fill="#2166ac" opacity="0.88"/>
+<text x="804.5" y="83.0" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#2166ac">600/600*</text>
+<text x="804.5" y="374" text-anchor="middle" font-size="9" fill="#333">Threshold</text>
+<text x="804.5" y="386" text-anchor="middle" font-size="9" fill="#333">t=m-1 Rel.</text>
+<rect x="859.9" y="350.0" width="43.1" height="2.0" fill="#762a83" opacity="0.88"/>
+<text x="881.5" y="345.0" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#762a83">1/2000</text>
+<text x="881.5" y="374" text-anchor="middle" font-size="9" fill="#333">Over t=m</text>
+<text x="881.5" y="386" text-anchor="middle" font-size="9" fill="#333">Group Hit</text>
+<text x="727.5" y="406" text-anchor="middle" font-size="9" fill="#555">*t=m-1: 100% rank-drop on relations, 0% FP, 0 non-trivial locator eqs (AG m=4 search: 2,350x-17,848x rho)</text>
+<text x="480" y="432" text-anchor="middle" font-size="9" fill="#666">Wave 46B | clean-tree benchrec 7.22s | replay bit-identical | Otto V0-certificate accept | [pcc:unverified]</text>
+</svg>

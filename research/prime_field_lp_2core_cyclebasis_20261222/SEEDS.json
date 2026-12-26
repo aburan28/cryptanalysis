@@ -1,0 +1,21 @@
+{
+  "experiment_id": "LP-2CORE-CYCLEBASIS-20261222",
+  "master_seed": "0x20261222_C0ECBA51",
+  "prng": "splitmix64",
+  "targets_per_cell": 20,
+  "splitting_m": [2, 3],
+  "lp_pool_multiplier_primary": 4,
+  "lp_pool_multiplier_sensitivity": 8,
+  "curves": [
+    {"id": "p262147", "p": 262147, "a": 1, "b": 6, "r": 262111, "gx": 2, "gy": 4, "factor_base_b": 64, "dp_mask_bits": 3},
+    {"id": "p524309", "p": 524309, "a": 1, "b": 73, "r": 524053, "gx": 2, "gy": 335714, "factor_base_b": 81, "dp_mask_bits": 3},
+    {"id": "p1048583", "p": 1048583, "a": 1, "b": 104, "r": 1048601, "gx": 4, "gy": 49280, "factor_base_b": 102, "dp_mask_bits": 4},
+    {"id": "p4194319", "p": 4194319, "a": 1, "b": 57, "r": 4194389, "gx": 2, "gy": 2565856, "factor_base_b": 161, "dp_mask_bits": 4}
+  ],
+  "seed_domains": {
+    "targets": "0x1111_2222_3333_4444",
+    "relation_stream": "0x5555_6666_7777_8888",
+    "pollard_rho": "0x9999_AAAA_BBBB_CCCC",
+    "aa_control": "0xDDDD_EEEE_FFFF_0001"
+  }
+}

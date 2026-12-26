@@ -113,9 +113,7 @@ fn report() {
     println!("  => active() and its strict shrink guard 8*child.edges>parent.edges");
     println!("     (recursive.rs:367-377) and the u==0 error (recursive.rs:412) are DEAD CODE.");
     println!();
-    println!(
-        "threshold: a strict root (u >= 1) requires lambda >= {EPS_DEN} = 2^17,"
-    );
+    println!("threshold: a strict root (u >= 1) requires lambda >= {EPS_DEN} = 2^17,");
     println!("  i.e. bitlen(size-1) >= 2^17, i.e. s >= ~2^131071 edges (2^(2^17-1) + 1),");
     println!("  unreachable by any representable usize graph. Structural gap, not a break.");
 }
@@ -198,7 +196,11 @@ fn self_check() -> Result<(), String> {
         println!("all {} active-call audit checks passed", results.len());
         Ok(())
     } else {
-        Err(format!("{} failed check(s): {:?}", failures.len(), failures))
+        Err(format!(
+            "{} failed check(s): {:?}",
+            failures.len(),
+            failures
+        ))
     }
 }
 
@@ -214,7 +216,9 @@ fn main() {
         Some("--help") => {
             println!("usage: tensor-active-call-audit [--test]");
             println!("  (no args)  print the root_u schedule scan and strict-call threshold");
-            println!("  --test     assert the root_u=0 stall and 2^17 threshold, exit nonzero on fail");
+            println!(
+                "  --test     assert the root_u=0 stall and 2^17 threshold, exit nonzero on fail"
+            );
         }
         None => report(),
         Some(other) => {

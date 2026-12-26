@@ -1,0 +1,10 @@
+ℹ [2/3] Built BinIcperfWritability (1.8s)
+info: BinIcperfWritability.lean:433:0: 'BinIcperfWritability.f2_frob_is_id' depends on axioms: [Quot.sound]
+info: BinIcperfWritability.lean:434:0: 'BinIcperfWritability.nonbool_strict_drop_vs_bool_zero_drop' depends on axioms: [propext, Quot.sound]
+info: BinIcperfWritability.lean:435:0: 'BinIcperfWritability.m3_link_missing_linear_terms' depends on axioms: [propext, Quot.sound]
+info: BinIcperfWritability.lean:436:0: 'BinIcperfWritability.m_tree_le_lin_m6' depends on axioms: [propext, Quot.sound]
+info: BinIcperfWritability.lean:437:0: 'BinIcperfWritability.macaulay_dim_strict_inflation' depends on axioms: [propext, Quot.sound]
+info: BinIcperfWritability.lean:438:0: 'BinIcperfWritability.m2_txm_cap_kills_m4_m5' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BinIcperfWritability.lean:439:0: 'BinIcperfWritability.deployed_chain_c_req_below_008' does not depend on any axioms
+info: BinIcperfWritability.lean:440:0: 'BinIcperfWritability.prime_field_non_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3 jobs).

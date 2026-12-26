@@ -1,0 +1,20 @@
+{
+ "artifacts": [
+  {
+   "bytes": 4092,
+   "path": "experiments/transfer-cold-cost-20261115/REPORT.md",
+   "sha256": "6bed9fa80dfcc54a4b550d02d1f9f500c6e435e6ee07d30a0da8fef36226f1c7"
+  }
+ ],
+ "attestation_id": "80c62717f7ba5199985681a24c3141ce105dc568d8996a6bd2cb961340623da9",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "transfer-cold-cost-20261115",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/transfer-cold-cost-20261115/spec.yaml",
+  "sha256": "cb36b07ce3f9e487a90841dddec9621357e0a0d1b115e4985d280425d33e29bc"
+ },
+ "zk_proof": false
+}

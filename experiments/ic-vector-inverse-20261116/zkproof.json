@@ -1,0 +1,25 @@
+{
+ "artifacts": [
+  {
+   "bytes": 5871,
+   "path": "experiments/ic-vector-inverse-20261116/PROTOCOL.md",
+   "sha256": "349764bbb78067bfd85d294b232fa51b422fea249e9d6c9e1fc3e961ee5c3695"
+  },
+  {
+   "bytes": 6843,
+   "path": "experiments/ic-vector-inverse-20261116/REPORT.md",
+   "sha256": "e2b0c16dfd1c385e8f8e05f8726e3a995fa288abd03ffa91a2e46ceb6a101479"
+  }
+ ],
+ "attestation_id": "5e7073114f50ae86cc8e552ec4d8ec18df75a68ff07f094e8b96c477a39dc0cf",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "ic-vector-inverse-20261116",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/ic-vector-inverse-20261116/spec.yaml",
+  "sha256": "9bd9b5d19b00fa13266da645a645ba1a192434b4473844ae3c13b1b61c541737"
+ },
+ "zk_proof": false
+}

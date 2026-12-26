@@ -1,0 +1,24 @@
+[package]
+name = "banded-2core-colg"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.78"
+license = "MIT"
+description = "Zero-dependency Pure-IC streaming 2-core col_G-pivot extraction, sparse Wiedemann, and banded relation-graph ECDLP experiment harness (BANDED-2CORE-COLG-PIVOT-20261221)"
+publish = false
+
+[workspace]
+
+[lib]
+name = "banded_2core_colg"
+path = "src/lib.rs"
+
+[[bin]]
+name = "banded-2core-colg"
+path = "src/main.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = "thin"

@@ -1,0 +1,7 @@
+name = "homotopyAgScore"
+version = "0.1.0"
+defaultTargets = ["HomotopyAgScore"]
+
+# Core Lean 4 only (zero external dependencies).
+[[lean_lib]]
+name = "HomotopyAgScore"

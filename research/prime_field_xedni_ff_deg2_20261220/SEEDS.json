@@ -1,0 +1,10 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "XEDNI-FF-DEG2-20261220",
+  "root_seed": 2026122001,
+  "primes_core": [5, 7, 11, 13],
+  "primes_two_section_deg1": [5, 7, 11, 13, 17, 19, 23, 29],
+  "primes_two_section_deg2": [5, 7, 11, 13, 17, 19, 23],
+  "target_sets_per_prime": 2,
+  "curve_selection_rule": "Deterministic seeded scan over (A0, B0) in F_p^2 with 4*A0^3 + 27*B0^2 != 0 (mod p) and at least two distinct affine points P0=(x0,y0), Q0=(u0,v0) with y0 != 0, v0 != 0, x0 != u0; two distinct seeded (curve, P0, Q0) triples selected per prime for A/A control."
+}

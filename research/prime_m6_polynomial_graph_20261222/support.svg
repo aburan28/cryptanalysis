@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" role="img" aria-label="Exact useful source support rate by prime subgroup order">
+<rect width="720" height="350" fill="white"/>
+<text x="60" y="29" font-family="sans-serif" font-size="17" fill="#22395b">Exact useful source hit rate S/r</text>
+<path d="M70 45V285H680" fill="none" stroke="#65788e" stroke-width="1.5"/>
+<circle cx="70.0" cy="235.3" r="5" fill="#3866af"><title>p=1237 d=1 S=19 r=1231</title></circle>
+<circle cx="70.0" cy="87.0" r="5" fill="#df8438"><title>p=1237 d=2 S=74 r=1231</title></circle>
+<circle cx="70.0" cy="60.0" r="5" fill="#559d75"><title>p=1237 d=3 S=84 r=1231</title></circle>
+<circle cx="99.7" cy="270.2" r="5" fill="#3866af"><title>p=5003 d=1 S=25 r=5081</title></circle>
+<circle cx="99.7" cy="187.9" r="5" fill="#df8438"><title>p=5003 d=2 S=151 r=5081</title></circle>
+<circle cx="99.7" cy="152.6" r="5" fill="#559d75"><title>p=5003 d=3 S=205 r=5081</title></circle>
+<circle cx="214.2" cy="281.4" r="5" fill="#3866af"><title>p=20011 d=1 S=31 r=19927</title></circle>
+<circle cx="214.2" cy="239.0" r="5" fill="#df8438"><title>p=20011 d=2 S=285 r=19927</title></circle>
+<circle cx="214.2" cy="220.2" r="5" fill="#559d75"><title>p=20011 d=3 S=398 r=19927</title></circle>
+<circle cx="680.0" cy="285.0" r="5" fill="#3866af"><title>p=80021 d=1 S=37 r=80309</title></circle>
+<circle cx="680.0" cy="266.9" r="5" fill="#df8438"><title>p=80021 d=2 S=474 r=80309</title></circle>
+<circle cx="680.0" cy="253.3" r="5" fill="#559d75"><title>p=80021 d=3 S=805 r=80309</title></circle>
+<circle cx="90" cy="325" r="5" fill="#3866af"/><text x="100" y="330" font-family="sans-serif" font-size="12">degree 1</text>
+<circle cx="220" cy="325" r="5" fill="#df8438"/><text x="230" y="330" font-family="sans-serif" font-size="12">degree 2</text>
+<circle cx="350" cy="325" r="5" fill="#559d75"/><text x="360" y="330" font-family="sans-serif" font-size="12">degree 3</text>
+<text x="465" y="306" font-family="sans-serif" font-size="12">prime subgroup order r</text></svg>

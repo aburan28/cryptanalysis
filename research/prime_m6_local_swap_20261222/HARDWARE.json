@@ -1,0 +1,17 @@
+{
+  "host": "Adams-MacBook-Pro-4.local",
+  "platform": "Darwin arm64",
+  "macos_version": "27.2",
+  "model": "Mac16,7",
+  "logical_cpus": 14,
+  "memory_bytes": 51539607552,
+  "rustc": "1.93.1 (01f6ddf75 2026-02-11) (Homebrew)",
+  "clippy": "0.1.93",
+  "threads_used": 1,
+  "affinity": "not pinned",
+  "isolation": "shared local host",
+  "peak_rss_bytes_from_time_l": 2228224,
+  "wall_seconds_from_time_l": 0.63,
+  "user_seconds_from_time_l": 0.53,
+  "system_seconds_from_time_l": 0.0
+}

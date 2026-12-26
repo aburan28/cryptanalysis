@@ -1,0 +1,9 @@
+/tmp/Next62.lean:22:11: error(lean.unknownIdentifier): Unknown constant `Int.mul_self_nonneg`
+/tmp/Next62.lean:21:37: error: unsolved goals
+x y u v : Int
+h : u * u + v * v ≤ x * x + y * y
+⊢ (x - u) ^ 2 + (y - v) ^ 2 ≤ 4 * (x * x + y * y)
+'CM19.primitiveDivision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.contentReturn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.reverseColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.nearestRadius' depends on axioms: [sorryAx]

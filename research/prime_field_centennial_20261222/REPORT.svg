@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="270" viewBox="0 0 760 270">
+  <rect x="0" y="0" width="760" height="270" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="24" y="28" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="bold" fill="#0f172a">PRIME-FIELD-CENTENNIAL-20261222 — Exponents &amp; m=5 IC vs Rho (24b)</text>
+  <text x="24" y="45" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">All empirical values [pcc:unverified] • 0 verified sub-rho prime-order ECDLP algorithms</text>
+
+  <!-- Left panel: Campaign Exponent Hierarchy -->
+  <text x="24" y="72" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="bold" fill="#123d68">1. Lean 4 Exponent Hierarchy (1/2 &lt; 3/5 &lt; 2/3 &lt; 1)</text>
+  <g transform="translate(24,86)">
+    <text x="0" y="18" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1e293b">Pollard rho (1/2 = 0.500)</text>
+    <rect x="170" y="6" width="100" height="16" fill="#0f766e" rx="2"/>
+    <text x="276" y="18" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#0f766e">0.500</text>
+
+    <text x="0" y="52" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1e293b">m=5 3-sum build (3/5 = 0.600)</text>
+    <rect x="170" y="40" width="120" height="16" fill="#2563eb" rx="2"/>
+    <text x="296" y="52" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#2563eb">0.600</text>
+
+    <text x="0" y="86" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1e293b">Ciani quartic (2/3 = 0.667)</text>
+    <rect x="170" y="74" width="133" height="16" fill="#d97706" rx="2"/>
+    <text x="309" y="86" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#d97706">0.667</text>
+
+    <text x="0" y="120" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1e293b">Linear scan (1/1 = 1.000)</text>
+    <rect x="170" y="108" width="200" height="16" fill="#64748b" rx="2"/>
+    <text x="376" y="120" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#64748b">1.000</text>
+  </g>
+
+  <!-- Right panel: m=5 IC Cold Wall Ratio vs Rho at 24b -->
+  <text x="415" y="72" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="bold" fill="#123d68">2. m=5 IC Cold Wall / Rho (24b)</text>
+  <g transform="translate(415,86)">
+    <text x="0" y="18" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1e293b">#3360 plain MITM</text>
+    <rect x="125" y="6" width="179" height="16" fill="#dc2626" rx="2"/>
+    <text x="310" y="18" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#dc2626">17.90x</text>
+
+    <text x="0" y="52" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1e293b">#3369 radix+batch</text>
+    <rect x="125" y="40" width="115" height="16" fill="#ea580c" rx="2"/>
+    <text x="246" y="52" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#ea580c">11.46x</text>
+
+    <text x="0" y="86" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1e293b">#3371 fused+2core</text>
+    <rect x="125" y="74" width="38.5" height="16" fill="#2563eb" rx="2"/>
+    <text x="169.5" y="86" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#2563eb">3.85x</text>
+
+    <text x="0" y="120" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1e293b">#3374 best 24b</text>
+    <rect x="125" y="108" width="34.6" height="16" fill="#0f766e" rx="2"/>
+    <text x="165.6" y="120" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#0f766e">3.46x</text>
+
+    <line x1="135" y1="0" x2="135" y2="134" stroke="#0f172a" stroke-width="1" stroke-dasharray="3,2"/>
+    <text x="125" y="146" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#0f172a">1.0x (rho)</text>
+  </g>
+
+  <text x="24" y="252" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#64748b">PRs #3135-#3374 (240 PRs) • #3350-#3374: 22/22 research/* Otto-audited, 184 readable Lean theorems • Centennial Lean: 12 theorems, 0 sorry</text>
+</svg>

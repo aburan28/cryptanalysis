@@ -1,0 +1,3 @@
+# Enable native x86-64 ISA extensions (BMI2 `mulx`, ADX, AVX-512) on the local/wrx90 host.
+[target.x86_64-unknown-linux-gnu]
+rustflags = ["-C", "target-cpu=native"]

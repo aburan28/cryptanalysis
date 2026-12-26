@@ -1,0 +1,6 @@
+name = "coppersmithSemaevRoots"
+version = "0.1.0"
+defaultTargets = ["CoppersmithSemaevRoots"]
+
+[[lean_lib]]
+name = "CoppersmithSemaevRoots"

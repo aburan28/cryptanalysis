@@ -1,0 +1,39 @@
+{
+  "study_id": "CHEON-WIDENING-REGIME-20261215",
+  "family": "H-XEDN-4a5b50",
+  "successor_of": ["CHEON-SILENT-SELECTOR-20261214", "CHEON-TAIL-SCREEN-20261214"],
+  "source_curve": {
+    "equation": "y^2 = x(x^2 - x + 16)",
+    "a": -1,
+    "b": 16,
+    "short_weierstrass": "Y^2 = X^3 + 1269 X + 3834; X=9x-3, Y=27y"
+  },
+  "primes": [
+    {"p": 43, "curve_order": 40, "r": 5, "role": "old_continuity_and_widened_control"},
+    {"p": 101, "curve_order": 88, "r": 11, "role": "old_continuity_and_widened_control"},
+    {"p": 131, "curve_order": 136, "r": 17, "role": "new_smallest_larger_subgroup"},
+    {"p": 353, "curve_order": 344, "r": 43, "role": "new_historical_cheon_example_prime"},
+    {"p": 461, "curve_order": 472, "r": 59, "role": "new_large_subgroup"},
+    {"p": 563, "curve_order": 568, "r": 71, "role": "new_largest_subgroup"}
+  ],
+  "relation_bounds": [8, 16, 32],
+  "base_size": 6,
+  "t_max": 64,
+  "t_representatives_per_point": 4,
+  "ordinate_shift": 8,
+  "screen_primes": [1009, 1013],
+  "selector_scope": "same-sign arms through the selector solver; mixed-sign arms through the unchanged box fallback (as in the merged selector study)",
+  "screen_rule": "the mod-prime screen searches the arm's relation box (same bound as the rational pipeline), so losslessness is with respect to that box",
+  "target_rule": "bound 8 only, on every prime: evaluate every nonzero scalar d in 1..r-1; the evaluator alone forms Q=[d]G and the solver receives only p and the coordinates of G and Q; both arms run and recovery sets must be identical",
+  "enumeration_rule": "cell enumeration is the selector's (exact, lossless); the screen filters the rational tail per arm; no sampling, no early stop, no outcome-dependent pruning",
+  "replay": "Run the complete deterministic panel twice and require byte-identical JSON. The second run is repeatability, not independent replication.",
+  "reference_comparison": "bound-8 relation rows on p=43 and p=101 are compared against the frozen selector+screen results by the committed validation script; any mismatch marks the run invalid",
+  "resource_budget": {
+    "processes": 1,
+    "gpu_or_cloud": false,
+    "max_release_build_minutes": 45,
+    "max_panel_run_minutes": 120,
+    "max_memory_gib": 2,
+    "note": "Charged API operations only; the screen's small-field work is a separate counter class. No timing tier, wall-time result or benchrec benchmark."
+  }
+}

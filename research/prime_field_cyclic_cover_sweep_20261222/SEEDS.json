@@ -1,0 +1,13 @@
+{
+  "experiment": "CYCLIC-COVER-GENUS-SWEEP-20261222",
+  "prng": "splitmix64",
+  "master_seed": "0x20261222_C0FE_D345",
+  "curve_sample_seed": 2317583987465193541,
+  "sample_size_large_qn": 512,
+  "exact_enum_threshold_qn": 2500,
+  "rho_seed": 1442695040888963407,
+  "degrees": [2, 3, 4, 5],
+  "extension_degrees": [2, 3, 4, 5],
+  "base_primes": [7, 11, 13, 17, 19],
+  "fpm_primes": [7, 11, 13, 17, 19, 31, 61, 103]
+}

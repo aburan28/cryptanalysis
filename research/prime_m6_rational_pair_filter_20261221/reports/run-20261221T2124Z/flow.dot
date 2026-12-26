@@ -1,0 +1,18 @@
+digraph pairfilter {
+  rankdir=LR;
+  graph [fontname="Helvetica", bgcolor="white"];
+  node [shape=box, style="rounded,filled", fillcolor="#eef4fb", fontname="Helvetica"];
+  base [label="6 fresh bases\nN points each"];
+  pairs [label="3 complete N²\nfull-point pair lists"];
+  height [label="EEA rational-height\nfilter on x(sum)"];
+  random [label="Equal-size SHA\nrandom control"];
+  lookup [label="3-pair full-point\nhash search"];
+  direct [label="Unfiltered direct\n3+3 full-point MITM"];
+  sage [label="Independent Sage\nbrute fraction + hits"];
+  target [label="64 coordinate-only\ntargets Q"];
+  base -> pairs; base -> direct;
+  pairs -> height; pairs -> random;
+  height -> lookup; random -> lookup;
+  target -> lookup; target -> direct;
+  lookup -> sage; direct -> sage;
+}

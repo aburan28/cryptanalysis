@@ -1,0 +1,12 @@
+{
+  "measurements_file": "measurements.json",
+  "measurements_sha256": "504ea77d9bb15884161c7ab691da4f4441bb062dc1df531f637415b67bebe2f0",
+  "lean_file": "QueryLatticeOracleBounds.lean",
+  "lean_sha256": "9caf7a2efc45d731c0b34d70387c507bfd025b9ac1b328fa4f80d81d11b332a4",
+  "panel1a_curves": 48,
+  "panel1b_solves": 384,
+  "panel2_blind_reductions": 1920,
+  "total_verified_audit_events": 3116,
+  "lean_theorems": 36,
+  "falsifier_triggered": false
+}

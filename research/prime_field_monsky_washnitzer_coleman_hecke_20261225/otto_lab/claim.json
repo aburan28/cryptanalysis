@@ -1,0 +1,12 @@
+{
+  "measurements_file": "measurements.json",
+  "measurements_sha256": "b7000c24feea0f1dc57e5c8509b7f7fdf93455f5144a57dcc2c518306d23552a",
+  "lean_file": "MonskyWashnitzerColemanHecke.lean",
+  "lean_sha256": "79facbf53fef442558412ad4f8063ca51e99c344d9bfef87f03b92e03a28e0a2",
+  "panel1_curves": 56,
+  "panel2_ordinary_evals": 4800,
+  "panel3_isogenies": 624,
+  "panel3_e2e_solves": 640,
+  "lean_theorems": 32,
+  "falsifier_triggered": false
+}

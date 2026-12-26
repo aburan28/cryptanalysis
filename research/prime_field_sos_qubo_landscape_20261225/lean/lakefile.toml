@@ -1,0 +1,6 @@
+name = "sosQuboLandscapeObstruction"
+version = "0.1.0"
+defaultTargets = ["SosQuboLandscapeObstruction"]
+
+[[lean_lib]]
+name = "SosQuboLandscapeObstruction"

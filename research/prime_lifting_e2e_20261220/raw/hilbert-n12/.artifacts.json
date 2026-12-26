@@ -1,0 +1,7 @@
+{
+ "schema": "artifacts.manifest/v1",
+ "files": {
+  "run1.json": {"sha256": "2b92124eac00d4e9c7f3d71ae9c2b7c3929c4912febff2843aed74dad5768d1f", "bytes": 35186},
+  "run2.json": {"sha256": "2b92124eac00d4e9c7f3d71ae9c2b7c3929c4912febff2843aed74dad5768d1f", "bytes": 35186}
+ }
+}

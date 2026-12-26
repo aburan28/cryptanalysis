@@ -1,0 +1,5 @@
+{
+  "theorem": "lemma_t_am_gm_nat_and_quadratic_la_nat",
+  "file": "lean/LemmaTFloor.lean",
+  "axioms": ["propext", "Quot.sound"]
+}

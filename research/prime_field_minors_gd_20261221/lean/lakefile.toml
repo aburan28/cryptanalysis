@@ -1,0 +1,5 @@
+name = "minors_gd"
+defaultTargets = ["MinorsDeterminant"]
+
+[[lean_lib]]
+name = "MinorsDeterminant"

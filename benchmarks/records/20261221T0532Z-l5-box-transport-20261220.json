@@ -1,0 +1,106 @@
+{
+  "branch": "research/prime-l5-box-transport-20261220",
+  "closed_utc": "2026-12-21T05:35:17+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_l5_box_transport_20261220/native/target/release/l5_box_transport",
+        "--out",
+        "research/prime_field_l5_box_transport_20261220/results-summary.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T05:33:00+00:00",
+      "wall_s": 0.244
+    }
+  ],
+  "commit": "10255418dd9a12880093a099fff79a7f11b380ab",
+  "commit_dirty": false,
+  "created_utc": "2026-12-21T05:32:53+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_l5_box_transport_20261220"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261221T0532Z-l5-box-transport-20261220",
+  "metrics": [
+    {
+      "baseline": 0.97619,
+      "better": "lower",
+      "n": 660,
+      "name": "global_min_c1",
+      "note": "Min W1-interval cover ratio across 660 non-identity translations (p=100003,131071,199999); falsifier <=0.10 did not fire [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.904762
+    },
+    {
+      "baseline": 0.97619,
+      "better": "lower",
+      "n": 200,
+      "name": "p100003_random_median_c1",
+      "note": "p=100003 random translation median c1 vs null 0.976190 [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.97619
+    },
+    {
+      "baseline": 0.97619,
+      "better": "lower",
+      "n": 200,
+      "name": "p131071_random_median_c1",
+      "note": "p=131071 random translation median c1 vs null 0.976190 [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": 0.984375,
+      "better": "lower",
+      "n": 200,
+      "name": "p199999_random_median_c1",
+      "note": "p=199999 random translation median c1 vs null 0.984375 [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.984375
+    }
+  ],
+  "problem": "prime-field-l5-box-transport",
+  "raw": [
+    {
+      "bytes": 4109,
+      "path": "research/prime_field_l5_box_transport_20261220/results-summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/bc/bc1bef5ff7a8fd7524b7469d3a3a225dbacbd845ee4aa614e78104c8c211b222",
+      "sha256": "bc1bef5ff7a8fd7524b7469d3a3a225dbacbd845ee4aa614e78104c8c211b222",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_l5_box_transport_20261220/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_l5_box_transport_20261220/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "l5-box-transport-20261220",
+  "status": "measured",
+  "summary": "L5 box transport closed: global min c1=0.9048 across 660 translations (p=100003,131071,199999), medians match random-subset null within 2.44%, falsifier <=0.10 did not fire, Otto refuted, Lean 4 0 sorry [pcc:unverified]",
+  "validation": null
+}

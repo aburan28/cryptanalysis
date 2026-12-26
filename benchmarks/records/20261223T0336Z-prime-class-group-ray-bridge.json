@@ -1,0 +1,128 @@
+{
+  "branch": "research/prime-class-group-ray-bridge-20261223",
+  "closed_utc": "2026-12-23T03:39:13+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_class_group_ray_bridge_20261223/native/target/release/class-group-ray-bridge",
+        "--out",
+        "research/prime_field_class_group_ray_bridge_20261223/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-23T03:36:10+00:00",
+      "wall_s": 15.63
+    }
+  ],
+  "commit": "a6e2482e2de1393bc91cb5a8b1bca85dcfa59ca6",
+  "commit_dirty": false,
+  "created_utc": "2026-12-23T03:36:10+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261223T0336Z-prime-class-group-ray-bridge",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "planted_cofactor2_accuracy",
+      "note": "10240/10240 planted cofactor-2 horizontal 2-isogeny CHM d mod 2 recoveries",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "padic_e1_collapse_rate",
+      "note": "68320/68320 non-zero Z/p^2 Z lifts collapsing j(E^can/<[r]P_tilde>) to constant j_0^can",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "max_prime_order_mi_sigma",
+      "note": "max pooled permutation-null MI z-score across 66 prime-order cells (<= 3.5 threshold)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 3.232262
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "crater_min_ops30_ratio_18_20",
+      "note": "min crater_bridged_rho / cyclefree_pollard_rho ops30 ratio at 18-20 bits",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.609468
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "crater_d59_20b_ops30",
+      "note": "|D_0|=59 20-bit strict prime-order crater_bridged_rho vs matched cyclefree_pollard_rho ops30",
+      "reference": 32590.38,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 72813.31
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "total_wall_s",
+      "note": "full Arm A + Arm B clean-tree measurement wall time (< 90 s budget)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 15.629
+    }
+  ],
+  "problem": "prime_class_group_ray_bridge",
+  "raw": [
+    {
+      "bytes": 32592,
+      "path": "research/prime_field_class_group_ray_bridge_20261223/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/53/53690fd2fb294dc7efd2d059319d64233659248b57c9a1ea432cca1bad0a0c4a",
+      "sha256": "53690fd2fb294dc7efd2d059319d64233659248b57c9a1ea432cca1bad0a0c4a",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_class_group_ray_bridge_20261223/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_class_group_ray_bridge_20261223/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-class-group-ray-bridge",
+  "status": "measured",
+  "summary": "CLASS-GROUP-RAY-FIBER-BRIDGE-20261223 OBSTRUCTION_CONFIRMED: planted cofactor-2 CHM 10240/10240 (100%), prime-order CHM (+1,+1,+1) 15360/15360, Z/p^2 Z E_1 collapse 68320/68320, max prime-order MI sigma 3.2323 (<=3.5, 0/66 F1 triggers), 384/384 cold blind crater_bridged_rho 1.609x-2.234x ops30 vs cyclefree_pollard_rho at 18-20 bits [pcc:unverified]",
+  "validation": null
+}

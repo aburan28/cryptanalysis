@@ -1,0 +1,23 @@
+{
+  "experiment_id": "HUMBERT-G5-2LP-GTTD-20261222",
+  "lead_id": "LEAD-TRF-quartic-genus5-humbert-cover",
+  "frozen_utc": "2026-12-23T00:55:00Z",
+  "panel1_verify_primes": [17, 19, 23],
+  "panel1_pushforward_primes": [17, 19, 23, 29, 31],
+  "panel2_scaling_primes": [127, 191, 283, 419, 619, 907, 1327],
+  "gttd_fb_coeff": 0.80,
+  "gttd_fb_exponent": 0.80,
+  "pure_ic_max_ratio": 0.45,
+  "seeds": {
+    "panel1_curve_seed": "0x48554d4247355631",
+    "panel2_curve_seed": "0x48554d4247354356",
+    "fb_subset_seed": "0x4754544446423038",
+    "stream_a_secret_seed": "0x5354524d415f3236",
+    "stream_ap_secret_seed": "0x5354524d41503236",
+    "solver_walk_seed": "0x48554d4257414c4b",
+    "pollard_rho_seed": "0x52484f4651344735",
+    "planted_control_q": 127,
+    "planted_control_secret": 42,
+    "aa_control_q": 283
+  }
+}

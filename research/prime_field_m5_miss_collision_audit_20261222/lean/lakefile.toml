@@ -1,0 +1,5 @@
+name = "M5MissCollisionAudit"
+defaultTargets = ["M5MissCollisionAudit"]
+
+[[lean_lib]]
+name = "M5MissCollisionAudit"

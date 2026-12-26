@@ -1,0 +1,46 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj
+4 0 obj << /Length 1641 >> stream
+BT
+/F1 9 Tf
+40 750 Td
+13 TL
+(FP6-JV-WALK-AND-TESKE-20261222  [pcc:unverified]) Tj
+T* (Leads: LEAD-TRF-jv-sieve-fp6-weak-class + LEAD-TRF-teske-trapdoor-fp6-weak-class) Tj
+T* () Tj
+T* (1. Falsifier Verdict: TRIGGERED \(teske_cost_triggered = true\)) Tj
+T* (   - Pooled full-2-torsion d_walk > 4: 144/1850 \(7.78% < 10%, false\)) Tj
+T* (   - Mean walk_fpm / sieve_fpm: 17.35% \(> 10%, true; driven by p=7 at 36.8%\)) Tj
+T* (   - Cold JV beats cyclefree_pollard_rho at p >= 11: False) Tj
+T* (   - Blind DLP verification: 27/27 exact \(all_verified = True\)) Tj
+T* () Tj
+T* (2. Walk-Distance & Weak-Class Census \(ordinary full-2-torsion F_{p^6}\):) Tj
+T* (   p= 7: rand=5/500 \(1.00%\), full2=297, d=[0,2,4,4], >4=0 \(0.00%\), walk_fpm=229077) Tj
+T* (   p=11: rand=1/400 \(0.25%\), full2=559, d=[0,3,5,5], >4=48 \(8.59%\), walk_fpm=320294) Tj
+T* (   p=13: rand=0/300 \(0.00%\), full2=429, d=[0,2,5,5], >4=48 \(11.19%\), walk_fpm=393845) Tj
+T* (   p=17: rand=0/200 \(0.00%\), full2=565, d=[0,3,5,5], >4=48 \(8.50%\), walk_fpm=594148) Tj
+T* () Tj
+T* (3. Cold JV Pipeline vs cyclefree_pollard_rho \(mean F_p FPM, d_walk >= 1\):) Tj
+T* (   p= 7: walk=   209067, sieve=    568031, la=  1794, jv=    778891, rho=    66000, ratio=11.80x) Tj
+T* (   p=11: walk=   131680, sieve=   1759817, la=  1966, jv=   1893463, rho=    68691, ratio=27.56x) Tj
+T* (   p=13: walk=   370546, sieve=   4744583, la=  4112, jv=   5119241, rho=   151573, ratio=33.77x) Tj
+T* () Tj
+T* (4. Formal Verification: core Lean 4 v4.34.1 \(0 sorry, standard axioms only\).) Tj
+T* (   Zero-dep #![forbid\(unsafe_code\)] Rust passing cargo test --release & clippy -D warnings.) Tj
+ET
+endstream endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001934 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+2002
+%%EOF

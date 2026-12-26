@@ -1,0 +1,211 @@
+schema: crypto.experiment/v1
+id: EXP-PPCR-001
+version: 1
+title: Prime-field E(F_p) preprocessing CGK barrier, Bernstein-Lange DP vs Oechslin Rainbow & small-x tables, and Kuhn-Struik amortization
+status: draft
+owner: antigravity-wave63b
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - preprocessing
+  - corrigan-gibbs-kogan
+  - bernstein-lange-dp
+  - oechslin-rainbow
+  - kuhn-struik
+  - lean4
+links:
+  protocol: research/prime_field_preprocessing_cgk_rainbow_tradeoff_20261225/PROTOCOL.md
+  results: research/prime_field_preprocessing_cgk_rainbow_tradeoff_20261225/REPORT.md
+question:
+  summary: >-
+    Test whether target-independent preprocessing of size S on prime-order E(F_p) can beat
+    the Corrigan-Gibbs-Kogan S*T^2 = Omega(N) auxiliary-input generic-group barrier, rank
+    Bernstein-Lange DP vs Oechslin Rainbow vs small-x lookup tables, verify multi-target
+    cold-work conservation P + L*T >= 2*sqrt(c1*c2*L*N), and formalize the bounds in Lean 4
+    [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does non-generic F_p^* factor-base preprocessing (12 safe primes 24..32b, 192 verified
+        solves) break S*T^2 = Omega(r) with S*T_online^2/r < 0.01 at 32b and strictly decaying
+        in log r, while prime-order E(F_p) Bernstein-Lange DP tables (16 curves 14..20b,
+        2,048 verified solves) hit T_online ~ c*sqrt(N/S) with flat S*T^2/N and cold
+        P + T >= Omega(sqrt(N)) [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 16 prime-order E(F_p) curves (14..20b, S in {4,16,64,256}, 8,192 verified solves),
+        do all preprocessing architectures strictly obey S*T^2/N >= c > 0, with Bernstein-Lange
+        DP strictly beating Oechslin Rainbow (K=4 and full K=t) and small-x direct lookup
+        (S*T ~ N/2 => S*T^2/N ~ N/(4S) >> 1) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 10 prime-order curves (14..18b), S in {4,16,64,256}, and L in {1,4,16,64}
+        (6,800 verified preprocessing solves + 1,700 live Kuhn-Struik rho solves), does cold
+        total work strictly satisfy (P_build + L*T_online)/sqrt(L*N) >= c > 0 with optimal
+        S*(L) = Theta(L) matching Kuhn-Struik batch rho [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can exact AM-GM cold-work conservation, Direct-Lookup vs DP separation, Oechslin
+        Rainbow column-slicing overhead, and finite-chain generic-collision preprocessing
+        bounds be proved in zero-dep core Lean 4 v4.34.1 (>= 55 theorems, 0 sorry)
+        [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Control 1A achieves 192/192 verified F_p^* solves with 32b S*T_online_grp^2/r < 0.01
+        and negative OLS slope < -0.35 in log2(r), confirming non-generic CGK barrier break
+        [pcc:unverified].
+      confidence: 0.98
+    - id: P2
+      about: [Q1]
+      text: >-
+        Control 1B achieves 2,048/2,048 verified E(F_p) Bernstein-Lange DP solves with
+        log2(T_online/sqrt(N)) vs log2(S) OLS slope in [-0.56, -0.44], flat S*T^2/N in
+        [1.0, 4.5], and (P_build + T_online)/sqrt(N) >= 1.2 [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q2]
+      text: >-
+        All 4 Panel 2 architectures (8,192/8,192 verified) satisfy S*T^2/N >= 1.0; bl_dp
+        strictly beats oechslin_rainbow_k4 on 16/16 curves, and oechslin_rainbow_k4 strictly
+        beats small_x_lookup and oechslin_rainbow_full (which grow as Theta(N/S)) at 18..20b
+        [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q3]
+      text: >-
+        All Panel 3 cells (6,800 preprocessing + 1,700 Kuhn-Struik verified solves) satisfy
+        (P_build + L*T_online)/sqrt(L*N) >= 1.2 with monotonic S*(L) tracking Theta(L) and
+        matching live Kuhn-Struik multi-target rho [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q4]
+      text: >-
+        lean/PreprocessingCgkRainbowTradeoff.lean compiles cleanly under leanprover/lean4:v4.34.1
+        in < 15 s with >= 55 constructive theorems, 0 sorry, and standard axioms only
+        [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-preprocessing-cgk-rainbow-tradeoff-20261225
+paths:
+  root: research/prime_field_preprocessing_cgk_rainbow_tradeoff_20261225
+  out: research/prime_field_preprocessing_cgk_rainbow_tradeoff_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust preprocessing/CGK/rainbow crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_preprocessing_cgk_rainbow_tradeoff_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_preprocessing_cgk_rainbow_tradeoff_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_preprocessing_cgk_rainbow_tradeoff_20261225/native/target/release/prime_cgk_rainbow
+      - --seeds
+      - research/prime_field_preprocessing_cgk_rainbow_tradeoff_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-preprocessing-cgk-rainbow-tradeoff/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-preprocessing-cgk-rainbow-tradeoff/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        Control 1A verifies 192/192 F_p^* solves with 32b S*T_online_grp^2/r < 0.01 and
+        strictly negative slope in log2(r); Control 1B verifies 2,048/2,048 E(F_p) solves
+        with T_online vs S slope in [-0.56, -0.44], flat S*T^2/N, and (P+T)/sqrt(N) >= 1.2
+        [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: non-generic F_p^* index calculus breaks CGK S*T^2=Omega(N)
+        while prime-order E(F_p) Bernstein-Lange DP tightly attains S*T^2=Theta(N) with cold
+        work conservation [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        All 8,192 Panel 2 solves verify [k_rec]G==Q, 0 architectures beat S*T^2=Omega(N),
+        bl_dp strictly beats oechslin_rainbow_k4 on 16/16 curves, and both beat small_x_lookup
+        and oechslin_rainbow_full (which grow linearly in N/S) at 18..20b [pcc:unverified].
+      verdict: >-
+        Architecture hierarchy confirmed: Bernstein-Lange DP is tight on the CGK frontier,
+        Oechslin Rainbow pays column-slicing overhead (collapsing to N/S at K=t), and small-x
+        direct lookup suffers exponential S*T^2 = N^2/S penalty [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        All 6,800 Panel 3 preprocessing solves and 1,700 Kuhn-Struik solves verify [k_rec]G==Q,
+        100% of cells satisfy (P_build+L*T_online)/sqrt(L*N) >= 1.2, and optimal S*(L) scales
+        monotonically with L matching Kuhn-Struik batch rho [pcc:unverified].
+      verdict: >-
+        Multi-target AM-GM / Kuhn-Struik cold-work conservation confirmed with 0 sub-Kuhn-Struik
+        shortcuts [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 55 constructive theorems, 0 sorry,
+        and standard axioms only [pcc:unverified].
+      verdict: >-
+        Cold-work AM-GM conservation, Direct-Lookup vs DP separation, Rainbow column-slicing
+        collapse, and generic-collision CGK bounds machine-checked in core Lean 4
+        [pcc:unverified].
+  invalidation:
+    - Any Panel 1A solve fails g^{k_rec} == h mod p or factor-base log verification.
+    - Any Panel 1B, 2, or 3 solve fails [k_rec]G == Q verification.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_preprocessing_cgk_rainbow_tradeoff_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_preprocessing_cgk_rainbow_tradeoff_20261225/REPORT.md
+    - research/prime_field_preprocessing_cgk_rainbow_tradeoff_20261225/REPORT.svg
+    - research/prime_field_preprocessing_cgk_rainbow_tradeoff_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-preprocessing-cgk-rainbow-tradeoff
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

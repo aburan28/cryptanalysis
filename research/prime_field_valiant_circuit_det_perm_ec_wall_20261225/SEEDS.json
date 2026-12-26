@@ -1,0 +1,65 @@
+{
+  "study_id": "PRIME-VALIANT-ALGEBRAIC-CIRCUIT-DET-PERM-FORWARD-INVERSE-EC-20261225",
+  "experiment_id": "EXP-PVAL-001",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T14:15:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612259904,
+  "streams": {
+    "panel1_matrix_fp": 202612259911,
+    "panel1_matrix_f2": 202612259912,
+    "panel2_curves_24": 202612259921,
+    "panel2_slp_scalars": 202612259922,
+    "panel2_mobius_ctrl": 202612259923,
+    "panel3a_small_curves": 202612259931,
+    "panel3b_cold_curves": 202612259932,
+    "panel3b_cold_targets": 202612259933,
+    "panel4_rho_targets": 202612259941,
+    "panel4_rho_walks": 202612259942
+  },
+  "panel1_params": {
+    "prime_p": 2305843009213693951,
+    "dims": [2, 4, 6, 8, 10, 12, 14, 16, 18],
+    "core_dims": [2, 4, 6, 8, 10, 12, 14],
+    "random_fp_trials_small": 4,
+    "random_fp_trials_large": 2,
+    "random_f2_trials_small": 10,
+    "random_f2_trials_large": 4
+  },
+  "panel2_params": {
+    "curve_bits": [
+      12, 12, 12, 12,
+      14, 14, 14, 14,
+      16, 16, 16, 16,
+      18, 18, 18, 18,
+      20, 20, 20, 20,
+      22, 22, 22, 22
+    ],
+    "scalars_per_curve": 100,
+    "mobius_trials_per_prime": 100
+  },
+  "panel3a_params": {
+    "p_min": 101,
+    "p_max": 509,
+    "num_curves": 16,
+    "div_poly_max_k": 16
+  },
+  "panel3b_params": {
+    "curve_bits": [
+      12, 12, 12, 12,
+      13, 13, 13, 13,
+      14, 14, 14, 14,
+      15, 15, 15, 15,
+      16, 16, 16, 16,
+      17, 17, 17, 17,
+      18, 18, 18, 18
+    ],
+    "cold_targets_per_curve": 1000,
+    "slp_degrees": [2, 4, 8, 16],
+    "mi_bins": 8
+  },
+  "panel4_params": {
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4
+  }
+}

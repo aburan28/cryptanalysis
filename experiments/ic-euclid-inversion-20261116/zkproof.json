@@ -1,0 +1,25 @@
+{
+ "artifacts": [
+  {
+   "bytes": 5158,
+   "path": "experiments/ic-euclid-inversion-20261116/PROTOCOL.md",
+   "sha256": "f70e93d7c50d4130f3201a1dadbe9266da777bc3f7d953d0d3e2c8786ea02739"
+  },
+  {
+   "bytes": 5518,
+   "path": "experiments/ic-euclid-inversion-20261116/REPORT.md",
+   "sha256": "0f23205be7d3c712bb62dc05e0bc4d447443028f8516074264ba5fd7fdcb020c"
+  }
+ ],
+ "attestation_id": "9a8e5205dcc4507ae55da3b2e6fc0f4658421cb9ebfab35bbb10c9daa54987e6",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "ic-euclid-inversion-20261116",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/ic-euclid-inversion-20261116/spec.yaml",
+  "sha256": "1ea895419685e9f9e47d4f18abd20d4fc5eb72918ad6ed6e723d01a953ee2dd7"
+ },
+ "zk_proof": false
+}

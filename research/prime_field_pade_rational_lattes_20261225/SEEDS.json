@@ -1,0 +1,33 @@
+{
+  "study_id": "PRIME-PADE-RATIONAL-LATTES-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T20:35:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612255602,
+  "streams": {
+    "panel1_pc1_curves": 202612255611,
+    "panel1_pc2_j0_curves": 202612255612,
+    "panel2a_generic_curves": 202612255621,
+    "panel2a_j0_curves": 202612255622,
+    "panel2a_targets": 202612255623,
+    "panel2a_null_perms": 202612255624,
+    "panel2b_curves": 202612255631,
+    "panel2b_targets": 202612255632,
+    "panel2b_rho_walks": 202612255633
+  },
+  "panel1_pc1_bit_schedule": [16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 22, 22, 23, 24, 24],
+  "panel1_pc1_scalars": [2, 3, 4, 5, 6],
+  "panel1_pc2_bit_schedule": [16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 22, 22, 23, 24, 24],
+  "panel1_pc2_cm_pairs": [[2, 1], [0, 2], [3, 1], [0, 3], [4, 1]],
+  "panel1_heldout_pairs": 100,
+  "panel2a_generic_bit_schedule": [10, 10, 10, 10, 11, 11, 11, 11, 12, 12, 12, 12],
+  "panel2a_j0_bit_schedule": [10, 10, 11, 11, 12, 12],
+  "panel2a_targets_per_curve": 64,
+  "panel2a_null_perms_per_curve": 64,
+  "panel2b_generic_bit_schedule": [14, 14, 14, 14, 15, 15, 15, 15, 16, 16, 16, 16, 17, 17, 17, 18, 18, 18],
+  "panel2b_j0_bit_schedule": [14, 15, 16, 17, 17, 18],
+  "panel2b_targets_per_curve": 4,
+  "panel2b_pade_degrees": [4, 8, 16, 32, 64],
+  "panel2b_heldout_pairs": 1000,
+  "panel2b_rho_walk_width": 16
+}

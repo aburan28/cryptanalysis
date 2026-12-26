@@ -1,0 +1,50 @@
+{
+  "experiment_id": "CONORMAL-WNU-TORSOR-DESCENT-20261223",
+  "policy": "isogeny-labs/experiment-seeds/v1",
+  "atlas_leads": [
+    "LEAD-EXO-ideas-corpus-algebraic-transforms"
+  ],
+  "corpus_hypotheses": [
+    "ECDLP-IDEA-159",
+    "ECDLP-IDEA-158",
+    "ECDLP-IDEA-010"
+  ],
+  "master_seed_hex": "0x0159015800101223",
+  "prng": "SplitMix64 (exact 64-bit wrapping Weyl+avalanche stream, deterministic domain-keyed)",
+  "panel1_and_panel2_primes_10_to_18b": [1031, 4099, 16411, 65537, 131101, 262147],
+  "panel1_curves_per_prime_per_stream": 4,
+  "panel1_total_ordinary_curves": 48,
+  "panel1_aux_even_order_2torsion_curves": 12,
+  "panel1_arities_m": [3, 4, 5],
+  "panel1_etale_witnesses_per_cell": 400,
+  "panel1_ramified_witnesses_per_cell": 200,
+  "panel1_planted_toric_trials_per_curve": 100,
+  "panel1_factor_base_density_decks_B": [8, 16, 32],
+  "panel2_exhaustive_window_primes": [1031, 4099],
+  "panel2_sampled_window_trials_per_curve": 500,
+  "panel2_branch_deletion_arities_m": [3, 4, 5],
+  "panel2_wnu_template_sizes_Fx": [4, 5, 6, 7],
+  "panel2_wnu_curves_per_stream": 12,
+  "panel2_wnu_total_curves": 24,
+  "panel2_wnu_max_backtrack_nodes": 50000,
+  "panel3_torsor_bit_rungs": [12, 14, 16, 18, 20],
+  "panel3_torsor_degrees_d": [2, 3, 4, 5, 7],
+  "panel3_factor_base_sizes_B": [20, 32, 50, 80, 128],
+  "panel3_regime1_targets_per_cell_per_stream": 4,
+  "panel3_regime1_total_targets_per_cell": 8,
+  "panel3_regime2_bit_rungs": [16, 20],
+  "panel3_regime2_targets_per_cell_per_stream": 4,
+  "panel3_pollard_rho_batch_W": 16,
+  "panel3_pollard_rho_rsteps": 32,
+  "domains": {
+    "stream_a_curve_gen": "0x1111015920261223",
+    "stream_a_prime_curve_gen": "0x2222015920261223",
+    "stream_a_panel1_conormal": "0x3333015920261223",
+    "stream_a_prime_panel1_conormal": "0x4444015920261223",
+    "stream_a_panel2_kummer_wnu": "0x5555015820261223",
+    "stream_a_prime_panel2_kummer_wnu": "0x6666015820261223",
+    "stream_a_panel3_torsor_e2e": "0x7777001020261223",
+    "stream_a_prime_panel3_torsor_e2e": "0x8888001020261223"
+  },
+  "falsifier": "ECDLP-IDEA-159, ECDLP-IDEA-158, and ECDLP-IDEA-010 are all refuted as sub-rho prime-field ECDLP mechanisms if: (1) IDEA-159 generic all-distinct etale witnesses exhibit 100.0% unit stalk (0 exceptional Rees valuation atoms) across 48 ordinary curves and m in {3,4,5} while ramified sub-strata exhibit 100% source-permutation valuation collisions (with 100% recovery on planted nodal/cuspidal toric controls); (2) IDEA-158 4-state Kummer windows achieve 100% signed point recovery and 7-atom S_3 faithful addition, 100% of proper sign-branch subsets fail x-only lift-invariance, and 0/96 non-degenerate induced Kummer templates admit a preserving ternary WNU polymorphism (vs 96/96 planted non-affine WNU controls); and (3) IDEA-010 split degree-d torsor covers suffer >= (d-1)/d - 0.06 coset-homomorphism drift under scalar-blind canonicalization (collapsing per-trial yield to ~1/d of cover-ablated IC), non-split Gamma(F_p)={O} covers collapse to 1.000x yield parity with cover-ablated IC, and W=16 cyclefree_pollard_rho beats all torsor/IC arms by > 8x in median cold ops30 at 20b across 1,240/1,240 verified [x]P == Q solves."
+}

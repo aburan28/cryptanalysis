@@ -1,0 +1,5 @@
+{
+  "type": "question",
+  "title": "Does curve-model or 2-isogeny transport cut charged m=3 MITM decomposition cost by >= 2x?",
+  "decision_target": "Decide whether transporting a fixed smooth set S_3 and targets across Short Weierstrass, Montgomery, Twisted Edwards models or a 3-curve Velu 2-isogeny chain yields a >= 2x end-to-end reduction in charged m=3 MITM field operations, or whether this route is closed as a constant-factor bijection."
+}

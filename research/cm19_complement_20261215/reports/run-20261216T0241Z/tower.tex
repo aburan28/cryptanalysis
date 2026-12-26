@@ -1,0 +1,25 @@
+\input{tower-common}
+\begin{document}
+\heading{AFFINE RECOVERY / GI--GP}{Recovering and validating one rational lift}
+Over the degree-110 compositum, affine representatives can carry nonzero eleven-primary components. The exceptional graph component requires degree 35,167 and cannot occur here. All comparisons start from curve points.
+\subhead{Field representation changes the ranking}
+The \evidence{gi/tests.stdout}{five fixtures} have Frobenius degrees 1, 10, 110, 110 and 110. With \evidence{gj/tests.stdout}{successive seventh powers} the three-term universal formula requires more than five million degree-eleven products per tuple. The five-term formula needs 397,540.
+\par
+Writing the field in powers of an eleventh root makes $T=F^{11}$ a \evidence{gk/tests.stdout}{permutation} before reduction. The three-term cost falls to at most 38,500 and the five-term cost to 78,100. A rational output can still come from an invalid representative.
+\subhead{Admission and recovery on the same 35 cases}
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Method & Base products & Base additions\\
+\midrule
+\evidence{gn/tests.stdout}{Cleared denominators} & 118,818,513 & 128,622,747\\
+\evidence{go/tests.stdout}{Subfield line test} & 85,641,378 & 92,664,097\\
+\evidence{gp/tests.stdout}{One coefficient first} & 84,474,938 & 91,297,787\\
+\bottomrule
+\end{tabular}
+\end{center}
+These dense operation counts include fixture and table setup. \evidence{gl/tests.stdout}{Full validation} accepts 15 labels and rejects 20. Recovering \evidence{gm/tests.stdout}{one rational slot} determines the other ten by conjugacy. Checking the differences against a fixed eigenline and taking finite differences certifies the claimed level.
+\par
+On the second panel, the coefficient test saves products in aggregate but loses twice when the first candidate succeeds. These results do not cover arbitrary extensions, decoding, quotient construction or discrete logarithm costs.
+\finishreport
+\end{document}

@@ -1,0 +1,16 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "M4-CUBIC-PENCIL-NOGO-20261221",
+  "root_seed": 2026122104,
+  "primes_q": [31, 61, 127, 251],
+  "arity_r": [3, 5, 6],
+  "random_tuples_per_cell": 2000,
+  "planted_collinear_r3_per_prime": 200,
+  "planted_coconic_r6_per_prime": 200,
+  "reduced_pencils_per_tuple": 3,
+  "otto_seeds_baseline_and_treatment": [1, 2, 3, 4, 5, 6, 7, 8],
+  "otto_seeds_aa_control": [101, 102, 103, 104, 105, 106, 107, 108],
+  "otto_tuples_per_seed_per_cell": 250,
+  "curve_selection_rule": "Deterministic seeded scan over short-Weierstrass (A, B) in F_q^2 with 4*A^3 + 27*B^2 != 0 (mod q) and prime group order N = #E(F_q) with N != q and N >= 23; first two distinct curve parameters selected as curve_set=0 (primary) and curve_set=1 (A/A control).",
+  "prng": "SplitMix64 + xoshiro256** derived deterministically from (root_seed, stream_tag, q, r, curve_set, batch_seed, tuple_idx)."
+}

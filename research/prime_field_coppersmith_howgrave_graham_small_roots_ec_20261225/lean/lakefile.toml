@@ -1,0 +1,6 @@
+name = "coppersmithHowgraveGrahamEcWall"
+version = "0.1.0"
+defaultTargets = ["CoppersmithHowgraveGrahamEcWall"]
+
+[[lean_lib]]
+name = "CoppersmithHowgraveGrahamEcWall"

@@ -1,0 +1,197 @@
+{
+  "candidate_sha256": "4d3058625f4b1425ee423acfe0dd0bc832ca3bf7ea36f0d04471ac6d56a7af86",
+  "exceptional_controls": {
+    "all_equal_triple": true,
+    "fid": 101,
+    "inverse_same_x": true,
+    "p": 101,
+    "projective_infinity": true,
+    "two_torsion": true
+  },
+  "rows": [
+    {
+      "N": 11,
+      "Q_log_after_freeze": 1936,
+      "base_logs_after_freeze": [
+        1729,
+        626,
+        1292,
+        3989,
+        4010,
+        326,
+        4045,
+        1478,
+        212,
+        2701,
+        3858
+      ],
+      "distinct_support_size": 3646,
+      "duplicate_only_sources": 1,
+      "eligible_distinct": 3644,
+      "eligible_raw": 4069,
+      "norm_zeros": 8,
+      "p": 4099,
+      "p_rel_den": 4071,
+      "r": 4073,
+      "raw_source_hits": 16,
+      "raw_support_size": 4071,
+      "rho": {
+        "floyd_iterations": 48,
+        "fp_ops": 16153,
+        "inversions": 659,
+        "restarts": 0,
+        "scalar": 1936
+      },
+      "signed_tuple_rows": {
+        "distinct_rows": 8064,
+        "multiset_rows": 64064
+      },
+      "source_hits": 15
+    },
+    {
+      "N": 17,
+      "Q_log_after_freeze": 28755,
+      "base_logs_after_freeze": [
+        13034,
+        26344,
+        47501,
+        54042,
+        59030,
+        4216,
+        1929,
+        44309,
+        18845,
+        10743,
+        10411,
+        16005,
+        43327,
+        29810,
+        57682,
+        46222,
+        25341
+      ],
+      "distinct_support_size": 57552,
+      "duplicate_only_sources": 0,
+      "eligible_distinct": 57551,
+      "eligible_raw": 65074,
+      "norm_zeros": 1,
+      "p": 65519,
+      "p_rel_den": 65829,
+      "r": 65831,
+      "raw_source_hits": 16,
+      "raw_support_size": 65075,
+      "rho": {
+        "floyd_iterations": 230,
+        "fp_ops": 54654,
+        "inversions": 1401,
+        "restarts": 0,
+        "scalar": 28755
+      },
+      "signed_tuple_rows": {
+        "distinct_rows": 139776,
+        "multiset_rows": 496128
+      },
+      "source_hits": 16
+    },
+    {
+      "N": 19,
+      "Q_log_after_freeze": 71822,
+      "base_logs_after_freeze": [
+        3947,
+        36037,
+        60977,
+        103855,
+        65423,
+        90448,
+        32181,
+        112626,
+        2776,
+        78935,
+        126379,
+        42136,
+        18936,
+        124110,
+        103170,
+        85599,
+        70580,
+        37953,
+        93420
+      ],
+      "distinct_support_size": 110913,
+      "duplicate_only_sources": 1,
+      "eligible_distinct": 110911,
+      "eligible_raw": 125637,
+      "norm_zeros": 1,
+      "p": 131071,
+      "p_rel_den": 131007,
+      "r": 131009,
+      "raw_source_hits": 16,
+      "raw_support_size": 125639,
+      "rho": {
+        "floyd_iterations": 742,
+        "fp_ops": 124348,
+        "inversions": 2996,
+        "restarts": 0,
+        "scalar": 71822
+      },
+      "signed_tuple_rows": {
+        "distinct_rows": 274176,
+        "multiset_rows": 842688
+      },
+      "source_hits": 15
+    },
+    {
+      "N": 24,
+      "Q_log_after_freeze": 349929,
+      "base_logs_after_freeze": [
+        381136,
+        432009,
+        371140,
+        177439,
+        473126,
+        182884,
+        503849,
+        325931,
+        249290,
+        344582,
+        351368,
+        206502,
+        250380,
+        442992,
+        94451,
+        463070,
+        349167,
+        310387,
+        289588,
+        369656,
+        380862,
+        154731,
+        513065,
+        233507
+      ],
+      "distinct_support_size": 452227,
+      "duplicate_only_sources": 2,
+      "eligible_distinct": 452225,
+      "eligible_raw": 506565,
+      "norm_zeros": 5,
+      "p": 524287,
+      "p_rel_den": 524495,
+      "r": 524497,
+      "raw_source_hits": 16,
+      "raw_support_size": 506567,
+      "rho": {
+        "floyd_iterations": 941,
+        "fp_ops": 166791,
+        "inversions": 3669,
+        "restarts": 0,
+        "scalar": 349929
+      },
+      "signed_tuple_rows": {
+        "distinct_rows": 1076768,
+        "multiset_rows": 2583360
+      },
+      "source_hits": 14
+    }
+  ],
+  "schema": "prime-m6-resultant-norm-audit/1"
+}

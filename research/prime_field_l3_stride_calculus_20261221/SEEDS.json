@@ -1,0 +1,46 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "L3-STRIDE-CALCULUS-20261221",
+  "root_seed": 2026122103,
+  "prng": "SplitMix64 keyed by FNV-1a-64 domain-separated tuple (study_id, root_seed, stream_tag, p, B, seed_index)",
+  "seeds_per_cell": 10,
+  "seed_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  "aa_seed_offset": 1000,
+  "arms": ["ap", "paley", "random", "hybrid", "planted_circulant", "random_aa"],
+  "cells": [
+    {
+      "p": 16411,
+      "a": 3,
+      "b": 46,
+      "r": 16603,
+      "g": [0, 5113],
+      "b_scales": [
+        {"label": "1x_cbrt_r", "B": 26, "paley_q": 59, "paley_L": 29},
+        {"label": "2x_cbrt_r", "B": 52, "paley_q": 107, "paley_L": 53}
+      ]
+    },
+    {
+      "p": 65537,
+      "a": 3,
+      "b": 73,
+      "r": 65983,
+      "g": [1, 8894],
+      "b_scales": [
+        {"label": "1x_cbrt_r", "B": 40, "paley_q": 83, "paley_L": 41},
+        {"label": "2x_cbrt_r", "B": 80, "paley_q": 163, "paley_L": 81}
+      ]
+    },
+    {
+      "p": 131071,
+      "a": 3,
+      "b": 2,
+      "r": 131321,
+      "g": [0, 512],
+      "b_scales": [
+        {"label": "1x_cbrt_r", "B": 51, "paley_q": 103, "paley_L": 51},
+        {"label": "2x_cbrt_r", "B": 102, "paley_q": 211, "paley_L": 105}
+      ]
+    }
+  ],
+  "pairing_rule": "Stream 'instance' depends only on (root_seed, p, B, seed_index) so ap, paley, random, and hybrid solve the identical target point Q = [k]G on the identical factor base FB = {G, P_1, ..., P_{B-1}}."
+}

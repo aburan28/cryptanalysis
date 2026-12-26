@@ -1,0 +1,6 @@
+name = "class_group_ray_bridge"
+version = "0.1.0"
+defaultTargets = ["ClassGroupRayBridge"]
+
+[[lean_lib]]
+name = "ClassGroupRayBridge"

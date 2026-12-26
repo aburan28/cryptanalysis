@@ -1,0 +1,77 @@
+{
+  "branch": "research/prime-m6-rr-degree-20261222",
+  "closed_utc": "2026-12-22T06:26:40+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/bin/sh",
+        "-c",
+        "python3 research/prime_m6_rr_degree_20261222/harness.py > research/prime_m6_rr_degree_20261222/results.jsonl"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T06:26:03+00:00",
+      "wall_s": 2.544
+    }
+  ],
+  "commit": "54244ebd8dae025c20f5315fb7490fbd143af69b",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T06:25:59+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_m6_rr_degree_20261222"
+  ],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T0625Z-prime-m6-rr-degree-gate",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 30,
+      "name": "largest-rung-d8-k5-exact-p-rel",
+      "note": "Exact full-group natural-source relation probability; component screen, not attack performance",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 9.091185090858326e-11
+    }
+  ],
+  "problem": "kernel:prime_m6_rr_degree",
+  "raw": [
+    {
+      "bytes": 52431,
+      "path": "research/prime_m6_rr_degree_20261222/results.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/2c/2c97c614e2b90cd07d09e7d34dd646fdd08490044871b0b045df827c69639579",
+      "sha256": "2c97c614e2b90cd07d09e7d34dd646fdd08490044871b0b045df827c69639579",
+      "uploaded": false
+    },
+    {
+      "bytes": 9864,
+      "path": "research/prime_m6_rr_degree_20261222/sage_audit.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e3/e3251e65bfde9cb0a042faa9c5591f84b079945481547fc1581b972613dcc79b",
+      "sha256": "e3251e65bfde9cb0a042faa9c5591f84b079945481547fc1581b972613dcc79b",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_rr_degree_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_rr_degree_20261222/yield_gate.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-rr-degree-gate",
+  "status": "measured",
+  "summary": "Higher-degree uniform RR sampling loses a factor p in exact relation yield",
+  "validation": "research/prime_m6_rr_degree_20261222/sage_audit.jsonl"
+}

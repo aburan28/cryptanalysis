@@ -17,6 +17,7 @@ use crate::cryptanalysis::ic_boundary::{
     fit_exponents, format_markdown, run_char2_ladder, run_koblitz_ladder, run_prime_ladder,
     BoundaryConfig, BoundaryLedger,
 };
+use crate::cryptanalysis::ic_framework::linalg::matrix_by_name;
 use crate::cryptanalysis::ic_oracle_pricing::{
     format_oracle_markdown, price_oracles, price_swaps, OraclePricingConfig,
 };
@@ -113,6 +114,12 @@ pub struct BoundaryArgs {
     /// Which regime to run.
     #[arg(long, value_enum, default_value_t = Regime::All)]
     pub regime: Regime,
+    /// Relation-matrix solver for every binary variant (registry names
+    /// from `ic_framework::linalg::MATRIX_NAMES`, e.g.
+    /// `structured-gauss`). Empty/incremental-gauss keeps the
+    /// ledger-canonical path.
+    #[arg(long)]
+    pub linalg: Option<String>,
     /// Prime-field ladder, in subgroup bits (roster curves where the
     /// roster has one, generated prime-order curves otherwise).
     #[arg(long, value_delimiter = ',')]
@@ -191,6 +198,12 @@ pub fn run(args: BoundaryArgs, json: bool) -> Result<Value, String> {
     } else {
         BoundaryConfig::default()
     };
+    if let Some(v) = args.linalg {
+        // Validate against the registry before the ladder starts, so a
+        // typo cannot price every variant with the fallback solver.
+        matrix_by_name(&v, 4, 101)?;
+        cfg.linalg = v;
+    }
     if let Some(v) = args.prime_bits {
         cfg.prime_bits = v;
     }

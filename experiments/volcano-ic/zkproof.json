@@ -1,0 +1,155 @@
+{
+ "artifacts": [
+  {
+   "bytes": 1333,
+   "path": "experiments/volcano-ic/results/.artifacts.json",
+   "sha256": "8717c3933ed4bde03bf3a31f16b8df1e34cfb9d18e3befddb880c1c444e9f5da"
+  },
+  {
+   "bytes": 300,
+   "path": "experiments/volcano-ic/results/.gitignore",
+   "sha256": "c6a2ef580bf23562778cae18c0c3feb88a047b458d8bb0e3e2d5c87568c02566"
+  },
+  {
+   "bytes": 3559,
+   "path": "experiments/volcano-ic/results/crosscheck-algebra.json",
+   "sha256": "22e293ddebcda5a3964eb07c2e984112f2dd54cb6ec8c139508c4b6b769361c7"
+  },
+  {
+   "bytes": 73115,
+   "path": "experiments/volcano-ic/results/crosscheck.json",
+   "sha256": "882122df25097537a42cc9f8102cf9cf02e37dbc21b87d9c2132c83433798c3c"
+  },
+  {
+   "bytes": 16101,
+   "path": "experiments/volcano-ic/results/ecdlp-0.jsonl",
+   "sha256": "8883569237c950bdc01fabc7d28ebcd8ec426004cf47c9184aecb63de3aaf2dc"
+  },
+  {
+   "bytes": 16244,
+   "path": "experiments/volcano-ic/results/ecdlp-1.jsonl",
+   "sha256": "a8afb34684b7ebbf66db944bcc175cf453b507de9e3e7adb8f9fa457862ea8c4"
+  },
+  {
+   "bytes": 16231,
+   "path": "experiments/volcano-ic/results/ecdlp-2.jsonl",
+   "sha256": "7bef7061403f9cabb831ffe7f29bdfabe9c2b23f23e98ad5b51f7e00737202c3"
+  },
+  {
+   "bytes": 16180,
+   "path": "experiments/volcano-ic/results/ecdlp-3.jsonl",
+   "sha256": "830e4b8ce7302e5a3ffbad6308fd3fa207b190282abcc14f9b0c7ea7f106a73f"
+  },
+  {
+   "bytes": 16223,
+   "path": "experiments/volcano-ic/results/ecdlp-4.jsonl",
+   "sha256": "81427c84d783c66866187724f3086cecc5a8fa1197f2398976e94d4546e57370"
+  },
+  {
+   "bytes": 16150,
+   "path": "experiments/volcano-ic/results/ecdlp-5.jsonl",
+   "sha256": "d7e63e53780192cbfaeb8629ba447aaccb741c82a11b8fa5f44150d5381cbc01"
+  },
+  {
+   "bytes": 14223,
+   "path": "experiments/volcano-ic/results/ecdlp-6.jsonl",
+   "sha256": "82e5cd8a5fdddd48883a0233809ec0afc358cb3c02aff03b1f8e80e7834ad2d4"
+  },
+  {
+   "bytes": 14227,
+   "path": "experiments/volcano-ic/results/ecdlp-7.jsonl",
+   "sha256": "e7a0fc57e8d25568348171f03931392f75b68baa7169ca60ade02052e6892628"
+  },
+  {
+   "bytes": 14702,
+   "path": "experiments/volcano-ic/results/ecdlp-8.jsonl",
+   "sha256": "f222c18eefe3fcf9f31f8bd0eda95263174d884833bbad7802f584daa5d3c25e"
+  },
+  {
+   "bytes": 14727,
+   "path": "experiments/volcano-ic/results/ecdlp-9.jsonl",
+   "sha256": "a97dba9083a06c231b87ed200269571863b1741f7c6504494e65704f9e1f6ba0"
+  },
+  {
+   "bytes": 3409,
+   "path": "experiments/volcano-ic/results/smoke-ecdlp-walltime.jsonl",
+   "sha256": "229ab5fdbca7059f7ebf48cba8cd7d08ff1ff1a8ed1af50258d584ab2b55bf22"
+  },
+  {
+   "bytes": 31283,
+   "path": "experiments/volcano-ic/results/summary.json",
+   "sha256": "bbd7d504c125f59ae4d16332ffa48af7df1dc44032a99f7fb60e04f319fed404"
+  },
+  {
+   "bytes": 2640,
+   "path": "experiments/volcano-ic/results/tau-0.jsonl",
+   "sha256": "26aebdb43c8396e5f7581b65ea9a0482eab0c3181b79508334c157a89dcfe653"
+  },
+  {
+   "bytes": 2182,
+   "path": "experiments/volcano-ic/results/tau-1.jsonl",
+   "sha256": "02b251cf18cd5f280902fc5c4c2293076b18c2321039b2ca8a43a92c6f497c03"
+  },
+  {
+   "bytes": 1301,
+   "path": "experiments/volcano-ic/results/tau-2.jsonl",
+   "sha256": "dfc1dd0babe6c91ff0b4b88d1695f8f4bff80536066214ce06c85ac6d8247aa4"
+  },
+  {
+   "bytes": 2664,
+   "path": "experiments/volcano-ic/results/tau-3.jsonl",
+   "sha256": "5a966728f239dc5206b94434dd3d3fd470be9b5d4051fdd82512800c182fa139"
+  },
+  {
+   "bytes": 2635,
+   "path": "experiments/volcano-ic/results/tau-4.jsonl",
+   "sha256": "d9c1f8ab9e955ce492bd79ab1d4a9bdf67c4e54404c9900161896cd1d58a27cb"
+  },
+  {
+   "bytes": 1292,
+   "path": "experiments/volcano-ic/results/tau-5.jsonl",
+   "sha256": "9ebb93ed0f966df3f128fad2bca69fe4c8d636ab930c7c1a50767a6b02952de3"
+  },
+  {
+   "bytes": 842,
+   "path": "experiments/volcano-ic/results/tau-6.jsonl",
+   "sha256": "2b3c298e43d01eff071c76e1a9e8cb76f9e96a0ab72f8a2a4009ca20a3e03cb4"
+  },
+  {
+   "bytes": 851,
+   "path": "experiments/volcano-ic/results/tau-7.jsonl",
+   "sha256": "50042bb8df6b1eeae46e94a71d245d165021e15adc9698d346981715f1610501"
+  },
+  {
+   "bytes": 388,
+   "path": "experiments/volcano-ic/results/tau-8.jsonl",
+   "sha256": "94c0eb2db892d77b8ea1c6873b35d7b9ead9e2841259ff1773684a42cfda8dea"
+  },
+  {
+   "bytes": 838,
+   "path": "experiments/volcano-ic/results/tau-9.jsonl",
+   "sha256": "1366499b0b9d00ae38cfe7a7c429496c2757aff70d216d296ff32c2f2c193e00"
+  },
+  {
+   "bytes": 171,
+   "path": "experiments/volcano-ic/results/tierb-ids-1.txt",
+   "sha256": "ad73a5a3412c077bb4132f4b30a4aba580d04c010ce717680cadd35950a7447e"
+  },
+  {
+   "bytes": 41,
+   "path": "experiments/volcano-ic/results/tierb-ids-2.txt",
+   "sha256": "96c4a759361a8dfbab27d328d50bb4030b483745c129aee84a81d9db9d9855d2"
+  }
+ ],
+ "attestation_id": "f9c803fcff1ded81b2194acced32d9311b28eda30a3cb5cb641814b9486397b5",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "volcano-ic",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/volcano-ic/spec.yaml",
+  "sha256": "a281cf96c0c81cda2d3d968ea28ca26b6166bd9df62c23d63a1648b5a30d6939"
+ },
+ "zk_proof": false
+}

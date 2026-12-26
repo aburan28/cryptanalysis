@@ -1,0 +1,17 @@
+{
+  "schema": "prime-lifting-e2e-seeds/v1",
+  "curve": {
+    "modulus": "67",
+    "a": "3",
+    "b": "5",
+    "generator": ["1", "3"],
+    "subgroup_order": "53"
+  },
+  "target_stream": "exhaustive integers 1 through 52; evaluator constructs coordinates and hides scalars from solver input",
+  "solver_prng": "SplitMix64",
+  "solver_seed": 20261118,
+  "solver_seed_reuse": "identical seed for each independent coordinate target; repeatability control, not independent random sampling",
+  "repeatability": "two byte-identical invocations",
+  "held_out": false,
+  "claim_scope": "machinery validation only"
+}

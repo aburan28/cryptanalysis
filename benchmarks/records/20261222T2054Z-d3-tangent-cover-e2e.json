@@ -1,0 +1,139 @@
+{
+  "branch": "research/prime-d3-tangent-cover-e2e-20261222",
+  "closed_utc": "2026-12-22T20:54:58+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import json; s=json.load(open('research/prime_field_d3_tangent_e2e_20261222/data/summary.json')); assert s['cover_solved']==18 and s['rho_solved']==18 and s['pm_solved']==18 and s['fq3_obstructed']==3; print(json.dumps(s))"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T20:54:58+00:00",
+      "wall_s": 0.014
+    }
+  ],
+  "commit": "e6105ab22f414a27b39bc6385436b827c165f56d",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T20:54:58+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_d3_tangent_e2e_20261222"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T2054Z-d3-tangent-cover-e2e",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "blind_recoveries",
+      "note": "18/18 exact cold blind recoveries for d=3 cover, rho, and pm16 [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 18.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "cover_over_rho_q103",
+      "note": "q=103 r=103 complete cover E2E 8976.33 vs rho 2814.00 FPM [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 3.19
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "cover_over_rho_q199",
+      "note": "q=199 r=197 complete cover E2E 24392.00 vs rho 4115.33 FPM [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 5.927
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "primes_ge61_cover_beats_rho",
+      "note": "Pre-registered falsifier NOT TRIGGERED (0/3 primes q>=61; threshold >=2) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "fq3_obstructed_count",
+      "note": "3/3 F_{q^3} curves have tangent cover defined over F_{q^3} not F_q [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 3.0
+    }
+  ],
+  "problem": "prime-ecdlp",
+  "raw": [
+    {
+      "bytes": 9423,
+      "path": "research/prime_field_d3_tangent_e2e_20261222/data/trials.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/2e/2e44e837fd83e454605ed6d8c89c86ad73fbdf3b2bf41b8c1d5643e01c45d6e9",
+      "sha256": "2e44e837fd83e454605ed6d8c89c86ad73fbdf3b2bf41b8c1d5643e01c45d6e9",
+      "uploaded": false
+    },
+    {
+      "bytes": 2409,
+      "path": "research/prime_field_d3_tangent_e2e_20261222/data/prime_summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/69/691c23ae71538520c3cd52b517008c32937cd702246c7932247de23d1a7b12a2",
+      "sha256": "691c23ae71538520c3cd52b517008c32937cd702246c7932247de23d1a7b12a2",
+      "uploaded": false
+    },
+    {
+      "bytes": 614,
+      "path": "research/prime_field_d3_tangent_e2e_20261222/data/fq3_obstruction.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/62/62b715da6a32e9eb35ae5e67dea9fd33d57a81cf0bfba1814413b59bc79b21b5",
+      "sha256": "62b715da6a32e9eb35ae5e67dea9fd33d57a81cf0bfba1814413b59bc79b21b5",
+      "uploaded": false
+    },
+    {
+      "bytes": 257,
+      "path": "research/prime_field_d3_tangent_e2e_20261222/data/summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/4d/4dc1ea42a8c3e705a1a004f5baeaf1ab43f5209d924df91cdfdd1e2201c276c4",
+      "sha256": "4dc1ea42a8c3e705a1a004f5baeaf1ab43f5209d924df91cdfdd1e2201c276c4",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_d3_tangent_e2e_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_d3_tangent_e2e_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "d3-tangent-cover-e2e",
+  "status": "measured",
+  "summary": "Complete cold blind E2E d=3, g=3 cyclic tangent cover DLP solver (18/18 recovered): falsifier NOT TRIGGERED (0/3 primes q>=61 beat rho; cover/rho=1.131x..5.927x), F_{q^3} obstruction 3/3 [pcc:unverified]",
+  "validation": null
+}

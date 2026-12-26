@@ -1,0 +1,189 @@
+{
+  "branch": "research/prime-m6-local-swap-20261222",
+  "closed_utc": "2026-12-22T10:21:20+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/time",
+        "-l",
+        "/tmp/prime_m6_local_swap",
+        "research/prime_m6_local_swap_20261222/results.jsonl",
+        "research/prime_m6_local_swap_20261222/rows.csv"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T10:13:33+00:00",
+      "wall_s": 0.642
+    },
+    {
+      "argv": [
+        "/tmp/prime_m6_local_swap_audit",
+        "research/prime_m6_local_swap_20261222/rows.csv",
+        "research/prime_m6_local_swap_20261222/audit.jsonl"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T10:16:41+00:00",
+      "wall_s": 0.586
+    }
+  ],
+  "commit": "8c15147d040e4c1292556df47efca46dc762aa85",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T10:12:56+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T1012Z-prime-m6-local-swap-gate",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 1024,
+      "name": "score_hits_first",
+      "note": "Toy component, no log recovery",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 21.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 1024,
+      "name": "control_hits_first",
+      "note": "Paired source and base",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 19.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "score_cold_floor_third",
+      "note": "Optimistic M+S+A for N independent rows, not an ECDLP solve",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 112342381.0
+    }
+  ],
+  "problem": "ecdlp:prime-m6-local-swap",
+  "raw": [
+    {
+      "bytes": 6068,
+      "path": "research/prime_m6_local_swap_20261222/PROTOCOL.md",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/2f/2f6752fe4ffaa9f44595d7c5cd1ce0944453850239e7522da7bf72bed82fd4fa",
+      "sha256": "2f6752fe4ffaa9f44595d7c5cd1ce0944453850239e7522da7bf72bed82fd4fa",
+      "uploaded": false
+    },
+    {
+      "bytes": 416,
+      "path": "research/prime_m6_local_swap_20261222/AMENDMENT.md",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/99/99ae0f086b263f477d3a45602becb537e96e5cf1fae88d4ade97005b3f84dadb",
+      "sha256": "99ae0f086b263f477d3a45602becb537e96e5cf1fae88d4ade97005b3f84dadb",
+      "uploaded": false
+    },
+    {
+      "bytes": 1055,
+      "path": "research/prime_m6_local_swap_20261222/seed_manifest.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/70/70a0e7d4c0ef5a40621ac864c2f0dc2935c7c33dcd369a614851267013847fe5",
+      "sha256": "70a0e7d4c0ef5a40621ac864c2f0dc2935c7c33dcd369a614851267013847fe5",
+      "uploaded": false
+    },
+    {
+      "bytes": 19127,
+      "path": "suite/examples/prime_m6_local_swap.rs",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/fa/fa0c348d177d4ad9831b9540b9ffc7be58671febfca175c0168e939972d258a9",
+      "sha256": "fa0c348d177d4ad9831b9540b9ffc7be58671febfca175c0168e939972d258a9",
+      "uploaded": false
+    },
+    {
+      "bytes": 13811,
+      "path": "research/prime_m6_local_swap_20261222/audit.rs",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/44/4465198daec9df8c635232d3ee8ec5f2893e5c7aa546ba129fdec4e1abd681e8",
+      "sha256": "4465198daec9df8c635232d3ee8ec5f2893e5c7aa546ba129fdec4e1abd681e8",
+      "uploaded": false
+    },
+    {
+      "bytes": 2407,
+      "path": "research/prime_m6_local_swap_20261222/results.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/df/df0471aa39bd36e2484f870a880526d7cbbe3c413f91c1cbc66db89ada300823",
+      "sha256": "df0471aa39bd36e2484f870a880526d7cbbe3c413f91c1cbc66db89ada300823",
+      "uploaded": false
+    },
+    {
+      "bytes": 726,
+      "path": "research/prime_m6_local_swap_20261222/audit.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/29/29169b7748ad094baa55da23f0e4a679eaa429a18b96f7524fa5f9a56c515e20",
+      "sha256": "29169b7748ad094baa55da23f0e4a679eaa429a18b96f7524fa5f9a56c515e20",
+      "uploaded": false
+    },
+    {
+      "bytes": 18900,
+      "path": "research/prime_m6_local_swap_20261222/rows_curve0.csv.gz",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e0/e0974eb18d08332c815020d40148ec049e32d68a331905d40ff03f0b0d7b5874",
+      "sha256": "e0974eb18d08332c815020d40148ec049e32d68a331905d40ff03f0b0d7b5874",
+      "uploaded": false
+    },
+    {
+      "bytes": 22764,
+      "path": "research/prime_m6_local_swap_20261222/rows_curve1.csv.gz",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/c4/c443e22f1124cbef8bfc987ee12cfb8c18a209810cfbf58fd5f9a9c670b9b29a",
+      "sha256": "c443e22f1124cbef8bfc987ee12cfb8c18a209810cfbf58fd5f9a9c670b9b29a",
+      "uploaded": false
+    },
+    {
+      "bytes": 23894,
+      "path": "research/prime_m6_local_swap_20261222/rows_curve2.csv.gz",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/47/472f684919406537c8f49b238225c492fb277b85577463bdcb449820b1160dc2",
+      "sha256": "472f684919406537c8f49b238225c492fb277b85577463bdcb449820b1160dc2",
+      "uploaded": false
+    },
+    {
+      "bytes": 26041,
+      "path": "research/prime_m6_local_swap_20261222/rows_curve3.csv.gz",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/70/706f5076e4f08ea594fd127e93191e8c464dedb02bdff35f6817921672b843c9",
+      "sha256": "706f5076e4f08ea594fd127e93191e8c464dedb02bdff35f6817921672b843c9",
+      "uploaded": false
+    },
+    {
+      "bytes": 946,
+      "path": "research/prime_m6_local_swap_20261222/run.log",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/19/19400ab1a228cea8433a78501f3a0c0cac352b2cc793888d3318371f06bd302a",
+      "sha256": "19400ab1a228cea8433a78501f3a0c0cac352b2cc793888d3318371f06bd302a",
+      "uploaded": false
+    },
+    {
+      "bytes": 486,
+      "path": "research/prime_m6_local_swap_20261222/HARDWARE.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/0d/0dc99f9741ec621e3be74be0068e6cc69d436fc9aa9be82c5f70e61b6b529fcc",
+      "sha256": "0dc99f9741ec621e3be74be0068e6cc69d436fc9aa9be82c5f70e61b6b529fcc",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_local_swap_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_local_swap_20261222/hits.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-local-swap-gate",
+  "status": "measured",
+  "summary": "Fixed-start radius-three local six-sum walk has exact Omega(r^(2/3)) N-row cold floor; toy score/control hits 21/19, 3/4, 2/3, 0/0",
+  "validation": null
+}

@@ -203,5 +203,35 @@ int main(void)
             CHECK_EQ_U64(ast.collisions, 0);
         }
     }
+    /* An interval at the very top of the 64-bit range.  The tame kangaroo's
+     * recorded exponent used to be a plain uint64_t that ran past 2^64 while Y
+     * kept the true exponent, so every collision yielded cand = x - 2^64 mod n,
+     * failed verification and was discarded: a solvable instance reported
+     * "not found".  Measured over this sweep, the solve rate was 59/240 before
+     * the fix (0/30 at dp_bits 3..7) and 240/240 after. */
+    {
+        ca_group kg;
+        ca_elem kgen, kh;
+        const uint64_t kp_ = 2000003, kn = 1000001, gw = 361777;
+        const uint64_t hi = UINT64_MAX, lo = UINT64_MAX - 500;
+        CHECK(ca_group_zp_init(&kg, kp_, kn) == CA_OK);
+        const uint64_t kw[4] = {gw, 0, 0, 0};
+        CHECK(ca_group_encode(&kg, &kgen, kw));
+        for (int32_t dpb = 0; dpb <= 7; dpb++) {
+            for (int i = 0; i < 4; i++) {
+                const uint64_t x = hi - (uint64_t)i * 17;
+                ca_elem t;
+                ca_group_mul(&kg, &t, &kgen, x, NULL);
+                kh = t;
+                ca_kangaroo_params kprm;
+                ca_kangaroo_params_default(&kprm);
+                kprm.seed = 5023;
+                kprm.dp_bits = dpb;
+                uint64_t kgot = 0;
+                CHECK(ca_kangaroo_solve(&kg, &kgen, &kh, lo, hi, &kprm, &kgot, NULL) == CA_OK);
+                CHECK_EQ_U64(kgot, x);
+            }
+        }
+    }
     TEST_MAIN_END();
 }

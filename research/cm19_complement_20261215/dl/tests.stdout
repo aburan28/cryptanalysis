@@ -1,0 +1,24 @@
+
+running 1 test
+test eleven::cm19_pair_controls ... {"eval":[272292,35487,26793,3267],"fresh":true,"inverse":1,"method":"Rotated","panel":[33867,4582,3434,584],"setup":[51,0,0,0],"total":[306210,40069,30227,3851]}
+{"eval":[272292,35487,26793,3267],"fresh":true,"inverse":1,"method":"Rotated","panel":[33867,4582,3434,584],"setup":[51,0,0,0],"total":[306210,40069,30227,3851]}
+{"eval":[272292,35487,26793,3267],"fresh":true,"inverse":1,"method":"Rotated","panel":[33867,4582,3434,584],"setup":[51,0,0,0],"total":[306210,40069,30227,3851]}
+{"eval":[425088,56535,41670,6534],"fresh":true,"inverse":1,"method":"PrimaryPair","panel":[33867,4582,3434,584],"setup":[51,0,0,0],"total":[459006,61117,45104,7118]}
+{"eval":[425088,56535,41670,6534],"fresh":true,"inverse":1,"method":"PrimaryPair","panel":[33867,4582,3434,584],"setup":[51,0,0,0],"total":[459006,61117,45104,7118]}
+{"eval":[551769,73281,53688,8349],"fresh":true,"inverse":1,"method":"OtherPair","panel":[33867,4582,3434,584],"setup":[51,0,0,0],"total":[585687,77863,57122,8933]}
+{"eval":[551769,73281,53688,8349],"fresh":true,"inverse":1,"method":"OtherPair","panel":[33867,4582,3434,584],"setup":[51,0,0,0],"total":[585687,77863,57122,8933]}
+{"eval":[821664,110283,83070,13794],"fresh":true,"inverse":1,"method":"Scalar","panel":[33867,4582,3434,584],"setup":[51,0,0,0],"total":[855582,114865,86504,14378]}
+{"eval":[821664,110283,83070,13794],"fresh":true,"inverse":1,"method":"Scalar","panel":[33867,4582,3434,584],"setup":[51,0,0,0],"total":[855582,114865,86504,14378]}
+{"eval":[165684,21639,16251,2178],"fresh":false,"inverse":1,"method":"Rotated","panel":[19169,2590,1940,451],"setup":[51,0,0,0],"total":[184904,24229,18191,2629]}
+{"eval":[165684,21639,16251,2178],"fresh":false,"inverse":1,"method":"Rotated","panel":[19169,2590,1940,451],"setup":[51,0,0,0],"total":[184904,24229,18191,2629]}
+{"eval":[165684,21639,16251,2178],"fresh":false,"inverse":1,"method":"Rotated","panel":[19169,2590,1940,451],"setup":[51,0,0,0],"total":[184904,24229,18191,2629]}
+{"eval":[268316,35765,26250,4356],"fresh":false,"inverse":1,"method":"PrimaryPair","panel":[19169,2590,1940,451],"setup":[51,0,0,0],"total":[287536,38355,28190,4807]}
+{"eval":[268316,35765,26250,4356],"fresh":false,"inverse":1,"method":"PrimaryPair","panel":[19169,2590,1940,451],"setup":[51,0,0,0],"total":[287536,38355,28190,4807]}
+{"eval":[323863,43147,31216,5566],"fresh":false,"inverse":1,"method":"OtherPair","panel":[19169,2590,1940,451],"setup":[51,0,0,0],"total":[343083,45737,33156,6017]}
+{"eval":[323863,43147,31216,5566],"fresh":false,"inverse":1,"method":"OtherPair","panel":[19169,2590,1940,451],"setup":[51,0,0,0],"total":[343083,45737,33156,6017]}
+{"eval":[499988,67331,50550,9196],"fresh":false,"inverse":1,"method":"Scalar","panel":[19169,2590,1940,451],"setup":[51,0,0,0],"total":[519208,69921,52490,9647]}
+{"eval":[499988,67331,50550,9196],"fresh":false,"inverse":1,"method":"Scalar","panel":[19169,2590,1940,451],"setup":[51,0,0,0],"total":[519208,69921,52490,9647]}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 108 filtered out; finished in 0.87s
+

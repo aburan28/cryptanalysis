@@ -1,0 +1,10 @@
+{
+  "measurements_file": "measurements.json",
+  "measurements_sha256": "b82a2380b597f6d3238a3d30168be84e3242839290d89dcbcf5e12f38a4cb6f7",
+  "lean_file": "LhwModularFilterPrice.lean",
+  "lean_sha256": "576f1574d501747ce25776e591fa0c2d0d04b2ce629188b4a03ec859fc81484e",
+  "panel1_cells": 140,
+  "panel2_exact_solves": 4480,
+  "lean_theorems": 53,
+  "falsifier_triggered": false
+}

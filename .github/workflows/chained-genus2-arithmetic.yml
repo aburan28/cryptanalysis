@@ -1,16 +1,23 @@
 name: Actual inert genus-two Cantor and chained input certificate
 on:
+  workflow_dispatch:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - research/chained_genus2_arithmetic_20261124/**
-      - .github/workflows/chained-genus2-arithmetic.yml
 permissions:
   contents: read
+# A newer push to the same pull request cancels this workflow's run for the
+# older commit. Every other event (push, schedule, dispatch) gets a group of
+# its own and is never cancelled, so a run that records results is never lost.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   actual-inert-genus2-cantor-cover-bsgs:
     if: ${{ !github.event.pull_request.draft }}
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -66,16 +73,18 @@ jobs:
             /research/chained_genus2_arithmetic_20261124/run_ci_B.sh
             /research/chained_genus2_arithmetic_20261124/run_first_A.sh
       - name: Install exact native Rust toolchain with official rustup
-        shell: bash
-        run: rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.99.1
+          components: rustfmt,clippy
       - name: Verify frozen input bytes and complete bounded arithmetic regression
         shell: bash
         run: bash research/chained_genus2_arithmetic_20261124/run_ci_B.sh "$RUNNER_TEMP/chained-genus2-ci"
       - name: Retain complete new CI originals and full class and Cayley tables
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: actual-genus2-${{ github.sha }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/chained-genus2-ci
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 7

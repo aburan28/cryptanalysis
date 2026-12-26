@@ -1,0 +1,15 @@
+{
+  "experiment_id": "J1728-AUT4-BESTOF2-20261222",
+  "total_solves": 4800,
+  "total_verified": 4800,
+  "verdict": "FAIL",
+  "max_mean_restarts_ppm": 40000,
+  "aut4_vs_plain_steps_ppm": 556586,
+  "aut4_vs_plain_wall_ppm": 939027,
+  "bestof2_vs_aut4_steps_ppm": 877668,
+  "bestof2_vs_aut4_ops30_ppm": 1058727,
+  "bestof2_vs_aut4_wall_ppm": 1019965,
+  "bestof3_vs_aut4_steps_ppm": 770929,
+  "bestof3_vs_aut4_ops30_ppm": 1386957,
+  "bestof3_vs_aut4_wall_ppm": 1056639
+}

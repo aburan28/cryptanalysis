@@ -2,6 +2,7 @@
 
 use hashed_ecdl_tensor::arithmetic::{OsRandom, RandomSource, Seeded};
 use hashed_ecdl_tensor::contraction::Counter;
+use hashed_ecdl_tensor::coordinate::{self, CoordinateReport};
 use hashed_ecdl_tensor::curve::{Curve, Point};
 use hashed_ecdl_tensor::primality::PrimeCertificate;
 use hashed_ecdl_tensor::reduction::{self, Certificate, Config};
@@ -34,6 +35,7 @@ struct Problem {
     bits: Option<usize>,
     // Only for reproducible public fixtures. Omit to use operating-system RNG.
     fixture_seed: Option<u64>,
+    target_limit: Option<usize>,
     prime_certificates: Option<Vec<PrimeCertificate>>,
 }
 json_record!(
@@ -57,6 +59,7 @@ json_record!(
         vector,
         bits,
         fixture_seed,
+        target_limit,
         prime_certificates
     }
 );
@@ -75,6 +78,23 @@ json_record!(
         problem,
         certificate,
         diagnostics
+    },
+    optional {}
+);
+
+struct CoordinateReceipt {
+    schema: String,
+    problem: Problem,
+    curve_setup_steps: u64,
+    report: CoordinateReport,
+}
+json_record!(
+    CoordinateReceipt,
+    required {
+        schema,
+        problem,
+        curve_setup_steps,
+        report
     },
     optional {}
 );
@@ -200,9 +220,95 @@ fn solve_command(
     }
 }
 
+fn verify_coordinate_receipt(
+    receipt: &CoordinateReceipt,
+) -> Result<usize, Box<dyn std::error::Error>> {
+    if receipt.schema != "hashed-ecdl-coordinate-receipt/v1"
+        || receipt.report.schema != "hashed-ecdl-coordinate-control/v1"
+    {
+        return Err("unsupported coordinate receipt schema".into());
+    }
+    let (curve, _, _, setup_meter) = prepare(&receipt.problem)?;
+    let report = &receipt.report;
+    let expected = report.expected_targets;
+    if expected == 0
+        || report.rows.len() != expected
+        || report.target_limit < expected
+        || report.subgroup_order != curve.order().to_string()
+        || curve.order() != &(BigUint::from(expected) + BigUint::from(1u8))
+    {
+        return Err("incomplete or inconsistent coordinate report".into());
+    }
+    for (index, row) in report.rows.iter().enumerate() {
+        let scalar = BigUint::from(index + 1);
+        if row.target_index != index
+            || integer(&row.expected_scalar)? != scalar
+            || row.recovered_scalar.as_deref() != Some(row.expected_scalar.as_str())
+        {
+            return Err("coordinate report target sequence".into());
+        }
+        let certificate = row
+            .certificate
+            .as_ref()
+            .ok_or("coordinate report is missing a certificate")?;
+        if certificate.scalar != scalar {
+            return Err("coordinate certificate scalar mismatch".into());
+        }
+        let mut generation_meter = Meter::new(Limits::default());
+        if curve.mul(curve.generator(), &scalar, &mut generation_meter)? != row.target {
+            return Err("coordinate report target mismatch".into());
+        }
+        let mut meter = Meter::new(setup_meter.limits.clone());
+        reduction::verify_with_rng(
+            &curve,
+            &row.target,
+            certificate,
+            &mut Seeded(report.replay_seed),
+            &mut meter,
+        )?;
+    }
+    Ok(expected)
+}
+
 fn run() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<_> = std::env::args().collect();
     match args.get(1).map(String::as_str) {
+        Some("coordinate-control") if args.len() == 4 => {
+            let mut problem: Problem = serde_json::from_slice(&read(&args[2])?)?;
+            let seed = problem.fixture_seed.ok_or_else(|| {
+                Error::Invalid("coordinate control requires a frozen fixture_seed".into())
+            })?;
+            let (curve, _, config, setup_meter) = prepare(&problem)?;
+            let target_limit = problem.target_limit.unwrap_or(1024);
+            let report = coordinate::evaluate_coordinate_control(
+                &curve,
+                &config,
+                &setup_meter.limits,
+                seed,
+                target_limit,
+            )?;
+            problem.target = None;
+            let receipt = CoordinateReceipt {
+                schema: "hashed-ecdl-coordinate-receipt/v1".into(),
+                problem,
+                curve_setup_steps: setup_meter.used,
+                report,
+            };
+            let file = std::fs::OpenOptions::new()
+                .write(true)
+                .create_new(true)
+                .open(Path::new(&args[3]))?;
+            serde_json::to_writer_pretty(file, &receipt)?;
+            println!(
+                "coordinate report: {}/{} verified; receipt {}",
+                receipt.report.verified_recoveries, receipt.report.expected_targets, args[3]
+            );
+        }
+        Some("verify-coordinate") if args.len() == 3 => {
+            let receipt: CoordinateReceipt = serde_json::from_slice(&read(&args[2])?)?;
+            let verified = verify_coordinate_receipt(&receipt)?;
+            println!("coordinate certificate report verified: {verified} targets");
+        }
         Some("validate") if args.len() == 3 => {
             let problem: Problem = serde_json::from_slice(&read(&args[2])?)?;
             let (curve, target, config, mut meter) = prepare(&problem)?;
@@ -304,7 +410,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             reduction::verify(&curve, &target, &receipt.certificate, &mut meter)?;
             println!("certificate verified: scalar {}", receipt.certificate.scalar);
         }
-        _ => return Err("usage: hashed-ecdl validate PROBLEM.json | hashed-ecdl solve|solve-selectors|solve-hashed|solve-hashed-joint|solve-width PROBLEM.json NEW_RECEIPT.json | hashed-ecdl solve-hashed-optimized PROBLEM.json OPTIONS.json NEW_RECEIPT.json | hashed-ecdl verify RECEIPT.json".into()),
+        _ => return Err("usage: hashed-ecdl validate PROBLEM.json | hashed-ecdl coordinate-control PROBLEM.json NEW_REPORT.json | hashed-ecdl verify-coordinate REPORT.json | hashed-ecdl solve|solve-selectors|solve-hashed|solve-hashed-joint|solve-width PROBLEM.json NEW_RECEIPT.json | hashed-ecdl solve-hashed-optimized PROBLEM.json OPTIONS.json NEW_RECEIPT.json | hashed-ecdl verify RECEIPT.json".into()),
     }
     Ok(())
 }
@@ -346,6 +452,7 @@ mod tests {
             "vector",
             "bits",
             "fixture_seed",
+            "target_limit",
         ] {
             problem.as_object_mut().unwrap().remove(field);
         }

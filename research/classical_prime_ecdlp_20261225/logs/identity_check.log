@@ -1,0 +1,7 @@
+PASS division_polynomial_recurrences_n5_to_18_symbolic :: [[5, True], [6, True], [7, True], [8, True], [9, True], [10, True], [11, True], [12, True], [13, True], [14, True], [15, True], [16, True], [17, True], [18, True]]
+PASS division_polynomial_degree_formula_and_sage_equality_d1_to_12 :: [{'d': 1, 'same_as_sage': True, 'deg_got': 0, 'deg_expected': 0}, {'d': 2, 'same_as_sage': True, 'deg_got': 0, 'deg_expected': 0}, {'d': 3, 'same_as_sage': True, 'deg_got': 4, 'deg_expected': 4}, {'d': 4, 'same_as_sage': True, 'deg_got': 6,
+PASS kummer_x_dP_equals_x_minus_psi_dm1_psi_dp1_over_psi_d2 :: [{'d': 2, 'x_dP': 673, 'kummer_rhs': 673, 'pass': True}, {'d': 3, 'x_dP': 120, 'kummer_rhs': 120, 'pass': True}, {'d': 4, 'x_dP': 463, 'kummer_rhs': 463, 'pass': True}, {'d': 5, 'x_dP': 591, 'kummer_rhs': 591, 'pass': True}, {'d': 6, 'x_dP'
+PASS ward_elliptic_net_recurrence_m1_to_8 :: {'pairs_checked': 36, 'all_pass': True}
+PASS frozen_curves_cardinality_ord_and_frobenius :: [{'bits': 16, 'p_prime': True, 'r_prime': True, 'cardinality_equals_r': True, 'rG_is_O': True, 'ord_r_p': 65172, 'ord_r_p_ok': True, 'ord_ge_2_to_bits_half_plus_3': True, 'frobenius_identity': True, 'targets_on_curve': True, 'pass': True}, 
+PASS padic_lift_relation_and_arbitrary_lift_absorption :: {'toy_p': 101, 'toy_r': 107, 'd': 37, 'r_mod_p': 6, 'u_mod_p': 32, 'w_mod_p': 8, 'v_mod_p': 6, 'w_eq_d_u_plus_r_v_mod_p': True, 'alternative_lift_shifts_w_by_r_vD_mod_p': True, 'anomalous_r_equals_p_excluded': {'p': 101, 'curve_a_b': [1, 32
+ALL_PASS True wrote proof/identity_check.json

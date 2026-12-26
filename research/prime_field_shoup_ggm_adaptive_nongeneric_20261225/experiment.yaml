@@ -1,0 +1,207 @@
+schema: crypto.experiment/v1
+id: EXP-PSGN-001
+version: 1
+title: Shoup (1997) GGM lower bound vs non-generic coordinate-steered adaptive strategies on prime-order E(F_p)
+status: draft
+owner: antigravity-wave72b
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - shoup-ggm
+  - generic-group-model
+  - non-generic-adaptive
+  - cheon-dlog
+  - index-calculus-control
+  - lean4
+links:
+  protocol: research/prime_field_shoup_ggm_adaptive_nongeneric_20261225/PROTOCOL.md
+  results: research/prime_field_shoup_ggm_adaptive_nongeneric_20261225/REPORT.md
+question:
+  summary: >-
+    Test rigorously whether real prime-order E(F_p) finite-field coordinates violate
+    Shoup's q(q-1)/(2N) generic-group collision law under six non-generic coordinate-steered
+    adaptive strategies, contrasted against an exact bijective Shoup opaque-handle oracle
+    and structure-preserving non-generic positive controls ((F_p,+), F_p^*, and Cheon d-DLP)
+    [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does our zero-dep bijective Shoup opaque-handle oracle obey Pr[win]<=q(q-1)/(2N)
+        and match 1-exp(-q(q-1)/(2N)) across 30,000 trials (14..24b), while additive (F_p,+),
+        F_p^* safe-prime index calculus, and Cheon d-power auxiliary-input controls shatter
+        Shoup's bound and real E(F_p) matches Shoup handles under W=16 rho and BSGS
+        [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 12 cold prime-order E(F_p) curves (14..20b, 240 targets/strategy), do 0/6
+        non-generic coordinate-steered adaptive strategies beat W=16 <-1>-quotient Pollard rho,
+        with every non-generic strategy inflating T_coll/sqrt(N) strictly above 1.0x
+        [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 4,000 cold prime-order E(F_p) targets (1,000/bit for 12..18b), does every
+        pure generic and non-generic coordinate-steered strategy obey Pr[win<=q]<=q(q-1)/(2N)
+        within binomial noise (max Z_excess < 2.0) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can Shoup's exact adaptive q(q-1)/(2N) lower bound, unique linear collision roots,
+        Omega(sqrt(N)) threshold, multi-candidate greedy steering inflation, and additive /
+        degree-d Cheon escapes be proved constructively in zero-dep core Lean 4 v4.34.1
+        with >= 65 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Control 1A Shoup opaque oracle verifies 100% collision recoveries across 30,000
+        trials (14..24b) with max Z_excess < 2.0 and tight match to 1-exp(-q(q-1)/(2N))
+        [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: >-
+        Control 1B confirms additive (F_p,+) q=1 recovery (600/600, >10^6x shatter),
+        F_p^* safe-prime IC (50/50), Cheon d-DLP (50/50, query slope ~0.33, >50x shatter
+        at 24b), and real-vs-Shoup parity in [0.95, 1.05] with max |Z| < 2.0 [pcc:unverified].
+      confidence: 0.97
+    - id: P3
+      about: [Q2]
+      text: >-
+        In Panel 2 (1,920 verified solves across 14..20b), 0/6 non-generic coordinate-steered
+        strategies beat W=16 <-1>-quotient Pollard rho and all 6 inflate T_coll/sqrt(N) > 1.0x
+        with OLS query slopes in [0.45, 0.56] [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q3]
+      text: >-
+        In Panel 3 (4,000 targets across 12..18b, 112 strategy-bit-budget cells), every
+        strategy obeys Pr[win<=q]<=q(q-1)/(2N) with max Z_excess < 2.0 and 100% verified
+        nontrivial linear-collision recoveries [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q4]
+      text: >-
+        lean/ShoupGgmAdaptiveNonGeneric.lean builds cleanly under leanprover/lean4:v4.34.1
+        in < 15 s with >= 65 constructive theorems, 0 sorry, and standard axioms only
+        [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-shoup-ggm-adaptive-nongeneric-20261225
+paths:
+  root: research/prime_field_shoup_ggm_adaptive_nongeneric_20261225
+  out: research/prime_field_shoup_ggm_adaptive_nongeneric_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust Shoup GGM & non-generic adaptive audit crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_shoup_ggm_adaptive_nongeneric_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_shoup_ggm_adaptive_nongeneric_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_shoup_ggm_adaptive_nongeneric_20261225/native/target/release/prime_shoup_ggm_audit
+      - --seeds
+      - research/prime_field_shoup_ggm_adaptive_nongeneric_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-shoup-ggm-adaptive-nongeneric/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-shoup-ggm-adaptive-nongeneric/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        Control 1A obeys Shoup's ceiling with max Z_excess < 2.0 across 30,000 trials;
+        Control 1B verifies 600/600 additive q=1 (>10^6x shatter), 50/50 F_p^* IC,
+        50/50 Cheon d-DLP (query slope in [0.28, 0.39], >50x shatter at 24b), and
+        real-vs-Shoup parity in [0.95, 1.05] (max |Z| < 2.0) [pcc:unverified].
+      verdict: >-
+        Positive controls and oracle calibration confirmed: structure-preserving non-generic
+        representations shatter Shoup's bound while real E(F_p) matches opaque handles under
+        generic algorithms [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        All 1,920 Panel 2 solves verify [k_rec]G==Q, 0/6 non-generic coordinate-steered
+        strategies beat W=16 <-1>-quotient Pollard rho, and all 6 inflate mean T_coll/sqrt(N)
+        strictly above 1.0x [pcc:unverified].
+      verdict: >-
+        Negative non-generic steering result confirmed: concrete x(P) steering cannot beat
+        generic Pollard rho and strictly degrades collision efficiency [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Across all 4,000 Panel 3 targets (112 strategy-bit-budget cells), every strategy
+        obeys Pr[win<=q]<=q(q-1)/(2N) with max Z_excess < 2.0 and 100% verified linear-collision
+        recoveries [pcc:unverified].
+      verdict: >-
+        Cold prime-order E(F_p) coordinates achieve 100% empirical Shoup-GGM collision security
+        across all tested adaptive non-generic strategies [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 65 theorems, 0 sorry, and standard
+        axioms only [pcc:unverified].
+      verdict: >-
+        Constructive Shoup (1997) adaptive lower bound, greedy steering penalty, and
+        structure-preserving escapes certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Feistel PRP bijection check fails or any collision recovery fails [k_rec]G==Q.
+    - Any additive, F_p^* IC, or Cheon d-DLP positive control fails exact verification.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_shoup_ggm_adaptive_nongeneric_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_shoup_ggm_adaptive_nongeneric_20261225/REPORT.md
+    - research/prime_field_shoup_ggm_adaptive_nongeneric_20261225/REPORT.svg
+    - research/prime_field_shoup_ggm_adaptive_nongeneric_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-shoup-ggm-adaptive-nongeneric
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

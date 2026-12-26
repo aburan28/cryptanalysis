@@ -1,0 +1,66 @@
+{
+  "study_id": "PRIME-TEICHMULLER-MAHLER-HENSEL-S3-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T20:55:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612256303,
+  "streams": {
+    "panel1a_formal_group": 202612256311,
+    "panel1b_anomalous_smart": 202612256312,
+    "panel2_curve_gen": 202612256321,
+    "panel2a_homomorphism": 202612256322,
+    "panel2b_mahler_audit": 202612256323,
+    "panel2b_null_perm": 202612256324,
+    "panel2c_x1_stats": 202612256325,
+    "panel2c_m2_yield": 202612256326,
+    "panel3_curve_gen": 202612256331,
+    "panel3a_hensel_s3": 202612256332,
+    "panel3b_cold_ecdlp": 202612256333,
+    "panel3b_rho_walks": 202612256334
+  },
+  "panel1a_prime_bits": [
+    10, 10, 11, 11, 12, 12, 13, 13,
+    14, 14, 15, 15, 16, 16, 16, 16
+  ],
+  "panel1a_params": {
+    "k_precision": 4,
+    "mahler_max_order": 8,
+    "heldout_scalars_per_prime": 64
+  },
+  "panel1b_anomalous_bits": [
+    12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 18
+  ],
+  "panel1b_params": {
+    "k_precision": 2,
+    "mahler_test_points": 16,
+    "targets_per_curve": 4
+  },
+  "panel2_j0_bits": [10, 11, 12, 13, 14, 15, 16, 16],
+  "panel2_j1728_bits": [11, 11, 12, 13, 14, 15, 16, 16],
+  "panel2_generic_bits": [10, 11, 12, 13, 14, 15, 16, 16],
+  "panel2_params": {
+    "k_values": [2, 3, 4],
+    "hom_pairs_per_curve_k": 200,
+    "mahler_k": 3,
+    "mahler_trajectories_per_curve": 32,
+    "mahler_max_order": 16,
+    "mahler_heldout_per_curve": 64,
+    "x1_points_max_per_curve": 1024,
+    "fwht_window": 512,
+    "mi_bins": 8,
+    "perm_null_reps": 200,
+    "m2_yield_targets_per_curve": 500
+  },
+  "panel3_curve_bits": [
+    12, 12, 13, 13, 14, 14, 15, 15,
+    16, 16, 17, 17, 17, 18, 18, 18
+  ],
+  "panel3_params": {
+    "k_values": [2, 3, 4],
+    "genuine_triples_per_curve": 1500,
+    "random_triples_per_curve": 1500,
+    "arbitrary_lift_contrast_per_curve": 250,
+    "cold_targets_per_curve": 4,
+    "rho_walk_width": 16
+  }
+}

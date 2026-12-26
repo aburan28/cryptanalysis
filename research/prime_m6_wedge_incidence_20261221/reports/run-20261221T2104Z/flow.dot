@@ -1,0 +1,16 @@
+digraph wedge {
+  rankdir=LR;
+  graph [fontname="Helvetica", bgcolor="white"];
+  node [shape=box, style="rounded,filled", fillcolor="#eef4fb", fontname="Helvetica"];
+  bases [label="6 disjoint lists\nN points each"];
+  targets [label="64 coordinate-only\ntargets Q"];
+  left [label="N³ left triples\n35 3-minors each"];
+  right [label="N³ right triples\n35 3-minors each"];
+  dot [label="35-term wedge dot\nper six-tuple and Q"];
+  mitm [label="Direct 3+3\nfull-point hash"];
+  verify [label="Independent Sage\nexact relation replay"];
+  bases -> left; bases -> right; bases -> mitm;
+  targets -> dot; targets -> mitm;
+  left -> dot; right -> dot;
+  dot -> verify; mitm -> verify;
+}

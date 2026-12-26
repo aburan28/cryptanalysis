@@ -1,0 +1,94 @@
+{
+  "experiment_id": "PRIME-O2-BUCKET-VARIANCE-KTREE-20261223",
+  "policy": "isogeny-labs/experiment-seeds/v1",
+  "atlas_leads": [
+    "LEAD-EXO-four-list-ktree-join"
+  ],
+  "hypotheses": [
+    "H-ECDLP-2ade73",
+    "IDEA-20260904-f7d47d"
+  ],
+  "master_seed_hex": "0x02B0C4E720261223",
+  "prng": "SplitMix64 (exact 64-bit wrapping Weyl+avalanche stream, deterministic domain-keyed)",
+  "ntt_prime_u64": "4179340454199820289",
+  "ntt_primitive_root": 3,
+  "stage0_calibration_fixture": {
+    "p": 65539,
+    "a": 0,
+    "b": 11,
+    "n": 65287,
+    "gx": 2,
+    "gy": 29831,
+    "m": 40,
+    "windows": {
+      "interval_x_m_delta": [1.001, 1.004],
+      "interval_x_g": [1.082, 1.086],
+      "residue_x_m_delta": [1.001, 1.004],
+      "residue_x_g": [1.082, 1.086],
+      "sha256_str_x_g": [1.080, 1.084],
+      "planted_dlog_g": [20.00, 20.03]
+    }
+  },
+  "direct_enumeration_anchor_12b": {
+    "bits": 12,
+    "p": 4093,
+    "a": 1,
+    "b": 22,
+    "n": 4049,
+    "gx": 4,
+    "gy": 1121
+  },
+  "fixed_m_grid": [16, 32, 40, 64],
+  "quad_char_m_grid": [16, 32],
+  "jackknife_sampled_pairs_16_to_20b": 2000000,
+  "jackknife_blocks": 20,
+  "scaling_ladder_13_to_20b": [
+    {"bits": 13, "rep": 0, "p":    8191, "a": 1, "b":  5, "n":    8053, "gx": 0, "gy":    789},
+    {"bits": 13, "rep": 1, "p":    8191, "a": 1, "b": 25, "n":    8117, "gx": 0, "gy":      5},
+    {"bits": 13, "rep": 2, "p":    8191, "a": 1, "b": 28, "n":    8317, "gx": 2, "gy":   1857},
+    {"bits": 14, "rep": 0, "p":   16381, "a": 1, "b": 61, "n":   16361, "gx": 1, "gy":   3303},
+    {"bits": 14, "rep": 1, "p":   16381, "a": 1, "b": 64, "n":   16631, "gx": 0, "gy":      8},
+    {"bits": 14, "rep": 2, "p":   16411, "a": 1, "b": 36, "n":   16657, "gx": 0, "gy":      6},
+    {"bits": 15, "rep": 0, "p":   32749, "a": 1, "b": 23, "n":   32653, "gx": 1, "gy":      5},
+    {"bits": 15, "rep": 1, "p":   32749, "a": 1, "b": 36, "n":   33049, "gx": 0, "gy":      6},
+    {"bits": 15, "rep": 2, "p":   32749, "a": 1, "b": 42, "n":   32783, "gx": 0, "gy":   8024},
+    {"bits": 16, "rep": 0, "p":   65521, "a": 1, "b": 35, "n":   65761, "gx": 0, "gy":  22627},
+    {"bits": 16, "rep": 1, "p":   65521, "a": 1, "b": 60, "n":   65699, "gx": 0, "gy":    512},
+    {"bits": 16, "rep": 2, "p":   65539, "a": 1, "b":  4, "n":   65423, "gx": 0, "gy":      2},
+    {"bits": 17, "rep": 0, "p":  131071, "a": 1, "b": 25, "n":  131101, "gx": 0, "gy":      5},
+    {"bits": 17, "rep": 1, "p":  131071, "a": 1, "b": 35, "n":  130829, "gx": 0, "gy":  44072},
+    {"bits": 17, "rep": 2, "p":  131071, "a": 1, "b": 56, "n":  131059, "gx": 0, "gy":  20040},
+    {"bits": 18, "rep": 0, "p":  262139, "a": 1, "b": 52, "n":  261439, "gx": 3, "gy":  12728},
+    {"bits": 18, "rep": 1, "p":  262139, "a": 1, "b": 56, "n":  262399, "gx": 1, "gy":  97485},
+    {"bits": 18, "rep": 2, "p":  262139, "a": 1, "b": 70, "n":  261973, "gx": 2, "gy":   2048},
+    {"bits": 19, "rep": 0, "p":  524287, "a": 1, "b":  9, "n":  524369, "gx": 0, "gy":      3},
+    {"bits": 19, "rep": 1, "p":  524287, "a": 1, "b": 25, "n":  525209, "gx": 0, "gy":      5},
+    {"bits": 19, "rep": 2, "p":  524287, "a": 1, "b": 48, "n":  525257, "gx": 1, "gy":   5120},
+    {"bits": 20, "rep": 0, "p": 1048573, "a": 1, "b": 14, "n": 1048193, "gx": 1, "gy":      4},
+    {"bits": 20, "rep": 1, "p": 1048573, "a": 1, "b": 32, "n": 1047043, "gx": 3, "gy": 498887},
+    {"bits": 20, "rep": 2, "p": 1048573, "a": 1, "b": 71, "n": 1048387, "gx": 0, "gy": 102123}
+  ],
+  "ktree_solver_benchmark": {
+    "bits": [14, 16, 18, 20],
+    "instances_per_stream": 24,
+    "streams": ["A", "A_prime"],
+    "total_instances_per_prime": 48,
+    "canonical_l_coeff_cbrt_n": 2.0,
+    "diagnostic_5_12_instances_per_prime": 16,
+    "diagnostic_5_12_l_coeff": 0.75,
+    "left_refresh_period_rotations": 128,
+    "max_rotations_cap": 32768,
+    "rho_batch_width_w": 16,
+    "rho_max_batches_factor_sqrt_n": 64
+  },
+  "domains": {
+    "marginal_point_shuffle": "0x111102B020261223",
+    "inversion_orbit_shuffle": "0x222202B020261223",
+    "jackknife_pair_sampler": "0x333302B020261223",
+    "ktree_targets_stream_a": "0x444402B020261223",
+    "ktree_targets_stream_a_prime": "0x555502B020261223",
+    "ktree_leaf_offsets": "0x666602B020261223",
+    "pollard_rho_walks": "0x777702B020261223"
+  },
+  "falsifier": "SMALL-W-CONFIRMED-KTREE-BARRIER-CLOSED if all covered coordinate/character arms (interval_x, residue_x, quad_char_signed_y) have gamma_MW < -0.15 (a_eff < 0.05 < 0.50, 95% CI strictly below 0.50) at M = round(p^{1/3}) while Stage-0 hits H-ECDLP-2ade73 windows and positive controls fire (>100x V_unif on planted_dlog_interval_posctrl, >50x W on planted_selective_b0_posctrl), AND wagner_4tree_interval_x loses to W=16 cyclefree_pollard_rho across 14b..20b (>50x slower in ops30 at 20b) while wagner_4tree_planted_dlog achieves sub-rho ops30 slope < 0.42 and beats W=16 cyclefree_pollard_rho at 20b; FALSIFIER-LARGE-W-OR-SUBRHO-COORDINATE-FILTER otherwise."
+}

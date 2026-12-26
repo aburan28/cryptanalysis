@@ -1,0 +1,5 @@
+name = "query_lattice_oracle_bounds"
+defaultTargets = ["QueryLatticeOracleBounds"]
+
+[[lean_lib]]
+name = "QueryLatticeOracleBounds"

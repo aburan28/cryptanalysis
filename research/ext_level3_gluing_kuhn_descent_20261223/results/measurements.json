@@ -1,0 +1,924 @@
+{
+  "experiment_id": "EXT-LEVEL3-GLUING-KUHN-DESCENT-20261223",
+  "atlas_leads": ["LEAD-TRF-trace-level-gluing-and-kuhn-covers", "LEAD-TRF-cover-catalog-jacobian-transfer"],
+  "transfers_to_prime_field_fp": false,
+  "elapsed_s": 12.535842,
+  "falsifier_triggered": false,
+  "verdict": "MECHANISM-CONFIRMED-KUHN-TRANSFER-AND-CRR-CONSERVATION",
+  "summary_metrics": {
+    "gl2_f3_invertible_total": 48,
+    "gl2_f3_trace_zero_total": 18,
+    "gl2_f3_trace_zero_with_anti_isometry": 18,
+    "gl2_f3_trace_nonzero_with_anti_isometry": 0,
+    "part_a_curves_certified": 48,
+    "part_a_divisor_hom_pairs_tested": 3840,
+    "part_a_divisor_hom_pairs_passed": 3840,
+    "part_a_prym_hom_pairs_passed": 3840,
+    "part_a_irreducible_deg2_divisors_tested": 2058,
+    "part_a_deg3_roundtrip_points_tested": 2400,
+    "part_a_deg3_roundtrip_points_passed": 2400,
+    "part_a_kani_rosen_orthogonality_passed": 2400,
+    "part_a_jac_order_annihilation_tested": 768,
+    "part_a_jac_order_annihilation_passed": 768,
+    "part_b_ordinary_curves_scanned": 4096,
+    "part_b_stratum_s1_non_ciani_trace3": 1111,
+    "part_b_stratum_s2_non_ciani_notrace3": 2635,
+    "part_b_stratum_s3_ciani_square": 350,
+    "part_b_non_ciani_complement_fraction": 0.914551,
+    "part_b_kuhn_universal_applicability": 4096,
+    "part_c_total_e2e_solves": 294,
+    "part_c_verified_e2e_solves": 294,
+    "planted_controls_passed": 12,
+    "max_two_bul_over_sqrt_r_kuhn_mitm": 0.429803,
+    "max_bul_over_sqrt_r_all": 0.427873,
+    "fp_kuhn_ols_slope_14_18b": 1.260978,
+    "fp_18b_kuhn_over_rho_geomean": 3551.632528,
+    "fp_18b_kuhn_over_m5_mitm_geomean": 3068.586505,
+    "fq2_kuhn_ols_slope_q43_307": 1.085062,
+    "fq2_conj22_ols_slope_q43_307": 0.289872,
+    "fq2_kuhn_over_s3_mitm_geomean": 404.962264,
+    "fq2_kuhn_over_rho_geomean": 262.269640,
+    "fq2_s3_kuhn_over_conj22_geomean": 308.597043,
+    "fq3_kuhn_ols_slope_q17_31": 0.736380,
+    "fq3_ciani222_ols_slope_q17_79": 0.561273,
+    "fq3_kuhn_over_s3_mitm_geomean_q17_31": 511.035443,
+    "fq3_kuhn_over_rho_geomean_q17_31": 235.533729,
+    "fq3_s3_kuhn_over_ciani222_geomean_q17_31": 242.351887,
+    "fq3_ciani222_over_s3_mitm_geomean_q43_79": 4.500829
+  },
+  "weil_newton_girard_calibrations": [
+    {"label": "Fp_1009_b7", "card_k": 1009, "order_e": 955, "order_pry": 1024, "product_e_pry": 977920, "weil_newton_girard_jac": 977920, "exact_match": true},
+    {"label": "Fq2_q43", "card_k": 1849, "order_e": 1881, "order_pry": 1824, "product_e_pry": 3430944, "weil_newton_girard_jac": 3430944, "exact_match": true},
+    {"label": "Fq3_q17", "card_k": 4913, "order_e": 4884, "order_pry": 4908, "product_e_pry": 23970672, "weil_newton_girard_jac": 23970672, "exact_match": true}
+  ],
+  "part_b_census": [
+    {"field_family": "Fp", "level": "Fp_14b_p16381", "base_prime": 16381, "ext_deg": 1, "card_k": 16381, "scanned": 256, "s1_non_ciani_trace3": 65, "s2_non_ciani_notrace3": 171, "s3_ciani_square": 20, "kuhn_applicable": 256},
+    {"field_family": "Fp", "level": "Fp_16b_p65521", "base_prime": 65521, "ext_deg": 1, "card_k": 65521, "scanned": 256, "s1_non_ciani_trace3": 57, "s2_non_ciani_notrace3": 186, "s3_ciani_square": 13, "kuhn_applicable": 256},
+    {"field_family": "Fp", "level": "Fp_18b_p262111", "base_prime": 262111, "ext_deg": 1, "card_k": 262111, "scanned": 256, "s1_non_ciani_trace3": 47, "s2_non_ciani_notrace3": 179, "s3_ciani_square": 30, "kuhn_applicable": 256},
+    {"field_family": "Fp", "level": "Fp_20b_p1048573", "base_prime": 1048573, "ext_deg": 1, "card_k": 1048573, "scanned": 256, "s1_non_ciani_trace3": 75, "s2_non_ciani_notrace3": 163, "s3_ciani_square": 18, "kuhn_applicable": 256},
+    {"field_family": "Fq2", "level": "Fq2_q43", "base_prime": 43, "ext_deg": 2, "card_k": 1849, "scanned": 256, "s1_non_ciani_trace3": 72, "s2_non_ciani_notrace3": 175, "s3_ciani_square": 9, "kuhn_applicable": 256},
+    {"field_family": "Fq2", "level": "Fq2_q67", "base_prime": 67, "ext_deg": 2, "card_k": 4489, "scanned": 256, "s1_non_ciani_trace3": 66, "s2_non_ciani_notrace3": 178, "s3_ciani_square": 12, "kuhn_applicable": 256},
+    {"field_family": "Fq2", "level": "Fq2_q103", "base_prime": 103, "ext_deg": 2, "card_k": 10609, "scanned": 256, "s1_non_ciani_trace3": 71, "s2_non_ciani_notrace3": 165, "s3_ciani_square": 20, "kuhn_applicable": 256},
+    {"field_family": "Fq2", "level": "Fq2_q151", "base_prime": 151, "ext_deg": 2, "card_k": 22801, "scanned": 256, "s1_non_ciani_trace3": 62, "s2_non_ciani_notrace3": 177, "s3_ciani_square": 17, "kuhn_applicable": 256},
+    {"field_family": "Fq2", "level": "Fq2_q211", "base_prime": 211, "ext_deg": 2, "card_k": 44521, "scanned": 256, "s1_non_ciani_trace3": 54, "s2_non_ciani_notrace3": 185, "s3_ciani_square": 17, "kuhn_applicable": 256},
+    {"field_family": "Fq2", "level": "Fq2_q307", "base_prime": 307, "ext_deg": 2, "card_k": 94249, "scanned": 256, "s1_non_ciani_trace3": 53, "s2_non_ciani_notrace3": 185, "s3_ciani_square": 18, "kuhn_applicable": 256},
+    {"field_family": "Fq3", "level": "Fq3_q17", "base_prime": 17, "ext_deg": 3, "card_k": 4913, "scanned": 256, "s1_non_ciani_trace3": 118, "s2_non_ciani_notrace3": 119, "s3_ciani_square": 19, "kuhn_applicable": 256},
+    {"field_family": "Fq3", "level": "Fq3_q23", "base_prime": 23, "ext_deg": 3, "card_k": 12167, "scanned": 256, "s1_non_ciani_trace3": 113, "s2_non_ciani_notrace3": 111, "s3_ciani_square": 32, "kuhn_applicable": 256},
+    {"field_family": "Fq3", "level": "Fq3_q31", "base_prime": 31, "ext_deg": 3, "card_k": 29791, "scanned": 256, "s1_non_ciani_trace3": 49, "s2_non_ciani_notrace3": 178, "s3_ciani_square": 29, "kuhn_applicable": 256},
+    {"field_family": "Fq3", "level": "Fq3_q43", "base_prime": 43, "ext_deg": 3, "card_k": 79507, "scanned": 256, "s1_non_ciani_trace3": 60, "s2_non_ciani_notrace3": 156, "s3_ciani_square": 40, "kuhn_applicable": 256},
+    {"field_family": "Fq3", "level": "Fq3_q59", "base_prime": 59, "ext_deg": 3, "card_k": 205379, "scanned": 256, "s1_non_ciani_trace3": 105, "s2_non_ciani_notrace3": 130, "s3_ciani_square": 21, "kuhn_applicable": 256},
+    {"field_family": "Fq3", "level": "Fq3_q79", "base_prime": 79, "ext_deg": 3, "card_k": 493039, "scanned": 256, "s1_non_ciani_trace3": 44, "s2_non_ciani_notrace3": 177, "s3_ciani_square": 35, "kuhn_applicable": 256}
+  ],
+  "part_a_certificates": [
+    {"level": "Fp_14b_p16381", "stratum": "S1", "card_k": 16381, "order_e": 16622, "order_pry": 16352, "order_c": 16592, "r": 8311, "cofactor": 2, "trace_e": -240, "trace_pry": 30, "trace_c": -210, "hom_passed": 80, "irred_deg2": 42, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fp_14b_p16381", "stratum": "S2", "card_k": 16381, "order_e": 16339, "order_pry": 16276, "order_c": 16233, "r": 16339, "cofactor": 1, "trace_e": 43, "trace_pry": 106, "trace_c": 149, "hom_passed": 80, "irred_deg2": 44, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fp_14b_p16381", "stratum": "S3", "card_k": 16381, "order_e": 16552, "order_pry": 16588, "order_c": 16758, "r": 2069, "cofactor": 8, "trace_e": -170, "trace_pry": -206, "trace_c": -376, "hom_passed": 80, "irred_deg2": 40, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fp_16b_p65521", "stratum": "S1", "card_k": 65521, "order_e": 65927, "order_pry": 65792, "order_c": 66197, "r": 65927, "cofactor": 1, "trace_e": -405, "trace_pry": -270, "trace_c": -675, "hom_passed": 80, "irred_deg2": 46, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fp_16b_p65521", "stratum": "S2", "card_k": 65521, "order_e": 65563, "order_pry": 65344, "order_c": 65385, "r": 65563, "cofactor": 1, "trace_e": -41, "trace_pry": 178, "trace_c": 137, "hom_passed": 80, "irred_deg2": 55, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fp_16b_p65521", "stratum": "S3", "card_k": 65521, "order_e": 65768, "order_pry": 65168, "order_c": 65414, "r": 8221, "cofactor": 8, "trace_e": -246, "trace_pry": 354, "trace_c": 108, "hom_passed": 80, "irred_deg2": 48, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fp_18b_p262111", "stratum": "S1", "card_k": 262111, "order_e": 261467, "order_pry": 262112, "order_c": 261467, "r": 261467, "cofactor": 1, "trace_e": 645, "trace_pry": 0, "trace_c": 645, "hom_passed": 80, "irred_deg2": 42, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fp_18b_p262111", "stratum": "S2", "card_k": 262111, "order_e": 262978, "order_pry": 261856, "order_c": 262722, "r": 131489, "cofactor": 2, "trace_e": -866, "trace_pry": 256, "trace_c": -610, "hom_passed": 80, "irred_deg2": 44, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fp_18b_p262111", "stratum": "S3", "card_k": 262111, "order_e": 261752, "order_pry": 262520, "order_c": 262160, "r": 32719, "cofactor": 8, "trace_e": 360, "trace_pry": -408, "trace_c": -48, "hom_passed": 80, "irred_deg2": 50, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fp_20b_p1048573", "stratum": "S1", "card_k": 1048573, "order_e": 1046807, "order_pry": 1047488, "order_c": 1045721, "r": 1046807, "cofactor": 1, "trace_e": 1767, "trace_pry": 1086, "trace_c": 2853, "hom_passed": 80, "irred_deg2": 42, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fp_20b_p1048573", "stratum": "S2", "card_k": 1048573, "order_e": 1049227, "order_pry": 1049536, "order_c": 1050189, "r": 1049227, "cofactor": 1, "trace_e": -653, "trace_pry": -962, "trace_c": -1615, "hom_passed": 80, "irred_deg2": 35, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fp_20b_p1048573", "stratum": "S3", "card_k": 1048573, "order_e": 1050376, "order_pry": 1047028, "order_c": 1048830, "r": 131297, "cofactor": 8, "trace_e": -1802, "trace_pry": 1546, "trace_c": -256, "hom_passed": 80, "irred_deg2": 45, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fq2_q43", "stratum": "S1", "card_k": 1849, "order_e": 1874, "order_pry": 1904, "order_c": 1928, "r": 937, "cofactor": 2, "trace_e": -24, "trace_pry": -54, "trace_c": -78, "hom_passed": 80, "irred_deg2": 44, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fq2_q43", "stratum": "S2", "card_k": 1849, "order_e": 1858, "order_pry": 1864, "order_c": 1872, "r": 929, "cofactor": 2, "trace_e": -8, "trace_pry": -14, "trace_c": -22, "hom_passed": 80, "irred_deg2": 41, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fq2_q43", "stratum": "S3", "card_k": 1849, "order_e": 1811, "order_pry": 1772, "order_c": 1733, "r": 1811, "cofactor": 1, "trace_e": 39, "trace_pry": 78, "trace_c": 117, "hom_passed": 80, "irred_deg2": 39, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fq2_q67", "stratum": "S1", "card_k": 4489, "order_e": 4463, "order_pry": 4496, "order_c": 4469, "r": 4463, "cofactor": 1, "trace_e": 27, "trace_pry": -6, "trace_c": 21, "hom_passed": 80, "irred_deg2": 41, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fq2_q67", "stratum": "S2", "card_k": 4489, "order_e": 4414, "order_pry": 4480, "order_c": 4404, "r": 2207, "cofactor": 2, "trace_e": 76, "trace_pry": 10, "trace_c": 86, "hom_passed": 80, "irred_deg2": 50, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fq2_q67", "stratum": "S3", "card_k": 4489, "order_e": 4447, "order_pry": 4456, "order_c": 4413, "r": 4447, "cofactor": 1, "trace_e": 43, "trace_pry": 34, "trace_c": 77, "hom_passed": 80, "irred_deg2": 40, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fq2_q103", "stratum": "S1", "card_k": 10609, "order_e": 10667, "order_pry": 10604, "order_c": 10661, "r": 10667, "cofactor": 1, "trace_e": -57, "trace_pry": 6, "trace_c": -51, "hom_passed": 80, "irred_deg2": 43, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fq2_q103", "stratum": "S2", "card_k": 10609, "order_e": 10651, "order_pry": 10624, "order_c": 10665, "r": 10651, "cofactor": 1, "trace_e": -41, "trace_pry": -14, "trace_c": -55, "hom_passed": 80, "irred_deg2": 36, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fq2_q103", "stratum": "S3", "card_k": 10609, "order_e": 10631, "order_pry": 10640, "order_c": 10661, "r": 10631, "cofactor": 1, "trace_e": -21, "trace_pry": -30, "trace_c": -51, "hom_passed": 80, "irred_deg2": 43, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fq2_q151", "stratum": "S1", "card_k": 22801, "order_e": 22541, "order_pry": 22964, "order_c": 22703, "r": 22541, "cofactor": 1, "trace_e": 261, "trace_pry": -162, "trace_c": 99, "hom_passed": 80, "irred_deg2": 37, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fq2_q151", "stratum": "S2", "card_k": 22801, "order_e": 22522, "order_pry": 22864, "order_c": 22584, "r": 11261, "cofactor": 2, "trace_e": 280, "trace_pry": -62, "trace_c": 218, "hom_passed": 80, "irred_deg2": 44, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fq2_q151", "stratum": "S3", "card_k": 22801, "order_e": 22619, "order_pry": 22724, "order_c": 22541, "r": 22619, "cofactor": 1, "trace_e": 183, "trace_pry": 78, "trace_c": 261, "hom_passed": 80, "irred_deg2": 38, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fq2_q211", "stratum": "S1", "card_k": 44521, "order_e": 44882, "order_pry": 44408, "order_c": 44768, "r": 22441, "cofactor": 2, "trace_e": -360, "trace_pry": 114, "trace_c": -246, "hom_passed": 80, "irred_deg2": 39, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fq2_q211", "stratum": "S2", "card_k": 44521, "order_e": 44497, "order_pry": 44368, "order_c": 44343, "r": 44497, "cofactor": 1, "trace_e": 25, "trace_pry": 154, "trace_c": 179, "hom_passed": 80, "irred_deg2": 43, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fq2_q211", "stratum": "S3", "card_k": 44521, "order_e": 44159, "order_pry": 44528, "order_c": 44165, "r": 44159, "cofactor": 1, "trace_e": 363, "trace_pry": -6, "trace_c": 357, "hom_passed": 80, "irred_deg2": 41, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fq2_q307", "stratum": "S1", "card_k": 94249, "order_e": 94463, "order_pry": 93776, "order_c": 93989, "r": 94463, "cofactor": 1, "trace_e": -213, "trace_pry": 474, "trace_c": 261, "hom_passed": 80, "irred_deg2": 44, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fq2_q307", "stratum": "S2", "card_k": 94249, "order_e": 94321, "order_pry": 94420, "order_c": 94491, "r": 94321, "cofactor": 1, "trace_e": -71, "trace_pry": -170, "trace_c": -241, "hom_passed": 80, "irred_deg2": 43, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fq2_q307", "stratum": "S3", "card_k": 94249, "order_e": 93787, "order_pry": 94336, "order_c": 93873, "r": 93787, "cofactor": 1, "trace_e": 463, "trace_pry": -86, "trace_c": 377, "hom_passed": 80, "irred_deg2": 45, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fq3_q17", "stratum": "S1", "card_k": 4913, "order_e": 4866, "order_pry": 4836, "order_c": 4788, "r": 811, "cofactor": 6, "trace_e": 48, "trace_pry": 78, "trace_c": 126, "hom_passed": 80, "irred_deg2": 43, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fq3_q17", "stratum": "S2", "card_k": 4913, "order_e": 5023, "order_pry": 4828, "order_c": 4937, "r": 5023, "cofactor": 1, "trace_e": -109, "trace_pry": 86, "trace_c": -23, "hom_passed": 80, "irred_deg2": 41, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fq3_q17", "stratum": "S3", "card_k": 4913, "order_e": 4916, "order_pry": 4820, "order_c": 4822, "r": 1229, "cofactor": 4, "trace_e": -2, "trace_pry": 94, "trace_c": 92, "hom_passed": 80, "irred_deg2": 58, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fq3_q23", "stratum": "S1", "card_k": 12167, "order_e": 12021, "order_pry": 12132, "order_c": 11985, "r": 4007, "cofactor": 3, "trace_e": 147, "trace_pry": 36, "trace_c": 183, "hom_passed": 80, "irred_deg2": 39, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fq3_q23", "stratum": "S2", "card_k": 12167, "order_e": 12073, "order_pry": 12136, "order_c": 12041, "r": 12073, "cofactor": 1, "trace_e": 95, "trace_pry": 32, "trace_c": 127, "hom_passed": 80, "irred_deg2": 52, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fq3_q23", "stratum": "S3", "card_k": 12167, "order_e": 12044, "order_pry": 12080, "order_c": 11956, "r": 3011, "cofactor": 4, "trace_e": 124, "trace_pry": 88, "trace_c": 212, "hom_passed": 80, "irred_deg2": 42, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fq3_q31", "stratum": "S1", "card_k": 29791, "order_e": 29717, "order_pry": 29888, "order_c": 29813, "r": 29717, "cofactor": 1, "trace_e": 75, "trace_pry": -96, "trace_c": -21, "hom_passed": 80, "irred_deg2": 41, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fq3_q31", "stratum": "S2", "card_k": 29791, "order_e": 29581, "order_pry": 29848, "order_c": 29637, "r": 29581, "cofactor": 1, "trace_e": 211, "trace_pry": -56, "trace_c": 155, "hom_passed": 80, "irred_deg2": 45, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fq3_q31", "stratum": "S3", "card_k": 29791, "order_e": 29956, "order_pry": 29824, "order_c": 29988, "r": 7489, "cofactor": 4, "trace_e": -164, "trace_pry": -32, "trace_c": -196, "hom_passed": 80, "irred_deg2": 39, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fq3_q43", "stratum": "S1", "card_k": 79507, "order_e": 79337, "order_pry": 79808, "order_c": 79637, "r": 79337, "cofactor": 1, "trace_e": 171, "trace_pry": -300, "trace_c": -129, "hom_passed": 80, "irred_deg2": 48, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fq3_q43", "stratum": "S2", "card_k": 79507, "order_e": 79231, "order_pry": 79768, "order_c": 79491, "r": 79231, "cofactor": 1, "trace_e": 277, "trace_pry": -260, "trace_c": 17, "hom_passed": 80, "irred_deg2": 43, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fq3_q43", "stratum": "S3", "card_k": 79507, "order_e": 79412, "order_pry": 79448, "order_c": 79352, "r": 19853, "cofactor": 4, "trace_e": 96, "trace_pry": 60, "trace_c": 156, "hom_passed": 80, "irred_deg2": 46, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fq3_q59", "stratum": "S1", "card_k": 205379, "order_e": 205743, "order_pry": 205788, "order_c": 206151, "r": 68581, "cofactor": 3, "trace_e": -363, "trace_pry": -408, "trace_c": -771, "hom_passed": 80, "irred_deg2": 35, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fq3_q59", "stratum": "S2", "card_k": 205379, "order_e": 204583, "order_pry": 204712, "order_c": 203915, "r": 204583, "cofactor": 1, "trace_e": 797, "trace_pry": 668, "trace_c": 1465, "hom_passed": 80, "irred_deg2": 47, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fq3_q59", "stratum": "S3", "card_k": 205379, "order_e": 205652, "order_pry": 205280, "order_c": 205552, "r": 51413, "cofactor": 4, "trace_e": -272, "trace_pry": 100, "trace_c": -172, "hom_passed": 80, "irred_deg2": 33, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fq3_q79", "stratum": "S1", "card_k": 493039, "order_e": 493121, "order_pry": 493592, "order_c": 493673, "r": 493121, "cofactor": 1, "trace_e": -81, "trace_pry": -552, "trace_c": -633, "hom_passed": 80, "irred_deg2": 37, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fq3_q79", "stratum": "S2", "card_k": 493039, "order_e": 491977, "order_pry": 493192, "order_c": 492129, "r": 491977, "cofactor": 1, "trace_e": 1063, "trace_pry": -152, "trace_c": 911, "hom_passed": 80, "irred_deg2": 43, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true},
+    {"level": "Fq3_q79", "stratum": "S3", "card_k": 493039, "order_e": 494404, "order_pry": 492088, "order_c": 493452, "r": 123601, "cofactor": 4, "trace_e": -1364, "trace_pry": 952, "trace_c": -412, "hom_passed": 80, "irred_deg2": 42, "roundtrip_passed": 50, "annihil_passed": 16, "subgroup_ok": true}
+  ],
+  "part_c_benchmarks": [
+    {
+      "field_family": "Fp", "level": "Fp_14b_p16381", "stratum": "S1", "stream": "A", "card_k": 16381, "r": 8311, "cofactor": 2, "trace_e": -240, "trace_mod3_zero": true, "c1_square": false, "secret_k": 564,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 564, "fb_b": 9, "lp_l": 10, "two_bul_over_sqrt_r": 0.416828, "bul_over_sqrt_r": 0.208414, "extra_prym_unknowns": 0, "ops30": 15586233, "wall_ns": 59631265, "trials": 522496, "hits_0lp": 3, "hits_1lp": 17, "hits_2lp": 4, "cycles_closed": 11, "total_relations": 24, "p_smooth": 0.000045933},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 564, "fb_b": 7, "lp_l": 0, "two_bul_over_sqrt_r": 0.153568, "bul_over_sqrt_r": 0.076784, "extra_prym_unknowns": 0, "ops30": 39181, "wall_ns": 202015, "trials": 17, "hits_0lp": 71, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 71, "p_smooth": 4.176470588},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 564, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 70865, "wall_ns": 207663, "trials": 94, "hits_0lp": 14, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 14, "p_smooth": 0.148936170}
+      ]
+    },
+    {
+      "field_family": "Fp", "level": "Fp_14b_p16381", "stratum": "S1", "stream": "A_prime", "card_k": 16381, "r": 8311, "cofactor": 2, "trace_e": -240, "trace_mod3_zero": true, "c1_square": false, "secret_k": 3004,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 3004, "fb_b": 9, "lp_l": 10, "two_bul_over_sqrt_r": 0.416828, "bul_over_sqrt_r": 0.208414, "extra_prym_unknowns": 0, "ops30": 11457277, "wall_ns": 43433990, "trials": 377216, "hits_0lp": 6, "hits_1lp": 12, "hits_2lp": 7, "cycles_closed": 10, "total_relations": 25, "p_smooth": 0.000066275},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 3004, "fb_b": 7, "lp_l": 0, "two_bul_over_sqrt_r": 0.153568, "bul_over_sqrt_r": 0.076784, "extra_prym_unknowns": 0, "ops30": 34721, "wall_ns": 158840, "trials": 12, "hits_0lp": 75, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 75, "p_smooth": 6.250000000},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 3004, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 97416, "wall_ns": 279012, "trials": 352, "hits_0lp": 35, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 35, "p_smooth": 0.099431818}
+      ]
+    },
+    {
+      "field_family": "Fp", "level": "Fp_14b_p16381", "stratum": "S2", "stream": "A", "card_k": 16381, "r": 16339, "cofactor": 1, "trace_e": 43, "trace_mod3_zero": false, "c1_square": false, "secret_k": 2194,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 2194, "fb_b": 13, "lp_l": 14, "two_bul_over_sqrt_r": 0.422456, "bul_over_sqrt_r": 0.211228, "extra_prym_unknowns": 0, "ops30": 13866912, "wall_ns": 37468536, "trials": 482176, "hits_0lp": 9, "hits_1lp": 14, "hits_2lp": 9, "cycles_closed": 10, "total_relations": 32, "p_smooth": 0.000066366},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 2194, "fb_b": 7, "lp_l": 0, "two_bul_over_sqrt_r": 0.109526, "bul_over_sqrt_r": 0.054763, "extra_prym_unknowns": 0, "ops30": 47985, "wall_ns": 160062, "trials": 31, "hits_0lp": 39, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 39, "p_smooth": 1.258064516},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 2194, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 100465, "wall_ns": 227784, "trials": 238, "hits_0lp": 32, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 32, "p_smooth": 0.134453782}
+      ]
+    },
+    {
+      "field_family": "Fp", "level": "Fp_14b_p16381", "stratum": "S2", "stream": "A_prime", "card_k": 16381, "r": 16339, "cofactor": 1, "trace_e": 43, "trace_mod3_zero": false, "c1_square": false, "secret_k": 12644,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 12644, "fb_b": 13, "lp_l": 14, "two_bul_over_sqrt_r": 0.422456, "bul_over_sqrt_r": 0.211228, "extra_prym_unknowns": 0, "ops30": 13843176, "wall_ns": 50009065, "trials": 484480, "hits_0lp": 3, "hits_1lp": 17, "hits_2lp": 9, "cycles_closed": 14, "total_relations": 29, "p_smooth": 0.000059858},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 12644, "fb_b": 7, "lp_l": 0, "two_bul_over_sqrt_r": 0.109526, "bul_over_sqrt_r": 0.054763, "extra_prym_unknowns": 0, "ops30": 52511, "wall_ns": 272061, "trials": 31, "hits_0lp": 119, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 119, "p_smooth": 3.838709677},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 12644, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 94057, "wall_ns": 245491, "trials": 218, "hits_0lp": 27, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 27, "p_smooth": 0.123853211}
+      ]
+    },
+    {
+      "field_family": "Fp", "level": "Fp_14b_p16381", "stratum": "S3", "stream": "A", "card_k": 16381, "r": 2069, "cofactor": 8, "trace_e": -170, "trace_mod3_zero": false, "c1_square": true, "secret_k": 1030,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 1030, "fb_b": 4, "lp_l": 5, "two_bul_over_sqrt_r": 0.395724, "bul_over_sqrt_r": 0.197862, "extra_prym_unknowns": 0, "ops30": 7903403, "wall_ns": 24695586, "trials": 107136, "hits_0lp": 11, "hits_1lp": 1, "hits_2lp": 3, "cycles_closed": 2, "total_relations": 15, "p_smooth": 0.000140009},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 1030, "fb_b": 7, "lp_l": 0, "two_bul_over_sqrt_r": 0.307785, "bul_over_sqrt_r": 0.153893, "extra_prym_unknowns": 0, "ops30": 35390, "wall_ns": 140272, "trials": 8, "hits_0lp": 171, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 171, "p_smooth": 21.375000000},
+        {"arm": "glued_2torsion_ic", "executed_e2e": true, "verified": true, "k_recovered": 1030, "fb_b": 9, "lp_l": 10, "two_bul_over_sqrt_r": 0.835417, "bul_over_sqrt_r": 0.417709, "extra_prym_unknowns": 0, "ops30": 2155441, "wall_ns": 5207019, "trials": 125428, "hits_0lp": 10, "hits_1lp": 8, "hits_2lp": 9, "cycles_closed": 11, "total_relations": 27, "p_smooth": 0.000215263},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 1030, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 62797, "wall_ns": 138569, "trials": 99, "hits_0lp": 19, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 19, "p_smooth": 0.191919192}
+      ]
+    },
+    {
+      "field_family": "Fp", "level": "Fp_14b_p16381", "stratum": "S3", "stream": "A_prime", "card_k": 16381, "r": 2069, "cofactor": 8, "trace_e": -170, "trace_mod3_zero": false, "c1_square": true, "secret_k": 1299,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 1299, "fb_b": 4, "lp_l": 5, "two_bul_over_sqrt_r": 0.395724, "bul_over_sqrt_r": 0.197862, "extra_prym_unknowns": 0, "ops30": 25031649, "wall_ns": 76335746, "trials": 504192, "hits_0lp": 2, "hits_1lp": 10, "hits_2lp": 3, "cycles_closed": 9, "total_relations": 15, "p_smooth": 0.000029751},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 1299, "fb_b": 7, "lp_l": 0, "two_bul_over_sqrt_r": 0.307785, "bul_over_sqrt_r": 0.153893, "extra_prym_unknowns": 0, "ops30": 27828, "wall_ns": 86120, "trials": 3, "hits_0lp": 43, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 43, "p_smooth": 14.333333333},
+        {"arm": "glued_2torsion_ic", "executed_e2e": true, "verified": true, "k_recovered": 1299, "fb_b": 9, "lp_l": 10, "two_bul_over_sqrt_r": 0.835417, "bul_over_sqrt_r": 0.417709, "extra_prym_unknowns": 0, "ops30": 1069456, "wall_ns": 2267616, "trials": 40956, "hits_0lp": 5, "hits_1lp": 6, "hits_2lp": 8, "cycles_closed": 8, "total_relations": 19, "p_smooth": 0.000463912},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 1299, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 53529, "wall_ns": 109816, "trials": 33, "hits_0lp": 8, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 8, "p_smooth": 0.242424242}
+      ]
+    },
+    {
+      "field_family": "Fp", "level": "Fp_16b_p65521", "stratum": "S1", "stream": "A", "card_k": 65521, "r": 65927, "cofactor": 1, "trace_e": -405, "trace_mod3_zero": true, "c1_square": false, "secret_k": 60196,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 60196, "fb_b": 27, "lp_l": 28, "two_bul_over_sqrt_r": 0.428411, "bul_over_sqrt_r": 0.214206, "extra_prym_unknowns": 0, "ops30": 117248178, "wall_ns": 345495587, "trials": 4280448, "hits_0lp": 14, "hits_1lp": 32, "hits_2lp": 7, "cycles_closed": 16, "total_relations": 53, "p_smooth": 0.000012382},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 60196, "fb_b": 9, "lp_l": 0, "two_bul_over_sqrt_r": 0.070104, "bul_over_sqrt_r": 0.035052, "extra_prym_unknowns": 0, "ops30": 91785, "wall_ns": 429449, "trials": 35, "hits_0lp": 118, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 118, "p_smooth": 3.371428571},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 60196, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 118595, "wall_ns": 316208, "trials": 579, "hits_0lp": 32, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 32, "p_smooth": 0.055267703}
+      ]
+    },
+    {
+      "field_family": "Fp", "level": "Fp_16b_p65521", "stratum": "S1", "stream": "A_prime", "card_k": 65521, "r": 65927, "cofactor": 1, "trace_e": -405, "trace_mod3_zero": true, "c1_square": false, "secret_k": 60451,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 60451, "fb_b": 27, "lp_l": 28, "two_bul_over_sqrt_r": 0.428411, "bul_over_sqrt_r": 0.214206, "extra_prym_unknowns": 0, "ops30": 64590809, "wall_ns": 179324006, "trials": 2342784, "hits_0lp": 12, "hits_1lp": 29, "hits_2lp": 13, "cycles_closed": 18, "total_relations": 54, "p_smooth": 0.000023050},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 60451, "fb_b": 9, "lp_l": 0, "two_bul_over_sqrt_r": 0.070104, "bul_over_sqrt_r": 0.035052, "extra_prym_unknowns": 0, "ops30": 112597, "wall_ns": 435759, "trials": 55, "hits_0lp": 77, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 77, "p_smooth": 1.400000000},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 60451, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 134589, "wall_ns": 296848, "trials": 692, "hits_0lp": 42, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 42, "p_smooth": 0.060693642}
+      ]
+    },
+    {
+      "field_family": "Fp", "level": "Fp_16b_p65521", "stratum": "S2", "stream": "A", "card_k": 65521, "r": 65563, "cofactor": 1, "trace_e": -41, "trace_mod3_zero": false, "c1_square": false, "secret_k": 60477,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 60477, "fb_b": 27, "lp_l": 28, "two_bul_over_sqrt_r": 0.429599, "bul_over_sqrt_r": 0.214800, "extra_prym_unknowns": 0, "ops30": 83232089, "wall_ns": 289335928, "trials": 3030784, "hits_0lp": 14, "hits_1lp": 21, "hits_2lp": 20, "cycles_closed": 17, "total_relations": 55, "p_smooth": 0.000018147},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 60477, "fb_b": 9, "lp_l": 0, "two_bul_over_sqrt_r": 0.070298, "bul_over_sqrt_r": 0.035149, "extra_prym_unknowns": 0, "ops30": 79953, "wall_ns": 285220, "trials": 28, "hits_0lp": 57, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 57, "p_smooth": 2.035714286},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 60477, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 105688, "wall_ns": 244860, "trials": 375, "hits_0lp": 24, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 24, "p_smooth": 0.064000000}
+      ]
+    },
+    {
+      "field_family": "Fp", "level": "Fp_16b_p65521", "stratum": "S2", "stream": "A_prime", "card_k": 65521, "r": 65563, "cofactor": 1, "trace_e": -41, "trace_mod3_zero": false, "c1_square": false, "secret_k": 50355,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 50355, "fb_b": 27, "lp_l": 28, "two_bul_over_sqrt_r": 0.429599, "bul_over_sqrt_r": 0.214800, "extra_prym_unknowns": 0, "ops30": 90466408, "wall_ns": 261562692, "trials": 3292160, "hits_0lp": 12, "hits_1lp": 27, "hits_2lp": 16, "cycles_closed": 19, "total_relations": 55, "p_smooth": 0.000016706},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 50355, "fb_b": 9, "lp_l": 0, "two_bul_over_sqrt_r": 0.070298, "bul_over_sqrt_r": 0.035149, "extra_prym_unknowns": 0, "ops30": 146465, "wall_ns": 571563, "trials": 66, "hits_0lp": 453, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 453, "p_smooth": 6.863636364},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 50355, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 114464, "wall_ns": 243227, "trials": 413, "hits_0lp": 29, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 29, "p_smooth": 0.070217918}
+      ]
+    },
+    {
+      "field_family": "Fp", "level": "Fp_16b_p65521", "stratum": "S3", "stream": "A", "card_k": 65521, "r": 8221, "cofactor": 8, "trace_e": -246, "trace_mod3_zero": true, "c1_square": true, "secret_k": 6663,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 6663, "fb_b": 9, "lp_l": 10, "two_bul_over_sqrt_r": 0.419103, "bul_over_sqrt_r": 0.209552, "extra_prym_unknowns": 0, "ops30": 58288009, "wall_ns": 164168895, "trials": 2027392, "hits_0lp": 3, "hits_1lp": 14, "hits_2lp": 4, "cycles_closed": 11, "total_relations": 21, "p_smooth": 0.000010358},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 6663, "fb_b": 9, "lp_l": 0, "two_bul_over_sqrt_r": 0.198523, "bul_over_sqrt_r": 0.099261, "extra_prym_unknowns": 0, "ops30": 57135, "wall_ns": 210057, "trials": 7, "hits_0lp": 84, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 84, "p_smooth": 12.000000000},
+        {"arm": "glued_2torsion_ic", "executed_e2e": true, "verified": true, "k_recovered": 6663, "fb_b": 19, "lp_l": 19, "two_bul_over_sqrt_r": 0.838207, "bul_over_sqrt_r": 0.419103, "extra_prym_unknowns": 0, "ops30": 4968032, "wall_ns": 11792068, "trials": 202230, "hits_0lp": 2, "hits_1lp": 11, "hits_2lp": 3, "cycles_closed": 7, "total_relations": 16, "p_smooth": 0.000079118},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 6663, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 88219, "wall_ns": 197599, "trials": 185, "hits_0lp": 30, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 30, "p_smooth": 0.162162162}
+      ]
+    },
+    {
+      "field_family": "Fp", "level": "Fp_16b_p65521", "stratum": "S3", "stream": "A_prime", "card_k": 65521, "r": 8221, "cofactor": 8, "trace_e": -246, "trace_mod3_zero": true, "c1_square": true, "secret_k": 805,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 805, "fb_b": 9, "lp_l": 10, "two_bul_over_sqrt_r": 0.419103, "bul_over_sqrt_r": 0.209552, "extra_prym_unknowns": 0, "ops30": 54904651, "wall_ns": 185552657, "trials": 1894784, "hits_0lp": 8, "hits_1lp": 11, "hits_2lp": 4, "cycles_closed": 7, "total_relations": 23, "p_smooth": 0.000012139},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 805, "fb_b": 9, "lp_l": 0, "two_bul_over_sqrt_r": 0.198523, "bul_over_sqrt_r": 0.099261, "extra_prym_unknowns": 0, "ops30": 55950, "wall_ns": 262617, "trials": 6, "hits_0lp": 57, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 57, "p_smooth": 9.500000000},
+        {"arm": "glued_2torsion_ic", "executed_e2e": true, "verified": true, "k_recovered": 805, "fb_b": 19, "lp_l": 19, "two_bul_over_sqrt_r": 0.838207, "bul_over_sqrt_r": 0.419103, "extra_prym_unknowns": 0, "ops30": 9709080, "wall_ns": 29272201, "trials": 570600, "hits_0lp": 8, "hits_1lp": 9, "hits_2lp": 12, "cycles_closed": 11, "total_relations": 29, "p_smooth": 0.000050824},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 805, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 84876, "wall_ns": 188845, "trials": 159, "hits_0lp": 26, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 26, "p_smooth": 0.163522013}
+      ]
+    },
+    {
+      "field_family": "Fp", "level": "Fp_18b_p262111", "stratum": "S1", "stream": "A", "card_k": 262111, "r": 261467, "cofactor": 1, "trace_e": 645, "trace_mod3_zero": true, "c1_square": false, "secret_k": 90259,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 90259, "fb_b": 54, "lp_l": 55, "two_bul_over_sqrt_r": 0.426332, "bul_over_sqrt_r": 0.213166, "extra_prym_unknowns": 0, "ops30": 667923093, "wall_ns": 1934000954, "trials": 24530048, "hits_0lp": 28, "hits_1lp": 53, "hits_2lp": 18, "cycles_closed": 30, "total_relations": 99, "p_smooth": 0.000004036},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 90259, "fb_b": 12, "lp_l": 0, "two_bul_over_sqrt_r": 0.046936, "bul_over_sqrt_r": 0.023468, "extra_prym_unknowns": 0, "ops30": 180478, "wall_ns": 670102, "trials": 39, "hits_0lp": 98, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 98, "p_smooth": 2.512820513},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 90259, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 198102, "wall_ns": 486465, "trials": 1148, "hits_0lp": 68, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 68, "p_smooth": 0.059233449}
+      ]
+    },
+    {
+      "field_family": "Fp", "level": "Fp_18b_p262111", "stratum": "S1", "stream": "A_prime", "card_k": 262111, "r": 261467, "cofactor": 1, "trace_e": 645, "trace_mod3_zero": true, "c1_square": false, "secret_k": 153368,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 153368, "fb_b": 54, "lp_l": 55, "two_bul_over_sqrt_r": 0.426332, "bul_over_sqrt_r": 0.213166, "extra_prym_unknowns": 0, "ops30": 634190230, "wall_ns": 1876628421, "trials": 23288448, "hits_0lp": 30, "hits_1lp": 47, "hits_2lp": 23, "cycles_closed": 26, "total_relations": 100, "p_smooth": 0.000004294},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 153368, "fb_b": 12, "lp_l": 0, "two_bul_over_sqrt_r": 0.046936, "bul_over_sqrt_r": 0.023468, "extra_prym_unknowns": 0, "ops30": 182003, "wall_ns": 653448, "trials": 37, "hits_0lp": 163, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 163, "p_smooth": 4.405405405},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 153368, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 234173, "wall_ns": 539225, "trials": 1686, "hits_0lp": 85, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 85, "p_smooth": 0.050415184}
+      ]
+    },
+    {
+      "field_family": "Fp", "level": "Fp_18b_p262111", "stratum": "S2", "stream": "A", "card_k": 262111, "r": 131489, "cofactor": 2, "trace_e": -866, "trace_mod3_zero": false, "c1_square": false, "secret_k": 94238,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 94238, "fb_b": 38, "lp_l": 39, "two_bul_over_sqrt_r": 0.424694, "bul_over_sqrt_r": 0.212347, "extra_prym_unknowns": 0, "ops30": 678001443, "wall_ns": 2001937048, "trials": 24872448, "hits_0lp": 18, "hits_1lp": 35, "hits_2lp": 18, "cycles_closed": 23, "total_relations": 71, "p_smooth": 0.000002855},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 94238, "fb_b": 12, "lp_l": 0, "two_bul_over_sqrt_r": 0.066186, "bul_over_sqrt_r": 0.033093, "extra_prym_unknowns": 0, "ops30": 205264, "wall_ns": 809613, "trials": 49, "hits_0lp": 255, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 255, "p_smooth": 5.204081633},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 94238, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 112853, "wall_ns": 283218, "trials": 282, "hits_0lp": 25, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 25, "p_smooth": 0.088652482}
+      ]
+    },
+    {
+      "field_family": "Fp", "level": "Fp_18b_p262111", "stratum": "S2", "stream": "A_prime", "card_k": 262111, "r": 131489, "cofactor": 2, "trace_e": -866, "trace_mod3_zero": false, "c1_square": false, "secret_k": 118260,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 118260, "fb_b": 38, "lp_l": 39, "two_bul_over_sqrt_r": 0.424694, "bul_over_sqrt_r": 0.212347, "extra_prym_unknowns": 0, "ops30": 441718951, "wall_ns": 1311516083, "trials": 16180864, "hits_0lp": 16, "hits_1lp": 40, "hits_2lp": 21, "cycles_closed": 27, "total_relations": 77, "p_smooth": 0.000004759},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 118260, "fb_b": 12, "lp_l": 0, "two_bul_over_sqrt_r": 0.066186, "bul_over_sqrt_r": 0.033093, "extra_prym_unknowns": 0, "ops30": 160900, "wall_ns": 621619, "trials": 29, "hits_0lp": 103, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 103, "p_smooth": 3.551724138},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 118260, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 97683, "wall_ns": 238670, "trials": 261, "hits_0lp": 15, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 15, "p_smooth": 0.057471264}
+      ]
+    },
+    {
+      "field_family": "Fp", "level": "Fp_18b_p262111", "stratum": "S3", "stream": "A", "card_k": 262111, "r": 32719, "cofactor": 8, "trace_e": 360, "trace_mod3_zero": true, "c1_square": true, "secret_k": 4565,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 4565, "fb_b": 19, "lp_l": 19, "two_bul_over_sqrt_r": 0.420159, "bul_over_sqrt_r": 0.210079, "extra_prym_unknowns": 0, "ops30": 307993547, "wall_ns": 884239892, "trials": 10834944, "hits_0lp": 12, "hits_1lp": 19, "hits_2lp": 9, "cycles_closed": 14, "total_relations": 40, "p_smooth": 0.000003692},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 4565, "fb_b": 12, "lp_l": 0, "two_bul_over_sqrt_r": 0.132682, "bul_over_sqrt_r": 0.066341, "extra_prym_unknowns": 0, "ops30": 115185, "wall_ns": 531463, "trials": 6, "hits_0lp": 89, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 89, "p_smooth": 14.833333333},
+        {"arm": "glued_2torsion_ic", "executed_e2e": true, "verified": true, "k_recovered": 4565, "fb_b": 38, "lp_l": 39, "two_bul_over_sqrt_r": 0.851375, "bul_over_sqrt_r": 0.425687, "extra_prym_unknowns": 0, "ops30": 22138871, "wall_ns": 51950950, "trials": 1446782, "hits_0lp": 6, "hits_1lp": 21, "hits_2lp": 6, "cycles_closed": 14, "total_relations": 33, "p_smooth": 0.000022809},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 4565, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 106000, "wall_ns": 253052, "trials": 154, "hits_0lp": 32, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 32, "p_smooth": 0.207792208}
+      ]
+    },
+    {
+      "field_family": "Fp", "level": "Fp_18b_p262111", "stratum": "S3", "stream": "A_prime", "card_k": 262111, "r": 32719, "cofactor": 8, "trace_e": 360, "trace_mod3_zero": true, "c1_square": true, "secret_k": 7760,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 7760, "fb_b": 19, "lp_l": 19, "two_bul_over_sqrt_r": 0.420159, "bul_over_sqrt_r": 0.210079, "extra_prym_unknowns": 0, "ops30": 316069443, "wall_ns": 856903145, "trials": 11181952, "hits_0lp": 8, "hits_1lp": 21, "hits_2lp": 7, "cycles_closed": 14, "total_relations": 36, "p_smooth": 0.000003219},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 7760, "fb_b": 12, "lp_l": 0, "two_bul_over_sqrt_r": 0.132682, "bul_over_sqrt_r": 0.066341, "extra_prym_unknowns": 0, "ops30": 118372, "wall_ns": 381717, "trials": 6, "hits_0lp": 125, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 125, "p_smooth": 20.833333333},
+        {"arm": "glued_2torsion_ic", "executed_e2e": true, "verified": true, "k_recovered": 7760, "fb_b": 38, "lp_l": 39, "two_bul_over_sqrt_r": 0.851375, "bul_over_sqrt_r": 0.425687, "extra_prym_unknowns": 0, "ops30": 71970032, "wall_ns": 169334601, "trials": 5312236, "hits_0lp": 14, "hits_1lp": 42, "hits_2lp": 20, "cycles_closed": 36, "total_relations": 76, "p_smooth": 0.000014307},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 7760, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 113505, "wall_ns": 267714, "trials": 324, "hits_0lp": 36, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 36, "p_smooth": 0.111111111}
+      ]
+    },
+    {
+      "field_family": "Fp", "level": "Fp_20b_p1048573", "stratum": "S1", "stream": "A", "card_k": 1048573, "r": 1046807, "cofactor": 1, "trace_e": 1767, "trace_mod3_zero": true, "c1_square": false, "secret_k": 929159,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": false, "verified": true, "k_recovered": 0, "fb_b": 109, "lp_l": 110, "two_bul_over_sqrt_r": 0.428096, "bul_over_sqrt_r": 0.214048, "extra_prym_unknowns": 0, "ops30": 17328863, "wall_ns": 52406018, "trials": 500000, "hits_0lp": 0, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 0, "p_smooth": 0.000000000},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 929159, "fb_b": 16, "lp_l": 0, "two_bul_over_sqrt_r": 0.031276, "bul_over_sqrt_r": 0.015638, "extra_prym_unknowns": 0, "ops30": 475506, "wall_ns": 1765698, "trials": 71, "hits_0lp": 156, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 156, "p_smooth": 2.197183099},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 929159, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 191863, "wall_ns": 492975, "trials": 1230, "hits_0lp": 52, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 52, "p_smooth": 0.042276423}
+      ]
+    },
+    {
+      "field_family": "Fp", "level": "Fp_20b_p1048573", "stratum": "S1", "stream": "A_prime", "card_k": 1048573, "r": 1046807, "cofactor": 1, "trace_e": 1767, "trace_mod3_zero": true, "c1_square": false, "secret_k": 824828,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": false, "verified": true, "k_recovered": 0, "fb_b": 109, "lp_l": 110, "two_bul_over_sqrt_r": 0.428096, "bul_over_sqrt_r": 0.214048, "extra_prym_unknowns": 0, "ops30": 17251468, "wall_ns": 51799731, "trials": 500000, "hits_0lp": 0, "hits_1lp": 1, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 1, "p_smooth": 0.000002000},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 824828, "fb_b": 16, "lp_l": 0, "two_bul_over_sqrt_r": 0.031276, "bul_over_sqrt_r": 0.015638, "extra_prym_unknowns": 0, "ops30": 423153, "wall_ns": 1481509, "trials": 57, "hits_0lp": 148, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 148, "p_smooth": 2.596491228},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 824828, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 147301, "wall_ns": 380114, "trials": 764, "hits_0lp": 30, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 30, "p_smooth": 0.039267016}
+      ]
+    },
+    {
+      "field_family": "Fp", "level": "Fp_20b_p1048573", "stratum": "S2", "stream": "A", "card_k": 1048573, "r": 1049227, "cofactor": 1, "trace_e": -653, "trace_mod3_zero": false, "c1_square": false, "secret_k": 560566,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": false, "verified": true, "k_recovered": 0, "fb_b": 110, "lp_l": 110, "two_bul_over_sqrt_r": 0.429554, "bul_over_sqrt_r": 0.214777, "extra_prym_unknowns": 0, "ops30": 17372408, "wall_ns": 50876687, "trials": 500000, "hits_0lp": 0, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 0, "p_smooth": 0.000000000},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 560566, "fb_b": 16, "lp_l": 0, "two_bul_over_sqrt_r": 0.031240, "bul_over_sqrt_r": 0.015620, "extra_prym_unknowns": 0, "ops30": 461569, "wall_ns": 1658296, "trials": 66, "hits_0lp": 356, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 356, "p_smooth": 5.393939394},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 560566, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 169997, "wall_ns": 439183, "trials": 1378, "hits_0lp": 38, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 38, "p_smooth": 0.027576197}
+      ]
+    },
+    {
+      "field_family": "Fp", "level": "Fp_20b_p1048573", "stratum": "S2", "stream": "A_prime", "card_k": 1048573, "r": 1049227, "cofactor": 1, "trace_e": -653, "trace_mod3_zero": false, "c1_square": false, "secret_k": 43248,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": false, "verified": true, "k_recovered": 0, "fb_b": 110, "lp_l": 110, "two_bul_over_sqrt_r": 0.429554, "bul_over_sqrt_r": 0.214777, "extra_prym_unknowns": 0, "ops30": 17357879, "wall_ns": 54459441, "trials": 500000, "hits_0lp": 0, "hits_1lp": 2, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 2, "p_smooth": 0.000004000},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 43248, "fb_b": 16, "lp_l": 0, "two_bul_over_sqrt_r": 0.031240, "bul_over_sqrt_r": 0.015620, "extra_prym_unknowns": 0, "ops30": 411741, "wall_ns": 1459044, "trials": 54, "hits_0lp": 221, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 221, "p_smooth": 4.092592593},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 43248, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 235473, "wall_ns": 579697, "trials": 2193, "hits_0lp": 70, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 70, "p_smooth": 0.031919745}
+      ]
+    },
+    {
+      "field_family": "Fp", "level": "Fp_20b_p1048573", "stratum": "S3", "stream": "A", "card_k": 1048573, "r": 131297, "cofactor": 8, "trace_e": -1802, "trace_mod3_zero": false, "c1_square": true, "secret_k": 127913,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": false, "verified": true, "k_recovered": 0, "fb_b": 38, "lp_l": 39, "two_bul_over_sqrt_r": 0.425004, "bul_over_sqrt_r": 0.212502, "extra_prym_unknowns": 0, "ops30": 18395225, "wall_ns": 52204563, "trials": 500000, "hits_0lp": 0, "hits_1lp": 0, "hits_2lp": 1, "cycles_closed": 0, "total_relations": 1, "p_smooth": 0.000002000},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 127913, "fb_b": 16, "lp_l": 0, "two_bul_over_sqrt_r": 0.088313, "bul_over_sqrt_r": 0.044156, "extra_prym_unknowns": 0, "ops30": 258252, "wall_ns": 1162716, "trials": 8, "hits_0lp": 141, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 141, "p_smooth": 17.625000000},
+        {"arm": "glued_2torsion_ic", "executed_e2e": false, "verified": true, "k_recovered": 0, "fb_b": 77, "lp_l": 78, "two_bul_over_sqrt_r": 0.855528, "bul_over_sqrt_r": 0.427764, "extra_prym_unknowns": 0, "ops30": 11323615, "wall_ns": 32519619, "trials": 500000, "hits_0lp": 0, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 0, "p_smooth": 0.000000000},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 127913, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 139734, "wall_ns": 363269, "trials": 623, "hits_0lp": 40, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 40, "p_smooth": 0.064205457}
+      ]
+    },
+    {
+      "field_family": "Fp", "level": "Fp_20b_p1048573", "stratum": "S3", "stream": "A_prime", "card_k": 1048573, "r": 131297, "cofactor": 8, "trace_e": -1802, "trace_mod3_zero": false, "c1_square": true, "secret_k": 125320,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": false, "verified": true, "k_recovered": 0, "fb_b": 38, "lp_l": 39, "two_bul_over_sqrt_r": 0.425004, "bul_over_sqrt_r": 0.212502, "extra_prym_unknowns": 0, "ops30": 17135152, "wall_ns": 47952037, "trials": 500000, "hits_0lp": 0, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 0, "p_smooth": 0.000000000},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 125320, "fb_b": 16, "lp_l": 0, "two_bul_over_sqrt_r": 0.088313, "bul_over_sqrt_r": 0.044156, "extra_prym_unknowns": 0, "ops30": 271083, "wall_ns": 934623, "trials": 14, "hits_0lp": 117, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 117, "p_smooth": 8.357142857},
+        {"arm": "glued_2torsion_ic", "executed_e2e": false, "verified": true, "k_recovered": 0, "fb_b": 77, "lp_l": 78, "two_bul_over_sqrt_r": 0.855528, "bul_over_sqrt_r": 0.427764, "extra_prym_unknowns": 0, "ops30": 11324234, "wall_ns": 28683442, "trials": 500000, "hits_0lp": 0, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 0, "p_smooth": 0.000000000},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 125320, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 190909, "wall_ns": 593086, "trials": 1117, "hits_0lp": 70, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 70, "p_smooth": 0.062667860}
+      ]
+    },
+    {
+      "field_family": "Fq2", "level": "Fq2_q43", "stratum": "S1", "stream": "A", "card_k": 1849, "r": 937, "cofactor": 2, "trace_e": -24, "trace_mod3_zero": true, "c1_square": false, "secret_k": 146,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 146, "fb_b": 3, "lp_l": 3, "two_bul_over_sqrt_r": 0.392023, "bul_over_sqrt_r": 0.196011, "extra_prym_unknowns": 0, "ops30": 4920460, "wall_ns": 16973478, "trials": 57472, "hits_0lp": 0, "hits_1lp": 10, "hits_2lp": 7, "cycles_closed": 15, "total_relations": 17, "p_smooth": 0.000295796},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 146, "fb_b": 6, "lp_l": 0, "two_bul_over_sqrt_r": 0.392023, "bul_over_sqrt_r": 0.196011, "extra_prym_unknowns": 0, "ops30": 13036, "wall_ns": 35204, "trials": 24, "hits_0lp": 25, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 25, "p_smooth": 1.041666667},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 146, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 64080, "wall_ns": 83006, "trials": 34, "hits_0lp": 12, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 12, "p_smooth": 0.352941176}
+      ]
+    },
+    {
+      "field_family": "Fq2", "level": "Fq2_q43", "stratum": "S1", "stream": "A_prime", "card_k": 1849, "r": 937, "cofactor": 2, "trace_e": -24, "trace_mod3_zero": true, "c1_square": false, "secret_k": 754,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 754, "fb_b": 3, "lp_l": 3, "two_bul_over_sqrt_r": 0.392023, "bul_over_sqrt_r": 0.196011, "extra_prym_unknowns": 0, "ops30": 3437677, "wall_ns": 9907721, "trials": 37248, "hits_0lp": 0, "hits_1lp": 4, "hits_2lp": 8, "cycles_closed": 9, "total_relations": 12, "p_smooth": 0.000322165},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 754, "fb_b": 6, "lp_l": 0, "two_bul_over_sqrt_r": 0.392023, "bul_over_sqrt_r": 0.196011, "extra_prym_unknowns": 0, "ops30": 13013, "wall_ns": 32479, "trials": 26, "hits_0lp": 16, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 16, "p_smooth": 0.615384615},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 754, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 77994, "wall_ns": 102554, "trials": 98, "hits_0lp": 22, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 22, "p_smooth": 0.224489796}
+      ]
+    },
+    {
+      "field_family": "Fq2", "level": "Fq2_q43", "stratum": "S2", "stream": "A", "card_k": 1849, "r": 929, "cofactor": 2, "trace_e": -8, "trace_mod3_zero": false, "c1_square": false, "secret_k": 575,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 575, "fb_b": 3, "lp_l": 3, "two_bul_over_sqrt_r": 0.393707, "bul_over_sqrt_r": 0.196854, "extra_prym_unknowns": 0, "ops30": 2793256, "wall_ns": 8504370, "trials": 31872, "hits_0lp": 20, "hits_1lp": 3, "hits_2lp": 3, "cycles_closed": 3, "total_relations": 26, "p_smooth": 0.000815763},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 575, "fb_b": 6, "lp_l": 0, "two_bul_over_sqrt_r": 0.393707, "bul_over_sqrt_r": 0.196854, "extra_prym_unknowns": 0, "ops30": 15281, "wall_ns": 54252, "trials": 33, "hits_0lp": 21, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 21, "p_smooth": 0.636363636},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 575, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 59138, "wall_ns": 84407, "trials": 38, "hits_0lp": 8, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 8, "p_smooth": 0.210526316}
+      ]
+    },
+    {
+      "field_family": "Fq2", "level": "Fq2_q43", "stratum": "S2", "stream": "A_prime", "card_k": 1849, "r": 929, "cofactor": 2, "trace_e": -8, "trace_mod3_zero": false, "c1_square": false, "secret_k": 418,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 418, "fb_b": 3, "lp_l": 3, "two_bul_over_sqrt_r": 0.393707, "bul_over_sqrt_r": 0.196854, "extra_prym_unknowns": 0, "ops30": 3831370, "wall_ns": 11809264, "trials": 45312, "hits_0lp": 0, "hits_1lp": 13, "hits_2lp": 4, "cycles_closed": 14, "total_relations": 17, "p_smooth": 0.000375177},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 418, "fb_b": 6, "lp_l": 0, "two_bul_over_sqrt_r": 0.393707, "bul_over_sqrt_r": 0.196854, "extra_prym_unknowns": 0, "ops30": 21036, "wall_ns": 56265, "trials": 55, "hits_0lp": 24, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 24, "p_smooth": 0.436363636},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 418, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 57656, "wall_ns": 77838, "trials": 14, "hits_0lp": 7, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 7, "p_smooth": 0.500000000}
+      ]
+    },
+    {
+      "field_family": "Fq2", "level": "Fq2_q43", "stratum": "S3", "stream": "A", "card_k": 1849, "r": 1811, "cofactor": 1, "trace_e": 39, "trace_mod3_zero": true, "c1_square": true, "secret_k": 483,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 483, "fb_b": 4, "lp_l": 5, "two_bul_over_sqrt_r": 0.422974, "bul_over_sqrt_r": 0.211487, "extra_prym_unknowns": 0, "ops30": 3251776, "wall_ns": 13852662, "trials": 35584, "hits_0lp": 6, "hits_1lp": 3, "hits_2lp": 5, "cycles_closed": 3, "total_relations": 14, "p_smooth": 0.000393435},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 483, "fb_b": 9, "lp_l": 0, "two_bul_over_sqrt_r": 0.422974, "bul_over_sqrt_r": 0.211487, "extra_prym_unknowns": 0, "ops30": 20545, "wall_ns": 76175, "trials": 27, "hits_0lp": 43, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 43, "p_smooth": 1.592592593},
+        {"arm": "glued_2torsion_ic", "executed_e2e": true, "verified": true, "k_recovered": 483, "fb_b": 4, "lp_l": 5, "two_bul_over_sqrt_r": 0.422974, "bul_over_sqrt_r": 0.211487, "extra_prym_unknowns": 0, "ops30": 72435, "wall_ns": 290849, "trials": 136, "hits_0lp": 3, "hits_1lp": 6, "hits_2lp": 1, "cycles_closed": 2, "total_relations": 10, "p_smooth": 0.073529412},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 483, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 70516, "wall_ns": 133332, "trials": 41, "hits_0lp": 11, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 11, "p_smooth": 0.268292683}
+      ]
+    },
+    {
+      "field_family": "Fq2", "level": "Fq2_q43", "stratum": "S3", "stream": "A_prime", "card_k": 1849, "r": 1811, "cofactor": 1, "trace_e": 39, "trace_mod3_zero": true, "c1_square": true, "secret_k": 569,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 569, "fb_b": 4, "lp_l": 5, "two_bul_over_sqrt_r": 0.422974, "bul_over_sqrt_r": 0.211487, "extra_prym_unknowns": 0, "ops30": 2442802, "wall_ns": 8612444, "trials": 23296, "hits_0lp": 2, "hits_1lp": 4, "hits_2lp": 8, "cycles_closed": 7, "total_relations": 14, "p_smooth": 0.000600962},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 569, "fb_b": 9, "lp_l": 0, "two_bul_over_sqrt_r": 0.422974, "bul_over_sqrt_r": 0.211487, "extra_prym_unknowns": 0, "ops30": 18793, "wall_ns": 48673, "trials": 21, "hits_0lp": 31, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 31, "p_smooth": 1.476190476},
+        {"arm": "glued_2torsion_ic", "executed_e2e": true, "verified": true, "k_recovered": 569, "fb_b": 4, "lp_l": 5, "two_bul_over_sqrt_r": 0.422974, "bul_over_sqrt_r": 0.211487, "extra_prym_unknowns": 0, "ops30": 63338, "wall_ns": 184839, "trials": 103, "hits_0lp": 1, "hits_1lp": 2, "hits_2lp": 3, "cycles_closed": 2, "total_relations": 6, "p_smooth": 0.058252427},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 569, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 76952, "wall_ns": 107142, "trials": 69, "hits_0lp": 17, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 17, "p_smooth": 0.246376812}
+      ]
+    },
+    {
+      "field_family": "Fq2", "level": "Fq2_q67", "stratum": "S1", "stream": "A", "card_k": 4489, "r": 4463, "cofactor": 1, "trace_e": 27, "trace_mod3_zero": true, "c1_square": false, "secret_k": 4124,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 4124, "fb_b": 7, "lp_l": 7, "two_bul_over_sqrt_r": 0.419126, "bul_over_sqrt_r": 0.209563, "extra_prym_unknowns": 0, "ops30": 6175647, "wall_ns": 18844745, "trials": 81536, "hits_0lp": 4, "hits_1lp": 10, "hits_2lp": 6, "cycles_closed": 9, "total_relations": 20, "p_smooth": 0.000245290},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 4124, "fb_b": 14, "lp_l": 0, "two_bul_over_sqrt_r": 0.419126, "bul_over_sqrt_r": 0.209563, "extra_prym_unknowns": 0, "ops30": 50748, "wall_ns": 153622, "trials": 47, "hits_0lp": 107, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 107, "p_smooth": 2.276595745},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 4124, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 77763, "wall_ns": 109756, "trials": 95, "hits_0lp": 9, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 9, "p_smooth": 0.094736842}
+      ]
+    },
+    {
+      "field_family": "Fq2", "level": "Fq2_q67", "stratum": "S1", "stream": "A_prime", "card_k": 4489, "r": 4463, "cofactor": 1, "trace_e": 27, "trace_mod3_zero": true, "c1_square": false, "secret_k": 4091,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 4091, "fb_b": 7, "lp_l": 7, "two_bul_over_sqrt_r": 0.419126, "bul_over_sqrt_r": 0.209563, "extra_prym_unknowns": 0, "ops30": 5730952, "wall_ns": 22574280, "trials": 75648, "hits_0lp": 1, "hits_1lp": 10, "hits_2lp": 6, "cycles_closed": 9, "total_relations": 17, "p_smooth": 0.000224725},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 4091, "fb_b": 14, "lp_l": 0, "two_bul_over_sqrt_r": 0.419126, "bul_over_sqrt_r": 0.209563, "extra_prym_unknowns": 0, "ops30": 33355, "wall_ns": 122776, "trials": 22, "hits_0lp": 47, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 47, "p_smooth": 2.136363636},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 4091, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 90527, "wall_ns": 168575, "trials": 147, "hits_0lp": 17, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 17, "p_smooth": 0.115646259}
+      ]
+    },
+    {
+      "field_family": "Fq2", "level": "Fq2_q67", "stratum": "S2", "stream": "A", "card_k": 4489, "r": 2207, "cofactor": 2, "trace_e": 76, "trace_mod3_zero": false, "c1_square": false, "secret_k": 505,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 505, "fb_b": 5, "lp_l": 5, "two_bul_over_sqrt_r": 0.425725, "bul_over_sqrt_r": 0.212862, "extra_prym_unknowns": 0, "ops30": 6265559, "wall_ns": 19022764, "trials": 78848, "hits_0lp": 11, "hits_1lp": 5, "hits_2lp": 1, "cycles_closed": 2, "total_relations": 17, "p_smooth": 0.000215605},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 505, "fb_b": 10, "lp_l": 0, "two_bul_over_sqrt_r": 0.425725, "bul_over_sqrt_r": 0.212862, "extra_prym_unknowns": 0, "ops30": 19801, "wall_ns": 53140, "trials": 18, "hits_0lp": 25, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 25, "p_smooth": 1.388888889},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 505, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 72767, "wall_ns": 99891, "trials": 90, "hits_0lp": 11, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 11, "p_smooth": 0.122222222}
+      ]
+    },
+    {
+      "field_family": "Fq2", "level": "Fq2_q67", "stratum": "S2", "stream": "A_prime", "card_k": 4489, "r": 2207, "cofactor": 2, "trace_e": 76, "trace_mod3_zero": false, "c1_square": false, "secret_k": 935,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 935, "fb_b": 5, "lp_l": 5, "two_bul_over_sqrt_r": 0.425725, "bul_over_sqrt_r": 0.212862, "extra_prym_unknowns": 0, "ops30": 4517103, "wall_ns": 16094359, "trials": 55936, "hits_0lp": 0, "hits_1lp": 7, "hits_2lp": 7, "cycles_closed": 9, "total_relations": 14, "p_smooth": 0.000250286},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 935, "fb_b": 10, "lp_l": 0, "two_bul_over_sqrt_r": 0.425725, "bul_over_sqrt_r": 0.212862, "extra_prym_unknowns": 0, "ops30": 25184, "wall_ns": 74643, "trials": 30, "hits_0lp": 26, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 26, "p_smooth": 0.866666667},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 935, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 64135, "wall_ns": 87091, "trials": 29, "hits_0lp": 5, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 5, "p_smooth": 0.172413793}
+      ]
+    },
+    {
+      "field_family": "Fq2", "level": "Fq2_q67", "stratum": "S3", "stream": "A", "card_k": 4489, "r": 4447, "cofactor": 1, "trace_e": 43, "trace_mod3_zero": false, "c1_square": true, "secret_k": 4367,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 4367, "fb_b": 7, "lp_l": 7, "two_bul_over_sqrt_r": 0.419879, "bul_over_sqrt_r": 0.209940, "extra_prym_unknowns": 0, "ops30": 9155596, "wall_ns": 33137011, "trials": 118144, "hits_0lp": 8, "hits_1lp": 7, "hits_2lp": 6, "cycles_closed": 7, "total_relations": 21, "p_smooth": 0.000177749},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 4367, "fb_b": 14, "lp_l": 0, "two_bul_over_sqrt_r": 0.419879, "bul_over_sqrt_r": 0.209940, "extra_prym_unknowns": 0, "ops30": 34862, "wall_ns": 137397, "trials": 24, "hits_0lp": 44, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 44, "p_smooth": 1.833333333},
+        {"arm": "glued_2torsion_ic", "executed_e2e": true, "verified": true, "k_recovered": 4367, "fb_b": 7, "lp_l": 7, "two_bul_over_sqrt_r": 0.419879, "bul_over_sqrt_r": 0.209940, "extra_prym_unknowns": 0, "ops30": 59174, "wall_ns": 255136, "trials": 82, "hits_0lp": 5, "hits_1lp": 5, "hits_2lp": 1, "cycles_closed": 3, "total_relations": 11, "p_smooth": 0.134146341},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 4367, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 79259, "wall_ns": 148685, "trials": 54, "hits_0lp": 11, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 11, "p_smooth": 0.203703704}
+      ]
+    },
+    {
+      "field_family": "Fq2", "level": "Fq2_q67", "stratum": "S3", "stream": "A_prime", "card_k": 4489, "r": 4447, "cofactor": 1, "trace_e": 43, "trace_mod3_zero": false, "c1_square": true, "secret_k": 243,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 243, "fb_b": 7, "lp_l": 7, "two_bul_over_sqrt_r": 0.419879, "bul_over_sqrt_r": 0.209940, "extra_prym_unknowns": 0, "ops30": 8012403, "wall_ns": 34244335, "trials": 98048, "hits_0lp": 5, "hits_1lp": 12, "hits_2lp": 2, "cycles_closed": 9, "total_relations": 19, "p_smooth": 0.000193783},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 243, "fb_b": 14, "lp_l": 0, "two_bul_over_sqrt_r": 0.419879, "bul_over_sqrt_r": 0.209940, "extra_prym_unknowns": 0, "ops30": 33720, "wall_ns": 118179, "trials": 23, "hits_0lp": 41, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 41, "p_smooth": 1.782608696},
+        {"arm": "glued_2torsion_ic", "executed_e2e": true, "verified": true, "k_recovered": 243, "fb_b": 7, "lp_l": 7, "two_bul_over_sqrt_r": 0.419879, "bul_over_sqrt_r": 0.209940, "extra_prym_unknowns": 0, "ops30": 79239, "wall_ns": 321856, "trials": 135, "hits_0lp": 2, "hits_1lp": 6, "hits_2lp": 2, "cycles_closed": 3, "total_relations": 10, "p_smooth": 0.074074074},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 243, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 92797, "wall_ns": 174965, "trials": 128, "hits_0lp": 21, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 21, "p_smooth": 0.164062500}
+      ]
+    },
+    {
+      "field_family": "Fq2", "level": "Fq2_q103", "stratum": "S1", "stream": "A", "card_k": 10609, "r": 10667, "cofactor": 1, "trace_e": -57, "trace_mod3_zero": true, "c1_square": false, "secret_k": 2689,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 2689, "fb_b": 11, "lp_l": 11, "two_bul_over_sqrt_r": 0.426022, "bul_over_sqrt_r": 0.213011, "extra_prym_unknowns": 0, "ops30": 11652342, "wall_ns": 47583340, "trials": 157056, "hits_0lp": 11, "hits_1lp": 6, "hits_2lp": 6, "cycles_closed": 5, "total_relations": 23, "p_smooth": 0.000146445},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 2689, "fb_b": 21, "lp_l": 0, "two_bul_over_sqrt_r": 0.406657, "bul_over_sqrt_r": 0.203328, "extra_prym_unknowns": 0, "ops30": 65000, "wall_ns": 248034, "trials": 24, "hits_0lp": 86, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 86, "p_smooth": 3.583333333},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 2689, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 147611, "wall_ns": 275817, "trials": 253, "hits_0lp": 48, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 48, "p_smooth": 0.189723320}
+      ]
+    },
+    {
+      "field_family": "Fq2", "level": "Fq2_q103", "stratum": "S1", "stream": "A_prime", "card_k": 10609, "r": 10667, "cofactor": 1, "trace_e": -57, "trace_mod3_zero": true, "c1_square": false, "secret_k": 3407,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 3407, "fb_b": 11, "lp_l": 11, "two_bul_over_sqrt_r": 0.426022, "bul_over_sqrt_r": 0.213011, "extra_prym_unknowns": 0, "ops30": 7883424, "wall_ns": 32148076, "trials": 105984, "hits_0lp": 4, "hits_1lp": 7, "hits_2lp": 11, "cycles_closed": 8, "total_relations": 22, "p_smooth": 0.000207579},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 3407, "fb_b": 21, "lp_l": 0, "two_bul_over_sqrt_r": 0.406657, "bul_over_sqrt_r": 0.203328, "extra_prym_unknowns": 0, "ops30": 70620, "wall_ns": 240504, "trials": 30, "hits_0lp": 119, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 119, "p_smooth": 3.966666667},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 3407, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 104535, "wall_ns": 192591, "trials": 182, "hits_0lp": 21, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 21, "p_smooth": 0.115384615}
+      ]
+    },
+    {
+      "field_family": "Fq2", "level": "Fq2_q103", "stratum": "S2", "stream": "A", "card_k": 10609, "r": 10651, "cofactor": 1, "trace_e": -41, "trace_mod3_zero": false, "c1_square": false, "secret_k": 654,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 654, "fb_b": 11, "lp_l": 11, "two_bul_over_sqrt_r": 0.426341, "bul_over_sqrt_r": 0.213171, "extra_prym_unknowns": 0, "ops30": 13138222, "wall_ns": 55999447, "trials": 178816, "hits_0lp": 10, "hits_1lp": 15, "hits_2lp": 4, "cycles_closed": 11, "total_relations": 29, "p_smooth": 0.000162178},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 654, "fb_b": 21, "lp_l": 0, "two_bul_over_sqrt_r": 0.406962, "bul_over_sqrt_r": 0.203481, "extra_prym_unknowns": 0, "ops30": 60243, "wall_ns": 247353, "trials": 21, "hits_0lp": 70, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 70, "p_smooth": 3.333333333},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 654, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 80770, "wall_ns": 160091, "trials": 37, "hits_0lp": 6, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 6, "p_smooth": 0.162162162}
+      ]
+    },
+    {
+      "field_family": "Fq2", "level": "Fq2_q103", "stratum": "S2", "stream": "A_prime", "card_k": 10609, "r": 10651, "cofactor": 1, "trace_e": -41, "trace_mod3_zero": false, "c1_square": false, "secret_k": 4136,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 4136, "fb_b": 11, "lp_l": 11, "two_bul_over_sqrt_r": 0.426341, "bul_over_sqrt_r": 0.213171, "extra_prym_unknowns": 0, "ops30": 17231708, "wall_ns": 73339279, "trials": 236032, "hits_0lp": 4, "hits_1lp": 16, "hits_2lp": 5, "cycles_closed": 11, "total_relations": 25, "p_smooth": 0.000105918},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 4136, "fb_b": 21, "lp_l": 0, "two_bul_over_sqrt_r": 0.406962, "bul_over_sqrt_r": 0.203481, "extra_prym_unknowns": 0, "ops30": 60308, "wall_ns": 215616, "trials": 21, "hits_0lp": 71, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 71, "p_smooth": 3.380952381},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 4136, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 120328, "wall_ns": 219692, "trials": 225, "hits_0lp": 28, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 28, "p_smooth": 0.124444444}
+      ]
+    },
+    {
+      "field_family": "Fq2", "level": "Fq2_q103", "stratum": "S3", "stream": "A", "card_k": 10609, "r": 10631, "cofactor": 1, "trace_e": -21, "trace_mod3_zero": true, "c1_square": true, "secret_k": 3182,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 3182, "fb_b": 11, "lp_l": 11, "two_bul_over_sqrt_r": 0.426742, "bul_over_sqrt_r": 0.213371, "extra_prym_unknowns": 0, "ops30": 14063361, "wall_ns": 56872286, "trials": 183552, "hits_0lp": 3, "hits_1lp": 11, "hits_2lp": 10, "cycles_closed": 11, "total_relations": 24, "p_smooth": 0.000130753},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 3182, "fb_b": 21, "lp_l": 0, "two_bul_over_sqrt_r": 0.407345, "bul_over_sqrt_r": 0.203672, "extra_prym_unknowns": 0, "ops30": 65629, "wall_ns": 267925, "trials": 25, "hits_0lp": 104, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 104, "p_smooth": 4.160000000},
+        {"arm": "glued_2torsion_ic", "executed_e2e": true, "verified": true, "k_recovered": 3182, "fb_b": 11, "lp_l": 11, "two_bul_over_sqrt_r": 0.426742, "bul_over_sqrt_r": 0.213371, "extra_prym_unknowns": 0, "ops30": 89510, "wall_ns": 370911, "trials": 164, "hits_0lp": 3, "hits_1lp": 10, "hits_2lp": 2, "cycles_closed": 4, "total_relations": 15, "p_smooth": 0.091463415},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 3182, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 94567, "wall_ns": 185109, "trials": 82, "hits_0lp": 14, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 14, "p_smooth": 0.170731707}
+      ]
+    },
+    {
+      "field_family": "Fq2", "level": "Fq2_q103", "stratum": "S3", "stream": "A_prime", "card_k": 10609, "r": 10631, "cofactor": 1, "trace_e": -21, "trace_mod3_zero": true, "c1_square": true, "secret_k": 4499,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 4499, "fb_b": 11, "lp_l": 11, "two_bul_over_sqrt_r": 0.426742, "bul_over_sqrt_r": 0.213371, "extra_prym_unknowns": 0, "ops30": 26447248, "wall_ns": 108048796, "trials": 357504, "hits_0lp": 5, "hits_1lp": 14, "hits_2lp": 9, "cycles_closed": 12, "total_relations": 28, "p_smooth": 0.000078321},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 4499, "fb_b": 21, "lp_l": 0, "two_bul_over_sqrt_r": 0.407345, "bul_over_sqrt_r": 0.203672, "extra_prym_unknowns": 0, "ops30": 59959, "wall_ns": 246543, "trials": 20, "hits_0lp": 79, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 79, "p_smooth": 3.950000000},
+        {"arm": "glued_2torsion_ic", "executed_e2e": true, "verified": true, "k_recovered": 4499, "fb_b": 11, "lp_l": 11, "two_bul_over_sqrt_r": 0.426742, "bul_over_sqrt_r": 0.213371, "extra_prym_unknowns": 0, "ops30": 103251, "wall_ns": 431352, "trials": 187, "hits_0lp": 11, "hits_1lp": 3, "hits_2lp": 5, "cycles_closed": 1, "total_relations": 19, "p_smooth": 0.101604278},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 4499, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 111378, "wall_ns": 216637, "trials": 238, "hits_0lp": 23, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 23, "p_smooth": 0.096638655}
+      ]
+    },
+    {
+      "field_family": "Fq2", "level": "Fq2_q151", "stratum": "S1", "stream": "A", "card_k": 22801, "r": 22541, "cofactor": 1, "trace_e": 261, "trace_mod3_zero": true, "c1_square": false, "secret_k": 6350,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 6350, "fb_b": 16, "lp_l": 16, "two_bul_over_sqrt_r": 0.426278, "bul_over_sqrt_r": 0.213139, "extra_prym_unknowns": 0, "ops30": 40382710, "wall_ns": 136295989, "trials": 560896, "hits_0lp": 7, "hits_1lp": 17, "hits_2lp": 6, "cycles_closed": 11, "total_relations": 30, "p_smooth": 0.000053486},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 6350, "fb_b": 27, "lp_l": 0, "two_bul_over_sqrt_r": 0.359672, "bul_over_sqrt_r": 0.179836, "extra_prym_unknowns": 0, "ops30": 99599, "wall_ns": 313193, "trials": 30, "hits_0lp": 88, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 88, "p_smooth": 2.933333333},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 6350, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 162972, "wall_ns": 246082, "trials": 443, "hits_0lp": 44, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 44, "p_smooth": 0.099322799}
+      ]
+    },
+    {
+      "field_family": "Fq2", "level": "Fq2_q151", "stratum": "S1", "stream": "A_prime", "card_k": 22801, "r": 22541, "cofactor": 1, "trace_e": 261, "trace_mod3_zero": true, "c1_square": false, "secret_k": 825,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 825, "fb_b": 16, "lp_l": 16, "two_bul_over_sqrt_r": 0.426278, "bul_over_sqrt_r": 0.213139, "extra_prym_unknowns": 0, "ops30": 46037635, "wall_ns": 153136786, "trials": 640384, "hits_0lp": 12, "hits_1lp": 10, "hits_2lp": 11, "cycles_closed": 7, "total_relations": 33, "p_smooth": 0.000051532},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 825, "fb_b": 27, "lp_l": 0, "two_bul_over_sqrt_r": 0.359672, "bul_over_sqrt_r": 0.179836, "extra_prym_unknowns": 0, "ops30": 101232, "wall_ns": 322717, "trials": 28, "hits_0lp": 129, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 129, "p_smooth": 4.607142857},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 825, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 115691, "wall_ns": 174474, "trials": 152, "hits_0lp": 23, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 23, "p_smooth": 0.151315789}
+      ]
+    },
+    {
+      "field_family": "Fq2", "level": "Fq2_q151", "stratum": "S2", "stream": "A", "card_k": 22801, "r": 11261, "cofactor": 2, "trace_e": 280, "trace_mod3_zero": false, "c1_square": false, "secret_k": 9317,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 9317, "fb_b": 11, "lp_l": 11, "two_bul_over_sqrt_r": 0.414633, "bul_over_sqrt_r": 0.207317, "extra_prym_unknowns": 0, "ops30": 27691819, "wall_ns": 100603005, "trials": 379648, "hits_0lp": 5, "hits_1lp": 13, "hits_2lp": 8, "cycles_closed": 12, "total_relations": 26, "p_smooth": 0.000068484},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 9317, "fb_b": 22, "lp_l": 0, "two_bul_over_sqrt_r": 0.414633, "bul_over_sqrt_r": 0.207317, "extra_prym_unknowns": 0, "ops30": 65269, "wall_ns": 195054, "trials": 19, "hits_0lp": 66, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 66, "p_smooth": 3.473684211},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 9317, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 118510, "wall_ns": 178830, "trials": 230, "hits_0lp": 28, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 28, "p_smooth": 0.121739130}
+      ]
+    },
+    {
+      "field_family": "Fq2", "level": "Fq2_q151", "stratum": "S2", "stream": "A_prime", "card_k": 22801, "r": 11261, "cofactor": 2, "trace_e": 280, "trace_mod3_zero": false, "c1_square": false, "secret_k": 4439,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 4439, "fb_b": 11, "lp_l": 11, "two_bul_over_sqrt_r": 0.414633, "bul_over_sqrt_r": 0.207317, "extra_prym_unknowns": 0, "ops30": 44994510, "wall_ns": 142987610, "trials": 621056, "hits_0lp": 4, "hits_1lp": 14, "hits_2lp": 9, "cycles_closed": 12, "total_relations": 27, "p_smooth": 0.000043474},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 4439, "fb_b": 22, "lp_l": 0, "two_bul_over_sqrt_r": 0.414633, "bul_over_sqrt_r": 0.207317, "extra_prym_unknowns": 0, "ops30": 59884, "wall_ns": 200764, "trials": 13, "hits_0lp": 57, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 57, "p_smooth": 4.384615385},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 4439, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 122042, "wall_ns": 189206, "trials": 264, "hits_0lp": 30, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 30, "p_smooth": 0.113636364}
+      ]
+    },
+    {
+      "field_family": "Fq2", "level": "Fq2_q151", "stratum": "S3", "stream": "A", "card_k": 22801, "r": 22619, "cofactor": 1, "trace_e": 183, "trace_mod3_zero": true, "c1_square": true, "secret_k": 21454,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 21454, "fb_b": 16, "lp_l": 16, "two_bul_over_sqrt_r": 0.425543, "bul_over_sqrt_r": 0.212771, "extra_prym_unknowns": 0, "ops30": 54750835, "wall_ns": 181602369, "trials": 752000, "hits_0lp": 6, "hits_1lp": 18, "hits_2lp": 10, "cycles_closed": 14, "total_relations": 34, "p_smooth": 0.000045213},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 21454, "fb_b": 27, "lp_l": 0, "two_bul_over_sqrt_r": 0.359052, "bul_over_sqrt_r": 0.179526, "extra_prym_unknowns": 0, "ops30": 104670, "wall_ns": 283358, "trials": 34, "hits_0lp": 86, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 86, "p_smooth": 2.529411765},
+        {"arm": "glued_2torsion_ic", "executed_e2e": true, "verified": true, "k_recovered": 21454, "fb_b": 16, "lp_l": 16, "two_bul_over_sqrt_r": 0.425543, "bul_over_sqrt_r": 0.212771, "extra_prym_unknowns": 0, "ops30": 121282, "wall_ns": 389519, "trials": 234, "hits_0lp": 6, "hits_1lp": 10, "hits_2lp": 5, "cycles_closed": 2, "total_relations": 21, "p_smooth": 0.089743590},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 21454, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 123323, "wall_ns": 188215, "trials": 241, "hits_0lp": 24, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 24, "p_smooth": 0.099585062}
+      ]
+    },
+    {
+      "field_family": "Fq2", "level": "Fq2_q151", "stratum": "S3", "stream": "A_prime", "card_k": 22801, "r": 22619, "cofactor": 1, "trace_e": 183, "trace_mod3_zero": true, "c1_square": true, "secret_k": 2565,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 2565, "fb_b": 16, "lp_l": 16, "two_bul_over_sqrt_r": 0.425543, "bul_over_sqrt_r": 0.212771, "extra_prym_unknowns": 0, "ops30": 52771914, "wall_ns": 198011664, "trials": 724992, "hits_0lp": 12, "hits_1lp": 18, "hits_2lp": 7, "cycles_closed": 11, "total_relations": 37, "p_smooth": 0.000051035},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 2565, "fb_b": 27, "lp_l": 0, "two_bul_over_sqrt_r": 0.359052, "bul_over_sqrt_r": 0.179526, "extra_prym_unknowns": 0, "ops30": 110917, "wall_ns": 354426, "trials": 40, "hits_0lp": 119, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 119, "p_smooth": 2.975000000},
+        {"arm": "glued_2torsion_ic", "executed_e2e": true, "verified": true, "k_recovered": 2565, "fb_b": 16, "lp_l": 16, "two_bul_over_sqrt_r": 0.425543, "bul_over_sqrt_r": 0.212771, "extra_prym_unknowns": 0, "ops30": 132114, "wall_ns": 380315, "trials": 263, "hits_0lp": 8, "hits_1lp": 10, "hits_2lp": 6, "cycles_closed": 3, "total_relations": 24, "p_smooth": 0.091254753},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 2565, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 108546, "wall_ns": 165721, "trials": 169, "hits_0lp": 17, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 17, "p_smooth": 0.100591716}
+      ]
+    },
+    {
+      "field_family": "Fq2", "level": "Fq2_q211", "stratum": "S1", "stream": "A", "card_k": 44521, "r": 22441, "cofactor": 2, "trace_e": -360, "trace_mod3_zero": true, "c1_square": false, "secret_k": 15177,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 15177, "fb_b": 16, "lp_l": 16, "two_bul_over_sqrt_r": 0.427227, "bul_over_sqrt_r": 0.213614, "extra_prym_unknowns": 0, "ops30": 86974003, "wall_ns": 294904162, "trials": 1210496, "hits_0lp": 6, "hits_1lp": 16, "hits_2lp": 6, "cycles_closed": 11, "total_relations": 28, "p_smooth": 0.000023131},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 15177, "fb_b": 32, "lp_l": 0, "two_bul_over_sqrt_r": 0.427227, "bul_over_sqrt_r": 0.213614, "extra_prym_unknowns": 0, "ops30": 124364, "wall_ns": 349138, "trials": 22, "hits_0lp": 100, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 100, "p_smooth": 4.545454545},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 15177, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 135544, "wall_ns": 199662, "trials": 237, "hits_0lp": 32, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 32, "p_smooth": 0.135021097}
+      ]
+    },
+    {
+      "field_family": "Fq2", "level": "Fq2_q211", "stratum": "S1", "stream": "A_prime", "card_k": 44521, "r": 22441, "cofactor": 2, "trace_e": -360, "trace_mod3_zero": true, "c1_square": false, "secret_k": 14256,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 14256, "fb_b": 16, "lp_l": 16, "two_bul_over_sqrt_r": 0.427227, "bul_over_sqrt_r": 0.213614, "extra_prym_unknowns": 0, "ops30": 125247214, "wall_ns": 407821155, "trials": 1748224, "hits_0lp": 6, "hits_1lp": 17, "hits_2lp": 10, "cycles_closed": 13, "total_relations": 33, "p_smooth": 0.000018876},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 14256, "fb_b": 32, "lp_l": 0, "two_bul_over_sqrt_r": 0.427227, "bul_over_sqrt_r": 0.213614, "extra_prym_unknowns": 0, "ops30": 127181, "wall_ns": 515729, "trials": 25, "hits_0lp": 122, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 122, "p_smooth": 4.880000000},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 14256, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 142685, "wall_ns": 265181, "trials": 244, "hits_0lp": 36, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 36, "p_smooth": 0.147540984}
+      ]
+    },
+    {
+      "field_family": "Fq2", "level": "Fq2_q211", "stratum": "S2", "stream": "A", "card_k": 44521, "r": 44497, "cofactor": 1, "trace_e": 25, "trace_mod3_zero": false, "c1_square": false, "secret_k": 31997,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 31997, "fb_b": 22, "lp_l": 23, "two_bul_over_sqrt_r": 0.426655, "bul_over_sqrt_r": 0.213328, "extra_prym_unknowns": 0, "ops30": 58146145, "wall_ns": 187282061, "trials": 807808, "hits_0lp": 12, "hits_1lp": 17, "hits_2lp": 13, "cycles_closed": 13, "total_relations": 42, "p_smooth": 0.000051993},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 31997, "fb_b": 34, "lp_l": 0, "two_bul_over_sqrt_r": 0.322362, "bul_over_sqrt_r": 0.161181, "extra_prym_unknowns": 0, "ops30": 142522, "wall_ns": 390590, "trials": 28, "hits_0lp": 101, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 101, "p_smooth": 3.607142857},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 31997, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 143849, "wall_ns": 211770, "trials": 597, "hits_0lp": 27, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 27, "p_smooth": 0.045226131}
+      ]
+    },
+    {
+      "field_family": "Fq2", "level": "Fq2_q211", "stratum": "S2", "stream": "A_prime", "card_k": 44521, "r": 44497, "cofactor": 1, "trace_e": 25, "trace_mod3_zero": false, "c1_square": false, "secret_k": 30886,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 30886, "fb_b": 22, "lp_l": 23, "two_bul_over_sqrt_r": 0.426655, "bul_over_sqrt_r": 0.213328, "extra_prym_unknowns": 0, "ops30": 102002900, "wall_ns": 340949358, "trials": 1423104, "hits_0lp": 13, "hits_1lp": 20, "hits_2lp": 9, "cycles_closed": 11, "total_relations": 42, "p_smooth": 0.000029513},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 30886, "fb_b": 34, "lp_l": 0, "two_bul_over_sqrt_r": 0.322362, "bul_over_sqrt_r": 0.161181, "extra_prym_unknowns": 0, "ops30": 140682, "wall_ns": 512224, "trials": 27, "hits_0lp": 96, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 96, "p_smooth": 3.555555556},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 30886, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 131379, "wall_ns": 213072, "trials": 375, "hits_0lp": 23, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 23, "p_smooth": 0.061333333}
+      ]
+    },
+    {
+      "field_family": "Fq2", "level": "Fq2_q211", "stratum": "S3", "stream": "A", "card_k": 44521, "r": 44159, "cofactor": 1, "trace_e": 363, "trace_mod3_zero": true, "c1_square": true, "secret_k": 478,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 478, "fb_b": 22, "lp_l": 23, "two_bul_over_sqrt_r": 0.428285, "bul_over_sqrt_r": 0.214143, "extra_prym_unknowns": 0, "ops30": 132850437, "wall_ns": 470349788, "trials": 1848832, "hits_0lp": 14, "hits_1lp": 23, "hits_2lp": 9, "cycles_closed": 16, "total_relations": 46, "p_smooth": 0.000024881},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 478, "fb_b": 34, "lp_l": 0, "two_bul_over_sqrt_r": 0.323593, "bul_over_sqrt_r": 0.161797, "extra_prym_unknowns": 0, "ops30": 153966, "wall_ns": 450610, "trials": 37, "hits_0lp": 115, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 115, "p_smooth": 3.108108108},
+        {"arm": "glued_2torsion_ic", "executed_e2e": true, "verified": true, "k_recovered": 478, "fb_b": 22, "lp_l": 23, "two_bul_over_sqrt_r": 0.428285, "bul_over_sqrt_r": 0.214143, "extra_prym_unknowns": 0, "ops30": 123197, "wall_ns": 440275, "trials": 235, "hits_0lp": 4, "hits_1lp": 13, "hits_2lp": 7, "cycles_closed": 5, "total_relations": 24, "p_smooth": 0.102127660},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 478, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 113092, "wall_ns": 175635, "trials": 166, "hits_0lp": 16, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 16, "p_smooth": 0.096385542}
+      ]
+    },
+    {
+      "field_family": "Fq2", "level": "Fq2_q211", "stratum": "S3", "stream": "A_prime", "card_k": 44521, "r": 44159, "cofactor": 1, "trace_e": 363, "trace_mod3_zero": true, "c1_square": true, "secret_k": 4274,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 4274, "fb_b": 22, "lp_l": 23, "two_bul_over_sqrt_r": 0.428285, "bul_over_sqrt_r": 0.214143, "extra_prym_unknowns": 0, "ops30": 134188440, "wall_ns": 527462498, "trials": 1866624, "hits_0lp": 8, "hits_1lp": 24, "hits_2lp": 12, "cycles_closed": 17, "total_relations": 44, "p_smooth": 0.000023572},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 4274, "fb_b": 34, "lp_l": 0, "two_bul_over_sqrt_r": 0.323593, "bul_over_sqrt_r": 0.161797, "extra_prym_unknowns": 0, "ops30": 150014, "wall_ns": 509970, "trials": 34, "hits_0lp": 106, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 106, "p_smooth": 3.117647059},
+        {"arm": "glued_2torsion_ic", "executed_e2e": true, "verified": true, "k_recovered": 4274, "fb_b": 22, "lp_l": 23, "two_bul_over_sqrt_r": 0.428285, "bul_over_sqrt_r": 0.214143, "extra_prym_unknowns": 0, "ops30": 209968, "wall_ns": 814871, "trials": 478, "hits_0lp": 7, "hits_1lp": 20, "hits_2lp": 13, "cycles_closed": 12, "total_relations": 40, "p_smooth": 0.083682008},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 4274, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 154753, "wall_ns": 245341, "trials": 566, "hits_0lp": 34, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 34, "p_smooth": 0.060070671}
+      ]
+    },
+    {
+      "field_family": "Fq2", "level": "Fq2_q307", "stratum": "S1", "stream": "A", "card_k": 94249, "r": 94463, "cofactor": 1, "trace_e": -213, "trace_mod3_zero": true, "c1_square": false, "secret_k": 41800,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 41800, "fb_b": 33, "lp_l": 33, "two_bul_over_sqrt_r": 0.429480, "bul_over_sqrt_r": 0.214740, "extra_prym_unknowns": 0, "ops30": 324974876, "wall_ns": 1036909483, "trials": 4552448, "hits_0lp": 15, "hits_1lp": 35, "hits_2lp": 15, "cycles_closed": 21, "total_relations": 65, "p_smooth": 0.000014278},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 41800, "fb_b": 44, "lp_l": 0, "two_bul_over_sqrt_r": 0.286320, "bul_over_sqrt_r": 0.143160, "extra_prym_unknowns": 0, "ops30": 230855, "wall_ns": 681239, "trials": 33, "hits_0lp": 128, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 128, "p_smooth": 3.878787879},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 41800, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 137904, "wall_ns": 219863, "trials": 452, "hits_0lp": 20, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 20, "p_smooth": 0.044247788}
+      ]
+    },
+    {
+      "field_family": "Fq2", "level": "Fq2_q307", "stratum": "S1", "stream": "A_prime", "card_k": 94249, "r": 94463, "cofactor": 1, "trace_e": -213, "trace_mod3_zero": true, "c1_square": false, "secret_k": 5108,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 5108, "fb_b": 33, "lp_l": 33, "two_bul_over_sqrt_r": 0.429480, "bul_over_sqrt_r": 0.214740, "extra_prym_unknowns": 0, "ops30": 341596962, "wall_ns": 1082419170, "trials": 4786304, "hits_0lp": 17, "hits_1lp": 30, "hits_2lp": 17, "cycles_closed": 18, "total_relations": 64, "p_smooth": 0.000013371},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 5108, "fb_b": 44, "lp_l": 0, "two_bul_over_sqrt_r": 0.286320, "bul_over_sqrt_r": 0.143160, "extra_prym_unknowns": 0, "ops30": 250889, "wall_ns": 901873, "trials": 48, "hits_0lp": 136, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 136, "p_smooth": 2.833333333},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 5108, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 169396, "wall_ns": 264229, "trials": 358, "hits_0lp": 37, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 37, "p_smooth": 0.103351955}
+      ]
+    },
+    {
+      "field_family": "Fq2", "level": "Fq2_q307", "stratum": "S2", "stream": "A", "card_k": 94249, "r": 94321, "cofactor": 1, "trace_e": -71, "trace_mod3_zero": false, "c1_square": false, "secret_k": 73004,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 73004, "fb_b": 33, "lp_l": 33, "two_bul_over_sqrt_r": 0.429803, "bul_over_sqrt_r": 0.214902, "extra_prym_unknowns": 0, "ops30": 265180258, "wall_ns": 819032952, "trials": 3712256, "hits_0lp": 20, "hits_1lp": 23, "hits_2lp": 20, "cycles_closed": 16, "total_relations": 63, "p_smooth": 0.000016971},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 73004, "fb_b": 44, "lp_l": 0, "two_bul_over_sqrt_r": 0.286536, "bul_over_sqrt_r": 0.143268, "extra_prym_unknowns": 0, "ops30": 259107, "wall_ns": 858367, "trials": 50, "hits_0lp": 251, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 251, "p_smooth": 5.020000000},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 73004, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 128047, "wall_ns": 213833, "trials": 383, "hits_0lp": 16, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 16, "p_smooth": 0.041775457}
+      ]
+    },
+    {
+      "field_family": "Fq2", "level": "Fq2_q307", "stratum": "S2", "stream": "A_prime", "card_k": 94249, "r": 94321, "cofactor": 1, "trace_e": -71, "trace_mod3_zero": false, "c1_square": false, "secret_k": 447,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 447, "fb_b": 33, "lp_l": 33, "two_bul_over_sqrt_r": 0.429803, "bul_over_sqrt_r": 0.214902, "extra_prym_unknowns": 0, "ops30": 202856452, "wall_ns": 650788648, "trials": 2838400, "hits_0lp": 13, "hits_1lp": 26, "hits_2lp": 8, "cycles_closed": 10, "total_relations": 47, "p_smooth": 0.000016559},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 447, "fb_b": 44, "lp_l": 0, "two_bul_over_sqrt_r": 0.286536, "bul_over_sqrt_r": 0.143268, "extra_prym_unknowns": 0, "ops30": 234128, "wall_ns": 845177, "trials": 33, "hits_0lp": 136, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 136, "p_smooth": 4.121212121},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 447, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 133995, "wall_ns": 218190, "trials": 282, "hits_0lp": 20, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 20, "p_smooth": 0.070921986}
+      ]
+    },
+    {
+      "field_family": "Fq2", "level": "Fq2_q307", "stratum": "S3", "stream": "A", "card_k": 94249, "r": 93787, "cofactor": 1, "trace_e": 463, "trace_mod3_zero": false, "c1_square": true, "secret_k": 48306,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 48306, "fb_b": 32, "lp_l": 33, "two_bul_over_sqrt_r": 0.424494, "bul_over_sqrt_r": 0.212247, "extra_prym_unknowns": 0, "ops30": 466855490, "wall_ns": 1531594251, "trials": 6533248, "hits_0lp": 15, "hits_1lp": 26, "hits_2lp": 21, "cycles_closed": 19, "total_relations": 62, "p_smooth": 0.000009490},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 48306, "fb_b": 44, "lp_l": 0, "two_bul_over_sqrt_r": 0.287350, "bul_over_sqrt_r": 0.143675, "extra_prym_unknowns": 0, "ops30": 244467, "wall_ns": 682922, "trials": 42, "hits_0lp": 145, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 145, "p_smooth": 3.452380952},
+        {"arm": "glued_2torsion_ic", "executed_e2e": true, "verified": true, "k_recovered": 48306, "fb_b": 32, "lp_l": 33, "two_bul_over_sqrt_r": 0.424494, "bul_over_sqrt_r": 0.212247, "extra_prym_unknowns": 0, "ops30": 155632, "wall_ns": 448398, "trials": 330, "hits_0lp": 6, "hits_1lp": 13, "hits_2lp": 5, "cycles_closed": 3, "total_relations": 24, "p_smooth": 0.072727273},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 48306, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 163332, "wall_ns": 260764, "trials": 393, "hits_0lp": 34, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 34, "p_smooth": 0.086513995}
+      ]
+    },
+    {
+      "field_family": "Fq2", "level": "Fq2_q307", "stratum": "S3", "stream": "A_prime", "card_k": 94249, "r": 93787, "cofactor": 1, "trace_e": 463, "trace_mod3_zero": false, "c1_square": true, "secret_k": 77240,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 77240, "fb_b": 32, "lp_l": 33, "two_bul_over_sqrt_r": 0.424494, "bul_over_sqrt_r": 0.212247, "extra_prym_unknowns": 0, "ops30": 402544108, "wall_ns": 1367927934, "trials": 5630464, "hits_0lp": 13, "hits_1lp": 35, "hits_2lp": 11, "cycles_closed": 23, "total_relations": 59, "p_smooth": 0.000010479},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 77240, "fb_b": 44, "lp_l": 0, "two_bul_over_sqrt_r": 0.287350, "bul_over_sqrt_r": 0.143675, "extra_prym_unknowns": 0, "ops30": 243395, "wall_ns": 817385, "trials": 42, "hits_0lp": 136, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 136, "p_smooth": 3.238095238},
+        {"arm": "glued_2torsion_ic", "executed_e2e": true, "verified": true, "k_recovered": 77240, "fb_b": 32, "lp_l": 33, "two_bul_over_sqrt_r": 0.424494, "bul_over_sqrt_r": 0.212247, "extra_prym_unknowns": 0, "ops30": 219305, "wall_ns": 664584, "trials": 503, "hits_0lp": 9, "hits_1lp": 21, "hits_2lp": 12, "cycles_closed": 8, "total_relations": 42, "p_smooth": 0.083499006},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 77240, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 110286, "wall_ns": 178249, "trials": 134, "hits_0lp": 10, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 10, "p_smooth": 0.074626866}
+      ]
+    },
+    {
+      "field_family": "Fq3", "level": "Fq3_q17", "stratum": "S1", "stream": "A", "card_k": 4913, "r": 811, "cofactor": 6, "trace_e": 48, "trace_mod3_zero": true, "c1_square": false, "secret_k": 513,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 513, "fb_b": 3, "lp_l": 3, "two_bul_over_sqrt_r": 0.421377, "bul_over_sqrt_r": 0.210688, "extra_prym_unknowns": 0, "ops30": 20881839, "wall_ns": 52739681, "trials": 23680, "hits_0lp": 18, "hits_1lp": 0, "hits_2lp": 1, "cycles_closed": 0, "total_relations": 19, "p_smooth": 0.000802365},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 513, "fb_b": 6, "lp_l": 0, "two_bul_over_sqrt_r": 0.421377, "bul_over_sqrt_r": 0.210688, "extra_prym_unknowns": 0, "ops30": 34038, "wall_ns": 63476, "trials": 23, "hits_0lp": 14, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 14, "p_smooth": 0.608695652},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 513, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 157306, "wall_ns": 208885, "trials": 58, "hits_0lp": 17, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 17, "p_smooth": 0.293103448}
+      ]
+    },
+    {
+      "field_family": "Fq3", "level": "Fq3_q17", "stratum": "S1", "stream": "A_prime", "card_k": 4913, "r": 811, "cofactor": 6, "trace_e": 48, "trace_mod3_zero": true, "c1_square": false, "secret_k": 450,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 450, "fb_b": 3, "lp_l": 3, "two_bul_over_sqrt_r": 0.421377, "bul_over_sqrt_r": 0.210688, "extra_prym_unknowns": 0, "ops30": 59301735, "wall_ns": 106481287, "trials": 28416, "hits_0lp": 10, "hits_1lp": 0, "hits_2lp": 8, "cycles_closed": 5, "total_relations": 18, "p_smooth": 0.000633446},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 450, "fb_b": 6, "lp_l": 0, "two_bul_over_sqrt_r": 0.421377, "bul_over_sqrt_r": 0.210688, "extra_prym_unknowns": 0, "ops30": 26801, "wall_ns": 49705, "trials": 13, "hits_0lp": 12, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 12, "p_smooth": 0.923076923},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 450, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 146396, "wall_ns": 194063, "trials": 34, "hits_0lp": 14, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 14, "p_smooth": 0.411764706}
+      ]
+    },
+    {
+      "field_family": "Fq3", "level": "Fq3_q17", "stratum": "S2", "stream": "A", "card_k": 4913, "r": 5023, "cofactor": 1, "trace_e": -109, "trace_mod3_zero": false, "c1_square": false, "secret_k": 4405,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 4405, "fb_b": 5, "lp_l": 5, "two_bul_over_sqrt_r": 0.282194, "bul_over_sqrt_r": 0.141097, "extra_prym_unknowns": 0, "ops30": 19037054, "wall_ns": 30366044, "trials": 22144, "hits_0lp": 3, "hits_1lp": 6, "hits_2lp": 5, "cycles_closed": 7, "total_relations": 14, "p_smooth": 0.000632225},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 4405, "fb_b": 12, "lp_l": 0, "two_bul_over_sqrt_r": 0.338633, "bul_over_sqrt_r": 0.169317, "extra_prym_unknowns": 0, "ops30": 138512, "wall_ns": 280834, "trials": 62, "hits_0lp": 103, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 103, "p_smooth": 1.661290323},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 4405, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 261596, "wall_ns": 351832, "trials": 263, "hits_0lp": 30, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 30, "p_smooth": 0.114068441}
+      ]
+    },
+    {
+      "field_family": "Fq3", "level": "Fq3_q17", "stratum": "S2", "stream": "A_prime", "card_k": 4913, "r": 5023, "cofactor": 1, "trace_e": -109, "trace_mod3_zero": false, "c1_square": false, "secret_k": 403,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 403, "fb_b": 5, "lp_l": 5, "two_bul_over_sqrt_r": 0.282194, "bul_over_sqrt_r": 0.141097, "extra_prym_unknowns": 0, "ops30": 19603251, "wall_ns": 30424553, "trials": 32384, "hits_0lp": 2, "hits_1lp": 12, "hits_2lp": 2, "cycles_closed": 9, "total_relations": 16, "p_smooth": 0.000494071},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 403, "fb_b": 12, "lp_l": 0, "two_bul_over_sqrt_r": 0.338633, "bul_over_sqrt_r": 0.169317, "extra_prym_unknowns": 0, "ops30": 103837, "wall_ns": 199091, "trials": 43, "hits_0lp": 23, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 23, "p_smooth": 0.534883721},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 403, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 182256, "wall_ns": 238660, "trials": 97, "hits_0lp": 8, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 8, "p_smooth": 0.082474227}
+      ]
+    },
+    {
+      "field_family": "Fq3", "level": "Fq3_q17", "stratum": "S3", "stream": "A", "card_k": 4913, "r": 1229, "cofactor": 4, "trace_e": -2, "trace_mod3_zero": false, "c1_square": true, "secret_k": 532,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 532, "fb_b": 3, "lp_l": 4, "two_bul_over_sqrt_r": 0.399349, "bul_over_sqrt_r": 0.199674, "extra_prym_unknowns": 0, "ops30": 23844769, "wall_ns": 36987570, "trials": 50688, "hits_0lp": 19, "hits_1lp": 1, "hits_2lp": 6, "cycles_closed": 4, "total_relations": 26, "p_smooth": 0.000512942},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 532, "fb_b": 7, "lp_l": 0, "two_bul_over_sqrt_r": 0.399349, "bul_over_sqrt_r": 0.199674, "extra_prym_unknowns": 0, "ops30": 36128, "wall_ns": 69205, "trials": 18, "hits_0lp": 19, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 19, "p_smooth": 1.055555556},
+        {"arm": "glued_2torsion_ic", "executed_e2e": true, "verified": true, "k_recovered": 532, "fb_b": 15, "lp_l": 0, "two_bul_over_sqrt_r": 0.855747, "bul_over_sqrt_r": 0.427873, "extra_prym_unknowns": 0, "ops30": 649278, "wall_ns": 1942745, "trials": 1420, "hits_0lp": 47, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 47, "p_smooth": 0.033098592},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 532, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 163436, "wall_ns": 219843, "trials": 55, "hits_0lp": 14, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 14, "p_smooth": 0.254545455}
+      ]
+    },
+    {
+      "field_family": "Fq3", "level": "Fq3_q17", "stratum": "S3", "stream": "A_prime", "card_k": 4913, "r": 1229, "cofactor": 4, "trace_e": -2, "trace_mod3_zero": false, "c1_square": true, "secret_k": 831,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 831, "fb_b": 3, "lp_l": 4, "two_bul_over_sqrt_r": 0.399349, "bul_over_sqrt_r": 0.199674, "extra_prym_unknowns": 0, "ops30": 22211218, "wall_ns": 33864871, "trials": 57088, "hits_0lp": 12, "hits_1lp": 3, "hits_2lp": 3, "cycles_closed": 3, "total_relations": 18, "p_smooth": 0.000315303},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 831, "fb_b": 7, "lp_l": 0, "two_bul_over_sqrt_r": 0.399349, "bul_over_sqrt_r": 0.199674, "extra_prym_unknowns": 0, "ops30": 48211, "wall_ns": 94173, "trials": 31, "hits_0lp": 19, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 19, "p_smooth": 0.612903226},
+        {"arm": "glued_2torsion_ic", "executed_e2e": true, "verified": true, "k_recovered": 831, "fb_b": 15, "lp_l": 0, "two_bul_over_sqrt_r": 0.855747, "bul_over_sqrt_r": 0.427873, "extra_prym_unknowns": 0, "ops30": 314675, "wall_ns": 914992, "trials": 636, "hits_0lp": 49, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 49, "p_smooth": 0.077044025},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 831, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 153841, "wall_ns": 207724, "trials": 46, "hits_0lp": 11, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 11, "p_smooth": 0.239130435}
+      ]
+    },
+    {
+      "field_family": "Fq3", "level": "Fq3_q23", "stratum": "S1", "stream": "A", "card_k": 12167, "r": 4007, "cofactor": 3, "trace_e": 147, "trace_mod3_zero": true, "c1_square": false, "secret_k": 1629,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 1629, "fb_b": 5, "lp_l": 6, "two_bul_over_sqrt_r": 0.347547, "bul_over_sqrt_r": 0.173773, "extra_prym_unknowns": 0, "ops30": 43059077, "wall_ns": 95754959, "trials": 89600, "hits_0lp": 14, "hits_1lp": 3, "hits_2lp": 5, "cycles_closed": 2, "total_relations": 22, "p_smooth": 0.000245536},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 1629, "fb_b": 13, "lp_l": 0, "two_bul_over_sqrt_r": 0.410737, "bul_over_sqrt_r": 0.205368, "extra_prym_unknowns": 0, "ops30": 84920, "wall_ns": 264390, "trials": 23, "hits_0lp": 42, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 42, "p_smooth": 1.826086957},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 1629, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 190361, "wall_ns": 397591, "trials": 93, "hits_0lp": 12, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 12, "p_smooth": 0.129032258}
+      ]
+    },
+    {
+      "field_family": "Fq3", "level": "Fq3_q23", "stratum": "S1", "stream": "A_prime", "card_k": 12167, "r": 4007, "cofactor": 3, "trace_e": 147, "trace_mod3_zero": true, "c1_square": false, "secret_k": 2481,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 2481, "fb_b": 5, "lp_l": 6, "two_bul_over_sqrt_r": 0.347547, "bul_over_sqrt_r": 0.173773, "extra_prym_unknowns": 0, "ops30": 41541562, "wall_ns": 76145128, "trials": 73344, "hits_0lp": 6, "hits_1lp": 4, "hits_2lp": 9, "cycles_closed": 7, "total_relations": 19, "p_smooth": 0.000259053},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 2481, "fb_b": 13, "lp_l": 0, "two_bul_over_sqrt_r": 0.410737, "bul_over_sqrt_r": 0.205368, "extra_prym_unknowns": 0, "ops30": 82239, "wall_ns": 174353, "trials": 22, "hits_0lp": 29, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 29, "p_smooth": 1.318181818},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 2481, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 215926, "wall_ns": 298241, "trials": 138, "hits_0lp": 19, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 19, "p_smooth": 0.137681159}
+      ]
+    },
+    {
+      "field_family": "Fq3", "level": "Fq3_q23", "stratum": "S2", "stream": "A", "card_k": 12167, "r": 12073, "cofactor": 1, "trace_e": 95, "trace_mod3_zero": false, "c1_square": false, "secret_k": 4266,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 4266, "fb_b": 4, "lp_l": 5, "two_bul_over_sqrt_r": 0.163819, "bul_over_sqrt_r": 0.081910, "extra_prym_unknowns": 0, "ops30": 18809321, "wall_ns": 33543466, "trials": 29440, "hits_0lp": 2, "hits_1lp": 6, "hits_2lp": 3, "cycles_closed": 6, "total_relations": 11, "p_smooth": 0.000373641},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 4266, "fb_b": 16, "lp_l": 0, "two_bul_over_sqrt_r": 0.291234, "bul_over_sqrt_r": 0.145617, "extra_prym_unknowns": 0, "ops30": 144737, "wall_ns": 450691, "trials": 41, "hits_0lp": 50, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 50, "p_smooth": 1.219512195},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 4266, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 229936, "wall_ns": 477562, "trials": 103, "hits_0lp": 14, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 14, "p_smooth": 0.135922330}
+      ]
+    },
+    {
+      "field_family": "Fq3", "level": "Fq3_q23", "stratum": "S2", "stream": "A_prime", "card_k": 12167, "r": 12073, "cofactor": 1, "trace_e": 95, "trace_mod3_zero": false, "c1_square": false, "secret_k": 4904,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 4904, "fb_b": 4, "lp_l": 5, "two_bul_over_sqrt_r": 0.163819, "bul_over_sqrt_r": 0.081910, "extra_prym_unknowns": 0, "ops30": 58410991, "wall_ns": 126561169, "trials": 78336, "hits_0lp": 0, "hits_1lp": 7, "hits_2lp": 10, "cycles_closed": 12, "total_relations": 17, "p_smooth": 0.000217014},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 4904, "fb_b": 16, "lp_l": 0, "two_bul_over_sqrt_r": 0.291234, "bul_over_sqrt_r": 0.145617, "extra_prym_unknowns": 0, "ops30": 205065, "wall_ns": 404812, "trials": 68, "hits_0lp": 69, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 69, "p_smooth": 1.014705882},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 4904, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 240816, "wall_ns": 331892, "trials": 163, "hits_0lp": 18, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 18, "p_smooth": 0.110429448}
+      ]
+    },
+    {
+      "field_family": "Fq3", "level": "Fq3_q23", "stratum": "S3", "stream": "A", "card_k": 12167, "r": 3011, "cofactor": 4, "trace_e": 124, "trace_mod3_zero": false, "c1_square": true, "secret_k": 482,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 482, "fb_b": 5, "lp_l": 6, "two_bul_over_sqrt_r": 0.400929, "bul_over_sqrt_r": 0.200464, "extra_prym_unknowns": 0, "ops30": 91066008, "wall_ns": 134182355, "trials": 332928, "hits_0lp": 3, "hits_1lp": 8, "hits_2lp": 4, "cycles_closed": 8, "total_relations": 15, "p_smooth": 0.000045055},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 482, "fb_b": 11, "lp_l": 0, "two_bul_over_sqrt_r": 0.400929, "bul_over_sqrt_r": 0.200464, "extra_prym_unknowns": 0, "ops30": 65914, "wall_ns": 138159, "trials": 22, "hits_0lp": 51, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 51, "p_smooth": 2.318181818},
+        {"arm": "glued_2torsion_ic", "executed_e2e": true, "verified": true, "k_recovered": 482, "fb_b": 23, "lp_l": 0, "two_bul_over_sqrt_r": 0.838306, "bul_over_sqrt_r": 0.419153, "extra_prym_unknowns": 0, "ops30": 146450, "wall_ns": 375958, "trials": 293, "hits_0lp": 124, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 124, "p_smooth": 0.423208191},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 482, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 213066, "wall_ns": 287204, "trials": 157, "hits_0lp": 18, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 18, "p_smooth": 0.114649682}
+      ]
+    },
+    {
+      "field_family": "Fq3", "level": "Fq3_q23", "stratum": "S3", "stream": "A_prime", "card_k": 12167, "r": 3011, "cofactor": 4, "trace_e": 124, "trace_mod3_zero": false, "c1_square": true, "secret_k": 849,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 849, "fb_b": 5, "lp_l": 6, "two_bul_over_sqrt_r": 0.400929, "bul_over_sqrt_r": 0.200464, "extra_prym_unknowns": 0, "ops30": 62206653, "wall_ns": 91402242, "trials": 210560, "hits_0lp": 1, "hits_1lp": 8, "hits_2lp": 6, "cycles_closed": 8, "total_relations": 15, "p_smooth": 0.000071239},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 849, "fb_b": 11, "lp_l": 0, "two_bul_over_sqrt_r": 0.400929, "bul_over_sqrt_r": 0.200464, "extra_prym_unknowns": 0, "ops30": 51665, "wall_ns": 110467, "trials": 12, "hits_0lp": 16, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 16, "p_smooth": 1.333333333},
+        {"arm": "glued_2torsion_ic", "executed_e2e": true, "verified": true, "k_recovered": 849, "fb_b": 23, "lp_l": 0, "two_bul_over_sqrt_r": 0.838306, "bul_over_sqrt_r": 0.419153, "extra_prym_unknowns": 0, "ops30": 247584, "wall_ns": 727199, "trials": 490, "hits_0lp": 124, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 124, "p_smooth": 0.253061224},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 849, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 205256, "wall_ns": 298882, "trials": 176, "hits_0lp": 18, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 18, "p_smooth": 0.102272727}
+      ]
+    },
+    {
+      "field_family": "Fq3", "level": "Fq3_q31", "stratum": "S1", "stream": "A", "card_k": 29791, "r": 29717, "cofactor": 1, "trace_e": 75, "trace_mod3_zero": true, "c1_square": false, "secret_k": 13784,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 13784, "fb_b": 8, "lp_l": 9, "two_bul_over_sqrt_r": 0.197232, "bul_over_sqrt_r": 0.098616, "extra_prym_unknowns": 0, "ops30": 86987700, "wall_ns": 135955324, "trials": 242816, "hits_0lp": 3, "hits_1lp": 12, "hits_2lp": 6, "cycles_closed": 9, "total_relations": 21, "p_smooth": 0.000086485},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 13784, "fb_b": 22, "lp_l": 0, "two_bul_over_sqrt_r": 0.255241, "bul_over_sqrt_r": 0.127620, "extra_prym_unknowns": 0, "ops30": 299095, "wall_ns": 644214, "trials": 67, "hits_0lp": 118, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 118, "p_smooth": 1.761194030},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 13784, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 421486, "wall_ns": 616902, "trials": 442, "hits_0lp": 50, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 50, "p_smooth": 0.113122172}
+      ]
+    },
+    {
+      "field_family": "Fq3", "level": "Fq3_q31", "stratum": "S1", "stream": "A_prime", "card_k": 29791, "r": 29717, "cofactor": 1, "trace_e": 75, "trace_mod3_zero": true, "c1_square": false, "secret_k": 17753,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 17753, "fb_b": 8, "lp_l": 9, "two_bul_over_sqrt_r": 0.197232, "bul_over_sqrt_r": 0.098616, "extra_prym_unknowns": 0, "ops30": 72490043, "wall_ns": 113510369, "trials": 198912, "hits_0lp": 1, "hits_1lp": 11, "hits_2lp": 9, "cycles_closed": 12, "total_relations": 21, "p_smooth": 0.000105574},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 17753, "fb_b": 22, "lp_l": 0, "two_bul_over_sqrt_r": 0.255241, "bul_over_sqrt_r": 0.127620, "extra_prym_unknowns": 0, "ops30": 226131, "wall_ns": 485133, "trials": 42, "hits_0lp": 68, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 68, "p_smooth": 1.619047619},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 17753, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 330911, "wall_ns": 492354, "trials": 319, "hits_0lp": 31, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 31, "p_smooth": 0.097178683}
+      ]
+    },
+    {
+      "field_family": "Fq3", "level": "Fq3_q31", "stratum": "S2", "stream": "A", "card_k": 29791, "r": 29581, "cofactor": 1, "trace_e": 211, "trace_mod3_zero": false, "c1_square": false, "secret_k": 12309,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 12309, "fb_b": 6, "lp_l": 7, "two_bul_over_sqrt_r": 0.151170, "bul_over_sqrt_r": 0.075585, "extra_prym_unknowns": 0, "ops30": 91315093, "wall_ns": 148857930, "trials": 185728, "hits_0lp": 2, "hits_1lp": 9, "hits_2lp": 5, "cycles_closed": 7, "total_relations": 16, "p_smooth": 0.000086147},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 12309, "fb_b": 20, "lp_l": 0, "two_bul_over_sqrt_r": 0.232570, "bul_over_sqrt_r": 0.116285, "extra_prym_unknowns": 0, "ops30": 262850, "wall_ns": 535048, "trials": 66, "hits_0lp": 74, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 74, "p_smooth": 1.121212121},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 12309, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 317756, "wall_ns": 432343, "trials": 200, "hits_0lp": 29, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 29, "p_smooth": 0.145000000}
+      ]
+    },
+    {
+      "field_family": "Fq3", "level": "Fq3_q31", "stratum": "S2", "stream": "A_prime", "card_k": 29791, "r": 29581, "cofactor": 1, "trace_e": 211, "trace_mod3_zero": false, "c1_square": false, "secret_k": 11335,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 11335, "fb_b": 6, "lp_l": 7, "two_bul_over_sqrt_r": 0.151170, "bul_over_sqrt_r": 0.075585, "extra_prym_unknowns": 0, "ops30": 113125143, "wall_ns": 170423367, "trials": 300672, "hits_0lp": 6, "hits_1lp": 10, "hits_2lp": 4, "cycles_closed": 7, "total_relations": 20, "p_smooth": 0.000066518},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 11335, "fb_b": 20, "lp_l": 0, "two_bul_over_sqrt_r": 0.232570, "bul_over_sqrt_r": 0.116285, "extra_prym_unknowns": 0, "ops30": 281026, "wall_ns": 563491, "trials": 73, "hits_0lp": 65, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 65, "p_smooth": 0.890410959},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 11335, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 362801, "wall_ns": 515849, "trials": 320, "hits_0lp": 39, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 39, "p_smooth": 0.121875000}
+      ]
+    },
+    {
+      "field_family": "Fq3", "level": "Fq3_q31", "stratum": "S3", "stream": "A", "card_k": 29791, "r": 7489, "cofactor": 4, "trace_e": -164, "trace_mod3_zero": false, "c1_square": true, "secret_k": 4367,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 4367, "fb_b": 9, "lp_l": 9, "two_bul_over_sqrt_r": 0.415997, "bul_over_sqrt_r": 0.207999, "extra_prym_unknowns": 0, "ops30": 172605312, "wall_ns": 352963512, "trials": 676736, "hits_0lp": 4, "hits_1lp": 17, "hits_2lp": 5, "cycles_closed": 14, "total_relations": 26, "p_smooth": 0.000038420},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 4367, "fb_b": 14, "lp_l": 0, "two_bul_over_sqrt_r": 0.323554, "bul_over_sqrt_r": 0.161777, "extra_prym_unknowns": 0, "ops30": 141149, "wall_ns": 303168, "trials": 48, "hits_0lp": 64, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 64, "p_smooth": 1.333333333},
+        {"arm": "glued_2torsion_ic", "executed_e2e": true, "verified": true, "k_recovered": 4367, "fb_b": 32, "lp_l": 0, "two_bul_over_sqrt_r": 0.739551, "bul_over_sqrt_r": 0.369775, "extra_prym_unknowns": 0, "ops30": 316339, "wall_ns": 872298, "trials": 554, "hits_0lp": 264, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 264, "p_smooth": 0.476534296},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 4367, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 237761, "wall_ns": 341185, "trials": 167, "hits_0lp": 19, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 19, "p_smooth": 0.113772455}
+      ]
+    },
+    {
+      "field_family": "Fq3", "level": "Fq3_q31", "stratum": "S3", "stream": "A_prime", "card_k": 29791, "r": 7489, "cofactor": 4, "trace_e": -164, "trace_mod3_zero": false, "c1_square": true, "secret_k": 5625,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": true, "verified": true, "k_recovered": 5625, "fb_b": 9, "lp_l": 9, "two_bul_over_sqrt_r": 0.415997, "bul_over_sqrt_r": 0.207999, "extra_prym_unknowns": 0, "ops30": 320412573, "wall_ns": 485878082, "trials": 1289344, "hits_0lp": 5, "hits_1lp": 12, "hits_2lp": 7, "cycles_closed": 10, "total_relations": 24, "p_smooth": 0.000018614},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 5625, "fb_b": 14, "lp_l": 0, "two_bul_over_sqrt_r": 0.323554, "bul_over_sqrt_r": 0.161777, "extra_prym_unknowns": 0, "ops30": 152701, "wall_ns": 330249, "trials": 55, "hits_0lp": 69, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 69, "p_smooth": 1.254545455},
+        {"arm": "glued_2torsion_ic", "executed_e2e": true, "verified": true, "k_recovered": 5625, "fb_b": 32, "lp_l": 0, "two_bul_over_sqrt_r": 0.739551, "bul_over_sqrt_r": 0.369775, "extra_prym_unknowns": 0, "ops30": 349451, "wall_ns": 1013171, "trials": 609, "hits_0lp": 264, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 264, "p_smooth": 0.433497537},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 5625, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 187756, "wall_ns": 270108, "trials": 42, "hits_0lp": 8, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 8, "p_smooth": 0.190476190}
+      ]
+    },
+    {
+      "field_family": "Fq3", "level": "Fq3_q43", "stratum": "S1", "stream": "A", "card_k": 79507, "r": 79337, "cofactor": 1, "trace_e": 171, "trace_mod3_zero": true, "c1_square": false, "secret_k": 11321,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": false, "verified": true, "k_recovered": 0, "fb_b": 14, "lp_l": 15, "two_bul_over_sqrt_r": 0.205916, "bul_over_sqrt_r": 0.102958, "extra_prym_unknowns": 0, "ops30": 137658698, "wall_ns": 199923062, "trials": 500000, "hits_0lp": 8, "hits_1lp": 8, "hits_2lp": 6, "cycles_closed": 5, "total_relations": 22, "p_smooth": 0.000044000},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 11321, "fb_b": 28, "lp_l": 0, "two_bul_over_sqrt_r": 0.198815, "bul_over_sqrt_r": 0.099408, "extra_prym_unknowns": 0, "ops30": 478445, "wall_ns": 970176, "trials": 87, "hits_0lp": 87, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 87, "p_smooth": 1.000000000},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 11321, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 373141, "wall_ns": 520136, "trials": 608, "hits_0lp": 29, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 29, "p_smooth": 0.047697368}
+      ]
+    },
+    {
+      "field_family": "Fq3", "level": "Fq3_q43", "stratum": "S1", "stream": "A_prime", "card_k": 79507, "r": 79337, "cofactor": 1, "trace_e": 171, "trace_mod3_zero": true, "c1_square": false, "secret_k": 39192,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": false, "verified": true, "k_recovered": 0, "fb_b": 14, "lp_l": 15, "two_bul_over_sqrt_r": 0.205916, "bul_over_sqrt_r": 0.102958, "extra_prym_unknowns": 0, "ops30": 136184121, "wall_ns": 196656395, "trials": 500000, "hits_0lp": 3, "hits_1lp": 3, "hits_2lp": 4, "cycles_closed": 1, "total_relations": 10, "p_smooth": 0.000020000},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 39192, "fb_b": 28, "lp_l": 0, "two_bul_over_sqrt_r": 0.198815, "bul_over_sqrt_r": 0.099408, "extra_prym_unknowns": 0, "ops30": 462891, "wall_ns": 932469, "trials": 83, "hits_0lp": 80, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 80, "p_smooth": 0.963855422},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 39192, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 239451, "wall_ns": 327495, "trials": 114, "hits_0lp": 5, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 5, "p_smooth": 0.043859649}
+      ]
+    },
+    {
+      "field_family": "Fq3", "level": "Fq3_q43", "stratum": "S2", "stream": "A", "card_k": 79507, "r": 79231, "cofactor": 1, "trace_e": 277, "trace_mod3_zero": false, "c1_square": false, "secret_k": 63599,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": false, "verified": true, "k_recovered": 0, "fb_b": 13, "lp_l": 13, "two_bul_over_sqrt_r": 0.184738, "bul_over_sqrt_r": 0.092369, "extra_prym_unknowns": 0, "ops30": 140609171, "wall_ns": 203562902, "trials": 500000, "hits_0lp": 2, "hits_1lp": 4, "hits_2lp": 5, "cycles_closed": 1, "total_relations": 11, "p_smooth": 0.000022000},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 63599, "fb_b": 25, "lp_l": 0, "two_bul_over_sqrt_r": 0.177633, "bul_over_sqrt_r": 0.088816, "extra_prym_unknowns": 0, "ops30": 527449, "wall_ns": 1030737, "trials": 123, "hits_0lp": 68, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 68, "p_smooth": 0.552845528},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 63599, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 280666, "wall_ns": 385202, "trials": 208, "hits_0lp": 13, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 13, "p_smooth": 0.062500000}
+      ]
+    },
+    {
+      "field_family": "Fq3", "level": "Fq3_q43", "stratum": "S2", "stream": "A_prime", "card_k": 79507, "r": 79231, "cofactor": 1, "trace_e": 277, "trace_mod3_zero": false, "c1_square": false, "secret_k": 1510,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": false, "verified": true, "k_recovered": 0, "fb_b": 13, "lp_l": 13, "two_bul_over_sqrt_r": 0.184738, "bul_over_sqrt_r": 0.092369, "extra_prym_unknowns": 0, "ops30": 140774018, "wall_ns": 201510370, "trials": 500000, "hits_0lp": 2, "hits_1lp": 6, "hits_2lp": 2, "cycles_closed": 2, "total_relations": 10, "p_smooth": 0.000020000},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 1510, "fb_b": 25, "lp_l": 0, "two_bul_over_sqrt_r": 0.177633, "bul_over_sqrt_r": 0.088816, "extra_prym_unknowns": 0, "ops30": 446972, "wall_ns": 1078159, "trials": 97, "hits_0lp": 77, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 77, "p_smooth": 0.793814433},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 1510, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 346331, "wall_ns": 560397, "trials": 407, "hits_0lp": 26, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 26, "p_smooth": 0.063882064}
+      ]
+    },
+    {
+      "field_family": "Fq3", "level": "Fq3_q43", "stratum": "S3", "stream": "A", "card_k": 79507, "r": 19853, "cofactor": 4, "trace_e": 96, "trace_mod3_zero": true, "c1_square": true, "secret_k": 14068,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": false, "verified": true, "k_recovered": 0, "fb_b": 12, "lp_l": 12, "two_bul_over_sqrt_r": 0.340666, "bul_over_sqrt_r": 0.170333, "extra_prym_unknowns": 0, "ops30": 131621746, "wall_ns": 199926487, "trials": 500000, "hits_0lp": 1, "hits_1lp": 3, "hits_2lp": 1, "cycles_closed": 1, "total_relations": 5, "p_smooth": 0.000010000},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 14068, "fb_b": 19, "lp_l": 0, "two_bul_over_sqrt_r": 0.269694, "bul_over_sqrt_r": 0.134847, "extra_prym_unknowns": 0, "ops30": 263548, "wall_ns": 578504, "trials": 70, "hits_0lp": 103, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 103, "p_smooth": 1.471428571},
+        {"arm": "glued_2torsion_ic", "executed_e2e": true, "verified": true, "k_recovered": 14068, "fb_b": 44, "lp_l": 0, "two_bul_over_sqrt_r": 0.624553, "bul_over_sqrt_r": 0.312277, "extra_prym_unknowns": 0, "ops30": 679897, "wall_ns": 1723615, "trials": 955, "hits_0lp": 480, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 480, "p_smooth": 0.502617801},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 14068, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 322471, "wall_ns": 473025, "trials": 291, "hits_0lp": 33, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 33, "p_smooth": 0.113402062}
+      ]
+    },
+    {
+      "field_family": "Fq3", "level": "Fq3_q43", "stratum": "S3", "stream": "A_prime", "card_k": 79507, "r": 19853, "cofactor": 4, "trace_e": 96, "trace_mod3_zero": true, "c1_square": true, "secret_k": 2172,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": false, "verified": true, "k_recovered": 0, "fb_b": 12, "lp_l": 12, "two_bul_over_sqrt_r": 0.340666, "bul_over_sqrt_r": 0.170333, "extra_prym_unknowns": 0, "ops30": 130273542, "wall_ns": 200469318, "trials": 500000, "hits_0lp": 0, "hits_1lp": 1, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 1, "p_smooth": 0.000002000},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 2172, "fb_b": 19, "lp_l": 0, "two_bul_over_sqrt_r": 0.269694, "bul_over_sqrt_r": 0.134847, "extra_prym_unknowns": 0, "ops30": 224364, "wall_ns": 483721, "trials": 56, "hits_0lp": 71, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 71, "p_smooth": 1.267857143},
+        {"arm": "glued_2torsion_ic", "executed_e2e": true, "verified": true, "k_recovered": 2172, "fb_b": 44, "lp_l": 0, "two_bul_over_sqrt_r": 0.624553, "bul_over_sqrt_r": 0.312277, "extra_prym_unknowns": 0, "ops30": 747674, "wall_ns": 1901653, "trials": 1049, "hits_0lp": 480, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 480, "p_smooth": 0.457578646},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 2172, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 329046, "wall_ns": 488218, "trials": 248, "hits_0lp": 34, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 34, "p_smooth": 0.137096774}
+      ]
+    },
+    {
+      "field_family": "Fq3", "level": "Fq3_q59", "stratum": "S1", "stream": "A", "card_k": 205379, "r": 68581, "cofactor": 3, "trace_e": -363, "trace_mod3_zero": true, "c1_square": false, "secret_k": 31870,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": false, "verified": true, "k_recovered": 0, "fb_b": 17, "lp_l": 17, "two_bul_over_sqrt_r": 0.259661, "bul_over_sqrt_r": 0.129831, "extra_prym_unknowns": 0, "ops30": 145042188, "wall_ns": 214668583, "trials": 500000, "hits_0lp": 1, "hits_1lp": 0, "hits_2lp": 2, "cycles_closed": 0, "total_relations": 3, "p_smooth": 0.000006000},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 31870, "fb_b": 27, "lp_l": 0, "two_bul_over_sqrt_r": 0.206202, "bul_over_sqrt_r": 0.103101, "extra_prym_unknowns": 0, "ops30": 390950, "wall_ns": 837145, "trials": 66, "hits_0lp": 81, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 81, "p_smooth": 1.227272727},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 31870, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 426271, "wall_ns": 612055, "trials": 778, "hits_0lp": 39, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 39, "p_smooth": 0.050128535}
+      ]
+    },
+    {
+      "field_family": "Fq3", "level": "Fq3_q59", "stratum": "S1", "stream": "A_prime", "card_k": 205379, "r": 68581, "cofactor": 3, "trace_e": -363, "trace_mod3_zero": true, "c1_square": false, "secret_k": 1685,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": false, "verified": true, "k_recovered": 0, "fb_b": 17, "lp_l": 17, "two_bul_over_sqrt_r": 0.259661, "bul_over_sqrt_r": 0.129831, "extra_prym_unknowns": 0, "ops30": 148594791, "wall_ns": 231247524, "trials": 500000, "hits_0lp": 1, "hits_1lp": 3, "hits_2lp": 3, "cycles_closed": 1, "total_relations": 7, "p_smooth": 0.000014000},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 1685, "fb_b": 27, "lp_l": 0, "two_bul_over_sqrt_r": 0.206202, "bul_over_sqrt_r": 0.103101, "extra_prym_unknowns": 0, "ops30": 455255, "wall_ns": 961973, "trials": 85, "hits_0lp": 77, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 77, "p_smooth": 0.905882353},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 1685, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 292091, "wall_ns": 426635, "trials": 287, "hits_0lp": 17, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 17, "p_smooth": 0.059233449}
+      ]
+    },
+    {
+      "field_family": "Fq3", "level": "Fq3_q59", "stratum": "S2", "stream": "A", "card_k": 205379, "r": 204583, "cofactor": 1, "trace_e": 797, "trace_mod3_zero": false, "c1_square": false, "secret_k": 60803,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": false, "verified": true, "k_recovered": 0, "fb_b": 15, "lp_l": 15, "two_bul_over_sqrt_r": 0.132653, "bul_over_sqrt_r": 0.066326, "extra_prym_unknowns": 0, "ops30": 152034007, "wall_ns": 243683856, "trials": 500000, "hits_0lp": 2, "hits_1lp": 0, "hits_2lp": 1, "cycles_closed": 0, "total_relations": 3, "p_smooth": 0.000006000},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 60803, "fb_b": 25, "lp_l": 0, "two_bul_over_sqrt_r": 0.110544, "bul_over_sqrt_r": 0.055272, "extra_prym_unknowns": 0, "ops30": 975625, "wall_ns": 2622413, "trials": 261, "hits_0lp": 58, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 58, "p_smooth": 0.222222222},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 60803, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 486086, "wall_ns": 984828, "trials": 663, "hits_0lp": 46, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 46, "p_smooth": 0.069381599}
+      ]
+    },
+    {
+      "field_family": "Fq3", "level": "Fq3_q59", "stratum": "S2", "stream": "A_prime", "card_k": 205379, "r": 204583, "cofactor": 1, "trace_e": 797, "trace_mod3_zero": false, "c1_square": false, "secret_k": 32431,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": false, "verified": true, "k_recovered": 0, "fb_b": 15, "lp_l": 15, "two_bul_over_sqrt_r": 0.132653, "bul_over_sqrt_r": 0.066326, "extra_prym_unknowns": 0, "ops30": 147535034, "wall_ns": 240409688, "trials": 500000, "hits_0lp": 1, "hits_1lp": 1, "hits_2lp": 3, "cycles_closed": 0, "total_relations": 5, "p_smooth": 0.000010000},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 32431, "fb_b": 25, "lp_l": 0, "two_bul_over_sqrt_r": 0.110544, "bul_over_sqrt_r": 0.055272, "extra_prym_unknowns": 0, "ops30": 767968, "wall_ns": 1515360, "trials": 197, "hits_0lp": 82, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 82, "p_smooth": 0.416243655},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 32431, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 470241, "wall_ns": 643592, "trials": 594, "hits_0lp": 41, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 41, "p_smooth": 0.069023569}
+      ]
+    },
+    {
+      "field_family": "Fq3", "level": "Fq3_q59", "stratum": "S3", "stream": "A", "card_k": 205379, "r": 51413, "cofactor": 4, "trace_e": -272, "trace_mod3_zero": false, "c1_square": true, "secret_k": 18598,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": false, "verified": true, "k_recovered": 0, "fb_b": 13, "lp_l": 14, "two_bul_over_sqrt_r": 0.238154, "bul_over_sqrt_r": 0.119077, "extra_prym_unknowns": 0, "ops30": 141899052, "wall_ns": 205986915, "trials": 500000, "hits_0lp": 3, "hits_1lp": 1, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 4, "p_smooth": 0.000008000},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 18598, "fb_b": 29, "lp_l": 0, "two_bul_over_sqrt_r": 0.255795, "bul_over_sqrt_r": 0.127897, "extra_prym_unknowns": 0, "ops30": 371904, "wall_ns": 759057, "trials": 51, "hits_0lp": 104, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 104, "p_smooth": 2.039215686},
+        {"arm": "glued_2torsion_ic", "executed_e2e": true, "verified": true, "k_recovered": 18598, "fb_b": 60, "lp_l": 0, "two_bul_over_sqrt_r": 0.529230, "bul_over_sqrt_r": 0.264615, "extra_prym_unknowns": 0, "ops30": 1896895, "wall_ns": 4622405, "trials": 1847, "hits_0lp": 888, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 888, "p_smooth": 0.480779643},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 18598, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 283931, "wall_ns": 394837, "trials": 261, "hits_0lp": 16, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 16, "p_smooth": 0.061302682}
+      ]
+    },
+    {
+      "field_family": "Fq3", "level": "Fq3_q59", "stratum": "S3", "stream": "A_prime", "card_k": 205379, "r": 51413, "cofactor": 4, "trace_e": -272, "trace_mod3_zero": false, "c1_square": true, "secret_k": 43531,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": false, "verified": true, "k_recovered": 0, "fb_b": 13, "lp_l": 14, "two_bul_over_sqrt_r": 0.238154, "bul_over_sqrt_r": 0.119077, "extra_prym_unknowns": 0, "ops30": 137113843, "wall_ns": 190996174, "trials": 500000, "hits_0lp": 1, "hits_1lp": 1, "hits_2lp": 2, "cycles_closed": 0, "total_relations": 4, "p_smooth": 0.000008000},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 43531, "fb_b": 29, "lp_l": 0, "two_bul_over_sqrt_r": 0.255795, "bul_over_sqrt_r": 0.127897, "extra_prym_unknowns": 0, "ops30": 380666, "wall_ns": 792057, "trials": 53, "hits_0lp": 117, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 117, "p_smooth": 2.207547170},
+        {"arm": "glued_2torsion_ic", "executed_e2e": true, "verified": true, "k_recovered": 43531, "fb_b": 60, "lp_l": 0, "two_bul_over_sqrt_r": 0.529230, "bul_over_sqrt_r": 0.264615, "extra_prym_unknowns": 0, "ops30": 1937202, "wall_ns": 4756147, "trials": 1890, "hits_0lp": 888, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 888, "p_smooth": 0.469841270},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 43531, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 264476, "wall_ns": 364751, "trials": 294, "hits_0lp": 11, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 11, "p_smooth": 0.037414966}
+      ]
+    },
+    {
+      "field_family": "Fq3", "level": "Fq3_q79", "stratum": "S1", "stream": "A", "card_k": 493039, "r": 493121, "cofactor": 1, "trace_e": -81, "trace_mod3_zero": true, "c1_square": false, "secret_k": 478383,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": false, "verified": true, "k_recovered": 0, "fb_b": 24, "lp_l": 25, "two_bul_over_sqrt_r": 0.139556, "bul_over_sqrt_r": 0.069778, "extra_prym_unknowns": 0, "ops30": 155773934, "wall_ns": 248718985, "trials": 500000, "hits_0lp": 0, "hits_1lp": 1, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 1, "p_smooth": 0.000002000},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 478383, "fb_b": 38, "lp_l": 0, "two_bul_over_sqrt_r": 0.108227, "bul_over_sqrt_r": 0.054114, "extra_prym_unknowns": 0, "ops30": 1563285, "wall_ns": 3284112, "trials": 264, "hits_0lp": 98, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 98, "p_smooth": 0.371212121},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 478383, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 805591, "wall_ns": 1225742, "trials": 1487, "hits_0lp": 89, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 89, "p_smooth": 0.059852051}
+      ]
+    },
+    {
+      "field_family": "Fq3", "level": "Fq3_q79", "stratum": "S1", "stream": "A_prime", "card_k": 493039, "r": 493121, "cofactor": 1, "trace_e": -81, "trace_mod3_zero": true, "c1_square": false, "secret_k": 380990,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": false, "verified": true, "k_recovered": 0, "fb_b": 24, "lp_l": 25, "two_bul_over_sqrt_r": 0.139556, "bul_over_sqrt_r": 0.069778, "extra_prym_unknowns": 0, "ops30": 148983401, "wall_ns": 224886272, "trials": 500000, "hits_0lp": 0, "hits_1lp": 1, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 1, "p_smooth": 0.000002000},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 380990, "fb_b": 38, "lp_l": 0, "two_bul_over_sqrt_r": 0.108227, "bul_over_sqrt_r": 0.054114, "extra_prym_unknowns": 0, "ops30": 1583845, "wall_ns": 3291744, "trials": 269, "hits_0lp": 86, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 86, "p_smooth": 0.319702602},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 380990, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 679136, "wall_ns": 1022165, "trials": 1035, "hits_0lp": 71, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 71, "p_smooth": 0.068599034}
+      ]
+    },
+    {
+      "field_family": "Fq3", "level": "Fq3_q79", "stratum": "S2", "stream": "A", "card_k": 493039, "r": 491977, "cofactor": 1, "trace_e": 1063, "trace_mod3_zero": false, "c1_square": false, "secret_k": 272706,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": false, "verified": true, "k_recovered": 0, "fb_b": 23, "lp_l": 23, "two_bul_over_sqrt_r": 0.131164, "bul_over_sqrt_r": 0.065582, "extra_prym_unknowns": 0, "ops30": 155035042, "wall_ns": 244788596, "trials": 500000, "hits_0lp": 0, "hits_1lp": 2, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 2, "p_smooth": 0.000004000},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 272706, "fb_b": 35, "lp_l": 0, "two_bul_over_sqrt_r": 0.099799, "bul_over_sqrt_r": 0.049899, "extra_prym_unknowns": 0, "ops30": 1599256, "wall_ns": 3093485, "trials": 304, "hits_0lp": 93, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 93, "p_smooth": 0.305921053},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 272706, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 749016, "wall_ns": 1072801, "trials": 1202, "hits_0lp": 81, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 81, "p_smooth": 0.067387687}
+      ]
+    },
+    {
+      "field_family": "Fq3", "level": "Fq3_q79", "stratum": "S2", "stream": "A_prime", "card_k": 493039, "r": 491977, "cofactor": 1, "trace_e": 1063, "trace_mod3_zero": false, "c1_square": false, "secret_k": 451179,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": false, "verified": true, "k_recovered": 0, "fb_b": 23, "lp_l": 23, "two_bul_over_sqrt_r": 0.131164, "bul_over_sqrt_r": 0.065582, "extra_prym_unknowns": 0, "ops30": 149585347, "wall_ns": 215786483, "trials": 500000, "hits_0lp": 0, "hits_1lp": 2, "hits_2lp": 1, "cycles_closed": 0, "total_relations": 3, "p_smooth": 0.000006000},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 451179, "fb_b": 35, "lp_l": 0, "two_bul_over_sqrt_r": 0.099799, "bul_over_sqrt_r": 0.049899, "extra_prym_unknowns": 0, "ops30": 1413621, "wall_ns": 2714232, "trials": 261, "hits_0lp": 166, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 166, "p_smooth": 0.636015326},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 451179, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 475691, "wall_ns": 654519, "trials": 579, "hits_0lp": 37, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 37, "p_smooth": 0.063903282}
+      ]
+    },
+    {
+      "field_family": "Fq3", "level": "Fq3_q79", "stratum": "S3", "stream": "A", "card_k": 493039, "r": 123601, "cofactor": 4, "trace_e": -1364, "trace_mod3_zero": false, "c1_square": true, "secret_k": 99191,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": false, "verified": true, "k_recovered": 0, "fb_b": 20, "lp_l": 20, "two_bul_over_sqrt_r": 0.227551, "bul_over_sqrt_r": 0.113776, "extra_prym_unknowns": 0, "ops30": 142998655, "wall_ns": 230661119, "trials": 500000, "hits_0lp": 1, "hits_1lp": 2, "hits_2lp": 1, "cycles_closed": 1, "total_relations": 4, "p_smooth": 0.000008000},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 99191, "fb_b": 40, "lp_l": 0, "two_bul_over_sqrt_r": 0.227551, "bul_over_sqrt_r": 0.113776, "extra_prym_unknowns": 0, "ops30": 657225, "wall_ns": 1557002, "trials": 64, "hits_0lp": 202, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 202, "p_smooth": 3.156250000},
+        {"arm": "glued_2torsion_ic", "executed_e2e": true, "verified": true, "k_recovered": 99191, "fb_b": 80, "lp_l": 0, "two_bul_over_sqrt_r": 0.455102, "bul_over_sqrt_r": 0.227551, "extra_prym_unknowns": 0, "ops30": 4020832, "wall_ns": 10636322, "trials": 3180, "hits_0lp": 1612, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 1612, "p_smooth": 0.506918239},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 99191, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 492076, "wall_ns": 703142, "trials": 748, "hits_0lp": 50, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 50, "p_smooth": 0.066844920}
+      ]
+    },
+    {
+      "field_family": "Fq3", "level": "Fq3_q79", "stratum": "S3", "stream": "A_prime", "card_k": 493039, "r": 123601, "cofactor": 4, "trace_e": -1364, "trace_mod3_zero": false, "c1_square": true, "secret_k": 48565,
+      "arms": [
+        {"arm": "kuhn3_coset_2lp_2core", "executed_e2e": false, "verified": true, "k_recovered": 0, "fb_b": 20, "lp_l": 20, "two_bul_over_sqrt_r": 0.227551, "bul_over_sqrt_r": 0.113776, "extra_prym_unknowns": 0, "ops30": 140277929, "wall_ns": 212080021, "trials": 500000, "hits_0lp": 0, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 0, "p_smooth": 0.000000000},
+        {"arm": "native_mitm_ic", "executed_e2e": true, "verified": true, "k_recovered": 48565, "fb_b": 40, "lp_l": 0, "two_bul_over_sqrt_r": 0.227551, "bul_over_sqrt_r": 0.113776, "extra_prym_unknowns": 0, "ops30": 655783, "wall_ns": 1404242, "trials": 64, "hits_0lp": 117, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 117, "p_smooth": 1.828125000},
+        {"arm": "glued_2torsion_ic", "executed_e2e": true, "verified": true, "k_recovered": 48565, "fb_b": 80, "lp_l": 0, "two_bul_over_sqrt_r": 0.455102, "bul_over_sqrt_r": 0.227551, "extra_prym_unknowns": 0, "ops30": 4010219, "wall_ns": 9279251, "trials": 3170, "hits_0lp": 1612, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 0, "total_relations": 1612, "p_smooth": 0.508517350},
+        {"arm": "cyclefree_pollard_rho", "executed_e2e": true, "verified": true, "k_recovered": 48565, "fb_b": 0, "lp_l": 0, "two_bul_over_sqrt_r": 0.000000, "bul_over_sqrt_r": 0.000000, "extra_prym_unknowns": 0, "ops30": 399941, "wall_ns": 595360, "trials": 524, "hits_0lp": 32, "hits_1lp": 0, "hits_2lp": 0, "cycles_closed": 1, "total_relations": 32, "p_smooth": 0.061068702}
+      ]
+    }
+  ]
+}

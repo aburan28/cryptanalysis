@@ -1,0 +1,20 @@
+{
+ "artifacts": [
+  {
+   "bytes": 6221,
+   "path": "experiments/glv-walk-trace-20261018/REPORT.md",
+   "sha256": "6eced18f00c192e641aa0135ffeadebfd43e5d24c1b7426eb2404fe50ebae83d"
+  }
+ ],
+ "attestation_id": "b37ba888e2c439585e04d9ec482ec7f5481dc7607193dc75de33be8d6be0d01e",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "glv-walk-trace-20261018",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/glv-walk-trace-20261018/spec.yaml",
+  "sha256": "85cd489183affabf16ea297621e2b6a6ddc52fbd8cb78467faa3d95abc3277c4"
+ },
+ "zk_proof": false
+}

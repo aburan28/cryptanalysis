@@ -1,0 +1,94 @@
+'CM19.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.complementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.letterScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.twoFinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.stepDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.mirrorDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.boundaryEquality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.fiveDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.mirrorScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.jointDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+research/cm19_complement_20261215/formal/CM19/Boundary.lean:143:30: warning: Variable name `norm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _norm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+research/cm19_complement_20261215/formal/CM19/Boundary.lean:155:41: warning: This simp argument is unused:
+  Prod.mk.injEq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [residual]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CM19.originalPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.originalTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.residualInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.historyCommutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.historyReflectsZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.historyAdmission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.firstLineDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.firstLineCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.fillLastGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.cumulativeWindow' depends on axioms: [propext, Quot.sound]
+'CM19.lastReturn' depends on axioms: [propext, Quot.sound]
+'CM19.scaleUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.scaleLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.threeShears' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.pivotShears' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.returnColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.exchangeLetter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.exchangeShear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.tailChoice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.rowDivision' depends on axioms: [propext, Quot.sound]
+'CM19.rowExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.liftSeparation' depends on axioms: [propext, Quot.sound]
+'CM19.liftOnOffsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.exactDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.determinantDisk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.exactBasisBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.exactBasisDisk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.jointDeterminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.jointOutputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.traceDeterminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.mixedSquares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.secondColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.columnAmbiguity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.killedAmbiguity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.kernelPullback' does not depend on any axioms
+'CM19.mixedReflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.signReflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.factorThroughLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.perpendicularBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.perpendicularAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.prefixMinor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.normQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.stableRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.sharedAdjustment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.divideRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.padFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.exactFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.orderDiskIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.originalRow' does not depend on any axioms
+'CM19.complementaryRow' does not depend on any axioms
+'CM19.quadraticCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.oppositeDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.rotatedNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.rankOneSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.coverShearDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.coverLiftDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.mixedSplitRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.signedAddition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.sharedFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.signedCache' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.independentCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.missingCost' does not depend on any axioms
+'CM19.rotateProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.sameAdmission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.carryCap' depends on axioms: [propext, Quot.sound]
+'CM19.doubledWeight' depends on axioms: [propext, Quot.sound]
+research/cm19_complement_20261215/formal/CM19/Boundary.lean:712:57: error: expected ';' or line break
+'CM19.shiftReassociate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.signedSwap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.sevenPolynomial' does not depend on any axioms

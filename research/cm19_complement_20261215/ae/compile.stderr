@@ -1,0 +1,10 @@
+error: no rules expected `.`
+   --> suite/tests/cm19/eleven.rs:546:64
+    |
+546 |         json!({"direct_lowest_accepted":[scalar,trace,combined].iter().all(|row|row.4[0]>direct.4[0])})
+    |                                                                ^ no rules expected this token in macro call
+    |
+    = note: while trying to match end of macro
+
+error: aborting due to 1 previous error
+

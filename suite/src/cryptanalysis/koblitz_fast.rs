@@ -22,6 +22,45 @@ use num_bigint::BigUint;
 use crate::binary_ecc::{BinaryCurve, BinaryPoint, F2mElement};
 use crate::cryptanalysis::semaev_decomp::Gf2;
 
+/// Increment 21: count the abscissae of `xs` below `bound`, eight lanes
+/// at a time on AVX-512.  The decomposition scan's bound check — the
+/// scalar chunk loop the compiler would not vectorise — becomes a
+/// compare-plus-popcount; the count is exact.  Callers on the SoA
+/// decompose path have runtime AVX-512 already detected (the SoA path
+/// only succeeds there), so the AVX-512 body is sound without a second
+/// detection; other builds take the portable count.
+pub fn count_below_bound(xs: &[u64], bound: u64) -> usize {
+    #[cfg(all(target_arch = "x86_64", suite_avx512))]
+    {
+        // SAFETY: callers on the SoA path have avx512f detected; the
+        // portable fallback below covers every other build.
+        unsafe { count_below_bound_avx512(xs, bound) }
+    }
+    #[cfg(not(all(target_arch = "x86_64", suite_avx512)))]
+    {
+        xs.iter().filter(|&&x| x < bound).count()
+    }
+}
+
+#[cfg(all(target_arch = "x86_64", suite_avx512))]
+#[clippy::msrv = "1.89"]
+#[target_feature(enable = "avx512f")]
+unsafe fn count_below_bound_avx512(xs: &[u64], bound: u64) -> usize {
+    use std::arch::x86_64::*;
+    let b = _mm512_set1_epi64(bound as i64);
+    let mut count = 0u32;
+    let mut i = 0;
+    while i + 8 <= xs.len() {
+        let v = _mm512_loadu_si512(xs.as_ptr().add(i) as *const _);
+        count += _mm512_cmplt_epu64_mask(v, b).count_ones();
+        i += 8;
+    }
+    for &x in &xs[i..] {
+        count += u32::from(x < bound);
+    }
+    count as usize
+}
+
 /// A point with single-word coordinates, or `O`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct FastPoint {
@@ -310,6 +349,82 @@ impl FastCurve {
             }
         }
         self.add_many_lazy_scalar(p, qs, out, lambdas, scratch);
+    }
+
+    /// [`Self::add_many_lazy`] with the addends given as prepared
+    /// structure-of-arrays x/y slices — the decomposition scan's negation
+    /// block, whose every point was verified affine at prepare time, so
+    /// the per-point infinity test drops out of the extraction loop.
+    /// Returns `false` when the block is degenerate (some abscissa equal
+    /// to the target's) or this host has no AVX-512 SIMD path; the caller
+    /// then takes [`Self::add_many_lazy`] on the point-array view, which
+    /// handles degenerate sums one by one.
+    ///
+    /// Increment 33: on a `true` return, `mask_out` holds the block's
+    /// out-of-bound mask — bit `i` set ⟺ lane `i`'s sum abscissa is at or
+    /// above `bound` (a guaranteed miss for the prefix-subspace base);
+    /// padding lanes' bits are forced set.
+    ///
+    /// Increment 36: `out` receives the block's sum abscissae as a
+    /// contiguous word array — this path never produces an infinity sum
+    /// (degenerate blocks fall back), so the caller reads the x's directly
+    /// instead of a `FastPoint` per lane.
+    pub fn add_many_lazy_soa(
+        &self,
+        p: FastPoint,
+        mx: &[u64],
+        my: &[u64],
+        out: &mut Vec<u64>,
+        lambdas: &mut Vec<u64>,
+        scratch: &mut BatchScratch,
+        bound: u64,
+        mask_out: &mut Vec<u64>,
+    ) -> bool {
+        debug_assert_eq!(mx.len(), my.len());
+        #[cfg(all(target_arch = "x86_64", suite_avx512))]
+        if let Some(simd) = &self.simd {
+            // SAFETY: the `Simd512` exists only after avx512f/vpclmulqdq
+            // detection, which is the callee's `target_feature` contract.
+            return unsafe {
+                simd.add_many_lazy_soa(
+                    self,
+                    p,
+                    mx,
+                    my,
+                    out,
+                    lambdas,
+                    scratch,
+                    bound,
+                    mask_out,
+                )
+            };
+        }
+        false
+    }
+
+    /// [`Self::add_many_lazy_soa`] writing the abscissae and slopes
+    /// **directly into the caller's output buffers** (increment 16/17):
+    /// `out_x` and `lambdas` serve as the kernel's prefix-product and
+    /// denominator arrays and end up holding the results (the vectors
+    /// hold `padded` entries; the first `n = mx.len()` are the block's).
+    /// The decomposition probe scans them directly and completes only
+    /// the rare hits.  Same degenerate contract: `false` means the
+    /// caller takes the per-block path.
+    pub fn add_many_lazy_soa_x(
+        &self,
+        p: FastPoint,
+        mx: &[u64],
+        my: &[u64],
+        out_x: &mut Vec<u64>,
+        lambdas: &mut Vec<u64>,
+        scratch: &mut BatchScratch,
+    ) -> bool {
+        debug_assert_eq!(mx.len(), my.len());
+        #[cfg(all(target_arch = "x86_64", suite_avx512))]
+        if let Some(simd) = &self.simd {
+            return simd.add_many_lazy_soa_x(self, p, mx, my, out_x, lambdas, scratch);
+        }
+        false
     }
 
     /// The portable body of [`Self::add_many_lazy`]; also what the SIMD
@@ -809,6 +924,65 @@ impl FastCurve {
         for i in (0..bits).rev() {
             r = self.ld_double(r);
             if bit(i) {
+                r = self.ld_add_affine(r, p);
+            }
+        }
+        self.ld_to_affine(r)
+    }
+
+    /// Increment 52's degree gate: the ladder pays off when the
+    /// Euclidean inversion it replaces is expensive — measured
+    /// break-even-to-worse at degree 13 (the ladder's extra field
+    /// multiplications outweigh the short walk), −0.89% at degree 23.
+    /// Below it, the counted affine walk wins; at or above it, the
+    /// ladder does.  The pipeline degrees are 13, 19, 23, 31, 53, 61.
+    const LADDER_MIN_DEGREE: u32 = 19;
+
+    /// `[k]P` over the counted `GroupOps` — the López–Dahab ladder with
+    /// the **affine double-and-add's logical op count**: one doubling
+    /// per bit below the top, one addition per set bit, no more and no
+    /// less, so the pinned counters see no difference.  The affine walk
+    /// this replaces paid a Euclidean inversion on every step; the
+    /// ladder pays one inversion at the final conversion.  Below
+    /// [`Self::LADDER_MIN_DEGREE`] the affine walk is the cheaper of
+    /// the two and runs instead, under the same op count.
+    pub fn mul_laddered(
+        &self,
+        p: FastPoint,
+        k: u64,
+        doubles: &mut u64,
+        adds: &mut u64,
+    ) -> FastPoint {
+        if k == 0 || p.infinity {
+            return FastPoint::INFINITY;
+        }
+        let bits = 64 - k.leading_zeros();
+        if self.field.n < Self::LADDER_MIN_DEGREE {
+            let mut acc = p;
+            for i in (0..bits - 1).rev() {
+                *doubles += 1;
+                acc = self.double(acc);
+                if (k >> i) & 1 == 1 {
+                    *adds += 1;
+                    acc = self.add(acc, p);
+                }
+            }
+            return acc;
+        }
+        // The affine walk starts from `acc = p` and walks the bits below
+        // the top; the ladder starts from the same point embedded with
+        // `Z = 1`, so the two sequences of logical operations — and
+        // their counts — are identical, including `k == 1` (empty loop).
+        let mut r = LdPoint {
+            x: p.x,
+            y: p.y,
+            z: 1,
+        };
+        for i in (0..bits - 1).rev() {
+            *doubles += 1;
+            r = self.ld_double(r);
+            if (k >> i) & 1 == 1 {
+                *adds += 1;
                 r = self.ld_add_affine(r, p);
             }
         }
@@ -1378,6 +1552,1175 @@ pub struct BatchScratch {
     qx: Vec<u64>,
     #[cfg(any(all(target_arch = "x86_64", suite_avx512), target_arch = "aarch64"))]
     qy: Vec<u64>,
+    /// Reusable scratch for the SIMD kernel's batched inversion (the
+    /// prefix products of the eight lane products) — a per-call
+    /// allocation removed (increment 22).
+    #[cfg(all(target_arch = "x86_64", suite_avx512))]
+    tmp: Vec<u64>,
+}
+
+/// One Montgomery tree over eight values and a single inversion
+/// (increment 45), with the same zero semantics as [`Gf2::batch_inv`]:
+/// zero factors are skipped — so every product is non-zero — and zero
+/// lanes map to zero.  For eight values the four-lane batch spends 42
+/// multiplications and two inversions (two chunks); this tree spends
+/// 24 and one.  The SIMD batch-add kernel's eight lane products are
+/// all non-zero by construction (the padding denominator is 1), so the
+/// skips never fire on that path; they are kept for parity with
+/// `batch_inv`.
+///
+/// `#[inline]`: the callers are feature-carrying kernels, where the
+/// inlined `Gf2::mul` chain (pclmulqdq / PMULL) folds into them; a
+/// stand-alone symbol would turn each multiplication into a call.
+#[inline]
+fn invert8(field: &Gf2, xs: &mut [u64; 8]) {
+    // p[i] = product of the non-zero xs[0..i] (batch_inv's prefixes).
+    let mut p = [1u64; 8];
+    for i in 0..7 {
+        p[i + 1] = if xs[i] != 0 {
+            field.mul(p[i], xs[i])
+        } else {
+            p[i]
+        };
+    }
+    // The product of every non-zero element; its inverse seeds the
+    // backward walk, which recovers each lane's inverse as
+    // `inv_acc · p[i]` and re-arms `inv_acc` for the next lane.
+    let full = if xs[7] != 0 {
+        field.mul(p[7], xs[7])
+    } else {
+        p[7]
+    };
+    let mut inv_acc = field.inv(full);
+    for i in (0..8).rev() {
+        if xs[i] != 0 {
+            let xi = xs[i];
+            xs[i] = field.mul(inv_acc, p[i]);
+            inv_acc = field.mul(inv_acc, xi);
+        }
+    }
+}
+
+#[cfg(test)]
+mod invert8_tests {
+    use super::*;
+    use crate::binary_ecc::IrreduciblePoly;
+
+    /// `invert8` must match `batch_inv` element for element, on the
+    /// patterns where the skip semantics matter (increment 45's
+    /// control): all-zero, all-one, random, and every zero/non-zero
+    /// placement.
+    #[test]
+    fn invert8_matches_batch_inv() {
+        let field = Gf2::new(&IrreduciblePoly {
+            degree: 23,
+            low_terms: vec![0, 5],
+        });
+        let mut s = 0xDEAD_BEEF_1234_5678u64;
+        let mut word = || {
+            s ^= s << 13;
+            s ^= s >> 7;
+            s ^= s << 17;
+            s & field.mask
+        };
+        let mut patterns: Vec<[u64; 8]> = vec![[0u64; 8], [1u64; 8]];
+        for _ in 0..64 {
+            patterns.push([
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+            ]);
+        }
+        for k in 0u32..32 {
+            let mut xs = [0u64; 8];
+            for (i, x) in xs.iter_mut().enumerate() {
+                if (k >> i) & 1 == 1 {
+                    *x = word();
+                }
+            }
+            patterns.push(xs);
+        }
+        for xs in patterns {
+            let mut mine = xs;
+            invert8(&field, &mut mine);
+            let mut theirs = xs;
+            let mut scratch = Vec::new();
+            field.batch_inv(&mut theirs, &mut scratch);
+            assert_eq!(mine, theirs, "xs = {xs:x?}");
+        }
+    }
+}
+
+/// One Montgomery tree over eight values and a single inversion
+/// (increment 45), with the same zero semantics as [`Gf2::batch_inv`]:
+/// zero factors are skipped — so every product is non-zero — and zero
+/// lanes map to zero.  For eight values the four-lane batch spends 42
+/// multiplications and two inversions (two chunks); this tree spends
+/// 24 and one.  The SIMD batch-add kernel's eight lane products are
+/// all non-zero by construction (the padding denominator is 1), so the
+/// skips never fire on that path; they are kept for parity with
+/// `batch_inv`.
+///
+/// `#[inline]`: the callers are feature-carrying kernels, where the
+/// inlined `Gf2::mul` chain (pclmulqdq / PMULL) folds into them; a
+/// stand-alone symbol would turn each multiplication into a call.
+#[inline]
+fn invert8(field: &Gf2, xs: &mut [u64; 8]) {
+    // p[i] = product of the non-zero xs[0..i] (batch_inv's prefixes).
+    let mut p = [1u64; 8];
+    for i in 0..7 {
+        p[i + 1] = if xs[i] != 0 {
+            field.mul(p[i], xs[i])
+        } else {
+            p[i]
+        };
+    }
+    // The product of every non-zero element; its inverse seeds the
+    // backward walk, which recovers each lane's inverse as
+    // `inv_acc · p[i]` and re-arms `inv_acc` for the next lane.
+    let full = if xs[7] != 0 {
+        field.mul(p[7], xs[7])
+    } else {
+        p[7]
+    };
+    let mut inv_acc = field.inv(full);
+    for i in (0..8).rev() {
+        if xs[i] != 0 {
+            let xi = xs[i];
+            xs[i] = field.mul(inv_acc, p[i]);
+            inv_acc = field.mul(inv_acc, xi);
+        }
+    }
+}
+
+#[cfg(test)]
+mod invert8_tests {
+    use super::*;
+    use crate::binary_ecc::IrreduciblePoly;
+
+    /// `invert8` must match `batch_inv` element for element, on the
+    /// patterns where the skip semantics matter (increment 45's
+    /// control): all-zero, all-one, random, and every zero/non-zero
+    /// placement.
+    #[test]
+    fn invert8_matches_batch_inv() {
+        let field = Gf2::new(&IrreduciblePoly {
+            degree: 23,
+            low_terms: vec![0, 5],
+        });
+        let mut s = 0xDEAD_BEEF_1234_5678u64;
+        let mut word = || {
+            s ^= s << 13;
+            s ^= s >> 7;
+            s ^= s << 17;
+            s & field.mask
+        };
+        let mut patterns: Vec<[u64; 8]> = vec![[0u64; 8], [1u64; 8]];
+        for _ in 0..64 {
+            patterns.push([
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+            ]);
+        }
+        for k in 0u32..32 {
+            let mut xs = [0u64; 8];
+            for (i, x) in xs.iter_mut().enumerate() {
+                if (k >> i) & 1 == 1 {
+                    *x = word();
+                }
+            }
+            patterns.push(xs);
+        }
+        for xs in patterns {
+            let mut mine = xs;
+            invert8(&field, &mut mine);
+            let mut theirs = xs;
+            let mut scratch = Vec::new();
+            field.batch_inv(&mut theirs, &mut scratch);
+            assert_eq!(mine, theirs, "xs = {xs:x?}");
+        }
+    }
+}
+
+/// One Montgomery tree over eight values and a single inversion
+/// (increment 45), with the same zero semantics as [`Gf2::batch_inv`]:
+/// zero factors are skipped — so every product is non-zero — and zero
+/// lanes map to zero.  For eight values the four-lane batch spends 42
+/// multiplications and two inversions (two chunks); this tree spends
+/// 24 and one.  The SIMD batch-add kernel's eight lane products are
+/// all non-zero by construction (the padding denominator is 1), so the
+/// skips never fire on that path; they are kept for parity with
+/// `batch_inv`.
+///
+/// `#[inline]`: the callers are feature-carrying kernels, where the
+/// inlined `Gf2::mul` chain (pclmulqdq / PMULL) folds into them; a
+/// stand-alone symbol would turn each multiplication into a call.
+#[inline]
+fn invert8(field: &Gf2, xs: &mut [u64; 8]) {
+    // p[i] = product of the non-zero xs[0..i] (batch_inv's prefixes).
+    let mut p = [1u64; 8];
+    for i in 0..7 {
+        p[i + 1] = if xs[i] != 0 {
+            field.mul(p[i], xs[i])
+        } else {
+            p[i]
+        };
+    }
+    // The product of every non-zero element; its inverse seeds the
+    // backward walk, which recovers each lane's inverse as
+    // `inv_acc · p[i]` and re-arms `inv_acc` for the next lane.
+    let full = if xs[7] != 0 {
+        field.mul(p[7], xs[7])
+    } else {
+        p[7]
+    };
+    let mut inv_acc = field.inv(full);
+    for i in (0..8).rev() {
+        if xs[i] != 0 {
+            let xi = xs[i];
+            xs[i] = field.mul(inv_acc, p[i]);
+            inv_acc = field.mul(inv_acc, xi);
+        }
+    }
+}
+
+#[cfg(test)]
+mod invert8_tests {
+    use super::*;
+    use crate::binary_ecc::IrreduciblePoly;
+
+    /// `invert8` must match `batch_inv` element for element, on the
+    /// patterns where the skip semantics matter (increment 45's
+    /// control): all-zero, all-one, random, and every zero/non-zero
+    /// placement.
+    #[test]
+    fn invert8_matches_batch_inv() {
+        let field = Gf2::new(&IrreduciblePoly {
+            degree: 23,
+            low_terms: vec![0, 5],
+        });
+        let mut s = 0xDEAD_BEEF_1234_5678u64;
+        let mut word = || {
+            s ^= s << 13;
+            s ^= s >> 7;
+            s ^= s << 17;
+            s & field.mask
+        };
+        let mut patterns: Vec<[u64; 8]> = vec![[0u64; 8], [1u64; 8]];
+        for _ in 0..64 {
+            patterns.push([
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+            ]);
+        }
+        for k in 0u32..32 {
+            let mut xs = [0u64; 8];
+            for (i, x) in xs.iter_mut().enumerate() {
+                if (k >> i) & 1 == 1 {
+                    *x = word();
+                }
+            }
+            patterns.push(xs);
+        }
+        for xs in patterns {
+            let mut mine = xs;
+            invert8(&field, &mut mine);
+            let mut theirs = xs;
+            let mut scratch = Vec::new();
+            field.batch_inv(&mut theirs, &mut scratch);
+            assert_eq!(mine, theirs, "xs = {xs:x?}");
+        }
+    }
+}
+
+/// One Montgomery tree over eight values and a single inversion
+/// (increment 45), with the same zero semantics as [`Gf2::batch_inv`]:
+/// zero factors are skipped — so every product is non-zero — and zero
+/// lanes map to zero.  For eight values the four-lane batch spends 42
+/// multiplications and two inversions (two chunks); this tree spends
+/// 24 and one.  The SIMD batch-add kernel's eight lane products are
+/// all non-zero by construction (the padding denominator is 1), so the
+/// skips never fire on that path; they are kept for parity with
+/// `batch_inv`.
+///
+/// `#[inline]`: the callers are feature-carrying kernels, where the
+/// inlined `Gf2::mul` chain (pclmulqdq / PMULL) folds into them; a
+/// stand-alone symbol would turn each multiplication into a call.
+#[inline]
+fn invert8(field: &Gf2, xs: &mut [u64; 8]) {
+    // p[i] = product of the non-zero xs[0..i] (batch_inv's prefixes).
+    let mut p = [1u64; 8];
+    for i in 0..7 {
+        p[i + 1] = if xs[i] != 0 {
+            field.mul(p[i], xs[i])
+        } else {
+            p[i]
+        };
+    }
+    // The product of every non-zero element; its inverse seeds the
+    // backward walk, which recovers each lane's inverse as
+    // `inv_acc · p[i]` and re-arms `inv_acc` for the next lane.
+    let full = if xs[7] != 0 {
+        field.mul(p[7], xs[7])
+    } else {
+        p[7]
+    };
+    let mut inv_acc = field.inv(full);
+    for i in (0..8).rev() {
+        if xs[i] != 0 {
+            let xi = xs[i];
+            xs[i] = field.mul(inv_acc, p[i]);
+            inv_acc = field.mul(inv_acc, xi);
+        }
+    }
+}
+
+#[cfg(test)]
+mod invert8_tests {
+    use super::*;
+    use crate::binary_ecc::IrreduciblePoly;
+
+    /// `invert8` must match `batch_inv` element for element, on the
+    /// patterns where the skip semantics matter (increment 45's
+    /// control): all-zero, all-one, random, and every zero/non-zero
+    /// placement.
+    #[test]
+    fn invert8_matches_batch_inv() {
+        let field = Gf2::new(&IrreduciblePoly {
+            degree: 23,
+            low_terms: vec![0, 5],
+        });
+        let mut s = 0xDEAD_BEEF_1234_5678u64;
+        let mut word = || {
+            s ^= s << 13;
+            s ^= s >> 7;
+            s ^= s << 17;
+            s & field.mask
+        };
+        let mut patterns: Vec<[u64; 8]> = vec![[0u64; 8], [1u64; 8]];
+        for _ in 0..64 {
+            patterns.push([
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+            ]);
+        }
+        for k in 0u32..32 {
+            let mut xs = [0u64; 8];
+            for (i, x) in xs.iter_mut().enumerate() {
+                if (k >> i) & 1 == 1 {
+                    *x = word();
+                }
+            }
+            patterns.push(xs);
+        }
+        for xs in patterns {
+            let mut mine = xs;
+            invert8(&field, &mut mine);
+            let mut theirs = xs;
+            let mut scratch = Vec::new();
+            field.batch_inv(&mut theirs, &mut scratch);
+            assert_eq!(mine, theirs, "xs = {xs:x?}");
+        }
+    }
+}
+
+/// One Montgomery tree over eight values and a single inversion
+/// (increment 45), with the same zero semantics as [`Gf2::batch_inv`]:
+/// zero factors are skipped — so every product is non-zero — and zero
+/// lanes map to zero.  For eight values the four-lane batch spends 42
+/// multiplications and two inversions (two chunks); this tree spends
+/// 24 and one.  The SIMD batch-add kernel's eight lane products are
+/// all non-zero by construction (the padding denominator is 1), so the
+/// skips never fire on that path; they are kept for parity with
+/// `batch_inv`.
+///
+/// `#[inline]`: the callers are feature-carrying kernels, where the
+/// inlined `Gf2::mul` chain (pclmulqdq / PMULL) folds into them; a
+/// stand-alone symbol would turn each multiplication into a call.
+#[inline]
+fn invert8(field: &Gf2, xs: &mut [u64; 8]) {
+    // p[i] = product of the non-zero xs[0..i] (batch_inv's prefixes).
+    let mut p = [1u64; 8];
+    for i in 0..7 {
+        p[i + 1] = if xs[i] != 0 {
+            field.mul(p[i], xs[i])
+        } else {
+            p[i]
+        };
+    }
+    // The product of every non-zero element; its inverse seeds the
+    // backward walk, which recovers each lane's inverse as
+    // `inv_acc · p[i]` and re-arms `inv_acc` for the next lane.
+    let full = if xs[7] != 0 {
+        field.mul(p[7], xs[7])
+    } else {
+        p[7]
+    };
+    let mut inv_acc = field.inv(full);
+    for i in (0..8).rev() {
+        if xs[i] != 0 {
+            let xi = xs[i];
+            xs[i] = field.mul(inv_acc, p[i]);
+            inv_acc = field.mul(inv_acc, xi);
+        }
+    }
+}
+
+#[cfg(test)]
+mod invert8_tests {
+    use super::*;
+    use crate::binary_ecc::IrreduciblePoly;
+
+    /// `invert8` must match `batch_inv` element for element, on the
+    /// patterns where the skip semantics matter (increment 45's
+    /// control): all-zero, all-one, random, and every zero/non-zero
+    /// placement.
+    #[test]
+    fn invert8_matches_batch_inv() {
+        let field = Gf2::new(&IrreduciblePoly {
+            degree: 23,
+            low_terms: vec![0, 5],
+        });
+        let mut s = 0xDEAD_BEEF_1234_5678u64;
+        let mut word = || {
+            s ^= s << 13;
+            s ^= s >> 7;
+            s ^= s << 17;
+            s & field.mask
+        };
+        let mut patterns: Vec<[u64; 8]> = vec![[0u64; 8], [1u64; 8]];
+        for _ in 0..64 {
+            patterns.push([
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+            ]);
+        }
+        for k in 0u32..32 {
+            let mut xs = [0u64; 8];
+            for (i, x) in xs.iter_mut().enumerate() {
+                if (k >> i) & 1 == 1 {
+                    *x = word();
+                }
+            }
+            patterns.push(xs);
+        }
+        for xs in patterns {
+            let mut mine = xs;
+            invert8(&field, &mut mine);
+            let mut theirs = xs;
+            let mut scratch = Vec::new();
+            field.batch_inv(&mut theirs, &mut scratch);
+            assert_eq!(mine, theirs, "xs = {xs:x?}");
+        }
+    }
+}
+
+/// One Montgomery tree over eight values and a single inversion
+/// (increment 45), with the same zero semantics as [`Gf2::batch_inv`]:
+/// zero factors are skipped — so every product is non-zero — and zero
+/// lanes map to zero.  For eight values the four-lane batch spends 42
+/// multiplications and two inversions (two chunks); this tree spends
+/// 24 and one.  The SIMD batch-add kernel's eight lane products are
+/// all non-zero by construction (the padding denominator is 1), so the
+/// skips never fire on that path; they are kept for parity with
+/// `batch_inv`.
+///
+/// `#[inline]`: the callers are feature-carrying kernels, where the
+/// inlined `Gf2::mul` chain (pclmulqdq / PMULL) folds into them; a
+/// stand-alone symbol would turn each multiplication into a call.
+#[inline]
+fn invert8(field: &Gf2, xs: &mut [u64; 8]) {
+    // p[i] = product of the non-zero xs[0..i] (batch_inv's prefixes).
+    let mut p = [1u64; 8];
+    for i in 0..7 {
+        p[i + 1] = if xs[i] != 0 {
+            field.mul(p[i], xs[i])
+        } else {
+            p[i]
+        };
+    }
+    // The product of every non-zero element; its inverse seeds the
+    // backward walk, which recovers each lane's inverse as
+    // `inv_acc · p[i]` and re-arms `inv_acc` for the next lane.
+    let full = if xs[7] != 0 {
+        field.mul(p[7], xs[7])
+    } else {
+        p[7]
+    };
+    let mut inv_acc = field.inv(full);
+    for i in (0..8).rev() {
+        if xs[i] != 0 {
+            let xi = xs[i];
+            xs[i] = field.mul(inv_acc, p[i]);
+            inv_acc = field.mul(inv_acc, xi);
+        }
+    }
+}
+
+#[cfg(test)]
+mod invert8_tests {
+    use super::*;
+    use crate::binary_ecc::IrreduciblePoly;
+
+    /// `invert8` must match `batch_inv` element for element, on the
+    /// patterns where the skip semantics matter (increment 45's
+    /// control): all-zero, all-one, random, and every zero/non-zero
+    /// placement.
+    #[test]
+    fn invert8_matches_batch_inv() {
+        let field = Gf2::new(&IrreduciblePoly {
+            degree: 23,
+            low_terms: vec![0, 5],
+        });
+        let mut s = 0xDEAD_BEEF_1234_5678u64;
+        let mut word = || {
+            s ^= s << 13;
+            s ^= s >> 7;
+            s ^= s << 17;
+            s & field.mask
+        };
+        let mut patterns: Vec<[u64; 8]> = vec![[0u64; 8], [1u64; 8]];
+        for _ in 0..64 {
+            patterns.push([
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+            ]);
+        }
+        for k in 0u32..32 {
+            let mut xs = [0u64; 8];
+            for (i, x) in xs.iter_mut().enumerate() {
+                if (k >> i) & 1 == 1 {
+                    *x = word();
+                }
+            }
+            patterns.push(xs);
+        }
+        for xs in patterns {
+            let mut mine = xs;
+            invert8(&field, &mut mine);
+            let mut theirs = xs;
+            let mut scratch = Vec::new();
+            field.batch_inv(&mut theirs, &mut scratch);
+            assert_eq!(mine, theirs, "xs = {xs:x?}");
+        }
+    }
+}
+
+/// One Montgomery tree over eight values and a single inversion
+/// (increment 45), with the same zero semantics as [`Gf2::batch_inv`]:
+/// zero factors are skipped — so every product is non-zero — and zero
+/// lanes map to zero.  For eight values the four-lane batch spends 42
+/// multiplications and two inversions (two chunks); this tree spends
+/// 24 and one.  The SIMD batch-add kernel's eight lane products are
+/// all non-zero by construction (the padding denominator is 1), so the
+/// skips never fire on that path; they are kept for parity with
+/// `batch_inv`.
+///
+/// `#[inline]`: the callers are feature-carrying kernels, where the
+/// inlined `Gf2::mul` chain (pclmulqdq / PMULL) folds into them; a
+/// stand-alone symbol would turn each multiplication into a call.
+#[inline]
+fn invert8(field: &Gf2, xs: &mut [u64; 8]) {
+    // p[i] = product of the non-zero xs[0..i] (batch_inv's prefixes).
+    let mut p = [1u64; 8];
+    for i in 0..7 {
+        p[i + 1] = if xs[i] != 0 {
+            field.mul(p[i], xs[i])
+        } else {
+            p[i]
+        };
+    }
+    // The product of every non-zero element; its inverse seeds the
+    // backward walk, which recovers each lane's inverse as
+    // `inv_acc · p[i]` and re-arms `inv_acc` for the next lane.
+    let full = if xs[7] != 0 {
+        field.mul(p[7], xs[7])
+    } else {
+        p[7]
+    };
+    let mut inv_acc = field.inv(full);
+    for i in (0..8).rev() {
+        if xs[i] != 0 {
+            let xi = xs[i];
+            xs[i] = field.mul(inv_acc, p[i]);
+            inv_acc = field.mul(inv_acc, xi);
+        }
+    }
+}
+
+#[cfg(test)]
+mod invert8_tests {
+    use super::*;
+    use crate::binary_ecc::IrreduciblePoly;
+
+    /// `invert8` must match `batch_inv` element for element, on the
+    /// patterns where the skip semantics matter (increment 45's
+    /// control): all-zero, all-one, random, and every zero/non-zero
+    /// placement.
+    #[test]
+    fn invert8_matches_batch_inv() {
+        let field = Gf2::new(&IrreduciblePoly {
+            degree: 23,
+            low_terms: vec![0, 5],
+        });
+        let mut s = 0xDEAD_BEEF_1234_5678u64;
+        let mut word = || {
+            s ^= s << 13;
+            s ^= s >> 7;
+            s ^= s << 17;
+            s & field.mask
+        };
+        let mut patterns: Vec<[u64; 8]> = vec![[0u64; 8], [1u64; 8]];
+        for _ in 0..64 {
+            patterns.push([
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+            ]);
+        }
+        for k in 0u32..32 {
+            let mut xs = [0u64; 8];
+            for (i, x) in xs.iter_mut().enumerate() {
+                if (k >> i) & 1 == 1 {
+                    *x = word();
+                }
+            }
+            patterns.push(xs);
+        }
+        for xs in patterns {
+            let mut mine = xs;
+            invert8(&field, &mut mine);
+            let mut theirs = xs;
+            let mut scratch = Vec::new();
+            field.batch_inv(&mut theirs, &mut scratch);
+            assert_eq!(mine, theirs, "xs = {xs:x?}");
+        }
+    }
+}
+
+/// One Montgomery tree over eight values and a single inversion
+/// (increment 45), with the same zero semantics as [`Gf2::batch_inv`]:
+/// zero factors are skipped — so every product is non-zero — and zero
+/// lanes map to zero.  For eight values the four-lane batch spends 42
+/// multiplications and two inversions (two chunks); this tree spends
+/// 24 and one.  The SIMD batch-add kernel's eight lane products are
+/// all non-zero by construction (the padding denominator is 1), so the
+/// skips never fire on that path; they are kept for parity with
+/// `batch_inv`.
+///
+/// `#[inline]`: the callers are feature-carrying kernels, where the
+/// inlined `Gf2::mul` chain (pclmulqdq / PMULL) folds into them; a
+/// stand-alone symbol would turn each multiplication into a call.
+#[inline]
+fn invert8(field: &Gf2, xs: &mut [u64; 8]) {
+    // p[i] = product of the non-zero xs[0..i] (batch_inv's prefixes).
+    let mut p = [1u64; 8];
+    for i in 0..7 {
+        p[i + 1] = if xs[i] != 0 {
+            field.mul(p[i], xs[i])
+        } else {
+            p[i]
+        };
+    }
+    // The product of every non-zero element; its inverse seeds the
+    // backward walk, which recovers each lane's inverse as
+    // `inv_acc · p[i]` and re-arms `inv_acc` for the next lane.
+    let full = if xs[7] != 0 {
+        field.mul(p[7], xs[7])
+    } else {
+        p[7]
+    };
+    let mut inv_acc = field.inv(full);
+    for i in (0..8).rev() {
+        if xs[i] != 0 {
+            let xi = xs[i];
+            xs[i] = field.mul(inv_acc, p[i]);
+            inv_acc = field.mul(inv_acc, xi);
+        }
+    }
+}
+
+#[cfg(test)]
+mod invert8_tests {
+    use super::*;
+    use crate::binary_ecc::IrreduciblePoly;
+
+    /// `invert8` must match `batch_inv` element for element, on the
+    /// patterns where the skip semantics matter (increment 45's
+    /// control): all-zero, all-one, random, and every zero/non-zero
+    /// placement.
+    #[test]
+    fn invert8_matches_batch_inv() {
+        let field = Gf2::new(&IrreduciblePoly {
+            degree: 23,
+            low_terms: vec![0, 5],
+        });
+        let mut s = 0xDEAD_BEEF_1234_5678u64;
+        let mut word = || {
+            s ^= s << 13;
+            s ^= s >> 7;
+            s ^= s << 17;
+            s & field.mask
+        };
+        let mut patterns: Vec<[u64; 8]> = vec![[0u64; 8], [1u64; 8]];
+        for _ in 0..64 {
+            patterns.push([
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+            ]);
+        }
+        for k in 0u32..32 {
+            let mut xs = [0u64; 8];
+            for (i, x) in xs.iter_mut().enumerate() {
+                if (k >> i) & 1 == 1 {
+                    *x = word();
+                }
+            }
+            patterns.push(xs);
+        }
+        for xs in patterns {
+            let mut mine = xs;
+            invert8(&field, &mut mine);
+            let mut theirs = xs;
+            let mut scratch = Vec::new();
+            field.batch_inv(&mut theirs, &mut scratch);
+            assert_eq!(mine, theirs, "xs = {xs:x?}");
+        }
+    }
+}
+
+/// One Montgomery tree over eight values and a single inversion
+/// (increment 45), with the same zero semantics as [`Gf2::batch_inv`]:
+/// zero factors are skipped — so every product is non-zero — and zero
+/// lanes map to zero.  For eight values the four-lane batch spends 42
+/// multiplications and two inversions (two chunks); this tree spends
+/// 24 and one.  The SIMD batch-add kernel's eight lane products are
+/// all non-zero by construction (the padding denominator is 1), so the
+/// skips never fire on that path; they are kept for parity with
+/// `batch_inv`.
+///
+/// `#[inline]`: the callers are feature-carrying kernels, where the
+/// inlined `Gf2::mul` chain (pclmulqdq / PMULL) folds into them; a
+/// stand-alone symbol would turn each multiplication into a call.
+#[inline]
+fn invert8(field: &Gf2, xs: &mut [u64; 8]) {
+    // p[i] = product of the non-zero xs[0..i] (batch_inv's prefixes).
+    let mut p = [1u64; 8];
+    for i in 0..7 {
+        p[i + 1] = if xs[i] != 0 {
+            field.mul(p[i], xs[i])
+        } else {
+            p[i]
+        };
+    }
+    // The product of every non-zero element; its inverse seeds the
+    // backward walk, which recovers each lane's inverse as
+    // `inv_acc · p[i]` and re-arms `inv_acc` for the next lane.
+    let full = if xs[7] != 0 {
+        field.mul(p[7], xs[7])
+    } else {
+        p[7]
+    };
+    let mut inv_acc = field.inv(full);
+    for i in (0..8).rev() {
+        if xs[i] != 0 {
+            let xi = xs[i];
+            xs[i] = field.mul(inv_acc, p[i]);
+            inv_acc = field.mul(inv_acc, xi);
+        }
+    }
+}
+
+#[cfg(test)]
+mod invert8_tests {
+    use super::*;
+    use crate::binary_ecc::IrreduciblePoly;
+
+    /// `invert8` must match `batch_inv` element for element, on the
+    /// patterns where the skip semantics matter (increment 45's
+    /// control): all-zero, all-one, random, and every zero/non-zero
+    /// placement.
+    #[test]
+    fn invert8_matches_batch_inv() {
+        let field = Gf2::new(&IrreduciblePoly {
+            degree: 23,
+            low_terms: vec![0, 5],
+        });
+        let mut s = 0xDEAD_BEEF_1234_5678u64;
+        let mut word = || {
+            s ^= s << 13;
+            s ^= s >> 7;
+            s ^= s << 17;
+            s & field.mask
+        };
+        let mut patterns: Vec<[u64; 8]> = vec![[0u64; 8], [1u64; 8]];
+        for _ in 0..64 {
+            patterns.push([
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+            ]);
+        }
+        for k in 0u32..32 {
+            let mut xs = [0u64; 8];
+            for (i, x) in xs.iter_mut().enumerate() {
+                if (k >> i) & 1 == 1 {
+                    *x = word();
+                }
+            }
+            patterns.push(xs);
+        }
+        for xs in patterns {
+            let mut mine = xs;
+            invert8(&field, &mut mine);
+            let mut theirs = xs;
+            let mut scratch = Vec::new();
+            field.batch_inv(&mut theirs, &mut scratch);
+            assert_eq!(mine, theirs, "xs = {xs:x?}");
+        }
+    }
+}
+
+/// One Montgomery tree over eight values and a single inversion
+/// (increment 45), with the same zero semantics as [`Gf2::batch_inv`]:
+/// zero factors are skipped — so every product is non-zero — and zero
+/// lanes map to zero.  For eight values the four-lane batch spends 42
+/// multiplications and two inversions (two chunks); this tree spends
+/// 24 and one.  The SIMD batch-add kernel's eight lane products are
+/// all non-zero by construction (the padding denominator is 1), so the
+/// skips never fire on that path; they are kept for parity with
+/// `batch_inv`.
+///
+/// `#[inline]`: the callers are feature-carrying kernels, where the
+/// inlined `Gf2::mul` chain (pclmulqdq / PMULL) folds into them; a
+/// stand-alone symbol would turn each multiplication into a call.
+#[inline]
+fn invert8(field: &Gf2, xs: &mut [u64; 8]) {
+    // p[i] = product of the non-zero xs[0..i] (batch_inv's prefixes).
+    let mut p = [1u64; 8];
+    for i in 0..7 {
+        p[i + 1] = if xs[i] != 0 {
+            field.mul(p[i], xs[i])
+        } else {
+            p[i]
+        };
+    }
+    // The product of every non-zero element; its inverse seeds the
+    // backward walk, which recovers each lane's inverse as
+    // `inv_acc · p[i]` and re-arms `inv_acc` for the next lane.
+    let full = if xs[7] != 0 {
+        field.mul(p[7], xs[7])
+    } else {
+        p[7]
+    };
+    let mut inv_acc = field.inv(full);
+    for i in (0..8).rev() {
+        if xs[i] != 0 {
+            let xi = xs[i];
+            xs[i] = field.mul(inv_acc, p[i]);
+            inv_acc = field.mul(inv_acc, xi);
+        }
+    }
+}
+
+#[cfg(test)]
+mod invert8_tests {
+    use super::*;
+    use crate::binary_ecc::IrreduciblePoly;
+
+    /// `invert8` must match `batch_inv` element for element, on the
+    /// patterns where the skip semantics matter (increment 45's
+    /// control): all-zero, all-one, random, and every zero/non-zero
+    /// placement.
+    #[test]
+    fn invert8_matches_batch_inv() {
+        let field = Gf2::new(&IrreduciblePoly {
+            degree: 23,
+            low_terms: vec![0, 5],
+        });
+        let mut s = 0xDEAD_BEEF_1234_5678u64;
+        let mut word = || {
+            s ^= s << 13;
+            s ^= s >> 7;
+            s ^= s << 17;
+            s & field.mask
+        };
+        let mut patterns: Vec<[u64; 8]> = vec![[0u64; 8], [1u64; 8]];
+        for _ in 0..64 {
+            patterns.push([
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+            ]);
+        }
+        for k in 0u32..32 {
+            let mut xs = [0u64; 8];
+            for (i, x) in xs.iter_mut().enumerate() {
+                if (k >> i) & 1 == 1 {
+                    *x = word();
+                }
+            }
+            patterns.push(xs);
+        }
+        for xs in patterns {
+            let mut mine = xs;
+            invert8(&field, &mut mine);
+            let mut theirs = xs;
+            let mut scratch = Vec::new();
+            field.batch_inv(&mut theirs, &mut scratch);
+            assert_eq!(mine, theirs, "xs = {xs:x?}");
+        }
+    }
+}
+
+/// One Montgomery tree over eight values and a single inversion
+/// (increment 45), with the same zero semantics as [`Gf2::batch_inv`]:
+/// zero factors are skipped — so every product is non-zero — and zero
+/// lanes map to zero.  For eight values the four-lane batch spends 42
+/// multiplications and two inversions (two chunks); this tree spends
+/// 24 and one.  The SIMD batch-add kernel's eight lane products are
+/// all non-zero by construction (the padding denominator is 1), so the
+/// skips never fire on that path; they are kept for parity with
+/// `batch_inv`.
+///
+/// `#[inline]`: the callers are feature-carrying kernels, where the
+/// inlined `Gf2::mul` chain (pclmulqdq / PMULL) folds into them; a
+/// stand-alone symbol would turn each multiplication into a call.
+#[inline]
+fn invert8(field: &Gf2, xs: &mut [u64; 8]) {
+    // p[i] = product of the non-zero xs[0..i] (batch_inv's prefixes).
+    let mut p = [1u64; 8];
+    for i in 0..7 {
+        p[i + 1] = if xs[i] != 0 {
+            field.mul(p[i], xs[i])
+        } else {
+            p[i]
+        };
+    }
+    // The product of every non-zero element; its inverse seeds the
+    // backward walk, which recovers each lane's inverse as
+    // `inv_acc · p[i]` and re-arms `inv_acc` for the next lane.
+    let full = if xs[7] != 0 {
+        field.mul(p[7], xs[7])
+    } else {
+        p[7]
+    };
+    let mut inv_acc = field.inv(full);
+    for i in (0..8).rev() {
+        if xs[i] != 0 {
+            let xi = xs[i];
+            xs[i] = field.mul(inv_acc, p[i]);
+            inv_acc = field.mul(inv_acc, xi);
+        }
+    }
+}
+
+#[cfg(test)]
+mod invert8_tests {
+    use super::*;
+    use crate::binary_ecc::IrreduciblePoly;
+
+    /// `invert8` must match `batch_inv` element for element, on the
+    /// patterns where the skip semantics matter (increment 45's
+    /// control): all-zero, all-one, random, and every zero/non-zero
+    /// placement.
+    #[test]
+    fn invert8_matches_batch_inv() {
+        let field = Gf2::new(&IrreduciblePoly {
+            degree: 23,
+            low_terms: vec![0, 5],
+        });
+        let mut s = 0xDEAD_BEEF_1234_5678u64;
+        let mut word = || {
+            s ^= s << 13;
+            s ^= s >> 7;
+            s ^= s << 17;
+            s & field.mask
+        };
+        let mut patterns: Vec<[u64; 8]> = vec![[0u64; 8], [1u64; 8]];
+        for _ in 0..64 {
+            patterns.push([
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+            ]);
+        }
+        for k in 0u32..32 {
+            let mut xs = [0u64; 8];
+            for (i, x) in xs.iter_mut().enumerate() {
+                if (k >> i) & 1 == 1 {
+                    *x = word();
+                }
+            }
+            patterns.push(xs);
+        }
+        for xs in patterns {
+            let mut mine = xs;
+            invert8(&field, &mut mine);
+            let mut theirs = xs;
+            let mut scratch = Vec::new();
+            field.batch_inv(&mut theirs, &mut scratch);
+            assert_eq!(mine, theirs, "xs = {xs:x?}");
+        }
+    }
+}
+
+/// One Montgomery tree over eight values and a single inversion
+/// (increment 45), with the same zero semantics as [`Gf2::batch_inv`]:
+/// zero factors are skipped — so every product is non-zero — and zero
+/// lanes map to zero.  For eight values the four-lane batch spends 42
+/// multiplications and two inversions (two chunks); this tree spends
+/// 24 and one.  The SIMD batch-add kernel's eight lane products are
+/// all non-zero by construction (the padding denominator is 1), so the
+/// skips never fire on that path; they are kept for parity with
+/// `batch_inv`.
+///
+/// `#[inline]`: the callers are feature-carrying kernels, where the
+/// inlined `Gf2::mul` chain (pclmulqdq / PMULL) folds into them; a
+/// stand-alone symbol would turn each multiplication into a call.
+#[inline]
+fn invert8(field: &Gf2, xs: &mut [u64; 8]) {
+    // p[i] = product of the non-zero xs[0..i] (batch_inv's prefixes).
+    let mut p = [1u64; 8];
+    for i in 0..7 {
+        p[i + 1] = if xs[i] != 0 {
+            field.mul(p[i], xs[i])
+        } else {
+            p[i]
+        };
+    }
+    // The product of every non-zero element; its inverse seeds the
+    // backward walk, which recovers each lane's inverse as
+    // `inv_acc · p[i]` and re-arms `inv_acc` for the next lane.
+    let full = if xs[7] != 0 {
+        field.mul(p[7], xs[7])
+    } else {
+        p[7]
+    };
+    let mut inv_acc = field.inv(full);
+    for i in (0..8).rev() {
+        if xs[i] != 0 {
+            let xi = xs[i];
+            xs[i] = field.mul(inv_acc, p[i]);
+            inv_acc = field.mul(inv_acc, xi);
+        }
+    }
+}
+
+#[cfg(test)]
+mod invert8_tests {
+    use super::*;
+    use crate::binary_ecc::IrreduciblePoly;
+
+    /// `invert8` must match `batch_inv` element for element, on the
+    /// patterns where the skip semantics matter (increment 45's
+    /// control): all-zero, all-one, random, and every zero/non-zero
+    /// placement.
+    #[test]
+    fn invert8_matches_batch_inv() {
+        let field = Gf2::new(&IrreduciblePoly {
+            degree: 23,
+            low_terms: vec![0, 5],
+        });
+        let mut s = 0xDEAD_BEEF_1234_5678u64;
+        let mut word = || {
+            s ^= s << 13;
+            s ^= s >> 7;
+            s ^= s << 17;
+            s & field.mask
+        };
+        let mut patterns: Vec<[u64; 8]> = vec![[0u64; 8], [1u64; 8]];
+        for _ in 0..64 {
+            patterns.push([
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+            ]);
+        }
+        for k in 0u32..32 {
+            let mut xs = [0u64; 8];
+            for (i, x) in xs.iter_mut().enumerate() {
+                if (k >> i) & 1 == 1 {
+                    *x = word();
+                }
+            }
+            patterns.push(xs);
+        }
+        for xs in patterns {
+            let mut mine = xs;
+            invert8(&field, &mut mine);
+            let mut theirs = xs;
+            let mut scratch = Vec::new();
+            field.batch_inv(&mut theirs, &mut scratch);
+            assert_eq!(mine, theirs, "xs = {xs:x?}");
+        }
+    }
 }
 
 /// Four-lane cached pair arithmetic for AVX2/PCLMUL hosts; VPCLMUL where available.
@@ -2117,7 +3460,7 @@ mod simd256 {
 #[cfg(all(target_arch = "x86_64", suite_avx512))]
 #[clippy::msrv = "1.89"]
 mod simd512 {
-    use super::{BatchScratch, FastCurve, FastPoint};
+    use super::{invert8, BatchScratch, FastCurve, FastPoint};
     use crate::cryptanalysis::semaev_decomp::Gf2;
     use std::arch::x86_64::*;
 
@@ -2128,6 +3471,12 @@ mod simd512 {
         mask: u64,
         terms: [u32; 8],
         nterms: usize,
+        /// Increment 35: the modulus is a trinomial `z^n + z^t + 1` with
+        /// `n ≤ 32`, so every 128-bit lane product's upper half is zero
+        /// and [`Self::mul`] folds the lower half by two shifts-and-xors
+        /// instead of running the generic term loop twice per call.
+        trin: bool,
+        trin_t: u32,
     }
 
     impl Simd512 {
@@ -2165,11 +3514,19 @@ mod simd512 {
                     nterms += 1;
                 }
             }
+            // Increment 35: two tail bits means the constant term plus one
+            // more — a trinomial `z^n + z^t + 1` (an irreducible always
+            // carries the constant).  With `n ≤ 32` the product of two
+            // field elements fits a word, so `mul` takes the fold below.
+            let trin = nterms == 2 && n <= 32;
+            let trin_t = if trin { terms[1] } else { 0 };
             Some(Self {
                 n,
                 mask: (1u64 << n) - 1,
                 terms,
                 nterms,
+                trin,
+                trin_t,
             })
         }
 
@@ -2190,7 +3547,7 @@ mod simd512 {
                 return false;
             }
             let padded = qs.len().div_ceil(8) * 8;
-            let BatchScratch { dens, acc, qx, qy } = scratch;
+            let BatchScratch { dens, acc, qx, qy, tmp } = scratch;
             dens.clear();
             qx.clear();
             qy.clear();
@@ -2200,17 +3557,33 @@ mod simd512 {
                 }
                 qx.push(q.x);
                 qy.push(q.y);
-                dens.push(p.x ^ q.x);
             }
-            // Pad to whole vectors with a harmless denominator of 1.
-            qx.resize(padded, 0);
-            qy.resize(padded, 0);
+            // Increment 56: the kernel forms the denominators from `qx`
+            // on the fly (`qx + p.x`) — the dens push is gone — and writes
+            // the slopes into `dens`, which is now the lambda output.  The
+            // qx padding is `p.x ^ 1`, so the padding denominators come
+            // out 1.  Increment 44 stays: only the fills that are still
+            // needed happen; the kernel's forward pass writes every `acc`
+            // word before anything reads it, and the padding lanes are
+            // discarded lane-wise (the caller reads only `[..qs.len()]`).
             dens.resize(padded, 1);
-            acc.clear();
-            acc.resize(padded, 0);
+            qx.reserve_exact(padded);
+            qy.reserve_exact(padded);
+            acc.reserve_exact(padded);
+            // SAFETY: every element the kernel reads is written by the
+            // push loop (qx/qy[0..qs.len()]), filled here (the qx padding
+            // below and dens's length), or written by the kernel before
+            // any read (acc).
+            unsafe {
+                qx.set_len(padded);
+                qy.set_len(padded);
+                acc.set_len(padded);
+                qx[qs.len()..].fill(p.x ^ 1);
+            }
             // SAFETY: a `Simd512` is only built after detecting avx512f
-            // and vpclmulqdq; every slice holds `padded` words.
-            unsafe { self.kernel(curve, p, dens, acc, qx, qy) };
+            // and vpclmulqdq; every slice holds `padded` words.  The
+            // point-array path has no mask (increment 47): null.
+            unsafe { self.kernel(curve, p, qx, dens, acc, qy, 0, std::ptr::null_mut()) };
             // `acc` now holds the abscissae and `dens` the slopes.
             out.reserve(qs.len());
             lambdas.reserve(qs.len());
@@ -2219,46 +3592,275 @@ mod simd512 {
             true
         }
 
+        /// [`FastCurve::add_many_lazy_soa`] eight lanes at a time.  The
+        /// addends arrive as structure-of-arrays copies verified affine at
+        /// prepare time, so only the abscissa-equality test remains, and
+        /// the whole extraction vectorises.  Returns `false`, having
+        /// written nothing to `out` or `lambdas`, when a sum abscissa
+        /// equals the target's — the caller then takes the scalar path.
+        ///
+        /// `#[target_feature]`: the body's AVX-512 intrinsics (increment
+        /// 33's mask pass) can only inline inside a function that carries
+        /// the feature.  Merged into the wrapper — which has none — they
+        /// became out-of-line calls: the mask pass measured 14.4% of the
+        /// run as call overhead.  As its own feature-carrying symbol, they
+        /// inline as in the kernel.
+        #[target_feature(enable = "avx512f,vpclmulqdq")]
+        pub(super) unsafe fn add_many_lazy_soa(
+            &self,
+            curve: &FastCurve,
+            p: FastPoint,
+            mx: &[u64],
+            my: &[u64],
+            out: &mut Vec<u64>,
+            lambdas: &mut Vec<u64>,
+            scratch: &mut BatchScratch,
+            bound: u64,
+            mask_out: &mut Vec<u64>,
+        ) -> bool {
+            if p.infinity || mx.is_empty() {
+                return false;
+            }
+            let n = mx.len();
+            let padded = n.div_ceil(8) * 8;
+            let BatchScratch { qx, qy, .. } = scratch;
+            qx.clear();
+            qy.clear();
+            // Increment 56: the kernel forms every denominator from the
+            // addend abscissae on the fly (`mx + p.x`) — no dens buffer,
+            // no extraction pass.  The direct path (`n % 8 == 0`, every
+            // middle block) hands the caller's slices straight to the
+            // kernel; the partial last block copies the raw addends into
+            // the scratch, padding with `p.x ^ 1` so the kernel's
+            // on-the-fly denominators stay non-zero (a degenerate lane
+            // is caught by the kernel's chain-product check).  The
+            // kernel's outputs land directly in the caller's vectors
+            // (increment 46), trimmed to `n` after the mask pass.
+            let direct = n % 8 == 0;
+            if !direct {
+                qx.reserve_exact(padded);
+                qy.reserve_exact(padded);
+            }
+            out.reserve_exact(padded);
+            lambdas.reserve_exact(padded);
+            // SAFETY: the kernel writes every word of out and lambdas
+            // (prefix products first, then x3/slopes) before anything
+            // reads them; on the copying path the raw addends are copied
+            // in below and the qx padding is `p.x ^ 1`, so the kernel's
+            // padding denominators are 1; the padding lanes are discarded
+            // lane-wise (the mask pass forces their tail bits and only
+            // out[..n]/lambdas[..n] is read); on the direct path there is
+            // no padding.
+            unsafe {
+                out.set_len(padded);
+                lambdas.set_len(padded);
+                if !direct {
+                    qx.set_len(padded);
+                    qy.set_len(padded);
+                }
+            }
+            if !direct {
+                // SAFETY: qx/qy hold `padded` words; the copy writes
+                // [0..n) from the caller's slices and the padding below.
+                unsafe { self.copy_addends_raw(p.x, mx, my, qx, qy) };
+            }
+            // Increment 47: the out-of-bound mask is folded into the
+            // kernel's backward loop (the x₃ is in a register there).
+            // The words are zero-initialised for the RMW accumulation,
+            // and the padding lanes' tail bits are forced set here so
+            // the caller's bulk scan never reads past `n`.
+            mask_out.clear();
+            let words = padded.div_ceil(64);
+            mask_out.resize(words, 0);
+            let mx_r: &[u64] = if direct { mx } else { qx };
+            let qy_r: &[u64] = if direct { my } else { qy };
+            // SAFETY: a `Simd512` is only built after detecting avx512f
+            // and vpclmulqdq; every slice holds `padded` words and
+            // `mask_out` holds `words` zeroed words for the kernel's
+            // RMW (the highest word it touches is `(groups - 1) >> 3`).
+            // On the direct path `mx`/`my` hold exactly `padded` words.
+            // Increment 54: the kernel reports a degenerate block (a
+            // zero chain product); the block falls back to the
+            // point-array path.
+            let kernel_ok = unsafe {
+                self.kernel(curve, p, mx_r, lambdas, out, qy_r, bound, mask_out.as_mut_ptr())
+            };
+            if !kernel_ok {
+                out.set_len(0);
+                lambdas.set_len(0);
+                return false;
+            }
+            if n & 63 != 0 {
+                mask_out[n >> 6] |= !0u64 << (n & 63);
+            }
+            // Increment 36: the vectorised path's sums are abscissae — the
+            // caller's scan reads only the x of each lane (the degenerate
+            // sums that carry an infinity flag fell back to the point-array
+            // path).  Increment 46: the kernel already wrote them as a
+            // contiguous word array into the caller's own vectors; trimming
+            // to `n` is the whole emission.
+            out.set_len(n);
+            lambdas.set_len(n);
+            true
+        }
+
+        /// Increment 56: copy the raw addends into the scratch, padding
+        /// the last group.  The kernel forms the denominators from these
+        /// words on the fly (`mx + p.x`), so the qx padding is `p.x ^ 1`
+        /// — the padding denominators come out 1, non-zero — and a
+        /// degenerate real lane is caught by the kernel's chain-product
+        /// check.  No denominators, no degeneracy test.  `qx`/`qy` hold
+        /// exactly `padded` words; the caller sizes them.
+        #[target_feature(enable = "avx512f")]
+        unsafe fn copy_addends_raw(
+            &self,
+            px: u64,
+            mx: &[u64],
+            my: &[u64],
+            qx: &mut Vec<u64>,
+            qy: &mut Vec<u64>,
+        ) {
+            let n = mx.len();
+            let mut i = 0;
+            while i + 8 <= n {
+                _mm512_storeu_si512(
+                    qx.as_mut_ptr().add(i) as *mut _,
+                    _mm512_loadu_si512(mx.as_ptr().add(i) as *const _),
+                );
+                i += 8;
+            }
+            for j in i..n {
+                qx[j] = mx[j];
+                qy[j] = my[j];
+            }
+            let pad = px ^ 1;
+            for j in n..qx.len() {
+                qx[j] = pad;
+                qy[j] = 0;
+            }
+        }
+
+        /// Increment 51: the direct-extraction variant — the kernel reads
+        /// the addends straight from the caller's slices, so only the
+        /// degenerate test and the denominator formation remain.  Used
+        /// when `n % 8 == 0`, so the kernel's vector reads stay inside
+        /// `mx`/`my`; the copying [`Self::extract_soa`] pads the partial
+        /// group's scratch instead.  `dens` holds at least `mx.len()`
+        /// words; the caller pads.
+        ///
+        /// Increment 54: no degeneracy test here at all — the kernel
+        /// checks its chain product for zeros once per block, so this
+        /// only forms the denominators (load, xor, store).  A rejected
+        /// block's `dens` is never read (the caller resets the output
+        /// vectors to length 0).
+        #[target_feature(enable = "avx512f")]
+        unsafe fn extract_soa_direct(&self, px: u64, mx: &[u64], dens: &mut Vec<u64>) -> bool {
+            let pxv = _mm512_set1_epi64(px as i64);
+            let mut i = 0;
+            while i + 8 <= mx.len() {
+                let m = _mm512_loadu_si512(mx.as_ptr().add(i) as *const _);
+                _mm512_storeu_si512(
+                    qy.as_mut_ptr().add(i) as *mut _,
+                    _mm512_loadu_si512(my.as_ptr().add(i) as *const _),
+                );
+                i += 8;
+            }
+            for j in i..n {
+                qx[j] = mx[j];
+                qy[j] = my[j];
+            }
+            let pad = px ^ 1;
+            for j in n..qx.len() {
+                qx[j] = pad;
+                qy[j] = 0;
+            }
+        }
+
         /// Montgomery's trick across eight lanes, then the slope and
-        /// abscissa of every sum.  On return `pre` holds `x₃` and `dens`
-        /// holds `λ`, lane for lane.
+        /// abscissa of every sum.  `mx` holds the addends' abscissae:
+        /// increment 56 forms each denominator from them on the fly
+        /// (`mx + p.x`) — no dens buffer round-trip — and reads the same
+        /// words as the x₃ abscissae.  On return `pre` holds `x₃` and
+        /// `lambda_out` holds `λ`, lane for lane.  With a non-null
+        /// `mask`, the increment-33 out-of-bound bits are folded in here
+        /// (increment 47): the `x₃` is in a register at the lane's
+        /// store, so the compare and the mask RMW replace the separate
+        /// pass that re-loaded the abscissae.  `mask` holds
+        /// `mx.len() / 64` words, zero-initialised by the caller; the
+        /// point-array path passes null and gets no mask.
+        ///
+        /// Increment 54: returns `false` — and skips the inversion and
+        /// the backward pass — when any lane's chain product is zero:
+        /// a zero denominator somewhere in the block.  One check per
+        /// block replaces the per-lane test the extraction used to
+        /// run; the caller falls back to the point-array path.
         #[target_feature(enable = "avx512f,vpclmulqdq")]
         unsafe fn kernel(
             &self,
             curve: &FastCurve,
             p: FastPoint,
-            dens: &mut [u64],
+            mx: &[u64],
+            lambda_out: &mut [u64],
             pre: &mut [u64],
-            qx: &[u64],
             qy: &[u64],
-        ) {
-            let groups = dens.len() / 8;
+            bound: u64,
+            mask: *mut u64,
+        ) -> bool {
+            let groups = mx.len() / 8;
             let ld = |s: &[u64], g: usize| _mm512_loadu_si512(s.as_ptr().add(8 * g) as *const _);
+            let pxv = _mm512_set1_epi64(p.x as i64);
             let mut acc = _mm512_set1_epi64(1);
             for g in 0..groups {
                 _mm512_storeu_si512(pre.as_mut_ptr().add(8 * g) as *mut _, acc);
-                acc = self.mul(acc, ld(dens, g));
+                acc = self.mul(acc, _mm512_xor_si512(ld(mx, g), pxv));
             }
-            // The eight lane products are non-zero; invert them together.
+            // Increment 54: the degeneracy check.  A lane's chain
+            // product is zero exactly when one of its denominators
+            // was zero — the stride cancellation makes each lane's
+            // chain contribute its own `1/D_j` at every step, so a
+            // zero denominator zeroes that lane's chain and nothing
+            // else.  The padding denominator is 1 (the callers pad
+            // with `p.x ^ 1`), so only a real degenerate lane trips
+            // this.
+            if _mm512_cmpeq_epi64_mask(acc, _mm512_setzero_si512()) != 0 {
+                return false;
+            }
+            // The eight lane products are non-zero (the check above,
+            // and the padding denominator is 1); invert them with the
+            // eight-value tree (increment 45): one inversion and 24
+            // multiplications where the four-lane batch spent two
+            // inversions and 42, and no per-block scratch allocation.
             let mut lanes = [0u64; 8];
             _mm512_storeu_si512(lanes.as_mut_ptr() as *mut _, acc);
-            let mut tmp = Vec::with_capacity(8);
-            curve.field.batch_inv(&mut lanes, &mut tmp);
+            invert8(&curve.field, &mut lanes);
             let mut inv_acc = _mm512_loadu_si512(lanes.as_ptr() as *const _);
             let py = _mm512_set1_epi64(p.y as i64);
             let px_a = _mm512_set1_epi64((p.x ^ curve.a) as i64);
+            let boundv = _mm512_set1_epi64(bound as i64);
             for g in (0..groups).rev() {
-                let d = ld(dens, g);
+                // Increment 56: the addend word serves both roles — the
+                // denominator (`+ p.x`) and the x₃ abscissa — one load.
+                let m = ld(mx, g);
+                let d = _mm512_xor_si512(m, pxv);
                 let inv = self.mul(inv_acc, ld(pre, g));
                 inv_acc = self.mul(inv_acc, d);
                 let lambda = self.mul(_mm512_xor_si512(py, ld(qy, g)), inv);
                 let x3 = _mm512_xor_si512(
                     _mm512_xor_si512(self.mul(lambda, lambda), lambda),
-                    _mm512_xor_si512(px_a, ld(qx, g)),
+                    _mm512_xor_si512(px_a, m),
                 );
                 _mm512_storeu_si512(pre.as_mut_ptr().add(8 * g) as *mut _, x3);
-                _mm512_storeu_si512(dens.as_mut_ptr().add(8 * g) as *mut _, lambda);
+                _mm512_storeu_si512(lambda_out.as_mut_ptr().add(8 * g) as *mut _, lambda);
+                if !mask.is_null() {
+                    // Increment 47: the lane's out-of-bound bit — the
+                    // same compare and the same word/bit mapping as the
+                    // separate pass this replaces (group `g` holds lanes
+                    // `8g..8g+8`; word `g >> 3`, bits `(g & 7) << 3`).
+                    let mb = _mm512_cmpge_epu64_mask(x3, boundv) as u64;
+                    *mask.add(g >> 3) |= mb << ((g & 7) << 3);
+                }
             }
+            true
         }
 
         /// Eight field multiplications: two `vpclmulqdq` for the 128-bit
@@ -2270,14 +3872,42 @@ mod simd512 {
             let odd = _mm512_clmulepi64_epi128::<0x11>(a, b);
             let lo = _mm512_unpacklo_epi64(even, odd);
             let hi = _mm512_unpackhi_epi64(even, odd);
-            let n = _mm_cvtsi64_si128(i64::from(self.n));
-            let n_rev = _mm_cvtsi64_si128(i64::from(64 - self.n));
-            let mask = _mm512_set1_epi64(self.mask as i64);
-            let h = _mm512_or_si512(_mm512_srl_epi64(lo, n), _mm512_sll_epi64(hi, n_rev));
-            let f = self.times_tail(h);
-            let low = _mm512_xor_si512(_mm512_and_si512(lo, mask), _mm512_and_si512(f, mask));
-            let f2 = self.times_tail(_mm512_srl_epi64(f, n));
-            _mm512_xor_si512(low, f2)
+            if self.trin {
+                // Increment 35: trinomial `z^n + z^t + 1`, `n ≤ 32` — the
+                // upper half is zero, so `P = L + M·z^n` with `M = P >> n`,
+                // and `z^n ≡ z^t + 1` folds it as `L + M·(z^t+1)`; the
+                // first fold can still reach degree `n-2+t`, so a second
+                // `(g << t) ^ g` fold lands the result below `z^n` (the
+                // constructor's `2*t ≤ n+1` guard is exactly what makes
+                // the second fold's output fit).
+                let n_v = _mm_cvtsi64_si128(i64::from(self.n));
+                let t_v = _mm_cvtsi64_si128(i64::from(self.trin_t));
+                let mask = _mm512_set1_epi64(self.mask as i64);
+                let m = _mm512_srl_epi64(lo, n_v);
+                let f = _mm512_xor_si512(_mm512_sll_epi64(m, t_v), m);
+                let r = _mm512_xor_si512(
+                    _mm512_and_si512(lo, mask),
+                    _mm512_and_si512(f, mask),
+                );
+                let g = _mm512_srl_epi64(f, n_v);
+                _mm512_xor_si512(
+                    r,
+                    _mm512_xor_si512(_mm512_sll_epi64(g, t_v), g),
+                )
+            } else {
+                let n = _mm_cvtsi64_si128(i64::from(self.n));
+                let n_rev = _mm_cvtsi64_si128(i64::from(64 - self.n));
+                let mask = _mm512_set1_epi64(self.mask as i64);
+                let h =
+                    _mm512_or_si512(_mm512_srl_epi64(lo, n), _mm512_sll_epi64(hi, n_rev));
+                let f = self.times_tail(h);
+                let low = _mm512_xor_si512(
+                    _mm512_and_si512(lo, mask),
+                    _mm512_and_si512(f, mask),
+                );
+                let f2 = self.times_tail(_mm512_srl_epi64(f, n));
+                _mm512_xor_si512(low, f2)
+            }
         }
 
         /// `h · t` for the tail `t`, as one word per lane: the caller
@@ -2307,11 +3937,81 @@ mod simd512 {
             out
         }
     }
+
+    /// Increment 35 control: the trinomial fast fold must be bit-identical
+    /// to the generic tail fold on every input, including the patterns
+    /// where the second fold's carry could go wrong.
+    #[cfg(all(test, target_arch = "x86_64"))]
+    mod trin_fold_tests {
+        use super::*;
+        use crate::binary_ecc::IrreduciblePoly;
+
+        #[test]
+        fn trinomial_fast_mul_matches_generic() {
+            // z^23 + z^5 + 1 — the degree-23 Koblitz shape.
+            let field = Gf2::new(&IrreduciblePoly {
+                degree: 23,
+                low_terms: vec![0, 5],
+            });
+            let simd = Simd512::for_field(&field).expect("trinomial shape");
+            assert!(simd.trin, "z^23+z^5+1 with n=23 must take the fast fold");
+            let mut generic = simd;
+            generic.trin = false;
+            let mut s = 0x9E37_79B9_7F4A_7C15u64;
+            let mut word = || {
+                s ^= s << 13;
+                s ^= s >> 7;
+                s ^= s << 17;
+                s & 0x7F_FFFF
+            };
+            for _ in 0..4096 {
+                let a = word();
+                let b = word();
+                let aa = [a; 8];
+                let bb = [b; 8];
+                assert_eq!(
+                    simd.mul8(&aa, &bb),
+                    generic.mul8(&aa, &bb),
+                    "a={a:x} b={b:x}"
+                );
+            }
+            for a in [0u64, 1, 0x7F_FFFF, 1 << 5, 1 << 22, (1 << 5) - 1, 1 << 18] {
+                for b in [0u64, 1, 0x7F_FFFF, 1 << 5, 1 << 22, (1 << 5) - 1, 1 << 18] {
+                    let aa = [a; 8];
+                    let bb = [b; 8];
+                    assert_eq!(
+                        simd.mul8(&aa, &bb),
+                        generic.mul8(&aa, &bb),
+                        "a={a:x} b={b:x}"
+                    );
+                }
+            }
+        }
+
+        #[test]
+        fn non_trinomial_shapes_keep_the_generic_fold() {
+            // Four tail bits — not a trinomial: generic path.
+            let field = Gf2::new(&IrreduciblePoly {
+                degree: 23,
+                low_terms: vec![0, 2, 5, 7],
+            });
+            let simd = Simd512::for_field(&field).expect("shape");
+            assert!(!simd.trin, "four tail bits must not take the fast fold");
+            // Trinomial but n = 41 > 32: the product needs both halves —
+            // generic path.
+            let field = Gf2::new(&IrreduciblePoly {
+                degree: 41,
+                low_terms: vec![0, 8],
+            });
+            let simd = Simd512::for_field(&field).expect("shape");
+            assert!(!simd.trin, "n > 32 must not take the fast fold");
+        }
+    }
 }
 
 #[cfg(target_arch = "aarch64")]
 mod simdaarch64 {
-    use super::{BatchScratch, FastCurve, FastPoint};
+    use super::{invert8, BatchScratch, FastCurve, FastPoint};
     use crate::cryptanalysis::semaev_decomp::Gf2;
     use std::arch::aarch64::*;
 
@@ -2382,7 +4082,7 @@ mod simdaarch64 {
                 return false;
             }
             let padded = qs.len().div_ceil(8) * 8;
-            let BatchScratch { dens, acc, qx, qy } = scratch;
+            let BatchScratch { dens, acc, qx, qy, .. } = scratch;
             dens.clear();
             qx.clear();
             qy.clear();
@@ -2394,11 +4094,27 @@ mod simdaarch64 {
                 qy.push(q.y);
                 dens.push(p.x ^ q.x);
             }
-            qx.resize(padded, 0);
-            qy.resize(padded, 0);
+            // Increment 44, as in the x86 entry points: only the
+            // denominators need a fill.  The kernel's forward pass writes
+            // every `acc` word before anything reads it, and the `qx`/`qy`
+            // padding lanes are discarded lane-wise (the caller reads only
+            // `[..qs.len()]`), so the three zero-resizes — a libc memset
+            // each, every block — become the inc39 `reserve_exact` +
+            // `set_len` sizing.  The exposed padding bytes are plain
+            // `u64`s the kernel reads and throws away.
             dens.resize(padded, 1);
-            acc.clear();
-            acc.resize(padded, 0);
+            qx.reserve_exact(padded);
+            qy.reserve_exact(padded);
+            acc.reserve_exact(padded);
+            // SAFETY: every element the kernel reads is written by the
+            // push loop (qx/qy/dens[0..qs.len()]), filled here
+            // (dens[qs.len()..padded]), written by the kernel before any
+            // read (acc), or a discarded padding lane (qx/qy).
+            unsafe {
+                qx.set_len(padded);
+                qy.set_len(padded);
+                acc.set_len(padded);
+            }
             // SAFETY: `SimdNeon` verified `aes` (`PMULL`) support and `padded` is a multiple of 8.
             unsafe { self.kernel(curve, p, dens, acc, qx, qy) };
             out.reserve(qs.len());
@@ -2439,8 +4155,10 @@ mod simdaarch64 {
             vst1q_u64(lanes.as_mut_ptr().add(2), acc1);
             vst1q_u64(lanes.as_mut_ptr().add(4), acc2);
             vst1q_u64(lanes.as_mut_ptr().add(6), acc3);
-            let mut tmp = Vec::with_capacity(8);
-            curve.field.batch_inv(&mut lanes, &mut tmp);
+            // Increment 45, as in the x86 kernel: the eight-value tree
+            // inverts the lane products with one inversion and no
+            // per-block scratch allocation.
+            invert8(&curve.field, &mut lanes);
             let mut inv0 = vld1q_u64(lanes.as_ptr());
             let mut inv1 = vld1q_u64(lanes.as_ptr().add(2));
             let mut inv2 = vld1q_u64(lanes.as_ptr().add(4));
@@ -2631,6 +4349,107 @@ mod tests {
 
     fn nb_field(n: u32) -> Gf2 {
         Gf2::new(&crate::cryptanalysis::koblitz_index_calculus::find_irreducible_sparse(n).unwrap())
+    }
+
+    #[test]
+    fn repro_inc52_instance_failure() {
+        // The exact curve of the failing run (instance cache
+        // bin-23-000000000135283a-8-v1.txt): a=1, b=0x5c3f52,
+        // r=0x400a75, generator (0x6b4dd9, 0x5e3caf).
+        let n = 23u32;
+        let irr = crate::binary_ecc::IrreduciblePoly { degree: n, low_terms: vec![0, 5] };
+        let gf = Gf2::new(&irr);
+        let curve = crate::binary_ecc::BinaryCurve {
+            m: n,
+            irreducible: irr.clone(),
+            a: gf.to_element(1),
+            b: gf.to_element(0x5c3f52),
+            generator: crate::binary_ecc::BinaryPoint::Infinity,
+            order: BigUint::from(0x400a75u64),
+            cofactor: BigUint::from(2u64),
+        };
+        let fc = FastCurve::new(&curve).unwrap();
+        let gen = FastPoint { x: 0x6b4dd9, y: 0x5e3caf, infinity: false };
+        let r = 0x400a75u64;
+        let bits = 64 - r.leading_zeros();
+        let mut acc = gen;
+        for i in (0..bits - 1).rev() {
+            acc = fc.double(acc);
+            if (r >> i) & 1 == 1 {
+                acc = fc.add(acc, gen);
+            }
+        }
+        let (mut d, mut a) = (0u64, 0u64);
+        let got = fc.mul_laddered(gen, r, &mut d, &mut a);
+        eprintln!(
+            "affine inf={} x={:x} y={:x} | ladder inf={} x={:x} y={:x} d={} a={}",
+            acc.infinity, acc.x, acc.y, got.infinity, got.x, got.y, d, a
+        );
+        assert!(
+            got.infinity == acc.infinity && got.x == acc.x && got.y == acc.y,
+            "MISMATCH affine vs ladder on the failing instance"
+        );
+    }
+
+    /// Increment 52's control: the counted López–Dahab ladder must agree
+    /// with the affine double-and-add it replaces — same point, every
+    /// edge shape (k = 1, 2, the subgroup order and its neighbours,
+    /// torsion and non-subgroup points) — at the pipeline degrees.
+    #[test]
+    fn mul_laddered_matches_the_affine_double_and_add() {
+        fn affine_mul(fc: &FastCurve, p: FastPoint, k: u64) -> FastPoint {
+            if k == 0 || p.infinity {
+                return FastPoint::INFINITY;
+            }
+            let bits = 64 - k.leading_zeros();
+            let mut acc = p;
+            for i in (0..bits - 1).rev() {
+                acc = fc.double(acc);
+                if (k >> i) & 1 == 1 {
+                    acc = fc.add(acc, p);
+                }
+            }
+            acc
+        }
+        for n in [13u32, 23u32, 31u32] {
+            let kc = KoblitzCurve::new(1, n)
+                .or_else(|| KoblitzCurve::new(0, n))
+                .unwrap();
+            let fc = FastCurve::new(&kc.curve).unwrap();
+            let r = kc.subgroup_order.to_u64_digits()[0];
+            let mut points: Vec<FastPoint> = random_points(&kc, 30, 0x1C52 + u64::from(n))
+                .iter()
+                .map(|p| fc.lift(p))
+                .collect();
+            points.push(fc.lift(&kc.generator()));
+            let mut rng = StdRng::seed_from_u64(0x1C52 + u64::from(n));
+            let mut scalars: Vec<u64> = vec![1, 2, 3, r - 1, r, r + 1, u64::MAX >> 1];
+            for _ in 0..30 {
+                scalars.push(rng.gen_range(1..(1u64 << 40)));
+            }
+            for &p in &points {
+                for &k in &scalars {
+                    let want = affine_mul(&fc, p, k);
+                    let (mut d, mut a) = (0u64, 0u64);
+                    let got = fc.mul_laddered(p, k, &mut d, &mut a);
+                    assert!(
+                        want.infinity == got.infinity && want.x == got.x && want.y == got.y,
+                        "ladder vs affine: n={n} k={k} inf_affine={} inf_ladder={}",
+                        want.infinity,
+                        got.infinity
+                    );
+                    // The logical op count must match the affine walk's.
+                    let bits = 64 - k.leading_zeros();
+                    let want_d = if k == 0 || p.infinity { 0 } else { (bits - 1) as u64 };
+                    let want_a = if k == 0 || p.infinity {
+                        0
+                    } else {
+                        (0..bits - 1).filter(|&i| (k >> i) & 1 == 1).count() as u64
+                    };
+                    assert_eq!((d, a), (want_d, want_a), "op counts: n={n} k={k}");
+                }
+            }
+        }
     }
 
     #[test]

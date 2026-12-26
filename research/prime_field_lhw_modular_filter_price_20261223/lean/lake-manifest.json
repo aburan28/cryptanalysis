@@ -1,0 +1,6 @@
+{"version": "1.2.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "lhw_modular_filter_price",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

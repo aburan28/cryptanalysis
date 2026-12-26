@@ -1,0 +1,6 @@
+name = "fiberProductSharedX"
+version = "0.1.0"
+defaultTargets = ["FiberProductSharedX"]
+
+[[lean_lib]]
+name = "FiberProductSharedX"

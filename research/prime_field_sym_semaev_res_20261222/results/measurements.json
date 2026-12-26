@@ -1,0 +1,72 @@
+{
+  "experiment_id": "SYMMETRIC-SEMAEV-RESULTANT-20261222",
+  "streams": {
+    "A": {
+      "14": {
+        "consistency": { "s3_id_ok": 64, "s3_id_total": 64, "res_det_ok": 64, "res_det_total": 64, "s4_zero_ok": 64, "s4_zero_total": 64 },
+        "arms": {
+          "cyclefree_pollard_rho": { "solves": 8, "verified": 8, "median_ops30": 25664, "mean_ops30": 26553.88, "median_wall_ns": 48002, "mean_wall_ns": 51762.12, "mean_effective_b": 16.00, "mean_candidates": 191.75 },
+          "m3_mitm_join": { "solves": 8, "verified": 8, "median_ops30": 26547, "mean_ops30": 27655.75, "median_wall_ns": 55083, "mean_wall_ns": 56939.88, "mean_effective_b": 32.00, "mean_candidates": 200.50 },
+          "m4_mitm_join": { "solves": 8, "verified": 8, "median_ops30": 15662, "mean_ops30": 20591.50, "median_wall_ns": 32559, "mean_wall_ns": 43033.88, "mean_effective_b": 14.50, "mean_candidates": 96.75 },
+          "sym_s3_quad": { "solves": 8, "verified": 8, "median_ops30": 29207, "mean_ops30": 30825.25, "median_wall_ns": 66525, "mean_wall_ns": 66768.25, "mean_effective_b": 32.00, "mean_candidates": 102.50 },
+          "sym_resultant_s4": { "solves": 8, "verified": 8, "median_ops30": 20399, "mean_ops30": 84339.75, "median_wall_ns": 46285, "mean_wall_ns": 138960.00, "mean_effective_b": 14.50, "mean_candidates": 9084.12 }
+        }
+      },
+      "16": {
+        "consistency": { "s3_id_ok": 64, "s3_id_total": 64, "res_det_ok": 64, "res_det_total": 64, "s4_zero_ok": 64, "s4_zero_total": 64 },
+        "arms": {
+          "cyclefree_pollard_rho": { "solves": 8, "verified": 8, "median_ops30": 37898, "mean_ops30": 37526.75, "median_wall_ns": 89690, "mean_wall_ns": 86447.00, "mean_effective_b": 16.00, "mean_candidates": 406.12 },
+          "m3_mitm_join": { "solves": 8, "verified": 8, "median_ops30": 55622, "mean_ops30": 64780.00, "median_wall_ns": 122124, "mean_wall_ns": 146815.75, "mean_effective_b": 64.00, "mean_candidates": 513.75 },
+          "m4_mitm_join": { "solves": 8, "verified": 8, "median_ops30": 32126, "mean_ops30": 32227.12, "median_wall_ns": 74753, "mean_wall_ns": 75521.88, "mean_effective_b": 20.00, "mean_candidates": 161.38 },
+          "sym_s3_quad": { "solves": 8, "verified": 8, "median_ops30": 61430, "mean_ops30": 77893.25, "median_wall_ns": 166036, "mean_wall_ns": 240274.00, "mean_effective_b": 64.00, "mean_candidates": 259.88 },
+          "sym_resultant_s4": { "solves": 8, "verified": 8, "median_ops30": 160252, "mean_ops30": 172438.38, "median_wall_ns": 277639, "mean_wall_ns": 290539.00, "mean_effective_b": 20.00, "mean_candidates": 19490.12 }
+        }
+      },
+      "18": {
+        "consistency": { "s3_id_ok": 64, "s3_id_total": 64, "res_det_ok": 64, "res_det_total": 64, "s4_zero_ok": 64, "s4_zero_total": 64 },
+        "arms": {
+          "cyclefree_pollard_rho": { "solves": 8, "verified": 8, "median_ops30": 65444, "mean_ops30": 63402.25, "median_wall_ns": 151679, "mean_wall_ns": 152588.00, "mean_effective_b": 16.00, "mean_candidates": 1104.50 },
+          "m3_mitm_join": { "solves": 8, "verified": 8, "median_ops30": 121734, "mean_ops30": 149702.38, "median_wall_ns": 288045, "mean_wall_ns": 357311.00, "mean_effective_b": 128.00, "mean_candidates": 1268.88 },
+          "m4_mitm_join": { "solves": 8, "verified": 8, "median_ops30": 66115, "mean_ops30": 82829.62, "median_wall_ns": 168084, "mean_wall_ns": 212677.88, "mean_effective_b": 30.50, "mean_candidates": 650.75 },
+          "sym_s3_quad": { "solves": 8, "verified": 8, "median_ops30": 131289, "mean_ops30": 173351.38, "median_wall_ns": 334030, "mean_wall_ns": 427463.50, "mean_effective_b": 128.00, "mean_candidates": 637.75 },
+          "sym_resultant_s4": { "solves": 8, "verified": 8, "median_ops30": 844254, "mean_ops30": 1852974.25, "median_wall_ns": 1275607, "mean_wall_ns": 2785276.62, "mean_effective_b": 30.50, "mean_candidates": 227344.50 }
+        }
+      }
+    },
+    "A_prime": {
+      "14": {
+        "consistency": { "s3_id_ok": 64, "s3_id_total": 64, "res_det_ok": 64, "res_det_total": 64, "s4_zero_ok": 64, "s4_zero_total": 64 },
+        "arms": {
+          "cyclefree_pollard_rho": { "solves": 8, "verified": 8, "median_ops30": 26770, "mean_ops30": 28950.12, "median_wall_ns": 58043, "mean_wall_ns": 60839.75, "mean_effective_b": 16.00, "mean_candidates": 266.50 },
+          "m3_mitm_join": { "solves": 8, "verified": 8, "median_ops30": 22885, "mean_ops30": 25706.50, "median_wall_ns": 51978, "mean_wall_ns": 56549.25, "mean_effective_b": 32.00, "mean_candidates": 165.62 },
+          "m4_mitm_join": { "solves": 8, "verified": 8, "median_ops30": 15809, "mean_ops30": 16356.00, "median_wall_ns": 38708, "mean_wall_ns": 37727.12, "mean_effective_b": 14.00, "mean_candidates": 62.50 },
+          "sym_s3_quad": { "solves": 8, "verified": 8, "median_ops30": 24566, "mean_ops30": 29023.50, "median_wall_ns": 57657, "mean_wall_ns": 69930.62, "mean_effective_b": 32.00, "mean_candidates": 84.88 },
+          "sym_resultant_s4": { "solves": 8, "verified": 8, "median_ops30": 31469, "mean_ops30": 40156.25, "median_wall_ns": 60246, "mean_wall_ns": 79467.75, "mean_effective_b": 14.00, "mean_candidates": 3839.00 }
+        }
+      },
+      "16": {
+        "consistency": { "s3_id_ok": 64, "s3_id_total": 64, "res_det_ok": 64, "res_det_total": 64, "s4_zero_ok": 64, "s4_zero_total": 64 },
+        "arms": {
+          "cyclefree_pollard_rho": { "solves": 8, "verified": 8, "median_ops30": 34832, "mean_ops30": 38326.50, "median_wall_ns": 83035, "mean_wall_ns": 86443.12, "mean_effective_b": 16.00, "mean_candidates": 438.12 },
+          "m3_mitm_join": { "solves": 8, "verified": 8, "median_ops30": 49683, "mean_ops30": 51366.25, "median_wall_ns": 110291, "mean_wall_ns": 117735.50, "mean_effective_b": 64.00, "mean_candidates": 101.75 },
+          "m4_mitm_join": { "solves": 8, "verified": 8, "median_ops30": 29433, "mean_ops30": 30506.25, "median_wall_ns": 69730, "mean_wall_ns": 73098.00, "mean_effective_b": 20.00, "mean_candidates": 110.25 },
+          "sym_s3_quad": { "solves": 8, "verified": 8, "median_ops30": 50859, "mean_ops30": 54119.12, "median_wall_ns": 117142, "mean_wall_ns": 124369.00, "mean_effective_b": 64.00, "mean_candidates": 51.75 },
+          "sym_resultant_s4": { "solves": 8, "verified": 8, "median_ops30": 82651, "mean_ops30": 121944.62, "median_wall_ns": 147287, "mean_wall_ns": 209638.12, "mean_effective_b": 20.00, "mean_candidates": 13201.38 }
+        }
+      },
+      "18": {
+        "consistency": { "s3_id_ok": 64, "s3_id_total": 64, "res_det_ok": 64, "res_det_total": 64, "s4_zero_ok": 64, "s4_zero_total": 64 },
+        "arms": {
+          "cyclefree_pollard_rho": { "solves": 8, "verified": 8, "median_ops30": 58623, "mean_ops30": 63235.75, "median_wall_ns": 144378, "mean_wall_ns": 162413.00, "mean_effective_b": 16.00, "mean_candidates": 1097.88 },
+          "m3_mitm_join": { "solves": 8, "verified": 8, "median_ops30": 126233, "mean_ops30": 132351.38, "median_wall_ns": 337009, "mean_wall_ns": 337986.88, "mean_effective_b": 128.00, "mean_candidates": 769.25 },
+          "m4_mitm_join": { "solves": 8, "verified": 8, "median_ops30": 57858, "mean_ops30": 60477.62, "median_wall_ns": 165199, "mean_wall_ns": 171579.25, "mean_effective_b": 30.00, "mean_candidates": 223.12 },
+          "sym_s3_quad": { "solves": 8, "verified": 8, "median_ops30": 140819, "mean_ops30": 148892.62, "median_wall_ns": 355091, "mean_wall_ns": 387881.00, "mean_effective_b": 128.00, "mean_candidates": 386.75 },
+          "sym_resultant_s4": { "solves": 8, "verified": 8, "median_ops30": 326574, "mean_ops30": 492600.50, "median_wall_ns": 573947, "mean_wall_ns": 825125.38, "mean_effective_b": 30.00, "mean_candidates": 58035.75 }
+        }
+      }
+    }
+  },
+  "consistency_totals": { "s3_id_ok": 384, "s3_id_total": 384, "res_det_ok": 384, "res_det_total": 384, "s4_zero_ok": 384, "s4_zero_total": 384 },
+  "falsifier": { "beats_m4_18b": false, "beats_rho_18b": false, "verdict": "FALSIFIED", "ratio_sym4_vs_m4_ops30_18b": 12.7695, "ratio_sym4_vs_m4_wall_18b": 7.5891, "ratio_sym4_vs_rho_ops30_18b": 12.9004, "ratio_sym4_vs_rho_wall_18b": 8.4099 },
+  "total_wall_s": 3.088
+}

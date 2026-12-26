@@ -1,0 +1,131 @@
+{
+  "branch": "research/prime-banded-2core-colg-20261221",
+  "closed_utc": "2026-12-22T04:22:23+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_banded_2core_colg_20261221/native/target/release/banded-2core-colg",
+        "suite",
+        "--seeds",
+        "research/prime_field_banded_2core_colg_20261221/SEEDS.json",
+        "--out",
+        "research/prime_field_banded_2core_colg_20261221/results-summary.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T04:15:42+00:00",
+      "wall_s": 85.094
+    }
+  ],
+  "commit": "4c0adc363ba26bd8a58eec4974154359c35bed85",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T04:15:42+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T0415Z-prime-banded-2core-colg",
+  "metrics": [
+    {
+      "baseline": 20403.15,
+      "better": "lower",
+      "n": 20,
+      "name": "part_a_b1024_m3_cold_trials_2core_colg",
+      "note": "Part A |B|=1024 m=3 streaming 2-core col_G-pivot cold trials vs full-rank coupon-collector saturation (2.68x reduction, 20/20 exact) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        7087.0,
+        8017.0
+      ],
+      "unit": "count",
+      "value": 7614.85
+    },
+    {
+      "baseline": 145675.4,
+      "better": "lower",
+      "n": 20,
+      "name": "part_a_b4096_m2_cold_trials_2core_colg",
+      "note": "Part A |B|=4096 m=2 streaming 2-core col_G-pivot cold trials vs full-rank coupon-collector saturation (9.71x trial reduction, 0.41% active 2-core cols, 349.38x Markowitz LA speedup, 20/20 exact) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        5353.0,
+        18297.0
+      ],
+      "unit": "count",
+      "value": 15006.15
+    },
+    {
+      "baseline": 99260.65,
+      "better": "lower",
+      "n": 20,
+      "name": "part_a_b4096_m3_cold_trials_2core_colg",
+      "note": "Part A |B|=4096 m=3 streaming 2-core col_G-pivot cold trials vs full-rank coupon-collector saturation (3.29x trial reduction, 63.23% active 2-core cols, 4.57x Markowitz LA speedup, 20/20 exact) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        29305.0,
+        31832.0
+      ],
+      "unit": "count",
+      "value": 30190.4
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 8,
+      "name": "part_b_p1048583_b256_known_rhs_handle_total_fpm",
+      "note": "Part B G33-010 known_rhs_handle_menu cold total F_p+F_r FPM on p=1048583 |B|=256 vs matched DP Pollard rho (2.20x above rho; 73.6% of cost in cold target-handle extraction, 8/8 exact) [pcc:unverified].",
+      "reference": 14594.38,
+      "reference_kind": "matched_rho",
+      "spread": [
+        11852.0,
+        50608.0
+      ],
+      "unit": "count",
+      "value": 32158.62
+    },
+    {
+      "baseline": 3082056.0,
+      "better": "lower",
+      "n": 8,
+      "name": "part_b_p1048583_b256_windowed_banded_w8_total_fpm",
+      "note": "Part B G33-010 windowed_banded_filter w=8 cold total F_p+F_r FPM on p=1048583 |B|=256 (1749.76x above matched Pollard rho and 8.29x above unconstrained 2-core IC due to band-acceptance penalty, 8/8 exact) [pcc:unverified].",
+      "reference": 14594.38,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "count",
+      "value": 25536724.12
+    }
+  ],
+  "problem": "prime_banded_2core_colg",
+  "raw": [
+    {
+      "bytes": 26021,
+      "path": "research/prime_field_banded_2core_colg_20261221/results-summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/2c/2cfa3bc07310970fa112eb0450f382b440629a309fdaca53fb7eb6559c482460",
+      "sha256": "2cfa3bc07310970fa112eb0450f382b440629a309fdaca53fb7eb6559c482460",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_banded_2core_colg_20261221/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_banded_2core_colg_20261221/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-banded-2core-colg",
+  "status": "measured",
+  "summary": "BANDED-2CORE-COLG-PIVOT-20261221: streaming 2-core col_G-pivot stopping cuts cold Pure-IC trials by 2.23x-9.71x across |B| in {256..4096} (200/200 exact; min 2.68x at |B|>=1024), while G33-010 cold banded filters (40.4x-1749.8x rho) and known-RHS recurrence menus (1.52x-10.87x rho in FPM) remain strictly above matched Pollard rho across all 36 cold cells [pcc:unverified].",
+  "validation": null
+}

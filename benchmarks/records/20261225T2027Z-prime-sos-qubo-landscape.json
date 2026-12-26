@@ -1,0 +1,156 @@
+{
+  "branch": "research/prime-sos-qubo-landscape-20261225",
+  "closed_utc": "2026-12-25T20:31:25+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_sos_qubo_landscape_20261225/native/target/release/prime_sos_qubo",
+        "--seeds",
+        "research/prime_field_sos_qubo_landscape_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-sos-qubo-landscape/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T20:27:48+00:00",
+      "wall_s": 11.061
+    }
+  ],
+  "commit": "e34f7cc1dbfc6e240f48dcbbe4b2ca3f4c1c779d",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T20:27:48+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-sos-qubo-landscape"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T2027Z-prime-sos-qubo-landscape",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "max_abs_mean_rho1_ec",
+      "note": "Max |mean rho_1| across 4 coordinate potentials on 32 prime-order curves (10..16b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.003407
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "continuous_strict_minima_ratio",
+      "note": "Mean strict local-minima ratio M_loc / (2^b/(b+1)) across l1_torus_x, l2_xy, residue_s3",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.000194
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "ctrl_anom_mean_rho1",
+      "note": "Anomalous Smart p-adic lift positive control (M_loc=1, 100% recovery in <=b steps)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.841369
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "p2_ctrl_min_gw_rate",
+      "note": "Min GW hit rate across 36 planted Ising, Max-Cut, and anomalous control runs (overlap=1.000)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.996094
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "p2_12b_deg2_gw_z",
+      "note": "12b E(F_p) Degree-2 Lasserre GW rounding Z-score (2/4096 vs 2.0/4096 null; Deg-4 Z=+1.41)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "ols_slope_sa_l1",
+      "note": "Live SA OLS log-log slope on 12..18b E(F_p) l1_torus_x (all 6 SD/SA/PT slopes 0.874..1.149)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.079327
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 48,
+      "name": "ols_slope_pollard_rho",
+      "note": "Matched W=16 cycle-free Pollard rho OLS slope (48/48 checked, 0 restarts, 254.1x faster than SA at 18b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.568834
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1+2+3)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 11.058
+    }
+  ],
+  "problem": "ecdlp:prime-sos-qubo-landscape",
+  "raw": [
+    {
+      "bytes": 22035,
+      "path": "benchmarks/20261225-prime-sos-qubo-landscape/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/25/25938a892acf3183bce50f2f49a4629bc4478a824a84bbde571bb28954cb75a0",
+      "sha256": "25938a892acf3183bce50f2f49a4629bc4478a824a84bbde571bb28954cb75a0",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_sos_qubo_landscape_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_sos_qubo_landscape_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-sos-qubo-landscape",
+  "status": "measured",
+  "summary": "Wave 54B prime-field E(F_p) Lasserre/SoS (Deg-2/Deg-4, 32 curves 6..12b, 12b Z=0.00/+1.41 vs controls 99.6..100%), QUBO/Ising landscape audit (32 curves 10..16b, max|rho1|=0.0034, M_loc/null=1.0002 vs anom/QUBO M_loc=1), live SD/SA/8-rep PT (slopes 0.874..1.149) vs W=16 Pollard rho (48/48, slope 0.569, 254x faster at 18b) + 74 Lean 4 theorems",
+  "validation": null
+}

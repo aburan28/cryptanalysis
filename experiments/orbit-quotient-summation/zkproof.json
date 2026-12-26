@@ -1,0 +1,20 @@
+{
+ "artifacts": [
+  {
+   "bytes": 2853,
+   "path": "experiments/orbit-quotient-summation/results/reference.json",
+   "sha256": "2be2d0a18eaadd4d7babe588866b25a8a13bea0021ee630182dcc07d3d925be5"
+  }
+ ],
+ "attestation_id": "d8ce0a161aeb907f050ed8f68b2b73d548f84caec552bb13a8229ac5a53f6c5c",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "orbit-quotient-summation",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/orbit-quotient-summation/spec.yaml",
+  "sha256": "712de09a43cd0b6d7c7b77c6f461437788ebc0bc7a221b156bafef1ac3b0d336"
+ },
+ "zk_proof": false
+}

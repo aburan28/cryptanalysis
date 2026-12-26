@@ -1,0 +1,70 @@
+{
+  "experiment": "LHW-MODULAR-FILTER-PRICE-20261223",
+  "atlas_lead": "LEAD-RHO-lhw-modular-filter-price",
+  "hypothesis_ref": "H-LHW-371a91",
+  "experiment_ref": "EXP-LHW-9adf78",
+  "idea_ref": "IDEA-20260930-750de2",
+  "curve": {
+    "label": "mersenne61_ord",
+    "p": "2305843009213693951",
+    "a": "2305843009213693948",
+    "b": "111",
+    "n": "2305843010818082053",
+    "j_invariant": "1616729741622916372",
+    "px": "1",
+    "py": "509478702933351334"
+  },
+  "panel1_regimes": [
+    {"m": 16, "w": 4, "universe_size": 1820},
+    {"m": 20, "w": 4, "universe_size": 4845},
+    {"m": 24, "w": 4, "universe_size": 10626},
+    {"m": 24, "w": 5, "universe_size": 42504},
+    {"m": 32, "w": 4, "universe_size": 35960},
+    {"m": 32, "w": 5, "universe_size": 201376},
+    {"m": 40, "w": 4, "universe_size": 91390}
+  ],
+  "panel1_moduli": {
+    "mersenne_k": [4, 5, 6, 7, 8, 9, 10, 12],
+    "mersenne_m": [15, 31, 63, 127, 255, 511, 1023, 4095],
+    "fermat_k": [4, 5, 6, 7, 8],
+    "fermat_m": [17, 33, 65, 129, 257],
+    "odd_prime_m": [17, 31, 61, 127, 251, 509, 1021]
+  },
+  "panel1_controls": {
+    "planted_modulus": 255,
+    "planted_residues": [17, 18, 19],
+    "decay_q": [0.0, 0.25, 0.5, 0.75, 1.0],
+    "w_clu_k0": 8,
+    "w_clu_s0": [0, 1, 2],
+    "null1_seeds": [2026122301, 2026122302, 2026122303, 2026122304, 2026122305]
+  },
+  "panel2_regimes": [
+    {"m": 20, "w": 4, "universe_size": 4845},
+    {"m": 24, "w": 4, "universe_size": 10626},
+    {"m": 24, "w": 5, "universe_size": 42504},
+    {"m": 32, "w": 4, "universe_size": 35960},
+    {"m": 32, "w": 5, "universe_size": 201376}
+  ],
+  "panel2_moduli": [
+    {"family": "prime", "m_mod": 61},
+    {"family": "mersenne", "m_mod": 63},
+    {"family": "fermat", "m_mod": 65},
+    {"family": "mersenne", "m_mod": 255}
+  ],
+  "panel2_arms": [
+    "planted_visible_mod_M_rep",
+    "group_mod_M_rep_guess",
+    "coppersmith_split_mitm",
+    "cyclefree_pollard_rho"
+  ],
+  "n_targets_per_cell": 64,
+  "mitm_batch_width": 64,
+  "rho_batch_width": 16,
+  "inv_weight_ops30": 30,
+  "seeds": {
+    "panel1_decay_seed": 2026122310,
+    "panel2_targets_seed": 2026122320,
+    "panel2_coppersmith_split_seed": 2026122330,
+    "panel2_pollard_rho_seed": 2026122340
+  }
+}

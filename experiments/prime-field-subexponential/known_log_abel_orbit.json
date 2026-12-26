@@ -1,0 +1,2119 @@
+{
+  "algorithm_claimed": false,
+  "fixtures": [
+    {
+      "affine_abel_points": 18,
+      "curve_coefficients": [
+        4,
+        1,
+        3,
+        9,
+        5,
+        1
+      ],
+      "group_additions": 198,
+      "jacobian_order": 233,
+      "orbit_prefix": "1..11",
+      "prime": 11,
+      "rows": [
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            9
+          ],
+          "generator_x": 0,
+          "generator_y": 2,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            9
+          ],
+          "generator_x": 0,
+          "generator_y": 9,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 1,
+          "generator_y": 1,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 1,
+          "generator_y": 10,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 2,
+          "generator_y": 2,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 2,
+          "generator_y": 9,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 3,
+          "generator_y": 1,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 3,
+          "generator_y": 10,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            4
+          ],
+          "generator_x": 5,
+          "generator_y": 1,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            4
+          ],
+          "generator_x": 5,
+          "generator_y": 10,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 6,
+          "generator_y": 4,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 6,
+          "generator_y": 7,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 7,
+          "generator_y": 5,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 7,
+          "generator_y": 6,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 9,
+          "generator_y": 1,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 9,
+          "generator_y": 10,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 10,
+          "generator_y": 1,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 10,
+          "generator_y": 10,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        }
+      ],
+      "summary": {
+        "generators_with_four_distinct_x": 0,
+        "generators_with_four_words_at_least_tenth_jacobian": 0,
+        "maximum_distinct_x": 2,
+        "maximum_four_words": 0,
+        "maximum_unique_affine_hits": 2
+      }
+    },
+    {
+      "affine_abel_points": 38,
+      "curve_coefficients": [
+        4,
+        12,
+        14,
+        20,
+        16,
+        1
+      ],
+      "group_additions": 1178,
+      "jacobian_order": 1253,
+      "orbit_prefix": "1..31",
+      "prime": 31,
+      "rows": [
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 0,
+          "generator_y": 2,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 0,
+          "generator_y": 29,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 1,
+          "generator_y": 6,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 1,
+          "generator_y": 25,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            25
+          ],
+          "generator_x": 2,
+          "generator_y": 6,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            25
+          ],
+          "generator_x": 2,
+          "generator_y": 25,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            20
+          ],
+          "generator_x": 6,
+          "generator_y": 5,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            20
+          ],
+          "generator_x": 6,
+          "generator_y": 26,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            4
+          ],
+          "generator_x": 7,
+          "generator_y": 12,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            4
+          ],
+          "generator_x": 7,
+          "generator_y": 19,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 9,
+          "generator_y": 12,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 9,
+          "generator_y": 19,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 11,
+          "generator_y": 7,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 11,
+          "generator_y": 24,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 3,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            18,
+            24
+          ],
+          "generator_x": 13,
+          "generator_y": 15,
+          "scalar_hits": 3,
+          "unique_affine_hits": 3
+        },
+        {
+          "distinct_x": 3,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            18,
+            24
+          ],
+          "generator_x": 13,
+          "generator_y": 16,
+          "scalar_hits": 3,
+          "unique_affine_hits": 3
+        },
+        {
+          "distinct_x": 4,
+          "distinct_x_four_words": 1,
+          "first_hit_scalars": [
+            1,
+            4,
+            13,
+            24
+          ],
+          "generator_x": 14,
+          "generator_y": 6,
+          "scalar_hits": 4,
+          "unique_affine_hits": 4
+        },
+        {
+          "distinct_x": 4,
+          "distinct_x_four_words": 1,
+          "first_hit_scalars": [
+            1,
+            4,
+            13,
+            24
+          ],
+          "generator_x": 14,
+          "generator_y": 25,
+          "scalar_hits": 4,
+          "unique_affine_hits": 4
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 16,
+          "generator_y": 7,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 16,
+          "generator_y": 24,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 19,
+          "generator_y": 3,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 19,
+          "generator_y": 28,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 3,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            24,
+            27
+          ],
+          "generator_x": 20,
+          "generator_y": 15,
+          "scalar_hits": 3,
+          "unique_affine_hits": 3
+        },
+        {
+          "distinct_x": 3,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            24,
+            27
+          ],
+          "generator_x": 20,
+          "generator_y": 16,
+          "scalar_hits": 3,
+          "unique_affine_hits": 3
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 23,
+          "generator_y": 12,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 23,
+          "generator_y": 19,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 24,
+          "generator_y": 14,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 24,
+          "generator_y": 17,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 26,
+          "generator_y": 9,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 26,
+          "generator_y": 22,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 27,
+          "generator_y": 9,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 27,
+          "generator_y": 22,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 3,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            11,
+            30
+          ],
+          "generator_x": 28,
+          "generator_y": 7,
+          "scalar_hits": 3,
+          "unique_affine_hits": 3
+        },
+        {
+          "distinct_x": 3,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            11,
+            30
+          ],
+          "generator_x": 28,
+          "generator_y": 24,
+          "scalar_hits": 3,
+          "unique_affine_hits": 3
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            25
+          ],
+          "generator_x": 29,
+          "generator_y": 10,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            25
+          ],
+          "generator_x": 29,
+          "generator_y": 21,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            6
+          ],
+          "generator_x": 30,
+          "generator_y": 1,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            6
+          ],
+          "generator_x": 30,
+          "generator_y": 30,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        }
+      ],
+      "summary": {
+        "generators_with_four_distinct_x": 2,
+        "generators_with_four_words_at_least_tenth_jacobian": 0,
+        "maximum_distinct_x": 4,
+        "maximum_four_words": 1,
+        "maximum_unique_affine_hits": 4
+      }
+    },
+    {
+      "affine_abel_points": 50,
+      "curve_coefficients": [
+        4,
+        12,
+        14,
+        20,
+        16,
+        1
+      ],
+      "group_additions": 2650,
+      "jacobian_order": 2719,
+      "orbit_prefix": "1..53",
+      "prime": 53,
+      "rows": [
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            9
+          ],
+          "generator_x": 0,
+          "generator_y": 2,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            9
+          ],
+          "generator_x": 0,
+          "generator_y": 51,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            44
+          ],
+          "generator_x": 7,
+          "generator_y": 23,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            44
+          ],
+          "generator_x": 7,
+          "generator_y": 30,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 8,
+          "generator_y": 25,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 8,
+          "generator_y": 28,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            9
+          ],
+          "generator_x": 16,
+          "generator_y": 10,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            9
+          ],
+          "generator_x": 16,
+          "generator_y": 43,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            23
+          ],
+          "generator_x": 17,
+          "generator_y": 24,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            23
+          ],
+          "generator_x": 17,
+          "generator_y": 29,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 3,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            6,
+            44
+          ],
+          "generator_x": 19,
+          "generator_y": 2,
+          "scalar_hits": 3,
+          "unique_affine_hits": 3
+        },
+        {
+          "distinct_x": 3,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            6,
+            44
+          ],
+          "generator_x": 19,
+          "generator_y": 51,
+          "scalar_hits": 3,
+          "unique_affine_hits": 3
+        },
+        {
+          "distinct_x": 3,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            24,
+            29
+          ],
+          "generator_x": 21,
+          "generator_y": 25,
+          "scalar_hits": 3,
+          "unique_affine_hits": 3
+        },
+        {
+          "distinct_x": 3,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            24,
+            29
+          ],
+          "generator_x": 21,
+          "generator_y": 28,
+          "scalar_hits": 3,
+          "unique_affine_hits": 3
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            17
+          ],
+          "generator_x": 23,
+          "generator_y": 2,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            17
+          ],
+          "generator_x": 23,
+          "generator_y": 51,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            16
+          ],
+          "generator_x": 24,
+          "generator_y": 15,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            16
+          ],
+          "generator_x": 24,
+          "generator_y": 38,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 3,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            11,
+            14
+          ],
+          "generator_x": 29,
+          "generator_y": 25,
+          "scalar_hits": 3,
+          "unique_affine_hits": 3
+        },
+        {
+          "distinct_x": 3,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            11,
+            14
+          ],
+          "generator_x": 29,
+          "generator_y": 28,
+          "scalar_hits": 3,
+          "unique_affine_hits": 3
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            18
+          ],
+          "generator_x": 31,
+          "generator_y": 11,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            18
+          ],
+          "generator_x": 31,
+          "generator_y": 42,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 32,
+          "generator_y": 16,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 32,
+          "generator_y": 37,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            6
+          ],
+          "generator_x": 33,
+          "generator_y": 24,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            6
+          ],
+          "generator_x": 33,
+          "generator_y": 29,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 34,
+          "generator_y": 3,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 34,
+          "generator_y": 50,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 35,
+          "generator_y": 5,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 35,
+          "generator_y": 48,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 38,
+          "generator_y": 12,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 38,
+          "generator_y": 41,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            5
+          ],
+          "generator_x": 39,
+          "generator_y": 24,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            5
+          ],
+          "generator_x": 39,
+          "generator_y": 29,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            48
+          ],
+          "generator_x": 41,
+          "generator_y": 4,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            48
+          ],
+          "generator_x": 41,
+          "generator_y": 49,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            16
+          ],
+          "generator_x": 44,
+          "generator_y": 10,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            16
+          ],
+          "generator_x": 44,
+          "generator_y": 43,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 46,
+          "generator_y": 12,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 46,
+          "generator_y": 41,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 47,
+          "generator_y": 15,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 47,
+          "generator_y": 38,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 49,
+          "generator_y": 8,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 49,
+          "generator_y": 45,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            49
+          ],
+          "generator_x": 50,
+          "generator_y": 17,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            49
+          ],
+          "generator_x": 50,
+          "generator_y": 36,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 51,
+          "generator_y": 10,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 51,
+          "generator_y": 43,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 52,
+          "generator_y": 1,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 52,
+          "generator_y": 52,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        }
+      ],
+      "summary": {
+        "generators_with_four_distinct_x": 0,
+        "generators_with_four_words_at_least_tenth_jacobian": 0,
+        "maximum_distinct_x": 3,
+        "maximum_four_words": 0,
+        "maximum_unique_affine_hits": 3
+      }
+    },
+    {
+      "affine_abel_points": 67,
+      "curve_coefficients": [
+        4,
+        12,
+        14,
+        20,
+        16,
+        1
+      ],
+      "group_additions": 4087,
+      "jacobian_order": 4166,
+      "orbit_prefix": "1..61",
+      "prime": 61,
+      "rows": [
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 0,
+          "generator_y": 2,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 0,
+          "generator_y": 59,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 3,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            8,
+            25
+          ],
+          "generator_x": 3,
+          "generator_y": 7,
+          "scalar_hits": 3,
+          "unique_affine_hits": 3
+        },
+        {
+          "distinct_x": 3,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            8,
+            25
+          ],
+          "generator_x": 3,
+          "generator_y": 54,
+          "scalar_hits": 3,
+          "unique_affine_hits": 3
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 4,
+          "generator_y": 24,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 4,
+          "generator_y": 37,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 5,
+          "generator_y": 22,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 5,
+          "generator_y": 39,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 6,
+          "generator_y": 17,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 6,
+          "generator_y": 44,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            49
+          ],
+          "generator_x": 7,
+          "generator_y": 24,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            49
+          ],
+          "generator_x": 7,
+          "generator_y": 37,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            49
+          ],
+          "generator_x": 8,
+          "generator_y": 17,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            49
+          ],
+          "generator_x": 8,
+          "generator_y": 44,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 10,
+          "generator_y": 3,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 10,
+          "generator_y": 58,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 12,
+          "generator_y": 16,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 12,
+          "generator_y": 45,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            29
+          ],
+          "generator_x": 13,
+          "generator_y": 19,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            29
+          ],
+          "generator_x": 13,
+          "generator_y": 42,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 14,
+          "generator_y": 6,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 14,
+          "generator_y": 55,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 3,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            6,
+            31
+          ],
+          "generator_x": 15,
+          "generator_y": 23,
+          "scalar_hits": 3,
+          "unique_affine_hits": 3
+        },
+        {
+          "distinct_x": 3,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            6,
+            31
+          ],
+          "generator_x": 15,
+          "generator_y": 38,
+          "scalar_hits": 3,
+          "unique_affine_hits": 3
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            7
+          ],
+          "generator_x": 17,
+          "generator_y": 8,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            7
+          ],
+          "generator_x": 17,
+          "generator_y": 53,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            24
+          ],
+          "generator_x": 18,
+          "generator_y": 18,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            24
+          ],
+          "generator_x": 18,
+          "generator_y": 43,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 3,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            16,
+            38
+          ],
+          "generator_x": 19,
+          "generator_y": 28,
+          "scalar_hits": 3,
+          "unique_affine_hits": 3
+        },
+        {
+          "distinct_x": 3,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            16,
+            38
+          ],
+          "generator_x": 19,
+          "generator_y": 33,
+          "scalar_hits": 3,
+          "unique_affine_hits": 3
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 20,
+          "generator_y": 11,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 20,
+          "generator_y": 50,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 21,
+          "generator_y": 15,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 21,
+          "generator_y": 46,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            21
+          ],
+          "generator_x": 22,
+          "generator_y": 6,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            21
+          ],
+          "generator_x": 22,
+          "generator_y": 55,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            32
+          ],
+          "generator_x": 23,
+          "generator_y": 19,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            32
+          ],
+          "generator_x": 23,
+          "generator_y": 42,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            19
+          ],
+          "generator_x": 28,
+          "generator_y": 18,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            19
+          ],
+          "generator_x": 28,
+          "generator_y": 43,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 29,
+          "generator_y": 28,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 29,
+          "generator_y": 33,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 34,
+          "generator_y": 0,
+          "scalar_hits": 31,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            37
+          ],
+          "generator_x": 36,
+          "generator_y": 24,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            37
+          ],
+          "generator_x": 36,
+          "generator_y": 37,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 3,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            5,
+            31
+          ],
+          "generator_x": 40,
+          "generator_y": 15,
+          "scalar_hits": 3,
+          "unique_affine_hits": 3
+        },
+        {
+          "distinct_x": 3,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            5,
+            31
+          ],
+          "generator_x": 40,
+          "generator_y": 46,
+          "scalar_hits": 3,
+          "unique_affine_hits": 3
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 43,
+          "generator_y": 19,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 43,
+          "generator_y": 42,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            52
+          ],
+          "generator_x": 49,
+          "generator_y": 22,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            52
+          ],
+          "generator_x": 49,
+          "generator_y": 39,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 50,
+          "generator_y": 12,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 50,
+          "generator_y": 49,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 51,
+          "generator_y": 29,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 51,
+          "generator_y": 32,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            52
+          ],
+          "generator_x": 52,
+          "generator_y": 13,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            52
+          ],
+          "generator_x": 52,
+          "generator_y": 48,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            5
+          ],
+          "generator_x": 55,
+          "generator_y": 29,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            5
+          ],
+          "generator_x": 55,
+          "generator_y": 32,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 57,
+          "generator_y": 9,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 57,
+          "generator_y": 52,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 3,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            4,
+            24
+          ],
+          "generator_x": 58,
+          "generator_y": 27,
+          "scalar_hits": 3,
+          "unique_affine_hits": 3
+        },
+        {
+          "distinct_x": 3,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            4,
+            24
+          ],
+          "generator_x": 58,
+          "generator_y": 34,
+          "scalar_hits": 3,
+          "unique_affine_hits": 3
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            26
+          ],
+          "generator_x": 59,
+          "generator_y": 10,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 2,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1,
+            26
+          ],
+          "generator_x": 59,
+          "generator_y": 51,
+          "scalar_hits": 2,
+          "unique_affine_hits": 2
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 60,
+          "generator_y": 1,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        },
+        {
+          "distinct_x": 1,
+          "distinct_x_four_words": 0,
+          "first_hit_scalars": [
+            1
+          ],
+          "generator_x": 60,
+          "generator_y": 60,
+          "scalar_hits": 1,
+          "unique_affine_hits": 1
+        }
+      ],
+      "summary": {
+        "generators_with_four_distinct_x": 0,
+        "generators_with_four_words_at_least_tenth_jacobian": 0,
+        "maximum_distinct_x": 3,
+        "maximum_four_words": 0,
+        "maximum_unique_affine_hits": 3
+      }
+    }
+  ],
+  "protocol": "known_log_abel_orbit_protocol.md"
+}

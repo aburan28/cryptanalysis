@@ -1,0 +1,32 @@
+{
+  "schema": "hashed-tensor-coordinate-instrument/v1",
+  "source": {
+    "repository": "isogeny-labs/cryptanalysis",
+    "commit": "dbd2758439140232403ea1c4568c4fdbf13000d7"
+  },
+  "toolchain": {
+    "rustc": "1.100.1 (20ddd0171 2026-11-25)",
+    "msrv_check": "1.85.0"
+  },
+  "binary": {
+    "path": "bindings/rust/target/release/hashed-ecdl",
+    "sha256": "cfab2b173a2f338ce3cdae26f70ea6b1012b4e2db78c38959c2369e62c985de2"
+  },
+  "inputs": {
+    "protocol_sha256": "6bdfeecc83dd5cbb712f6ed5b6fcc11560b236de5ba5349360adfb73087d1f00",
+    "input_sha256": "ded7cf1fff8dfa9dc65085f0507ebe1c5ca125c245f1b05d597669d05611a438",
+    "curve": "(67,3,5), order 53, cofactor 1, generator (1,3)",
+    "targets": 52,
+    "solver": "original reduction::solve tensor path",
+    "repeat_invocations": 2,
+    "separate_report_replay": true
+  },
+  "qualification": {
+    "package_tests": "194/194 pass",
+    "p5_coordinate_control": "6/6 verified; zero errors; byte-identical; separate replay pass",
+    "p5_raw_sha256": "fcae09192ddccdb71851f1d109ebd72532c6d2384ff044f110eeae1fa5f14270",
+    "clippy_all_targets": "pass",
+    "msrv_all_targets": "pass",
+    "pre_run": true
+  }
+}

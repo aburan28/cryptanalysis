@@ -1,0 +1,12 @@
+
+running 1 test
+test eleven::cm19_fresh_translations ... {"accepted":[70674,9483,7110,1188],"arm":"Project","coeff":null,"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[708510,95040,71280,11880],"setup":[51,0,0,0],"total":[813102,109105,81824,13652]}
+{"accepted":[84072,11232,8232,1353],"arm":"Short","coeff":null,"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[153450,19800,13200,1650],"setup":[51,0,0,0],"total":[271440,35614,24866,3587]}
+{"accepted":[54357,7248,5244,858],"arm":"ShortQuotient","coeff":[4535,388,2],"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[153450,19800,13200,1650],"setup":[51,0,0,0],"total":[241725,31630,21878,3092]}
+{"accepted":[41520,5565,4155,693],"arm":"Quotient","coeff":[4535,388,2],"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[398970,53460,39930,6600],"setup":[51,0,0,0],"total":[474408,63607,47519,7877]}
+{"accepted":[70674,9483,7110,1188],"arm":"Project","coeff":null,"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[708510,95040,71280,11880],"setup":[51,0,0,0],"total":[813102,109105,81824,13652]}
+{"direct_lowest_accepted":true}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 23 filtered out; finished in 0.29s
+

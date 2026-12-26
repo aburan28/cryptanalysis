@@ -1,0 +1,63 @@
+{
+  "study_id": "PRIME-ISOGENY-UNION-FACTORBASE-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T23:58:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612255804,
+  "streams": {
+    "curve_generation": 202612255811,
+    "panel1_homomorphism_pairs": 202612255812,
+    "panel1b_planted_weak": 202612255813,
+    "panel2a_overlap": 202612255821,
+    "panel2b_pushforward": 202612255822,
+    "panel2c_targets": 202612255823,
+    "panel2c_ic_walks": 202612255824,
+    "panel2c_rho_walks": 202612255825,
+    "panel3_curves": 202612255831,
+    "panel3_targets": 202612255832
+  },
+  "curve_ladder": {
+    "bits": [
+      12, 12, 12, 12,
+      13, 13, 13, 13,
+      14, 14, 14, 14,
+      15, 15, 15, 15,
+      16, 16, 16, 16,
+      17, 17,
+      18, 18
+    ],
+    "required_split_primes": [3, 5, 7],
+    "neighbor_count_k_max": 8,
+    "k_values": [1, 2, 4, 8],
+    "require_distinct_j_invariants": true
+  },
+  "panel1_params": {
+    "degrees": [3, 5, 7],
+    "pairs_per_curve_degree": 160,
+    "planted_hits_per_curve": 16,
+    "planted_weak_base_pairs": 16
+  },
+  "panel2_params": {
+    "fb_pairs_by_bits": {
+      "12": 32,
+      "13": 40,
+      "14": 48,
+      "15": 56,
+      "16": 64,
+      "17": 80,
+      "18": 96
+    },
+    "pushforward_trials_per_curve": 2400,
+    "targets_per_curve": 2,
+    "rho_walk_width": 16,
+    "relation_margin": 8,
+    "inversion_weight_ops30": 30
+  },
+  "panel3_params": {
+    "primes": [103, 307, 1009],
+    "degrees": [3, 5],
+    "fb_size": 8,
+    "targets_per_pair": 2,
+    "msolve_timeout_s": 5
+  }
+}

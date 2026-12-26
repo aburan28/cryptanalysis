@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="620" viewBox="0 0 1080 620">
+  <rect x="0" y="0" width="1080" height="620" fill="#f8fafc"/>
+
+  <!-- Header Banner -->
+  <rect x="20" y="16" width="1040" height="68" rx="8" fill="#0f172a"/>
+  <text x="40" y="44" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="bold" fill="#f8fafc">
+    AUXTORSION-AND-DEURING-20261221: Auxiliary-Curve [B]-Torsion Ladder &amp; Deuring Isogeny Cycles
+  </text>
+  <text x="40" y="68" font-family="DejaVu Sans, sans-serif" font-size="12.5" fill="#cbd5e1">
+    Verdict: REFUTED / BOTH LEADS CLOSED (falsifier_fired = false) · 0 / 10,368 root mismatches · 0 / 1,778 Deuring action errs · Lean 4 (8 theorems, 0 sorry) [pcc:unverified]
+  </text>
+
+  <!-- Panel 1: Part A Quotient-Ring Batch Filter Costs -->
+  <rect x="20" y="100" width="335" height="430" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="36" y="126" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#123d68">
+    1. Part A: F_p[X]/(h(X)) Filter fmul Cost
+  </text>
+  <text x="36" y="144" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#475569">
+    E_aux [B]-ladder (~8 ring muls/bit) vs mu_B X^B-1
+  </text>
+
+  <!-- Bar chart axes Panel 1 -->
+  <line x1="64" y1="168" x2="64" y2="390" stroke="#64748b" stroke-width="1"/>
+  <line x1="64" y1="390" x2="335" y2="390" stroke="#64748b" stroke-width="1"/>
+  <text x="30" y="174" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">4500</text>
+  <text x="30" y="229" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">3000</text>
+  <text x="30" y="310" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">1500</text>
+  <text x="48" y="393" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">0</text>
+
+  <!-- B=17 m=3 vs m=4 -->
+  <rect x="78" y="352" width="16" height="38" fill="#2563eb"/>
+  <rect x="96" y="386" width="16" height="4" fill="#10b981"/>
+  <rect x="118" y="264" width="16" height="126" fill="#1d4ed8"/>
+  <rect x="136" y="380" width="16" height="10" fill="#059669"/>
+  <text x="84" y="406" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#1e293b">B=17 (m=3,4)</text>
+
+  <!-- B=33 m=3 vs m=4 -->
+  <rect x="166" y="342" width="16" height="48" fill="#2563eb"/>
+  <rect x="184" y="385" width="16" height="5" fill="#10b981"/>
+  <rect x="206" y="221" width="16" height="169" fill="#1d4ed8"/>
+  <rect x="224" y="376" width="16" height="14" fill="#059669"/>
+  <text x="172" y="406" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#1e293b">B=33 (m=3,4)</text>
+
+  <!-- B=65 m=3 vs m=4 -->
+  <rect x="254" y="331" width="16" height="59" fill="#2563eb"/>
+  <rect x="272" y="384" width="16" height="6" fill="#10b981"/>
+  <rect x="294" y="179" width="16" height="211" fill="#1d4ed8"/>
+  <rect x="312" y="371" width="16" height="19" fill="#059669"/>
+  <text x="256" y="406" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#1e293b">B=65 (m=3,4)</text>
+
+  <!-- Legend & Stats Panel 1 -->
+  <rect x="36" y="422" width="11" height="11" fill="#1d4ed8"/>
+  <text x="52" y="432" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1e293b">E_aux [B]-ladder (768..4278 fmul)</text>
+  <rect x="36" y="440" width="11" height="11" fill="#059669"/>
+  <text x="52" y="450" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1e293b">mu_B X^B-1 squaring (78..375 fmul)</text>
+  <text x="36" y="474" font-family="DejaVu Sans, sans-serif" font-size="10.5" font-weight="bold" fill="#991b1b">
+    Overhead: 9.76x (m=3) &amp; 12.06x (m=4)
+  </text>
+  <text x="36" y="493" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">
+    • Exact bijection: 10,368 / 10,368 (0 errs)
+  </text>
+  <text x="36" y="510" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">
+    • p_no yield vs random |V_x|: 0.9634x (-3.66%)
+  </text>
+
+  <!-- Panel 2: Part A msolve 0.11.0 F4 Wall -->
+  <rect x="372" y="100" width="335" height="430" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="388" y="126" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#123d68">
+    2. Part A: msolve 0.11.0 F4 Macaulay Width
+  </text>
+  <text x="388" y="144" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#475569">
+    log10(max_cols) across |V_x| in {8, 16, 32} (p=72937)
+  </text>
+
+  <!-- Log-log plot axes Panel 2: y from log10=1.0 (y=390) to log10=4.2 (y=166), 70 px per decade -->
+  <line x1="422" y1="166" x2="422" y2="390" stroke="#64748b" stroke-width="1"/>
+  <line x1="422" y1="390" x2="686" y2="390" stroke="#64748b" stroke-width="1"/>
+  <text x="388" y="183" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">10^4</text>
+  <text x="388" y="253" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">10^3</text>
+  <text x="388" y="323" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">10^2</text>
+  <text x="388" y="393" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">10^1</text>
+
+  <text x="450" y="406" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#1e293b">|V_x|=8</text>
+  <text x="542" y="406" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#1e293b">|V_x|=16</text>
+  <text x="635" y="406" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#1e293b">|V_x|=32</text>
+
+  <!-- S4 split curve: cols = 576 (log=2.76 -> y=267), 1951 (log=3.29 -> y=230), 8802 (log=3.94 -> y=184) -->
+  <polyline points="468,267 560,230 652,184" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+  <circle cx="468" cy="267" r="4.5" fill="#dc2626"/>
+  <circle cx="560" cy="230" r="4.5" fill="#dc2626"/>
+  <circle cx="652" cy="184" r="4.5" fill="#dc2626"/>
+
+  <!-- S3 QRS curve: cols = 141 (log=2.15 -> y=310), 371 (log=2.57 -> y=280), 935 (log=2.97 -> y=252) -->
+  <polyline points="468,310 560,280 652,252" fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="5,3"/>
+  <circle cx="468" cy="310" r="4" fill="#d97706"/>
+  <circle cx="560" cy="280" r="4" fill="#d97706"/>
+  <circle cx="652" cy="252" r="4" fill="#d97706"/>
+
+  <!-- S3 split curve: cols = 45 (log=1.65 -> y=344), 93 (log=1.97 -> y=322), 189 (log=2.28 -> y=300) -->
+  <polyline points="468,344 560,322 652,300" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+  <circle cx="468" cy="344" r="4.5" fill="#2563eb"/>
+  <circle cx="560" cy="322" r="4.5" fill="#2563eb"/>
+  <circle cx="652" cy="300" r="4.5" fill="#2563eb"/>
+
+  <!-- Unfactored [17]-ladder point: cols = 6539 (log=3.82 -> y=193) at |V_x|=8 -->
+  <rect x="463" y="188" width="10" height="10" fill="#7c3aed"/>
+  <text x="480" y="197" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="bold" fill="#6d28d9">
+    [17]-ladder tower: 6,539 cols (145.3x)
+  </text>
+
+  <text x="388" y="432" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#dc2626">
+    • S_4 Z_B vs flat L_V: 576 -&gt; 1951 -&gt; 8802 (slope 1.9668, 0.00% diff)
+  </text>
+  <text x="388" y="450" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#d97706">
+    • S_3 QRS Z_B vs L_V: 141 -&gt; 371 -&gt; 935 (slope 1.3646, 0.00% diff)
+  </text>
+  <text x="388" y="468" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#2563eb">
+    • S_3 Z_B vs flat L_V: 45 -&gt; 93 -&gt; 189 (slope 1.0352, 0.00% diff)
+  </text>
+  <text x="388" y="492" font-family="DejaVu Sans, sans-serif" font-size="10.5" font-weight="bold" fill="#0f172a">
+    D_wall identical cell-for-cell (S_3: 11,19,35 · S_4: 17,25,41)
+  </text>
+  <text x="388" y="510" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">
+    Blind IC DLP (16/16): 1,778.64x slower than Pollard rho
+  </text>
+
+  <!-- Panel 3: Part B Deuring Isogeny-Cycle Coverage & Blind DLP -->
+  <rect x="724" y="100" width="336" height="430" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="740" y="126" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#123d68">
+    3. Part B: Deuring Isogeny Cycles (G32-002)
+  </text>
+  <text x="740" y="144" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#475569">
+    pi(P) = P collapses (a + b*pi) -&gt; [a + b mod r]P
+  </text>
+
+  <!-- Coverage ratio plot around 1.00 (y=260 is 1.00, y=200 is 1.20 falsifier) -->
+  <line x1="772" y1="175" x2="772" y2="325" stroke="#64748b" stroke-width="1"/>
+  <line x1="772" y1="325" x2="1042" y2="325" stroke="#64748b" stroke-width="1"/>
+  <!-- Falsifier line at 1.20 -->
+  <line x1="772" y1="200" x2="1042" y2="200" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <text x="780" y="194" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="bold" fill="#dc2626">
+    +20% falsifier threshold (1.20x)
+  </text>
+  <!-- Parity line at 1.00 -->
+  <line x1="772" y1="260" x2="1042" y2="260" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="2,2"/>
+  <text x="742" y="264" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#0f766e">1.00</text>
+  <text x="742" y="324" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">0.80</text>
+
+  <!-- h=1 points: 0.9866 (y=264), 0.9793 (y=266), 0.9872 (y=264), 0.9539 (y=274) -->
+  <polyline points="802,264 872,266 942,264 1012,274" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+  <circle cx="802" cy="264" r="4" fill="#2563eb"/>
+  <circle cx="872" cy="266" r="4" fill="#2563eb"/>
+  <circle cx="942" cy="264" r="4" fill="#2563eb"/>
+  <circle cx="1012" cy="274" r="4" fill="#2563eb"/>
+
+  <!-- h=3 points: 0.9964 (y=261), 0.9872 (y=264), 0.9861 (y=264), 0.9858 (y=264) -->
+  <polyline points="802,261 872,264 942,264 1012,264" fill="none" stroke="#059669" stroke-width="2.2"/>
+  <circle cx="802" cy="261" r="4" fill="#059669"/>
+  <circle cx="872" cy="264" r="4" fill="#059669"/>
+  <circle cx="942" cy="264" r="4" fill="#059669"/>
+  <circle cx="1012" cy="264" r="4" fill="#059669"/>
+
+  <text x="790" y="340" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#1e293b">14-bit</text>
+  <text x="860" y="340" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#1e293b">16-bit</text>
+  <text x="930" y="340" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#1e293b">18-bit</text>
+  <text x="1000" y="340" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#1e293b">20-bit</text>
+
+  <text x="740" y="368" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#2563eb">
+    • h=1 prime-order (split {5,7,11}; l=2,3 obstructed): 0.954..0.987x
+  </text>
+  <text x="740" y="386" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#059669">
+    • h=3 cofactor-3 (split {3,5,7,11}): 0.986..0.996x
+  </text>
+  <text x="740" y="410" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">
+    • Short walks (&lt;=7): only 102 / 11,256 (0.91%) close in Cl(O)
+  </text>
+  <text x="740" y="428" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">
+    • Frobenius collapse verified: 1,778 / 1,778 (0 mismatches)
+  </text>
+  <text x="740" y="446" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">
+    • Mean 3-step coverage ratio: 0.9828x (max excess -0.36%)
+  </text>
+  <text x="740" y="472" font-family="DejaVu Sans, sans-serif" font-size="10.5" font-weight="bold" fill="#991b1b">
+    Blind Deuring DLP (128/128): 4.79x..40.12x slower than rho
+  </text>
+  <text x="740" y="493" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">
+    (mean 16.79x group-op equivalents across 8 ordinary cells)
+  </text>
+
+  <!-- Bottom Formal & Otto Footer Strip -->
+  <rect x="20" y="544" width="1040" height="58" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+  <text x="38" y="567" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">
+    Formal &amp; Otto Verification Summary [pcc:unverified]
+  </text>
+  <text x="38" y="587" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#1e293b">
+    Lean 4 v4.34.1 (AuxTorsionDeuring.lean): 8 theorems, 0 sorry, standard axioms · Otto lab (83 entries): hyp 59712e70ebf4 &amp; 1c1048a3026c refuted, V0-cert &amp; V1-lean accepted, audit --reverify exit 0
+  </text>
+</svg>

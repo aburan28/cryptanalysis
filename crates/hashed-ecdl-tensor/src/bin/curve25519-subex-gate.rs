@@ -257,7 +257,10 @@ fn self_check() -> Result<(), String> {
         }
     }
     if failures.is_empty() {
-        println!("all {} finite-gate numbers reproduced exactly", results.len());
+        println!(
+            "all {} finite-gate numbers reproduced exactly",
+            results.len()
+        );
         Ok(())
     } else {
         Err(format!("{} mismatch(es): {:?}", failures.len(), failures))

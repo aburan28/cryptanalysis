@@ -1,0 +1,6 @@
+[package]
+name = "prime_field_l4c4_diffusive_la"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]

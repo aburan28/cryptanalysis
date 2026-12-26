@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" font-family="DejaVu Sans" font-size="11">
+<rect width="640" height="420" fill="white"/>
+<line x1="70" x2="620" y1="365.0" y2="365.0" stroke="#ddd"/><text x="62" y="369.0" text-anchor="end">0</text>
+<line x1="70" x2="620" y1="281.25" y2="281.25" stroke="#ddd"/><text x="62" y="285.25" text-anchor="end">10</text>
+<line x1="70" x2="620" y1="197.5" y2="197.5" stroke="#ddd"/><text x="62" y="201.5" text-anchor="end">20</text>
+<line x1="70" x2="620" y1="113.75" y2="113.75" stroke="#ddd"/><text x="62" y="117.75" text-anchor="end">30</text>
+<line x1="70" x2="620" y1="30.0" y2="30.0" stroke="#ddd"/><text x="62" y="34.0" text-anchor="end">40</text>
+<text x="138.75" y="383" text-anchor="middle">1</text>
+<text x="276.25" y="383" text-anchor="middle">2</text>
+<text x="413.75" y="383" text-anchor="middle">3</text>
+<text x="551.25" y="383" text-anchor="middle">4</text>
+<text x="345.0" y="408" text-anchor="middle">lattice dimension s (variables of the Gaussian sum)</text>
+<text transform="translate(16,197.5) rotate(-90)" text-anchor="middle">log2 (ring operations per recursion level)</text>
+<polyline points="138.75,348.25 152.5,346.17452769571 166.25,344.04149757490745 180.0,341.8535277492196 193.75,339.61300844274075 207.5,337.32213051329586 221.25,334.98290940365 235.0,332.59720540296905 248.75,330.16674090285784 262.5,327.69311518541593 276.25,325.17781716938094 290.0,322.6222364550939 303.75,320.0276729429813 317.5,317.3953452486802 331.25,314.72639809731425 345.0,312.02190884718647 358.75,309.28289326736825 372.5,306.51031067289506 386.25,303.7050685044482 400.0,300.8680264256703 413.75,298.0 427.5,295.10176399962137 441.25,292.1740553914201 455.0,289.21757603842184 468.75,286.2329951498149 482.5,283.2209515081429 496.25,280.18205549843924 510.0,277.1168909608428 523.75,274.0260168854815 537.5,270.90996896606225 551.25,267.7692610265917" fill="none" stroke="#888" stroke-dasharray="5,3"/>
+<text x="427.5" y="314.0" fill="#666">(s+1)^(s+1) bits</text>
+<line x1="111.25" y1="228.767225" x2="578.75" y2="52.87714999999997" stroke="#c33"/>
+<text x="125.0" y="201.5939875" fill="#c33">fit 11.33 + 6.18 s</text>
+<circle cx="138.75" cy="219.19696928919984" r="3.5" fill="#235" fill-opacity="0.7"/>
+<circle cx="138.75" cy="219.1066998204797" r="3.5" fill="#235" fill-opacity="0.7"/>
+<circle cx="138.75" cy="219.2601537262411" r="3.5" fill="#235" fill-opacity="0.7"/>
+<circle cx="138.75" cy="218.58868070165886" r="3.5" fill="#235" fill-opacity="0.7"/>
+<circle cx="138.75" cy="219.08296447147842" r="3.5" fill="#235" fill-opacity="0.7"/>
+<circle cx="138.75" cy="218.5283619472497" r="3.5" fill="#235" fill-opacity="0.7"/>
+<circle cx="276.25" cy="165.6448499392352" r="3.5" fill="#235" fill-opacity="0.7"/>
+<circle cx="276.25" cy="165.99383703744337" r="3.5" fill="#235" fill-opacity="0.7"/>
+<circle cx="276.25" cy="165.862928651618" r="3.5" fill="#235" fill-opacity="0.7"/>
+<circle cx="276.25" cy="165.1520436984631" r="3.5" fill="#235" fill-opacity="0.7"/>
+<circle cx="276.25" cy="165.86348413458336" r="3.5" fill="#235" fill-opacity="0.7"/>
+<circle cx="276.25" cy="165.09516933800185" r="3.5" fill="#235" fill-opacity="0.7"/>
+<circle cx="413.75" cy="114.86845603979961" r="3.5" fill="#235" fill-opacity="0.7"/>
+<circle cx="413.75" cy="116.00240898306566" r="3.5" fill="#235" fill-opacity="0.7"/>
+<circle cx="413.75" cy="116.82717971189876" r="3.5" fill="#235" fill-opacity="0.7"/>
+<circle cx="413.75" cy="114.09441475314748" r="3.5" fill="#235" fill-opacity="0.7"/>
+<circle cx="413.75" cy="116.10889609488598" r="3.5" fill="#235" fill-opacity="0.7"/>
+<circle cx="413.75" cy="115.05297264139463" r="3.5" fill="#235" fill-opacity="0.7"/>
+</svg>

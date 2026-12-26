@@ -1,0 +1,5 @@
+p,r,n_base,n_code,subsets,support,generic_support,p_rel,p_rel_generic,h,radius,max_matches_bound,word_m,word_s,word_a,word_i,word_ga,word_fp,setup_fp,setup_leg,setup_sqrt,setup_rejected,basis_fp,rank_fp,rank,first_rung_captured_sources,first_rung_generic_witnesses,max_witness_matches,diagnostic_fp,word_peak_cells,diagnostic_peak_cells
+4099,4073,9,10,84,84,84,0.020623619,0.020623619,9,1,9,42,131,59,10,10,232,588,24,12,9,40,630,7,0,84,1,95621,30,275
+65519,65831,14,15,3003,2926,2910,0.044447145,0.044204098,11,4,9,242,241,89,15,15,572,1498,32,17,16,60,1015,7,0,0,0,191611,45,6009
+131071,131009,15,16,5005,4972,4971,0.037951591,0.037943958,11,5,9,290,273,95,16,16,658,1638,37,18,17,64,1092,7,0,0,0,330199,48,10111
+524287,524497,19,20,27132,26007,26004,0.049584650,0.049578930,12,8,9,402,381,119,20,20,902,2338,48,22,27,80,1344,7,0,0,0,1745941,60,52221

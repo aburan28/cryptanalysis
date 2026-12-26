@@ -1,0 +1,71 @@
+{
+  "schema": "prime-orbit-relation-filter-hardware/v1",
+  "captured": "2026-12-19T22:17:21Z",
+  "timing_tier": "exploratory shared-host; no host or core reservation",
+  "cpu": {
+    "vendor": "AuthenticAMD",
+    "model": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "architecture": "x86_64",
+    "family": 26,
+    "model_number": 8,
+    "stepping": 1,
+    "physical_cores": 32,
+    "hardware_threads": 64,
+    "sockets": 1,
+    "selected_cpu": 16,
+    "selected_cpu_smt_sibling": 48,
+    "online_cpus": "0-63",
+    "isolated_cpus": "",
+    "frequency_boost": true,
+    "min_mhz": 1223.141,
+    "max_mhz": 5487.604
+  },
+  "cache": {
+    "l1_data": "1.5 MiB aggregate, 32 instances",
+    "l1_instruction": "1 MiB aggregate, 32 instances",
+    "l2": "32 MiB aggregate, 32 instances",
+    "l3": "128 MiB aggregate, 4 instances"
+  },
+  "numa": {
+    "nodes": 1,
+    "selected_node": 0,
+    "node_cpus": "0-63",
+    "node_memory_mb": 139815,
+    "process_page_placement": "not captured; no NUMA locality comparison claimed"
+  },
+  "memory": {
+    "total_bytes": 146607366144,
+    "technology": "unknown",
+    "speed": "unknown",
+    "channels": "unknown"
+  },
+  "os": {
+    "distribution": "Ubuntu 26.04.1 LTS",
+    "kernel": "Linux 7.0.0-48-generic",
+    "virtualization": "none reported by systemd-detect-virt"
+  },
+  "cgroup": {
+    "allowed_cpus": "0-63",
+    "allowed_memory_nodes": "0",
+    "root_cpu_max": "not exposed",
+    "root_memory_max": "not exposed",
+    "quota": "unknown"
+  },
+  "toolchain": {
+    "rustc": "1.100.1 (20ddd0171 2026-11-25)",
+    "cargo": "1.100.1 (3acc79c0c 2026-11-05)",
+    "python": "3.14.4"
+  },
+  "contention": {
+    "load_average": [85.18, 84.68, 84.01],
+    "hardware_threads": 64,
+    "observable_corunners": "ecdb, rustc, replay, Python, bench, and VLLM processes; CPU affinity is placement only",
+    "selected_cpu_reservation": false,
+    "throttling": "not measured"
+  },
+  "peak_rss": "not captured per invocation; the runner enforces a 4 GiB address-space limit",
+  "gpu_context_not_used_in_this_cpu_panel": [
+    {"name": "NVIDIA RTX PRO 4500 Blackwell", "compute_capability": "12.0", "memory_mib": 32623},
+    {"name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition", "compute_capability": "12.0", "memory_mib": 97887}
+  ]
+}

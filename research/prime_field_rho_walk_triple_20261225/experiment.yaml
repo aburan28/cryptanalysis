@@ -1,0 +1,133 @@
+schema: crypto.experiment/v1
+id: EXP-PRIME-RHO-WALK-TRIPLE-001
+version: 1
+title: "Prime-Field E(F_p) Pollard-Rho Walk Triple Resolution: Best-of-k, Correlated/Shared-Sum Walks, and Automorphism-Class Quotients"
+status: draft
+owner: wave50a-prime-rho-walk-triple
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - pollard-rho
+  - best-of-k
+  - correlated-walks
+  - automorphism-quotient
+  - distinguished-points
+links:
+  protocol: research/prime_field_rho_walk_triple_20261225/PROTOCOL.md
+  results: research/prime_field_rho_walk_triple_20261225/REPORT.md
+question:
+  summary: >-
+    Resolve three open generic prime-field E(F_p) Pollard-rho walk atlas leads
+    (LEAD-RHO-best-of-candidates-indegree, LEAD-RHO-correlated-walks-shared-sums,
+    and LEAD-RHO-pool-class-quotient) via Montgomery-batched field-op and wall-time
+    pricing, four correlated/shared-sum walk families, a 162,000-start production-density
+    DP trap audit plus 1,280 verified E2E DLP solves, and a Core Lean 4 formalization.
+  questions:
+    - id: Q1
+      text: "Does best-of-k candidate-image stepping (k in {2, 4, 8}, independent or shared-inversion P +/- R) beat plain W-batched Pollard rho in ops30 or wall-clock ns/solve at Montgomery batch widths W in {16, 64}?"
+    - id: Q2
+      text: "Does any of the four correlated/shared-sum walk families (shared index sequence, pair-table R_i + R_j, per-epoch rule rotation, deterministic batched shared-sum lookahead) break the 1 EC-addition-per-step floor or Omega(sqrt(N))?"
+    - id: Q3
+      text: "At production DP densities (2^-10..2^-13 across 24..28b generic, j=1728 GLV-4, and j=0 GLV-6 curves), what are the exact raw vs 1-step-escaped vs full-escaped trap rates, escape overhead, and verified E2E DLP speedups?"
+    - id: Q4
+      text: "Do Core Lean 4 theorems formally establish shared-index difference invariance, best-of-k evaluation-cost obstruction and batched crossover, and automorphism-orbit quotient cardinality?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "In-degree variance matches k^2/(2k-1) within 5%; best-of-k reduces steps monotonically while batched W in {16, 64} net ops30 and wall ns/solve are >= 1.00x (strict loss) [pcc:unverified]."
+      confidence: 0.98
+    - id: P2
+      about: [Q2]
+      text: "shared_index_seq preserves 100% pairwise differences with 0 inter-walk collisions; pair_table and batched lookahead stay >= 0.97x (1 add/step floor); epoch rotation degrades determinism [pcc:unverified]."
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: "Raw quotient walks trap >80% of trails at 2^-10..2^-13; escape_full reduces traps to <0.1% with <2% overhead; 1,280/1,280 E2E solves verify 100% with ~0.707x/0.500x/0.408x constant factors and OLS slope ~0.500 [pcc:unverified]."
+      confidence: 0.98
+    - id: P4
+      about: [Q4]
+      text: "Core Lean 4 PrimeRhoWalkTriple.lean proves >= 32 theorems with 0 sorry and standard axioms only [pcc:unverified]."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-rho-walk-triple-20261225
+paths:
+  root: research/prime_field_rho_walk_triple_20261225
+  out: research/prime_field_rho_walk_triple_20261225/results
+steps:
+  - id: build-native
+    title: "Build release zero-dependency Rust harness"
+    scope: once
+    runs_on: controller
+    cwd: research/prime_field_rho_walk_triple_20261225/native
+    argv: ["cargo", "build", "--release"]
+    timeout_s: 180
+  - id: run-panels
+    title: "Execute Panels 1-3 and write JSON artifacts"
+    scope: once
+    runs_on: controller
+    needs: [build-native]
+    argv:
+      - research/prime_field_rho_walk_triple_20261225/native/target/release/prime_rho_walk_triple
+      - "--seeds"
+      - research/prime_field_rho_walk_triple_20261225/SEEDS.json
+      - "--out"
+      - research/prime_field_rho_walk_triple_20261225/results/measurements.json
+    timeout_s: 120
+    evidence: true
+    outputs:
+      - research/prime_field_rho_walk_triple_20261225/results/measurements.json
+  - id: verify-lean
+    title: "Build Core Lean 4 formalization"
+    scope: once
+    runs_on: controller
+    cwd: research/prime_field_rho_walk_triple_20261225/lean
+    argv: ["lake", "build"]
+    timeout_s: 180
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-cpu
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+      est_hourly_usd: 0
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2, Q3, Q4]
+      when: "Best-of-k loses net ops30 and ns/solve at W in {16, 64}; shared_index_seq has 0 inter-walk collisions and no correlated walk breaks the 1 add/step floor; escape_full achieves <0.1% traps and 1,280/1,280 solves confirm constant-factor quotient speedups with OLS slope ~0.500; Lean proves >=32 theorems with 0 sorry [pcc:unverified]."
+      verdict: "triple-leads-resolved-constant-factors-only"
+    - id: R2
+      about: [Q1, Q2, Q3]
+      when: "Any walk achieves reproducible net batched speedup <0.97x beyond automorphism quotient or sub-0.46 scaling exponent with 100% verified solves [pcc:unverified]."
+      verdict: "unexpected-speedup-detected"
+  censoring:
+    - "Any single-instance DLP solve exceeding max_steps_multiplier * sqrt(pi*r/2) is recorded censored."
+reporting:
+  results_file: research/prime_field_rho_walk_triple_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_rho_walk_triple_20261225/REPORT.md
+    - research/prime_field_rho_walk_triple_20261225/REPORT.svg
+    - research/prime_field_rho_walk_triple_20261225/REPORT.pdf
+    - research/prime_field_rho_walk_triple_20261225/results/measurements.json
+  visuals: true
+agent:
+  executor_model: gemini-2.5-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

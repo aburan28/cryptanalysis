@@ -1,10 +1,12 @@
 {
   "schema": "artifacts.config/v1",
   "remote": "s3://setec-astronomy-artifacts/store",
+  "gcs_remote": "gs://setec-astronomy/cryptanalysis-artifacts/store",
   "policy": {
     "keep": [
       "pcc/ledger.jsonl",
       "docs/ic/*.pdf",
+      "ecdlp-ideas/padic-cm-spectral-ecdlp-20261222/REPORT.pdf",
       "experiments/canon-n131-loop-20261014/report.pdf",
       "experiments/fb-archive/index.csv",
       "experiments/ghs-sweeper/HESS_SCOPE.pdf",

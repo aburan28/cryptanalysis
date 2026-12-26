@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="920" height="560" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="460" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#111827">Wave 49C: Hard-to-Weak Split-Jacobian (2,2) Gluing on Prime-Field E(F_p) [pcc:unverified]</text>
+<text x="460" y="46" text-anchor="middle" font-size="11" fill="#4b5563">28 explicit smooth genus-2 curves (12..18b): 100% weak-factor controls pass; 0 leakage across Channels 1-3; Lean 4: 65 theorems, 0 sorry</text>
+<rect x="40" y="68" width="405" height="208" rx="6" fill="#f9fafb" stroke="#d1d5db"/>
+<text x="52" y="88" font-size="12" font-weight="bold" fill="#111827">A. Channels 1-2: Weak Control vs Hard Leakage</text>
+<text x="217" y="123" text-anchor="end" font-size="10" fill="#1f2937">Ch1 p-adic E_aux 1-query DLP</text>
+<rect x="225" y="110" width="140" height="18" rx="3" fill="#e5e7eb"/>
+<rect x="225" y="110" width="140" height="18" rx="3" fill="#059669"/>
+<text x="371" y="123" font-size="9.5" font-weight="bold" fill="#059669">1400/1400</text>
+<text x="217" y="154" text-anchor="end" font-size="10" fill="#1f2937">Ch1 Hard ell_2 nonzero rate</text>
+<rect x="225" y="141" width="140" height="18" rx="3" fill="#e5e7eb"/>
+<rect x="225" y="141" width="2" height="18" rx="3" fill="#dc2626"/>
+<text x="371" y="154" font-size="9.5" font-weight="bold" fill="#dc2626">0/1400 (MI=0)</text>
+<text x="217" y="185" text-anchor="end" font-size="10" fill="#1f2937">Ch2 MOV E_aux Tate DLP</text>
+<rect x="225" y="172" width="140" height="18" rx="3" fill="#e5e7eb"/>
+<rect x="225" y="172" width="140" height="18" rx="3" fill="#2563eb"/>
+<text x="371" y="185" font-size="9.5" font-weight="bold" fill="#2563eb">2800/2800</text>
+<text x="217" y="216" text-anchor="end" font-size="10" fill="#1f2937">Ch2 Hard e_ell != 1 rate</text>
+<rect x="225" y="203" width="140" height="18" rx="3" fill="#e5e7eb"/>
+<rect x="225" y="203" width="2" height="18" rx="3" fill="#dc2626"/>
+<text x="371" y="216" font-size="9.5" font-weight="bold" fill="#dc2626">0/2800</text>
+<text x="217" y="247" text-anchor="end" font-size="10" fill="#1f2937">Ch2 Shared 2-torsion on G</text>
+<rect x="225" y="234" width="140" height="18" rx="3" fill="#e5e7eb"/>
+<rect x="225" y="234" width="2" height="18" rx="3" fill="#dc2626"/>
+<text x="371" y="247" font-size="9.5" font-weight="bold" fill="#dc2626">0/224</text>
+<rect x="475" y="68" width="405" height="208" rx="6" fill="#f9fafb" stroke="#d1d5db"/>
+<text x="487" y="88" font-size="12" font-weight="bold" fill="#111827">B. Gluing &amp; Free-R_aux Coset Conservation</text>
+<text x="489" y="112" font-size="10" fill="#374151">Panel 1: Smooth C/F_p + Phi hom + Phi_hat</text>
+<text x="868" y="112" text-anchor="end" font-size="10" font-weight="bold" fill="#059669">28/28 curves, 2800/2800 (100%)</text>
+<text x="489" y="138" font-size="10" fill="#374151">Panel 1: Cofactor-4 x Anom 2-torsion block</text>
+<text x="868" y="138" text-anchor="end" font-size="10" font-weight="bold" fill="#d97706">14/14 Frobenius mismatch</text>
+<text x="489" y="164" font-size="10" fill="#374151">Panel 4A: Smooth divisors audited (12..15b)</text>
+<text x="868" y="164" text-anchor="end" font-size="10" font-weight="bold" fill="#059669">156,800 divisors, 0 violations</text>
+<text x="489" y="190" font-size="10" fill="#374151">Panel 4A: Prime-order x Anom coset ratio</text>
+<text x="868" y="190" text-anchor="end" font-size="10" font-weight="bold" fill="#2563eb">419/419 = 1.000 (exact iff)</text>
+<text x="489" y="216" font-size="10" fill="#374151">Panel 4A: Cofactor-4 x SS k=2 coset ratio</text>
+<text x="868" y="216" text-anchor="end" font-size="10" font-weight="bold" fill="#2563eb">555/555 = 1.000 (reciprocity)</text>
+<text x="489" y="242" font-size="10" fill="#374151">Panel 5: Core Lean 4.34.1 formalization</text>
+<text x="868" y="242" text-anchor="end" font-size="10" font-weight="bold" fill="#7c3aed">65 theorems, 0 sorry, 2 axioms</text>
+<rect x="40" y="294" width="405" height="240" rx="6" fill="#f9fafb" stroke="#d1d5db"/>
+<text x="52" y="314" font-size="12" font-weight="bold" fill="#111827">C. E2E Group Ops Scaling (12..18b, 224 Solves)</text>
+<rect x="92" y="332" width="332" height="155" fill="#ffffff" stroke="#cbd5e1"/>
+<line x1="117.5" y1="332" x2="117.5" y2="487" stroke="#f1f5f9"/>
+<text x="117.5" y="501" text-anchor="middle" font-size="9" fill="#4b5563">11</text>
+<line x1="168.6" y1="332" x2="168.6" y2="487" stroke="#f1f5f9"/>
+<text x="168.6" y="501" text-anchor="middle" font-size="9" fill="#4b5563">12</text>
+<line x1="219.7" y1="332" x2="219.7" y2="487" stroke="#f1f5f9"/>
+<text x="219.7" y="501" text-anchor="middle" font-size="9" fill="#4b5563">13</text>
+<line x1="270.8" y1="332" x2="270.8" y2="487" stroke="#f1f5f9"/>
+<text x="270.8" y="501" text-anchor="middle" font-size="9" fill="#4b5563">14</text>
+<line x1="321.8" y1="332" x2="321.8" y2="487" stroke="#f1f5f9"/>
+<text x="321.8" y="501" text-anchor="middle" font-size="9" fill="#4b5563">15</text>
+<line x1="372.9" y1="332" x2="372.9" y2="487" stroke="#f1f5f9"/>
+<text x="372.9" y="501" text-anchor="middle" font-size="9" fill="#4b5563">16</text>
+<line x1="424.0" y1="332" x2="424.0" y2="487" stroke="#f1f5f9"/>
+<text x="424.0" y="501" text-anchor="middle" font-size="9" fill="#4b5563">17</text>
+<line x1="92" y1="487.0" x2="424" y2="487.0" stroke="#f1f5f9"/>
+<text x="86" y="490.0" text-anchor="end" font-size="9" fill="#4b5563">2^6</text>
+<line x1="92" y1="442.7" x2="424" y2="442.7" stroke="#f1f5f9"/>
+<text x="86" y="445.7" text-anchor="end" font-size="9" fill="#4b5563">2^8</text>
+<line x1="92" y1="398.4" x2="424" y2="398.4" stroke="#f1f5f9"/>
+<text x="86" y="401.4" text-anchor="end" font-size="9" fill="#4b5563">2^10</text>
+<line x1="92" y1="354.1" x2="424" y2="354.1" stroke="#f1f5f9"/>
+<text x="86" y="357.1" text-anchor="end" font-size="9" fill="#4b5563">2^12</text>
+<text x="258.0" y="517" text-anchor="middle" font-size="10" fill="#374151">log2(mean N_hard)</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="108.9,471.4 149.3,462.9 189.0,447.5 241.5,440.0 293.8,425.2 341.8,410.8 391.8,406.3"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.2" points="108.9,425.3 149.3,415.3 189.0,402.5 241.5,390.1 293.8,373.4 341.8,358.9 391.8,348.8"/>
+<circle cx="108.9" cy="471.4" r="3.2" fill="#2563eb"/>
+<circle cx="149.3" cy="462.9" r="3.2" fill="#2563eb"/>
+<circle cx="189.0" cy="447.5" r="3.2" fill="#2563eb"/>
+<circle cx="241.5" cy="440.0" r="3.2" fill="#2563eb"/>
+<circle cx="293.8" cy="425.2" r="3.2" fill="#2563eb"/>
+<circle cx="341.8" cy="410.8" r="3.2" fill="#2563eb"/>
+<circle cx="391.8" cy="406.3" r="3.2" fill="#2563eb"/>
+<rect x="105.9" y="422.3" width="6" height="6" fill="#dc2626"/>
+<rect x="146.3" y="412.3" width="6" height="6" fill="#dc2626"/>
+<rect x="186.0" y="399.5" width="6" height="6" fill="#dc2626"/>
+<rect x="238.5" y="387.1" width="6" height="6" fill="#dc2626"/>
+<rect x="290.8" y="370.4" width="6" height="6" fill="#dc2626"/>
+<rect x="338.8" y="355.9" width="6" height="6" fill="#dc2626"/>
+<rect x="388.8" y="345.8" width="6" height="6" fill="#dc2626"/>
+<line x1="102" y1="348" x2="120" y2="348" stroke="#dc2626" stroke-width="2.2"/>
+<text x="125" y="351" font-size="9.5" fill="#1f2937">Glued Coset Solver (alpha=0.640)</text>
+<line x1="102" y1="363" x2="120" y2="363" stroke="#2563eb" stroke-width="2.2"/>
+<text x="125" y="366" font-size="9.5" fill="#1f2937">W=16 Pollard Rho (alpha=0.553)</text>
+<rect x="475" y="294" width="405" height="240" rx="6" fill="#f9fafb" stroke="#d1d5db"/>
+<text x="487" y="314" font-size="12" font-weight="bold" fill="#111827">D. Glued Coset Overhead vs W=16 Pollard Rho</text>
+<rect x="521" y="332" width="340" height="155" fill="#ffffff" stroke="#cbd5e1"/>
+<line x1="521" y1="476.7" x2="861" y2="476.7" stroke="#16a34a" stroke-dasharray="4,3"/>
+<text x="515" y="479.7" text-anchor="end" font-size="9" fill="#4b5563">1x</text>
+<line x1="521" y1="435.3" x2="861" y2="435.3" stroke="#f1f5f9"/>
+<text x="515" y="438.3" text-anchor="end" font-size="9" fill="#4b5563">5x</text>
+<line x1="521" y1="383.7" x2="861" y2="383.7" stroke="#f1f5f9"/>
+<text x="515" y="386.7" text-anchor="end" font-size="9" fill="#4b5563">10x</text>
+<line x1="521" y1="332.0" x2="861" y2="332.0" stroke="#f1f5f9"/>
+<text x="515" y="335.0" text-anchor="end" font-size="9" fill="#4b5563">15x</text>
+<rect x="534.3" y="443.3" width="8" height="43.7" fill="#f59e0b"/>
+<rect x="543.3" y="354.5" width="8" height="132.5" fill="#dc2626"/>
+<rect x="552.3" y="362.3" width="8" height="124.7" fill="#7c3aed"/>
+<text x="545.3" y="501" text-anchor="middle" font-size="9" fill="#4b5563">12b</text>
+<rect x="582.9" y="441.1" width="8" height="45.9" fill="#f59e0b"/>
+<rect x="591.9" y="356.1" width="8" height="130.9" fill="#dc2626"/>
+<rect x="600.9" y="368.6" width="8" height="118.4" fill="#7c3aed"/>
+<text x="593.9" y="501" text-anchor="middle" font-size="9" fill="#4b5563">13b</text>
+<rect x="631.4" y="444.7" width="8" height="42.3" fill="#f59e0b"/>
+<rect x="640.4" y="395.7" width="8" height="91.3" fill="#dc2626"/>
+<rect x="649.4" y="403.2" width="8" height="83.8" fill="#7c3aed"/>
+<text x="642.4" y="501" text-anchor="middle" font-size="9" fill="#4b5563">14b</text>
+<rect x="680.0" y="437.7" width="8" height="49.3" fill="#f59e0b"/>
+<rect x="689.0" y="371.1" width="8" height="115.9" fill="#dc2626"/>
+<rect x="698.0" y="382.6" width="8" height="104.4" fill="#7c3aed"/>
+<text x="691.0" y="501" text-anchor="middle" font-size="9" fill="#4b5563">15b</text>
+<rect x="728.6" y="434.8" width="8" height="52.2" fill="#f59e0b"/>
+<rect x="737.6" y="376.1" width="8" height="110.9" fill="#dc2626"/>
+<rect x="746.6" y="385.6" width="8" height="101.4" fill="#7c3aed"/>
+<text x="739.6" y="501" text-anchor="middle" font-size="9" fill="#4b5563">16b</text>
+<rect x="777.1" y="434.6" width="8" height="52.4" fill="#f59e0b"/>
+<rect x="786.1" y="386.7" width="8" height="100.3" fill="#dc2626"/>
+<rect x="795.1" y="393.2" width="8" height="93.8" fill="#7c3aed"/>
+<text x="788.1" y="501" text-anchor="middle" font-size="9" fill="#4b5563">17b</text>
+<rect x="825.7" y="424.4" width="8" height="62.6" fill="#f59e0b"/>
+<rect x="834.7" y="373.7" width="8" height="113.3" fill="#dc2626"/>
+<rect x="843.7" y="380.3" width="8" height="106.7" fill="#7c3aed"/>
+<text x="836.7" y="501" text-anchor="middle" font-size="9" fill="#4b5563">18b</text>
+<rect x="531" y="340" width="8" height="8" fill="#f59e0b"/><text x="543" y="347" font-size="9" fill="#1f2937">Ops (5.19x)</text>
+<rect x="629" y="340" width="8" height="8" fill="#dc2626"/><text x="641" y="347" font-size="9" fill="#1f2937">Fmuls (10.62x)</text>
+<rect x="736" y="340" width="8" height="8" fill="#7c3aed"/><text x="748" y="347" font-size="9" fill="#1f2937">Wall (9.85x)</text>
+<text x="691.0" y="517" text-anchor="middle" font-size="10" fill="#374151">Prime Field Bit Size (green line = 1.0x parity)</text>
+</svg>

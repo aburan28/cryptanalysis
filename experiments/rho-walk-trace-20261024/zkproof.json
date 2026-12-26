@@ -1,0 +1,20 @@
+{
+ "artifacts": [
+  {
+   "bytes": 9657,
+   "path": "experiments/rho-walk-trace-20261024/REPORT.md",
+   "sha256": "c6626b6b81828d7df50546f7940670d4b1a915a68c9c7fb053de1c69b6b72427"
+  }
+ ],
+ "attestation_id": "27e914aaa19000a46eabfd64b44d448c0af0d9fbec7f5e0fba74f98f2180b06f",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "rho-walk-trace-20261024",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/rho-walk-trace-20261024/spec.yaml",
+  "sha256": "b4349ffdba79c0a3999934f97453915edba1fe539ef2ee56fcbce1a085e11c9f"
+ },
+ "zk_proof": false
+}

@@ -1,0 +1,19 @@
+# Pre-Registered Predictions (`PRIME-FIBER-PRODUCT-SHARED-X-20261225`)
+
+All thresholds and expected ranges below are frozen before implementation and measurement (`[pcc:unverified]`).
+
+- **P1 (Exact Kani–Rosen Point-Count Decomposition & Shared-$x$ Density):** Across all `32` curve pairs (`16` anomalous + `16` supersingular $k = 2$, `12..18b`), the projective Kani–Rosen identity $\#\widetilde{C}(\mathbb{F}_p) + 2(p + 1) = \#E(\mathbb{F}_p) + \#E_{\mathrm{aux}}(\mathbb{F}_p) + \#H(\mathbb{F}_p)$ holds identically with `0` discrepancies (`32/32`), the shared-$x$ density $|X_{\mathrm{shared}}| / p$ lies in `[0.22, 0.28]` on every pair with mean within `0.005` of `0.2500`, and both weak-curve oracles (Smart–Satoh–Araki `1`-query $p$-adic lift on anomalous $E_{\mathrm{aux}}$, MOV modified Tate pairing on supersingular $E_{\mathrm{aux}}$) verify `100.0%` of all sampled shared-$x$ points (`[pcc:unverified]`).
+  - *Instrument failure threshold:* Any point-count discrepancy or any oracle verification failure `[pcc:unverified]`.
+
+- **P2 (Zero Cross-Quotient Discrete-Log Leakage):** Across all `32` pairs (`24,000+` shared-$x$ points) and all moduli $m \in \{2, 3, 4, 8\}$, empirical mutual information $I_m(k_E \bmod m; k_{\mathrm{aux}} \bmod m)$ matches the `20`-replicate permutation null with mean $|Z_m| < 1.5$ and max $|Z_m| < 4.5$, and normalized Pearson/circular correlations stay bounded by $|r| < 0.15$ (`[pcc:unverified]`).
+  - *Falsification of null / positive lead:* If any family (`anomalous` or `supersingular`) exhibits persistent MI separation $|Z_m| > 5.0$ across bit-lengths or $|r| > 0.20$ `[pcc:unverified]`.
+
+- **P3 (Zero Relation-Coincidence Transfer from $E_{\mathrm{aux}}$ and $\mathrm{Jac}(H)$):** Across `64,000` harvested exact $3$-point relations on $E_{\mathrm{aux}}(\mathbb{F}_p)$ and `32,000` smooth $4$-point principal divisors on $\mathrm{Jac}(H)(\mathbb{F}_p)$ supported on $\pi_H(C(\mathbb{F}_p))$, the empirical $E(\mathbb{F}_p)$ hit rate matches the random baselines (`4/N` for $E_{\mathrm{aux}}$ 3-relations, `8/N` for $\mathrm{Jac}(H)$ 4-divisors) within a `2.5x` Poisson envelope (observed/expected ratio in `[0.4, 2.5]` with total hits consistent with Poisson expectation) (`[pcc:unverified]`).
+  - *Falsification of null / positive lead:* If $E_{\mathrm{aux}}$ or $\mathrm{Jac}(H)$ relations transfer to $E(\mathbb{F}_p)$ at `> 5x` the random baseline (`> 5 sigma` Poisson excess) `[pcc:unverified]`.
+
+- **P4 (Isomorphic Positive Control Calibration):** On all `32/32` target curves, both isomorphic positive controls (`iso_same_x` and `iso_weierstrass_u`) achieve exact `100.0%` relation-coincidence transfer and `> 100 sigma` mutual-information separation from the permutation null at $m = 8$, confirming full detector power whenever cross-quotient algebraic transfer exists (`[pcc:unverified]`).
+  - *Instrument failure threshold:* Any positive-control transfer `< 100.0%` or `Z <= 100 sigma` `[pcc:unverified]`.
+
+- **P5 (Shared-$x$ Filtration Penalty & Pollard $\rho$ Dominance):** Filtering factor base $[1..L]$ to shared-$x$ points $\mathcal{F}_C$ incurs a `~0.50x` per-point size penalty (`[0.45, 0.55]`), a `~0.25x` (`4x` cost) penalty on $m = 2$ pair-sum smoothness, and a `~0.125x` (`8x` cost) penalty on $m = 3$ triple-sum smoothness relative to unfiltered $\mathcal{F}_E$, making $\mathcal{F}_C$-filtered relation collection strictly slower than unfiltered $\mathcal{F}_E$; and all `128/128` matched $W = 16$ cycle-free Pollard $\rho$ instances verify `[x_rec] G_E == Q_E` with `S_rho` tightening into `[1.3, 2.2]` at `16..18b`, strictly dominating both $\mathcal{F}_C$ and $\mathcal{F}_E$ collection (`[pcc:unverified]`).
+
+- **P6 (Zero-Dependency Lean 4 Formalization):** `lean/FiberProductSharedX.lean` builds cleanly under `leanprover/lean4:v4.34.1` in `< 5 s` with `>= 35` theorems, `0 sorry`, `0 axiom`, `0 native_decide`, and standard Lean core axioms only (`[pcc:unverified]`).

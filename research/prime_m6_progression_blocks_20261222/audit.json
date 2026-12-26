@@ -1,0 +1,119 @@
+{
+  "schema": "progression-block-independent-replay/v1",
+  "audited_utc": "2026-12-22T20:29:15.632087+00:00",
+  "selection_sha256": "a4c836b97c3f82fa51d186730fd15f134adb9bd5df2914b54767252cf6245cfc",
+  "curves": [
+    {
+      "p": 12011,
+      "r": 12161,
+      "group_order": 12161,
+      "L": 2,
+      "N": 6,
+      "T": {
+        "blocks": 40,
+        "paired": 56
+      },
+      "S": {
+        "blocks": 196,
+        "paired": 462
+      },
+      "hits": {
+        "blocks": 18,
+        "paired": 39
+      },
+      "control_logs": [
+        11336,
+        4832,
+        2210,
+        7987
+      ],
+      "probes": 1024,
+      "wrong_scalar_rejects": 57,
+      "peak_rss_bytes": 38289408
+    },
+    {
+      "p": 48017,
+      "r": 48163,
+      "group_order": 48163,
+      "L": 3,
+      "N": 9,
+      "T": {
+        "blocks": 70,
+        "paired": 165
+      },
+      "S": {
+        "blocks": 364,
+        "paired": 2934
+      },
+      "hits": {
+        "blocks": 12,
+        "paired": 68
+      },
+      "control_logs": [
+        4568,
+        26935,
+        30618,
+        28487
+      ],
+      "probes": 1024,
+      "wrong_scalar_rejects": 80,
+      "peak_rss_bytes": 40828928
+    },
+    {
+      "p": 192007,
+      "r": 191141,
+      "group_order": 191141,
+      "L": 4,
+      "N": 12,
+      "T": {
+        "blocks": 100,
+        "paired": 364
+      },
+      "S": {
+        "blocks": 532,
+        "paired": 12194
+      },
+      "hits": {
+        "blocks": 2,
+        "paired": 75
+      },
+      "control_logs": [
+        143773,
+        42445,
+        133013,
+        159003
+      ],
+      "probes": 1024,
+      "wrong_scalar_rejects": 77,
+      "peak_rss_bytes": 53559296
+    },
+    {
+      "p": 768013,
+      "r": 769007,
+      "group_order": 769007,
+      "L": 5,
+      "N": 15,
+      "T": {
+        "blocks": 130,
+        "paired": 680
+      },
+      "S": {
+        "blocks": 700,
+        "paired": 38036
+      },
+      "hits": {
+        "blocks": 1,
+        "paired": 45
+      },
+      "control_logs": [
+        490852,
+        498697,
+        179992,
+        23910
+      ],
+      "probes": 1024,
+      "wrong_scalar_rejects": 46,
+      "peak_rss_bytes": 107282432
+    }
+  ]
+}

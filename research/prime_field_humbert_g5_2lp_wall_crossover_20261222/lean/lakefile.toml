@@ -1,0 +1,7 @@
+name = "humbertG5WallCrossover"
+version = "0.1.0"
+defaultTargets = ["HumbertG5WallCrossover"]
+
+# Zero external dependencies (core Lean 4 v4.34.1 only).
+[[lean_lib]]
+name = "HumbertG5WallCrossover"

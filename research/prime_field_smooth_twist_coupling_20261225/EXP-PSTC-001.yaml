@@ -1,0 +1,188 @@
+schema: crypto.experiment/v1
+id: EXP-PSTC-001
+version: 1
+title: Smooth quadratic-twist E^d(F_p) coupling and shared-x-only orthogonality audit on prime-order E(F_p)
+status: draft
+owner: antigravity-wave54a
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - quadratic-twist
+  - smooth-twist
+  - semaev-s3
+  - frobenius-eigenspace
+  - msolve
+  - lean4
+links:
+  protocol: research/prime_field_smooth_twist_coupling_20261225/PROTOCOL.md
+  results: research/prime_field_smooth_twist_coupling_20261225/REPORT.md
+question:
+  summary: >-
+    Test whether a completely broken 101-smooth quadratic twist E^d(F_p) sharing the
+    exact x-only summation polynomials S_m, Lattes doubling map L_2, and division
+    polynomials psi_ell leaks any sub-rho advantage into cold coordinate-only ECDLP
+    on 14..22b prime-order E(F_p), contrasted against an active twist-fault oracle [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        On 32 synthetic prime-order E(F_p) curves (14..22b) with 101-smooth cyclic
+        twists E^d(F_p), do S_3, L_2, and psi_ell hold identically on E and E^d while
+        Frobenius splits E(F_{p^2}) = E(F_p) (+) E^d(F_p) orthogonally with gcd(N, #E^d) = 1 [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does an active x-only twist-fault oracle recover 32/32 keys in < 1 ms while cold
+        S_3 twist evaluation (0/102,400 solutions), mixed E(F_{p^2}) relations (0.000000 bits MI),
+        msolve 0.11.0 F4 S_3 solving (1.00x parity), and W=16 Pollard rho (128/128 solves,
+        |Z| < 2.0) show zero leakage vs twist-secure controls [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Can Frobenius +/-1 eigenspace splitting, mixed-sum exclusion, the S_3 discriminant
+        identity 16*f(x1)*f(x2), linear-relation decoupling, gcd(N, #E^d) = 1, and
+        Hom(E^d, E) = {0} be proved in zero-dep Lean 4 v4.34.1 (>= 35 theorems, 0 sorry) [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        All 32 smooth-twist prime-order curves (14..22b) satisfy lpf(#E^d) <= 101,
+        gcd(N, #E^d) = 1, 100.0% S_3/L_2/psi_ell shared-x invariance (22,400 triples),
+        and 100.0% Frobenius eigenspace splitting (11,200 mixed sums) [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Active twist-fault x-only oracle positive control recovers 32/32 (100.0%) exact
+        secret scalars k via Pohlig-Hellman + BSGS in < 1 ms per curve [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q2]
+      text: >-
+        Cold mixed S_3(x_Q, x_t, u) = 0 has 0 / 102,400 solutions in F_p across all 32
+        curves, with 100.0% QNR discriminant 16*f(x_Q)*f(x_t) [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q2]
+      text: >-
+        6,400/6,400 mixed E(F_{p^2}) relations split independently via pi-symmetrization,
+        exact subgroup MI across 32,768 grid mixed points is 0.000000 bits, and 32,000
+        twist relations induce 0 algebraic E(F_p) relations [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q2]
+      text: >-
+        Across 16 smooth-twist vs 16 twist-secure matched curves (14..22b), msolve 0.11.0
+        F4 S_3 d_F4 and peak_cells achieve 1.00x parity ([0.98, 1.02]) and 128/128
+        verified W=16 Pollard rho solves achieve parity with |Z| < 2.0 [pcc:unverified].
+      confidence: 0.95
+    - id: P6
+      about: [Q3]
+      text: >-
+        Zero-dep Lean 4 v4.34.1 formalization compiles in < 5 s with >= 35 theorems,
+        0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-smooth-twist-coupling-20261225
+paths:
+  root: research/prime_field_smooth_twist_coupling_20261225
+  out: research/prime_field_smooth_twist_coupling_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_smooth_twist_coupling_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_smooth_twist_coupling_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1 and 2 (including msolve 0.11.0 F4 and W=16 Pollard rho) under benchrec
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_smooth_twist_coupling_20261225/native/target/release/prime_smooth_twist
+      - --seeds
+      - research/prime_field_smooth_twist_coupling_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-smooth-twist-coupling/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-smooth-twist-coupling/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        All 32 curves satisfy lpf(#E^d) <= 101, gcd(N, #E^d) = 1, 100% shared-x invariance,
+        and 100% Frobenius eigenspace splitting [pcc:unverified].
+      verdict: >-
+        Smooth-twist corpus and shared-x / Frobenius orthogonality prerequisites verified [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Active twist-fault oracle achieves 32/32 exact recovery (< 1 ms), while cold S_3
+        yields 0/102,400 roots, mixed-point exact MI = 0.000000 bits, msolve d_F4 and
+        peak_cells achieve 1.00x parity, and 128/128 Pollard rho solves show |Z| < 2.0 [pcc:unverified].
+      verdict: >-
+        Scoped negative result: smooth quadratic-twist weakness leaks zero sub-rho
+        advantage into cold coordinate-only ECDLP on prime-order E(F_p) [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 5 s with >= 35 theorems, 0 sorry, standard axioms only [pcc:unverified].
+      verdict: >-
+        Algebraic orthogonality and Hom(E^d, E) = {0} obstructions certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any shared-x invariance failure on E(F_p) or E^d(F_p).
+    - Active twist-fault oracle recovers fewer than 32/32 keys or takes >= 1 ms per curve.
+    - Any msolve 0.11.0 invocation exits nonzero or fails matrix parsing.
+    - Any Pollard rho solve fails [k_rec]G == Q verification.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_smooth_twist_coupling_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_smooth_twist_coupling_20261225/REPORT.md
+    - research/prime_field_smooth_twist_coupling_20261225/REPORT.svg
+    - research/prime_field_smooth_twist_coupling_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-smooth-twist-coupling
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="315" viewBox="0 0 860 315">
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<text x="430" y="20" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="middle">CONSTRUCTION-NORMAL-FORM-BIAS-20261223: 8..28b Local Slope Turnover &amp; Estimator False-Sub-Rho / RMSE Audit (64 -&gt; 19 NFs)</text>
+<rect x="54" y="44" width="366" height="222" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="237.0" y="36" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#1e3a8a" text-anchor="middle">A. Local Log-Log Slope vs Bit-Length (Setup &amp; Turnover Bias)</text>
+<line x1="54" y1="106.9" x2="420" y2="106.9" stroke="#dc2626" stroke-width="1.1" stroke-dasharray="4,2"/>
+<text x="416" y="103.9" font-family="DejaVu Sans, sans-serif" font-size="7.0" fill="#dc2626" text-anchor="end">sub-rho flag gate (0.48)</text>
+<line x1="54" y1="247.5" x2="420" y2="247.5" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="49" y="250.3" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569" text-anchor="end">0.10</text>
+<line x1="54" y1="210.5" x2="420" y2="210.5" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="49" y="213.3" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569" text-anchor="end">0.20</text>
+<line x1="54" y1="173.5" x2="420" y2="173.5" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="49" y="176.3" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569" text-anchor="end">0.30</text>
+<line x1="54" y1="136.5" x2="420" y2="136.5" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="49" y="139.3" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569" text-anchor="end">0.40</text>
+<line x1="54" y1="99.5" x2="420" y2="99.5" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="49" y="102.3" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569" text-anchor="end">0.50</text>
+<line x1="54" y1="62.5" x2="420" y2="62.5" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="49" y="65.3" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569" text-anchor="end">0.60</text>
+<line x1="82.9" y1="44" x2="82.9" y2="266" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="82.9" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569" text-anchor="middle">10b</text>
+<line x1="159.9" y1="44" x2="159.9" y2="266" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="159.9" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569" text-anchor="middle">14b</text>
+<line x1="237.0" y1="44" x2="237.0" y2="266" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="237.0" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569" text-anchor="middle">18b</text>
+<line x1="314.1" y1="44" x2="314.1" y2="266" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="314.1" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569" text-anchor="middle">22b</text>
+<line x1="391.1" y1="44" x2="391.1" y2="266" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="391.1" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569" text-anchor="middle">26b</text>
+<text x="237.0" y="291" font-family="DejaVu Sans, sans-serif" font-size="8.0" fill="#1e293b" text-anchor="middle">Prime Bit-Length Window (8 .. 28 bits)</text>
+<polyline fill="none" stroke="#15803d" stroke-width="1.8" points="63.6,129.0 102.2,110.3 140.7,93.1 179.2,92.2 217.7,101.3 256.3,108.6 294.8,87.4 333.3,111.1 371.8,93.1 410.4,100.4"/>
+<circle cx="63.6" cy="129.0" r="2.2" fill="#15803d"/>
+<circle cx="102.2" cy="110.3" r="2.2" fill="#15803d"/>
+<circle cx="140.7" cy="93.1" r="2.2" fill="#15803d"/>
+<circle cx="179.2" cy="92.2" r="2.2" fill="#15803d"/>
+<circle cx="217.7" cy="101.3" r="2.2" fill="#15803d"/>
+<circle cx="256.3" cy="108.6" r="2.2" fill="#15803d"/>
+<circle cx="294.8" cy="87.4" r="2.2" fill="#15803d"/>
+<circle cx="333.3" cy="111.1" r="2.2" fill="#15803d"/>
+<circle cx="371.8" cy="93.1" r="2.2" fill="#15803d"/>
+<circle cx="410.4" cy="100.4" r="2.2" fill="#15803d"/>
+<rect x="60" y="215.0" width="248" height="10.2" fill="#ffffff" fill-opacity="0.86"/>
+<line x1="62" y1="220.0" x2="75" y2="220.0" stroke="#15803d" stroke-width="1.8"/>
+<text x="79" y="222.5" font-family="DejaVu Sans, sans-serif" font-size="6.9" fill="#0f172a">M1 pure Pollard rho (true 0.500 -&gt; flat ~0.50)</text>
+<polyline fill="none" stroke="#7c3aed" stroke-width="1.8" points="63.6,196.0 102.2,173.3 140.7,146.4 179.2,136.2 217.7,126.8 256.3,113.9 294.8,107.6 333.3,95.3 371.8,95.1 410.4,89.3"/>
+<circle cx="63.6" cy="196.0" r="2.2" fill="#7c3aed"/>
+<circle cx="102.2" cy="173.3" r="2.2" fill="#7c3aed"/>
+<circle cx="140.7" cy="146.4" r="2.2" fill="#7c3aed"/>
+<circle cx="179.2" cy="136.2" r="2.2" fill="#7c3aed"/>
+<circle cx="217.7" cy="126.8" r="2.2" fill="#7c3aed"/>
+<circle cx="256.3" cy="113.9" r="2.2" fill="#7c3aed"/>
+<circle cx="294.8" cy="107.6" r="2.2" fill="#7c3aed"/>
+<circle cx="333.3" cy="95.3" r="2.2" fill="#7c3aed"/>
+<circle cx="371.8" cy="95.1" r="2.2" fill="#7c3aed"/>
+<circle cx="410.4" cy="89.3" r="2.2" fill="#7c3aed"/>
+<rect x="60" y="225.8" width="248" height="10.2" fill="#ffffff" fill-opacity="0.86"/>
+<line x1="62" y1="230.8" x2="75" y2="230.8" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="79" y="233.3" font-family="DejaVu Sans, sans-serif" font-size="6.9" fill="#0f172a">M4 m=5 (3+2) MITM (true 0.600: 0.415 @ 12-20b -&gt; &gt;0.52)</text>
+<polyline fill="none" stroke="#b91c1c" stroke-width="1.8" points="63.6,220.2 102.2,226.7 140.7,225.9 179.2,219.3 217.7,208.6 256.3,194.4 294.8,161.7 333.3,155.5 371.8,125.0 410.4,118.5"/>
+<circle cx="63.6" cy="220.2" r="2.2" fill="#b91c1c"/>
+<circle cx="102.2" cy="226.7" r="2.2" fill="#b91c1c"/>
+<circle cx="140.7" cy="225.9" r="2.2" fill="#b91c1c"/>
+<circle cx="179.2" cy="219.3" r="2.2" fill="#b91c1c"/>
+<circle cx="217.7" cy="208.6" r="2.2" fill="#b91c1c"/>
+<circle cx="256.3" cy="194.4" r="2.2" fill="#b91c1c"/>
+<circle cx="294.8" cy="161.7" r="2.2" fill="#b91c1c"/>
+<circle cx="333.3" cy="155.5" r="2.2" fill="#b91c1c"/>
+<circle cx="371.8" cy="125.0" r="2.2" fill="#b91c1c"/>
+<circle cx="410.4" cy="118.5" r="2.2" fill="#b91c1c"/>
+<rect x="60" y="236.6" width="248" height="10.2" fill="#ffffff" fill-opacity="0.86"/>
+<line x1="62" y1="241.6" x2="75" y2="241.6" stroke="#b91c1c" stroke-width="1.8"/>
+<text x="79" y="244.1" font-family="DejaVu Sans, sans-serif" font-size="6.9" fill="#0f172a">M2 cold W=16,R=32 rho (true 0.500: 0.194 @ 12-20b)</text>
+<polyline fill="none" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="4,2" points="63.6,199.4 102.2,184.9 140.7,168.5 179.2,147.4 217.7,149.9 256.3,149.8 294.8,134.5 333.3,138.3 371.8,140.2 410.4,140.5"/>
+<circle cx="63.6" cy="199.4" r="2.2" fill="#0284c7"/>
+<circle cx="102.2" cy="184.9" r="2.2" fill="#0284c7"/>
+<circle cx="140.7" cy="168.5" r="2.2" fill="#0284c7"/>
+<circle cx="179.2" cy="147.4" r="2.2" fill="#0284c7"/>
+<circle cx="217.7" cy="149.9" r="2.2" fill="#0284c7"/>
+<circle cx="256.3" cy="149.8" r="2.2" fill="#0284c7"/>
+<circle cx="294.8" cy="134.5" r="2.2" fill="#0284c7"/>
+<circle cx="333.3" cy="138.3" r="2.2" fill="#0284c7"/>
+<circle cx="371.8" cy="140.2" r="2.2" fill="#0284c7"/>
+<circle cx="410.4" cy="140.5" r="2.2" fill="#0284c7"/>
+<rect x="60" y="247.4" width="248" height="10.2" fill="#ffffff" fill-opacity="0.86"/>
+<line x1="62" y1="252.4" x2="75" y2="252.4" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="4,2"/>
+<text x="79" y="254.9" font-family="DejaVu Sans, sans-serif" font-size="6.9" fill="#0f172a">M6 planted sub-rho GTTD (true 0.400 -&gt; 100% cert)</text>
+<rect x="472" y="44" width="364" height="222" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="654.0" y="36" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#1e3a8a" text-anchor="middle">B. Estimator False-Sub-Rho Rate (%) &amp; Pooled RMSE (x100)</text>
+<line x1="472" y1="266.0" x2="836" y2="266.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="467" y="268.8" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569" text-anchor="end">0%</text>
+<line x1="472" y1="215.0" x2="836" y2="215.0" stroke="#dc2626" stroke-width="0.8" stroke-dasharray="3,2"/>
+<text x="467" y="217.8" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569" text-anchor="end">25%</text>
+<line x1="472" y1="164.0" x2="836" y2="164.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="467" y="166.8" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569" text-anchor="end">50%</text>
+<line x1="472" y1="113.0" x2="836" y2="113.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="467" y="115.8" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569" text-anchor="end">75%</text>
+<line x1="472" y1="62.0" x2="836" y2="62.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="467" y="64.8" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569" text-anchor="end">100%</text>
+<rect x="495.5" y="164.0" width="19" height="102.0" fill="#dc2626"/>
+<rect x="519.5" y="175.5" width="19" height="90.5" fill="#3b82f6"/>
+<text x="505.0" y="161.0" font-family="DejaVu Sans, sans-serif" font-size="6.8" font-weight="bold" fill="#dc2626" text-anchor="middle">50.0%</text>
+<text x="529.0" y="172.5" font-family="DejaVu Sans, sans-serif" font-size="6.6" fill="#1d4ed8" text-anchor="middle">0.111</text>
+<text x="517.5" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.0" fill="#1e293b" text-anchor="middle">Single-Cell (20b)</text>
+<rect x="586.5" y="113.0" width="19" height="153.0" fill="#dc2626"/>
+<rect x="610.5" y="134.2" width="19" height="131.8" fill="#3b82f6"/>
+<text x="596.0" y="110.0" font-family="DejaVu Sans, sans-serif" font-size="6.8" font-weight="bold" fill="#dc2626" text-anchor="middle">75.0%</text>
+<text x="620.0" y="131.2" font-family="DejaVu Sans, sans-serif" font-size="6.6" fill="#1d4ed8" text-anchor="middle">0.161</text>
+<text x="608.5" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.0" fill="#1e293b" text-anchor="middle">Narrow-OLS (12-20b)</text>
+<rect x="677.5" y="203.8" width="19" height="62.2" fill="#dc2626"/>
+<rect x="701.5" y="207.4" width="19" height="58.6" fill="#3b82f6"/>
+<text x="687.0" y="200.8" font-family="DejaVu Sans, sans-serif" font-size="6.8" font-weight="bold" fill="#dc2626" text-anchor="middle">30.5%</text>
+<text x="711.0" y="204.4" font-family="DejaVu Sans, sans-serif" font-size="6.6" fill="#1d4ed8" text-anchor="middle">0.072</text>
+<text x="699.5" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.0" fill="#1e293b" text-anchor="middle">Top-Diff (24-28b)</text>
+<rect x="768.5" y="266.0" width="19" height="1.5" fill="#16a34a"/>
+<rect x="792.5" y="229.5" width="19" height="36.5" fill="#3b82f6"/>
+<text x="778.0" y="263.0" font-family="DejaVu Sans, sans-serif" font-size="6.8" font-weight="bold" fill="#16a34a" text-anchor="middle">0.0%</text>
+<text x="802.0" y="226.5" font-family="DejaVu Sans, sans-serif" font-size="6.6" fill="#1d4ed8" text-anchor="middle">0.045</text>
+<text x="790.5" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.0" fill="#1e293b" text-anchor="middle">AICc-Debiased</text>
+<rect x="480" y="50" width="346" height="28" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.7"/>
+<rect x="486" y="55" width="9" height="7" fill="#dc2626"/>
+<text x="498" y="61.5" font-family="DejaVu Sans, sans-serif" font-size="6.9" fill="#0f172a">False Sub-Rho % (additive alpha&gt;=0.50; 25% gate)</text>
+<rect x="682" y="55" width="9" height="7" fill="#3b82f6"/>
+<text x="694" y="61.5" font-family="DejaVu Sans, sans-serif" font-size="6.9" fill="#0f172a">Pooled RMSE (bar=400x)</text>
+<text x="486" y="73.5" font-family="DejaVu Sans, sans-serif" font-size="7.0" font-weight="bold" fill="#15803d">Part A NF(sys): 64 proposals -&gt; 19 canonical classes (3.37x, 0/1,408 mismatches) | M6 0.40 TP: 32/32 (100%)</text>
+</svg>

@@ -1,0 +1,5 @@
+name = "SharedCoeffL6O"
+defaultTargets = ["SharedCoeffL6O"]
+
+[[lean_lib]]
+name = "SharedCoeffL6O"

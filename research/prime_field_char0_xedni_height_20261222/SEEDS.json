@@ -1,0 +1,14 @@
+{
+  "experiment_id": "CHAR0-XEDNI-HEIGHT-20261222",
+  "primes": [1009, 4099, 16411, 65537],
+  "instances_per_prime_per_stratum": 20,
+  "small_coeff_bound": 20,
+  "small_x_num_bound": 40,
+  "small_x_den_bound": 3,
+  "target_factor_base_size": 10,
+  "seed_small_coeff": 2026122201,
+  "seed_random_lll": 2026122202,
+  "seed_generic_null_a": 2026122203,
+  "seed_generic_null_b": 2026122204,
+  "seed_planted_control": 2026122205
+}

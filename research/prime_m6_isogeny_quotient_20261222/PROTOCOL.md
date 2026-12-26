@@ -1,0 +1,19 @@
+# Frozen protocol: rational 2-isogeny image bucket
+
+Frozen 2026-12-22T02:03:25Z, before harness outcomes. This is a component gate for the explicit six-summand oracle of [workspace PR #354](https://github.com/isogeny-labs/workspace/pull/354). No solver or end-to-end attack claim is authorized by this protocol. [pcc:unverified]
+
+## Mechanism and primary decision
+
+On ordinary `E: y²=x³+a x²+b x` with rational two-torsion `T=(0,0)` and `#E=2r`, apply the rational degree-two isogeny with kernel `{O,T}` to factor-base triples. Candidate hypothesis: duplicated image triples permit a smaller exact 3+3 lookup table without sacrificing useful full-point six-label relations. The full-point sum, six-distinct label mask, canonical seed-count coefficient vector, and torsion bit remain authoritative. Image equality alone is a candidate only. [pcc:unverified]
+
+The primary endpoint is `C_trial*N_rel/p_rel` in counted Fp arithmetic, with `N_rel` the number of native seed-log columns plus the target column. Report image and direct costs on identical sources, bases of the same raw label count, and exact natural subgroup support. The cube-root advancement gate requires an explicit cold bound including setup, failed candidates, root recovery, linear algebra, descent, verification and peak memory, and a relation-stage trend below `r^(1/2)`. With only three toy rungs, do not fit an exponent or claim performance scaling. A scoped negative can follow from exact algebra and the measured failure term. [pcc:unverified]
+
+## Fixed panel and comparison
+
+`PANEL.json` fixes three public cofactor-two ordinary curves whose field primes and subgroup primes were looked up in FactorDB before use. For each curve, scan `x` from 1 upward, take canonical nonzero `y=min(y,p-y)`, form `B=[2](x,y)`, and retain the first distinct nonzero subgroup points. The paired base of `N=10,12,14` labels uses the first `m=N/2` seed points and their `+T` partners. The flat same-N control uses the first N distinct subgroup points from the same stream. Both use one full uniform subgroup source law `R in <G>`; no planted source is scored as performance. Field arithmetic and inversion exponentiation are counted once. [pcc:unverified]
+
+Enumerate all six-distinct label subsets to measure exact full-point support, image candidate support, image false candidates, raw multiplicity, and canonical seed-count rows. Build deduplicated direct and isogeny-image three-sum tables with all disjointness masks, then query the entire subgroup for each arm. Count construction Fp M/S/A/I, square roots/Legendre/base rejects, point additions, image evaluations, lookup probes and mask checks, and retained point/mask/coefficient words. Include the cost of lifting every image match to a full-point check. Cross-check a deterministic sample of image mapping, support and wrong-parity candidate cases with a separate affine-law verifier. [pcc:unverified]
+
+Algebraic prediction: `phi(P)=phi(Q)` iff `P-Q in {O,T}`. For a source in the r subgroup, image support can exceed exact full-point support by at most a factor two. Restricted to the r subgroup, phi is injective. Thus an explicit triple image table can save at most a factor two point keys and cannot change the `Theta(N^3)` generic triple-generation exponent; for `N=Theta(r^(1/6))` its cold setup floor is `Omega(r^(1/2))`. This is **only** for this fixed-degree quotient and explicit materialized architecture; it does not rule out unbounded-degree isogenies or an implicit index. Check torsion branches, infinity, repeated abscissae, wrong signs and overlapping masks. [pcc:unverified]
+
+No confidence interval, equivalence or attack-to-rho ratio is licensed. A later positive solver would need fresh family-disjoint arbitrary coordinate-only targets, cold matched automorphism-aware rho, direct quotient-Horner and best existing IC controls, independent log verification, and frozen resampling plan. [pcc:unverified]

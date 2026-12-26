@@ -1,0 +1,116 @@
+{
+  "branch": "research/prime-conormal-wnu-torsor-descent-20261223",
+  "closed_utc": "2026-12-25T13:50:54+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_conormal_wnu_torsor_descent_20261223/native/target/release/conormal_wnu_torsor",
+        "--out",
+        "research/prime_field_conormal_wnu_torsor_descent_20261223/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T13:46:09+00:00",
+      "wall_s": 32.133
+    }
+  ],
+  "commit": "a387d176d70efb879188987b8b59185eebd70d48",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T13:46:08+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1346Z-conormal-wnu-torsor-descent",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 57600,
+      "name": "idea159_generic_etale_unit_rate",
+      "note": "57,600/57,600 generic etale unit stalk for J_Fit and J_Semaev across 48 ordinary curves, m in {3,4,5}",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 96,
+      "name": "idea158_nondeg_kummer_wnu_survivors",
+      "note": "0/96 non-degenerate induced Kummer WNU survivors vs 96/96 planted semilattice WNU controls",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 1240,
+      "name": "idea010_verified_cold_solves",
+      "note": "1,240/1,240 verified cold [x]P==Q solves across 12b..20b, 0 false certs, 1,000/1,000 corrupted rejected",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1240.0
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 40,
+      "name": "idea010_20b_canonical_over_rho_ops30",
+      "note": "Pooled 20b canonical_deck_orbit_ic median ops30 (44.57M) / W=16 cyclefree_pollard_rho (98.9k); d=7 reaches 2162.29x",
+      "reference": 1.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 450.5805
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "suite_wall_s",
+      "note": "Full 3-panel release binary runtime on wrx90 (peak RSS 117,812 KiB)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 32.129
+    }
+  ],
+  "problem": "ecdlp:conormal-wnu-torsor-descent-20261223",
+  "raw": [
+    {
+      "bytes": 27681,
+      "path": "research/prime_field_conormal_wnu_torsor_descent_20261223/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/16/1647c4b8b0c165e5e560aea96c698c9608387feba6e3292c2e2bd8a91caa31ce",
+      "sha256": "1647c4b8b0c165e5e560aea96c698c9608387feba6e3292c2e2bd8a91caa31ce",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_conormal_wnu_torsor_descent_20261223/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_conormal_wnu_torsor_descent_20261223/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "conormal-wnu-torsor-descent",
+  "status": "measured",
+  "summary": "TRIPLE-OBSTRUCTION-CONFIRMED-GENERIC-STALK-KUMMER-WNU-TORSOR-BRANCH: IDEA-159 57,600/57,600 generic unit stalk (0 generic Rees atoms), IDEA-158 0/96 nondeg Kummer WNU vs 96/96 planted control and 3,158,496/3,158,496 proper branch deletion failures, IDEA-010 1,240/1,240 verified cold solves with 20b W=16 Pollard rho beating ablated 13.21x, exhaustive 109.79x, pooled canonical 450.58x, d=7 canonical 2,162.29x; 35 Lean 4 theorems (0 sorry).",
+  "validation": null
+}

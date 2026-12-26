@@ -1,0 +1,37 @@
+{
+  "study_id": "COPPERSMITH-SEMAEV-AP-20261222",
+  "lead_id": "LEAD-ICP-coppersmith-smallroot-semaev",
+  "prime_bits": [16, 18, 20],
+  "primes": {
+    "16": 65521,
+    "18": 262139,
+    "20": 1048573
+  },
+  "curves": {
+    "16": { "p": 65521, "a": 1, "b": 35, "order": 65761 },
+    "18": { "p": 262139, "a": 2, "b": 4, "order": 262351 },
+    "20": { "p": 1048573, "a": 1, "b": 14, "order": 1048193 }
+  },
+  "streams": {
+    "A": { "seed": 2026122201, "description": "Primary blind stream" },
+    "A_prime": { "seed": 2026122299, "description": "Independent replication stream" }
+  },
+  "planted_control": {
+    "beta": 0.25,
+    "trials_per_bit": 64
+  },
+  "beta_sweep": {
+    "betas": [0.25, 0.35, 0.40, 0.45, 0.50],
+    "configs": [
+      { "m": 1, "t_shift": 1 },
+      { "m": 2, "t_shift": 1 }
+    ],
+    "trials_per_cell": 48
+  },
+  "ecdlp_bench": {
+    "solves_per_stream": 16,
+    "ap_beta": 0.35,
+    "hg_m": 2,
+    "hg_t_shift": 1
+  }
+}

@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="320" viewBox="0 0 920 320">
+<rect width="920" height="320" fill="#ffffff"/>
+<style>text{font-family:Helvetica,sans-serif;fill:#0f172a}.t{font-size:11.5px;font-weight:bold}.s{font-size:8.5px;fill:#475569}.a{font-size:8px;fill:#334155}.v{font-size:7.5px;font-weight:bold}</style>
+<text x="460" y="18" text-anchor="middle" class="t">LEAD-ICP-icperf-writability-boundary: Chained S3 vs Unchained S_{m+1} &amp; Memory-Charged Crossovers</text>
+<rect x="36" y="40" width="278" height="224" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="175.0" y="34" text-anchor="middle" class="t">A. Unchained Write-Only Deficit (bits)</text>
+<line x1="66" y1="228.9" x2="306" y2="228.9" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="231.9" text-anchor="end" class="a">-50</text>
+<line x1="66" y1="196.0" x2="306" y2="196.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="199.0" text-anchor="end" class="a">-25</text>
+<line x1="66" y1="163.1" x2="306" y2="163.1" stroke="#dc2626" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="62" y="166.1" text-anchor="end" class="a">+0</text>
+<line x1="66" y1="130.3" x2="306" y2="130.3" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="133.3" text-anchor="end" class="a">+25</text>
+<line x1="66" y1="97.4" x2="306" y2="97.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="100.4" text-anchor="end" class="a">+50</text>
+<line x1="66" y1="64.6" x2="306" y2="64.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="67.6" text-anchor="end" class="a">+75</text>
+<text x="76.0" y="256" text-anchor="middle" class="a">113</text>
+<text x="107.7" y="256" text-anchor="middle" class="a">127</text>
+<text x="139.4" y="256" text-anchor="middle" class="a">131</text>
+<text x="171.1" y="256" text-anchor="middle" class="a">163</text>
+<text x="202.9" y="256" text-anchor="middle" class="a">233</text>
+<text x="234.6" y="256" text-anchor="middle" class="a">283</text>
+<text x="266.3" y="256" text-anchor="middle" class="a">409</text>
+<text x="298.0" y="256" text-anchor="middle" class="a">571</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2" points="76.0,131.4 107.7,131.0 139.4,109.5 171.1,113.9 202.9,154.9 234.6,138.4 266.3,169.6 298.0,228.4"/>
+<circle cx="76.0" cy="131.4" r="2.7" fill="#2563eb"/>
+<circle cx="107.7" cy="131.0" r="2.7" fill="#2563eb"/>
+<circle cx="139.4" cy="109.5" r="2.7" fill="#2563eb"/>
+<circle cx="171.1" cy="113.9" r="2.7" fill="#2563eb"/>
+<circle cx="202.9" cy="154.9" r="2.7" fill="#2563eb"/>
+<circle cx="234.6" cy="138.4" r="2.7" fill="#2563eb"/>
+<circle cx="266.3" cy="169.6" r="2.7" fill="#2563eb"/>
+<circle cx="298.0" cy="228.4" r="2.7" fill="#2563eb"/>
+<polyline fill="none" stroke="#d97706" stroke-width="2" points="76.0,97.3 107.7,121.9 139.4,92.7 171.1,88.9 202.9,98.6 234.6,109.8 266.3,143.1 298.0,228.4"/>
+<circle cx="76.0" cy="97.3" r="2.7" fill="#d97706"/>
+<circle cx="107.7" cy="121.9" r="2.7" fill="#d97706"/>
+<circle cx="139.4" cy="92.7" r="2.7" fill="#d97706"/>
+<circle cx="171.1" cy="88.9" r="2.7" fill="#d97706"/>
+<circle cx="202.9" cy="98.6" r="2.7" fill="#d97706"/>
+<circle cx="234.6" cy="109.8" r="2.7" fill="#d97706"/>
+<circle cx="266.3" cy="143.1" r="2.7" fill="#d97706"/>
+<circle cx="298.0" cy="228.4" r="2.7" fill="#d97706"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2" points="76.0,90.7 107.7,102.9 139.4,84.6 171.1,74.1 202.9,68.5 234.6,74.5 266.3,106.1 298.0,156.2"/>
+<circle cx="76.0" cy="90.7" r="2.7" fill="#dc2626"/>
+<circle cx="107.7" cy="102.9" r="2.7" fill="#dc2626"/>
+<circle cx="139.4" cy="84.6" r="2.7" fill="#dc2626"/>
+<circle cx="171.1" cy="74.1" r="2.7" fill="#dc2626"/>
+<circle cx="202.9" cy="68.5" r="2.7" fill="#dc2626"/>
+<circle cx="234.6" cy="74.5" r="2.7" fill="#dc2626"/>
+<circle cx="266.3" cy="106.1" r="2.7" fill="#dc2626"/>
+<circle cx="298.0" cy="156.2" r="2.7" fill="#dc2626"/>
+<rect x="70" y="46" width="8" height="3" fill="#2563eb"/>
+<text x="81" y="50" class="a">M0 n*=383</text>
+<rect x="152" y="46" width="8" height="3" fill="#d97706"/>
+<text x="163" y="50" class="a">M1 n*=479</text>
+<rect x="234" y="46" width="8" height="3" fill="#dc2626"/>
+<text x="245" y="50" class="a">M2 n*=593</text>
+<rect x="334" y="40" width="278" height="224" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="473.0" y="34" text-anchor="middle" class="t">B. Chained S3 (m=5, M0): Write vs Solve</text>
+<line x1="368" y1="229.0" x2="604" y2="229.0" stroke="#dc2626" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="364" y="232.0" text-anchor="end" class="a">0</text>
+<line x1="368" y1="190.0" x2="604" y2="190.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="364" y="193.0" text-anchor="end" class="a">600</text>
+<line x1="368" y1="151.0" x2="604" y2="151.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="364" y="154.0" text-anchor="end" class="a">1200</text>
+<line x1="368" y1="112.0" x2="604" y2="112.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="364" y="115.0" text-anchor="end" class="a">1800</text>
+<line x1="368" y1="73.0" x2="604" y2="73.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="364" y="76.0" text-anchor="end" class="a">2400</text>
+<rect x="372.0" y="229.0" width="10.0" height="0.9" fill="#0d9488"/>
+<rect x="383.0" y="205.0" width="10.0" height="24.0" fill="#f59e0b"/>
+<rect x="394.0" y="188.5" width="10.0" height="40.5" fill="#dc2626"/>
+<text x="388.0" y="256" text-anchor="middle" class="a">131</text>
+<rect x="410.0" y="229.0" width="10.0" height="1.5" fill="#0d9488"/>
+<rect x="421.0" y="201.5" width="10.0" height="27.5" fill="#f59e0b"/>
+<rect x="432.0" y="179.4" width="10.0" height="49.6" fill="#dc2626"/>
+<text x="426.0" y="256" text-anchor="middle" class="a">163</text>
+<rect x="448.0" y="229.0" width="10.0" height="2.7" fill="#0d9488"/>
+<rect x="459.0" y="194.4" width="10.0" height="34.6" fill="#f59e0b"/>
+<rect x="470.0" y="159.2" width="10.0" height="69.8" fill="#dc2626"/>
+<text x="464.0" y="256" text-anchor="middle" class="a">233</text>
+<rect x="486.0" y="229.0" width="10.0" height="3.6" fill="#0d9488"/>
+<rect x="497.0" y="190.0" width="10.0" height="39.0" fill="#f59e0b"/>
+<rect x="508.0" y="145.0" width="10.0" height="84.0" fill="#dc2626"/>
+<text x="502.0" y="256" text-anchor="middle" class="a">283</text>
+<rect x="524.0" y="229.0" width="10.0" height="5.9" fill="#0d9488"/>
+<rect x="535.0" y="180.5" width="10.0" height="48.5" fill="#f59e0b"/>
+<rect x="546.0" y="109.4" width="10.0" height="119.6" fill="#dc2626"/>
+<text x="540.0" y="256" text-anchor="middle" class="a">409</text>
+<rect x="562.0" y="229.0" width="10.0" height="9.5" fill="#0d9488"/>
+<rect x="573.0" y="170.8" width="10.0" height="58.2" fill="#f59e0b"/>
+<rect x="584.0" y="64.4" width="10.0" height="164.6" fill="#dc2626"/>
+<text x="578.0" y="256" text-anchor="middle" class="a">571</text>
+<rect x="372" y="45" width="8" height="6" fill="#0d9488"/>
+<text x="383" y="50" class="a">Write<0</text>
+<rect x="450" y="45" width="8" height="6" fill="#f59e0b"/>
+<text x="461" y="50" class="a">XL-min</text>
+<rect x="528" y="45" width="8" height="6" fill="#dc2626"/>
+<text x="539" y="50" class="a">D_reg BW</text>
+<rect x="632" y="40" width="260" height="224" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="762.0" y="34" text-anchor="middle" class="t">C. Panel 1 Live ANF (m=6, 0/144 disc)</text>
+<line x1="664" y1="242.0" x2="884" y2="242.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="660" y="245.0" text-anchor="end" class="a">0k</text>
+<line x1="664" y1="196.0" x2="884" y2="196.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="660" y="199.0" text-anchor="end" class="a">15k</text>
+<line x1="664" y1="150.0" x2="884" y2="150.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="660" y="153.0" text-anchor="end" class="a">30k</text>
+<line x1="664" y1="104.0" x2="884" y2="104.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="660" y="107.0" text-anchor="end" class="a">45k</text>
+<line x1="664" y1="58.0" x2="884" y2="58.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="660" y="61.0" text-anchor="end" class="a">60k</text>
+<text x="674.0" y="256" text-anchor="middle" class="a">n=13</text>
+<text x="714.4" y="256" text-anchor="middle" class="a">n=17</text>
+<text x="754.8" y="256" text-anchor="middle" class="a">n=23</text>
+<text x="795.2" y="256" text-anchor="middle" class="a">n=29</text>
+<text x="835.6" y="256" text-anchor="middle" class="a">n=37</text>
+<text x="876.0" y="256" text-anchor="middle" class="a">n=43</text>
+<polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="674.0,234.3 714.4,229.4 754.8,213.9 795.2,189.2 835.6,128.2 876.0,70.6"/>
+<polyline fill="none" stroke="#0d9488" stroke-width="2" points="674.0,235.5 714.4,231.7 754.8,219.4 795.2,200.1 835.6,152.6 876.0,108.3"/>
+<circle cx="674.0" cy="234.3" r="2.8" fill="#1d4ed8"/>
+<circle cx="674.0" cy="235.5" r="2.8" fill="#0d9488"/>
+<circle cx="714.4" cy="229.4" r="2.8" fill="#1d4ed8"/>
+<circle cx="714.4" cy="231.7" r="2.8" fill="#0d9488"/>
+<circle cx="754.8" cy="213.9" r="2.8" fill="#1d4ed8"/>
+<circle cx="754.8" cy="219.4" r="2.8" fill="#0d9488"/>
+<circle cx="795.2" cy="189.2" r="2.8" fill="#1d4ed8"/>
+<circle cx="795.2" cy="200.1" r="2.8" fill="#0d9488"/>
+<circle cx="835.6" cy="128.2" r="2.8" fill="#1d4ed8"/>
+<circle cx="835.6" cy="152.6" r="2.8" fill="#0d9488"/>
+<circle cx="876.0" cy="70.6" r="2.8" fill="#1d4ed8"/>
+<circle cx="876.0" cy="108.3" r="2.8" fill="#0d9488"/>
+<rect x="670" y="46" width="8" height="3" fill="#1d4ed8"/>
+<text x="681" y="50" class="a">Linear chain</text>
+<rect x="770" y="46" width="8" height="3" fill="#0d9488"/>
+<text x="781" y="50" class="a">Balanced tree</text>
+<text x="460" y="286" text-anchor="middle" class="s">Frobenius squaring on F_2 Boolean ANF: 0/164 deg drop (vs 2.000x on #3482 F_16[e1,e2] control). Chained S3 solve crossover: n* = infinity under M0/M1/M2. transfers_to_prime_field_fp: false [pcc:unverified].</text>
+<text x="460" y="302" text-anchor="middle" class="s">EV-ICPERF-784b25 replication err &lt; 1e-13 bits. Lean 4 (v4.34.1): 36 theorems, 0 sorry. Zero-dep Rust wall: 35.6s, peak RSS: 4.37 MiB [pcc:unverified].</text>
+</svg>

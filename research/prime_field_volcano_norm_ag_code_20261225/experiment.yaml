@@ -1,0 +1,144 @@
+schema: crypto.experiment/v1
+id: EXP-VOLCANO-AG-001
+version: 1
+title: "Prime-field E(F_p) volcano O-ideal norm decomposition and elliptic AG Goppa code syndrome decoding [pcc:unverified]"
+status: draft
+owner: wave-46b-research
+created: "2026-12-25"
+tags:
+  - prime-field
+  - isogeny-volcano
+  - ag-code
+  - ecdlp
+links:
+  protocol: research/prime_field_volcano_norm_ag_code_20261225/PROTOCOL.md
+  results: research/prime_field_volcano_norm_ag_code_20261225/REPORT.md
+question:
+  summary: "Test whether small-|D| isogeny-volcano O-ideal norm decomposition or elliptic AG Goppa code C_L(D, mO) syndrome decoding breaks the O(sqrt(N)) Pollard-rho barrier on prime-order E(F_p) curves [pcc:unverified]."
+  questions:
+    - id: Q1
+      text: "Do small-|D| CM crater/floor volcano O-ideal 2D/higher-rank lattice lifts or norm-<=B balls compress prime-order E(F_p) discrete-log relations below O(sqrt(N)) [pcc:unverified]?"
+    - id: Q2
+      text: "Does polynomial-time elliptic AG syndrome / error-locator decoding on C_L(D, mO) recover weight-t ECDLP point decompositions faster than Pollard rho [pcc:unverified]?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "Exact 2D O-ideal lattice reduction yields min Q_D(v) = N on maximal ideals and OLS log-log slope of ||v_1||_2 and Babai CVP norm in [0.45, 0.55] across 14..22b [pcc:unverified]."
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: "Higher-rank r in {3, 4} commuting-endomorphism lifts collapse 100% to rank <= 2 with exactly r - 2 N-independent kernel vectors and non-kernel slope in [0.45, 0.55] [pcc:unverified]."
+      confidence: 0.99
+    - id: P3
+      about: [Q1]
+      text: "Explicit Velu 3-isogeny volcano floors preserve prime order N and O*-orbit rho yields only constant sqrt(|O*|) speedup with ops30 slope in [0.45, 0.55] [pcc:unverified]."
+      confidence: 0.99
+    - id: P5
+      about: [Q2]
+      text: "Exact F_p elliptic AG syndrome decoder recovers 100% of planted t <= floor((m-2)/2) syndromes across 12..20b and m in {4, 6, 8, 12} [pcc:unverified]."
+      confidence: 0.99
+    - id: P6
+      about: [Q2]
+      text: "Real ECDLP targets Q not in D have 0% AG syndrome recovery and 0% weight-(t <= m-2) solution survival due to dual distance d_perp >= m [pcc:unverified]."
+      confidence: 0.99
+    - id: P7
+      about: [Q2]
+      text: "Threshold t = m - 1 matches group relations 100% with zero locator equations; over-threshold t = m interpolation hits group law only at chance rate O(1/N) [pcc:unverified]."
+      confidence: 0.99
+    - id: P8
+      about: [Q2]
+      text: "End-to-end AG-rank relation discovery exhibits ops30 slope >= 0.50 and ratio > 1.0x vs matched cycle-free Pollard rho across 14..20b [pcc:unverified]."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-volcano-norm-ag-code-20261225
+  frozen:
+    - path: research/prime_field_volcano_norm_ag_code_20261225/PROTOCOL.md
+      sha256: 0a8a9e179b221bb230fdfd55235a15bb6b01145b8c1845f28742baf6ae305690
+    - path: research/prime_field_volcano_norm_ag_code_20261225/PREDICTIONS.md
+      sha256: 0f0293e469de1ca2cc4636496ef64d31ade6ec8f6c2de03771c9988a4a429c24
+    - path: research/prime_field_volcano_norm_ag_code_20261225/SEEDS.json
+      sha256: a71412e53f8dff184a4e66c9f93d7bf77a0764819d914e2f6f6fdadabe6dc61d
+paths:
+  root: research/prime_field_volcano_norm_ag_code_20261225
+  out: research/prime_field_volcano_norm_ag_code_20261225/data
+steps:
+  - id: build-rust
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - build
+      - --release
+      - --manifest-path
+      - research/prime_field_volcano_norm_ag_code_20261225/native/Cargo.toml
+    timeout_s: 120
+    write_scope:
+      - research/prime_field_volcano_norm_ag_code_20261225/native/target
+  - id: run-experiment
+    scope: once
+    runs_on: controller
+    needs: [build-rust]
+    evidence: true
+    argv:
+      - research/prime_field_volcano_norm_ag_code_20261225/native/target/release/volcano_ag_study
+      - --seeds
+      - research/prime_field_volcano_norm_ag_code_20261225/SEEDS.json
+      - --out
+      - research/prime_field_volcano_norm_ag_code_20261225/data/results.json
+    timeout_s: 45
+    outputs:
+      - research/prime_field_volcano_norm_ag_code_20261225/data/results.json
+  - id: build-lean
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_volcano_norm_ag_code_20261225/lean
+    timeout_s: 120
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-cpu
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.1
+  max_attempts_per_step: 2
+outcome:
+  decision_rules:
+    - id: R-ARM-A-OBSTRUCTION
+      about: [Q1]
+      when: "All Arm A slopes in [0.45, 0.55], 100% r-tuple rank collapse to rank <= 2, and O*-orbit speedup bounded by sqrt(|O*|) [pcc:unverified]"
+      verdict: "obstruction_confirmed_no_sub_rho_route"
+    - id: R-ARM-B-OBSTRUCTION
+      about: [Q2]
+      when: "100% planted AG recovery, 0% real-target recovery at t <= m-2, exact Abel-Jacobi at t = m-1 with 0 locator equations, O(1/N) hit rate at t = m, and AG ops30 ratio > 1.0x vs Pollard rho [pcc:unverified]"
+      verdict: "obstruction_confirmed_no_sub_rho_route"
+  invalidation:
+    - "Positive control AG syndrome recovery below 100% on planted t <= floor((m-2)/2) syndromes [pcc:unverified]."
+    - "Replay mismatch on any non-timing JSON field across independent invocations [pcc:unverified]."
+  censoring:
+    - "Any bounded-loop cap hit is recorded explicitly as censored and retained in results.json [pcc:unverified]."
+reporting:
+  results_file: research/prime_field_volcano_norm_ag_code_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_volcano_norm_ag_code_20261225/REPORT.md
+    - research/prime_field_volcano_norm_ag_code_20261225/REPORT.svg
+    - research/prime_field_volcano_norm_ag_code_20261225/REPORT.pdf
+    - research/prime_field_volcano_norm_ag_code_20261225/data/results.json
+  visuals: true
+agent:
+  executor_model: wave-46b-agent
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never

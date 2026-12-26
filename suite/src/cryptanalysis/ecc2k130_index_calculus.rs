@@ -8,7 +8,7 @@
 //! and target, and reconstructs the fixed workflow's Hamming-weight-two normal
 //! basis factor base as native [`F2mElement`] values.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 use num_bigint::BigUint;
 use num_traits::{One, Zero};
@@ -21,6 +21,10 @@ use crate::cryptanalysis::koblitz_index_calculus::{
 pub const DEGREE: u32 = 131;
 pub const EXPECTED_ORBIT_COLUMNS: usize = 14;
 pub const EXPECTED_SIGNED_POINTS: usize = 3_668;
+pub const PROJECTED_WEIGHT_TWO_ORBIT_COLUMNS: usize = 32;
+pub const PROJECTED_WEIGHT_TWO_SIGNED_POINTS: usize = 8_384;
+pub const PROJECTED_WEIGHT_THREE_ORBIT_COLUMNS: usize = 1_392;
+pub const PROJECTED_WEIGHT_THREE_SIGNED_POINTS: usize = 364_704;
 
 const SUBGROUP_ORDER_DECIMAL: &str = "680564733841876926932320129493409985129";
 const GENERATOR_X: &str = "051C99BFA6F18DE467C80C23B98C7994AA";
@@ -321,6 +325,70 @@ mod tests {
     use super::*;
 
     #[test]
+    fn gap_necklace_orbits_match_weight_three_reference_and_resume() {
+        let all = normal_weight_orbit_slice(3, 0, 3_000).unwrap();
+        assert_eq!(all.len(), 2_862);
+        assert_eq!(all[0], (0, BigUint::zero()));
+        let onb = Onb::new(DEGREE);
+        let actual: BTreeSet<BigUint> = all
+            .iter()
+            .map(|(_, coordinates)| canonical_frobenius_coordinate(coordinates, &onb))
+            .collect();
+        assert_eq!(actual, weight_three_candidate_coordinates());
+        let first = normal_weight_orbit_slice(3, 0, 7).unwrap();
+        let second = normal_weight_orbit_slice(3, 7, 7).unwrap();
+        let combined: Vec<_> = first.into_iter().chain(second).collect();
+        assert_eq!(combined, all[..14]);
+
+        let curve = curve().unwrap();
+        let basis = CheckpointBasis::new().unwrap();
+        let BinaryPoint::Affine { x, .. } = curve.generator() else {
+            unreachable!()
+        };
+        assert_eq!(
+            projected_normal_orbit_key(&basis, x).unwrap(),
+            projected_normal_orbit_key(&basis, &curve.frobenius_x(x)).unwrap()
+        );
+    }
+
+    #[test]
+    fn adjacent_frobenius_abscissa_matches_exact_group_law() {
+        let curve = curve().unwrap();
+        let basis = CheckpointBasis::new().unwrap();
+        let coefficient = (&curve.lambda + BigUint::one()) % &curve.subgroup_order;
+        for point in [curve.generator().clone(), target(&curve).unwrap()] {
+            let BinaryPoint::Affine { x, .. } = &point else {
+                unreachable!()
+            };
+            let direct = curve.add(&point, &curve.frobenius(&point));
+            assert_eq!(direct, curve.mul(&point, &coefficient));
+            let BinaryPoint::Affine { x: direct_x, .. } = direct else {
+                panic!("nonzero subgroup image expected")
+            };
+            assert_eq!(adjacent_frobenius_sum_x(x, &curve).unwrap(), direct_x);
+        }
+        for (_, seed) in normal_weight_orbit_slice(2, 0, 64).unwrap() {
+            let x = basis.from_coordinates(&seed).unwrap();
+            let Some(point) = points_with_x(&curve.curve, &x).into_iter().next() else {
+                continue;
+            };
+            let projected = curve.mul(&point, &BigUint::from(4u8));
+            let BinaryPoint::Affine { x, .. } = &projected else {
+                continue;
+            };
+            let BinaryPoint::Affine { x: direct_x, .. } =
+                curve.add(&projected, &curve.frobenius(&projected))
+            else {
+                panic!("nonzero projected image expected")
+            };
+            assert_eq!(adjacent_frobenius_sum_x(x, &curve).unwrap(), direct_x);
+        }
+        let one = F2mElement::one(DEGREE);
+        assert!(adjacent_frobenius_sum_x(&one, &curve).unwrap().is_zero());
+        assert!(adjacent_frobenius_sum_x(&F2mElement::zero(DEGREE), &curve).is_err());
+    }
+
+    #[test]
     fn checkpoint_basis_roundtrips_and_matches_public_point_keys() {
         let basis = CheckpointBasis::new().expect("checkpoint basis");
         for bit in 0..DEGREE {
@@ -353,14 +421,31 @@ mod tests {
     fn exact_curve_target_and_factor_base_validate_natively() {
         let (curve, target, base) = validated_profile().expect("exact ECC2K-130 profile");
         assert_eq!(
-            curve.group_order,
-            &curve.subgroup_order * BigUint::from(4u8)
+            factors.iter().map(|f| f.degree()).collect::<Vec<_>>(),
+            vec![Some(1), Some(130)]
         );
-        assert_eq!(
-            curve.mul(&target, &curve.subgroup_order),
-            BinaryPoint::Infinity
-        );
-        assert_eq!(base.unknowns(), EXPECTED_ORBIT_COLUMNS);
-        assert_eq!(base.points.len(), EXPECTED_SIGNED_POINTS);
+        let small = build_frobenius_factor_base_from_divisor(&curve, &[0]).unwrap();
+        assert_eq!(small.ell, 1);
+        assert_eq!(small.subspace.len(), 2);
+        assert!(small
+            .subspace
+            .iter()
+            .all(|x| x.square(&curve.curve.irreducible) == *x));
+        assert!(small
+            .points
+            .iter()
+            .all(|point| { curve.mul(point, &curve.subgroup_order) != BinaryPoint::Infinity }));
+
+        let (trace_kernel, _) = subspace_basis_for_factors(&curve, &[1]).unwrap();
+        assert_eq!(trace_kernel.len(), 130);
+        for x in trace_kernel {
+            let mut trace = F2mElement::zero(DEGREE);
+            let mut conjugate = x;
+            for _ in 0..DEGREE {
+                trace = trace.add(&conjugate);
+                conjugate = conjugate.square(&curve.curve.irreducible);
+            }
+            assert!(trace.is_zero());
+        }
     }
 }

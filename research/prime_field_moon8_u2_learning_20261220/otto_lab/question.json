@@ -1,0 +1,7 @@
+{
+  "type": "question",
+  "title": "MOON-8: Does unsupervised U^2-energy spectral maximisation over coordinate features separate the x-interval factor base from random negation-closed nulls?",
+  "decision_target": "Close MOON-8 as consistent with flat U^2 energy on ordinary prime-order curves, or flag an open breakthrough lead if |z| >= 3 on both primes.",
+  "scope": "Ordinary prime-order curves y^2 = x^3 + 3x + b over F_p for p in {65537, 262147}, beta in {0.3, 0.5}, spans {bits, grid, legendre, combined}. Public synthetic toy curves only.",
+  "motivation": "Atlas MOON-8 asks whether label-free spectral maximisation of the U^2 additive-energy operator in a coordinate feature span can detect discrete-log structure in an x-interval factor base."
+}

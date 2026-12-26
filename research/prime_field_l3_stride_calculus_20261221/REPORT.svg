@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="360" viewBox="0 0 840 360">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <style>
+    text { font-family: Helvetica, Arial, sans-serif; fill: #1e293b; }
+    .title { font-size: 12px; font-weight: bold; fill: #0f172a; }
+    .axis { font-size: 9.5px; fill: #475569; }
+    .lbl { font-size: 8.8px; fill: #334155; }
+    .note { font-size: 8.3px; fill: #64748b; }
+  </style>
+
+  <!-- Panel A: Combined (Collection + Wiedemann LA) Ratio vs Random across 6 (p, B) cells -->
+  <text x="225" y="22" text-anchor="middle" class="title">A. Combined (Collection + Wiedemann LA) Ratio vs Random</text>
+
+  <!-- P3 [0.85, 1.15] shaded band (y scale: ratio 1.30 -> y=45, ratio 0.00 -> y=279; 180px per 1.00) -->
+  <!-- y(r) = 279 - 180 * r -->
+  <!-- r=1.15 -> y=72.0; r=0.85 -> y=126.0 (height=54.0) -->
+  <rect x="58" y="72.0" width="342" height="54.0" fill="#e0f2fe" opacity="0.7"/>
+  <text x="396" y="83" text-anchor="end" class="note" fill="#0369a1">P3 band [0.85, 1.15]x</text>
+
+  <!-- Gridlines: r = 1.25 (54), 1.00 (99), 0.75 (144), 0.50 (189), 0.25 (234), 0.00 (279) -->
+  <line x1="58" y1="54" x2="400" y2="54" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="53" y="57" text-anchor="end" class="axis">1.25x</text>
+  <line x1="58" y1="99" x2="400" y2="99" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="53" y="102" text-anchor="end" class="axis">1.00x</text>
+  <line x1="58" y1="144" x2="400" y2="144" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="53" y="147" text-anchor="end" class="axis">0.75x</text>
+  <!-- Falsifier line at r = 0.50 (2.0x speedup) -> y = 189 -->
+  <line x1="58" y1="189" x2="400" y2="189" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <text x="53" y="192" text-anchor="end" class="axis" fill="#dc2626">0.50x</text>
+  <text x="396" y="184" text-anchor="end" class="note" fill="#dc2626">Falsifier (&gt;=2.0x speedup)</text>
+  <line x1="58" y1="234" x2="400" y2="234" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="53" y="237" text-anchor="end" class="axis">0.25x</text>
+
+  <!-- Axes Panel A -->
+  <line x1="58" y1="45" x2="58" y2="279" stroke="#334155" stroke-width="1.1"/>
+  <line x1="58" y1="279" x2="400" y2="279" stroke="#334155" stroke-width="1.1"/>
+  <text x="53" y="282" text-anchor="end" class="axis">0.00x</text>
+
+  <!-- 6 cell groups: x centers at 87, 144, 201, 258, 315, 372; 4 bars per cell (AP, Paley, Random=1.0, Hybrid), width 9px each -->
+  <!-- Cell 1: p=16411, B=26: ap=0.9195 (y=113.5, h=165.5), paley=0.8931 (y=118.2, h=160.8), rand=1.0000 (y=99.0, h=180.0), hyb=0.9578 (y=106.6, h=172.4) -->
+  <rect x="69" y="113.5" width="8.5" height="165.5" fill="#2563eb"/>
+  <rect x="78.5" y="118.2" width="8.5" height="160.8" fill="#0d9488"/>
+  <rect x="88" y="99.0" width="8.5" height="180.0" fill="#64748b"/>
+  <rect x="97.5" y="106.6" width="8.5" height="172.4" fill="#d97706"/>
+  <text x="87" y="293" text-anchor="middle" class="lbl">16411</text>
+  <text x="87" y="304" text-anchor="middle" class="note">B=26</text>
+
+  <!-- Cell 2: p=16411, B=52: ap=0.8797 (y=120.7, h=158.3), paley=0.8349 (y=128.7, h=150.3), rand=1.0000 (y=99.0, h=180.0), hyb=0.7842 (y=137.8, h=141.2) -->
+  <rect x="126" y="120.7" width="8.5" height="158.3" fill="#2563eb"/>
+  <rect x="135.5" y="128.7" width="8.5" height="150.3" fill="#0d9488"/>
+  <rect x="145" y="99.0" width="8.5" height="180.0" fill="#64748b"/>
+  <rect x="154.5" y="137.8" width="8.5" height="141.2" fill="#d97706"/>
+  <text x="144" y="293" text-anchor="middle" class="lbl">16411</text>
+  <text x="144" y="304" text-anchor="middle" class="note">B=52</text>
+
+  <!-- Cell 3: p=65537, B=40: ap=0.8127 (y=132.7, h=146.3), paley=0.8541 (y=125.3, h=153.7), rand=1.0000 (y=99.0, h=180.0), hyb=0.9003 (y=116.9, h=162.1) -->
+  <rect x="183" y="132.7" width="8.5" height="146.3" fill="#2563eb"/>
+  <rect x="192.5" y="125.3" width="8.5" height="153.7" fill="#0d9488"/>
+  <rect x="202" y="99.0" width="8.5" height="180.0" fill="#64748b"/>
+  <rect x="211.5" y="116.9" width="8.5" height="162.1" fill="#d97706"/>
+  <text x="201" y="293" text-anchor="middle" class="lbl">65537</text>
+  <text x="201" y="304" text-anchor="middle" class="note">B=40</text>
+
+  <!-- Cell 4: p=65537, B=80: ap=0.8057 (y=134.0, h=145.0), paley=0.8255 (y=130.4, h=148.6), rand=1.0000 (y=99.0, h=180.0), hyb=0.8178 (y=131.8, h=147.2) -->
+  <rect x="240" y="134.0" width="8.5" height="145.0" fill="#2563eb"/>
+  <rect x="249.5" y="130.4" width="8.5" height="148.6" fill="#0d9488"/>
+  <rect x="259" y="99.0" width="8.5" height="180.0" fill="#64748b"/>
+  <rect x="268.5" y="131.8" width="8.5" height="147.2" fill="#d97706"/>
+  <text x="258" y="293" text-anchor="middle" class="lbl">65537</text>
+  <text x="258" y="304" text-anchor="middle" class="note">B=80</text>
+
+  <!-- Cell 5: p=131071, B=51: ap=0.9361 (y=110.5, h=168.5), paley=0.8146 (y=132.4, h=146.6), rand=1.0000 (y=99.0, h=180.0), hyb=0.9522 (y=107.6, h=171.4) -->
+  <rect x="297" y="110.5" width="8.5" height="168.5" fill="#2563eb"/>
+  <rect x="306.5" y="132.4" width="8.5" height="146.6" fill="#0d9488"/>
+  <rect x="316" y="99.0" width="8.5" height="180.0" fill="#64748b"/>
+  <rect x="325.5" y="107.6" width="8.5" height="171.4" fill="#d97706"/>
+  <text x="315" y="293" text-anchor="middle" class="lbl">131071</text>
+  <text x="315" y="304" text-anchor="middle" class="note">B=51</text>
+
+  <!-- Cell 6: p=131071, B=102: ap=0.8648 (y=123.3, h=155.7), paley=0.8867 (y=119.4, h=159.6), rand=1.0000 (y=99.0, h=180.0), hyb=0.8503 (y=126.0, h=153.0) -->
+  <rect x="354" y="123.3" width="8.5" height="155.7" fill="#2563eb"/>
+  <rect x="363.5" y="119.4" width="8.5" height="159.6" fill="#0d9488"/>
+  <rect x="373" y="99.0" width="8.5" height="180.0" fill="#64748b"/>
+  <rect x="382.5" y="126.0" width="8.5" height="153.0" fill="#d97706"/>
+  <text x="372" y="293" text-anchor="middle" class="lbl">131071</text>
+  <text x="372" y="304" text-anchor="middle" class="note">B=102</text>
+
+  <!-- Panel B: Pooled Ratios vs Random & Cyclic Displacement Rank Calibration -->
+  <text x="640" y="22" text-anchor="middle" class="title">B. Pooled Metrics &amp; Displacement Rank rank(ZM - MZ)/(B - 1)</text>
+
+  <!-- Top sub-chart in Panel B (y=52..156): Displacement rank fraction of (B-1) ceiling (3450 across 60 runs) -->
+  <text x="640" y="44" text-anchor="middle" class="lbl">Cyclic displacement rank fraction of (B - 1) theoretical ceiling (60 runs/arm)</text>
+  <line x1="480" y1="60" x2="480" y2="152" stroke="#334155" stroke-width="1.1"/>
+  <line x1="480" y1="152" x2="810" y2="152" stroke="#334155" stroke-width="1.1"/>
+  <!-- y=66 -> 1.000 (h=86), y=109 -> 0.500, y=152 -> 0.000 -->
+  <line x1="480" y1="66" x2="810" y2="66" stroke="#94a3b8" stroke-width="0.9" stroke-dasharray="3,2"/>
+  <text x="475" y="69" text-anchor="end" class="axis">1.00</text>
+  <line x1="480" y1="109" x2="810" y2="109" stroke="#e2e8f0" stroke-width="0.9"/>
+  <text x="475" y="112" text-anchor="end" class="axis">0.50</text>
+  <text x="475" y="155" text-anchor="end" class="axis">0.00</text>
+
+  <!-- 5 bars: AP (3447/3450=0.9991), Paley (3443/3450=0.9980), Random (3445/3450=0.9986), Hybrid (3448/3450=0.9994), Planted Circulant (0/3450=0.000) -->
+  <rect x="498" y="66.1" width="36" height="85.9" fill="#2563eb"/>
+  <text x="516" y="61" text-anchor="middle" class="note">0.999</text>
+  <text x="516" y="165" text-anchor="middle" class="lbl">AP</text>
+
+  <rect x="560" y="66.2" width="36" height="85.8" fill="#0d9488"/>
+  <text x="578" y="61" text-anchor="middle" class="note">0.998</text>
+  <text x="578" y="165" text-anchor="middle" class="lbl">Paley</text>
+
+  <rect x="622" y="66.1" width="36" height="85.9" fill="#64748b"/>
+  <text x="640" y="61" text-anchor="middle" class="note">0.999</text>
+  <text x="640" y="165" text-anchor="middle" class="lbl">Random</text>
+
+  <rect x="684" y="66.1" width="36" height="85.9" fill="#d97706"/>
+  <text x="702" y="61" text-anchor="middle" class="note">0.999</text>
+  <text x="702" y="165" text-anchor="middle" class="lbl">Hybrid</text>
+
+  <rect x="746" y="150.5" width="36" height="1.5" fill="#7c3aed"/>
+  <text x="764" y="145" text-anchor="middle" class="note" fill="#7c3aed">0.000 (P2)</text>
+  <text x="764" y="165" text-anchor="middle" class="lbl">Circulant</text>
+
+  <!-- Bottom sub-chart in Panel B (y=196..290): Pooled Ratios vs Random across 3 metrics (Queries, Wiedemann LA, Combined E2E) -->
+  <text x="640" y="188" text-anchor="middle" class="lbl">Pooled 60-run ratio vs Random (all arms inside P3 [0.85, 1.15]x band)</text>
+  <!-- Horizontal bar/dot range: x scale from ratio 0.40 (x=535) to 1.25 (x=805) => 317.6 px per 1.00; x(r) = 535 + (r - 0.40)*317.6 -->
+  <!-- P3 band [0.85, 1.15]: x(0.85)=677.9, x(1.15)=773.2 (width=95.3) -->
+  <rect x="677.9" y="196" width="95.3" height="84" fill="#e0f2fe" opacity="0.75"/>
+  <!-- Falsifier x(0.50) = 566.8; Baseline x(1.00) = 725.6 -->
+  <line x1="566.8" y1="196" x2="566.8" y2="280" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <line x1="725.6" y1="196" x2="725.6" y2="280" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="535" y1="280" x2="805" y2="280" stroke="#334155" stroke-width="1.1"/>
+  <text x="566.8" y="293" text-anchor="middle" class="axis" fill="#dc2626">0.50x</text>
+  <text x="677.9" y="293" text-anchor="middle" class="axis">0.85x</text>
+  <text x="725.6" y="293" text-anchor="middle" class="axis">1.00x</text>
+  <text x="773.2" y="293" text-anchor="middle" class="axis">1.15x</text>
+
+  <!-- Row 1 (y=213): Queries-to-full-rank: Paley=0.9682 (x=715.5), Hybrid=1.0186 (x=731.5), AP=1.0494 (x=741.3) -->
+  <text x="530" y="216" text-anchor="end" class="lbl">Queries</text>
+  <circle cx="741.3" cy="213" r="4.2" fill="#2563eb"/>
+  <circle cx="715.5" cy="213" r="4.2" fill="#0d9488"/>
+  <circle cx="731.5" cy="213" r="4.2" fill="#d97706"/>
+
+  <!-- Row 2 (y=238): Wiedemann LA ops: Hybrid=0.9965 (x=724.5), AP=0.9986 (x=725.1), Paley=1.0026 (x=726.4) -->
+  <text x="530" y="241" text-anchor="end" class="lbl">Wiedemann LA</text>
+  <circle cx="725.1" cy="238" r="4.2" fill="#2563eb"/>
+  <circle cx="726.4" cy="238" r="4.2" fill="#0d9488"/>
+  <circle cx="724.5" cy="238" r="4.2" fill="#d97706"/>
+
+  <!-- Row 3 (y=263): Combined E2E ops: Paley=0.8521 (x=678.6), AP=0.8612 (x=681.5), Hybrid=0.8661 (x=683.1) -->
+  <text x="530" y="266" text-anchor="end" class="lbl">Combined E2E</text>
+  <circle cx="681.5" cy="263" r="4.2" fill="#2563eb"/>
+  <circle cx="678.6" cy="263" r="4.2" fill="#0d9488"/>
+  <circle cx="683.1" cy="263" r="4.2" fill="#d97706"/>
+
+  <!-- Legend at bottom -->
+  <rect x="95" y="326" width="11" height="11" fill="#2563eb"/>
+  <text x="111" y="335" class="lbl">(A) AP stride (0.861x E2E)</text>
+  <rect x="255" y="326" width="11" height="11" fill="#0d9488"/>
+  <text x="271" y="335" class="lbl">(B) Paley QR expander (0.852x E2E)</text>
+  <rect x="450" y="326" width="11" height="11" fill="#64748b"/>
+  <text x="466" y="335" class="lbl">(C) Random baseline (1.000x)</text>
+  <rect x="615" y="326" width="11" height="11" fill="#d97706"/>
+  <text x="631" y="335" class="lbl">(D) 50/50 AP+Paley hybrid (0.866x E2E)</text>
+</svg>

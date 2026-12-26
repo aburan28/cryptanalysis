@@ -1,0 +1,4 @@
+{
+  "lean_source_sha256": "9f8a6efad7d3e2885146f46a1001728db131114dcbc1e4dfd22fcf75b0480d98",
+  "toolchain": "leanprover/lean4:v4.34.1"
+}

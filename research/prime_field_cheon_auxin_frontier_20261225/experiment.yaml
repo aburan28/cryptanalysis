@@ -1,0 +1,212 @@
+# Experiment Spec: CHEON-AUXIN-FRONTIER-20261225
+# Resolving LEAD-RHO-cheon-toy-reproduction (EXP-AUXIN-25a29a, H-AUXIN-a86953) and LEAD-RHO-cheon-deployed-applicability (H-AUXIN-6db354, EXP-AUXIN-7e2e3d)
+# Implementation Commit: 86f84b71cf44f8123207e426edce068cd6dddf34
+# Otto Audit Status: accept (score 660, 4 entries, head sha256:c8c228cbd75694ab964db7f1baf58011223deab9ed1d406c7fd2eb48dcf81d91) [pcc:unverified]
+# Lean 4 Verification: 39 theorems (0 sorry) in research/prime_field_cheon_auxin_frontier_20261225/lean/CheonAuxinFrontier.lean [pcc:unverified]
+# Empirical Verdict: CLOSED_KNOWN (falsifier_triggered=false, Panel 1 660/660 exact solves in 13.314s, d=65536 ratio=1.03x-1.84x, safe-null/rho>=4.90x, Panel 2 8/8 curves verified, cold D_max=1 gain=0.0000b) [pcc:unverified]
+schema: crypto.experiment/v1
+id: EXP-CHEON-AUXIN-FRONTIER-001
+version: 1
+title: "Memory-Charged Cheon r - 1 / r + 1 Toy-to-Medium Reproduction, Supplied-Input CRT Composition, and Exact Deployed-Curve Smooth-Divisor Frontier"
+status: draft
+owner: antigravity
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - cheon-algorithm
+  - auxiliary-inputs
+  - distinguished-points
+  - crt-composition
+  - deployed-curve-census
+  - lead-atlas-closure
+links:
+  protocol: research/prime_field_cheon_auxin_frontier_20261225/PROTOCOL.md
+  results: research/prime_field_cheon_auxin_frontier_20261225/REPORT.md
+  predecessors:
+    - LEAD-RHO-cheon-toy-reproduction
+    - LEAD-RHO-cheon-deployed-applicability
+    - EXP-AUXIN-25a29a
+    - H-AUXIN-a86953
+    - H-AUXIN-6db354
+    - EXP-AUXIN-7e2e3d
+question:
+  summary: >-
+    Resolving LEAD-RHO-cheon-toy-reproduction (EXP-AUXIN-25a29a, H-AUXIN-a86953) and
+    LEAD-RHO-cheon-deployed-applicability (H-AUXIN-6db354): across 24b-40b prime-order
+    Short Weierstrass curves, do memory- and DP-charged Cheon r - 1, Cheon r + 1, and
+    supplied-input CRT composition match their exact closed-form step laws with 100%
+    verified [x]P == Q recovery while degenerating to >= 1.0x cold W=16 Pollard rho on
+    safe-prime nulls; and on 8 standardized deployed curves, what is the exact typed
+    supply-capped security frontier E(r, D_max) across D_max in {1, 2^10..2^80, inf}?
+  questions:
+    - id: Q1
+      text: "Across 24b, 28b, 32b, 36b, 40b curves (planted r-1, planted r+1, safe-prime null), do memory- and DP-charged Cheon r-1, Cheon r+1, and CRT-composed solvers achieve 100% verified [x]P == Q recovery matching sqrt((r-1)/d)+sqrt(d), sqrt((r+1)/d)+d, and sqrt(r/(d1*d2))+sqrt(d1)+sqrt(d2) while safe-prime nulls degenerate to >= 1.0x W=16 Pollard rho?"
+    - id: Q2
+      text: "On 8 deployed curves (secp256k1, P-256, P-384, P-521, Curve25519, Ed448, BLS12-381, BN254), what is the exact certified r+-1 smooth-divisor census and typed supply-capped security frontier E(r, D_max) across D_max in {1, 2^10, 2^20, 2^30, 2^40, 2^60, 2^80, inf}, and does cold D_max = 1 yield 0.00 bits gain on 8/8 curves?"
+    - id: Q3
+      text: "Does a zero-dependency core Lean 4 formalization prove Cheon r-1 order reduction, AM-GM and supply-cap lower bounds (including cold D_max=1 zero speedup and r+1 cubic floor), CRT composition soundness, deployed-curve divisibility certificates, and H-AUXIN-a86953 arithmetic with >= 24 theorems and 0 sorry?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "All 660/660 Panel 1 solves verify [x]P == Q in < 35 s; Cheon r-1 matches c*(sqrt((r-1)/d)+sqrt(d)) with c in [0.9, 3.0], CRT composition tracks sqrt(r/(d1*d2))+sqrt(d1)+sqrt(d2), Cheon r+1 tracks sqrt((r+1)/d)+d, and safe-prime nulls cost >= 1.0x W=16 Pollard rho in ops30."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "All 16 deployed branches pass exact BigUint product verification and 40-base Miller-Rabin checks, field-prime negative controls are rejected, cold D_max=1 yields 0.0000 bits gain on 8/8 curves, and BLS12-381/BN254 exhibit supply-conditional drops only when high-degree auxiliary powers are leaked."
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: "lean/CheonAuxinFrontier.lean compiles cleanly under leanprover/lean4:v4.34.1 with >= 24 theorems, 0 sorry, zero external dependencies, and standard axioms only."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-cheon-auxin-frontier-20261225
+  commit: 86f84b71cf44f8123207e426edce068cd6dddf34
+  frozen:
+    - path: research/prime_field_cheon_auxin_frontier_20261225/PROTOCOL.md
+      sha256: 1899828442f8928260a7786e8de16069d0fb4d47bb8b509ac0c50f767cb2e7f1
+    - path: research/prime_field_cheon_auxin_frontier_20261225/PREDICTIONS.md
+      sha256: d8f264bac05cae3391da465f2b9b9ab92b4af573548413d9e27f21a66ca4b8f7
+    - path: research/prime_field_cheon_auxin_frontier_20261225/SEEDS.json
+      sha256: 9c7372e4480eb5670807d0640fff2d345e0182e580076d3e307f62deb409e5f3
+    - path: research/prime_field_cheon_auxin_frontier_20261225/native/Cargo.toml
+      sha256: 562fefaf84f8dfa6cc8f6dd1970dc79ab57082df672a404a6c352e2ca3260bd9
+    - path: research/prime_field_cheon_auxin_frontier_20261225/lean/CheonAuxinFrontier.lean
+      sha256: 660a2bcdcd5cab8d3e0f5a6ab89bc90f48bb895d60cdeff91fdfc429add5e180
+paths:
+  root: research/prime_field_cheon_auxin_frontier_20261225
+  out: research/prime_field_cheon_auxin_frontier_20261225/results
+matrix:
+  axes:
+    panel1_bits: [24, 28, 32, 36, 40]
+    panel1_family: [planted_r_minus_1, planted_r_plus_1, safe_prime_null]
+    panel2_curve: [secp256k1, P-256, P-384, P-521, Curve25519, Ed448, BLS12-381, BN254]
+    panel2_dmax_log2: [0, 10, 20, 30, 40, 60, 80, 999]
+  id_template: "{{panel1_family}}-{{panel1_bits}}b"
+steps:
+  - id: rust-tests
+    title: "Run zero-dependency Rust unit tests and clippy verification"
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/prime_field_cheon_auxin_frontier_20261225/native/Cargo.toml]
+    timeout_s: 60
+    on_failure: stop
+  - id: lean-proofs
+    title: "Kernel-check core Lean 4 proofs (Cheon order reduction, AM-GM/supply-cap lower bounds, CRT soundness, deployed divisor certificates)"
+    scope: once
+    runs_on: host
+    cwd: research/prime_field_cheon_auxin_frontier_20261225/lean
+    argv: [lake, build]
+    timeout_s: 60
+    on_failure: stop
+  - id: measure-cheon-auxin-frontier
+    title: "Execute Panel 1 (660 verified E2E solves + H-AUXIN-a86953 contract) and Panel 2 (8-curve BigUint r+-1 divisor census & supply frontier)"
+    scope: once
+    runs_on: host
+    needs: [rust-tests, lean-proofs]
+    argv:
+      - cargo
+      - run
+      - --release
+      - --manifest-path
+      - research/prime_field_cheon_auxin_frontier_20261225/native/Cargo.toml
+      - --
+      - --out
+      - research/prime_field_cheon_auxin_frontier_20261225/results/measurements.json
+    timeout_s: 40
+    outputs:
+      - research/prime_field_cheon_auxin_frontier_20261225/results/measurements.json
+    gates:
+      after: [evidence-present]
+    evidence: true
+    on_failure: escalate
+gates:
+  - id: evidence-present
+    kind: checks
+    description: "Structured measurements JSON exists on disk after sweep"
+    checks:
+      - kind: file_exists
+        path: research/prime_field_cheon_auxin_frontier_20261225/results/measurements.json
+    on_fail: escalate
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      paid: false
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.012
+metrics:
+  - id: panel1-exact-recovery-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of 660 E2E Panel 1 solves verifying [x]P == Q and x_rec == x_true (required 1.0)."
+    source:
+      file: research/prime_field_cheon_auxin_frontier_20261225/results/measurements.json
+      path: panel1_exact_recovery_rate
+    primary: true
+  - id: panel1-min-safe-null-vs-rho-ops30
+    kind: derived
+    unit: ratio
+    description: "Minimum ops30 ratio of Cheon r-1 (d=1,2) over W=16 cyclefree_pollard_rho on safe-prime null curves (must be >= 1.0)."
+    source:
+      file: research/prime_field_cheon_auxin_frontier_20261225/results/measurements.json
+      path: panel1_min_safe_null_vs_rho_ops30
+    primary: true
+  - id: panel2-max-cold-gain-bits
+    kind: derived
+    unit: bits
+    description: "Maximum Cheon security gain in bits across all 8 deployed curves at cold D_max = 1 (required 0.0)."
+    source:
+      file: research/prime_field_cheon_auxin_frontier_20261225/results/measurements.json
+      path: panel2_max_cold_gain_bits
+    primary: true
+  - id: panel2-all-factorizations-verified
+    kind: derived
+    unit: bool
+    description: "Whether all 16 deployed r+-1 branches pass exact BigUint product and 40-base Miller-Rabin certification."
+    source:
+      file: research/prime_field_cheon_auxin_frontier_20261225/results/measurements.json
+      path: panel2_all_factorizations_verified
+    primary: true
+outcome:
+  decision_rules:
+    - id: FALSIFIER-CHEON-COLD-OR-UNCAPPED-WIN
+      about: [Q1, Q2]
+      when: "panel1_exact_recovery_rate < 1.0, OR panel1_min_safe_null_vs_rho_ops30 < 0.90, OR planted d=65536 step ratio outside [0.5, 4.0], OR panel2_max_cold_gain_bits > 1e-4, OR any BigUint product/control fails"
+      verdict: "falsifier-triggered"
+    - id: CLOSED-KNOWN-AND-SUPPLY-FRONTIER-CERTIFIED
+      about: [Q1, Q2, Q3]
+      when: "panel1_exact_recovery_rate == 1.0 in < 35 s, FALSIFIER-CHEON-COLD-OR-UNCAPPED-WIN is NOT triggered, all 16 deployed branches and controls pass, and Lean 4 proves >= 24 theorems with 0 sorry"
+      verdict: "closed_known (Panel 1 reproduction + Panel 2 certified supply-capped frontier + Lean 4 proofs)"
+  invalidation:
+    - "Any Panel 1 solve failing [x_rec]P == Q or x_rec == x_true."
+    - "Any Panel 2 BigUint product mismatch, field-prime admission, or control failure."
+    - "Any sorry or non-standard axiom in lean/CheonAuxinFrontier.lean."
+  censoring:
+    - "Full Panel 1 + Panel 2 runtime must remain strictly < 40 s."
+reporting:
+  results_file: research/prime_field_cheon_auxin_frontier_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_cheon_auxin_frontier_20261225/results/measurements.json
+    - research/prime_field_cheon_auxin_frontier_20261225/REPORT.md
+    - research/prime_field_cheon_auxin_frontier_20261225/REPORT.svg
+    - research/prime_field_cheon_auxin_frontier_20261225/REPORT.pdf
+    - research/prime_field_cheon_auxin_frontier_20261225/otto_lab/ledger.jsonl
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+  escalate_on: [gate_failed, step_failed, spec_drift, any_error]

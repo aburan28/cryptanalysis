@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   paired-walltime:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 90
     env:
       EXP: experiments/glv-cap-by-size-walltime-20261107
@@ -151,4 +151,4 @@ jobs:
           name: glv-walltime-tier1-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/glv-walltime/
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 7

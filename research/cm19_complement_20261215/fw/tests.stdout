@@ -1,0 +1,8 @@
+
+running 1 test
+test kernels::cm19_graph_transport ... {"generators":[15773,18637,3993,17975,3940],"paths":[[0,0,0,0,0,0,0,0,1,1,2,2,2,2,2,2,3,3,3,3,3],[0,0,2,3]],"roots":[6451,12732],"size":19182,"steps":1,"wrap":[4305,8309]}
+{"factor":[12732,0],"scalar":33478319,"step":1,"unit":[[2,0],[0,0],[-5,0],[-10,0],[-13,0],[-14,0],[-14,0],[-13,0],[-10,0],[-5,0],[0,0]]}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 172 filtered out; finished in 0.10s
+

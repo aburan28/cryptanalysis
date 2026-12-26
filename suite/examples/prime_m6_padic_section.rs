@@ -1,0 +1,40 @@
+//! Exact six-distinct support census for a coordinate Hensel section.
+//! Component gate only: no discrete-log solver or attack claim.
+use std::collections::{HashMap, HashSet};
+
+#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
+enum Pt { O, P(u64, u64) }
+#[derive(Clone, Copy)]
+struct Curve { p:u64, a:u64, b:u64, r:u64, n:usize }
+#[derive(Default)]
+struct Ops { m:u64, s:u64, a:u64, i:u64, leg:u64, sqrt:u64, reject:u64, ga:u64, censored:u64, hensel:u64 }
+fn plus(x:u64,y:u64,m:u64,o:&mut Ops)->u64 { o.a+=1; ((x as u128+y as u128)%(m as u128)) as u64 }
+fn minus(x:u64,y:u64,m:u64,o:&mut Ops)->u64 { o.a+=1; (x+m-y)%m }
+fn mul(x:u64,y:u64,m:u64,o:&mut Ops)->u64 { o.m+=1; raw(x,y,m) }
+fn sqr(x:u64,m:u64,o:&mut Ops)->u64 { o.s+=1; raw(x,x,m) }
+fn raw(x:u64,y:u64,m:u64)->u64 { ((x as u128*y as u128)%(m as u128)) as u64 }
+fn power(mut x:u64,mut e:u64,m:u64,o:&mut Ops)->u64 { let mut z=1; while e>0 { if e&1!=0 { z=mul(z,x,m,o); } e>>=1; if e>0 { x=sqr(x,m,o); } } z }
+fn inv_prime(x:u64,p:u64,o:&mut Ops)->u64 { assert_ne!(x,0); o.i+=1; power(x,p-2,p,o) }
+fn inv_unit(x:u64,m:u64,o:&mut Ops)->Option<u64> { let (mut t,mut nt,mut r,mut nr)=(0i128,1i128,m as i128,x as i128); while nr!=0 { let q=r/nr; (t,nt)=(nt,t-q*nt); (r,nr)=(nr,r-q*nr); } if r!=1 { return None } o.i+=1; Some(t.rem_euclid(m as i128) as u64) }
+fn rhs(c:Curve,x:u64,o:&mut Ops)->u64 { let x2=sqr(x,c.p,o); let x3=mul(x2,x,c.p,o); let ax=mul(c.a,x,c.p,o); plus(plus(x3,ax,c.p,o),c.b,c.p,o) }
+fn point_at_x(c:Curve,x:u64,o:&mut Ops)->Option<Pt> { let v=rhs(c,x,o); if v==0 { return Some(Pt::P(x,0)); } o.leg+=1; if power(v,(c.p-1)/2,c.p,o)!=1 { return None } o.sqrt+=1; let mut y=power(v,(c.p+1)/4,c.p,o); assert_eq!(sqr(y,c.p,o),v); if y&1!=0 { y=c.p-y; } Some(Pt::P(x,y)) }
+fn add(c:Curve,q:Pt,z:Pt,o:&mut Ops)->Pt { o.ga+=1; match (q,z) { (Pt::O,v)|(v,Pt::O)=>v, (Pt::P(x,y),Pt::P(u,v))=>{ if x==u && (y+v)%c.p==0 { return Pt::O } let lambda=if x==u { let x2=sqr(x,c.p,o); let num=plus(mul(3,x2,c.p,o),c.a,c.p,o); let den=mul(2,y,c.p,o); mul(num,inv_prime(den,c.p,o),c.p,o) } else { let num=minus(v,y,c.p,o); let den=minus(u,x,c.p,o); mul(num,inv_prime(den,c.p,o),c.p,o) }; let xx=minus(minus(sqr(lambda,c.p,o),x,c.p,o),u,c.p,o); let yy=minus(mul(lambda,minus(x,xx,c.p,o),c.p,o),y,c.p,o); Pt::P(xx,yy) } } }
+fn on_lift(c:Curve,q:Pt)->bool { let m=c.p*c.p; match q { Pt::O=>true,Pt::P(x,y)=>{ let lhs=raw(y,y,m); let x2=raw(x,x,m); let x3=raw(x2,x,m); let ax=raw(c.a,x,m); lhs==(x3+ax+c.b)%m } } }
+fn lift(c:Curve,q:Pt,o:&mut Ops)->Option<Pt> { match q { Pt::O=>Some(Pt::O),Pt::P(x,y)=> { if y==0 { o.censored+=1; return None } let m=c.p*c.p; let x2=sqr(x,m,o); let x3=mul(x2,x,m,o); let ax=mul(c.a,x,m,o); let f=plus(plus(x3,ax,m,o),c.b,m,o); let y2=sqr(y,m,o); let d=minus(f,y2,m,o); assert_eq!(d%c.p,0); let den=mul(2,y,c.p,o); let inv=inv_prime(den,c.p,o); let t=mul(d/c.p,inv,c.p,o); let yy=y+c.p*t; o.hensel+=1; let z=Pt::P(x,yy); assert!(on_lift(c,z)); Some(z) } } }
+fn add_lift(c:Curve,q:Pt,z:Pt,o:&mut Ops)->Option<Pt> { o.ga+=1; let m=c.p*c.p; match (q,z) { (Pt::O,v)|(v,Pt::O)=>Some(v), (Pt::P(x,y),Pt::P(u,v))=>{ if x==u && (y+v)%m==0 { return Some(Pt::O) } let (num,den)=if x==u && y==v { let x2=sqr(x,m,o); (plus(mul(3,x2,m,o),c.a,m,o),mul(2,y,m,o)) } else { (minus(v,y,m,o),minus(u,x,m,o)) }; if den%c.p==0 { o.censored+=1; return None } let inv=inv_unit(den,m,o).expect("unit denominator"); let lambda=mul(num,inv,m,o); let xx=minus(minus(sqr(lambda,m,o),x,m,o),u,m,o); let yy=minus(mul(lambda,minus(x,xx,m,o),m,o),y,m,o); let out=Pt::P(xx,yy); assert!(on_lift(c,out)); Some(out) } } }
+fn reduce(q:Pt,p:u64)->Pt { match q { Pt::O=>Pt::O,Pt::P(x,y)=>Pt::P(x%p,y%p) } }
+fn scalar(c:Curve,mut k:u64,mut q:Pt,o:&mut Ops)->Pt { let mut z=Pt::O; while k!=0 { if k&1!=0 { z=add(c,z,q,o); } k>>=1; if k!=0 { q=add(c,q,q,o); } } z }
+fn curve(c:Curve) { let mut base_ops=Ops::default(); let mut pts=Vec::new(); for x in 0..c.p/3 { if pts.len()==c.n+1 { break } match point_at_x(c,x,&mut base_ops) { Some(q)=>pts.push(q),None=>base_ops.reject+=1 } } assert_eq!(pts.len(),c.n+1); let g=pts.remove(0); let mut check=Ops::default(); assert_eq!(scalar(c,c.r,g,&mut check),Pt::O); let mut lift_ops=Ops::default(); let lifted:Vec<Pt>=pts.iter().map(|&q|lift(c,q,&mut lift_ops).unwrap()).collect(); let mut fp=Ops::default(); let mut ring=Ops::default(); let mut sources=HashSet::new(); let mut accepted=HashSet::new(); let mut censored=HashSet::new(); let mut canonical=HashMap::new(); let (mut words,mut accepted_words,mut censored_words)=(0u64,0u64,0u64); let mut sample_regular=None; let mut sample_censored=None;
+for a in 0..c.n { for b in a+1..c.n { for d in b+1..c.n { for e in d+1..c.n { for f in e+1..c.n { for h in f+1..c.n { let ids=[a,b,d,e,f,h]; let mut s=Pt::O; let mut t=Some(Pt::O); for &i in &ids { s=add(c,s,pts[i],&mut fp); t=t.and_then(|v|add_lift(c,v,lifted[i],&mut ring)); } sources.insert(s); words+=1; match t { None=>{censored.insert(s);censored_words+=1;if sample_censored.is_none(){sample_censored=Some((ids,s));}},Some(v)=>{assert_eq!(reduce(v,c.p),s); let w=*canonical.entry(s).or_insert_with(||lift(c,s,&mut lift_ops).unwrap()); if v==w { accepted.insert(s);accepted_words+=1;if sample_regular.is_none(){sample_regular=Some((ids,s,v));} } } } } } } } } }
+let mut triple_fp=Ops::default(); let mut triple_ring=Ops::default(); let mut triple_count=0u64; let mut triple_censored=0u64;
+for i in 0..c.n { for j in i+1..c.n { for k in j+1..c.n { let mut u=Pt::O; let mut v=Some(Pt::O); for &id in &[i,j,k] { u=add(c,u,pts[id],&mut triple_fp); v=v.and_then(|w|add_lift(c,w,lifted[id],&mut triple_ring)); } if let Some(w)=v { assert_eq!(reduce(w,c.p),u); } else { triple_censored+=1; } triple_count+=1; } } }
+eprintln!("triple p={} count={} censored={} fp_m={} fp_s={} fp_a={} fp_i={} ring_m={} ring_s={} ring_a={} ring_i={} retained={}",c.p,triple_count,triple_censored,triple_fp.m,triple_fp.s,triple_fp.a,triple_fp.i,triple_ring.m,triple_ring.s,triple_ring.a,triple_ring.i,triple_count);
+let upper=accepted.union(&censored).count(); eprintln!("sample p={} regular={sample_regular:?} censored={sample_censored:?}",c.p); println!("{{\"p\":{},\"r\":{},\"n\":{},\"words\":{},\"support\":{},\"accepted\":{},\"upper\":{},\"accepted_words\":{},\"censored_words\":{},\"censored_sources\":{},\"base_rejected\":{},\"base_legendre\":{},\"base_sqrt\":{},\"base_ops\":{{\"m\":{},\"s\":{},\"a\":{},\"i\":{}}},\"fp_ops\":{{\"m\":{},\"s\":{},\"a\":{},\"i\":{},\"ga\":{}}},\"ring_ops\":{{\"m\":{},\"s\":{},\"a\":{},\"i\":{},\"ga\":{},\"censored\":{}}},\"lift_ops\":{{\"m\":{},\"s\":{},\"a\":{},\"i\":{},\"hensel\":{}}},\"peak_support_records\":{}}}",c.p,c.r,c.n,words,sources.len(),accepted.len(),upper,accepted_words,censored_words,censored.len(),base_ops.reject,base_ops.leg,base_ops.sqrt,base_ops.m,base_ops.s,base_ops.a,base_ops.i,fp.m,fp.s,fp.a,fp.i,fp.ga,ring.m,ring.s,ring.a,ring.i,ring.ga,ring.censored,lift_ops.m,lift_ops.s,lift_ops.a,lift_ops.i,lift_ops.hensel,sources.len()+accepted.len()+censored.len()+canonical.len());
+}
+fn main(){ for c in [Curve{p:4099,a:3368,b:1303,r:4073,n:20},Curve{p:65519,a:35217,b:65113,r:65831,n:24},Curve{p:131071,a:35095,b:108302,r:131009,n:28},Curve{p:524287,a:45093,b:323012,r:524497,n:30}] { curve(c); } }
+#[cfg(test)] mod tests { use super::*; #[test] fn ring_edges(){let c=Curve{p:4099,a:3368,b:1303,r:4073,n:20};let mut o=Ops::default();let q=(0..c.p).find_map(|x|point_at_x(c,x,&mut o)).unwrap();let l=lift(c,q,&mut o).unwrap();let neg=match l{Pt::P(x,y)=>Pt::P(x,(c.p*c.p-y)%(c.p*c.p)),Pt::O=>Pt::O};assert_eq!(add_lift(c,l,neg,&mut o),Some(Pt::O));assert_eq!(reduce(add_lift(c,l,l,&mut o).unwrap(),c.p),add(c,q,q,&mut o));assert_eq!(add_lift(c,Pt::O,l,&mut o),Some(l));let nonunit=match l{Pt::P(x,y)=>Pt::P(x+c.p,y),Pt::O=>unreachable!()};assert!(add_lift(c,l,nonunit,&mut o).is_none());
+let three=add_lift(c,add_lift(c,l,l,&mut o).unwrap(),l,&mut o).unwrap();
+assert_eq!(reduce(three,c.p),add(c,add(c,q,q,&mut o),q,&mut o));
+let c2=Curve{p:4099,a:1,b:0,r:0,n:0};
+assert_eq!(add(c2,Pt::P(0,0),Pt::P(0,0),&mut o),Pt::O);
+assert!(lift(c2,Pt::P(0,0),&mut o).is_none());} }

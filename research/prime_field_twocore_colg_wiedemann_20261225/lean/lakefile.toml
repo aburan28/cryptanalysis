@@ -1,0 +1,6 @@
+name = "twocore_colg_wiedemann"
+version = "0.1.0"
+defaultTargets = ["TwoCoreColGWiedemann"]
+
+[[lean_lib]]
+name = "TwoCoreColGWiedemann"

@@ -1,0 +1,87 @@
+{
+  "study_id": "FP6-JV-WALK-CHARGED-AUDIT-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T18:45:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612255101,
+  "streams": {
+    "panel1_curve_gen": 202612255111,
+    "panel1_target_k": 202612255112,
+    "panel1_cover_search": 202612255113,
+    "panel1_rho_walks": 202612255114,
+    "panel2_curve_gen": 202612255121,
+    "panel2_sieve_scramble": 202612255122,
+    "panel2_nagao_probes": 202612255123,
+    "panel2_la_wiedemann": 202612255124,
+    "panel2_rho_calibration": 202612255125,
+    "panel3_density_sample": 202612255131,
+    "panel3_walk_trials": 202612255132,
+    "panel3_step_cost_probe": 202612255133
+  },
+  "panel1_primes": [17, 37, 53, 101],
+  "panel1_curves_per_prime": {
+    "17": 2,
+    "37": 2,
+    "53": 1,
+    "101": 1
+  },
+  "panel1_params": {
+    "rho_walk_width": 16,
+    "rho_branch_table": 32,
+    "homomorphism_checks_per_curve": 8,
+    "nagao_f4_probes_per_curve": 4
+  },
+  "panel2_primes": [251, 509, 1009, 1511, 1823],
+  "panel2_curves_per_prime": {
+    "251": 2,
+    "509": 2,
+    "1009": 2,
+    "1511": 1,
+    "1823": 1
+  },
+  "panel2_params": {
+    "sieve_m_by_prime": {
+      "251": 10,
+      "509": 9,
+      "1009": 9,
+      "1511": 9,
+      "1823": 9
+    },
+    "sieve_b_samples_by_prime": {
+      "251": 16000,
+      "509": 12000,
+      "1009": 16000,
+      "1511": 16000,
+      "1823": 16000
+    },
+    "nagao_f4_probes_per_curve": 6,
+    "la_wiedemann_sample_matvecs": 64,
+    "rho_calibration_steps": 4096,
+    "rho_walk_width": 16,
+    "gae_weights": [0.0, 0.1, 1.0],
+    "relation_excess_factor": 1.15
+  },
+  "panel3_params": {
+    "density_primes": [17, 37, 53, 101, 251],
+    "density_samples_by_prime": {
+      "17": 30000,
+      "37": 40000,
+      "53": 50000,
+      "101": 60000,
+      "251": 60000
+    },
+    "live_walk_primes": [17, 37, 53],
+    "live_walk_trials_by_prime": {
+      "17": 24,
+      "37": 12,
+      "53": 6
+    },
+    "live_walk_step_cap_by_prime": {
+      "17": 600,
+      "37": 2000,
+      "53": 3000
+    },
+    "step_cost_primes": [17, 37, 53, 101, 251, 509, 1009, 1511, 1823],
+    "step_cost_probes_per_prime": 12
+  }
+}

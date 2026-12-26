@@ -1,0 +1,25 @@
+{
+ "artifacts": [
+  {
+   "bytes": 5030,
+   "path": "experiments/ic-constant-reduction-20261116/PROTOCOL.md",
+   "sha256": "9d8998e0232c2db593de938443ecc3df24ac9f1347872c8eac35d0c49769082d"
+  },
+  {
+   "bytes": 5565,
+   "path": "experiments/ic-constant-reduction-20261116/REPORT.md",
+   "sha256": "6702e1ebb8addefaccb1a297e084670715e6296105bc3f3af6b5f4a2574b42c1"
+  }
+ ],
+ "attestation_id": "a6722179d2eec9a7fa2615c358eb54b2a1715b97e57ba2d09474564df994d773",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "ic-constant-reduction-20261116",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/ic-constant-reduction-20261116/spec.yaml",
+  "sha256": "c5f907711accb21450a1cfbb16a99bd4ce67f094a57acdd30a322eedea45f3ca"
+ },
+ "zk_proof": false
+}

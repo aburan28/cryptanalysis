@@ -1,0 +1,7 @@
+name = "paleyStride"
+version = "0.1.0"
+defaultTargets = ["PaleyStride"]
+
+# Core Lean 4 only (no [[require]]).
+[[lean_lib]]
+name = "PaleyStride"

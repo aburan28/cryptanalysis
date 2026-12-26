@@ -1,0 +1,26 @@
+{
+  "study_id": "PRIME-HARD-WEAK-GLUING-20261225",
+  "experiment_id": "EXP-HARD-WEAK-GLUING-001",
+  "frozen_date": "2026-12-25",
+  "prng": "splitmix64",
+  "master_seed": 202612254903,
+  "bit_sizes": [12, 13, 14, 15, 16, 17, 18],
+  "pairs_per_family_per_bit": 2,
+  "panel1_homomorphism_samples_per_pair": 100,
+  "panel2_padic_samples_per_pair": 100,
+  "panel2_lift_ambiguity_samples": 32,
+  "panel2_linear_combo_count": 32,
+  "panel3_pairing_samples_per_pair": 200,
+  "panel4_conservation_target_divisors": 120000,
+  "panel4_e2e_targets_per_pair": 8,
+  "pollard_rho_partition_width": 16,
+  "seed_schedule": {
+    "curve_gen_ss": 202612254911,
+    "curve_gen_anom": 202612254929,
+    "panel1_hom": 202612254937,
+    "panel2_padic": 202612254943,
+    "panel3_pairing": 202612254959,
+    "panel4_conservation": 202612254967,
+    "panel4_e2e": 202612254973
+  }
+}

@@ -1,0 +1,6 @@
+[package]
+name = "theta_riemann_f4"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]

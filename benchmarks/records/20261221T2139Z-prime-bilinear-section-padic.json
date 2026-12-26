@@ -1,0 +1,153 @@
+{
+  "branch": "research/prime-bilinear-section-padic-20261221",
+  "closed_utc": "2026-12-22T04:29:07+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_bilinear_section_padic_20261221/native/target/release/bilinear-padic-audit",
+        "--full-experiment",
+        "--out",
+        "research/prime_field_bilinear_section_padic_20261221/results-summary.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T04:05:16+00:00",
+      "wall_s": 950.29
+    }
+  ],
+  "commit": "f19db958e5624e3a88ade17dce3e747ee90eb0a1",
+  "commit_dirty": false,
+  "created_utc": "2026-12-21T21:39:19+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261221T2139Z-prime-bilinear-section-padic",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 334,
+      "name": "part_a.oracle_agreement_ratio",
+      "note": "334/334 completed msolve runs match exact distinct-mu_B subset-sum oracle across 3 arms",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 80,
+      "name": "part_a.m3_bilinear_vs_semaev_slope_pct",
+      "note": "m=3 F4 ln(C_max)/dB slope of bilinear_section (0.266318) vs det_semaev baseline (0.148085)",
+      "reference": 100.0,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "percent",
+      "value": 179.8413
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 80,
+      "name": "part_a.m3_shared_norm_vs_semaev_slope_pct",
+      "note": "m=3 F4 ln(C_max)/dB slope of shared_norm_circuit (0.156330) vs det_semaev baseline (0.148085)",
+      "reference": 100.0,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "percent",
+      "value": 105.5677
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 80,
+      "name": "part_a.m4_shared_norm_vs_semaev_slope_pct",
+      "note": "m=4 F4 ln(C_max)/dB slope of shared_norm_circuit (0.224085) vs det_semaev baseline (0.172960)",
+      "reference": 100.0,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "percent",
+      "value": 129.5589
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 6554,
+      "name": "part_b.canonical_torsion_height_zero_count",
+      "note": "6554/6554 canonical N-torsion lifts satisfy Lambda(tilde(Q)) == 0 mod p^5 across 20 ordinary curves",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 6554.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 320,
+      "name": "part_b.coleman_enat_matches",
+      "note": "320/320 torsion lifts satisfy Kedlaya Coleman int_O^{tilde(P)} x dx/y == -2 c_nat(tilde(P)) mod p^4",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 320.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 6554,
+      "name": "part_b.cartier_enat_matches",
+      "note": "6554/6554 non-identity curve points satisfy F_p Cartier defect delta(P) == -N c_nat(P) mod p",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 6554.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 20,
+      "name": "part_b.min_ordinary_deg_over_n_ratio",
+      "note": "Minimum Lagrange degree ratio deg(delta([k]G))/N across 20 ordinary curves (all 20 satisfy deg = N - 2; Smart anomalous N=p has deg = 1)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.987448
+    }
+  ],
+  "problem": "prime_bilinear_section_padic",
+  "raw": [
+    {
+      "bytes": 26516,
+      "path": "research/prime_field_bilinear_section_padic_20261221/results-summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/fa/fa8c2f6d9edcdcbe4f7f2d44f057f5f1f7f27eb03a96ab92115353be54d365c2",
+      "sha256": "fa8c2f6d9edcdcbe4f7f2d44f057f5f1f7f27eb03a96ab92115353be54d365c2",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_bilinear_section_padic_20261221/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_bilinear_section_padic_20261221/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-bilinear-section-padic",
+  "status": "measured",
+  "summary": "Closed 5 Mythos PR #3183 prime-field candidates: bilinear L((m+1)O) section (+79.8% F4 slope) and shared Mumford norm (+5.6%/+29.6% F4 slope, D_wall=B+1) do not reduce msolve F4 B-growth; canonical p-adic heights vanish on 6554/6554 torsion lifts, Coleman int x dx/y = -2 c_nat mod p^4 (320/320), and F_p Cartier delta = -N c_nat mod p has deg N-2 on 20/20 ordinary curves vs deg 1 on N=p.",
+  "validation": null
+}

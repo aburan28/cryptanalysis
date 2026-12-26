@@ -1,0 +1,236 @@
+# Experiment Spec: ML-LEARNABILITY-BEAM-AUDIT-20261225
+# Resolving open_next_step atlas lead LEAD-EXO-ml-learned-models (EXP-ECDLP-9f7772, IDEA-20260806-94676a, H-ECDLP-77fa7c, H-ECDLP-15dc5f)
+# Implementation Commit: cd701f3d0499bb384584c1414e1079e488379966
+# Otto Audit Status: accept (score 3840, 4 entries, head sha256:7c1edd7061f5bcee07bd2082b325d80240d71e1f9222a84727cb3201f632dc67) [pcc:unverified]
+# Lean 4 Verification: 41 theorems (0 sorry) in research/prime_field_ml_learnability_beam_audit_20261225/lean/MlLearnabilityBeamAudit.lean [pcc:unverified]
+# Empirical Verdict: CLOSED_OBSTRUCTED (falsifier_triggered=false, Panel 1 pos>=99.99% z>=156.7 vs genuine 49.79% max|z|=2.74 max|z_diff|=1.96 pooled TOST [-0.17%,+0.32%], Panel 2 3840/3840 exact solves 0 rho_aa drift 1/768 chance beam hit beam/rho_amort=5.25x-6.01x beam/bl_amort=21.15x-58.64x, Panel 3 pos R^2>=0.9953 vs genuine R^2_corr<=0.0010, runtime 15.295s) [pcc:unverified]
+schema: crypto.experiment/v1
+id: EXP-ML-LEARNABILITY-BEAM-AUDIT-001
+version: 1
+title: "Machine-Learning Coordinate-to-Log-Bit Learnability Controls, EXP-ECDLP-9f7772 (x_mod_7 / beam 8) Trained Solver Audit, and Latent-Linearization-Is-DLP Formalization (LEAD-EXO-ml-learned-models)"
+status: draft
+owner: antigravity
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - ml-learnability-controls
+  - beam-search-audit
+  - latent-linearization
+  - preprocessing-advice
+  - lead-atlas-closure
+links:
+  protocol: research/prime_field_ml_learnability_beam_audit_20261225/PROTOCOL.md
+  results: research/prime_field_ml_learnability_beam_audit_20261225/REPORT.md
+  predecessors:
+    - LEAD-EXO-ml-learned-models
+    - EXP-ECDLP-9f7772
+    - IDEA-20260806-94676a
+    - H-ECDLP-77fa7c
+    - H-ECDLP-15dc5f
+    - DEC-20261025-ebc3a9
+    - DEC-20261025-2963f2
+question:
+  summary: >-
+    Resolving open_next_step exotic atlas lead LEAD-EXO-ml-learned-models (EXP-ECDLP-9f7772,
+    IDEA-20260806-94676a, H-ECDLP-77fa7c): (1) do zero-dep ML learners (MLP, GBDT, L2 logistic
+    probe) trained strictly on affine coordinate features (x([k]P), y([k]P)) detect any excess
+    over 50% chance on LSB(k), MSB(k), or parity(k) across 12b..22b prime-order E(F_p) curves
+    when calibrated against authentic cofactor-2 Legendre and planted coordinate-bit positive
+    controls and random-relabelling nulls; (2) does the frozen EXP-ECDLP-9f7772 candidate
+    (x_mod_7 / exact / beam 8, 2048 training samples, honest W=16 rho fallback) achieve any
+    non-chance beam hits or beat matched cold rho, BSGS, or equal-memory Bernstein-Lange on 48
+    fresh 12b..18b curves (768 targets); (3) does neural/ridge latent linearization
+    phi : F_p^2 -> R^d generalize on held-out E(F_p) pairs vs planted additive/torus controls;
+    and (4) does zero-dependency core Lean 4 formally prove Latent-Linearization-Is-DLP,
+    homomorphism collapse, and the beam-plus-fallback cost lower bound?
+  questions:
+    - id: Q1
+      text: "Across 12b..22b (6 rungs, 24 prime-order curves), do MLP (H=32), GBDT (32x3), and L2 logistic probe achieve >=98% held-out accuracy (>30 sigma) on cofactor-2 Legendre and planted coordinate-bit positive controls while staying at 50.0% +/- 2/sqrt(n_test) (|z|<3.0, TOST +-1.5% equivalent to permutation null) on genuine prime-order E(F_p)?"
+    - id: Q2
+      text: "On 48 fresh 12b..18b prime-order curves (768 targets + nested 192-target core), does EXP-ECDLP-9f7772 (x_mod_7 / exact / beam 8, 2048 training samples + honest W=16 rho fallback) yield 0% non-chance beam hits beyond query count and strictly lose in charged ops30 and wall ms to cold W=16 Pollard rho, BSGS, and equal-memory (2048-point) Bernstein-Lange across 100% verified solves?"
+    - id: Q3
+      text: "On held-out E(F_p) pairs, does latent-linearization training collapse to constant/zero held-out additivity (R^2 ~ 0.00, matching scrambled-group null) while achieving R^2 > 0.99 on planted additive/torus positive controls?"
+    - id: Q4
+      text: "Does zero-dependency core Lean 4 (leanprover/lean4:v4.34.1) prove Exact Latent-Linearization-Is-DLP, Z/Q/coprime homomorphism collapse, and the Beam-Plus-Fallback Cost Lower Bound with >= 24 theorems, 0 sorry, and standard axioms only?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "Positive controls achieve >=98% held-out accuracy (>30 sigma) across all three learners; genuine prime-order E(F_p) stays within 50.0% +/- 2/sqrt(n_test) (|z|<3.0) and passes TOST equivalence within +-1.5% against the random-relabelling permutation null."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "All 3,840/3,840 E2E solves verify [x]P == Q with exact 0 rho A/A work drift; EXP-ECDLP-9f7772 beam hits stay within query-count chance (<= B/N, 0% non-chance hits) and total charged ops30 strictly exceeds cold rho, BSGS, and equal-memory Bernstein-Lange at every rung."
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: "Planted additive/torus positive controls achieve held-out R^2 > 0.99 while genuine E(F_p) collapses (unpenalized std -> 0) or has held-out R^2_corr ~ 0.00 and R^2_add <= 0.00 matching the scrambled-group null."
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: "lean/MlLearnabilityBeamAudit.lean compiles cleanly under leanprover/lean4:v4.34.1 with >= 24 kernel-checked theorems, 0 sorry, zero external dependencies, and standard axioms only."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-ml-learnability-beam-audit-20261225
+  commit: cd701f3d0499bb384584c1414e1079e488379966
+  frozen:
+    - path: research/prime_field_ml_learnability_beam_audit_20261225/PROTOCOL.md
+      sha256: 51dc58ba4ffe8a2f56b65ed4fdf9cb856c52b4fe029504bcd1b5511caebd985a
+    - path: research/prime_field_ml_learnability_beam_audit_20261225/PREDICTIONS.md
+      sha256: 751116f2ea5a5159fed7f7cf43b4ba1ef50e5aaa4becc81bfdc18a2d7bca2f92
+    - path: research/prime_field_ml_learnability_beam_audit_20261225/SEEDS.json
+      sha256: fcc085d6a83615f8911404b7f64d2b54dfd5d7b88ed7dfce88745f5775978885
+    - path: research/prime_field_ml_learnability_beam_audit_20261225/native/Cargo.toml
+      sha256: e6878eedaf5388f52af09af427bc7fa9269a4dfd1445e8d8420377b042789032
+    - path: research/prime_field_ml_learnability_beam_audit_20261225/lean/MlLearnabilityBeamAudit.lean
+      sha256: 227bece2f1ea860d3e255304238c5bfb50ac5b2a32322eb6462ac1abc9c4984f
+paths:
+  root: research/prime_field_ml_learnability_beam_audit_20261225
+  out: research/prime_field_ml_learnability_beam_audit_20261225/results
+matrix:
+  axes:
+    panel1_rung: [12, 14, 16, 18, 20, 22]
+    panel1_learner: ["mlp_h32", "gbdt_32x3", "logreg_l2"]
+    panel2_rung: [12, 14, 16, 18]
+    panel2_arm:
+      - exp_9f7772_beam8_hybrid
+      - cyclefree_pollard_rho
+      - cyclefree_pollard_rho_aa
+      - bsgs_plain
+      - bernstein_lange_advice
+  id_template: "b{{panel2_rung}}-{{panel2_arm}}"
+steps:
+  - id: rust-tests
+    title: "Run zero-dependency Rust unit tests and clippy verification"
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/prime_field_ml_learnability_beam_audit_20261225/native/Cargo.toml]
+    timeout_s: 60
+    on_failure: stop
+  - id: lean-proofs
+    title: "Kernel-check core Lean 4 proofs of Latent-Linearization-Is-DLP, homomorphism collapse, and beam-plus-fallback lower bounds"
+    scope: once
+    runs_on: host
+    cwd: research/prime_field_ml_learnability_beam_audit_20261225/lean
+    argv: [lake, build]
+    timeout_s: 60
+    on_failure: stop
+  - id: measure-ml-learnability-beam-audit
+    title: "Execute Panel 1 learnability control ladder, Panel 2 EXP-ECDLP-9f7772 audit (48 curves, 768 targets), and Panel 3 latent-linearization reconstruction"
+    scope: once
+    runs_on: host
+    needs: [rust-tests, lean-proofs]
+    argv:
+      - cargo
+      - run
+      - --release
+      - --manifest-path
+      - research/prime_field_ml_learnability_beam_audit_20261225/native/Cargo.toml
+      - --
+      - --out
+      - research/prime_field_ml_learnability_beam_audit_20261225/results/measurements.json
+    timeout_s: 40
+    outputs:
+      - research/prime_field_ml_learnability_beam_audit_20261225/results/measurements.json
+    gates:
+      after: [evidence-present]
+    evidence: true
+    on_failure: escalate
+gates:
+  - id: evidence-present
+    kind: checks
+    description: "Structured measurements JSON exists on disk after sweep"
+    checks:
+      - kind: file_exists
+        path: research/prime_field_ml_learnability_beam_audit_20261225/results/measurements.json
+    on_fail: escalate
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      paid: false
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.012
+metrics:
+  - id: panel1-min-pos-control-acc
+    kind: derived
+    unit: ratio
+    description: "Minimum held-out test accuracy across all Panel 1 positive controls (cofactor-2 Legendre and planted coordinate-bit controls; required >= 0.98)."
+    source:
+      file: research/prime_field_ml_learnability_beam_audit_20261225/results/measurements.json
+      path: panel1_min_pos_control_acc
+    primary: true
+  - id: panel1-max-genuine-abs-z
+    kind: derived
+    unit: ratio
+    description: "Maximum |z| excess over 50% chance across Panel 1 genuine prime-order E(F_p) learner-target aggregates (required < 3.0)."
+    source:
+      file: research/prime_field_ml_learnability_beam_audit_20261225/results/measurements.json
+      path: panel1_max_genuine_abs_z
+    primary: true
+  - id: panel2-exact-recovery-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of 3,840 E2E Panel 2 solves verifying [x]P == Q across all 5 arms (required 1.0)."
+    source:
+      file: research/prime_field_ml_learnability_beam_audit_20261225/results/measurements.json
+      path: panel2_exact_recovery_rate
+    primary: true
+  - id: panel2-min-beam-vs-rho-amort-ops30
+    kind: derived
+    unit: ratio
+    description: "Minimum amortized ops30 ratio of EXP-ECDLP-9f7772 beam8 hybrid over cold W=16 Pollard rho across 12b..18b rungs (> 1.0 confirms strict loss)."
+    source:
+      file: research/prime_field_ml_learnability_beam_audit_20261225/results/measurements.json
+      path: panel2_min_beam_vs_rho_amort_ops30
+    primary: true
+  - id: panel3-max-genuine-heldout-r2-corr
+    kind: derived
+    unit: ratio
+    description: "Maximum held-out latent additivity linear R^2_corr on genuine prime-order E(F_p) curves across encoders (~0.00 vs >0.99 on positive controls)."
+    source:
+      file: research/prime_field_ml_learnability_beam_audit_20261225/results/measurements.json
+      path: panel3_max_genuine_heldout_r2_corr
+    primary: true
+outcome:
+  decision_rules:
+    - id: FALSIFIER-ML-COORDINATE-LEAK-OR-BEAM-WIN
+      about: [Q1, Q2, Q3]
+      when: "Panel 1 genuine E(F_p) exceeds chance with |z|>=3.0 and beats permutation null by >1.5%, OR Panel 2 EXP-ECDLP-9f7772 beats query-count chance (z>=3.0) or beats cold rho (<0.95x) / equal-memory Bernstein-Lange (<1.0x) / BSGS (<1.0x), OR Panel 3 genuine E(F_p) achieves held-out R^2_add or R^2_corr > 0.05 exceeding scrambled null by > 0.03"
+      verdict: "falsifier-triggered (non-generic coordinate leakage or learned solver advantage detected)"
+    - id: CLOSED-OBSTRUCTED-PROOF-AND-EMPIRICAL
+      about: [Q1, Q2, Q3, Q4]
+      when: "all positive controls pass (Panel 1 >=98%, Panel 3 R^2>0.99), Panel 2 achieves 3840/3840 exact solves with 0 A/A drift in < 40 s, FALSIFIER-ML-COORDINATE-LEAK-OR-BEAM-WIN is NOT triggered, and Lean 4 proves >= 24 theorems with 0 sorry"
+      verdict: "closed_obstructed (proof + three-panel empirical audit close direct coordinate-to-log ML prediction, EXP-ECDLP-9f7772 x_mod_7/beam 8, and additive latent linearization on prime-order E(F_p))"
+  invalidation:
+    - "Any positive control failing detection (Panel 1 < 98% or Panel 3 R^2 <= 0.99)."
+    - "Any of the 3,840 Panel 2 solves failing [x]P == Q, or non-zero rho A/A work drift."
+    - "Any non-zero sorry or non-standard axiom in lean/MlLearnabilityBeamAudit.lean."
+  censoring:
+    - "Full Panel 1 + Panel 2 + Panel 3 runtime must remain strictly < 40 s."
+reporting:
+  results_file: research/prime_field_ml_learnability_beam_audit_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_ml_learnability_beam_audit_20261225/results/measurements.json
+    - research/prime_field_ml_learnability_beam_audit_20261225/REPORT.md
+    - research/prime_field_ml_learnability_beam_audit_20261225/REPORT.svg
+    - research/prime_field_ml_learnability_beam_audit_20261225/REPORT.pdf
+    - research/prime_field_ml_learnability_beam_audit_20261225/otto_lab/ledger.jsonl
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+  escalate_on: [gate_failed, step_failed, spec_drift, any_error]

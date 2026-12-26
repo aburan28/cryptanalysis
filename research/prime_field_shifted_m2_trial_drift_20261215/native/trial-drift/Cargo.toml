@@ -1,0 +1,12 @@
+[package]
+name = "trial-drift"
+version = "0.1.0"
+edition = "2021"
+description = "Trial-drift attribution for the shifted-m2 QQ-Horner hybrid (follow-up to PR isogeny-labs/cryptanalysis#2795): same fixtures and targets under eight trial-semantics configurations."
+
+[[bin]]
+name = "trial-drift"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3

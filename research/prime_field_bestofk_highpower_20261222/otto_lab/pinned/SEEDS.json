@@ -1,0 +1,21 @@
+{
+  "experiment_id": "BESTOFK-W32-HIGHPOWER-20261222",
+  "primes": [65537, 262147, 1048583],
+  "batch_sizes": [1, 4, 8, 16, 32, 64, 256],
+  "inv_weights": [10, 30],
+  "solves_per_cell": 500,
+  "aa_batch_size": 32,
+  "aa_solves_per_curve": 500,
+  "dp_bits": {
+    "65537": 3,
+    "262147": 4,
+    "1048583": 5
+  },
+  "table_size": 32,
+  "master_seed": 202612220001,
+  "table_seed": 202612220002,
+  "aa_seed": 202612220003,
+  "bootstrap_seed": 202612220004,
+  "bootstrap_resamples": 10000,
+  "otto_ab_seeds": 120
+}

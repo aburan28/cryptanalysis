@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="480" viewBox="0 0 920 480">
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<text x="460" y="28" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#0f172a">PADIC-CANONICAL-CM-LIFT-20261222: p-adic Canonical Torsor Test &amp; CM Hilbert Q-Lift Scaling [pcc:unverified]</text>
+<text x="460" y="47" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#334155">Verdict: OBSTRUCTION_CONFIRMED (falsifier_fired=false) · Planted=1600/1600 · Anomalous=1600/1600 · Max blind sigma=1.49 · CM min ops30 ratio (20-22b)=1.32x [pcc:unverified]</text>
+<rect x="58" y="86" width="372" height="320" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="244.0" y="76" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#1e3a8a">Part 1: Blind E^can(Z/p^3 Z) Lift psi-Ratio z-Score (sigma)</text>
+<rect x="58" y="126.0" width="372" height="240.0" fill="#eff6ff" opacity="0.7"/>
+<line x1="58" y1="126.0" x2="430" y2="126.0" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="5,4"/>
+<line x1="58" y1="366.0" x2="430" y2="366.0" stroke="#94a3b8" stroke-width="1.0" stroke-dasharray="4,4"/>
+<line x1="58" y1="246.0" x2="430" y2="246.0" stroke="#475569" stroke-width="1.0"/>
+<text x="424" y="122.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#dc2626">+3.0 sigma falsifier</text>
+<line x1="54" y1="366.0" x2="58" y2="366.0" stroke="#64748b"/>
+<text x="51" y="369.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155">-3</text>
+<line x1="54" y1="326.0" x2="58" y2="326.0" stroke="#64748b"/>
+<text x="51" y="329.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155">-2</text>
+<line x1="54" y1="286.0" x2="58" y2="286.0" stroke="#64748b"/>
+<text x="51" y="289.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155">-1</text>
+<line x1="54" y1="246.0" x2="58" y2="246.0" stroke="#64748b"/>
+<text x="51" y="249.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155">+0</text>
+<line x1="54" y1="206.0" x2="58" y2="206.0" stroke="#64748b"/>
+<text x="51" y="209.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155">+1</text>
+<line x1="54" y1="166.0" x2="58" y2="166.0" stroke="#64748b"/>
+<text x="51" y="169.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155">+2</text>
+<line x1="54" y1="126.0" x2="58" y2="126.0" stroke="#64748b"/>
+<text x="51" y="129.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155">+3</text>
+<text x="104.5" y="423" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#1e293b">p=101</text>
+<rect x="75.0" y="230.0" width="11" height="16.0" fill="#2563eb" opacity="0.88"/>
+<circle cx="80.5" cy="230.0" r="2.6" fill="#2563eb"/>
+<rect x="91.0" y="210.2" width="11" height="35.8" fill="#059669" opacity="0.88"/>
+<circle cx="96.5" cy="210.2" r="2.6" fill="#059669"/>
+<rect x="107.0" y="210.1" width="11" height="35.9" fill="#d97706" opacity="0.88"/>
+<circle cx="112.5" cy="210.1" r="2.6" fill="#d97706"/>
+<rect x="123.0" y="246.0" width="11" height="72.2" fill="#7c3aed" opacity="0.88"/>
+<circle cx="128.5" cy="318.2" r="2.6" fill="#7c3aed"/>
+<text x="197.5" y="423" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#1e293b">p=257</text>
+<rect x="168.0" y="245.1" width="11" height="1.5" fill="#2563eb" opacity="0.88"/>
+<circle cx="173.5" cy="245.1" r="2.6" fill="#2563eb"/>
+<rect x="184.0" y="246.0" width="11" height="42.1" fill="#059669" opacity="0.88"/>
+<circle cx="189.5" cy="288.1" r="2.6" fill="#059669"/>
+<rect x="200.0" y="246.0" width="11" height="13.6" fill="#d97706" opacity="0.88"/>
+<circle cx="205.5" cy="259.6" r="2.6" fill="#d97706"/>
+<rect x="216.0" y="246.0" width="11" height="12.8" fill="#7c3aed" opacity="0.88"/>
+<circle cx="221.5" cy="258.8" r="2.6" fill="#7c3aed"/>
+<text x="290.5" y="423" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#1e293b">p=509</text>
+<rect x="261.0" y="246.0" width="11" height="20.4" fill="#2563eb" opacity="0.88"/>
+<circle cx="266.5" cy="266.4" r="2.6" fill="#2563eb"/>
+<rect x="277.0" y="246.0" width="11" height="1.5" fill="#059669" opacity="0.88"/>
+<circle cx="282.5" cy="246.2" r="2.6" fill="#059669"/>
+<rect x="293.0" y="186.3" width="11" height="59.7" fill="#d97706" opacity="0.88"/>
+<circle cx="298.5" cy="186.3" r="2.6" fill="#d97706"/>
+<rect x="309.0" y="206.5" width="11" height="39.5" fill="#7c3aed" opacity="0.88"/>
+<circle cx="314.5" cy="206.5" r="2.6" fill="#7c3aed"/>
+<text x="383.5" y="423" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#1e293b">p=1009</text>
+<rect x="354.0" y="246.0" width="11" height="1.5" fill="#2563eb" opacity="0.88"/>
+<circle cx="359.5" cy="246.7" r="2.6" fill="#2563eb"/>
+<rect x="370.0" y="246.0" width="11" height="57.0" fill="#059669" opacity="0.88"/>
+<circle cx="375.5" cy="303.0" r="2.6" fill="#059669"/>
+<rect x="386.0" y="246.0" width="11" height="1.5" fill="#d97706" opacity="0.88"/>
+<circle cx="391.5" cy="246.8" r="2.6" fill="#d97706"/>
+<rect x="402.0" y="246.0" width="11" height="1.5" fill="#7c3aed" opacity="0.88"/>
+<circle cx="407.5" cy="246.8" r="2.6" fill="#7c3aed"/>
+<rect x="68" y="434" width="10" height="10" fill="#2563eb"/>
+<text x="82" y="442" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#1e293b">y-Hensel</text>
+<rect x="158" y="434" width="10" height="10" fill="#059669"/>
+<text x="172" y="442" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#1e293b">x-Teich</text>
+<rect x="248" y="434" width="10" height="10" fill="#d97706"/>
+<text x="262" y="442" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#1e293b">Phi2-dupl</text>
+<rect x="338" y="434" width="10" height="10" fill="#7c3aed"/>
+<text x="352" y="442" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#1e293b">min-v_p</text>
+<rect x="492" y="86" width="392" height="320" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="688.0" y="76" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#1e3a8a">Part 2: Small-|D| CM Q-Lift DLP vs Pollard Rho (log10 ops30)</text>
+<line x1="492" y1="406.0" x2="884" y2="406.0" stroke="#e2e8f0"/>
+<text x="486" y="409.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155">10^4.5</text>
+<line x1="492" y1="299.3" x2="884" y2="299.3" stroke="#e2e8f0"/>
+<text x="486" y="302.3" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155">10^5.0</text>
+<line x1="492" y1="192.7" x2="884" y2="192.7" stroke="#e2e8f0"/>
+<text x="486" y="195.7" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155">10^5.5</text>
+<line x1="492" y1="86.0" x2="884" y2="86.0" stroke="#e2e8f0"/>
+<text x="486" y="89.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155">10^6.0</text>
+<line x1="520.0" y1="406" x2="520.0" y2="410" stroke="#64748b"/>
+<text x="520.0" y="423" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#1e293b">16-bit</text>
+<line x1="632.0" y1="406" x2="632.0" y2="410" stroke="#64748b"/>
+<text x="632.0" y="423" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#1e293b">18-bit</text>
+<line x1="744.0" y1="406" x2="744.0" y2="410" stroke="#64748b"/>
+<text x="744.0" y="423" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#1e293b">20-bit</text>
+<line x1="856.0" y1="406" x2="856.0" y2="410" stroke="#64748b"/>
+<text x="856.0" y="423" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#1e293b">22-bit</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.9" points="520.0,351.2 632.0,329.3 744.0,289.8 856.0,235.0"/>
+<circle cx="520.0" cy="351.2" r="3.0" fill="#2563eb"/>
+<circle cx="632.0" cy="329.3" r="3.0" fill="#2563eb"/>
+<circle cx="744.0" cy="289.8" r="3.0" fill="#2563eb"/>
+<circle cx="856.0" cy="235.0" r="3.0" fill="#2563eb"/>
+<polyline fill="none" stroke="#059669" stroke-width="1.9" points="520.0,343.9 632.0,298.6 744.0,268.1 856.0,203.7"/>
+<circle cx="520.0" cy="343.9" r="3.0" fill="#059669"/>
+<circle cx="632.0" cy="298.6" r="3.0" fill="#059669"/>
+<circle cx="744.0" cy="268.1" r="3.0" fill="#059669"/>
+<circle cx="856.0" cy="203.7" r="3.0" fill="#059669"/>
+<polyline fill="none" stroke="#d97706" stroke-width="1.9" points="520.0,315.3 632.0,294.0 744.0,226.6 856.0,174.4"/>
+<circle cx="520.0" cy="315.3" r="3.0" fill="#d97706"/>
+<circle cx="632.0" cy="294.0" r="3.0" fill="#d97706"/>
+<circle cx="744.0" cy="226.6" r="3.0" fill="#d97706"/>
+<circle cx="856.0" cy="174.4" r="3.0" fill="#d97706"/>
+<polyline fill="none" stroke="#7c3aed" stroke-width="1.9" points="520.0,334.1 632.0,284.5 744.0,233.0 856.0,172.6"/>
+<circle cx="520.0" cy="334.1" r="3.0" fill="#7c3aed"/>
+<circle cx="632.0" cy="284.5" r="3.0" fill="#7c3aed"/>
+<circle cx="744.0" cy="233.0" r="3.0" fill="#7c3aed"/>
+<circle cx="856.0" cy="172.6" r="3.0" fill="#7c3aed"/>
+<polyline fill="none" stroke="#db2777" stroke-width="1.9" points="520.0,334.0 632.0,283.0 744.0,238.6 856.0,156.8"/>
+<circle cx="520.0" cy="334.0" r="3.0" fill="#db2777"/>
+<circle cx="632.0" cy="283.0" r="3.0" fill="#db2777"/>
+<circle cx="744.0" cy="238.6" r="3.0" fill="#db2777"/>
+<circle cx="856.0" cy="156.8" r="3.0" fill="#db2777"/>
+<rect x="517.0" y="331.3" width="6" height="6" fill="#0f172a"/>
+<rect x="629.0" y="316.4" width="6" height="6" fill="#0f172a"/>
+<rect x="741.0" y="301.8" width="6" height="6" fill="#0f172a"/>
+<rect x="853.0" y="286.3" width="6" height="6" fill="#0f172a"/>
+<polyline fill="none" stroke="#0f172a" stroke-width="2.2" stroke-dasharray="6,3" points="520.0,334.3 632.0,319.4 744.0,304.8 856.0,289.3"/>
+<line x1="496" y1="438" x2="508" y2="438" stroke="#2563eb" stroke-width="2.2"/>
+<text x="511" y="442" font-family="DejaVu Sans, sans-serif" font-size="8.8" fill="#1e293b">D=7</text>
+<line x1="554" y1="438" x2="566" y2="438" stroke="#059669" stroke-width="2.2"/>
+<text x="569" y="442" font-family="DejaVu Sans, sans-serif" font-size="8.8" fill="#1e293b">D=8</text>
+<line x1="612" y1="438" x2="624" y2="438" stroke="#d97706" stroke-width="2.2"/>
+<text x="627" y="442" font-family="DejaVu Sans, sans-serif" font-size="8.8" fill="#1e293b">D=11</text>
+<line x1="670" y1="438" x2="682" y2="438" stroke="#7c3aed" stroke-width="2.2"/>
+<text x="685" y="442" font-family="DejaVu Sans, sans-serif" font-size="8.8" fill="#1e293b">D=19</text>
+<line x1="728" y1="438" x2="740" y2="438" stroke="#db2777" stroke-width="2.2"/>
+<text x="743" y="442" font-family="DejaVu Sans, sans-serif" font-size="8.8" fill="#1e293b">D=43</text>
+<line x1="790" y1="438" x2="804" y2="438" stroke="#0f172a" stroke-width="2.2" stroke-dasharray="4,2"/>
+<text x="807" y="442" font-family="DejaVu Sans, sans-serif" font-size="8.8" font-weight="bold" fill="#0f172a">Pollard rho</text>
+<text x="460" y="468" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">CM curve-height slope vs log2(p) = 0.0000 (O(1)) · Q-box smoothness slope = -0.999 · DLP ops30 slope: CM=0.388 vs rho=0.119 [pcc:unverified]</text>
+</svg>

@@ -1,0 +1,25 @@
+{
+ "artifacts": [
+  {
+   "bytes": 2742,
+   "path": "experiments/walk-free-algebra/PROTOCOL.md",
+   "sha256": "867617eb16281edcd45a34d89eccc105cb591c16f635f2f74f0d9bb2c9973d04"
+  },
+  {
+   "bytes": 5972,
+   "path": "experiments/walk-free-algebra/REPORT.md",
+   "sha256": "ff1e1b10f8f9061b5e6edef5ce728b7bead262639cb4f32ee8d14637ccc02e9d"
+  }
+ ],
+ "attestation_id": "152bde158012ec58fb234364c5474839c71e3e372aca8827946bdfbf6545353e",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "walk-free-algebra",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/walk-free-algebra/spec.yaml",
+  "sha256": "c47a7e8106b86a2d324d4cefdb7b314a57a8458da47cc1409ea21f1f10d372f3"
+ },
+ "zk_proof": false
+}

@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="870" height="315" viewBox="0 0 870 315">
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<text x="435" y="19" font-family="DejaVu Sans, sans-serif" font-size="10.8" font-weight="bold" fill="#0f172a" text-anchor="middle">PADIC-VALUATION-JET-RAMIFICATION-20261223: IDEA-436 Flatness, IDEA-004 Jet Annihilation &amp; IDEA-160 / E2E ECDLP</text>
+<rect x="44" y="45" width="250" height="215" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="169.0" y="36" font-family="DejaVu Sans, sans-serif" font-size="8.4" font-weight="bold" fill="#1e3a8a" text-anchor="middle">A. IDEA-436 Valuation &amp; GGM Collapse (47.5k)</text>
+<line x1="44" y1="260.0" x2="294" y2="260.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="40" y="262.5" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#475569" text-anchor="end">0%</text>
+<line x1="44" y1="211.2" x2="294" y2="211.2" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="40" y="213.8" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#475569" text-anchor="end">25%</text>
+<line x1="44" y1="162.5" x2="294" y2="162.5" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="40" y="165.0" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#475569" text-anchor="end">50%</text>
+<line x1="44" y1="113.8" x2="294" y2="113.8" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="40" y="116.2" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#475569" text-anchor="end">75%</text>
+<line x1="44" y1="65.0" x2="294" y2="65.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="40" y="67.5" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#475569" text-anchor="end">100%</text>
+<rect x="56.0" y="65.0" width="26" height="195.0" fill="#15803d" opacity="0.88"/>
+<text x="69.0" y="61.0" font-family="DejaVu Sans, sans-serif" font-size="6.4" font-weight="bold" fill="#0f172a" text-anchor="middle">100%</text>
+<text x="69.0" y="271" font-family="DejaVu Sans, sans-serif" font-size="6.3" fill="#1e293b" text-anchor="middle">Hensel</text>
+<text x="69.0" y="279" font-family="DejaVu Sans, sans-serif" font-size="6.1" fill="#475569" text-anchor="middle">Exact</text>
+<rect x="106.0" y="65.0" width="26" height="195.0" fill="#2563eb" opacity="0.88"/>
+<text x="119.0" y="61.0" font-family="DejaVu Sans, sans-serif" font-size="6.4" font-weight="bold" fill="#0f172a" text-anchor="middle">100%</text>
+<text x="119.0" y="271" font-family="DejaVu Sans, sans-serif" font-size="6.3" fill="#1e293b" text-anchor="middle">Hits</text>
+<text x="119.0" y="279" font-family="DejaVu Sans, sans-serif" font-size="6.1" fill="#475569" text-anchor="middle">inv==r</text>
+<rect x="156.0" y="258.0" width="26" height="2.0" fill="#b91c1c" opacity="0.88"/>
+<text x="169.0" y="254.0" font-family="DejaVu Sans, sans-serif" font-size="6.4" font-weight="bold" fill="#0f172a" text-anchor="middle">0%</text>
+<text x="169.0" y="271" font-family="DejaVu Sans, sans-serif" font-size="6.3" fill="#1e293b" text-anchor="middle">Interm.</text>
+<text x="169.0" y="279" font-family="DejaVu Sans, sans-serif" font-size="6.1" fill="#475569" text-anchor="middle">1<=v<r</text>
+<rect x="206.0" y="258.0" width="26" height="2.0" fill="#dc2626" opacity="0.88"/>
+<text x="219.0" y="254.0" font-family="DejaVu Sans, sans-serif" font-size="6.4" font-weight="bold" fill="#0f172a" text-anchor="middle">0%</text>
+<text x="219.0" y="271" font-family="DejaVu Sans, sans-serif" font-size="6.3" fill="#1e293b" text-anchor="middle">GGM</text>
+<text x="219.0" y="279" font-family="DejaVu Sans, sans-serif" font-size="6.1" fill="#475569" text-anchor="middle">Mism.</text>
+<rect x="256.0" y="65.0" width="26" height="195.0" fill="#7c3aed" opacity="0.88"/>
+<text x="269.0" y="61.0" font-family="DejaVu Sans, sans-serif" font-size="6.4" font-weight="bold" fill="#0f172a" text-anchor="middle">100%</text>
+<text x="269.0" y="271" font-family="DejaVu Sans, sans-serif" font-size="6.3" fill="#1e293b" text-anchor="middle">Anom.</text>
+<text x="269.0" y="279" font-family="DejaVu Sans, sans-serif" font-size="6.1" fill="#475569" text-anchor="middle">1-Q Rec</text>
+<text x="169.0" y="289" font-family="DejaVu Sans, sans-serif" font-size="6.4" fill="#475569" text-anchor="middle">144 ord. curves x r in {1,2,3,4,6}; D2 |Z|=0.68</text>
+<rect x="330" y="45" width="250" height="215" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="455.0" y="36" font-family="DejaVu Sans, sans-serif" font-size="8.4" font-weight="bold" fill="#1e3a8a" text-anchor="middle">B. IDEA-004 Jets (h=1..4) &amp; IDEA-160 Fibers</text>
+<line x1="330" y1="260.0" x2="580" y2="260.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="326" y="262.5" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#475569" text-anchor="end">0%</text>
+<line x1="330" y1="211.2" x2="580" y2="211.2" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="326" y="213.8" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#475569" text-anchor="end">25%</text>
+<line x1="330" y1="162.5" x2="580" y2="162.5" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="326" y="165.0" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#475569" text-anchor="end">50%</text>
+<line x1="330" y1="113.8" x2="580" y2="113.8" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="326" y="116.2" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#475569" text-anchor="end">75%</text>
+<line x1="330" y1="65.0" x2="580" y2="65.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="326" y="67.5" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#475569" text-anchor="end">100%</text>
+<rect x="342.0" y="65.0" width="26" height="195.0" fill="#ea580c" opacity="0.88"/>
+<text x="355.0" y="61.0" font-family="DejaVu Sans, sans-serif" font-size="6.4" font-weight="bold" fill="#0f172a" text-anchor="middle">100%</text>
+<text x="355.0" y="271" font-family="DejaVu Sans, sans-serif" font-size="6.2" fill="#1e293b" text-anchor="middle">Raw Jet</text>
+<text x="355.0" y="279" font-family="DejaVu Sans, sans-serif" font-size="6.0" fill="#475569" text-anchor="middle">Noise</text>
+<rect x="392.0" y="258.0" width="26" height="2.0" fill="#b91c1c" opacity="0.88"/>
+<text x="405.0" y="254.0" font-family="DejaVu Sans, sans-serif" font-size="6.4" font-weight="bold" fill="#0f172a" text-anchor="middle">0%</text>
+<text x="405.0" y="271" font-family="DejaVu Sans, sans-serif" font-size="6.2" fill="#1e293b" text-anchor="middle">Inv Jet</text>
+<text x="405.0" y="279" font-family="DejaVu Sans, sans-serif" font-size="6.0" fill="#475569" text-anchor="middle">J_h^inv!=0</text>
+<rect x="442.0" y="65.0" width="26" height="195.0" fill="#15803d" opacity="0.88"/>
+<text x="455.0" y="61.0" font-family="DejaVu Sans, sans-serif" font-size="6.4" font-weight="bold" fill="#0f172a" text-anchor="middle">100%</text>
+<text x="455.0" y="271" font-family="DejaVu Sans, sans-serif" font-size="6.2" fill="#1e293b" text-anchor="middle">Dual/Anom</text>
+<text x="455.0" y="279" font-family="DejaVu Sans, sans-serif" font-size="6.0" fill="#475569" text-anchor="middle">Ctrl Rec</text>
+<rect x="492.0" y="258.0" width="26" height="2.0" fill="#dc2626" opacity="0.88"/>
+<text x="505.0" y="254.0" font-family="DejaVu Sans, sans-serif" font-size="6.4" font-weight="bold" fill="#0f172a" text-anchor="middle">0.00b</text>
+<text x="505.0" y="271" font-family="DejaVu Sans, sans-serif" font-size="6.2" fill="#1e293b" text-anchor="middle">Fiber MI</text>
+<text x="505.0" y="279" font-family="DejaVu Sans, sans-serif" font-size="6.0" fill="#475569" text-anchor="middle">[p]/[ell]</text>
+<rect x="542.0" y="65.0" width="26" height="195.0" fill="#2563eb" opacity="0.88"/>
+<text x="555.0" y="61.0" font-family="DejaVu Sans, sans-serif" font-size="6.4" font-weight="bold" fill="#0f172a" text-anchor="middle">1.00b</text>
+<text x="555.0" y="271" font-family="DejaVu Sans, sans-serif" font-size="6.2" fill="#1e293b" text-anchor="middle">Lubin-Tate</text>
+<text x="555.0" y="279" font-family="DejaVu Sans, sans-serif" font-size="6.0" fill="#475569" text-anchor="middle">Ctrl MI</text>
+<text x="455.0" y="289" font-family="DejaVu Sans, sans-serif" font-size="6.4" fill="#475569" text-anchor="middle">640 jet cells + 360 [p] + 2,560 [ell] fibers vs ctrls</text>
+<rect x="616" y="45" width="238" height="215" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="735.0" y="36" font-family="DejaVu Sans, sans-serif" font-size="8.4" font-weight="bold" fill="#1e3a8a" text-anchor="middle">C. Cold 12b..20b ECDLP Median ops30 (log10)</text>
+<line x1="616" y1="260.0" x2="854" y2="260.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="612" y="262.5" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#475569" text-anchor="end">10^3</text>
+<line x1="616" y1="208.8" x2="854" y2="208.8" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="612" y="211.3" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#475569" text-anchor="end">10^4</text>
+<line x1="616" y1="157.6" x2="854" y2="157.6" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="612" y="160.1" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#475569" text-anchor="end">10^5</text>
+<line x1="616" y1="106.4" x2="854" y2="106.4" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="612" y="108.9" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#475569" text-anchor="end">10^6</text>
+<line x1="616" y1="55.2" x2="854" y2="55.2" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="612" y="57.7" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#475569" text-anchor="end">10^7</text>
+<line x1="632.0" y1="45" x2="632.0" y2="260" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="632.0" y="272" font-family="DejaVu Sans, sans-serif" font-size="7.0" fill="#475569" text-anchor="middle">12b</text>
+<line x1="683.5" y1="45" x2="683.5" y2="260" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="683.5" y="272" font-family="DejaVu Sans, sans-serif" font-size="7.0" fill="#475569" text-anchor="middle">14b</text>
+<line x1="735.0" y1="45" x2="735.0" y2="260" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="735.0" y="272" font-family="DejaVu Sans, sans-serif" font-size="7.0" fill="#475569" text-anchor="middle">16b</text>
+<line x1="786.5" y1="45" x2="786.5" y2="260" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="786.5" y="272" font-family="DejaVu Sans, sans-serif" font-size="7.0" fill="#475569" text-anchor="middle">18b</text>
+<line x1="838.0" y1="45" x2="838.0" y2="260" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="838.0" y="272" font-family="DejaVu Sans, sans-serif" font-size="7.0" fill="#475569" text-anchor="middle">20b</text>
+<text x="735.0" y="285" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#1e293b" text-anchor="middle">Prime Ladder (480 / 480 Verified Solves)</text>
+<polyline fill="none" stroke="#b91c1c" stroke-width="1.9" points="632.0,182.9 683.5,149.6 735.0,123.5 786.5,90.5 838.0,61.8"/>
+<circle cx="632.0" cy="182.9" r="2.3" fill="#b91c1c"/>
+<circle cx="683.5" cy="149.6" r="2.3" fill="#b91c1c"/>
+<circle cx="735.0" cy="123.5" r="2.3" fill="#b91c1c"/>
+<circle cx="786.5" cy="90.5" r="2.3" fill="#b91c1c"/>
+<circle cx="838.0" cy="61.8" r="2.3" fill="#b91c1c"/>
+<rect x="621" y="48.0" width="182" height="10" fill="#ffffff" fill-opacity="0.88"/>
+<line x1="624" y1="52.5" x2="636" y2="52.5" stroke="#b91c1c" stroke-width="1.9"/>
+<text x="640" y="55.0" font-family="DejaVu Sans, sans-serif" font-size="6.1" fill="#0f172a">padic_val_search (7.46M @ 20b, exp=0.98)</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.9" stroke-dasharray="4,2" points="632.0,235.0 683.5,217.8 735.0,203.0 786.5,184.8 838.0,173.9"/>
+<circle cx="632.0" cy="235.0" r="2.3" fill="#2563eb"/>
+<circle cx="683.5" cy="217.8" r="2.3" fill="#2563eb"/>
+<circle cx="735.0" cy="203.0" r="2.3" fill="#2563eb"/>
+<circle cx="786.5" cy="184.8" r="2.3" fill="#2563eb"/>
+<circle cx="838.0" cy="173.9" r="2.3" fill="#2563eb"/>
+<rect x="621" y="59.0" width="182" height="10" fill="#ffffff" fill-opacity="0.88"/>
+<line x1="624" y1="63.5" x2="636" y2="63.5" stroke="#2563eb" stroke-width="1.9" stroke-dasharray="4,2"/>
+<text x="640" y="66.0" font-family="DejaVu Sans, sans-serif" font-size="6.1" fill="#0f172a">bsgs_plain (48.0k @ 20b, exp=0.50)</text>
+<polyline fill="none" stroke="#15803d" stroke-width="1.9" points="632.0,215.5 683.5,209.1 735.0,202.9 786.5,197.2 838.0,186.6"/>
+<circle cx="632.0" cy="215.5" r="2.3" fill="#15803d"/>
+<circle cx="683.5" cy="209.1" r="2.3" fill="#15803d"/>
+<circle cx="735.0" cy="202.9" r="2.3" fill="#15803d"/>
+<circle cx="786.5" cy="197.2" r="2.3" fill="#15803d"/>
+<circle cx="838.0" cy="186.6" r="2.3" fill="#15803d"/>
+<rect x="621" y="70.0" width="182" height="10" fill="#ffffff" fill-opacity="0.88"/>
+<line x1="624" y1="74.5" x2="636" y2="74.5" stroke="#15803d" stroke-width="1.9"/>
+<text x="640" y="77.0" font-family="DejaVu Sans, sans-serif" font-size="6.1" fill="#0f172a">pollard_rho W=16 (27.2k @ 20b, 274x faster)</text>
+</svg>

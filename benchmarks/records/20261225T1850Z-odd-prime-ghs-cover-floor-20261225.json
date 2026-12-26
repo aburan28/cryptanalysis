@@ -1,0 +1,170 @@
+{
+  "branch": "research/odd-prime-ghs-cover-floor-20261225",
+  "closed_utc": "2026-12-25T18:53:07+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/odd_prime_ghs_cover_floor_20261225/native/target/release/odd-prime-ghs-cover-floor",
+        "--seeds",
+        "research/odd_prime_ghs_cover_floor_20261225/SEEDS.json",
+        "--out-dir",
+        "research/odd_prime_ghs_cover_floor_20261225/results"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T18:50:24+00:00",
+      "wall_s": 30.115
+    }
+  ],
+  "commit": "72aaa76a0c52b217d82459c8138efc7edbf0a13d",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T18:50:24+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1850Z-odd-prime-ghs-cover-floor-20261225",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "n7_q3_genus7_hits",
+      "note": "exact 147/365 (40.27%)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 147.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "n7_q5_genus7_hits",
+      "note": "exact 1253/13021 (9.62%)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1253.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "n7_q7_genus7_hits",
+      "note": "exact 4782/137258 (3.48%)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 4782.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "n7_q11_genus7_hits",
+      "note": "exact 29344/3247862 (0.9035%)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 29344.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "n7_oos_density_slope",
+      "note": "OLS log-log slope over q in {5,7,11}",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": -2.999548
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "q3_stratified_violations",
+      "note": "214 models x 435,847,959 structures, P7=85/85",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "lean_theorems",
+      "note": "OddPrimeGhsCoverFloor.lean, 0 sorry",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 67.0
+    }
+  ],
+  "problem": "ecdlp:odd-prime-ghs-cover-floor",
+  "raw": [
+    {
+      "bytes": 11559,
+      "path": "research/odd_prime_ghs_cover_floor_20261225/results/summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/28/28098c4ef7769556734040d22c43d76c0fd8dee4baa2242872c144502befb683",
+      "sha256": "28098c4ef7769556734040d22c43d76c0fd8dee4baa2242872c144502befb683",
+      "uploaded": false
+    },
+    {
+      "bytes": 784,
+      "path": "research/odd_prime_ghs_cover_floor_20261225/results/panel1_spectra.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/bd/bdb20918505907b9a7662dd5bc9e82b4caf78d764715c411d387d067dfa886e2",
+      "sha256": "bdb20918505907b9a7662dd5bc9e82b4caf78d764715c411d387d067dfa886e2",
+      "uploaded": false
+    },
+    {
+      "bytes": 311,
+      "path": "research/odd_prime_ghs_cover_floor_20261225/results/panel2_n7_census.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/7c/7c6b8ab3be483a82d9a61fc8df7e738d0ea1fb48b30536201fffabf8cd9d13e6",
+      "sha256": "7c6b8ab3be483a82d9a61fc8df7e738d0ea1fb48b30536201fffabf8cd9d13e6",
+      "uploaded": false
+    },
+    {
+      "bytes": 295,
+      "path": "research/odd_prime_ghs_cover_floor_20261225/results/panel3_volcano_reach.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/c8/c845529efe85e38bb2b09cad0e1fff2a177844b0135459401aa35c2aed688804",
+      "sha256": "c845529efe85e38bb2b09cad0e1fff2a177844b0135459401aa35c2aed688804",
+      "uploaded": false
+    },
+    {
+      "bytes": 1149,
+      "path": "research/odd_prime_ghs_cover_floor_20261225/results/panel3_crypto_259b_cost.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/13/13618d2b1203ca10fae9b1dc81efe78a3f33cfda38ee512d4756c9702270f6bc",
+      "sha256": "13618d2b1203ca10fae9b1dc81efe78a3f33cfda38ee512d4756c9702270f6bc",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/odd_prime_ghs_cover_floor_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/odd_prime_ghs_cover_floor_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "odd-prime-ghs-cover-floor-20261225",
+  "status": "measured",
+  "summary": "Resolved LEAD-TRF-odd-prime-ghs-cover-floor in 30.115s: exact odd-char prime-degree GHS floors (g=3,5,7,1793 for n=3,5,7,11), exact n=7 census (147/365, 1253/13021, 4782/137258, 29344/3247862, slope -2.9995), 0 violations over 214 x 435.8M q=3 structures, charged walk M0/M1/M2 audit, transfers_to_prime_field_fp=false, 67 Lean 4 theorems (0 sorry) [pcc:unverified]",
+  "validation": null
+}

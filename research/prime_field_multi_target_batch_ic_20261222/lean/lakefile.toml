@@ -1,0 +1,5 @@
+name = "MultiTargetBatchIC"
+defaultTargets = ["MultiTargetBatchIC"]
+
+[[lean_lib]]
+name = "MultiTargetBatchIC"

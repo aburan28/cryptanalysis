@@ -1,0 +1,7 @@
+[package]
+name = "l3_compression_budget"
+version = "0.1.0"
+edition = "2021"
+description = "Experiment L3: Measured compression budget of smooth sets S_3 and S_4 on prime-order elliptic curves"
+
+[dependencies]

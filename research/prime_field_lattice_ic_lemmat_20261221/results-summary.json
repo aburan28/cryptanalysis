@@ -1,0 +1,23 @@
+{
+  "study_id": "LATTICE-IC-LEMMA-T-20261221",
+  "root_seed": 2026122101,
+  "planted_control_passed": 21,
+  "planted_control_total": 21,
+  "lemma_t_floor_passed": 72,
+  "lemma_t_floor_total": 72,
+  "core_primes_where_treatment_beats_density": 3,
+  "scaling_primes_where_treatment_beats_rho": 0,
+  "falsifier_triggered": true,
+  "rank2_f25_control": {"a":[0,1],"b":[1,4],"group_size":24,"max_order":12,"structure":"Z/2 x Z/12","unsolvable_targets":12,"rejected_by_gate":true,"false_solves":0},
+  "core_results": [
+    {"p":43,"a":1,"b":3,"r":47,"fb_size":7,"budget":60,"native_s3_density_ppm":1515,"aa_density_ppm":1581,"gauss_lll_density_ppm":382,"newton_shift_density_ppm":2732,"native_s3_indep_rels_sum":18,"gauss_lll_indep_rels_sum":20,"newton_shift_indep_rels_sum":20,"native_s3_charged_ops_avg":3997,"gauss_lll_charged_ops_avg":17413,"gauss_lll_extra_ops_avg":12292,"newton_shift_charged_ops_avg":2444,"rho_charged_ops_avg":2518},
+    {"p":97,"a":1,"b":1,"r":97,"fb_size":10,"budget":80,"native_s3_density_ppm":1035,"aa_density_ppm":1292,"gauss_lll_density_ppm":207,"newton_shift_density_ppm":1039,"native_s3_indep_rels_sum":21,"gauss_lll_indep_rels_sum":16,"newton_shift_indep_rels_sum":13,"native_s3_charged_ops_avg":6742,"gauss_lll_charged_ops_avg":25569,"gauss_lll_extra_ops_avg":16378,"newton_shift_charged_ops_avg":4168,"rho_charged_ops_avg":3338},
+    {"p":101,"a":1,"b":32,"r":101,"fb_size":11,"budget":88,"native_s3_density_ppm":1207,"aa_density_ppm":1239,"gauss_lll_density_ppm":300,"newton_shift_density_ppm":1410,"native_s3_indep_rels_sum":27,"gauss_lll_indep_rels_sum":24,"newton_shift_indep_rels_sum":18,"native_s3_charged_ops_avg":7486,"gauss_lll_charged_ops_avg":26500,"gauss_lll_extra_ops_avg":17464,"newton_shift_charged_ops_avg":4332,"rho_charged_ops_avg":3201}
+  ],
+  "scaling_results": [
+    {"p":1009,"a":1,"b":14,"r":1013,"fb_size":32,"budget":64,"native_s3_cold_ops_avg":11200,"gauss_lll_cold_ops_avg":27278,"newton_shift_cold_ops_avg":8735,"rho_cold_ops_avg":5893,"rho_solved":3,"native_s3_density_ppm":464,"gauss_lll_density_ppm":197,"newton_shift_density_ppm":326},
+    {"p":4099,"a":1,"b":34,"r":4049,"fb_size":64,"budget":128,"native_s3_cold_ops_avg":28871,"gauss_lll_cold_ops_avg":66422,"newton_shift_cold_ops_avg":25241,"rho_cold_ops_avg":8111,"rho_solved":3,"native_s3_density_ppm":158,"gauss_lll_density_ppm":107,"newton_shift_density_ppm":184},
+    {"p":16411,"a":1,"b":36,"r":16657,"fb_size":130,"budget":260,"native_s3_cold_ops_avg":98653,"gauss_lll_cold_ops_avg":172545,"newton_shift_cold_ops_avg":91458,"rho_cold_ops_avg":11718,"rho_solved":3,"native_s3_density_ppm":64,"gauss_lll_density_ppm":45,"newton_shift_density_ppm":99},
+    {"p":65537,"a":1,"b":125,"r":65537,"fb_size":257,"budget":400,"native_s3_cold_ops_avg":213723,"gauss_lll_cold_ops_avg":1033914,"newton_shift_cold_ops_avg":276058,"rho_cold_ops_avg":18848,"rho_solved":3,"native_s3_density_ppm":22,"gauss_lll_density_ppm":7,"newton_shift_density_ppm":21}
+  ]
+}

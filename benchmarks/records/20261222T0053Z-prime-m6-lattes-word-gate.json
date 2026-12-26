@@ -1,0 +1,75 @@
+{
+  "branch": "research/prime-m6-lattes-word-20261222",
+  "closed_utc": "2026-12-22T00:57:03+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/bin/sh",
+        "-c",
+        "/tmp/prime_m6_lattes_word_gate > research/prime_m6_lattes_word_20261222/raw.csv"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T00:53:51+00:00",
+      "wall_s": 0.534
+    }
+  ],
+  "commit": "50d413141a8304b67be36759732f569f21b5880e",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T00:53:50+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T0053Z-prime-m6-lattes-word-gate",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "captured_generic_sources",
+      "note": "Zero in all eight complete toy-arm censuses; adaptive scaling remains inconclusive",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    }
+  ],
+  "problem": "prime-field-six-summand-decomposition",
+  "raw": [
+    {
+      "bytes": 1906,
+      "path": "research/prime_m6_lattes_word_20261222/raw.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/a8/a83278d3419a9c4716745dbffa24ea1c823dfa82f52b8c4c4319c0d55d3d2a59",
+      "sha256": "a83278d3419a9c4716745dbffa24ea1c823dfa82f52b8c4c4319c0d55d3d2a59",
+      "uploaded": false
+    },
+    {
+      "bytes": 2086,
+      "path": "research/prime_m6_lattes_word_20261222/audit.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/4a/4abe825745cb8c705dcba0f3a2d6f7779e8dcda6c25c1439f8353f22305d91ca",
+      "sha256": "4abe825745cb8c705dcba0f3a2d6f7779e8dcda6c25c1439f8353f22305d91ca",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_lattes_word_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_lattes_word_20261222/pullback_gate.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-lattes-word-gate",
+  "status": "measured",
+  "summary": "Complete exact four-curve m2/m3 pullback-word census: no captured generic sources, maximum two matches; fixed m fails asymptotically, adaptive growing m remains inconclusive",
+  "validation": null
+}

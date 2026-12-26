@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="320" viewBox="0 0 880 320">
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<text x="440" y="19" font-family="DejaVu Sans, sans-serif" font-size="11.2" font-weight="bold" fill="#0f172a" text-anchor="middle">LANGE-WINTERHOF-INTERP-BOUND-20261223: Subset Degree Saturation, Degree-D Weil Ratios, &amp; Cold ops30 Scaling</text>
+<rect x="46" y="44" width="244" height="222" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="168.0" y="36" font-family="DejaVu Sans, sans-serif" font-size="8.6" font-weight="bold" fill="#1e3a8a" text-anchor="middle">A. Panel 1: Exact Degree vs Subset Size (10..16b)</text>
+<line x1="46" y1="230.7" x2="290" y2="230.7" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="42" y="233.7" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#475569" text-anchor="end">10</text>
+<line x1="46" y1="180.2" x2="290" y2="180.2" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="42" y="183.2" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#475569" text-anchor="end">10^2</text>
+<line x1="46" y1="129.8" x2="290" y2="129.8" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="42" y="132.8" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#475569" text-anchor="end">10^3</text>
+<line x1="46" y1="79.3" x2="290" y2="79.3" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="42" y="82.3" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#475569" text-anchor="end">10^4</text>
+<line x1="46.0" y1="44" x2="46.0" y2="266" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="46.0" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569" text-anchor="middle">10b</text>
+<line x1="127.3" y1="44" x2="127.3" y2="266" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="127.3" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569" text-anchor="middle">12b</text>
+<line x1="208.7" y1="44" x2="208.7" y2="266" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="208.7" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569" text-anchor="middle">14b</text>
+<line x1="290.0" y1="44" x2="290.0" y2="266" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="290.0" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569" text-anchor="middle">16b</text>
+<text x="168.0" y="291" font-family="DejaVu Sans, sans-serif" font-size="7.6" fill="#1e293b" text-anchor="middle">Curve Bits (12 curves/rung, 288 cells)</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="1.6" points="46.0,147.9 127.3,119.1 208.7,87.7 290.0,58.6"/>
+<circle cx="46.0" cy="147.9" r="2.0" fill="#dc2626"/>
+<circle cx="127.3" cy="119.1" r="2.0" fill="#dc2626"/>
+<circle cx="208.7" cy="87.7" r="2.0" fill="#dc2626"/>
+<circle cx="290.0" cy="58.6" r="2.0" fill="#dc2626"/>
+<rect x="50" y="48.0" width="136" height="9.4" fill="#ffffff" fill-opacity="0.88"/>
+<line x1="53" y1="52.5" x2="64" y2="52.5" stroke="#dc2626" stroke-width="1.5"/>
+<text x="67" y="55.0" font-family="DejaVu Sans, sans-serif" font-size="6.3" fill="#0f172a">ECDL/g1/ECDH s=0 (100% M-1)</text>
+<polyline fill="none" stroke="#ea580c" stroke-width="1.6" stroke-dasharray="4,2" points="46.0,150.2 127.3,121.4 208.7,90.0 290.0,60.9"/>
+<circle cx="46.0" cy="150.2" r="2.0" fill="#ea580c"/>
+<circle cx="127.3" cy="121.4" r="2.0" fill="#ea580c"/>
+<circle cx="208.7" cy="90.0" r="2.0" fill="#ea580c"/>
+<circle cx="290.0" cy="60.9" r="2.0" fill="#ea580c"/>
+<rect x="50" y="58.2" width="136" height="9.4" fill="#ffffff" fill-opacity="0.88"/>
+<line x1="53" y1="62.7" x2="64" y2="62.7" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4,2"/>
+<text x="67" y="65.2" font-family="DejaVu Sans, sans-serif" font-size="6.3" fill="#0f172a">ECDL/g1/ECDH s=M/10</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="2,2" points="46.0,178.3 127.3,149.4 208.7,118.0 290.0,89.0"/>
+<circle cx="46.0" cy="178.3" r="2.0" fill="#2563eb"/>
+<circle cx="127.3" cy="149.4" r="2.0" fill="#2563eb"/>
+<circle cx="208.7" cy="118.0" r="2.0" fill="#2563eb"/>
+<circle cx="290.0" cy="89.0" r="2.0" fill="#2563eb"/>
+<rect x="50" y="68.4" width="136" height="9.4" fill="#ffffff" fill-opacity="0.88"/>
+<line x1="53" y1="72.9" x2="64" y2="72.9" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="2,2"/>
+<text x="67" y="75.4" font-family="DejaVu Sans, sans-serif" font-size="6.3" fill="#0f172a">LW lower bound (M-2s-1)/4</text>
+<polyline fill="none" stroke="#15803d" stroke-width="1.6" points="46.0,250.8 127.3,250.8 208.7,250.8 290.0,250.8"/>
+<circle cx="46.0" cy="250.8" r="2.0" fill="#15803d"/>
+<circle cx="127.3" cy="250.8" r="2.0" fill="#15803d"/>
+<circle cx="208.7" cy="250.8" r="2.0" fill="#15803d"/>
+<circle cx="290.0" cy="250.8" r="2.0" fill="#15803d"/>
+<rect x="50" y="78.6" width="136" height="9.4" fill="#ffffff" fill-opacity="0.88"/>
+<line x1="53" y1="83.1" x2="64" y2="83.1" stroke="#15803d" stroke-width="1.5"/>
+<text x="67" y="85.6" font-family="DejaVu Sans, sans-serif" font-size="6.3" fill="#0f172a">Planted deg-4 ctrl (exact 4)</text>
+<rect x="338" y="44" width="244" height="222" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="460.0" y="36" font-family="DejaVu Sans, sans-serif" font-size="8.6" font-weight="bold" fill="#1e3a8a" text-anchor="middle">B. Panel 2: Max Weil Ratio bias/(D/sqrt N)</text>
+<line x1="338" y1="266.0" x2="582" y2="266.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="334" y="269.0" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#475569" text-anchor="end">0.1</text>
+<line x1="338" y1="216.7" x2="582" y2="216.7" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="334" y="219.7" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#475569" text-anchor="end">1</text>
+<line x1="338" y1="182.2" x2="582" y2="182.2" stroke="#dc2626" stroke-width="1.0" stroke-dasharray="4,2"/>
+<text x="334" y="185.2" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#b91c1c" text-anchor="end">5</text>
+<line x1="338" y1="118.0" x2="582" y2="118.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="334" y="121.0" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#475569" text-anchor="end">100</text>
+<line x1="338" y1="68.7" x2="582" y2="68.7" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="334" y="71.7" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#475569" text-anchor="end">10^3</text>
+<line x1="352.0" y1="44" x2="352.0" y2="266" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="352.0" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569" text-anchor="middle">D=1</text>
+<line x1="395.2" y1="44" x2="395.2" y2="266" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="395.2" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569" text-anchor="middle">D=2</text>
+<line x1="438.4" y1="44" x2="438.4" y2="266" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="438.4" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569" text-anchor="middle">D=3</text>
+<line x1="481.6" y1="44" x2="481.6" y2="266" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="481.6" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569" text-anchor="middle">D=4</text>
+<line x1="524.8" y1="44" x2="524.8" y2="266" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="524.8" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569" text-anchor="middle">D=6</text>
+<line x1="568.0" y1="44" x2="568.0" y2="266" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="568.0" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569" text-anchor="middle">D=8</text>
+<text x="460.0" y="291" font-family="DejaVu Sans, sans-serif" font-size="7.6" fill="#1e293b" text-anchor="middle">Polynomial Degree D (red line = 5.0 Bonf.)</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="1.5" points="352.0,57.7 395.2,69.9 438.4,81.2 481.6,84.8 524.8,93.5 568.0,99.6"/>
+<circle cx="352.0" cy="57.7" r="2.0" fill="#dc2626"/>
+<circle cx="395.2" cy="69.9" r="2.0" fill="#dc2626"/>
+<circle cx="438.4" cy="81.2" r="2.0" fill="#dc2626"/>
+<circle cx="481.6" cy="84.8" r="2.0" fill="#dc2626"/>
+<circle cx="524.8" cy="93.5" r="2.0" fill="#dc2626"/>
+<circle cx="568.0" cy="99.6" r="2.0" fill="#dc2626"/>
+<rect x="448" y="48.0" width="131" height="9.2" fill="#ffffff" fill-opacity="0.88"/>
+<line x1="451" y1="52.5" x2="462" y2="52.5" stroke="#dc2626" stroke-width="1.5"/>
+<text x="465" y="55.0" font-family="DejaVu Sans, sans-serif" font-size="6.1" fill="#0f172a">22b planted/cofactor-2 posctrl</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.5" points="352.0,183.5 395.2,208.1 438.4,218.0 481.6,218.6 524.8,231.6 568.0,244.3"/>
+<circle cx="352.0" cy="183.5" r="2.0" fill="#2563eb"/>
+<circle cx="395.2" cy="208.1" r="2.0" fill="#2563eb"/>
+<circle cx="438.4" cy="218.0" r="2.0" fill="#2563eb"/>
+<circle cx="481.6" cy="218.6" r="2.0" fill="#2563eb"/>
+<circle cx="524.8" cy="231.6" r="2.0" fill="#2563eb"/>
+<circle cx="568.0" cy="244.3" r="2.0" fill="#2563eb"/>
+<rect x="448" y="58.0" width="131" height="9.2" fill="#ffffff" fill-opacity="0.88"/>
+<line x1="451" y1="62.5" x2="462" y2="62.5" stroke="#2563eb" stroke-width="1.5"/>
+<text x="465" y="65.0" font-family="DejaVu Sans, sans-serif" font-size="6.1" fill="#0f172a">16b ordinary max (0/252 &gt; 5)</text>
+<polyline fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4,2" points="352.0,193.3 395.2,212.4 438.4,212.0 481.6,223.7 524.8,235.3 568.0,236.7"/>
+<circle cx="352.0" cy="193.3" r="2.0" fill="#7c3aed"/>
+<circle cx="395.2" cy="212.4" r="2.0" fill="#7c3aed"/>
+<circle cx="438.4" cy="212.0" r="2.0" fill="#7c3aed"/>
+<circle cx="481.6" cy="223.7" r="2.0" fill="#7c3aed"/>
+<circle cx="524.8" cy="235.3" r="2.0" fill="#7c3aed"/>
+<circle cx="568.0" cy="236.7" r="2.0" fill="#7c3aed"/>
+<rect x="448" y="68.0" width="131" height="9.2" fill="#ffffff" fill-opacity="0.88"/>
+<line x1="451" y1="72.5" x2="462" y2="72.5" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4,2"/>
+<text x="465" y="75.0" font-family="DejaVu Sans, sans-serif" font-size="6.1" fill="#0f172a">20b ordinary max (0/252 &gt; 5)</text>
+<polyline fill="none" stroke="#15803d" stroke-width="1.5" points="352.0,188.3 395.2,203.2 438.4,212.2 481.6,226.5 524.8,228.9 568.0,235.2"/>
+<circle cx="352.0" cy="188.3" r="2.0" fill="#15803d"/>
+<circle cx="395.2" cy="203.2" r="2.0" fill="#15803d"/>
+<circle cx="438.4" cy="212.2" r="2.0" fill="#15803d"/>
+<circle cx="481.6" cy="226.5" r="2.0" fill="#15803d"/>
+<circle cx="524.8" cy="228.9" r="2.0" fill="#15803d"/>
+<circle cx="568.0" cy="235.2" r="2.0" fill="#15803d"/>
+<rect x="448" y="78.0" width="131" height="9.2" fill="#ffffff" fill-opacity="0.88"/>
+<line x1="451" y1="82.5" x2="462" y2="82.5" stroke="#15803d" stroke-width="1.5"/>
+<text x="465" y="85.0" font-family="DejaVu Sans, sans-serif" font-size="6.1" fill="#0f172a">22b ordinary max (0/168 &gt; 5)</text>
+<rect x="630" y="44" width="234" height="222" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="747.0" y="36" font-family="DejaVu Sans, sans-serif" font-size="8.6" font-weight="bold" fill="#1e3a8a" text-anchor="middle">C. Panel 3: Cold ops30 (log10) vs Bits</text>
+<line x1="630" y1="266.0" x2="864" y2="266.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="626" y="269.0" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#475569" text-anchor="end">10^3</text>
+<line x1="630" y1="206.8" x2="864" y2="206.8" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="626" y="209.8" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#475569" text-anchor="end">10^5</text>
+<line x1="630" y1="147.6" x2="864" y2="147.6" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="626" y="150.6" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#475569" text-anchor="end">10^7</text>
+<line x1="630" y1="88.4" x2="864" y2="88.4" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="626" y="91.4" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#475569" text-anchor="end">10^9</text>
+<line x1="630" y1="58.8" x2="864" y2="58.8" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="626" y="61.8" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#475569" text-anchor="end">10^10</text>
+<line x1="630.0" y1="44" x2="630.0" y2="266" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="630.0" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569" text-anchor="middle">12b</text>
+<line x1="708.0" y1="44" x2="708.0" y2="266" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="708.0" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569" text-anchor="middle">14b</text>
+<line x1="786.0" y1="44" x2="786.0" y2="266" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="786.0" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569" text-anchor="middle">16b</text>
+<line x1="864.0" y1="44" x2="864.0" y2="266" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="864.0" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569" text-anchor="middle">18b</text>
+<text x="747.0" y="291" font-family="DejaVu Sans, sans-serif" font-size="7.6" fill="#1e293b" text-anchor="middle">Curve Bits (8 instances/rung, 100% ver.)</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="1.6" points="630.0,169.4 708.0,134.5 786.0,93.9 864.0,57.3"/>
+<circle cx="630.0" cy="169.4" r="2.0" fill="#dc2626"/>
+<circle cx="708.0" cy="134.5" r="2.0" fill="#dc2626"/>
+<circle cx="786.0" cy="93.9" r="2.0" fill="#dc2626"/>
+<circle cx="864.0" cy="57.3" r="2.0" fill="#dc2626"/>
+<rect x="634" y="48.0" width="136" height="9.4" fill="#ffffff" fill-opacity="0.88"/>
+<line x1="637" y1="52.5" x2="648" y2="52.5" stroke="#dc2626" stroke-width="1.5"/>
+<text x="651" y="55.0" font-family="DejaVu Sans, sans-serif" font-size="6.2" fill="#0f172a">ECDL interp (alpha=2.00)</text>
+<polyline fill="none" stroke="#ea580c" stroke-width="1.6" stroke-dasharray="4,2" points="630.0,169.4 708.0,134.5 786.0,93.9 864.0,57.3"/>
+<circle cx="630.0" cy="169.4" r="2.0" fill="#ea580c"/>
+<circle cx="708.0" cy="134.5" r="2.0" fill="#ea580c"/>
+<circle cx="786.0" cy="93.9" r="2.0" fill="#ea580c"/>
+<circle cx="864.0" cy="57.3" r="2.0" fill="#ea580c"/>
+<rect x="634" y="58.2" width="136" height="9.4" fill="#ffffff" fill-opacity="0.88"/>
+<line x1="637" y1="62.7" x2="648" y2="62.7" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4,2"/>
+<text x="651" y="65.2" font-family="DejaVu Sans, sans-serif" font-size="6.2" fill="#0f172a">ECDH interp (alpha=2.00)</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.6" points="630.0,221.3 708.0,218.9 786.0,215.2 864.0,211.3"/>
+<circle cx="630.0" cy="221.3" r="2.0" fill="#2563eb"/>
+<circle cx="708.0" cy="218.9" r="2.0" fill="#2563eb"/>
+<circle cx="786.0" cy="215.2" r="2.0" fill="#2563eb"/>
+<circle cx="864.0" cy="211.3" r="2.0" fill="#2563eb"/>
+<rect x="634" y="68.4" width="136" height="9.4" fill="#ffffff" fill-opacity="0.88"/>
+<line x1="637" y1="72.9" x2="648" y2="72.9" stroke="#2563eb" stroke-width="1.5"/>
+<text x="651" y="75.4" font-family="DejaVu Sans, sans-serif" font-size="6.2" fill="#0f172a">W=16 Pollard rho (1.6e5x less)</text>
+<polyline fill="none" stroke="#15803d" stroke-width="1.6" points="630.0,256.6 708.0,253.5 786.0,248.5 864.0,241.5"/>
+<circle cx="630.0" cy="256.6" r="2.0" fill="#15803d"/>
+<circle cx="708.0" cy="253.5" r="2.0" fill="#15803d"/>
+<circle cx="786.0" cy="248.5" r="2.0" fill="#15803d"/>
+<circle cx="864.0" cy="241.5" r="2.0" fill="#15803d"/>
+<rect x="634" y="78.6" width="136" height="9.4" fill="#ffffff" fill-opacity="0.88"/>
+<line x1="637" y1="83.1" x2="648" y2="83.1" stroke="#15803d" stroke-width="1.5"/>
+<text x="651" y="85.6" font-family="DejaVu Sans, sans-serif" font-size="6.2" fill="#0f172a">BSGS plain (1.7e6x less)</text>
+</svg>

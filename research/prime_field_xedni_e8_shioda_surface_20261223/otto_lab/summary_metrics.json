@@ -1,0 +1,66 @@
+{
+  "cells": {
+    "cyclefree_pollard_rho|A": {
+      "p4093_mean_fpm": 15874,
+      "sum_mean_fpm_p257_4093": 56557,
+      "verified_targets": 80
+    },
+    "cyclefree_pollard_rho|A_prime": {
+      "p4093_mean_fpm": 23854,
+      "sum_mean_fpm_p257_4093": 62513,
+      "verified_targets": 80
+    },
+    "isotrivial_k9|A": {
+      "cells_exact": 4,
+      "jacobian_rank": 4,
+      "nullity": 24
+    },
+    "isotrivial_k9|A_prime": {
+      "cells_exact": 4,
+      "jacobian_rank": 4,
+      "nullity": 24
+    },
+    "jksss_obstruction_ctrl|A": {
+      "hits": 0,
+      "lift_rate_ppm": 0,
+      "trials": 320
+    },
+    "jksss_obstruction_ctrl|A_prime": {
+      "hits": 0,
+      "lift_rate_ppm": 0,
+      "trials": 320
+    },
+    "non_isotrivial_k9|A": {
+      "cells_exact": 4,
+      "jacobian_rank": 26,
+      "nullity": 2
+    },
+    "non_isotrivial_k9|A_prime": {
+      "cells_exact": 4,
+      "jacobian_rank": 26,
+      "nullity": 2
+    },
+    "planted_e8_dep_9tuple|A": {
+      "hits": 160,
+      "lift_rate_ppm": 1000000,
+      "trials": 160
+    },
+    "planted_e8_dep_9tuple|A_prime": {
+      "hits": 160,
+      "lift_rate_ppm": 1000000,
+      "trials": 160
+    },
+    "xedni_e8_surface_blind_dlp|A": {
+      "p4093_mean_fpm": 139185,
+      "sum_mean_fpm_p257_4093": 377314,
+      "verified_targets": 80
+    },
+    "xedni_e8_surface_blind_dlp|A_prime": {
+      "p4093_mean_fpm": 208460,
+      "sum_mean_fpm_p257_4093": 455196,
+      "verified_targets": 80
+    }
+  },
+  "experiment_id": "XEDNI-E8-SHIODA-SURFACE-20261223",
+  "measurements_elapsed_s": 13.488263
+}

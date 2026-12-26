@@ -1,0 +1,18 @@
+{
+  "experiment_id": "GLV-BESTOF2-LOWCOST-20261222",
+  "total_solves": 4800,
+  "total_verified": 4800,
+  "verdict": "REFUTED_WALL",
+  "full_vs_glv6_steps_ppm": 915659,
+  "full_vs_glv6_steps_ci_lo_ppm": 876608,
+  "full_vs_glv6_steps_ci_hi_ppm": 957000,
+  "full_vs_glv6_wall_ppm": 1026186,
+  "full_vs_glv6_ops30_ppm": 1269161,
+  "cheap_x_vs_glv6_steps_ppm": 999792,
+  "cheap_x_vs_glv6_wall_ppm": 1036305,
+  "cheap_x_vs_glv6_ops30_ppm": 1184683,
+  "shared_batch_vs_glv6_steps_ppm": 1007463,
+  "shared_batch_vs_glv6_wall_ppm": 1028974,
+  "shared_batch_vs_glv6_ops30_ppm": 1090575,
+  "max_mean_restarts_ppm": 35000
+}

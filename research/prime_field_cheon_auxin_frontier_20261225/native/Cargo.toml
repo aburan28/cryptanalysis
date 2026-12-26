@@ -1,0 +1,6 @@
+[package]
+name = "cheon_auxin_frontier"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]

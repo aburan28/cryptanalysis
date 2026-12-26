@@ -1,0 +1,123 @@
+{
+  "arms": {
+    "direct_aa": {
+      "command": [
+        "python3",
+        "run_arm.py",
+        "part_a_direct_join"
+      ],
+      "description": "Independent-seed A/A negative control on direct point-join",
+      "seeds": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106
+      ]
+    },
+    "direct_join": {
+      "command": [
+        "python3",
+        "run_arm.py",
+        "part_a_direct_join"
+      ],
+      "description": "Direct E_1(F_p) MITM point-join with Montgomery batch inversion",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "homotopy_m1": {
+      "command": [
+        "python3",
+        "run_arm.py",
+        "part_a_homotopy_m1"
+      ],
+      "description": "1-step algebraic quadratic branch continuation from t=0 additive cover to t=1",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "homotopy_m4": {
+      "command": [
+        "python3",
+        "run_arm.py",
+        "part_a_homotopy_m4"
+      ],
+      "description": "4-step finite-field predictor-corrector t-homotopy continuation",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  },
+  "baseline": "direct_join",
+  "budget": {
+    "max_runs": 24,
+    "wall_clock_seconds_per_run": 30
+  },
+  "claim": "Precommitted affine moving-coordinate t-homotopy continuation (1-step algebraic branch continuation or 4-step predictor-corrector homotopy) reduces charged F_p operations by at least 10% relative to direct MITM point-join on held-out primes p in {1009, 16411, 65537}.",
+  "claim_ceiling": {
+    "forbids": [
+      "any cryptographic-scale attack claim",
+      "any wall-clock hardware claim"
+    ],
+    "tier": "toy"
+  },
+  "code": {
+    "run_arm.py": "702aea4f1cc46f7ebf23fe038b756acd5b5cae70a8b2794561baa8b55dbddde4"
+  },
+  "confounders": [
+    "Quadratic branch extraction in F_p requires Tonelli-Shanks / Euler square roots, whereas direct point-join uses known factor-base y-coordinates.",
+    "Finite-field step homotopy lacks Archimedean topology, causing quadratic-residuosity branch loss at intermediate t_s."
+  ],
+  "controls": [
+    {
+      "arm": "direct_aa",
+      "kind": "negative",
+      "max_abs_effect_ppm": 50000,
+      "metric": "charged_fp_ops",
+      "relative_to": "direct_join"
+    }
+  ],
+  "falsification_criterion": "Refuted if charged_fp_ops fails to decrease (effect_ppm < 0) relative to direct_join.",
+  "interpretation_limits": "Public toy/held-out prime-order curves up to p = 65537 and |V| = 24; exact counted F_p operations only.",
+  "mechanism": "Deform E_0 : y^2 = x^3 (additive cusp group u_1 +- u_2 +- u_3 = 0) to E_1 : y^2 = x^3 + a x + b along E_t : y^2 = x^3 + t a x + t b with precommitted moving coordinates x_i(t) = i^-2 (1 - t) + v_i t.",
+  "novelty_status": "adaptation",
+  "predictions": [
+    {
+      "arm": "homotopy_m1",
+      "direction": "decrease",
+      "kill_below_ppm": 0,
+      "metric": "charged_fp_ops",
+      "minimum_effect_ppm": 100000,
+      "relative_to": "direct_join"
+    },
+    {
+      "arm": "homotopy_m4",
+      "direction": "decrease",
+      "kill_below_ppm": 0,
+      "metric": "charged_fp_ops",
+      "minimum_effect_ppm": 100000,
+      "relative_to": "direct_join"
+    }
+  ],
+  "prior_art": "Semaev 1998 summation polynomials; G33-004 fixed-base and unit-radicand cusp Taylor radius-one obstructions.",
+  "question_id": "sha256:71ced9949101b37dca2a1a5710851aa94b6ed711e02f459e2ccab805b08e7898",
+  "title": "G33-004 moving-coordinate t-homotopy Semaev continuation lowers charged F_p operations below direct E_1(F_p) point-join",
+  "type": "hypothesis"
+}

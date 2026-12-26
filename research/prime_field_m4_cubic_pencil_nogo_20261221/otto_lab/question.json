@@ -1,0 +1,6 @@
+{
+  "type": "question",
+  "title": "Do plane-cubic pencils F + t G through {P_1, ..., P_r, O} create Mordell-Weil section dependencies beyond pre-existing collinear 3-subsets and coconic 6-subsets on E(F_q)?",
+  "decision_target": "Decide whether M4-CUBIC-PENCIL-NOGO closes plane-cubic pencil lifting for function-field Xedni as an O(1/N) pre-existing relation obstruction or reopens it if non-generic dependencies appear.",
+  "scope": "Toy prime-order short-Weierstrass curves over q in {31, 61, 127, 251} and arities r in {3, 5, 6}."
+}

@@ -1,0 +1,91 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 4011 >>
+stream
+BT
+/F2 13 Tf
+1 0 0 1 42 755.0 Tm (EXP-WEIL-TORELLI-DIHEDRAL-PRYM-001: Research Summary [pcc:unverified]) Tj
+/F1 9 Tf
+1 0 0 1 42 735.5 Tm (Branch: research/prime-weil-torelli-dihedral-prym-20261225 | Commit 2: c9fab228d6 | Wall: 17.22 s | Lean: 39 thms \(0 sorry\)) Tj
+/F1 9 Tf
+1 0 0 1 42 720.0 Tm (Leads: LEAD-TRF-weil-restriction-jacobian-class \(IDEA-20261024-a29e53\) & LEAD-TRF-same-field-genus-g-embedding) Tj
+/F2 10 Tf
+1 0 0 1 42 704.5 Tm (1. Arm A: Exhaustive q=2,3 Weil-Restriction Torelli Census \(+ q=5,7 Samples\) [pcc:unverified]) Tj
+/F1 8.5 Tf
+1 0 0 1 42 688.0 Tm (n=2 control: q=2: 2/3 irred \(1/1 pairs, t=+3 N2<N1\); q=3: 4/6 \(2/2 pairs, t=4,5 N2<N1\); q=5: 10/12 \(5/5\); q=7: 17/19 \(7/7\).) Tj
+/F1 8.5 Tf
+1 0 0 1 42 673.0 Tm (n=3 census \(irred union / {t,-t} pairs / odd-t hyper / odd-t quartic / odd-t Ciani\):) Tj
+/F1 8.5 Tf
+1 0 0 1 42 658.0 Tm (  q=2 \(exhaustive_32767_plus_pgl3_f2\): union=3/4, pairs=2/2, odd-t H=2/4, Q=2/4, Ciani=0 \(51 ms\)) Tj
+/F1 8.5 Tf
+1 0 0 1 42 643.0 Tm (  q=3 \(exhaustive_pgl3_f3_4pt_orbits\): union=8/10, pairs=5/5, odd-t H=0/6, Q=4/6, Ciani=0 \(138 ms\)) Tj
+/F1 8.5 Tf
+1 0 0 1 42 628.0 Tm (  q=5 \(sampled_100000\): union=25/28, pairs=14/14, odd-t H=0/18, Q=15/18, Ciani=0 \(439 ms\)) Tj
+/F1 8.5 Tf
+1 0 0 1 42 613.0 Tm (  q=7 \(sampled_40000\): union=52/58, pairs=28/29, odd-t H=0/32, Q=26/32, Ciani=0 \(764 ms\)) Tj
+/F1 8.5 Tf
+1 0 0 1 42 598.0 Tm (  F_2 exact PGL_3\(F_2\) orbits: 2 \(t=-3\), 1 \(t=-1\), 0 \(t=+1, hyper only\), 0 \(t=+3, N3=0<3\); brute vs orbit crosscheck = EXACT.) Tj
+/F1 8.5 Tf
+1 0 0 1 42 583.0 Tm (  F_3 exact 3-orbit PGL_3\(F_3\) slice = 218,088 smooth quartics \(deg4_filt=0\); 0 odd-t hyperelliptic vs 4/6 odd-t quartics.) Tj
+/F1 8.5 Tf
+1 0 0 1 42 568.0 Tm (  Moduli curves-per-class log-log slope = 2.7079 \(prediction 3.0 +/- 0.7\). Odd #E\(F_{q^3}\) forces isogeny deg >= 27 vs 8.) Tj
+/F2 10 Tf
+1 0 0 1 42 553.0 Tm (2. Arm B: Same-Field F_p Bielliptic & Dihedral \(S_3, D_6, D_4\) Prym Audit \(48 curves, 12b..18b\) [pcc:unverified]) Tj
+/F1 8.5 Tf
+1 0 0 1 42 536.5 Tm (Homomorphisms verified: 48/48 B1 \(C_2\), 48/48 B2a \(S_3\), 48/48 B2b \(D_6 g=3\), 48/48 B2c \(D_4 g=4\) = 192/192 \(100%\).) Tj
+/F1 8.5 Tf
+1 0 0 1 42 521.5 Tm (Cold E2E solves verified [x]G==Q: 48/48 rho, 48/48 rho-AA, 48/48 bielliptic IC, 48/48 S_3 IC, 12/12 planted = 204/204 \(100%\).) Tj
+/F1 8.5 Tf
+1 0 0 1 42 506.5 Tm (OLS ops30 slopes: Rho=0.5547 [0.434,0.675] | Bielliptic=0.9870 [0.946,1.028] | S3-K3=0.7366 [0.649,0.824]) Tj
+/F1 8.5 Tf
+1 0 0 1 42 491.5 Tm (  12b \(med p=4219\): rho=4142, bielliptic=560441 \(135.3x\), S3-K3=51055 \(12.3x\), split_pb=0.4995 vs rand=0.4970) Tj
+/F1 8.5 Tf
+1 0 0 1 42 476.5 Tm (  14b \(med p=16547\): rho=6484, bielliptic=2199333 \(339.2x\), S3-K3=175094 \(27.0x\), split_pb=0.5016 vs rand=0.5024) Tj
+/F1 8.5 Tf
+1 0 0 1 42 461.5 Tm (  16b \(med p=65599\): rho=24486, bielliptic=8131014 \(332.1x\), S3-K3=454878 \(18.6x\), split_pb=0.5030 vs rand=0.4981) Tj
+/F1 8.5 Tf
+1 0 0 1 42 446.5 Tm (  18b \(med p=262331\): rho=33594, bielliptic=32925996 \(980.1x\), S3-K3=1165624 \(34.7x\), split_pb=0.4972 vs rand=0.4963) Tj
+/F2 10 Tf
+1 0 0 1 42 431.5 Tm (3. Structural Verdict & Formalization \(39 Lean 4 Theorems, 0 sorry\) [pcc:unverified]) Tj
+/F1 8.5 Tf
+1 0 0 1 42 415.0 Tm (1\) Arm A confirms 100% {t,-t} genus-3 existence at exhaustive q=2,3 \(resolving IDEA-20261024-a29e53\) while proving) Tj
+/F1 8.5 Tf
+1 0 0 1 42 400.0 Tm (   every odd-q hyperelliptic and Ciani curve misses odd t_E and odd #E\(F_{q^3}\) requires odd-prime isogeny deg >= 27.) Tj
+/F1 8.5 Tf
+1 0 0 1 42 385.0 Tm (2\) Arm B proves & empirically confirms the two-regime same-field obstruction: full-Jacobian Gaudry hits O\(p^1\) \(980x rho) Tj
+/F1 8.5 Tf
+1 0 0 1 42 370.0 Tm (   at 18b\) while subgroup-restricted S_3 pullback partitions into disjoint K_3 Prym triangles hitting O\(p^{2/3}\) \(34.7x rho\).) Tj
+/F1 8.5 Tf
+1 0 0 1 42 355.0 Tm (3\) Verdict: falsifier_triggered = false, transfers_to_prime_field_fp = false. Zero PCC-* IDs minted.) Tj
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+4459
+%%EOF

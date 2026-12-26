@@ -445,3 +445,62 @@ pub fn bsgs(
     }
     Ok(report)
 }
+
+/// Precomputed-table rho on the exact challenge group (Bernstein–Lange):
+/// build (or reuse) the distinguished-point table for the fixed generator
+/// and run one online walk for `target`. Returns the table and the online
+/// report (steps, lookups, hit, verified scalar).
+pub fn precomputed_rho(
+    group: &ChallengeGroup,
+    target: &ChallengePoint,
+    pre: &crate::cryptanalysis::preprocessing_rho_ec::PrecomputeOptions,
+    online: &crate::cryptanalysis::preprocessing_rho_ec::OnlineOptions,
+) -> Result<
+    (
+        crate::cryptanalysis::preprocessing_rho_ec::PrecomputedTable<
+            Option<(BigUint, BigUint)>,
+        >,
+        crate::cryptanalysis::preprocessing_rho_ec::OnlineReport,
+    ),
+    String,
+> {
+    use crate::cryptanalysis::preprocessing_rho_ec as prho;
+    group.validate(target)?;
+    let key = |p: &ChallengePoint| group.key(p);
+    let table = prho::precompute(
+        group.order(),
+        |p: &ChallengePoint, q: &ChallengePoint| group.add(p, q),
+        |k: &BigUint| group.target_from_scalar(k),
+        key,
+        pre,
+    )?;
+    let report = prho::online(
+        target,
+        group.order(),
+        |p: &ChallengePoint, q: &ChallengePoint| group.add(p, q),
+        |k: &BigUint| group.target_from_scalar(k),
+        key,
+        &table,
+        online,
+    )?;
+    Ok((table, report))
+}
+
+/// [`precomputed_rho`] wrapped in the shared [`SolveReport`] shape.
+pub fn precomputed_rho_solve(
+    group: &ChallengeGroup,
+    target: &ChallengePoint,
+    pre: &crate::cryptanalysis::preprocessing_rho_ec::PrecomputeOptions,
+    online: &crate::cryptanalysis::preprocessing_rho_ec::OnlineOptions,
+) -> Result<SolveReport, String> {
+    let (table, rep) = precomputed_rho(group, target, pre, online)?;
+    let mut report = SolveReport::pending(group, "precomputed-rho");
+    report.table_entries = table.len();
+    report.iterations = Some(rep.steps);
+    if let Some(scalar) = rep.scalar {
+        report.recover(group, target, scalar)?;
+    } else {
+        report.reason = rep.reason;
+    }
+    Ok(report)
+}

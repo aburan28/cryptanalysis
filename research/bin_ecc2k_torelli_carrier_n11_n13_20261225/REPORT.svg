@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="310" viewBox="0 0 740 310">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="370.0" y="19" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" font-weight="bold" fill="#0f172a">BIN-ECC2K-TORELLI-CARRIER-N11-N13: Calibration vs Faithful-Rung Density Bounds &amp; Moduli Gaps</text>
+<text x="153.0" y="36" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.8" font-weight="bold" fill="#1e293b">A. Carrier Density (log10)</text>
+<line x1="46" y1="71.0" x2="260" y2="71.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="42" y="74.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#475569">1e-4</text>
+<line x1="46" y1="125.1" x2="260" y2="125.1" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="42" y="128.1" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#475569">1e-5</text>
+<line x1="46" y1="179.1" x2="260" y2="179.1" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="42" y="182.1" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#475569">1e-6</text>
+<line x1="46" y1="233.2" x2="260" y2="233.2" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="42" y="236.2" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#475569">1e-7</text>
+<rect x="55.4" y="82.6" width="24.0" height="161.4" fill="#16a34a" opacity="0.90" rx="1.2"/>
+<text x="67.4" y="256" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#0f172a">n=7 Ex</text>
+<text x="67.4" y="79.6" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#334155">6.1e-5</text>
+<rect x="98.2" y="77.4" width="24.0" height="166.6" fill="#22c55e" opacity="0.90" rx="1.2"/>
+<text x="110.2" y="256" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#0f172a">n=7 Rnd</text>
+<text x="110.2" y="74.4" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#334155">7.6e-05</text>
+<rect x="141.0" y="108.8" width="24.0" height="135.2" fill="#f59e0b" opacity="0.90" rx="1.2"/>
+<text x="153.0" y="256" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#0f172a">Trig CP</text>
+<text x="153.0" y="105.8" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#334155">2.0e-5</text>
+<rect x="183.8" y="131.9" width="24.0" height="112.1" fill="#0ea5e9" opacity="0.90" rx="1.2"/>
+<text x="195.8" y="256" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#0f172a">Exc CP</text>
+<text x="195.8" y="128.9" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#334155">7.5e-6</text>
+<rect x="226.6" y="202.2" width="24.0" height="41.8" fill="#2563eb" opacity="0.90" rx="1.2"/>
+<text x="238.6" y="256" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#0f172a">ExG CP</text>
+<text x="238.6" y="199.2" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#334155">3.7e-7</text>
+<text x="408.0" y="36" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.8" font-weight="bold" fill="#1e293b">B. Faithful Sample Size (0 Hits)</text>
+<line x1="304" y1="244.0" x2="512" y2="244.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="300" y="247.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#475569">10k</text>
+<line x1="304" y1="177.3" x2="512" y2="177.3" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="300" y="180.3" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#475569">100k</text>
+<line x1="304" y1="110.7" x2="512" y2="110.7" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="300" y="113.7" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#475569">1M</text>
+<line x1="304" y1="70.5" x2="512" y2="70.5" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="300" y="73.5" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#475569">4M</text>
+<rect x="312.8" y="70.5" width="24.0" height="173.5" fill="#2563eb" opacity="0.90" rx="1.2"/>
+<text x="324.8" y="256" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.0" fill="#0f172a">n11 g10</text>
+<text x="324.8" y="67.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#334155">4.0M</text>
+<rect x="354.4" y="70.5" width="24.0" height="173.5" fill="#2563eb" opacity="0.90" rx="1.2"/>
+<text x="366.4" y="256" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.0" fill="#0f172a">n13 g12</text>
+<text x="366.4" y="67.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#334155">4.0M</text>
+<rect x="396.0" y="157.3" width="24.0" height="86.7" fill="#0ea5e9" opacity="0.90" rx="1.2"/>
+<text x="408.0" y="256" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.0" fill="#0f172a">n11 g11-12</text>
+<text x="408.0" y="154.3" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#334155">200k</text>
+<rect x="437.6" y="157.3" width="24.0" height="86.7" fill="#0ea5e9" opacity="0.90" rx="1.2"/>
+<text x="449.6" y="256" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.0" fill="#0f172a">n13 g13-14</text>
+<text x="449.6" y="154.3" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#334155">200k</text>
+<rect x="479.2" y="165.6" width="24.0" height="78.4" fill="#f59e0b" opacity="0.90" rx="1.2"/>
+<text x="491.2" y="256" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.0" fill="#0f172a">Trig g10-12</text>
+<text x="491.2" y="162.6" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#334155">150k</text>
+<text x="642.0" y="36" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.8" font-weight="bold" fill="#1e293b">C. Moduli Codim Gap (log10)</text>
+<line x1="556" y1="244.0" x2="728" y2="244.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="552" y="247.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#475569">10</text>
+<line x1="556" y1="181.5" x2="728" y2="181.5" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="552" y="184.5" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#475569">100</text>
+<line x1="556" y1="119.0" x2="728" y2="119.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="552" y="122.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#475569">1k</text>
+<line x1="556" y1="56.5" x2="728" y2="56.5" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="552" y="59.5" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#475569">10k</text>
+<text x="577.5" y="256" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#0f172a">g=10</text>
+<rect x="563.5" y="216.1" width="13.0" height="27.9" fill="#7c3aed" opacity="0.90" rx="1.1"/>
+<rect x="578.5" y="209.2" width="13.0" height="34.8" fill="#dc2626" opacity="0.90" rx="1.1"/>
+<text x="577.5" y="206.2" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.6" fill="#334155">28/36</text>
+<text x="620.5" y="256" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#0f172a">g=12</text>
+<rect x="606.5" y="203.2" width="13.0" height="40.8" fill="#7c3aed" opacity="0.90" rx="1.1"/>
+<rect x="621.5" y="197.7" width="13.0" height="46.3" fill="#dc2626" opacity="0.90" rx="1.1"/>
+<text x="620.5" y="194.7" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.6" fill="#334155">45/55</text>
+<text x="663.5" y="256" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#0f172a">g=14</text>
+<rect x="649.5" y="192.8" width="13.0" height="51.2" fill="#7c3aed" opacity="0.90" rx="1.1"/>
+<rect x="664.5" y="188.2" width="13.0" height="55.8" fill="#dc2626" opacity="0.90" rx="1.1"/>
+<text x="663.5" y="185.2" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.6" fill="#334155">66/78</text>
+<text x="706.5" y="256" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#0f172a">g=130</text>
+<rect x="692.5" y="62.1" width="13.0" height="181.9" fill="#7c3aed" opacity="0.90" rx="1.1"/>
+<rect x="707.5" y="61.7" width="13.0" height="182.3" fill="#dc2626" opacity="0.90" rx="1.1"/>
+<text x="706.5" y="58.7" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.6" fill="#334155">8128/8256</text>
+<rect x="24" y="274" width="8" height="7" fill="#16a34a" rx="1"/>
+<text x="35" y="281" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#334155">n=7 Pos Ctrl (structured)</text>
+<rect x="160" y="274" width="8" height="7" fill="#2563eb" rx="1"/>
+<text x="171" y="281" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#334155">Faithful Hyp Exact-g</text>
+<rect x="286" y="274" width="8" height="7" fill="#0ea5e9" rx="1"/>
+<text x="297" y="281" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#334155">Faithful Hyp Excess-g</text>
+<rect x="412" y="274" width="8" height="7" fill="#f59e0b" rx="1"/>
+<text x="423" y="281" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#334155">Trigonal C3,m</text>
+<rect x="514" y="274" width="8" height="7" fill="#7c3aed" rx="1"/>
+<text x="525" y="281" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#334155">Torelli Gap</text>
+<rect x="600" y="274" width="8" height="7" fill="#dc2626" rx="1"/>
+<text x="611" y="281" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#334155">Hyperelliptic Gap</text>
+<text x="370" y="299" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">All empirical numbers [pcc:unverified]. Panel 1: 1,536/1,536 hyp7 pos ctrl; Panel 2: 0/8.4M faithful hyp; Panel 3: 0/150k non-hyp trigonal; 45 Lean 4 theorems.</text>
+</svg>

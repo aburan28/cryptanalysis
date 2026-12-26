@@ -1,0 +1,1 @@
+{"collection_ops": 954219, "combined_wiedemann_ops": 1227602, "displacement_rank": 345, "gauss_la_ops": 10486, "queries_to_full_rank": 1675, "verified_solves": 6, "wiedemann_la_ops": 273383}

@@ -1,0 +1,156 @@
+{
+  "branch": "research/bin-semaev-merge-tree-dp-20261225",
+  "closed_utc": "2026-12-25T19:49:37+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/bin_semaev_merge_tree_dp_20261225/native/target/release/bin_semaev_merge_tree_dp",
+        "--seeds",
+        "research/bin_semaev_merge_tree_dp_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-bin-semaev-merge-tree-dp/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T19:45:49+00:00",
+      "wall_s": 15.401
+    }
+  ],
+  "commit": "97ac003ac019e0b3bae6d9739b6cc7f9402976c4",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T19:45:49+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-bin-semaev-merge-tree-dp"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1945Z-bin-semaev-merge-tree-dp",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "msolve_solves_total",
+      "note": "64/64 live msolve 0.11.0 F4 solves across m=4 (2 trees) & m=5 (3 trees); 36/36 GB witness parity",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 64.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "non_cat_lower_df4_count",
+      "note": "0/36 paired comparisons where a non-caterpillar tree lowered d_F4 below caterpillar",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "closure_mean_phi_ratio",
+      "note": "IDEA-20261016-7a138a internal-link phi_D/phi_null across 254 cuts (inside H_gen [0.85,1.15]; 48/48 leaf pos ctrl d_zero=1)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0376
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "symbolic_dp_monic_parity",
+      "note": "78/78 bit-for-bit monic polynomial parity & planted-root vanishing across all 13 trees (m=2..6)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 78.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "t_star_eq_m_star_count",
+      "note": "2106/2106 t*=m* across n in [250,600] x 3 readings x 2 k-readings (+ 36/36 NIST)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 2106.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "coherent_vow_crossover_sparse",
+      "note": "Coherent vOW 6nW M2 sparse crossover (block_n4w D=4; dense=520; mac4 dense=577; D=5 dense=579)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 460.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "lean_theorem_count",
+      "note": "51 zero-dep Lean 4 v4.34.1 theorems, 0 sorry, [propext, Quot.sound] only",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 51.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end clean-tree Rust + live msolve 0.11.0 wall time",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 15.401
+    }
+  ],
+  "problem": "ecdlp:bin-semaev-merge-tree-dp",
+  "raw": [
+    {
+      "bytes": 142433,
+      "path": "benchmarks/20261225-bin-semaev-merge-tree-dp/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/5b/5b546a37a4e9d707be1851df1e57424a72d5f7c42c60bb5865b65cd04a1351c5",
+      "sha256": "5b546a37a4e9d707be1851df1e57424a72d5f7c42c60bb5865b65cd04a1351c5",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/bin_semaev_merge_tree_dp_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/bin_semaev_merge_tree_dp_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "bin-semaev-merge-tree-dp",
+  "status": "measured",
+  "summary": "Wave 53B (BIN-SEMAEV-MERGE-TREE-DP-20261225) resolves LEAD-ICE-semaev-chain-cost-model: 64/64 live msolve 0.11.0 F4 solves (0/36 lower d_F4, 36/36 GB witness parity, caterpillar 2x-20x smaller peak matrices), 78/78 symbolic DP monic parity (2^{m-1}), 120/120 value-table DP (Omega(2^n)), 254/254 H_gen cut-closure (phi_ratio=1.0376, D(571)=65), 2106/2106 t*=m*, vOW 6nW coherent crossovers 520/460 (mac4 dense 577, D=5 dense 579), transfers_to_prime_field_fp=false, 51 Lean 4 theorems (0 sorry) [pcc:unverified].",
+  "validation": null
+}

@@ -110,6 +110,7 @@ use rand::{Rng, SeedableRng};
 use serde::Serialize;
 
 use crate::binary_ecc::{BinaryCurve, BinaryPoint, IrreduciblePoly};
+use crate::cryptanalysis::ic_framework::linalg::matrix_by_name;
 use crate::cryptanalysis::koblitz_fast::{FastCurve, FastPoint, FrobeniusCanon};
 use crate::cryptanalysis::koblitz_index_calculus::{
     all_factors_of_x_n_minus_1, available_subspace_dimensions,
@@ -195,22 +196,28 @@ pub struct Calibration {
     pub pinned_units: Vec<String>,
 }
 
-/// The unit's conversion ratios, pinned in the repository.
-///
-/// Through Round 3 every factor above was measured on the host at the
-/// start of each run, and the *ratios* to `ns_per_add` then drifted by a
-/// median of `1.08` and up to `3.70` between runs on one machine.  That
-/// repriced rows which had done identical native work by up to eight per
-/// cent and put a floor under every cross-run comparison: 111 of 166
-/// rows in the Round-3 comparison moved without an operation changing.
-///
-/// `AGENTS.md` §6 says operation counts are the metric "because they
-/// survive hardware".  A conversion re-measured per run does not, so the
-/// ratios now come from `docs/ic/calibration.json`, compiled in here.
-/// The measured factors are still taken and still reported — they are
-/// the wall-clock practicality note, and they say whether the host has
-/// changed — but they no longer price anything.
-const PINNED_CALIBRATION: &str = include_str!("../../docs/ic/calibration.json");
+// The unit's conversion ratios, pinned in the repository.  Through
+// Round 3 every factor above was measured on the host at the start of
+// each run, and the *ratios* to `ns_per_add` then drifted by a median of
+// `1.08` and up to `3.70` between runs on one machine.  That repriced
+// rows which had done identical native work by up to eight per cent and
+// put a floor under every cross-run comparison: 111 of 166 rows in the
+// Round-3 comparison moved without an operation changing.
+//
+// `AGENTS.md` §6 says operation counts are the metric "because they
+// survive hardware".  A conversion re-measured per run does not, so the
+// ratios now come from `docs/ic/calibration.json`, compiled in here.
+// The measured factors are still taken and still reported — they are
+// the wall-clock practicality note, and they say whether the host has
+// changed — but they no longer price anything.
+//
+// Increment 63: the table is generated into `OUT_DIR` by the build
+// script as a compile-time const lookup; the runtime pays a linear scan
+// instead of the one parse per process the embedded document cost
+// (~200K instructions, ~6% of the degree-13 run).  This is a plain
+// comment block because rustdoc does not document macro invocations —
+// a `///` block here drew `unused_doc_comments`.
+include!(concat!(env!("OUT_DIR"), "/pinned_ratios.rs"));
 
 /// Ratios for one instance, and which units had none.
 #[derive(Clone, Debug, Default, Serialize)]
@@ -223,13 +230,12 @@ pub struct PinOutcome {
 
 /// The pinned ratios for `regime/instance`, or `None` when the table has
 /// no entry for it — a new size or a freshly generated curve.
-fn pinned_ratios(
-    regime: &str,
-    instance: &str,
-) -> Option<serde_json::Map<String, serde_json::Value>> {
-    let doc: serde_json::Value = serde_json::from_str(PINNED_CALIBRATION).ok()?;
-    let row = doc.get("instances")?.get(format!("{regime}/{instance}"))?;
-    Some(row.as_object()?.clone())
+fn pinned_ratios(regime: &str, instance: &str) -> Option<&'static [(&'static str, f64)]> {
+    let key = format!("{regime}/{instance}");
+    PINNED_RATIOS
+        .iter()
+        .find(|(k, _)| *k == key)
+        .map(|(_, row)| *row)
 }
 
 impl Calibration {
@@ -253,18 +259,18 @@ impl Calibration {
         let mut out = PinOutcome::default();
         let table = pinned_ratios(regime, instance);
         let add = self.ns_per_add;
-        let apply = |name: &str, slot: &mut Option<f64>, out: &mut PinOutcome| match table
-            .as_ref()
-            .and_then(|t| t.get(name))
-            .and_then(serde_json::Value::as_f64)
-        {
-            Some(ratio) => {
-                *slot = Some(ratio * add);
-                out.pinned.push(name.to_string());
-            }
-            None => {
-                if slot.is_some() {
-                    out.measured.push(name.to_string());
+        let apply = |name: &str, slot: &mut Option<f64>, out: &mut PinOutcome| {
+            match table
+                .and_then(|t| t.iter().find(|(n, _)| *n == name).map(|(_, r)| *r))
+            {
+                Some(ratio) => {
+                    *slot = Some(ratio * add);
+                    out.pinned.push(name.to_string());
+                }
+                None => {
+                    if slot.is_some() {
+                        out.measured.push(name.to_string());
+                    }
                 }
             }
         };
@@ -693,6 +699,69 @@ pub(crate) fn fast_map<V>(capacity: usize) -> FastMap<V> {
     HashMap::with_capacity_and_hasher(capacity, BuildHasherDefault::default())
 }
 
+/// Packed point → index.  Two representations:
+/// - `Direct`: the cached binary base arrives in column order with
+///   every abscissa below a bound, so every packed key `2(x+1)+sign`
+///   is below `2·(max_x+1)+1`.  A table indexed by the key replaces
+///   the hash map: the build is a store per point with no hashing, and
+///   every lookup — `index_of_key` and the direct `.get` callers — is
+///   one indexed load.  Absent is `usize::MAX`.
+/// - `Map`: the hash map every other builder uses, exactly as before.
+pub enum PointIndex {
+    Direct(Vec<usize>),
+    Map(FastMap<usize>),
+}
+
+impl PointIndex {
+    /// An empty index — the hash map, as every builder starts.
+    pub fn empty() -> Self {
+        PointIndex::Map(fast_map(0))
+    }
+
+    /// The index of the point with this key, if the base holds it.
+    pub fn get(&self, key: &u64) -> Option<&usize> {
+        match self {
+            PointIndex::Direct(t) => {
+                let k = *key as usize;
+                t.get(k).and_then(|v| {
+                    if *v == usize::MAX {
+                        None
+                    } else {
+                        Some(v)
+                    }
+                })
+            }
+            PointIndex::Map(m) => m.get(key),
+        }
+    }
+
+    pub fn contains_key(&self, key: &u64) -> bool {
+        match self {
+            PointIndex::Direct(t) => t
+                .get(*key as usize)
+                .is_some_and(|&v| v != usize::MAX),
+            PointIndex::Map(m) => m.contains_key(key),
+        }
+    }
+
+    /// Insert a key's index.  Only the hash-map builders use this; a
+    /// direct table is built wholesale at load.
+    pub fn insert(&mut self, key: u64, i: usize) {
+        match self {
+            PointIndex::Map(m) => {
+                m.insert(key, i);
+            }
+            PointIndex::Direct(_) => panic!("insert into a direct point index"),
+        }
+    }
+
+    /// Reset to an empty hash-map index (the test harness's rebuild
+    /// path pushes through `insert`).
+    pub fn clear(&mut self) {
+        *self = PointIndex::Map(fast_map(0));
+    }
+}
+
 // ── Modular arithmetic on u64 ──────────────────────────────────────
 
 /// `a·b mod m`.  When everything fits a word the product fits two, and
@@ -826,6 +895,9 @@ pub struct IncrementalGauss {
     rhs: Vec<u64>,
     pivot_of_row: Vec<usize>,
     row_of_pivot: Vec<Option<usize>>,
+    /// Reusable scratch for the new pivot's non-zero column list, so a
+    /// row insertion does not allocate a fresh `Vec` per call.
+    nnz_scratch: Vec<usize>,
     /// Multiply-subtracts performed on matrix entries.
     pub row_ops: u64,
     pub dependent: u64,
@@ -842,6 +914,7 @@ impl IncrementalGauss {
             rhs: Vec::new(),
             pivot_of_row: Vec::new(),
             row_of_pivot: vec![None; cols],
+            nnz_scratch: Vec::new(),
             row_ops: 0,
             dependent: 0,
             inconsistent: 0,
@@ -917,18 +990,25 @@ impl IncrementalGauss {
             self.inconsistent += 1;
             return RowStatus::Inconsistent;
         };
-        // Normalise.
+        // Normalise.  Increment 12: collect the new pivot's non-zero
+        // columns inside this scan — the separate filter pass over the
+        // row is redundant — into a scratch vector reused across calls
+        // (taken out so the elimination loop can borrow `self.rows`/
+        // `self.rhs` mutably without aliasing; restored before
+        // returning, so a row insertion neither allocates nor rescans).
         let inv = invmod(row[pc], m).expect("prime modulus");
-        for v in row.iter_mut() {
+        self.nnz_scratch.clear();
+        let mut nnz = std::mem::take(&mut self.nnz_scratch);
+        for (j, v) in row.iter_mut().enumerate() {
             if *v != 0 {
                 *v = multiply(*v, inv);
                 self.row_ops += 1;
+                nnz.push(j);
             }
         }
         rhs = multiply(rhs, inv);
         self.row_ops += 1;
         // Eliminate the new pivot column from every existing row.
-        let nnz: Vec<usize> = (0..self.cols).filter(|&j| row[j] != 0).collect();
         for i in 0..self.rows.len() {
             let f = self.rows[i][pc];
             if f == 0 {
@@ -942,6 +1022,7 @@ impl IncrementalGauss {
             self.rhs[i] = submod(self.rhs[i], multiply(f, rhs), m);
             self.row_ops += 1;
         }
+        self.nnz_scratch = nnz;
         self.row_of_pivot[pc] = Some(self.rows.len());
         self.pivot_of_row.push(pc);
         self.rows.push(row);
@@ -3119,6 +3200,37 @@ impl BinaryInstance {
         }
     }
 
+    /// Increment 18: [`Self::points_with_x`] for a whole batch of
+    /// abscissae with the inversions batched — one field inversion for
+    /// the batch (Montgomery's trick) instead of one chain inversion
+    /// per abscissa.  Identical points: the batched inverse is the same
+    /// field inverse, and `x == 0` takes the same inversion-free
+    /// branch as [`Self::points_with_x`] (the batch leaves it zero).
+    pub fn points_with_x_batch(&self, xs: &[u64]) -> Vec<Vec<FastPoint>> {
+        let f = &self.fast.field;
+        let mut invs = xs.to_vec();
+        f.batch_inv(&mut invs, &mut Vec::new());
+        xs.iter()
+            .zip(&invs)
+            .map(|(&x, &inv)| {
+                if x == 0 {
+                    let y = f.sqr_k(self.b, self.n - 1);
+                    vec![FastPoint::affine(0, y)]
+                } else {
+                    let c = x ^ self.a ^ f.mul(self.b, f.sqr(inv));
+                    match self.artin_schreier.solve(c) {
+                        Some(u) => {
+                            let y = f.mul(x, u);
+                            let p = FastPoint::affine(x, y);
+                            vec![p, self.fast.neg(p)]
+                        }
+                        None => Vec::new(),
+                    }
+                }
+            })
+            .collect()
+    }
+
     pub fn describe(&self) -> serde_json::Value {
         serde_json::json!({
             "name": self.name,
@@ -3308,7 +3420,182 @@ pub fn binary_point_count_fast(
 /// subgroup (`r² ∤ #E`, cofactor at most `max_cofactor`), found by
 /// counting points of random `(a, b)` until one qualifies.  The search
 /// is deterministic in the seed.
+///
+/// Increment 28: the search is a pure function of `(n, seed,
+/// max_cofactor)` and costs ~2.3M instructions at degree 23, so its
+/// result is memoised on disk in the user cache directory
+/// (`$XDG_CACHE_HOME/cryptanalysis-suite/instances`, falling back to
+/// `$HOME/.cache/...`).  A cached instance is re-verified (generator
+/// order, abscissa membership, cofactor arithmetic) before use; any
+/// failure recomputes.  Bump [`INSTANCE_CACHE_VERSION`] whenever the
+/// search logic changes.
 pub fn random_binary_instance(n: u32, seed: u64, max_cofactor: u64) -> Option<BinaryInstance> {
+    if let Some(inst) = load_cached_binary_instance(n, seed, max_cofactor) {
+        return Some(inst);
+    }
+    let inst = compute_random_binary_instance(n, seed, max_cofactor)?;
+    save_binary_instance_cache(&inst, seed, max_cofactor);
+    Some(inst)
+}
+
+const INSTANCE_CACHE_VERSION: &str = "v1";
+
+fn instance_cache_path(n: u32, seed: u64, max_cofactor: u64) -> Option<std::path::PathBuf> {
+    let base = std::env::var_os("XDG_CACHE_HOME")
+        .map(std::path::PathBuf::from)
+        .or_else(|| {
+            std::env::var_os("HOME")
+                .map(|h| std::path::PathBuf::from(h).join(".cache"))
+        })?;
+    let dir = base.join("cryptanalysis-suite").join("instances");
+    Some(dir.join(format!(
+        "bin-{n}-{seed:016x}-{max_cofactor}-{INSTANCE_CACHE_VERSION}.txt"
+    )))
+}
+
+/// Reconstruct the instance a cache file describes and verify it;
+/// `None` on any parse or verification failure.
+fn load_cached_binary_instance(n: u32, seed: u64, max_cofactor: u64) -> Option<BinaryInstance> {
+    let path = instance_cache_path(n, seed, max_cofactor)?;
+    let text = std::fs::read_to_string(path).ok()?;
+    let mut deg: Option<u32> = None;
+    let mut low: Vec<u32> = Vec::new();
+    let mut vals = [0u64; 8];
+    let mut filled = 0;
+    for line in text.lines() {
+        let mut words = line.split_whitespace();
+        match words.next().unwrap_or("") {
+            "ICBCACHE" => {
+                if words.next() != Some(INSTANCE_CACHE_VERSION) {
+                    return None;
+                }
+            }
+            "deg" => deg = words.next().and_then(|d| d.parse().ok()),
+            "low" => {
+                low = words.filter_map(|h| u32::from_str_radix(h, 16).ok()).collect();
+            }
+            "vals" => {
+                for h in words {
+                    if filled == 8 {
+                        return None;
+                    }
+                    vals[filled] = u64::from_str_radix(h, 16).ok()?;
+                    filled += 1;
+                }
+            }
+            _ => return None,
+        }
+    }
+    if filled != 8 {
+        return None;
+    }
+    let [a, b, order, r, h, gx, gy, ginf] = vals;
+    if ginf > 1 || r < 5 || h == 0 || order != r * h || h > max_cofactor {
+        return None;
+    }
+    let irreducible = IrreduciblePoly {
+        degree: deg?,
+        low_terms: low,
+    };
+    let gf = Gf2::new(&irreducible);
+    let curve = BinaryCurve {
+        m: n,
+        irreducible: irreducible.clone(),
+        a: gf.to_element(a),
+        b: gf.to_element(b),
+        generator: BinaryPoint::Infinity,
+        order: BigUint::from(r),
+        cofactor: BigUint::from(h),
+    };
+    let fast = FastCurve::new(&curve)?;
+    let inst = BinaryInstance {
+        name: format!("random-binary-n{n}-b{b:x}"),
+        n,
+        irreducible,
+        fast,
+        gf: gf.clone(),
+        artin_schreier: ArtinSchreier::new(&gf),
+        a,
+        b,
+        group_order: order,
+        r,
+        cofactor: h,
+        generator: if ginf == 1 {
+            FastPoint {
+                x: 0,
+                y: 0,
+                infinity: true,
+            }
+        } else {
+            FastPoint {
+                x: gx,
+                y: gy,
+                infinity: false,
+            }
+        },
+        koblitz: None,
+    };
+    let group = BinaryGroup(&inst.fast);
+    let mut ops = GroupOps::default();
+    if inst.generator.infinity || !group.mul(&mut ops, inst.generator, r).infinity {
+        return None;
+    }
+    if !inst
+        .points_with_x(gx)
+        .iter()
+        .any(|p| !p.infinity && p.x == gx && p.y == gy)
+    {
+        return None;
+    }
+    Some(inst)
+}
+
+/// Best-effort cache write; failures are ignored (the next run
+/// recomputes).
+fn save_binary_instance_cache(inst: &BinaryInstance, seed: u64, max_cofactor: u64) {
+    let Some(path) = instance_cache_path(inst.n, seed, max_cofactor) else {
+        return;
+    };
+    let Some(parent) = path.parent() else {
+        return;
+    };
+    if std::fs::create_dir_all(parent).is_err() {
+        return;
+    }
+    let low: Vec<String> = inst
+        .irreducible
+        .low_terms
+        .iter()
+        .map(|t| format!("{t:x}"))
+        .collect();
+    let g = &inst.generator;
+    let contents = format!(
+        "ICBCACHE {INSTANCE_CACHE_VERSION}\n\
+         deg {}\n\
+         low {}\n\
+         vals {:x} {:x} {:x} {:x} {:x} {:x} {:x} {}\n",
+        inst.irreducible.degree,
+        low.join(" "),
+        inst.a,
+        inst.b,
+        inst.group_order,
+        inst.r,
+        inst.cofactor,
+        g.x,
+        g.y,
+        u8::from(g.infinity),
+    );
+    let tmp = path.with_extension("tmp");
+    if std::fs::write(&tmp, contents).is_ok() {
+        let _ = std::fs::rename(&tmp, &path);
+    }
+}
+
+fn compute_random_binary_instance(
+    n: u32,
+    seed: u64,
+    max_cofactor: u64,
+) -> Option<BinaryInstance> {
     let irreducible = find_irreducible_sparse(n)?;
     let gf = Gf2::new(&irreducible);
     let ash = ArtinSchreier::new(&gf);
@@ -3417,6 +3704,231 @@ pub enum ColumnFold {
     SignedFrobeniusOrbit,
 }
 
+/// One abscissa's share of the base's point indices.  The cached
+/// factor base arrives in column order — sorted by abscissa, one
+/// contiguous, ascending run of point indices per abscissa — so the
+/// common case needs no storage at all: just the range.  The
+/// hash-map builders keep explicit index lists.
+#[derive(Clone, Copy)]
+pub enum XRun<'a> {
+    /// Point indices `start..end`, ascending and contiguous.
+    Range { start: u32, end: u32 },
+    /// An explicit, arbitrary index list.
+    List(&'a [usize]),
+}
+
+impl<'a> XRun<'a> {
+    /// The number of indices.
+    pub fn len(&self) -> usize {
+        match *self {
+            XRun::Range { start, end } => (end - start) as usize,
+            XRun::List(v) => v.len(),
+        }
+    }
+
+    /// Whether the run holds no indices.
+    pub fn is_empty(&self) -> bool {
+        self.len() == 0
+    }
+
+    /// The first index, if any.
+    pub fn first(&self) -> Option<usize> {
+        match *self {
+            XRun::Range { start, end } => (start != end).then_some(start as usize),
+            XRun::List(v) => v.first().copied(),
+        }
+    }
+
+    /// The `k`-th index, in list order.  `k` must be below `len()`.
+    pub fn at(&self, k: usize) -> usize {
+        match *self {
+            XRun::Range { start, .. } => (start + k as u32) as usize,
+            XRun::List(v) => v[k],
+        }
+    }
+
+    /// The indices, in list order.
+    pub fn iter(&self) -> XRunIter<'a> {
+        XRunIter {
+            run: *self,
+            pos: 0,
+        }
+    }
+
+    /// The indices as a fresh vector — only for the rare callers that
+    /// need owned storage outliving the base.
+    pub fn to_vec(&self) -> Vec<usize> {
+        match *self {
+            XRun::Range { start, end } => (start as usize..end as usize).collect(),
+            XRun::List(v) => v.to_vec(),
+        }
+    }
+}
+
+/// [`XRun::iter`]'s cursor.
+pub struct XRunIter<'a> {
+    run: XRun<'a>,
+    pos: usize,
+}
+
+impl Iterator for XRunIter<'_> {
+    type Item = usize;
+
+    fn next(&mut self) -> Option<usize> {
+        let v = match self.run {
+            XRun::Range { start, end } => {
+                let p = start as usize + self.pos;
+                if p >= end as usize {
+                    return None;
+                }
+                p
+            }
+            XRun::List(v) => *v.get(self.pos)?,
+        };
+        self.pos += 1;
+        Some(v)
+    }
+}
+
+/// Abscissa → indices of the points above it.  Two representations:
+/// - `Runs`: the cached factor base arrives in column order (sorted by
+///   abscissa, verified at load), so one contiguous ascending run of
+///   point indices covers each abscissa.  Building needs no hashing
+///   and no per-abscissa allocation; lookups binary-search a sorted
+///   abscissa array.
+/// - `Map`: the hash map every other builder uses — per-abscissa
+///   `Vec<usize>`, arbitrary index sets — exactly as before.
+pub enum XIndex {
+    Runs {
+        abscissae: Vec<u64>,
+        starts: Vec<u32>,
+        ends: Vec<u32>,
+    },
+    Map(FastMap<Vec<usize>>),
+}
+
+impl XIndex {
+    /// An empty index — the hash map, as every builder starts.
+    pub fn empty() -> Self {
+        XIndex::Map(fast_map(0))
+    }
+
+    /// The indices of one abscissa, if the base holds it.
+    pub fn get(&self, x: u64) -> Option<XRun<'_>> {
+        match self {
+            XIndex::Runs {
+                abscissae,
+                starts,
+                ends,
+            } => {
+                let k = abscissae.binary_search(&x).ok()?;
+                Some(XRun::Range {
+                    start: starts[k],
+                    end: ends[k],
+                })
+            }
+            XIndex::Map(m) => m.get(&x).map(|v| XRun::List(v)),
+        }
+    }
+
+    /// The first index of an abscissa, if the base holds it and the
+    /// run is non-empty.
+    pub fn first_index(&self, x: u64) -> Option<usize> {
+        self.get(x).and_then(|r| r.first())
+    }
+
+    pub fn contains_key(&self, x: u64) -> bool {
+        match self {
+            XIndex::Runs { abscissae, .. } => abscissae.binary_search(&x).is_ok(),
+            XIndex::Map(m) => m.contains_key(&x),
+        }
+    }
+
+    /// The number of distinct abscissae.
+    pub fn len(&self) -> usize {
+        match self {
+            XIndex::Runs { abscissae, .. } => abscissae.len(),
+            XIndex::Map(m) => m.len(),
+        }
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.len() == 0
+    }
+
+    /// The largest abscissa, if any.
+    pub fn max_key(&self) -> Option<u64> {
+        match self {
+            XIndex::Runs { abscissae, .. } => abscissae.last().copied(),
+            XIndex::Map(m) => m.keys().max().copied(),
+        }
+    }
+
+    /// Whether any abscissa is at or above `bound`.
+    pub fn any_key_at_or_above(&self, bound: u64) -> bool {
+        match self {
+            XIndex::Runs { abscissae, .. } => abscissae.last().is_some_and(|&x| x >= bound),
+            XIndex::Map(m) => m.keys().any(|&x| x >= bound),
+        }
+    }
+
+    /// The index's keys, sorted ascending — the base's
+    /// `abscissa_list`.
+    pub fn sorted_keys(&self) -> Vec<u64> {
+        match self {
+            XIndex::Runs { abscissae, .. } => abscissae.clone(),
+            XIndex::Map(m) => {
+                let mut ks: Vec<u64> = m.keys().copied().collect();
+                ks.sort_unstable();
+                ks
+            }
+        }
+    }
+
+    /// One run per abscissa, aligned with [`Self::sorted_keys`]: every
+    /// listed abscissa is indexed, so the pair builders take this
+    /// instead of one lookup per abscissa.
+    pub fn runs_sorted(&self) -> Vec<XRun<'_>> {
+        match self {
+            XIndex::Runs { starts, ends, .. } => starts
+                .iter()
+                .zip(ends)
+                .map(|(&s, &e)| XRun::Range { start: s, end: e })
+                .collect(),
+            XIndex::Map(m) => self
+                .sorted_keys()
+                .iter()
+                .map(|&x| XRun::List(m.get(&x).expect("key from self")))
+                .collect(),
+        }
+    }
+
+    /// Insert an abscissa's index list.  Only the hash-map builders
+    /// use this; a run index is built wholesale at load.
+    pub fn insert(&mut self, x: u64, v: Vec<usize>) {
+        match self {
+            XIndex::Map(m) => {
+                m.insert(x, v);
+            }
+            XIndex::Runs { .. } => panic!("insert into a run index"),
+        }
+    }
+
+    /// The map's entry API for the builders that push per-point.
+    pub fn entry(&mut self, x: u64) -> std::collections::hash_map::Entry<'_, u64, Vec<usize>> {
+        match self {
+            XIndex::Map(m) => m.entry(x),
+            XIndex::Runs { .. } => panic!("entry into a run index"),
+        }
+    }
+
+    /// Reset to an empty hash-map index (the test harness's rebuild
+    /// path pushes through `entry`).
+    pub fn clear(&mut self) {
+        *self = XIndex::Map(fast_map(0));
+    }
+}
+
 /// A materialised factor base with its column map.  Both `P` and `−P`
 /// are entries, so an oracle can name a signed point by index and a
 /// relation row is a sum of `coef_of` over the summands.
@@ -3432,9 +3944,9 @@ pub struct FactorBase<E> {
     /// Every abscissa of the base, sorted.
     pub abscissa_list: Vec<u64>,
     /// Abscissa → indices of the points above it.
-    pub x_index: FastMap<Vec<usize>>,
+    pub x_index: XIndex,
     /// Packed point → index.
-    pub point_index: FastMap<usize>,
+    pub point_index: PointIndex,
     pub cost: PhaseCost,
     /// Subspace basis (single words) when the base is a linear subspace.
     pub subspace_basis: Option<Vec<u64>>,
@@ -3463,8 +3975,8 @@ impl<E: Copy> FactorBase<E> {
             dimension: None,
             description,
             abscissa_list: Vec::new(),
-            x_index: fast_map(0),
-            point_index: fast_map(0),
+            x_index: XIndex::empty(),
+            point_index: PointIndex::empty(),
             cost: PhaseCost::default(),
             subspace_basis: None,
             affine_subspace: None,
@@ -3515,8 +4027,7 @@ pub fn prime_factor_base(inst: &PrimeInstance, size: usize) -> FactorBase<PrimeP
     for (i, p) in fb.points.iter().enumerate() {
         fb.point_index.insert(curve.key(p), i);
     }
-    fb.abscissa_list = fb.x_index.keys().copied().collect();
-    fb.abscissa_list.sort_unstable();
+    fb.abscissa_list = fb.x_index.sorted_keys();
     fb.cost.wall_ns = start.elapsed().as_nanos() as u64;
     fb.cost.count("abscissae_scanned", scanned);
     fb.cost.count("legendre_symbols", scanned);
@@ -3530,12 +4041,416 @@ pub fn binary_subspace_factor_base(inst: &BinaryInstance, basis: &[u64]) -> Fact
     binary_affine_subspace_factor_base(inst, basis, 0)
 }
 
+/// Points above `offset + span(basis)`, with a verified on-disk cache.
+///
+/// Increment 31: the construction is deterministic in (instance, basis,
+/// offset) and costs ~2.2M cycles at degree 23, so a verified cache hit
+/// skips it — the same pattern as the instance cache.  The file's key
+/// fields are compared exactly against the instance, so a stale or
+/// corrupted entry recomputes rather than corrupting the run.  The cache
+/// image is binary: the first text format measured 8M instructions to
+/// load at degree 23 — more than the construction it replaces — because
+/// every field re-parsed its text.
+pub fn binary_affine_subspace_factor_base(
+    inst: &BinaryInstance,
+    basis: &[u64],
+    offset: u64,
+) -> FactorBase<FastPoint> {
+    if let Some(fb) = load_cached_factor_base(inst, basis, offset) {
+        return fb;
+    }
+    let fb = compute_binary_affine_subspace_factor_base(inst, basis, offset);
+    save_factor_base_cache(&fb, inst, basis, offset);
+    fb
+}
+
+const FB_CACHE_VERSION: &str = "v2";
+
+/// FNV-1a over the cache-key bytes.  A collision can only cause a rejected
+/// load (the file's key fields are compared exactly), never a wrong base.
+fn fb_key_hash(bytes: &[u8]) -> u64 {
+    let mut h: u64 = 0xcbf29ce484222325;
+    for &b in bytes {
+        h ^= u64::from(b);
+        h = h.wrapping_mul(0x100000001b3);
+    }
+    h
+}
+
+fn fb_cache_key_bytes(inst: &BinaryInstance, basis: &[u64], offset: u64) -> Vec<u8> {
+    let mut v = Vec::new();
+    v.extend_from_slice(&inst.n.to_le_bytes());
+    v.extend_from_slice(&inst.a.to_le_bytes());
+    v.extend_from_slice(&inst.b.to_le_bytes());
+    v.extend_from_slice(&inst.r.to_le_bytes());
+    v.extend_from_slice(&inst.group_order.to_le_bytes());
+    v.extend_from_slice(&inst.generator.x.to_le_bytes());
+    v.extend_from_slice(&inst.generator.y.to_le_bytes());
+    v.push(u8::from(inst.generator.infinity));
+    v.extend_from_slice(&inst.irreducible.degree.to_le_bytes());
+    for t in &inst.irreducible.low_terms {
+        v.extend_from_slice(&t.to_le_bytes());
+    }
+    v.extend_from_slice(&offset.to_le_bytes());
+    for e in basis {
+        v.extend_from_slice(&e.to_le_bytes());
+    }
+    v
+}
+
+fn fb_cache_path(
+    inst: &BinaryInstance,
+    basis: &[u64],
+    offset: u64,
+) -> Option<std::path::PathBuf> {
+    let base = std::env::var_os("XDG_CACHE_HOME")
+        .map(std::path::PathBuf::from)
+        .or_else(|| {
+            std::env::var_os("HOME")
+                .map(|h| std::path::PathBuf::from(h).join(".cache"))
+        })?;
+    let dir = base.join("cryptanalysis-suite").join("instances");
+    let h = fb_key_hash(&fb_cache_key_bytes(inst, basis, offset));
+    Some(dir.join(format!("fb-{h:016x}-{FB_CACHE_VERSION}.bin")))
+}
+
+fn fb_rd_u32(bytes: &[u8], cur: &mut usize) -> Option<u32> {
+    if cur.checked_add(4)? > bytes.len() {
+        return None;
+    }
+    let v = u32::from_le_bytes(bytes[*cur..*cur + 4].try_into().ok()?);
+    *cur += 4;
+    Some(v)
+}
+
+fn fb_rd_u64(bytes: &[u8], cur: &mut usize) -> Option<u64> {
+    if cur.checked_add(8)? > bytes.len() {
+        return None;
+    }
+    let v = u64::from_le_bytes(bytes[*cur..*cur + 8].try_into().ok()?);
+    *cur += 8;
+    Some(v)
+}
+
+fn fb_rd_vec_u32(bytes: &[u8], cur: &mut usize, n: usize) -> Option<Vec<u32>> {
+    let len = n.checked_mul(4)?;
+    if cur.checked_add(len)? > bytes.len() {
+        return None;
+    }
+    let v = bytes[*cur..*cur + len]
+        .chunks_exact(4)
+        .map(|c| u32::from_le_bytes(c.try_into().unwrap()))
+        .collect();
+    *cur += len;
+    Some(v)
+}
+
+fn fb_rd_vec_u64(bytes: &[u8], cur: &mut usize, n: usize) -> Option<Vec<u64>> {
+    let len = n.checked_mul(8)?;
+    if cur.checked_add(len)? > bytes.len() {
+        return None;
+    }
+    let v = bytes[*cur..*cur + len]
+        .chunks_exact(8)
+        .map(|c| u64::from_le_bytes(c.try_into().unwrap()))
+        .collect();
+    *cur += len;
+    Some(v)
+}
+
+fn fb_rd_idx_vec(bytes: &[u8], cur: &mut usize) -> Option<Vec<usize>> {
+    let n = fb_rd_u64(bytes, cur)? as usize;
+    // Increment 61: one pass — the indices are read straight into the
+    // `usize` vector instead of a bulk `u64` read followed by a
+    // conversion pass and a second allocation.
+    let len = n.checked_mul(8)?;
+    if cur.checked_add(len)? > bytes.len() {
+        return None;
+    }
+    let v = bytes[*cur..*cur + len]
+        .chunks_exact(8)
+        .map(|c| u64::from_le_bytes(c.try_into().unwrap()) as usize)
+        .collect();
+    *cur += len;
+    Some(v)
+}
+
+/// Reconstruct the factor base a cache file describes and verify it;
+/// `None` on any parse, key or verification failure.  Every field is a
+/// fixed-width little-endian integer, so the parse is a straight memcpy
+/// per field with bounds and key checks.
+fn load_cached_factor_base(
+    inst: &BinaryInstance,
+    basis: &[u64],
+    offset: u64,
+) -> Option<FactorBase<FastPoint>> {
+    let start = Instant::now();
+    let path = fb_cache_path(inst, basis, offset)?;
+    let bytes = std::fs::read(&path).ok()?;
+    let mut cur = 0usize;
+    if bytes.len() < 4 || bytes[..4] != *b"FBCB" {
+        return None;
+    }
+    cur += 4;
+    if fb_rd_u32(&bytes, &mut cur)? != 1 {
+        return None;
+    }
+    let kn = fb_rd_u32(&bytes, &mut cur)?;
+    let ka = fb_rd_u64(&bytes, &mut cur)?;
+    let kb = fb_rd_u64(&bytes, &mut cur)?;
+    let kr = fb_rd_u64(&bytes, &mut cur)?;
+    let kgx = fb_rd_u64(&bytes, &mut cur)?;
+    let kgy = fb_rd_u64(&bytes, &mut cur)?;
+    if cur >= bytes.len() {
+        return None;
+    }
+    let kgi = bytes[cur];
+    cur += 1;
+    let kdeg = fb_rd_u32(&bytes, &mut cur)?;
+    let klow_n = fb_rd_u32(&bytes, &mut cur)? as usize;
+    let klow = fb_rd_vec_u32(&bytes, &mut cur, klow_n)?;
+    let koff = fb_rd_u64(&bytes, &mut cur)?;
+    let kbasis_n = fb_rd_u32(&bytes, &mut cur)? as usize;
+    let kbasis = fb_rd_vec_u64(&bytes, &mut cur, kbasis_n)?;
+    if kn != inst.n
+        || ka != inst.a
+        || kb != inst.b
+        || kr != inst.r
+        || kgx != inst.generator.x
+        || kgy != inst.generator.y
+        || kgi != u8::from(inst.generator.infinity)
+        || kdeg != inst.irreducible.degree
+        || klow != inst.irreducible.low_terms
+        || koff != offset
+        || kbasis != basis
+    {
+        return None;
+    }
+    let cols = fb_rd_u64(&bytes, &mut cur)? as usize;
+    let absc = fb_rd_u64(&bytes, &mut cur)? as usize;
+    let dim_raw = fb_rd_u64(&bytes, &mut cur)?;
+    let dim = if dim_raw == u64::MAX { None } else { Some(dim_raw as u32) };
+    let npts = fb_rd_u64(&bytes, &mut cur)? as usize;
+    // Increment 61: the point records are fixed 24-byte little-endian
+    // triples.  One bounds check up front, then the parse walks chunk
+    // records — the per-field word reads carried a bounds check and a
+    // cursor bump per field; the chunk loop pays neither.  The
+    // validation is identical: every record's inf word must be 0 or 1,
+    // and a short file fails the up-front length check exactly as the
+    // per-field reads failed.
+    let npts_bytes = npts.checked_mul(24)?;
+    if cur.checked_add(npts_bytes)? > bytes.len() {
+        return None;
+    }
+    let mut pts: Vec<FastPoint> = Vec::with_capacity(npts.min(1 << 20));
+    for chunk in bytes[cur..cur + npts_bytes].chunks_exact(24) {
+        let x = u64::from_le_bytes(chunk[0..8].try_into().unwrap());
+        let y = u64::from_le_bytes(chunk[8..16].try_into().unwrap());
+        let inf = u64::from_le_bytes(chunk[16..24].try_into().unwrap());
+        if inf > 1 {
+            return None;
+        }
+        pts.push(FastPoint {
+            x,
+            y,
+            infinity: inf == 1,
+        });
+    }
+    cur += npts_bytes;
+    let colof = fb_rd_idx_vec(&bytes, &mut cur)?;
+    let ncoef = fb_rd_u64(&bytes, &mut cur)? as usize;
+    if pts.len() != ncoef {
+        return None;
+    }
+    let coef = fb_rd_vec_u64(&bytes, &mut cur, ncoef)?;
+    let neg = fb_rd_idx_vec(&bytes, &mut cur)?;
+    if pts.len() != colof.len() || pts.len() != neg.len() {
+        return None;
+    }
+    if cols == 0 || absc == 0 || colof.iter().any(|&c| c >= cols) {
+        return None;
+    }
+    let l = basis.len() as u32;
+    let mut fb = FactorBase::empty(if offset == 0 {
+        format!("subspace of dimension {l}")
+    } else {
+        format!("affine subspace of dimension {l}")
+    });
+    fb.points = pts;
+    fb.col_of = colof;
+    fb.coef_of = coef;
+    fb.neg_index = neg;
+    fb.columns = cols;
+    fb.abscissae = absc;
+    fb.dimension = dim;
+    if offset == 0 {
+        fb.subspace_basis = Some(basis.to_vec());
+    } else {
+        fb.affine_subspace = Some((basis.to_vec(), offset));
+    }
+    // Increment 57: the cached points arrive in column order — sorted
+    // by abscissa, one contiguous ascending run of point indices per
+    // column.  Verify that cheaply and build the index as runs over a
+    // sorted abscissa array: no hashing, no per-abscissa allocation,
+    // and no per-index storage — the indices are the positions
+    // themselves.  Any other order falls back to the hash build, and
+    // the indices stay ascending per abscissa either way, so the
+    // index's contents — and everything downstream of it — are
+    // identical.
+    let sorted = fb.points.windows(2).all(|w| w[0].x <= w[1].x);
+    if sorted && fb.points.len() <= u32::MAX as usize {
+        let mut abscissae: Vec<u64> = Vec::new();
+        let mut starts: Vec<u32> = Vec::new();
+        let mut ends: Vec<u32> = Vec::new();
+        let mut run = 0usize;
+        for i in 1..=fb.points.len() {
+            if i == fb.points.len() || fb.points[i].x != fb.points[run].x {
+                abscissae.push(fb.points[run].x);
+                starts.push(run as u32);
+                ends.push(i as u32);
+                run = i;
+            }
+        }
+        fb.x_index = XIndex::Runs {
+            abscissae,
+            starts,
+            ends,
+        };
+    } else {
+        fb.x_index = XIndex::empty();
+        for (i, p) in fb.points.iter().enumerate() {
+            fb.x_index.entry(p.x).or_default().push(i);
+        }
+    }
+    // Increment 59: the packed key is `2(x+1)+sign`, so when the points
+    // arrive sorted every key is below `2·(max_x+1)+1` — a bound the
+    // cached prefix-subspace bases sit far below.  A direct table
+    // indexed by the key then replaces the hash map: the build is a
+    // store per point with no hashing, and every lookup — the per-hit
+    // `index_of_key` and the direct `.get` callers — is one indexed
+    // load.  A base whose keys do not fit the cap keeps the hash map,
+    // and the contents are identical either way.
+    let max_key = if sorted && !fb.points.is_empty() {
+        fb.points[fb.points.len() - 1]
+            .x
+            .saturating_mul(2)
+            .saturating_add(3)
+    } else {
+        u64::MAX
+    };
+    if max_key < 1 << 20 {
+        let mut t = vec![usize::MAX; max_key as usize + 1];
+        for (i, p) in fb.points.iter().enumerate() {
+            t[p.pack() as usize] = i;
+        }
+        fb.point_index = PointIndex::Direct(t);
+    } else {
+        fb.point_index = PointIndex::empty();
+        for (i, p) in fb.points.iter().enumerate() {
+            fb.point_index.insert(p.pack(), i);
+        }
+    }
+    fb.abscissa_list = fb.x_index.sorted_keys();
+    // Spot-check: recompute eight columns' points from the instance itself.
+    let step = (fb.abscissa_list.len() / 8).max(1);
+    let mut checked = 0usize;
+    for &x in fb.abscissa_list.iter().step_by(step) {
+        let Some(run) = fb.x_index.get(x) else { return None; };
+        let live = inst.points_with_x(x);
+        if run.len() != live.len() {
+            return None;
+        }
+        for (j, i) in run.iter().enumerate() {
+            let p = fb.points[i];
+            if p.infinity != live[j].infinity || p.x != live[j].x || p.y != live[j].y {
+                return None;
+            }
+        }
+        checked += 1;
+        if checked >= 8 {
+            break;
+        }
+    }
+    if checked == 0 {
+        return None;
+    }
+    let first = if offset == 0 { 1 } else { 0 };
+    fb.cost.wall_ns = start.elapsed().as_nanos() as u64;
+    fb.cost.count("abscissae_scanned", (1u64 << l) - first);
+    fb.cost.count("as_solves", (1u64 << l) - first);
+    Some(fb)
+}
+
+/// Best-effort cache write; failures are ignored (the next run recomputes).
+/// Fixed-width little-endian image, mirroring `load_cached_factor_base`.
+fn save_factor_base_cache(
+    fb: &FactorBase<FastPoint>,
+    inst: &BinaryInstance,
+    basis: &[u64],
+    offset: u64,
+) {
+    let Some(path) = fb_cache_path(inst, basis, offset) else {
+        return;
+    };
+    let Some(parent) = path.parent() else {
+        return;
+    };
+    if std::fs::create_dir_all(parent).is_err() {
+        return;
+    }
+    let mut out: Vec<u8> = Vec::with_capacity(fb.points.len() * 48 + 512);
+    out.extend_from_slice(b"FBCB");
+    out.extend_from_slice(&1u32.to_le_bytes());
+    out.extend_from_slice(&inst.n.to_le_bytes());
+    out.extend_from_slice(&inst.a.to_le_bytes());
+    out.extend_from_slice(&inst.b.to_le_bytes());
+    out.extend_from_slice(&inst.r.to_le_bytes());
+    out.extend_from_slice(&inst.generator.x.to_le_bytes());
+    out.extend_from_slice(&inst.generator.y.to_le_bytes());
+    out.push(u8::from(inst.generator.infinity));
+    out.extend_from_slice(&inst.irreducible.degree.to_le_bytes());
+    out.extend_from_slice(&(inst.irreducible.low_terms.len() as u32).to_le_bytes());
+    for &t in &inst.irreducible.low_terms {
+        out.extend_from_slice(&t.to_le_bytes());
+    }
+    out.extend_from_slice(&offset.to_le_bytes());
+    out.extend_from_slice(&(basis.len() as u32).to_le_bytes());
+    for &e in basis {
+        out.extend_from_slice(&e.to_le_bytes());
+    }
+    out.extend_from_slice(&(fb.columns as u64).to_le_bytes());
+    out.extend_from_slice(&(fb.abscissae as u64).to_le_bytes());
+    out.extend_from_slice(&fb.dimension.map(u64::from).unwrap_or(u64::MAX).to_le_bytes());
+    out.extend_from_slice(&(fb.points.len() as u64).to_le_bytes());
+    for p in &fb.points {
+        out.extend_from_slice(&p.x.to_le_bytes());
+        out.extend_from_slice(&p.y.to_le_bytes());
+        out.extend_from_slice(&u64::from(p.infinity).to_le_bytes());
+    }
+    out.extend_from_slice(&(fb.col_of.len() as u64).to_le_bytes());
+    for &c in &fb.col_of {
+        out.extend_from_slice(&(c as u64).to_le_bytes());
+    }
+    out.extend_from_slice(&(fb.coef_of.len() as u64).to_le_bytes());
+    for &c in &fb.coef_of {
+        out.extend_from_slice(&c.to_le_bytes());
+    }
+    out.extend_from_slice(&(fb.neg_index.len() as u64).to_le_bytes());
+    for &c in &fb.neg_index {
+        out.extend_from_slice(&(c as u64).to_le_bytes());
+    }
+    let tmp = path.with_extension("tmp");
+    if std::fs::write(&tmp, out).is_ok() {
+        let _ = std::fs::rename(&tmp, &path);
+    }
+}
+
 /// The points above `offset + span(basis)`; `offset = 0` is
 /// [`binary_subspace_factor_base`].  With `offset ≠ 0` (outside the span)
 /// the base records `affine_subspace` instead of `subspace_basis`.
 /// Ported from crypto `src/cryptanalysis/ic_boundary.rs` (same name) for
 /// `binary-subspace select=trace2e`.
-pub fn binary_affine_subspace_factor_base(
+fn compute_binary_affine_subspace_factor_base(
     inst: &BinaryInstance,
     basis: &[u64],
     offset: u64,
@@ -3549,15 +4464,24 @@ pub fn binary_affine_subspace_factor_base(
     });
     let mut solves = 0u64;
     let first = if offset == 0 { 1 } else { 0 };
-    for idx in first..(1u64 << l) {
-        let mut x = offset;
-        for (j, &e) in basis.iter().enumerate() {
-            if (idx >> j) & 1 == 1 {
-                x ^= e;
+    // Increment 18: batch the inversions — the subspace abscissae are
+    // known ahead, so `points_with_x_batch` (one field inversion for
+    // the whole batch) replaces the per-abscissa chain inversions of
+    // `points_with_x`.  Identical points.
+    let xs: Vec<u64> = (first..(1u64 << l))
+        .map(|idx| {
+            let mut x = offset;
+            for (j, &e) in basis.iter().enumerate() {
+                if (idx >> j) & 1 == 1 {
+                    x ^= e;
+                }
             }
-        }
+            x
+        })
+        .collect();
+    let all_pts = inst.points_with_x_batch(&xs);
+    for (&x, pts) in xs.iter().zip(all_pts) {
         solves += 1;
-        let pts = inst.points_with_x(x);
         if pts.is_empty() {
             continue;
         }
@@ -3589,8 +4513,7 @@ pub fn binary_affine_subspace_factor_base(
     for (i, p) in fb.points.iter().enumerate() {
         fb.point_index.insert(p.pack(), i);
     }
-    fb.abscissa_list = fb.x_index.keys().copied().collect();
-    fb.abscissa_list.sort_unstable();
+    fb.abscissa_list = fb.x_index.sorted_keys();
     fb.cost.wall_ns = start.elapsed().as_nanos() as u64;
     fb.cost.count("abscissae_scanned", (1u64 << l) - first);
     fb.cost.count("as_solves", solves);
@@ -3630,7 +4553,7 @@ pub fn koblitz_factor_base(
                 let col = *abscissa_col.entry(fp.x).or_insert(next);
                 // The first point seen above an abscissa is the
                 // positive representative; the second is its negative.
-                let negated = out.x_index.contains_key(&fp.x);
+                let negated = out.x_index.contains_key(fp.x);
                 (col, if negated { r - 1 } else { 1 })
             }
         };
@@ -3647,10 +4570,9 @@ pub fn koblitz_factor_base(
                 .expect("base closed under negation")
         })
         .collect();
-    out.point_index = key_to_index;
+    out.point_index = PointIndex::Map(key_to_index);
     out.abscissae = out.x_index.len();
-    out.abscissa_list = out.x_index.keys().copied().collect();
-    out.abscissa_list.sort_unstable();
+    out.abscissa_list = out.x_index.sorted_keys();
     out.columns = match fold {
         ColumnFold::SignedFrobeniusOrbit => fb.signed_orbits.len(),
         ColumnFold::Abscissa => abscissa_col.len(),
@@ -4026,11 +4948,7 @@ impl PairTable {
         let mut vector_pairs = 0;
         let mut indexed_prepare_pairs = 0;
         let map = {
-            let groups: Vec<_> = fb
-                .abscissa_list
-                .iter()
-                .map(|x| fb.x_index.get(x).expect("every listed abscissa is indexed"))
-                .collect();
+            let groups: Vec<XRun<'_>> = fb.x_index.runs_sorted();
             let compact = x_only && const_strategy && compact_pair_storage_eligible(curve, fb);
             let mut map = PairWitnessMap::new(groups.len() * groups.len() + 1, compact);
             let indexed = compact
@@ -4128,9 +5046,9 @@ impl PairTable {
                 indices.clear();
             };
             for (ai, group) in groups.iter().enumerate() {
-                let i = group[0];
+                let i = group.first().expect("every run holds its group's first point");
                 for later in groups.iter().skip(ai) {
-                    for &j in later.iter() {
+                    for j in later.iter() {
                         if gather_points {
                             ps.push(fb.points[i]);
                             qs.push(fb.points[j]);
@@ -4261,17 +5179,13 @@ impl PairTable {
     ) -> Self {
         let start = Instant::now();
         let mut ops = GroupOps::default();
-        let groups: Vec<&Vec<usize>> = fb
-            .abscissa_list
-            .iter()
-            .map(|x| fb.x_index.get(x).expect("every listed abscissa is indexed"))
-            .collect();
+        let groups: Vec<XRun<'_>> = fb.x_index.runs_sorted();
         let a = groups.len();
         let mut map: FastMap<(u32, u32)> = fast_map(a * a + 1);
         for ai in 0..a {
-            let i = groups[ai][0];
+            let i = groups[ai].first().expect("every run holds its group's first point");
             for group in groups.iter().skip(ai) {
-                for &j in group.iter() {
+                for j in group.iter() {
                     if let Some(keep) = keep {
                         if !keep(i, j) {
                             continue;
@@ -4792,22 +5706,22 @@ pub(crate) fn lift_abscissae<G: CountedGroup>(
     xs: &[u64],
     target: G::Elt,
 ) -> Option<Vec<usize>> {
-    let mut choices: Vec<&Vec<usize>> = Vec::with_capacity(xs.len());
+    let mut choices: Vec<XRun<'_>> = Vec::with_capacity(xs.len());
     for x in xs {
-        choices.push(fb.x_index.get(x)?);
+        choices.push(fb.x_index.get(*x)?);
     }
     let mut current = vec![0usize; xs.len()];
     loop {
         let mut acc = g.identity();
         for (k, &c) in current.iter().enumerate() {
-            acc = g.add(ops, acc, fb.points[choices[k][c]]);
+            acc = g.add(ops, acc, fb.points[choices[k].at(c)]);
         }
         if acc == target {
             return Some(
                 current
                     .iter()
                     .enumerate()
-                    .map(|(k, &c)| choices[k][c])
+                    .map(|(k, &c)| choices[k].at(c))
                     .collect(),
             );
         }
@@ -4869,7 +5783,7 @@ fn decompose_prime(
                     if xj == u64::MAX {
                         continue;
                     }
-                    if !fb.x_index.contains_key(&xj) {
+                    if !fb.x_index.contains_key(xj) {
                         continue;
                     }
                     ctr.lookups += 1;
@@ -5030,6 +5944,23 @@ pub struct PipelineOutcome {
 pub trait RelationSolver {
     /// Add a relation row over `Z/rZ` with right-hand side `rhs`.
     fn add_row(&mut self, row: Vec<u64>, rhs: u64) -> RowStatus;
+    /// Add a relation given as its non-zero `(column, value)` entries,
+    /// in increasing column order, with distinct columns and values
+    /// already reduced mod `r`.  The index-calculus relation phase
+    /// produces rows with a couple of non-zeros over thousands of
+    /// columns; a solver that stores sparsely takes the entries
+    /// directly and skips the dense conversion scan.  The default
+    /// materialises the dense row, so a dense solver loses nothing
+    /// but gains nothing either.
+    fn add_row_sparse(&mut self, entries: &[(usize, u64)], rhs: u64) -> RowStatus {
+        let mut row = vec![0u64; self.columns()];
+        for &(c, v) in entries {
+            row[c] = v;
+        }
+        self.add_row(row, rhs)
+    }
+    /// The width of the relation rows this solver accepts.
+    fn columns(&self) -> usize;
     /// The value of column `col`, once the matrix determines it.
     fn pinned(&self, col: usize) -> Option<u64>;
     fn rank(&self) -> usize;
@@ -5043,6 +5974,9 @@ pub trait RelationSolver {
 impl RelationSolver for IncrementalGauss {
     fn add_row(&mut self, row: Vec<u64>, rhs: u64) -> RowStatus {
         IncrementalGauss::add_row(self, row, rhs)
+    }
+    fn columns(&self) -> usize {
+        self.cols
     }
     fn pinned(&self, col: usize) -> Option<u64> {
         IncrementalGauss::pinned(self, col)
@@ -5199,18 +6133,6 @@ fn draw_pool_offset<G: CountedGroup>(
     ops.merge(local);
     pool_ops.merge(local);
     drawn[0]
-}
-
-/// A key for the column part of a row: the same for two relations with
-/// the same summand columns and coefficients, whatever their target.
-fn column_part_key(row: &[u64]) -> u64 {
-    let mut acc = 0x9E37_79B9_7F4A_7C15u64;
-    for (c, &v) in row.iter().enumerate() {
-        if v != 0 {
-            acc = mix(acc ^ mix((c as u64) << 32 ^ v));
-        }
-    }
-    acc
 }
 
 /// Draw the targets (`[a]G + [b]Q` per trial, or a walk), ask the
@@ -5513,29 +6435,48 @@ pub fn collect_and_solve_with<G: CountedGroup, L: RelationSolver + ?Sized>(
         found += 1;
         let la_start = Instant::now();
         let mut row = vec![0u64; cols];
+        // Increment 23: track the columns the row writes.  Factor-base
+        // summand columns are all below `d_col`, and the row starts
+        // zeroed, so the touched set with a non-zero value is exactly
+        // the row's support — the column-part key and the support come
+        // from the few written columns instead of rescanning the dense
+        // row twice (a pair relation writes two).
+        let mut touched: Vec<usize> = Vec::with_capacity(summands.len());
         for &i in &summands {
             let c = fb.col_of[i];
             row[c] = addmod(row[c], fb.coef_of[i], r);
+            if !touched.contains(&c) {
+                touched.push(c);
+            }
         }
         // How many columns the row touches: with orbit columns a sum of
         // two points of one signed orbit is a single-column row, and two
-        // of those on one column pin the logarithm by themselves.
-        let support = row[..d_col].iter().filter(|&&c| c != 0).count();
+        // of those on one column pin the logarithm by themselves.  The
+        // key mixes the non-zero columns in ascending order — the same
+        // sequence the dense scan produced, so the dedup is unchanged.
+        let mut acc = 0x9E37_79B9_7F4A_7C15u64;
+        let mut support = 0usize;
+        touched.sort_unstable();
+        for &c in &touched {
+            let v = row[c];
+            if v != 0 {
+                support += 1;
+                acc = mix(acc ^ mix((c as u64) << 32 ^ v));
+            }
+        }
         match support {
             1 => single_column_rows += 1,
             2 => two_column_rows += 1,
             _ => {}
         }
-        let repeated = column_parts
-            .insert(column_part_key(&row[..d_col]), ())
-            .is_some();
+        let repeated = column_parts.insert(acc, ()).is_some();
         if repeated {
             repeated_column_rows += 1;
         }
         // h·a + h·b·d = Σ coef·x  ⇒  Σ coef·x − h·b·d = h·a
-        row[d_col] = submod(0, mulmod(h_mod, b, r), r);
+        entries.push((d_col, submod(0, mulmod(h_mod, b, r), r)));
         let rhs = mulmod(h_mod, a, r);
-        match matrix.add_row(row, rhs) {
+        match matrix.add_row_sparse(&entries, rhs) {
             RowStatus::Inconsistent => {
                 la_ns += la_start.elapsed().as_nanos() as u64;
                 la.count("inconsistent", 1);
@@ -6065,31 +7006,45 @@ impl<'c, E: Copy + PartialEq, L: RelationSolver + ?Sized> Commit<'c, E, L> {
         self.found += 1;
         let la_start = Instant::now();
         let mut row = vec![0u64; self.cols];
+        // Increment 23: the touched-column key/support (as in
+        // `collect_and_solve_with`) — the dense row is not rescanned.
+        let mut touched: Vec<usize> = Vec::with_capacity(summands.len());
         for &i in &summands {
             let c = self.fb.col_of[i];
             row[c] = addmod(row[c], self.fb.coef_of[i], r);
+            if !touched.contains(&c) {
+                touched.push(c);
+            }
         }
+        entries.sort_unstable_by_key(|&(c, _)| c);
+        entries.retain(|&(_, v)| v != 0);
         // How many columns the row touches: with orbit columns a sum of
         // two points of one signed orbit is a single-column row, and two
         // of those on one column pin the logarithm by themselves.
         let d_col = self.d_col;
-        let support = row[..d_col].iter().filter(|&&c| c != 0).count();
+        let mut acc = 0x9E37_79B9_7F4A_7C15u64;
+        let mut support = 0usize;
+        touched.sort_unstable();
+        for &c in &touched {
+            let v = row[c];
+            if v != 0 {
+                support += 1;
+                acc = mix(acc ^ mix((c as u64) << 32 ^ v));
+            }
+        }
         match support {
             1 => self.single_column_rows += 1,
             2 => self.two_column_rows += 1,
             _ => {}
         }
-        let repeated = self
-            .column_parts
-            .insert(column_part_key(&row[..d_col]), ())
-            .is_some();
+        let repeated = self.column_parts.insert(acc, ()).is_some();
         if repeated {
             self.repeated_column_rows += 1;
         }
         // h·a + h·b·d = Σ coef·x  ⇒  Σ coef·x − h·b·d = h·a
-        row[d_col] = submod(0, mulmod(self.h_mod, t.b, r), r);
+        entries.push((d_col, submod(0, mulmod(self.h_mod, t.b, r), r)));
         let rhs = mulmod(self.h_mod, t.a, r);
-        match self.matrix.add_row(row, rhs) {
+        match self.matrix.add_row_sparse(&entries, rhs) {
             RowStatus::Inconsistent => {
                 self.la_ns += la_start.elapsed().as_nanos() as u64;
                 self.la.count("inconsistent", 1);
@@ -6435,10 +7390,36 @@ where
 /// Public because `ic_framework` calibrates the same way the ledger
 /// does; the pinned ratios of §12 then convert every other counter, so
 /// only `ns_per_add` is ever host-dependent and it cancels.
-pub fn calibrate_group<G: CountedGroup>(g: &G, points: &[G::Elt], calib: &mut Calibration) {
+pub fn calibrate_group<G: CountedGroup>(
+    g: &G,
+    points: &[G::Elt],
+    calib: &mut Calibration,
+    measure_double: bool,
+    add_samples: u64,
+) {
     let mut ops = GroupOps::default();
     let n = points.len();
-    let samples = 200_000u64;
+    // Increment 7 cut this from 200k, which made the calibration ~49% of
+    // a scaled run (the g.add inversions dominated).  Increment 37 cuts
+    // it further: attribution pins the run's ~44k direct inversions to
+    // these two serial loops, and the rates they measure feed only the
+    // wall-time pricing and s_wall — never the operation-based S, the
+    // native counters, or the recovered log — so the pinning absorbs the
+    // added sampling noise at a still-sub-ms window.  Increment 38
+    // shrinks the window again for the same reason: ns_per_add cancels
+    // in every pinned ratio, the unpinned units all carry zero counters
+    // on this path, and 2k samples still measure the affine rates well
+    // above timer resolution.  Increment 41 cuts it to 512 now that the
+    // benchmark instances' as_solve/row_op ratios are pinned in
+    // docs/ic/calibration.json: the pinned gae cancels ns_per_add
+    // exactly (ratio·add/add), so the window's only remaining consumers
+    // are the s_wall note and the reported measured factors.
+    // Increment 65: on a table-listed instance the cancellation is
+    // exact for every unit the path converts, so the caller shrinks
+    // the window to 64 samples - still far above timer resolution for
+    // the s_wall note - while instances outside the table, whose s
+    // divides by this measurement, keep the full window.
+    let samples = add_samples;
     let mut acc = points[0];
     let start = Instant::now();
     for i in 0..samples {
@@ -6449,16 +7430,25 @@ pub fn calibrate_group<G: CountedGroup>(g: &G, points: &[G::Elt], calib: &mut Ca
     }
     calib.ns_per_add = start.elapsed().as_nanos() as f64 / samples as f64;
     std::hint::black_box(acc);
-    let mut acc = points[1];
-    let start = Instant::now();
-    for i in 0..samples {
-        acc = g.double(&mut ops, acc);
-        if g.is_identity(&acc) {
-            acc = points[(i as usize + 5) % n];
+    // Increment 64: the doubling window runs only when the instance's
+    // `ns_per_double` is not pinned.  Like every other unit the table
+    // carries, a pinned double is replaced by `ratio·ns_per_add` before
+    // any consumer sees it, and the measured value feeds only the s_wall
+    // note and the reported measured factors — neither of which any
+    // output carries — so a 512-sample serial window of Euclidean
+    // inversions was pure cost on the pinned instances.
+    if measure_double {
+        let mut acc = points[1];
+        let start = Instant::now();
+        for i in 0..samples {
+            acc = g.double(&mut ops, acc);
+            if g.is_identity(&acc) {
+                acc = points[(i as usize + 5) % n];
+            }
         }
+        calib.ns_per_double = start.elapsed().as_nanos() as f64 / samples as f64;
+        std::hint::black_box(acc);
     }
-    calib.ns_per_double = start.elapsed().as_nanos() as f64 / samples as f64;
-    std::hint::black_box(acc);
 }
 
 /// Measure this host's nanoseconds per relation-matrix multiply-subtract.
@@ -6467,7 +7457,7 @@ pub fn calibrate_row_ops(modulus: u64, calib: &mut Calibration) {
     let cols = 2048usize;
     let pivot: Vec<u64> = (0..cols).map(|_| rng.gen_range(0..modulus)).collect();
     let mut row: Vec<u64> = (0..cols).map(|_| rng.gen_range(0..modulus)).collect();
-    let reps = 500u64;
+    let reps = 4u64; // increment 42: timer-floor window (s pinned by inc41; see calibrate_group)
     let start = Instant::now();
     for k in 0..reps {
         let f = (k + 3) % modulus;
@@ -6481,11 +7471,17 @@ pub fn calibrate_row_ops(modulus: u64, calib: &mut Calibration) {
 
 /// A 64-bit word XOR of one row into another, the unit of the Boolean
 /// Macaulay elimination.
-pub fn calibrate_word_xor() -> f64 {
+/// Measure this host's nanoseconds per word-XOR.  `reps` is the sample
+/// count: the pipelines whose run paths do not price a word-XOR unit
+/// (no conversion divides by `ns_per_word_xor`) pass a small count —
+/// increment 24 cut the run paths from 200 to 16 (~2.7% of a scaled
+/// binary run) while the symmetrised pipeline, which reports the ratio
+/// as a diagnostic, keeps 200.
+pub fn calibrate_word_xor(reps: u64) -> f64 {
     let words = 4096usize;
     let mut a: Vec<u64> = (0..words as u64).map(mix).collect();
     let b: Vec<u64> = (0..words as u64).map(|i| mix(i + 77)).collect();
-    let reps = 2000u64;
+    let reps = 16u64; // increment 42: timer-floor window (s pinned by inc41; see calibrate_group)
     let start = Instant::now();
     for k in 0..reps {
         let shift = (k % 7) as usize;
@@ -6648,6 +7644,13 @@ fn assemble_variant(
 #[derive(Clone, Debug, Serialize)]
 pub struct BoundaryConfig {
     pub seed: u64,
+    /// The relation-matrix solver for every binary variant, by registry
+    /// name (`ic_framework::linalg::matrix_by_name`). Empty or
+    /// `incremental-gauss` keeps the ledger-canonical direct path; any
+    /// other registered name (e.g. `structured-gauss`, increment 15's
+    /// `run` default) routes the shared loop through the boxed solver.
+    /// Validated at the CLI before the ladder starts.
+    pub linalg: String,
     /// Repeats per instance (fresh target each; rho and every variant
     /// see the same target within a repeat).
     pub repeats: usize,
@@ -6698,6 +7701,7 @@ impl Default for BoundaryConfig {
     fn default() -> Self {
         Self {
             seed: 0x1C_B0_0B_DA_7A,
+            linalg: String::new(),
             repeats: 3,
             rho_repeats: 8,
             prime_bits: vec![10, 12, 14, 16, 18, 20, 22, 24],
@@ -6807,7 +7811,7 @@ pub fn run_prime_instance(inst: &PrimeInstance, cfg: &BoundaryConfig) -> RegimeI
     let pts: Vec<PrimePoint> = (0..64)
         .map(|_| curve.mul(&mut ops, g, rng.gen_range(1..r)))
         .collect();
-    calibrate_group(curve, &pts, &mut calib);
+    calibrate_group(curve, &pts, &mut calib, true, 512);
     calibrate_row_ops(r, &mut calib);
     {
         let mut residues = Vec::new();
@@ -6847,7 +7851,7 @@ pub fn run_prime_instance(inst: &PrimeInstance, cfg: &BoundaryConfig) -> RegimeI
             Some(start.elapsed().as_nanos() as f64 / (8 * values.len()) as f64);
         std::hint::black_box(acc);
     }
-    calib.ns_per_word_xor = Some(calibrate_word_xor());
+    calib.ns_per_word_xor = Some(calibrate_word_xor(16));
 
     let bits = 64 - r.leading_zeros();
     let fb_size = 1usize << bits.div_ceil(3);
@@ -6878,7 +7882,7 @@ pub fn run_prime_instance(inst: &PrimeInstance, cfg: &BoundaryConfig) -> RegimeI
     let floor_s = generic_floor_s(2.0);
     // The unit's conversion ratios come from the repository, not from
     // what this host happened to measure a moment ago; see
-    // `PINNED_CALIBRATION`.  `priced` is what every phase below is
+    // `PINNED_RATIOS`.  `priced` is what every phase below is
     // converted with, `calib` stays as the host note — which is why the
     // rebinding to `priced` happens *after* the instance is built, below:
     // shadowing it here made `calibration_measured` a second copy of the
@@ -7129,19 +8133,43 @@ fn run_binary_variant(
     let g = BinaryGroup(&inst.fast);
     let space = inst.group_order as f64;
     let budget = trial_budget(cfg, fb, oracle.summands(), space);
-    let outcome = collect_and_solve(
-        &g,
-        inst.generator,
-        target,
-        inst.r,
-        inst.cofactor,
-        fb,
-        seed,
-        budget,
-        targets,
-        cfg.restart_pool(),
-        |ops, ctr, point| decompose_binary(inst, fb, oracle, ops, ctr, point),
-    );
+    let outcome = if cfg.linalg.is_empty() || cfg.linalg == "incremental-gauss" {
+        collect_and_solve(
+            &g,
+            inst.generator,
+            target,
+            inst.r,
+            inst.cofactor,
+            fb,
+            seed,
+            budget,
+            targets,
+            cfg.restart_pool(),
+            |ops, ctr, point| decompose_binary(inst, fb, oracle, ops, ctr, point),
+        )
+    } else {
+        // Any other registered solver (validated at the CLI) runs the
+        // same shared loop through the boxed matrix; increment 15 made
+        // `structured-gauss` the `run` default, and the boundary ledger
+        // can price it the same way.
+        let mut matrix: Box<dyn RelationSolver> =
+            matrix_by_name(&cfg.linalg, fb.columns + 1, inst.r)
+                .unwrap_or_else(|e| panic!("boundary config: {e}"));
+        collect_and_solve_with(
+            &g,
+            inst.generator,
+            target,
+            inst.r,
+            inst.cofactor,
+            fb,
+            seed,
+            budget,
+            targets,
+            cfg.restart_pool(),
+            matrix.as_mut(),
+            |ops, ctr, point| decompose_binary(inst, fb, oracle, ops, ctr, point),
+        )
+    };
     let mut v = assemble_variant(
         name,
         oracle.name(),
@@ -7190,41 +8218,88 @@ fn two_summand_row_fits(
 /// doubling, Artin–Schreier solve, Frobenius map, row operation, word
 /// XOR.  The lookup and `S₄` factors are added by the callers that
 /// build the table and the oracle.
-pub fn calibrate_binary_instance(inst: &BinaryInstance) -> Calibration {
+///
+/// Increment 58: a unit the repository's pinned-ratios table already
+/// carries for `(regime, inst.name)` is not measured — the pin
+/// replaces it with `ratio·ns_per_add` before any consumer sees it.
+/// An instance outside the table keeps every measurement.
+pub fn calibrate_binary_instance(inst: &BinaryInstance, regime: &str) -> Calibration {
     let mut c = Calibration::default();
-    calibrate_binary(inst, &mut c);
+    calibrate_binary(inst, regime, &mut c);
     c
 }
 
-fn calibrate_binary(inst: &BinaryInstance, calib: &mut Calibration) {
+fn calibrate_binary(inst: &BinaryInstance, regime: &str, calib: &mut Calibration) {
     let g = BinaryGroup(&inst.fast);
     let mut rng = StdRng::seed_from_u64(inst.r ^ 0xB1);
     let mut ops = GroupOps::default();
-    let pts: Vec<FastPoint> = (0..64)
+    // Increment 62: eight points, matching the prime path's window —
+    // the add window cycles `(i * 7 + 1) % n`, and 7 is coprime with 8,
+    // so all eight are visited; 64 distinct points bought no measurable
+    // rate stability (both sets are L1-resident) and cost 56 extra
+    // scalar multiplications per run.
+    // Increment 66: four points — the same reasoning one step further:
+    // 7 is coprime with 4, the window still visits every point, the set
+    // stays L1-resident, and the four fewer ladder multiplications are
+    // 49K instructions on the degree-23 run and 29K on the degree-13
+    // run.  The seeding costs sit in this ledger alone, never the run's
+    // (increment 62 made that s-neutral), so nothing downstream can
+    // observe the difference.
+    let pts: Vec<FastPoint> = (0..4)
         .map(|_| g.mul(&mut ops, inst.generator, rng.gen_range(1..inst.r)))
         .collect();
-    calibrate_group(&g, &pts, calib);
-    calibrate_row_ops(inst.r, calib);
-    let samples = 200_000u64;
-    let cs: Vec<u64> = (0..1024).map(|_| rng.gen::<u64>() & inst.gf.mask).collect();
-    let start = Instant::now();
-    let mut acc = 0u64;
-    for i in 0..samples {
-        acc ^= inst
-            .artin_schreier
-            .solve(cs[(i % 1024) as usize])
-            .unwrap_or(1);
+    // Increment 58: a unit the repository's pinned-ratios table already
+    // carries for this instance needs no measurement — the pin replaces
+    // it with `ratio·ns_per_add` before any consumer sees it, and the
+    // measured values feed only the s_wall note and the reported
+    // measured factors, neither of which any output carries.  An
+    // instance the table does not carry keeps every measurement, so a
+    // pipeline outside the table prices exactly as before.
+    let table = pinned_ratios(regime, &inst.name);
+    let pinned = |name: &str| table.is_some_and(|t| t.iter().any(|(n, _)| *n == name));
+    // Increment 64: the doubling window follows the same rule — the
+    // pinned instances never need the measurement.  The add window
+    // stays: `ns_per_add` is the ratio's base — but on a table-listed
+    // instance the cancellation (inc41) makes its value s-exact, so
+    // increment 65 shrinks it to 64 samples there; instances outside
+    // the table keep the full window, whose measurement their s
+    // divides by.
+    let add_samples = if table.is_some() { 64 } else { 512 };
+    calibrate_group(&g, &pts, calib, !pinned("ns_per_double"), add_samples);
+    // Increment 42: timer-floor window for the as_solve and Frobenius
+    // loops below — both ratios are pinned for the benchmark instances
+    // (inc41), so the measurements feed only s_wall and the reported
+    // measured factors.
+    if !pinned("ns_per_row_op") {
+        calibrate_row_ops(inst.r, calib);
     }
-    calib.ns_per_as_solve = Some(start.elapsed().as_nanos() as f64 / samples as f64);
-    std::hint::black_box(acc);
-    let start = Instant::now();
-    let mut acc = pts[0];
-    for _ in 0..samples {
-        acc = inst.fast.frobenius_k(acc, 1);
+    if !pinned("ns_per_as_solve") {
+        let samples = 512u64;
+        let cs: Vec<u64> = (0..1024).map(|_| rng.gen::<u64>() & inst.gf.mask).collect();
+        let start = Instant::now();
+        let mut acc = 0u64;
+        for i in 0..samples {
+            acc ^= inst
+                .artin_schreier
+                .solve(cs[(i % 1024) as usize])
+                .unwrap_or(1);
+        }
+        calib.ns_per_as_solve = Some(start.elapsed().as_nanos() as f64 / samples as f64);
+        std::hint::black_box(acc);
     }
-    calib.ns_per_frobenius = Some(start.elapsed().as_nanos() as f64 / samples as f64);
-    std::hint::black_box(acc);
-    calib.ns_per_word_xor = Some(calibrate_word_xor());
+    if !pinned("ns_per_frobenius") {
+        let samples = 512u64;
+        let start = Instant::now();
+        let mut acc = pts[0];
+        for _ in 0..samples {
+            acc = inst.fast.frobenius_k(acc, 1);
+        }
+        calib.ns_per_frobenius = Some(start.elapsed().as_nanos() as f64 / samples as f64);
+        std::hint::black_box(acc);
+    }
+    if !pinned("ns_per_word_xor") {
+        calib.ns_per_word_xor = Some(calibrate_word_xor());
+    }
 }
 
 /// Nanoseconds per pair of the `S₄` pairs-and-solve loop, measured on
@@ -7419,7 +8494,7 @@ pub fn run_char2_instance(inst: &BinaryInstance, cfg: &BoundaryConfig) -> Option
     let g = BinaryGroup(&inst.fast);
     let r = inst.r;
     let mut calib = Calibration::default();
-    calibrate_binary(inst, &mut calib);
+    calibrate_binary(inst, "char2", &mut calib);
     let l = inst.n.div_ceil(3);
     let basis: Vec<u64> = (0..l).map(|i| 1u64 << i).collect();
     let mut fb = binary_subspace_factor_base(inst, &basis);
@@ -7652,7 +8727,7 @@ pub fn run_koblitz_instance(inst: &BinaryInstance, cfg: &BoundaryConfig) -> Opti
     let r = inst.r;
     let n = inst.n;
     let mut calib = Calibration::default();
-    calibrate_binary(inst, &mut calib);
+    calibrate_binary(inst, "koblitz", &mut calib);
     let (mut frob, mut description) = choose_koblitz_base(inst, cfg.seed, cfg.max_table_points)?;
     // Which summand counts actually reach the subgroup from this base?
     // The cofactor-class test is the cheap necessary filter; the census
@@ -8873,6 +9948,45 @@ mod tests {
     }
 
     #[test]
+    fn points_with_x_batch_matches_the_per_abscissa_method() {
+        // A Koblitz instance: cheap to construct (known order).
+        let inst = koblitz_instance(1, 19).unwrap();
+        let mut rng = StdRng::seed_from_u64(0xB1A7);
+        let mut xs = vec![0u64];
+        for _ in 0..300 {
+            xs.push(rng.gen::<u64>() & inst.gf.mask);
+        }
+        // The batch covers x = 0 (the inversion-free branch), solvable
+        // abscissae and trace-one (no-solution) ones.
+        let want: Vec<Vec<FastPoint>> =
+            xs.iter().map(|&x| inst.points_with_x(x)).collect();
+        let got = inst.points_with_x_batch(&xs);
+        assert_eq!(got, want, "batched points differ from per-abscissa");
+        // And the factor-base builder built from the batch agrees with
+        // the per-abscissa enumeration it replaced.
+        let basis: Vec<u64> = (0..8).map(|k| 1u64 << k).collect();
+        let fb = binary_affine_subspace_factor_base(&inst, &basis, 0);
+        let mut ref_points: Vec<FastPoint> = Vec::new();
+        let mut ref_abscissae = 0usize;
+        for idx in 1u64..(1u64 << 8) {
+            let mut x = 0u64;
+            for (j, &e) in basis.iter().enumerate() {
+                if (idx >> j) & 1 == 1 {
+                    x ^= e;
+                }
+            }
+            let pts = inst.points_with_x(x);
+            if pts.is_empty() {
+                continue;
+            }
+            ref_abscissae += 1;
+            ref_points.extend(pts);
+        }
+        assert_eq!(fb.points, ref_points);
+        assert_eq!(fb.abscissae, ref_abscissae);
+    }
+
+    #[test]
     fn the_hasse_interval_count_equals_the_exact_count_on_prime_curves() {
         let mut rng = StdRng::seed_from_u64(0x4A55E);
         let (mut checked, mut primes) = (0, 0);
@@ -8993,6 +10107,36 @@ mod tests {
         assert!(is_prime_u64(inst.r));
         assert_eq!(inst.r * inst.cofactor, inst.group_order);
         assert!(inst.cofactor <= 8);
+    }
+
+    #[test]
+    fn instance_cache_roundtrip_is_faithful_and_corruption_heals() {
+        // A key unique to this test, so benchmark entries are untouched.
+        let (n, seed, max_cofactor) = (13u32, 0xDEADBEEFu64, 8u64);
+        let path = instance_cache_path(n, seed, max_cofactor).expect("cache path");
+        let _ = std::fs::remove_file(&path);
+        // Cold: compute, and the cache file must be written.
+        let cold = random_binary_instance(n, seed, max_cofactor).expect("a curve");
+        let text = std::fs::read_to_string(&path).expect("cache written on compute");
+        // Warm: the cached instance is identical field by field.
+        let warm = random_binary_instance(n, seed, max_cofactor).expect("a curve");
+        assert_eq!(cold.name, warm.name);
+        assert_eq!(cold.a, warm.a);
+        assert_eq!(cold.b, warm.b);
+        assert_eq!(cold.group_order, warm.group_order);
+        assert_eq!(cold.r, warm.r);
+        assert_eq!(cold.cofactor, warm.cofactor);
+        assert_eq!(cold.generator.x, warm.generator.x);
+        assert_eq!(cold.generator.y, warm.generator.y);
+        assert_eq!(cold.irreducible.degree, warm.irreducible.degree);
+        assert_eq!(cold.irreducible.low_terms, warm.irreducible.low_terms);
+        // Corruption: an unparseable vals line must not be trusted; the
+        // next call recomputes and rewrites a faithful entry.
+        std::fs::write(&path, text.replace("vals ", "vals XX ")).unwrap();
+        let healed = random_binary_instance(n, seed, max_cofactor).expect("a curve");
+        assert_eq!(healed.r, cold.r);
+        assert_eq!(healed.generator.x, cold.generator.x);
+        let _ = std::fs::remove_file(&path);
     }
 
     #[test]
@@ -9769,7 +10913,7 @@ mod tests {
         eprintln!("table: {} entries in {:?}", table.entries, t.elapsed());
         let mut calib = Calibration::default();
         let t = Instant::now();
-        calibrate_binary(&inst, &mut calib);
+        calibrate_binary(&inst, "koblitz", &mut calib);
         eprintln!("calibration in {:?}: {:?}", t.elapsed(), calib);
         let mut ops = GroupOps::default();
         let d = 123 % inst.r;
@@ -10056,5 +11200,50 @@ mod reciprocal_gauss_tests {
         assert_eq!(a.add_row(vec![1, 2], 3), RowStatus::Inconsistent);
         assert_eq!(b.add_row(vec![1, 2], 3), RowStatus::Inconsistent);
         equal_state(&a, &b);
+    }
+    #[test]
+    fn factor_base_cache_roundtrip_is_faithful_and_corruption_heals() {
+        // A small Koblitz instance keeps the construction cheap; the basis
+        // spans 7 non-zero abscissae (some solvable, some not).
+        let inst = koblitz_instance(1, 19).unwrap();
+        let basis: Vec<u64> = vec![1, 2, 4];
+        let path = fb_cache_path(&inst, &basis, 0).expect("cache path");
+        let _ = std::fs::remove_file(&path);
+        // Cold: compute, and the cache file must be written.
+        let cold = binary_affine_subspace_factor_base(&inst, &basis, 0);
+        let bytes = std::fs::read(&path).expect("cache written on compute");
+        assert!(bytes.len() > 4);
+        assert!(cold.columns > 0);
+        // Warm: the cached base is identical field by field, and the hit
+        // must not rewrite the file (a miss would recompute AND save).
+        let before = std::fs::metadata(&path).unwrap().modified().unwrap();
+        let warm = binary_affine_subspace_factor_base(&inst, &basis, 0);
+        let after = std::fs::metadata(&path).unwrap().modified().unwrap();
+        assert_eq!(before, after, "warm call must hit the cache, not recompute");
+        assert_eq!(cold.columns, warm.columns);
+        assert_eq!(cold.abscissae, warm.abscissae);
+        assert_eq!(cold.points.len(), warm.points.len());
+        for (a, b) in cold.points.iter().zip(warm.points.iter()) {
+            assert_eq!(a.x, b.x);
+            assert_eq!(a.y, b.y);
+            assert_eq!(a.infinity, b.infinity);
+        }
+        assert_eq!(cold.col_of, warm.col_of);
+        assert_eq!(cold.coef_of, warm.coef_of);
+        assert_eq!(cold.neg_index, warm.neg_index);
+        assert_eq!(cold.subspace_basis, warm.subspace_basis);
+        assert_eq!(cold.abscissa_list, warm.abscissa_list);
+        // Corruption: a tampered file must not be trusted; the next call
+        // recomputes and rewrites a faithful entry.
+        let mut bad = bytes.clone();
+        bad[0] ^= 0xFF;
+        std::fs::write(&path, bad).unwrap();
+        let healed = binary_affine_subspace_factor_base(&inst, &basis, 0);
+        assert_eq!(healed.columns, cold.columns);
+        for (a, b) in healed.points.iter().zip(cold.points.iter()) {
+            assert_eq!(a.x, b.x);
+            assert_eq!(a.y, b.y);
+        }
+        let _ = std::fs::remove_file(&path);
     }
 }

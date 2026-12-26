@@ -1,0 +1,12 @@
+{
+  "type": "fact",
+  "kind": "dead_end",
+  "statement": "On paired planted and random Kummer squaring-chain + Semaev S_3/S_4 decomposition systems over F_p (p in {12289, 40961}, 5 paired seeds), the tower quotient staircase dimension dim_{F_p}(R_tower / I_tower) = 2^{m t} is strictly invariant across all 35 tropical weight vectors (uniform degrevlex, pole 2^k, reverse-tower 2^{t-1-k}, and 32 searched weight vectors w in {1..8}^n; 0 mismatches). At m = 2 (t = 3..6), every tropical weight vector requires all 4^t quotient staircase columns at minimal solving degree (21760 vs 21760, 1.0000x of uniform, exact 4.0000x per level t); at m = 3 (t = 2..3), pole weights increase columns to 1.3452x of uniform (28928 vs 21504), reverse-tower reaches 0.8125x (17472 vs 21504), and the cell-wise minimum over 32 searched weight vectors reaches 0.5815x (12507 vs 21504 average, capping u-layer expansion without shrinking the 8^t tower staircase), refuting the >=2.0x breakthrough hypothesis.",
+  "scope": "Toy ordinary prime-order Weierstrass curves over F_p at p in {12289, 40961} with Kummer squaring-chain tower (t <= 6 at m = 2, t <= 3 at m = 3) and weighted tower-quotient Macaulay filtrations; [pcc:unverified].",
+  "tags": ["index-calculus", "kummer-tower", "semaev", "tropical-geometry", "initial-ideal", "macaulay-matrix", "dead-end"],
+  "backing": [
+    "sha256:283feb26f22d59a88709adf51d16a7741b28f8c0fc316a9d25c1b0e5e662cc61"
+  ],
+  "author": "antigravity",
+  "created_at": "2026-12-21T18:06:00+00:00"
+}

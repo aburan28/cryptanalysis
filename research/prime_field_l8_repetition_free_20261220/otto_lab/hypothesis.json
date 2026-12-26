@@ -1,0 +1,112 @@
+{
+  "type": "hypothesis",
+  "title": "L8 falsifier test: does repetition-free S_m halve MITM decoder group operations vs S_m^rep?",
+  "claim": "Enforcing distinct factor-base summands (S_m vs S_m^rep) reduces total charged MITM decoder group operations by at least 50% (falsifier threshold) across the 6 (p, m) cells.",
+  "mechanism": "If distinctness pruned table size or search probes faster than smoothness loss, S_m MITM decoding could beat S_m^rep; otherwise the O(m^2/B) density loss leaves S_m slightly more expensive.",
+  "novelty_status": "unverified",
+  "prior_art": "Experiment L8 in research/prime_field_open_leads_registry_20261217/EXPERIMENTS/L8.md; Semaev summation polynomials and prime-field ECDLP index calculus.",
+  "arms": {
+    "rep_allowed": {
+      "command": [
+        "python3",
+        "run_l8_arm.py",
+        "rep_allowed"
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "description": "Baseline MITM decoder on repetition-allowed smooth set S_m^rep across all 6 (p, m) cells"
+    },
+    "rep_free": {
+      "command": [
+        "python3",
+        "run_l8_arm.py",
+        "rep_free"
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "description": "Candidate MITM decoder on repetition-free smooth set S_m across identical targets and factor bases"
+    },
+    "aa": {
+      "command": [
+        "python3",
+        "run_l8_arm.py",
+        "rep_allowed"
+      ],
+      "seeds": [
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109
+      ],
+      "description": "Negative A/A control: baseline S_m^rep decoder on disjoint seeds 100..109"
+    }
+  },
+  "baseline": "rep_allowed",
+  "predictions": [
+    {
+      "metric": "decoder_group_ops",
+      "arm": "rep_free",
+      "relative_to": "rep_allowed",
+      "direction": "decrease",
+      "minimum_effect_ppm": 500000,
+      "kill_below_ppm": 100000,
+      "aggregate": "sum"
+    }
+  ],
+  "controls": [
+    {
+      "kind": "negative",
+      "metric": "decoder_group_ops",
+      "arm": "aa",
+      "relative_to": "rep_allowed",
+      "max_abs_effect_ppm": 50000,
+      "aggregate": "sum"
+    }
+  ],
+  "confounders": [
+    "All measurements are at toy prime-order curves p in {100003, 131071, 199999} with B = round(r^{1/m}).",
+    "MITM stops at the first valid decomposition, so lower smooth-set density increases full-scan non-smooth probes."
+  ],
+  "falsification_criterion": "Refuted if rep_free fails to reduce summed decoder_group_ops by at least 10% (100000 ppm) relative to rep_allowed; supported (falsifier fires) if reduction >= 50% (500000 ppm).",
+  "interpretation_limits": "Counts exact elliptic-curve group operations and field arithmetic in a single standalone Rust binary on synthetic prime-order curves; no coordinate-input ECDLP claim.",
+  "claim_ceiling": {
+    "tier": "toy",
+    "forbids": [
+      "any statement about curves of cryptographic size",
+      "any sub-rho ECDLP claim"
+    ]
+  },
+  "budget": {
+    "wall_clock_seconds_per_run": 60,
+    "max_runs": 40
+  },
+  "code": {
+    "run_l8_arm.py": "c799c2612eefa7a490f1528e6728b66a687bf03bc6056d64ea7941bc98872ed4"
+  }
+}

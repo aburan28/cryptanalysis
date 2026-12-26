@@ -1,0 +1,279 @@
+{
+  "branch": "codex/prime-m6-bivar-resultant-20261222",
+  "closed_utc": "2026-12-22T14:52:48+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_bivar_resultant_20261222/audit.py"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T14:52:16+00:00",
+      "wall_s": 1.075
+    },
+    {
+      "argv": [
+        "sage",
+        "-python",
+        "research/prime_m6_bivar_resultant_20261222/symbolic.py"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T14:52:21+00:00",
+      "wall_s": 1.567
+    }
+  ],
+  "commit": "ed7f1e0638f2af66b9ef9d33e190610b3c2ec68f",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T14:52:13+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T1452Z-prime-m6-bivar-resultant",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 64,
+      "name": "p_trial_r4073",
+      "note": "Toy component diagnostic; no candidate DLP solve or rank certificate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.15300982800982801
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 64,
+      "name": "cold_fp_trial_r4073",
+      "note": "Toy component diagnostic; no candidate DLP solve or rank certificate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 174324.46875
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "projected_n_rows_fp_r4073",
+      "note": "Toy component diagnostic; no candidate DLP solve or rank certificate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 12532326.721698115
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "rho_cold_fp_r4073",
+      "note": "Toy component diagnostic; no candidate DLP solve or rank certificate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 17398.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 64,
+      "name": "p_trial_r65831",
+      "note": "Toy component diagnostic; no candidate DLP solve or rank certificate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.03738150938810233
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 64,
+      "name": "cold_fp_trial_r65831",
+      "note": "Toy component diagnostic; no candidate DLP solve or rank certificate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 256821.328125
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "projected_n_rows_fp_r65831",
+      "note": "Toy component diagnostic; no candidate DLP solve or rank certificate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 116794710.79663211
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "rho_cold_fp_r65831",
+      "note": "Toy component diagnostic; no candidate DLP solve or rank certificate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 83621.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 64,
+      "name": "p_trial_r131009",
+      "note": "Toy component diagnostic; no candidate DLP solve or rank certificate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.02543776620918126
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 64,
+      "name": "cold_fp_trial_r131009",
+      "note": "Toy component diagnostic; no candidate DLP solve or rank certificate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 284968.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "projected_n_rows_fp_r131009",
+      "note": "Toy component diagnostic; no candidate DLP solve or rank certificate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 212848563.6465116
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "rho_cold_fp_r131009",
+      "note": "Toy component diagnostic; no candidate DLP solve or rank certificate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 84249.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 64,
+      "name": "p_trial_r524497",
+      "note": "Toy component diagnostic; no candidate DLP solve or rank certificate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.011423390925349003
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 64,
+      "name": "cold_fp_trial_r524497",
+      "note": "Toy component diagnostic; no candidate DLP solve or rank certificate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 355998.890625
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "projected_n_rows_fp_r524497",
+      "note": "Toy component diagnostic; no candidate DLP solve or rank certificate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 747936705.5574148
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "rho_cold_fp_r524497",
+      "note": "Toy component diagnostic; no candidate DLP solve or rank certificate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 111783.0
+    }
+  ],
+  "problem": "ecdlp:prime-m6-bivar-resultant-toy",
+  "raw": [
+    {
+      "bytes": 223791,
+      "path": "research/prime_m6_bivar_resultant_20261222/candidate.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/d8/d8b5d035b819c1d8bf16c102a2cb1f823272c97e13c46c9e91a610bf837a113f",
+      "sha256": "d8b5d035b819c1d8bf16c102a2cb1f823272c97e13c46c9e91a610bf837a113f",
+      "uploaded": false
+    },
+    {
+      "bytes": 407,
+      "path": "research/prime_m6_bivar_resultant_20261222/candidate-freeze.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/46/4654c30519b7a097fb3af10245b710c0406c56254061f72fe06569d1ba635d35",
+      "sha256": "4654c30519b7a097fb3af10245b710c0406c56254061f72fe06569d1ba635d35",
+      "uploaded": false
+    },
+    {
+      "bytes": 5156,
+      "path": "research/prime_m6_bivar_resultant_20261222/audit.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/ff/ffc961fdc5ca4bccb5021e8986fa5fc186226b01bd46a6aeb636d87f0ce81c2b",
+      "sha256": "ffc961fdc5ca4bccb5021e8986fa5fc186226b01bd46a6aeb636d87f0ce81c2b",
+      "uploaded": false
+    },
+    {
+      "bytes": 2385,
+      "path": "research/prime_m6_bivar_resultant_20261222/symbolic.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e6/e6a0ec16095742c82740343b43f2f24e374d6beeb082ec7aa5c44ec48b50337f",
+      "sha256": "e6a0ec16095742c82740343b43f2f24e374d6beeb082ec7aa5c44ec48b50337f",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_bivar_resultant_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_bivar_resultant_20261222/diagram.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-bivar-resultant",
+  "status": "measured",
+  "summary": "Frozen 64-trial fixed-triple S6 sieve on four ordinary toy curves; all 256 hit booleans audited, explicit resultant fails cold row-work gate.",
+  "validation": "research/prime_m6_bivar_resultant_20261222/audit.json"
+}

@@ -2,16 +2,22 @@ name: CT184 CT183-to-CT182 pinned source compatibility (synthetic only)
 on:
   pull_request:
     paths:
-      - '.github/workflows/ct184-cross-stack-v2-source-gate.yml'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/test_ct184_cross_stack_v2.py'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/CT184_CROSS_STACK_SOURCE_CONTRACT.md'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/ct183_v2_cold_process_collector.py'
   workflow_dispatch:
 permissions:
   contents: read
+# A newer push to the same pull request cancels this workflow's run for the
+# older commit. Every other event (push, schedule, dispatch) gets a group of
+# its own and is never cancelled, so a run that records results is never lost.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   pinned-reader-producer-source:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 8
     steps:
       - name: Checkout tested producer at exact PR head

@@ -1,0 +1,111 @@
+{
+  "branch": "research/prime-digit-char-census-20261222",
+  "closed_utc": "2026-12-22T06:52:33+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_field_digit_char_census_20261222/otto_lab/verify_summary.py",
+        "primary"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T06:52:32+00:00",
+      "wall_s": 0.018
+    }
+  ],
+  "commit": "46be27f8236f4381daa8040487b62908c12881e0",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T06:52:25+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T0652Z-digit-char-census",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "primary_replicated_hits",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "aa_replicated_hits",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "ctrl_pgl2_inv_min_stability",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.9812
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "ctrl_fragile_low2_max_stability",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0195
+    }
+  ],
+  "problem": "prime-field-digit-char-census",
+  "raw": [
+    {
+      "bytes": 796783,
+      "path": "research/prime_field_digit_char_census_20261222/data/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/0f/0fc10ccf4f532738c635fe76262f5c02a66228343c69a4ecdb27b592790e6d66",
+      "sha256": "0fc10ccf4f532738c635fe76262f5c02a66228343c69a4ecdb27b592790e6d66",
+      "uploaded": false
+    },
+    {
+      "bytes": 2900,
+      "path": "research/prime_field_digit_char_census_20261222/data/summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/6b/6b36b7e8aaf333d53f4eae91ac60a1517e1d1b4664bb55f7c7d43bddd6c01c24",
+      "sha256": "6b36b7e8aaf333d53f4eae91ac60a1517e1d1b4664bb55f7c7d43bddd6c01c24",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_digit_char_census_20261222/REPORT.md",
+    "png": [],
+    "svg": [
+      "research/prime_field_digit_char_census_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "digit-char-census",
+  "status": "measured",
+  "summary": "NULL_HELD: 0/888 primary and 0/888 A/A replicated hits; controls separated cleanly [pcc:unverified]",
+  "validation": null
+}

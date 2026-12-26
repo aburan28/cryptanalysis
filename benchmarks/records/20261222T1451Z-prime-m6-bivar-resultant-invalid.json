@@ -1,0 +1,52 @@
+{
+  "branch": "codex/prime-m6-bivar-resultant-20261222",
+  "closed_utc": "2026-12-22T14:51:59+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_bivar_resultant_20261222/invalid_probe.py"
+      ],
+      "cwd": ".",
+      "exit": 1,
+      "started_utc": "2026-12-22T14:51:47+00:00",
+      "wall_s": 0.083
+    }
+  ],
+  "commit": "0d21c62f1d70fc1c960d80679b2574202a1dce92",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T14:51:44+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T1451Z-prime-m6-bivar-resultant-invalid",
+  "metrics": [],
+  "problem": "ecdlp:prime-m6-bivar-resultant-toy",
+  "raw": [
+    {
+      "bytes": 923,
+      "path": "research/prime_m6_bivar_resultant_20261222/invalid-stderr.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/2c/2c4c1cc47b144b7b86da7fb47cf02637e4f88cff94e03fc97383044c06624dcd",
+      "sha256": "2c4c1cc47b144b7b86da7fb47cf02637e4f88cff94e03fc97383044c06624dcd",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": null,
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-bivar-resultant-invalid",
+  "status": "invalid",
+  "summary": "Original fixed-degree specialization error failed the first interpolation assertion before candidate output; exact source replay retained.",
+  "validation": "research/prime_m6_bivar_resultant_20261222/INVALID_RUN.md"
+}

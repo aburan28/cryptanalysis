@@ -1,0 +1,247 @@
+schema: crypto.experiment/v1
+id: EXP-CHK-TAGTRACE-W1024-001
+experiment_tag: CHK-TAGTRACE-W1024-SWEEP-20261222
+version: 1
+title: "Cheon-Hong-Kim (CHK) tag tracing and precomputed macro-step tables on E(F_p) across W=8..1024 vs plain batched affine Pollard rho (closing LEAD-RHO-cheaper-step-primitives)"
+status: draft
+owner: antigravity
+created: "2026-12-22"
+tags:
+  - prime-field-ecdlp
+  - pollard-rho
+  - chk-tag-tracing
+  - montgomery-batch-inversion
+  - cheaper-step-primitives
+  - lead-atlas-closure
+links:
+  protocol: research/prime_field_chk_tagtrace_w1024_20261222/PROTOCOL.md
+  results: research/prime_field_chk_tagtrace_w1024_20261222/REPORT.md
+  prs:
+    - isogeny-labs/cryptanalysis#3092
+question:
+  summary: >-
+    Closing open_unexamined generic-rho atlas lead LEAD-RHO-cheaper-step-primitives (Cheon-Hong-Kim
+    tag tracing on elliptic curves, KR-RHO-38be82, KN-LIT-6767): does porting CHK partial-tag
+    tracing (chk_msb_tag_trace, b=12-bit MSB prefix table attempting to predict j_2 = tag(x(P+S_{j_1}))
+    and skip intermediate additions) or precomputed l-step macro-jump tables (macro_r2_table_walk
+    with r^2=256 points, macro_r3_table_walk with r^3=4096 points) to prime-field E(F_p) beat a
+    plain Montgomery-batched affine r=16 walk (plain_batched_affine) by < 0.95x net ns per useful
+    collision-eligible step at any batch width W in {8, 32, 128, 512, 1024} on 256-bit F_p AND
+    < 0.95x cold blind ECDLP wall ns/solve across 22-24 bits with DP replay, or do modular-inverse
+    MSB scrambling (0% skip rate on E(F_p) vs > 70% in planted F_p^* control), skipped-intermediate
+    birthday density halving, and 256..4096-point cache pressure force >= 1.00x cost/step and close
+    EC tag tracing as closed_obstructed (cost_model)?
+  questions:
+    - id: Q1
+      text: "Does any EC tag-tracing or precomputed macro-table arm (chk_msb_tag_trace, macro_r2_table_walk, macro_r3_table_walk) achieve < 0.95x net ns per useful collision-eligible step vs plain_batched_affine at any W in {8, 32, 128, 512, 1024} on 256-bit secp256k1 F_p AND < 0.95x cold blind ECDLP wall ns/solve at 22-24 bits on Stream A and Stream A'?"
+    - id: Q2
+      text: "Does our planted F_p^* multiplicative CHK interval-carry predictor achieve > 70% unambiguous 2-step skip rate with 100% trajectory/DP parity on 256-bit F_p^* and 100% (192/192) blind safe-prime F_p^* DLP recovery, while collapsing to 0.0000% skip rate on 256-bit E(F_p) and under the omniscient exact curve-point oracle across all 6 prime-order 20..24-bit curves at b=12?"
+    - id: Q3
+      text: "On 7,680 end-to-end blind ECDLP solves with DP replay across 20, 22, 24-bit ordinary prime-order curves and W in {8, 32, 128, 512, 1024}, does skipping intermediate states in l=2 and l=3 macro-jumps inflate nominal scalar steps/solve by ~2.00x and ~3.00x (keeping walk EC_adds/solve ~1.00x) while 100% of solves verify [x_rec]G == Q?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "Primary falsifier FALSIFIER-CHK-EC-TAGTRACE-SPEEDUP NOT triggered: across W in {8, 32, 128, 512, 1024}, raw 256-bit ns per visited state is >= 1.00x of plain_batched_affine for every EC candidate arm, net birthday-adjusted ns per useful step stays >= 0.95x everywhere, and cold 22-24-bit blind ECDLP wall ns/solve stays > 1.00x."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "Planted 256-bit F_p^* CHK control at b=12 achieves ~92.5% (> 70%) unambiguous skip rate and ~0.55x-0.65x ns/useful_step with 0 trajectory divergences across 262,144 steps/stream (and 192/192 verified safe-prime F_p^* blind DLP solves at > 85% skip rate), whereas E(F_p) collapses to 0.0000% skip rate at b=12 on 256-bit secp256k1 and all 6 omniscient 20..24-bit curve oracles."
+      confidence: 0.995
+    - id: P3
+      about: [Q3]
+      text: "All 7,680/7,680 blind ECDLP instances recover exact DP-replayed [x_rec]G == Q; macro_r2 and macro_r3 inflate nominal scalar steps/solve to ~2.00x and ~3.00x of plain_batched_affine (keeping walk EC_adds/solve ~0.97x-1.02x), closing tag tracing for elliptic-curve rho as closed_obstructed (cost_model)."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-chk-tagtrace-w1024-20261222
+  commit: 346f895fb936e3dabb9e91c4fca7d73b94e7393e
+  frozen:
+    - path: research/prime_field_chk_tagtrace_w1024_20261222/PROTOCOL.md
+      sha256: ef4315f82233bd950017e9c5ef1b439eacb5353459fa0dab926965999c416689
+    - path: research/prime_field_chk_tagtrace_w1024_20261222/PREDICTIONS.md
+      sha256: 29fb0a8355e3c9bd2e10c73672bc01bb89c63b49f2d7cf15e9ad92be50ba3ee7
+    - path: research/prime_field_chk_tagtrace_w1024_20261222/SEEDS.json
+      sha256: f878dd338879384be94ee7ba7597d5648cb13797ffe57d32316f2b1c5f8e991b
+paths:
+  root: research/prime_field_chk_tagtrace_w1024_20261222
+  out: research/prime_field_chk_tagtrace_w1024_20261222/results
+matrix:
+  axes:
+    batch_w: [8, 32, 128, 512, 1024]
+    stream: [A, A_prime]
+    bits: [20, 22, 24, 256]
+    arm: [plain_batched_affine, chk_msb_tag_trace, macro_r2_table_walk, macro_r3_table_walk, fp_star_chk_ctrl]
+  id_template: "b{{bits}}-w{{batch_w}}-{{stream}}-{{arm}}"
+steps:
+  - id: rust_tests_and_clippy
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/prime_field_chk_tagtrace_w1024_20261222/native/Cargo.toml]
+    timeout_s: 60
+  - id: lean_proofs
+    scope: once
+    runs_on: host
+    argv: [lake, --dir, research/prime_field_chk_tagtrace_w1024_20261222/lean, build]
+    timeout_s: 60
+  - id: measure_all
+    scope: once
+    runs_on: host
+    needs: [rust_tests_and_clippy, lean_proofs]
+    argv:
+      - research/prime_field_chk_tagtrace_w1024_20261222/native/target/release/chk_tagtrace_w1024
+      - --out
+      - research/prime_field_chk_tagtrace_w1024_20261222/results/measurements.json
+    timeout_s: 90
+    outputs:
+      - research/prime_field_chk_tagtrace_w1024_20261222/results/measurements.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.05
+metrics:
+  - id: min-net-ns-useful-step-ratio-256bit
+    kind: derived
+    unit: ratio
+    description: "Minimum pooled birthday-adjusted 256-bit net ns per useful collision-eligible step ratio vs plain_batched_affine across EC candidate arms and W in {8, 32, 128, 512, 1024}."
+    primary: true
+  - id: min-raw-ns-visited-step-ratio-256bit
+    kind: timing
+    unit: ratio
+    description: "Minimum pooled 256-bit raw ns per visited state ratio vs plain_batched_affine across EC candidate arms and W in {8, 32, 128, 512, 1024}."
+    primary: true
+  - id: min-cold-ecdlp-wall-ratio-22-24b
+    kind: timing
+    unit: ratio
+    description: "Minimum pooled cold blind ECDLP wall ns/solve ratio vs plain_batched_affine across 22-24-bit prime-order curves and W in {8, 32, 128, 512, 1024}."
+    primary: true
+  - id: fp-star-256bit-b12-skip-rate
+    kind: derived
+    unit: ratio
+    description: "Unambiguous 2-step skip rate of planted 256-bit F_p^* multiplicative CHK interval predictor at b=12 (required > 0.70)."
+    primary: true
+  - id: ec-b12-unambiguous-skip-rate
+    kind: derived
+    unit: ratio
+    description: "Unambiguous 2-step skip rate of chk_msb_tag_trace at b=12 on 256-bit secp256k1 and omniscient 20..24-bit curve-point oracles."
+    primary: true
+  - id: macro-r2-ec-adds-solve-ratio
+    kind: derived
+    unit: ratio
+    description: "Pooled walk EC additions per blind ECDLP solve ratio for macro_r2_table_walk vs plain_batched_affine across 20..24 bits."
+    primary: true
+  - id: blind-ecdlp-verified-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of 7,680 cold blind ECDLP solves passing DP replay verification and [x_rec]G == Q (required 1.0)."
+    primary: true
+outcome:
+  decision_rules:
+    - id: FALSIFIER-CHK-EC-TAGTRACE-SPEEDUP
+      about: [Q1]
+      when: "any EC candidate arm (chk_msb_tag_trace, macro_r2_table_walk, macro_r3_table_walk) achieves < 0.95x net ns per useful collision-eligible step vs plain_batched_affine at any W in {8, 32, 128, 512, 1024} (replicated on Stream A and Stream A') AND < 0.95x pooled cold blind ECDLP wall ns/solve across 22-24 bits at that W with 100% verified [x_rec]G == Q"
+      verdict: "falsifier-triggered (cheaper EC tag-tracing step primitive beats plain batched affine Pollard rho)"
+    - id: LEAD-CLOSED-OBSTRUCTED-COST-MODEL
+      about: [Q1, Q2, Q3]
+      when: "F_p^* CHK controls pass (> 0.70 skip rate, 100% trajectory parity, 192/192 blind F_p^* DLP solves), 7,680/7,680 blind ECDLP solves pass DP replay and [x_rec]G == Q, A/A control within [0.97, 1.03], raw 256-bit ns/visited_step >= 1.00x across W=8..1024, and FALSIFIER-CHK-EC-TAGTRACE-SPEEDUP is NOT triggered"
+      verdict: "closed-obstructed-cost-model (modular inversion scrambles MSB intervals to 0% skip rate on E(F_p), skipped intermediates halve collision density per nominal step so EC_adds/solve ~ 1.00x, and 256..4096-point tables add cold build + cache overhead across W=8..1024)"
+  invalidation:
+    - "256-bit F_p^* CHK control at b=12 has unambiguous_skip_rate <= 0.70 or any trajectory/DP mismatch vs 1-step walk."
+    - "Safe-prime 20..24-bit F_p^* blind DLP control has < 192/192 verified solves or unambiguous_skip_rate <= 0.70."
+    - "Any of 7,680 blind ECDLP solves fails DP replay endpoint check or [x_rec]G == Q, or Panel 1 A/A ratio outside [0.97, 1.03]."
+    - "Any non-zero sorry or non-standard axiom in lean/ChkTagtraceW1024.lean."
+  censoring:
+    - "Total measurement runtime must remain strictly < 90 s."
+reporting:
+  results_file: research/prime_field_chk_tagtrace_w1024_20261222/REPORT.md
+  required_artifacts:
+    - research/prime_field_chk_tagtrace_w1024_20261222/results/measurements.json
+    - research/prime_field_chk_tagtrace_w1024_20261222/REPORT.md
+    - research/prime_field_chk_tagtrace_w1024_20261222/REPORT.svg
+    - research/prime_field_chk_tagtrace_w1024_20261222/REPORT.pdf
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+results:
+  status: measured
+  verdict: closed-obstructed-cost-model
+  falsifier_triggered: false
+  total_wall_s: 15.742566
+  measurements_file: research/prime_field_chk_tagtrace_w1024_20261222/results/measurements.json
+  measurements_sha256: f5e3f223579f7207908bb840a3be8f8fbbd997469b1853945076b96e4d7158f4
+  lean_file: research/prime_field_chk_tagtrace_w1024_20261222/lean/ChkTagtraceW1024.lean
+  lean_sha256: 53e16e85ccfc97b8e03d07ba81810aff868cf63bfae0ceb950f3f8800b74d1f1
+  lean_theorems: 28
+  lean_sorry_count: 0
+  benchrec_id: 20261223T0222Z-chk-tagtrace-w1024-20261222
+  otto_head_sha256: 5cf133fe4cfeb0d4c404e226475555c3e25d4c4f74ca2fc2dcf3da6162d86cb6
+  otto_score: 7872
+  headline:
+    min_raw_256_ns_visited_ratio: 1.004060
+    min_net_256_ns_useful_ratio: 0.953108
+    min_cold_22_24b_wall_ns_ratio: 0.986128
+    max_aa_drift: 0.027166
+    fp_star_256bit_b12_skip_rate: 0.928650
+    fp_star_256bit_b12_ns_ratio: 0.605227
+    fp_star_dlp_solves_total: 192
+    fp_star_dlp_solves_verified: 192
+    fp_star_dlp_mean_skip_rate: 0.919169
+    fp_star_dlp_mean_muls_ratio: 0.546199
+    ec_256bit_b12_skip_rate: 0.0
+    ec_256bit_b12_xy_witness_disagreements: 4096
+    ec_omniscient_b12_max_skip_rate: 0.0
+    ecdlp_solves_total: 7680
+    ecdlp_solves_verified: 7680
+    ecdlp_dp_replay_verified: 7680
+  w_sweep_256bit_net_ns_useful_ratio:
+    w8:
+      plain_batched_affine_ns: 559.6720
+      chk_msb_tag_trace: 1.004252
+      macro_r2_table_walk: 0.979486
+      macro_r3_table_walk: 1.054018
+    w32:
+      plain_batched_affine_ns: 208.5646
+      chk_msb_tag_trace: 1.014052
+      macro_r2_table_walk: 0.953108
+      macro_r3_table_walk: 0.980105
+    w128:
+      plain_batched_affine_ns: 119.4565
+      chk_msb_tag_trace: 1.008123
+      macro_r2_table_walk: 1.020213
+      macro_r3_table_walk: 1.007885
+    w512:
+      plain_batched_affine_ns: 96.7524
+      chk_msb_tag_trace: 1.027458
+      macro_r2_table_walk: 0.997562
+      macro_r3_table_walk: 1.014255
+    w1024:
+      plain_batched_affine_ns: 92.6649
+      chk_msb_tag_trace: 1.032088
+      macro_r2_table_walk: 1.048222
+      macro_r3_table_walk: 1.060667
+  note: >-
+    Closes the elliptic-curve tag-tracing arm of LEAD-RHO-cheaper-step-primitives as
+    closed_obstructed (cost_model) for affine batched EC walks [pcc:unverified]: planted F_p^*
+    CHK control achieves 92.87% skip rate (0.6052x ns/useful_step) at b=12 on 256-bit F_p^* and
+    91.92% skip rate (0.5462x muls, 192/192 solves) on safe-prime F_p^* blind DLP, whereas E(F_p)
+    collapses to 0.0000% skip rate across all 4,096 256-bit secp256k1 buckets and all 24 omniscient
+    20..24-bit curve-point oracle cells; macro_r2 and macro_r3 inflate nominal steps by 1.97x and
+    2.93x..2.98x (walk EC_adds ~ 0.98x..1.00x, raw 256-bit ns/visited >= 1.0041x, net ns/useful >=
+    0.9531x, cold 22-24b wall >= 0.9861x across 7,680/7,680 DP-replayed solves) [pcc:unverified].
+    Zero PCC-* IDs minted.

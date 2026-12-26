@@ -1,0 +1,229 @@
+# Experiment Spec: BIN-ECC2K-TORELLI-CARRIER-N11-N13-20261225
+# Resolving open_next_step atlas lead LEAD-ICB-ecc2k130-jacobian-carrier (H-FROB-f3d248, IDEA-20261002-8f26ce, KR-IC-a4dd54, KR-IC-5ea2f8)
+# Implementation Commit: 19e422acf26164c342966321cd8a83d60aa4a487
+# Otto Audit Status: accept (score 8550000, 4 entries, head sha256:d3b096d15653290da3122b0b00f86d8eb2a0447983c5ccb357de420d585e7499) [pcc:unverified]
+# Lean 4 Verification: 45 theorems (0 sorry) in research/bin_ecc2k_torelli_carrier_n11_n13_20261225/lean/Ecc2kTorelliCarrier.lean [pcc:unverified]
+# Empirical Verdict: CLOSED_CONFIRMED_RARITY (falsifier_triggered=false, Panel 1 exact 1536/1536 hyp7 carriers + 16/24 random hyp7 hits + 0/282144 early-exit FNs, Panel 2 0/8400000 faithful hyperelliptic carriers [CP95<=3.74e-7 exact, <=7.49e-6 excess], Panel 3 0/150000 non-hyperelliptic trigonal carriers [CP95<=2.00e-5], runtime 2.505s) [pcc:unverified]
+schema: crypto.experiment/v1
+id: EXP-BIN-ECC2K-TORELLI-CARRIER-001
+version: 1
+title: "Torelli Jacobian-Carrier Census for Binary Koblitz Trace-Zero Abelian Varieties at Faithful Prime Rungs n = 11 (g = 10..12) and n = 13 (g = 12..14) Over F_2 (LEAD-ICB-ecc2k130-jacobian-carrier)"
+status: draft
+owner: antigravity
+created: "2026-12-25"
+tags:
+  - binary-koblitz-ecdlp
+  - ecc2k130
+  - torelli-locus
+  - jacobian-carrier-census
+  - weil-polynomials
+  - lead-atlas-closure
+links:
+  protocol: research/bin_ecc2k_torelli_carrier_n11_n13_20261225/PROTOCOL.md
+  results: research/bin_ecc2k_torelli_carrier_n11_n13_20261225/REPORT.md
+  predecessors:
+    - LEAD-ICB-ecc2k130-jacobian-carrier
+    - H-FROB-f3d248
+    - IDEA-20261002-8f26ce
+    - KR-IC-a4dd54
+    - KR-IC-5ea2f8
+question:
+  summary: >-
+    Resolving open_next_step atlas lead LEAD-ICB-ecc2k130-jacobian-carrier: (1) does a zero-dep
+    Rust Artin-Schreier / Newton-Girard Weil-polynomial census engine reproduce the n = 5 (0 hits)
+    and n = 7 (1,536 genus-7 hyperelliptic carriers per sign, mass 0.5) controls exactly and pass
+    random-sampler recovery and 0.00% false-negative early-exit equivalence audits; (2) across
+    8,000,000 exact-genus (g = dim A) and 400,000 excess-genus (g = dim A + 1, dim A + 2) smooth
+    hyperelliptic curves at the first faithful higher prime rungs n = 11 (g = 10..12) and n = 13
+    (g = 12..14) where 2 is primitive mod n and A_{a,n} is geometrically simple, do any carriers
+    satisfying L_{A,a,n}(T) | L_C(T) occur; (3) across 150,000 provably non-hyperelliptic smooth
+    trigonal / C_{3,m} curves at g = 10..12, do any carriers occur; and (4) does zero-dep core
+    Lean 4 prove the exact Koblitz Lucas divisibility, primitive-root order contrast (ord_7(2)=3
+    vs ord_11(2)=10, ord_13(2)=12, ord_131(2)=130), E_1 exact-genus place-count obstruction, and
+    Torelli/hyperelliptic moduli dimension gaps (8,128 and 8,256 at g = 130)?
+  questions:
+    - id: Q1
+      text: "Does the exact Artin-Schreier Frobenius-orbit engine reproduce exact smooth counts for hyp4..hyp7, 0 carriers for A_{a,5} (g=4..7), exact 1,536 carriers per sign for A_{a,7} at g=7, >=5 random-sampler hits per sign in 262,144 hyp7 curves, and 0.00% early-exit false-negative rate on 20,000 un-pruned g=10,12 curves?"
+    - id: Q2
+      text: "At faithful prime rungs n = 11 (g = 10..12) and n = 13 (g = 12..14), do any smooth hyperelliptic curves over F_2 carry A_{a,n} across 2,000,000 exact-genus curves per (a,n) and 50,000 full L_C(T) excess-genus curves per (a,n,g)?"
+    - id: Q3
+      text: "Beyond the hyperelliptic locus, do any of 150,000 smooth non-hyperelliptic trigonal / C_{3,m} curves (50,000 each at g = 10, 11, 12) over F_2 carry A_{a,11} or A_{a,13}?"
+    - id: Q4
+      text: "Does zero-dep core Lean 4 (leanprover/lean4:v4.34.1) prove exact Koblitz Lucas trace divisibility at n = 5, 7, 11, 13, A_7 splitting, E_1 exact-genus obstruction, multiplicative orders of 2 mod 5, 7, 11, 13, 131, and Torelli/hyperelliptic dimension gaps with >= 24 theorems, 0 sorry, and standard axioms only?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "Exhaustive hyp4..hyp7 reproduces exact smooth counts and exact 1,536/1,536 A_7 carriers at g=7 (0 for A_5); random hyp7 recovers >= 5 hits per sign; early-exit equivalence has 0 false negatives."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "Zero carriers occur across all 8,000,000 exact-genus and 400,000 excess-genus hyperelliptic curves at n = 11 and n = 13 (100% integer Weil polynomials), establishing Clopper-Pearson 95% upper density bounds <= 1.498e-6 (exact genus) and <= 5.99e-5 (per excess-genus arm)."
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: "Zero carriers occur across all 150,000 smooth non-hyperelliptic trigonal / C_{3,m} curves at g = 10, 11, 12 (100% integer Weil polynomials), establishing Clopper-Pearson 95% upper density bound <= 5.99e-5 per arm."
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: "lean/Ecc2kTorelliCarrier.lean compiles cleanly under leanprover/lean4:v4.34.1 with >= 24 kernel-checked theorems, 0 sorry, zero external dependencies, and standard axioms only."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/bin-ecc2k-torelli-carrier-n11-n13-20261225
+  commit: 19e422acf26164c342966321cd8a83d60aa4a487
+  frozen:
+    - path: research/bin_ecc2k_torelli_carrier_n11_n13_20261225/PROTOCOL.md
+      sha256: 9e7fdf52795a32a2c6246d2d0ceeff8642e747ac24264d485c26d11b01e0df1e
+    - path: research/bin_ecc2k_torelli_carrier_n11_n13_20261225/PREDICTIONS.md
+      sha256: fd1a7fc7b15f2beac477d82fc96ecb769fe211cb98028ef6acdf56d75fe9678d
+    - path: research/bin_ecc2k_torelli_carrier_n11_n13_20261225/SEEDS.json
+      sha256: 96bb1e5c559cf44bd7bb47ad62c3ad9e0d389fd1dc3793acd16134da789b3bd3
+    - path: research/bin_ecc2k_torelli_carrier_n11_n13_20261225/native/Cargo.toml
+      sha256: df5cfbb8754f26425b97fb1579324ae129fd438ab68c54ee09de0c6e25f18b4f
+    - path: research/bin_ecc2k_torelli_carrier_n11_n13_20261225/lean/Ecc2kTorelliCarrier.lean
+      sha256: a0c779a8bd582e18244d2a284d32d4536dd42b3a48fbdb276f76e7e7e846875a
+paths:
+  root: research/bin_ecc2k_torelli_carrier_n11_n13_20261225
+  out: research/bin_ecc2k_torelli_carrier_n11_n13_20261225/results
+matrix:
+  axes:
+    rung_n: [11, 13]
+    curve_a: [0, 1]
+    genus_offset: [0, 1, 2]
+    family: ["hyperelliptic", "trigonal_c3m"]
+  id_template: "n{{rung_n}}-E{{curve_a}}-off{{genus_offset}}-{{family}}"
+steps:
+  - id: rust-tests
+    title: "Run zero-dependency Rust unit tests and clippy verification"
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/bin_ecc2k_torelli_carrier_n11_n13_20261225/native/Cargo.toml]
+    timeout_s: 60
+    on_failure: stop
+  - id: lean-proofs
+    title: "Kernel-check core Lean 4 proofs of Koblitz Lucas divisibility, primitive-root orders, and Torelli moduli gaps"
+    scope: once
+    runs_on: host
+    cwd: research/bin_ecc2k_torelli_carrier_n11_n13_20261225/lean
+    argv: [lake, build]
+    timeout_s: 60
+    on_failure: stop
+  - id: measure-torelli-carrier-census
+    title: "Execute Panel 1 calibration (n=5,7), Panel 2 faithful hyperelliptic census (n=11,13), and Panel 3 non-hyperelliptic trigonal census (g=10..12)"
+    scope: once
+    runs_on: host
+    needs: [rust-tests, lean-proofs]
+    argv:
+      - cargo
+      - run
+      - --release
+      - --manifest-path
+      - research/bin_ecc2k_torelli_carrier_n11_n13_20261225/native/Cargo.toml
+      - --
+      - --out
+      - research/bin_ecc2k_torelli_carrier_n11_n13_20261225/results/measurements.json
+    timeout_s: 40
+    outputs:
+      - research/bin_ecc2k_torelli_carrier_n11_n13_20261225/results/measurements.json
+    gates:
+      after: [evidence-present]
+    evidence: true
+    on_failure: escalate
+gates:
+  - id: evidence-present
+    kind: checks
+    description: "Structured measurements JSON exists on disk after sweep"
+    checks:
+      - kind: file_exists
+        path: research/bin_ecc2k_torelli_carrier_n11_n13_20261225/results/measurements.json
+    on_fail: escalate
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      paid: false
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.012
+metrics:
+  - id: panel1-hyp7-exhaustive-e0-carriers
+    kind: derived
+    unit: count
+    description: "Exact exhaustive genus-7 hyperelliptic carrier model count for A_{0,7} (positive control; required 1,536)."
+    source:
+      file: research/bin_ecc2k_torelli_carrier_n11_n13_20261225/results/measurements.json
+      path: panel1_hyp7_exhaustive_e0_carriers
+    primary: true
+  - id: panel1-hyp7-exhaustive-e1-carriers
+    kind: derived
+    unit: count
+    description: "Exact exhaustive genus-7 hyperelliptic carrier model count for A_{1,7} (positive control; required 1,536)."
+    source:
+      file: research/bin_ecc2k_torelli_carrier_n11_n13_20261225/results/measurements.json
+      path: panel1_hyp7_exhaustive_e1_carriers
+    primary: true
+  - id: panel1-early-exit-false-negatives
+    kind: derived
+    unit: count
+    description: "False negatives between early-exit screener and full un-pruned L_C(T) audit across 20,000 g=10,12 + 262,144 g=7 curves (required 0)."
+    source:
+      file: research/bin_ecc2k_torelli_carrier_n11_n13_20261225/results/measurements.json
+      path: panel1_early_exit_false_negatives
+    primary: true
+  - id: panel2-faithful-total-carriers
+    kind: derived
+    unit: count
+    description: "Total verified Jacobian carriers of A_{a,11} or A_{a,13} across 8,400,000 smooth hyperelliptic curves at g = dim A .. dim A + 2."
+    source:
+      file: research/bin_ecc2k_torelli_carrier_n11_n13_20261225/results/measurements.json
+      path: panel2_faithful_total_carriers
+    primary: true
+  - id: panel3-trigonal-total-carriers
+    kind: derived
+    unit: count
+    description: "Total verified Jacobian carriers of A_{a,11} or A_{a,13} across 150,000 smooth non-hyperelliptic trigonal / C_{3,m} curves at g = 10..12."
+    source:
+      file: research/bin_ecc2k_torelli_carrier_n11_n13_20261225/results/measurements.json
+      path: panel3_trigonal_total_carriers
+    primary: true
+outcome:
+  decision_rules:
+    - id: FALSIFIER-FAITHFUL-RUNG-CARRIER-FOUND
+      about: [Q2, Q3]
+      when: "Any verified smooth curve in Panel 2 (n=11 g=10..12 or n=13 g=12..14) or Panel 3 (trigonal g=10..12) satisfies L_{A,a,n}(T) | L_C(T) in Z[T] with passing Panel 1 controls"
+      verdict: "falsifier-triggered (carrier found on a faithful prime rung; reopens constructive search toward n = 131)"
+    - id: CLOSED-RARITY-CONFIRMED-FAITHFUL-RUNGS
+      about: [Q1, Q2, Q3, Q4]
+      when: "Panel 1 reproduces exact 1,536/1,536 hyp7 carriers, >=5 random hyp7 hits/sign, and 0 early-exit false negatives; Panel 2 (8,400,000 hyperelliptic) and Panel 3 (150,000 non-hyperelliptic) find 0 carriers with 100% valid integer Weil polynomials in < 40 s; Lean 4 proves >= 24 theorems with 0 sorry"
+      verdict: "closed_confirmed_rarity (empirical census on faithful prime rungs n = 11 and n = 13 plus Lean 4 formalization close LEAD-ICB-ecc2k130-jacobian-carrier)"
+  invalidation:
+    - "Panel 1 exhaustive hyp7 != 1,536 per sign or random hyp7 < 5 hits per sign or early-exit false negatives > 0."
+    - "Any sampled smooth curve producing a non-integer Newton-Girard L-polynomial."
+    - "Any non-zero sorry or non-standard axiom in lean/Ecc2kTorelliCarrier.lean."
+  censoring:
+    - "Full Panel 1 + Panel 2 + Panel 3 runtime must remain strictly < 40 s."
+reporting:
+  results_file: research/bin_ecc2k_torelli_carrier_n11_n13_20261225/REPORT.md
+  required_artifacts:
+    - research/bin_ecc2k_torelli_carrier_n11_n13_20261225/results/measurements.json
+    - research/bin_ecc2k_torelli_carrier_n11_n13_20261225/REPORT.md
+    - research/bin_ecc2k_torelli_carrier_n11_n13_20261225/REPORT.svg
+    - research/bin_ecc2k_torelli_carrier_n11_n13_20261225/REPORT.pdf
+    - research/bin_ecc2k_torelli_carrier_n11_n13_20261225/otto_lab/ledger.jsonl
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+  escalate_on: [gate_failed, step_failed, spec_drift, any_error]

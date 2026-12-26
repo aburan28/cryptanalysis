@@ -1,0 +1,202 @@
+schema: crypto.experiment/v1
+id: EXP-PMCC-001
+version: 1
+title: Prime-field polynomial-method L(mO) splitting, Guth-Katz incidence partitioning, and Cartier-Manin Hasse-Witt audit
+status: draft
+owner: antigravity-wave52b
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - polynomial-method
+  - riemann-roch
+  - guth-katz
+  - cartier-manin
+  - hasse-witt
+  - lean4
+links:
+  protocol: research/prime_field_polymethod_cartier_20261225/PROTOCOL.md
+  results: research/prime_field_polymethod_cartier_20261225/REPORT.md
+question:
+  summary: >-
+    Test three prime-field E(F_p) algebraic-combinatorial and characteristic-p differential
+    mechanisms across 12..18b prime-order curves: (1) Riemann-Roch L(mO) forced-interpolation
+    weight barrier and small-m complete-splitting density vs planted collinear bundle,
+    (2) Guth-Katz low-degree algebraic incidence partitioning vs parabolic F_p^2 control, and
+    (3) exact Hasse-Witt / Cartier-Manin differential pullback mutual information across 24,576
+    scalar-multiplication points and Deuring supersingular distance correlation with 3-point
+    relations and W=16 Pollard rho [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does forced linear interpolation in L((B+1)O) ever produce sparse m << B relations,
+        and does exact small-m (m in {3,4,5}) complete-splitting density N_split / |P(L(mO))|
+        match binom(B, m) / p^m across 32 prime-order curves vs > 100x planted control [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Do Guth-Katz degree-d (d in {2,3,4}) algebraic cell-restricted elliptic sums P_i +_E P_j
+        concentrate in low-degree incidence loci above random B-subsets, vs > 10x parabolic
+        control in F_p^2 [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Does exact O(p) Hasse-Witt satisfy A_p(E) == t_E mod p on 48/48 ordinary curves and
+        0 on 16/16 supersingular controls, and do Cartier-Manin pullbacks or Deuring distance
+        |A_p(E)|/(2*sqrt(p)) leak scalar bits or predict 3-point yield / W=16 Pollard rho [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can the interpolation-vs-sparsity dichotomy, complete-splitting density bounds,
+        Cartier p-linearity, Hasse-Witt supersingularity characterization, and Omega(sqrt(N))
+        birthday barrier be proved in zero-dep Lean 4 v4.34.1 (>= 35 theorems, 0 sorry) [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        All 160 forced-interpolation cells (m = B+1) yield rank B, kernel dim 1, zero division
+        remainder, and 100% verified R = -(P_1+...+P_B); m = B has kernel dim 0 generically [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: >-
+        Natural splitting density N_split / |P(L(mO))| matches binom(B, m) / p^m with pooled
+        |Z| < 2.5 for m in {3,4,5}, while planted_collinear_bundle exceeds 100x on 96/96 cells [pcc:unverified].
+      confidence: 0.95
+    - id: P3
+      about: [Q2]
+      text: >-
+        Cell-restricted elliptic sums match random B-subsets (pooled |Z| < 2.5), while the
+        parabolic_line_incidence_fp2 positive control exceeds 10x on 96/96 cells [pcc:unverified].
+      confidence: 0.95
+    - id: P4
+      about: [Q3]
+      text: >-
+        Exact O(p) recurrence satisfies A_p(E) == t_E mod p on 48/48 ordinary curves and
+        A_p(E) == 0 mod p on 16/16 supersingular controls [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q3]
+      text: >-
+        Cartier-Manin differential invariants along 24,576 points match permutation null
+        (pooled |Z| < 2.5; positive control > 10 sigma on 48/48 curves), and |A_p(E)|/(2*sqrt(p))
+        has |r| < 0.35 with 3-point yield and 192/192 verified W=16 Pollard rho solves [pcc:unverified].
+      confidence: 0.94
+    - id: P6
+      about: [Q4]
+      text: >-
+        Lean 4 v4.34.1 builds cleanly in < 5 s with >= 35 theorems, 0 sorry, standard axioms [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-polymethod-cartier-20261225
+paths:
+  root: research/prime_field_polymethod_cartier_20261225
+  out: research/prime_field_polymethod_cartier_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_polymethod_cartier_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_polymethod_cartier_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1 and 2 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_polymethod_cartier_20261225/native/target/release/prime_polymethod_cartier
+      - --seeds
+      - research/prime_field_polymethod_cartier_20261225/SEEDS.json
+      - --out
+      - research/prime_field_polymethod_cartier_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_polymethod_cartier_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        160/160 forced-interpolation solves verify weight-B residual zero, small-m splitting
+        matches binom(B,m)/p^m within pooled |Z| < 2.5, and planted_collinear_bundle > 100x [pcc:unverified].
+      verdict: >-
+        Negative polynomial-method result: linear interpolation forces dense weight-B relations
+        and small-m complete splitting obeys random-subset density [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Elliptic cell-restricted sums match random subsets within pooled |Z| < 2.5 while
+        parabolic_line_incidence_fp2 positive control exceeds 10x on 96/96 cells [pcc:unverified].
+      verdict: >-
+        Negative Guth-Katz incidence result: low-degree algebraic partitioning yields no
+        sumset incidence concentration on E(F_p) [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        48/48 ordinary and 16/16 supersingular Hasse-Witt checks pass, Cartier MI matches null
+        (pooled |Z| < 2.5; pos control > 10 sigma), and |r| < 0.35 for Deuring distance vs
+        3-point yield and 192/192 verified Pollard rho solves [pcc:unverified].
+      verdict: >-
+        Negative Cartier-Manin differential result: exact Hasse-Witt and Cartier pullbacks
+        provide no scalar leakage or supersingular-distance ECDLP shortcut [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 5 s with >= 35 theorems, 0 sorry, standard axioms [pcc:unverified].
+      verdict: >-
+        Formal polynomial-method and Cartier-Manin theorems certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any forced-interpolation solve fails R = -(P_1+...+P_B) or nonzero division remainder.
+    - Any planted_collinear_bundle cell fails > 100x excess or parabolic control fails > 10x.
+    - Any ordinary curve fails A_p(E) == t_E mod p or supersingular control fails A_p(E) == 0.
+    - Any planted_parity_leak curve fails > 10 sigma MI separation.
+    - Any Pollard rho solve fails [x_rec]P == Q verification.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_polymethod_cartier_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_polymethod_cartier_20261225/REPORT.md
+    - research/prime_field_polymethod_cartier_20261225/REPORT.svg
+    - research/prime_field_polymethod_cartier_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-polymethod-cartier
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

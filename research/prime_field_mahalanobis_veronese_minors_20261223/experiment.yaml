@@ -1,0 +1,240 @@
+schema: crypto.experiment/v1
+id: EXP-MAHALANOBIS-VERONESE-MINORS-001
+experiment_tag: MAHALANOBIS-VERONESE-MINORS-20261223
+version: 1
+title: "Charged-cost, kernel-retry, and Lean-4 formal audit of the Mahalanobis-Mallick-Abdullah Veronese left-kernel zero-minor ECDLP variants (V1 all-2-minors, V2 GESC Schur, V3 almost-principal minors APM-2/APM-3, V4 defect-d signature search) vs matched negation Pollard rho"
+status: completed
+owner: antigravity
+created: "2026-12-23"
+tags:
+  - prime-field-ecdlp
+  - veronese-left-kernel
+  - zero-minors
+  - almost-principal-minors
+  - guess-and-determine
+  - pollard-rho-comparison
+links:
+  atlas_lead: LEAD-EXO-minors-guess-and-determine
+  protocol: research/prime_field_mahalanobis_veronese_minors_20261223/PROTOCOL.md
+  predictions: research/prime_field_mahalanobis_veronese_minors_20261223/PREDICTIONS.md
+  seeds: research/prime_field_mahalanobis_veronese_minors_20261223/SEEDS.json
+  results: research/prime_field_mahalanobis_veronese_minors_20261223/REPORT.md
+  prior_evidence:
+    - research/prime_orbit_relation_filter_20261219/REPORT.md
+question:
+  summary: >-
+    Across 120 prime-order elliptic-curve instances E/F_p (12, 15, 18, 21, 24, 28 bits; 20
+    instances/rung across Stream A + Stream A') using the probability-optimal Riemann-Roch
+    Veronese parameterization (smallest n' >= 1 with l = 3 n' and C(2l, l) >= N), what is the
+    exact charged cost (FM = M + S + 10*I, sensitivity I in {5, 10, 40}) and Las Vegas kernel-retry
+    growth of all four declared Mahalanobis-Mallick-Abdullah zero-minor search variants — V1
+    all-2-minors (arXiv:2005.05039v3), V2 GESC Schur elimination (2005.05039v3), V3 almost-principal
+    minors APM-2 and APM-3 including Jacobi A^{-1} complementary (l-d)x(l-d) minors and shifted
+    contiguous principal blocks (2310.04132v1), and V4 recursion-once defect-d signature hashing
+    (2607.09814v2) — against matched negation-map Pollard rho on identical instances, and does any
+    declared variant achieve sub-rho exponent alpha < 0.50 or curve-specific structural saving over
+    uniform random matrices?
+  questions:
+    - id: Q1
+      text: "Do generic 2l-point degree-n' plane Veronese evaluation matrices on prime-order E/F_p achieve exact rank l = 3 n' (left-kernel dimension l), and do 100% (120/120) of 2-deviation and 3-deviation planted zero-sum controls recover [k]P == Q in 1 kernel?"
+    - id: Q2
+      text: "What is the fitted scaling exponent alpha = d(log2 median FM)/d(log2 N) and per-rung FM ratio relative to matched negation Pollard rho across V1_all_2_minors, V2_gesc_schur, V3a_apm_2, V3b_apm_3, and V4_gd_defect?"
+    - id: Q3
+      text: "Does V3 (APM-2 / APM-3) maintain ~1 kernel once N >> M_tested(l), or does its ~1-kernel regime occur solely when per-kernel minor tests M_tested(l) >= N (or n' is inflated) while total minor evaluations and charged FM remain Omega(N)?"
+    - id: Q4
+      text: "Do real elliptic left-kernel dense blocks A in F_p^{l x l} exhibit any zero-minor density excess or FM saving relative to uniform invertible matrices minors_randmat_null in GL_l(F_p)?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "120/120 prime-order Veronese matrices exhibit rank l = 3 n', 120/120 2-dev and 120/120 3-dev planted zero-sum relations recover [k]P == Q in 1.00 kernel, and 100% of uncensored solves across all arms verify [k]P == Q."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "rho_neg_w16 and rho_neg_aa solve 120/120 instances uncensored with fitted exponent alpha_rho in [0.46, 0.54] and A/A median FM ratio in [0.85, 1.18] (95% CI containing 1.00)."
+      confidence: 0.99
+    - id: P3
+      about: [Q2, Q3]
+      text: "Every minors variant (V1, V2, V3a, V3b, V4) costs strictly more FM than rho_neg_w16 at every rung (12..28b) across I in {5, 10, 40}, with headline fitted exponent alpha in [0.85, 1.12] (lower 95% CI > 0.70 > 0.50); V3b_apm_3 and inflated-n' stay near ~1-2 kernels only while M_tested >= N, breaking to Theta(N / poly(log N)) kernels once N >> M_tested."
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: "Real elliptic dense blocks A show zero algebraic zero-minor excess over uniform invertible matrices in GL_l(F_p) beyond Hasse p/N = 1 + O(p^{-1/2}), with C-structure median FM ratio in [0.82, 1.22] (95% CI containing 1.00)."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-mahalanobis-veronese-minors-20261223
+  frozen:
+    - path: research/prime_field_mahalanobis_veronese_minors_20261223/PROTOCOL.md
+      sha256: 1e82d654e356686cd87b091364966cde1d38f96bf9b8b048cfc9686be54384ee
+    - path: research/prime_field_mahalanobis_veronese_minors_20261223/PREDICTIONS.md
+      sha256: b03d2254842435491008673023d37755cb6494eebc7b25216fb93fef7c2c9173
+    - path: research/prime_field_mahalanobis_veronese_minors_20261223/SEEDS.json
+      sha256: e922ef09ec98723098ee7a4d41230bb4c9321a393b532aa3b84c121a6736f28c
+paths:
+  root: research/prime_field_mahalanobis_veronese_minors_20261223
+  out: research/prime_field_mahalanobis_veronese_minors_20261223/results
+matrix:
+  axes:
+    arm:
+      - rho_neg_w16
+      - rho_neg_aa
+      - V1_all_2_minors
+      - V2_gesc_schur
+      - V3a_apm_2
+      - V3b_apm_3
+      - V4_gd_defect
+      - minors_randmat_null
+      - minors_planted_posctrl
+    bits: [12, 15, 18, 21, 24, 28]
+    stream: [A, A_prime]
+  id_template: "{{arm}}-b{{bits}}-{{stream}}"
+steps:
+  - id: rust_tests_and_clippy
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/prime_field_mahalanobis_veronese_minors_20261223/native/Cargo.toml]
+    timeout_s: 60
+  - id: lean_proofs
+    scope: once
+    runs_on: host
+    argv: [lake, --dir, research/prime_field_mahalanobis_veronese_minors_20261223/lean, build]
+    timeout_s: 60
+  - id: measure_all
+    scope: once
+    runs_on: host
+    needs: [rust_tests_and_clippy, lean_proofs]
+    argv:
+      - research/prime_field_mahalanobis_veronese_minors_20261223/native/target/release/mahalanobis_veronese_minors
+      - --out
+      - research/prime_field_mahalanobis_veronese_minors_20261223/results/measurements.json
+    timeout_s: 40
+    outputs:
+      - research/prime_field_mahalanobis_veronese_minors_20261223/results/measurements.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.0111
+metrics:
+  - id: planted-posctrl-1kernel-recovery-rate
+    kind: derived
+    unit: ratio
+    description: "1-kernel zero-minor detection and external [k]P == Q recovery rate across 120 2-dev and 120 3-dev planted instances."
+    primary: true
+  - id: headline-minors-exponent-alpha
+    kind: derived
+    unit: exponent
+    description: "OLS slope d(log2 median FM)/d(log2 N) of min-median minors variant across uncensored prime-order rungs."
+    primary: true
+  - id: rho-neg-exponent-alpha
+    kind: derived
+    unit: exponent
+    description: "OLS slope d(log2 median FM)/d(log2 N) of matched negation Pollard rho across 12..28 bits."
+    primary: true
+  - id: headline-over-rho-21b-ratio
+    kind: derived
+    unit: ratio
+    description: "Median charged FM ratio of best minors variant over matched negation Pollard rho at 21 bits."
+    primary: true
+  - id: elliptic-over-randmat-fm-ratio
+    kind: derived
+    unit: ratio
+    description: "Pooled median FM ratio of elliptic left-kernel search over uniform invertible random-matrix search (C-structure)."
+    primary: true
+outcome:
+  decision_rules:
+    - id: ALL-MINORS-VARIANTS-OBSTRUCTED-LINEAR-SUBSET-BARRIER-CONFIRMED
+      about: [Q1, Q2, Q3, Q4]
+      when: "planted_posctrl_rate == 1.0 AND wrong_answers == 0 AND rho_aa_ci_contains_1 AND headline_alpha_lo > 0.50 AND min_rung_headline_over_rho_ratio > 1.0 AND elliptic_over_randmat_ci_contains_1"
+      verdict: "closed_obstructed (toy scope, implemented variants V1-V4: Veronese left-kernel zero-minor search requires Omega(N) total minor evaluations across all declared variants V1-V4, confers zero elliptic structural saving over GL_l(F_p) random matrices, and costs strictly more FM than matched negation Pollard rho at every rung 12..28b)"
+    - id: SUB-RHO-CANDIDATE-REOPEN
+      about: [Q2, Q3, Q4]
+      when: "any_variant_alpha_hi < 0.50 OR any_variant_over_rho_ge21b < 1.0"
+      verdict: "reopen_for_replication (at least one declared variant achieved sub-0.50 scaling or beat matched rho at >= 21 bits)"
+  invalidation:
+    - "Any miss (< 100%) on 2-deviation or 3-deviation minors_planted_posctrl 1-kernel recovery."
+    - "Any uncensored completed row failing external [k]P == Q verification."
+    - "rho_neg_w16 vs rho_neg_aa 95% bootstrap FM ratio interval excluding 1.00."
+    - "Any sorry or non-standard axiom in lean/MahalanobisVeroneseMinors.lean."
+  censoring:
+    - "Per-row FM cap 80,000,000 FM (at I=10); total benchmark suite wall time < 40 s."
+reporting:
+  results_file: research/prime_field_mahalanobis_veronese_minors_20261223/REPORT.md
+  required_artifacts:
+    - research/prime_field_mahalanobis_veronese_minors_20261223/results/measurements.json
+    - research/prime_field_mahalanobis_veronese_minors_20261223/REPORT.md
+    - research/prime_field_mahalanobis_veronese_minors_20261223/REPORT.svg
+    - research/prime_field_mahalanobis_veronese_minors_20261223/REPORT.pdf
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+results:
+  status: completed
+  verdict: ALL-MINORS-VARIANTS-OBSTRUCTED-LINEAR-SUBSET-BARRIER-CONFIRMED
+  falsifier_triggered: false
+  commit_1_freeze_sha: 7b9b99e811
+  commit_2_implement_sha: bd225ade3d
+  measurements_file: research/prime_field_mahalanobis_veronese_minors_20261223/results/measurements.json
+  measurements_sha256: 83210186c63292764d50e42ed2000a28291116fae37df60ae76b81366f6ed8a6
+  benchrec_record: benchmarks/records/20261225T1355Z-mahalanobis-veronese-minors-20261223.json
+  otto_ledger: research/prime_field_mahalanobis_veronese_minors_20261223/otto_lab/ledger.jsonl
+  otto_entries: 18
+  lean_theorems: 28
+  lean_sorry_count: 0
+  summary_metrics:
+    total_curve_instances: 120
+    elapsed_s: 16.122
+    wrong_answers_total: 0
+    planted_posctrl_1kernel_recovery_rate: 1.0
+    planted_posctrl_counts: "480/480 (120/120 each: 2-dev direct, 2-dev Jacobi inv, 3-dev direct, 3-dev Jacobi inv)"
+    veronese_rank_eq_l_census: "1920/1920"
+    rho_neg_w16_alpha_i10: 0.505819
+    rho_neg_w16_alpha_ci95: [0.477416, 0.530379]
+    rho_aa_pooled_ratio: 1.066319
+    rho_aa_ci95: [0.862756, 1.247708]
+    minors_headline_alpha_i10: 0.944479
+    minors_headline_alpha_ci95: [0.891773, 1.010314]
+    minors_headline_alpha_i5: 0.968029
+    minors_headline_alpha_i40: 0.860110
+    v1_alpha_i10: 0.990315
+    v2_alpha_i10: 0.949164
+    v3a_apm2_alpha_i10: 0.940397
+    v3b_apm3_alpha_i10: 1.209283
+    v4_gd_defect_alpha_i10: 0.714348
+    headline_over_rho_12b_ratio: 3.126009
+    headline_over_rho_21b_ratio: 120.878115
+    headline_over_rho_24b_ratio: 113.851011
+    headline_over_rho_28b_lower_bound_ratio: 138.219441
+    c_structure_v1_ratio: 0.714019
+    c_structure_v3a_ratio: 0.876622
+    c_structure_pooled_ratio: 0.800223
+    c_structure_pooled_ci95: [0.593760, 1.035480]
+    census_elliptic_hits: 187
+    census_randmat_hits: 179
+    census_expected_over_p: 184.597798
+  note: >-
+    All 120 prime-order curves (12..28b) completed in 16.122 s with 0 wrong answers and 480/480 (100.0%)
+    1-kernel planted positive control recoveries [pcc:unverified]. Frozen falsifier NOT triggered
+    (ALL-MINORS-VARIANTS-OBSTRUCTED-LINEAR-SUBSET-BARRIER-CONFIRMED) [pcc:unverified]: headline minors scaling
+    alpha=0.9445 [0.8918, 1.0103] vs rho_neg_w16 alpha=0.5058 [0.4774, 0.5304] (A/A ratio 1.0663
+    [0.8628, 1.2477]); every variant V1-V4 strictly loses to matched rho at every rung 12..28b across
+    I in {5, 10, 40} (120.88x at 21b, >=138.22x at 28b) [pcc:unverified]; V3b APM-3 rises from 1.0 kernel to 8.0
+    kernels at 21b; and elliptic kernels show zero algebraic excess over GL_l(F_p) random matrices
+    (C-structure pooled 0.8002 [0.5938, 1.0355]; 16-kernel census 187 vs 179 hits across 14.96M minor
+    checks) [pcc:unverified].

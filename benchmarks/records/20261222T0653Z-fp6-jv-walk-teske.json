@@ -1,0 +1,139 @@
+{
+  "branch": "research/prime-fp6-jv-teske-20261222",
+  "closed_utc": "2026-12-22T06:55:26+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/home/adamburan/work/wt-fp6-jv-teske-20261222/research/prime_field_fp6_jv_teske_20261222/native/target/release/fp6_jv_teske",
+        "--mode",
+        "all",
+        "--out-dir",
+        "/home/adamburan/work/wt-fp6-jv-teske-20261222/research/prime_field_fp6_jv_teske_20261222/data"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T06:53:39+00:00",
+      "wall_s": 6.103
+    }
+  ],
+  "commit": "c12dfc30be5b330b04ec9dce273962c8d3b6ad1f",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T06:53:39+00:00",
+  "curve_uid": "fp6-weak-class-p7-11-13-17",
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T0653Z-fp6-jv-walk-teske",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1850,
+      "name": "frac_d_gt4",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.077838
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 18,
+      "name": "mean_walk_over_sieve",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.173504
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 6,
+      "name": "jv_over_rho_p7",
+      "note": "",
+      "reference": 65999.83,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 11.801406
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 6,
+      "name": "jv_over_rho_p11",
+      "note": "",
+      "reference": 68691.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 27.564931
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 6,
+      "name": "jv_over_rho_p13",
+      "note": "",
+      "reference": 151572.83,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 33.774132
+    }
+  ],
+  "problem": "ecdlp-fp6-jv-walk-teske",
+  "raw": [
+    {
+      "bytes": 1067,
+      "path": "research/prime_field_fp6_jv_teske_20261222/data/census.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/c1/c17d79511757e5c9d0d955ff6e76ee8bb22ffe38f3f6377e757ae9af0b8c38fa",
+      "sha256": "c17d79511757e5c9d0d955ff6e76ee8bb22ffe38f3f6377e757ae9af0b8c38fa",
+      "uploaded": false
+    },
+    {
+      "bytes": 9233,
+      "path": "research/prime_field_fp6_jv_teske_20261222/data/bench.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/ff/ffaee17fcf18f2b1585b4f32a7bf276955484dda9d7260b8418afe98d0f163f5",
+      "sha256": "ffaee17fcf18f2b1585b4f32a7bf276955484dda9d7260b8418afe98d0f163f5",
+      "uploaded": false
+    },
+    {
+      "bytes": 3047,
+      "path": "research/prime_field_fp6_jv_teske_20261222/data/results.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/06/06475ad86b712404b9ae3dcf23e2e5cdaa53e72e573286d4d85980320b0b2993",
+      "sha256": "06475ad86b712404b9ae3dcf23e2e5cdaa53e72e573286d4d85980320b0b2993",
+      "uploaded": false
+    },
+    {
+      "bytes": 877,
+      "path": "research/prime_field_fp6_jv_teske_20261222/data/summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/d7/d7cc6592fe7df4a6c41a3847305daa075fc6e43c306fc0a9b9e337274b7fa788",
+      "sha256": "d7cc6592fe7df4a6c41a3847305daa075fc6e43c306fc0a9b9e337274b7fa788",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_fp6_jv_teske_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_fp6_jv_teske_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "fp6-jv-walk-teske",
+  "status": "measured",
+  "summary": "FP6-JV-WALK-AND-TESKE-20261222: 27/27 blind DLP verified; falsifier TRIGGERED (mean walk_fpm/sieve_fpm=0.1735 > 0.10, pooled d_walk>4=0.0778); cold JV is 11.80x/27.56x/33.77x slower than cyclefree_pollard_rho at p=7/11/13 [pcc:unverified].",
+  "validation": null
+}

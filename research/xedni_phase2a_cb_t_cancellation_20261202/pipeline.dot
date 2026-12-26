@@ -1,0 +1,15 @@
+digraph cb_origin {
+  graph [rankdir=TB, bgcolor="white", pad="0.2", nodesep="0.4", ranksep="0.45"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11,
+        color="#24425c", fillcolor="#eef5fa"];
+  edge [fontname="Helvetica", fontsize=10, color="#3d5f78"];
+  cb [label="CB tuple / second cubic\nflex sum of nine points = 0", fillcolor="#e2f0d9"];
+  chord [label="Chord residual origin O\nm_O = -(m_u + m_v)", fillcolor="#fff2cc"];
+  shifted [label="All-ones in chord group\nsum(P_i - O) = -9O", fillcolor="#fde9d9"];
+  gate [label="Relation only if 9O = 0\nthen check exact lifted law", fillcolor="#f4cccc"];
+  recovery [label="For target recovery, substitute\nall forced target-dependent points", fillcolor="#d9eaf7"];
+  cb -> shifted;
+  chord -> shifted;
+  shifted -> gate;
+  gate -> recovery;
+}

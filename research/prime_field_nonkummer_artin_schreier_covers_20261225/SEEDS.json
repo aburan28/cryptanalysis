@@ -1,0 +1,112 @@
+{
+  "experiment": "NONKUMMER-ARTIN-SCHREIER-COVERS-20261225",
+  "atlas_leads": [
+    "LEAD-TRF-small-genus-cover-general",
+    "LEAD-TRF-odd-prime-ghs-cover-floor"
+  ],
+  "revisit_when_tested": "a non-Kummer cover family (Hess Artin-Schreier analogue, non-x-line function) is constructed in odd characteristic",
+  "panel1": {
+    "ell3_fp_primes": [7, 13, 19, 31, 37, 43],
+    "ell3_fp_configs": [
+      "l2o_generic_g4",
+      "l2o_2torsion_g3",
+      "l3o_generic_g4",
+      "l3o_tangent_g3",
+      "l3o_flex_3torsion_g1"
+    ],
+    "ell3_ext_fields": [
+      {"p": 5, "n": 2},
+      {"p": 7, "n": 2},
+      {"p": 5, "n": 3},
+      {"p": 7, "n": 3}
+    ],
+    "ell3_ext_configs": [
+      "l2o_2torsion_g3",
+      "l3o_tangent_g3",
+      "l3o_generic_g4"
+    ],
+    "ell5_fp_primes": [11, 31, 41],
+    "ell5_fp_configs": [
+      "l2o_2torsion_g5",
+      "l2o_generic_g7",
+      "l3o_flex_3torsion_g5",
+      "l3o_tangent_g7",
+      "l3o_generic_g9"
+    ],
+    "ell5_ext_field": {"p": 3, "n": 2},
+    "ell5_ext_configs": [
+      "l2o_2torsion_g5",
+      "l2o_generic_g7",
+      "l3o_tangent_g7"
+    ],
+    "expected_total_covers": 60
+  },
+  "panel2": {
+    "p3_single_extensions": [2, 3, 4],
+    "p3_ordinary_curves_per_n": 2,
+    "p3_ordinary_types": [
+      "xline_m2_g4",
+      "nonx_yx_m2_g4",
+      "nonx_y_reduced_m1_g3",
+      "nonx_y_etale_m0_g1"
+    ],
+    "p3_supersingular_controls": 2,
+    "p5_single_extensions": [2, 3],
+    "p5_single_types": [
+      "xline_m2_g7",
+      "nonx_y_m3_g9"
+    ],
+    "p5_extra_curves_n2": 1,
+    "p7_single_extensions": [1, 2],
+    "p7_single_types": [
+      "xline_m2_g10",
+      "nonx_y_m3_g13"
+    ],
+    "weil_galois_closures": [
+      {"p": 3, "n": 2, "m_as": 1, "family": "xline_trace"},
+      {"p": 3, "n": 3, "m_as": 1, "family": "xline_trace"},
+      {"p": 3, "n": 4, "m_as": 1, "family": "xline_trace"},
+      {"p": 5, "n": 2, "m_as": 1, "family": "xline_trace"},
+      {"p": 5, "n": 3, "m_as": 1, "family": "xline_trace"},
+      {"p": 3, "n": 2, "m_as": 2, "family": "xline_galois"},
+      {"p": 3, "n": 2, "m_as": 2, "family": "y_galois_u0"},
+      {"p": 3, "n": 2, "m_as": 2, "family": "y_galois_u1"},
+      {"p": 3, "n": 3, "m_as": 3, "family": "xline_galois"},
+      {"p": 3, "n": 3, "m_as": 3, "family": "y_galois_u0"},
+      {"p": 3, "n": 3, "m_as": 3, "family": "y_galois_u1"},
+      {"p": 5, "n": 2, "m_as": 2, "family": "xline_galois"}
+    ],
+    "expected_total_covers": 48
+  },
+  "panel3": {
+    "pushforward_split_points_per_curve": 32,
+    "pushforward_principal_divs_per_curve": 16,
+    "fp_rungs_bits": [12, 14, 16, 18],
+    "fp_curves_per_rung": 6,
+    "fp_targets_per_curve": 4,
+    "ext_rungs": [
+      {"p": 3, "n": 3},
+      {"p": 3, "n": 4},
+      {"p": 3, "n": 5},
+      {"p": 3, "n": 6},
+      {"p": 3, "n": 7},
+      {"p": 5, "n": 3},
+      {"p": 5, "n": 4},
+      {"p": 5, "n": 5}
+    ],
+    "ext_curves_per_rung": 2,
+    "ext_targets_per_curve": 4,
+    "rho_batch_width": 16,
+    "inv_weight_ops30": 30
+  },
+  "seeds": {
+    "panel1_seed": 2026122531,
+    "panel2_seed": 2026122532,
+    "panel3_fp_curve_seed": 2026122533,
+    "panel3_fp_target_seed": 2026122534,
+    "panel3_ext_curve_seed": 2026122535,
+    "panel3_ext_target_seed": 2026122536,
+    "panel3_rho_seed": 2026122537,
+    "panel3_ic_seed": 2026122538
+  }
+}

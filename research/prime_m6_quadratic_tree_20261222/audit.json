@@ -1,0 +1,319 @@
+{
+  "audits": [
+    {
+      "N": 13,
+      "base_logs": [
+        2168,
+        3611,
+        2086,
+        3339,
+        2065,
+        1504,
+        4037,
+        1999,
+        980,
+        1153,
+        2444,
+        2327,
+        2899
+      ],
+      "cold_fp_8": 137758,
+      "cold_fp_per_trial": 17219.75,
+      "construction_fp": 28445,
+      "depth_built": 4,
+      "observed_hits": 8,
+      "optimistic_free_query_floor_fp": 28458,
+      "peak_rss_bytes": 22855680,
+      "projected_n_rows_fp": 223856.75,
+      "r": 4073,
+      "rho_cold": {
+        "floyd_iterations": 24,
+        "fp_ops": 14370,
+        "inversions": 582,
+        "restarts": 0,
+        "scalar": 3891
+      },
+      "sha256_draws": 85,
+      "sqrt_r": 63.8200595424354,
+      "stage_densities": [
+        {
+          "denominator": 4099,
+          "good_d": 2049,
+          "input_leaves": 1,
+          "level": 1
+        },
+        {
+          "denominator": 4099,
+          "good_d": 1024,
+          "input_leaves": 2,
+          "level": 2
+        },
+        {
+          "denominator": 4099,
+          "good_d": 263,
+          "input_leaves": 4,
+          "level": 3
+        },
+        {
+          "denominator": 4099,
+          "good_d": 17,
+          "input_leaves": 8,
+          "level": 4
+        }
+      ],
+      "support_den": 4071,
+      "support_num": 4071,
+      "target_log": 3891
+    },
+    {
+      "N": 22,
+      "base_logs": [
+        39282,
+        26962,
+        47559,
+        13349,
+        17239,
+        25257,
+        32676,
+        17441,
+        57568,
+        7904,
+        45039,
+        20737,
+        63899,
+        33843,
+        12165,
+        24775,
+        45656,
+        35251,
+        21295,
+        10653,
+        50386,
+        25486
+      ],
+      "cold_fp_8": 3388964,
+      "cold_fp_per_trial": 423620.5,
+      "construction_fp": 2441073,
+      "depth_built": 5,
+      "observed_hits": 8,
+      "optimistic_free_query_floor_fp": 2441095,
+      "peak_rss_bytes": 27148288,
+      "projected_n_rows_fp": 9319651.0,
+      "r": 65831,
+      "rho_cold": {
+        "floyd_iterations": 294,
+        "fp_ops": 62544,
+        "inversions": 1608,
+        "restarts": 0,
+        "scalar": 42791
+      },
+      "sha256_draws": 93,
+      "sqrt_r": 256.5755249434365,
+      "stage_densities": [
+        {
+          "denominator": 65519,
+          "good_d": 32759,
+          "input_leaves": 1,
+          "level": 1
+        },
+        {
+          "denominator": 65519,
+          "good_d": 16379,
+          "input_leaves": 2,
+          "level": 2
+        },
+        {
+          "denominator": 65519,
+          "good_d": 4067,
+          "input_leaves": 4,
+          "level": 3
+        },
+        {
+          "denominator": 65519,
+          "good_d": 251,
+          "input_leaves": 8,
+          "level": 4
+        },
+        {
+          "denominator": 65519,
+          "good_d": 1,
+          "input_leaves": 16,
+          "level": 5
+        }
+      ],
+      "support_den": 65829,
+      "support_num": 65829,
+      "target_log": 42791
+    },
+    {
+      "N": 23,
+      "base_logs": [
+        80110,
+        94174,
+        112608,
+        1033,
+        55509,
+        67094,
+        49457,
+        123837,
+        68086,
+        74076,
+        28406,
+        33889,
+        72677,
+        16882,
+        96029,
+        126143,
+        59404,
+        18950,
+        40277,
+        96764,
+        34038,
+        105359,
+        71077
+      ],
+      "cold_fp_8": 3383400,
+      "cold_fp_per_trial": 422925.0,
+      "construction_fp": 2209238,
+      "depth_built": 5,
+      "observed_hits": 8,
+      "optimistic_free_query_floor_fp": 2209261,
+      "peak_rss_bytes": 27770880,
+      "projected_n_rows_fp": 9727275.0,
+      "r": 131009,
+      "rho_cold": {
+        "floyd_iterations": 466,
+        "fp_ops": 90400,
+        "inversions": 2168,
+        "restarts": 0,
+        "scalar": 83178
+      },
+      "sha256_draws": 89,
+      "sqrt_r": 361.95165423023,
+      "stage_densities": [
+        {
+          "denominator": 131071,
+          "good_d": 65535,
+          "input_leaves": 1,
+          "level": 1
+        },
+        {
+          "denominator": 131071,
+          "good_d": 32767,
+          "input_leaves": 2,
+          "level": 2
+        },
+        {
+          "denominator": 131071,
+          "good_d": 8226,
+          "input_leaves": 4,
+          "level": 3
+        },
+        {
+          "denominator": 131071,
+          "good_d": 516,
+          "input_leaves": 8,
+          "level": 4
+        },
+        {
+          "denominator": 131071,
+          "good_d": 1,
+          "input_leaves": 16,
+          "level": 5
+        }
+      ],
+      "support_den": 131007,
+      "support_num": 131007,
+      "target_log": 83178
+    },
+    {
+      "N": 22,
+      "base_logs": [
+        69853,
+        251467,
+        420570,
+        53090,
+        207765,
+        374276,
+        492875,
+        313516,
+        35528,
+        454326,
+        315022,
+        80659,
+        392058,
+        339533,
+        437749,
+        481516,
+        168423,
+        450644,
+        117760,
+        82698,
+        43087,
+        203556
+      ],
+      "cold_fp_8": 3405709,
+      "cold_fp_per_trial": 425713.625,
+      "construction_fp": 2051152,
+      "depth_built": 5,
+      "observed_hits": 8,
+      "optimistic_free_query_floor_fp": 2051174,
+      "peak_rss_bytes": 27967488,
+      "projected_n_rows_fp": 9366771.26884409,
+      "r": 524497,
+      "rho_cold": {
+        "floyd_iterations": 246,
+        "fp_ops": 73932,
+        "inversions": 1605,
+        "restarts": 0,
+        "scalar": 242876
+      },
+      "sha256_draws": 89,
+      "sqrt_r": 724.2216511538439,
+      "stage_densities": [
+        {
+          "denominator": 524287,
+          "good_d": 262143,
+          "input_leaves": 1,
+          "level": 1
+        },
+        {
+          "denominator": 524287,
+          "good_d": 131071,
+          "input_leaves": 2,
+          "level": 2
+        },
+        {
+          "denominator": 524287,
+          "good_d": 32844,
+          "input_leaves": 4,
+          "level": 3
+        },
+        {
+          "denominator": 524287,
+          "good_d": 2021,
+          "input_leaves": 8,
+          "level": 4
+        },
+        {
+          "denominator": 524287,
+          "good_d": 9,
+          "input_leaves": 16,
+          "level": 5
+        }
+      ],
+      "support_den": 524495,
+      "support_num": 524435,
+      "target_log": 242876
+    }
+  ],
+  "exceptional_group_controls": {
+    "all_equal_triple": true,
+    "fid": 101,
+    "inverse_same_x": true,
+    "p": 101,
+    "projective_infinity": true,
+    "two_torsion": true
+  },
+  "schema": 1
+}

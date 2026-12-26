@@ -1,0 +1,59 @@
+Initial seed for pseudo-random number generator is 1797872349
+
+--------------- INPUT DATA ---------------
+#variables                      17
+#equations                      18
+#invalid equations               0
+field characteristic         65537
+homogeneous input?               0
+signature-based F4              -1
+monomial order                 DRL
+basis hash table resetting     OFF
+linear algebra option            2
+initial hash table size     131072 (2^17)
+max pair selection             ALL
+reduce gb                        1
+#threads                         4
+info level                       2
+generate pbm files               0
+------------------------------------------
+input in echelon form       18 x 208        16.21%       18 new       0 zero
+
+Legend for F4 information
+--------------------------------------------------------
+deg       current degree of pairs (signatures) selected in this round
+sel       number of pairs (signatures) selected in this round
+pairs     total number of pairs (pending signatures) in pair list
+mat       matrix dimensions (# rows x # columns)
+density   density of the matrix
+new data  # new elements for basis in this round
+          # zero reductions during linear algebra
+time(rd)  time of the current F4 round in seconds given
+          for real and cpu time
+--------------------------------------------------------
+
+deg     sel   pairs        mat          density            new data         time(rd) in sec (real|cpu)
+------------------------------------------------------------------------------------------------------
+  4      18     100      94 x 788         5.51%       18 new       0 zero         0.00 | 0.00         
+  5     129     382     444 x 2847        2.13%       92 new       0 zero         0.01 | 0.02         
+  6     761    4501    2667 x 12644       1.01%      291 new       4 zero         0.08 | 0.22         
+
+signature-based F4 hands over to F4 (early round)
+
+  3       1      51      10 x 126        28.57%        1 new       0 zero         0.00 | 0.00         
+  4      19      53     111 x 874         4.39%       19 new       0 zero         0.01 | 0.02         
+  5     105     108     508 x 3015        1.91%       92 new      13 zero         0.01 | 0.02         
+  5      85     852     454 x 2589        0.84%       74 new      11 zero         0.00 | 0.01         
+  4       8    1792      23 x 80          7.01%        5 new       3 zero         0.00 | 0.00         
+  5      87    1909     534 x 2002        0.58%       62 new      25 zero         0.00 | 0.01         
+  5      85    2629    1170 x 5164        0.35%       64 new      21 zero         0.01 | 0.02         
+  5      40    3773     419 x 1849        1.20%       32 new       8 zero         0.00 | 0.01         
+  6    1992    4386   15609 x 45777       0.13%     1081 new     911 zero         0.09 | 0.34         
+  5     269   19122    2310 x 10378       0.57%      145 new     124 zero         0.01 | 0.04         
+  5      17   20272     680 x 5769        1.42%       12 new       5 zero         0.00 | 0.02         
+  6    4071   20228   26597 x 68977       0.17%     1686 new    2392 zero         0.23 | 0.92         
+  6    3002   43091   28774 x 76115       0.32%     1275 new    1727 zero         1.17 | 1.93         
+  6     404   64825   17396 x 53606       0.62%      252 new     152 zero         1.04 | 1.15         
+  6      36   69833    6122 x 19962       2.15%       18 new      18 zero         0.34 | 0.70         
+  7   33925   70221  205697 x 289680      0.21%     6972 new   27022 zero       120.46 | 358.76       
+  7   20140  146829  202129 x 289347      0.47%

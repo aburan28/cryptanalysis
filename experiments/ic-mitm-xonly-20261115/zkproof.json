@@ -1,0 +1,25 @@
+{
+ "artifacts": [
+  {
+   "bytes": 3531,
+   "path": "experiments/ic-mitm-xonly-20261115/PROTOCOL.md",
+   "sha256": "a89d40ea180f658c430375c2e94843aeff19c3cb131ccb50cd4759ebd7b6ff22"
+  },
+  {
+   "bytes": 3088,
+   "path": "experiments/ic-mitm-xonly-20261115/REPORT.md",
+   "sha256": "dd5959629bd6ff984ce3c2cd3d076c5577dc3e4f0ca0f35818e939cb21c163d5"
+  }
+ ],
+ "attestation_id": "5f0e34b86a0d481a59e43f3f779415f40687e01de051f109e6d3f31aee3a1a2e",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "ic-mitm-xonly-20261115",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/ic-mitm-xonly-20261115/spec.yaml",
+  "sha256": "0b78f8e213c46821681541f83851b0ca4445b73b0f28a75730ff2cf76fa7d544"
+ },
+ "zk_proof": false
+}

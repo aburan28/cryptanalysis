@@ -1,0 +1,54 @@
+{
+  "type": "hypothesis",
+  "title": "Gauss/LLL short-vector relation density vs matched decomposition on F_97",
+  "claim": "gauss_lll_sv achieves at least 5% higher independent-relation density per charged op (density_ppm) than native_s3_pure_ic on F_97.",
+  "mechanism": "2D Gauss and 3D LLL reduction on (k_i, x_i, r) triples attempts to produce short-vector scalars landing in the small-x factor base more cheaply than random sampling.",
+  "novelty_status": "unverified",
+  "falsification_criterion": "Refuted if gauss_lll_sv density_ppm gain over native_s3_pure_ic is below 0 ppm (strictly lower density after charging LLL ops).",
+  "arms": {
+    "baseline": {
+      "command": ["python3", "run_arm.py", "native_s3_pure_ic"],
+      "description": "Matched small-x factor-base decomposition (native_s3_pure_ic)",
+      "seeds": [2026122101, 2026122102, 2026122103, 2026122104, 2026122105, 2026122106]
+    },
+    "aa": {
+      "command": ["python3", "run_arm.py", "aa"],
+      "description": "A/A negative control: native_s3_pure_ic on offset seeds",
+      "seeds": [2026122101, 2026122102, 2026122103, 2026122104, 2026122105, 2026122106]
+    },
+    "gauss_lll_sv": {
+      "command": ["python3", "run_arm.py", "gauss_lll_sv"],
+      "description": "2D Gauss + 3D LLL short-vector relation constructor",
+      "seeds": [2026122101, 2026122102, 2026122103, 2026122104, 2026122105, 2026122106]
+    }
+  },
+  "baseline": "baseline",
+  "controls": [
+    {
+      "arm": "aa",
+      "kind": "negative",
+      "metric": "density_ppm",
+      "aggregate": "sum",
+      "relative_to": "baseline",
+      "max_abs_effect_ppm": 350000
+    }
+  ],
+  "predictions": [
+    {
+      "arm": "gauss_lll_sv",
+      "metric": "density_ppm",
+      "aggregate": "sum",
+      "relative_to": "baseline",
+      "direction": "increase",
+      "minimum_effect_ppm": 50000,
+      "kill_below_ppm": 0
+    }
+  ],
+  "confounders": ["factor-base size", "PRNG seed stream", "LLL arithmetic cost charged explicitly"],
+  "claim_ceiling": {
+    "tier": "toy",
+    "forbids": ["any statement about cryptographic-size curves", "any wall-clock claim"]
+  },
+  "budget": {"max_runs": 24, "wall_clock_seconds_per_run": 30},
+  "code": {"run_arm.py": "003d6be90caf939c3471fdd6697294d63051802646f3ee4ce6b1076589a6f434"}
+}

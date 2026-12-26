@@ -1,15 +1,22 @@
 name: S4 cubic associators
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:
       - 'suite/research/s4_associators_20261213/**'
-      - '.github/workflows/s4-associators.yml'
 permissions:
   contents: read
+# A newer push to the same pull request cancels this workflow's run for the
+# older commit. Every other event (push, schedule, dispatch) gets a group of
+# its own and is never cancelled, so a run that records results is never lost.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   blocks:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 10
     defaults:
       run:
@@ -29,7 +36,7 @@ jobs:
       - run: python3 -m pip install numpy
       - run: ./replay.sh
   implications:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7

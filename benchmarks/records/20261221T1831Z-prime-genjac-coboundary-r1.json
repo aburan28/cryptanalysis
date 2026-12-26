@@ -1,0 +1,107 @@
+{
+  "branch": "research/prime-genjac-coboundary-20261221",
+  "closed_utc": "2026-12-21T18:35:19+00:00",
+  "commands": [
+    {
+      "argv": [
+        "env",
+        "RAYON_NUM_THREADS=1",
+        "OMP_NUM_THREADS=1",
+        "research/prime_field_genjac_coboundary_20261221/native/target/release/genjac-coboundary",
+        "--out",
+        "research/prime_field_genjac_coboundary_20261221/results-summary.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T18:31:05+00:00",
+      "wall_s": 0.459
+    }
+  ],
+  "commit": "a8a93acb85ee7243ad1f83f4636bf765d193afa8",
+  "commit_dirty": false,
+  "created_utc": "2026-12-21T18:31:05+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261221T1831Z-prime-genjac-coboundary-r1",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 768,
+      "name": "ordinary_cond_mutual_info_bits",
+      "note": "Conditional mutual information I(K; C(G), C(Q) | G, Q) across 192 ordinary prime-order targets x 4 abelian extension arms (cuspidal_ga, witt_carry_ga, split_nodal_gm, inert_nodal_gm), 0/1536 cocycle defects, 768/768 section tautologies [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 128,
+      "name": "anomalous_ga_fp_muls_mean",
+      "note": "Anomalous r=p=1009 Semaev cuspidal G_a O(log p) solve mean Fermat-counted F_p multiplications vs matched 16-lane batched Pollard rho (128/128 recovered, 0.067044x = 14.92x fewer F_p muls) [pcc:unverified].",
+      "reference": 18062.883,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 1211.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 32,
+      "name": "kemb1_p4194287_amortized_fp_muls",
+      "note": "k_emb=1 (p=4194287, r=2097143 | p-1) split nodal J_m Tate transfer + F_p^* smooth-prime IC (B=107, #FB=28) 32-target amortized F_p muls vs matched 16-lane batched Pollard rho (32/32 recovered, 0.049814x = 20.07x fewer F_p muls) [pcc:unverified].",
+      "reference": 107733.438,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 5366.594
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "kemb1_p4194287_cold_fp_muls",
+      "note": "k_emb=1 (p=4194287, r=2097143 | p-1) cold single-target J_m transfer + F_p^* smooth-prime IC F_p muls vs matched 16-lane batched Pollard rho (0.112778x = 8.87x fewer F_p muls) [pcc:unverified].",
+      "reference": 107733.438,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 12150.0
+    }
+  ],
+  "problem": "prime-field:genjac-coboundary-and-mov",
+  "raw": [
+    {
+      "bytes": 4874,
+      "path": "research/prime_field_genjac_coboundary_20261221/results-summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/a2/a20ce6a4e5053b91353db4cadd8682ce88f7f9eb7e979b860eef9340dec7f80f",
+      "sha256": "a20ce6a4e5053b91353db4cadd8682ce88f7f9eb7e979b860eef9340dec7f80f",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_genjac_coboundary_20261221/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_genjac_coboundary_20261221/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-genjac-coboundary-r1",
+  "status": "measured",
+  "summary": "Exact algebraic and empirical test (GEN-JAC-COBOUNDARY-AND-MOV) of cuspidal G_a (J_{2(O)}, Semaev differential), Z/p^2 Z Witt-carry G_a, split nodal G_m (F_p^*), and inert nodal G_m (T_1(F_p)) extensions on ordinary prime-order E(F_p) (p in {1009,10007,65537}) vs anomalous r=p (p=1009), k_emb=1 (r | p-1, p=10007..4194287) F_p^* index calculus, and k_emb=2 (r | p+1, p=1009..262147) MOV transfers, plus core Lean 4 GenJacCoboundary.lean (0 sorry, [propext, Quot.sound]) and Otto 28-run lab (judged refuted, audit 31 entries intact). Falsifier did not fire: 100% of ordinary prime-order curves satisfy gcd(r,p)=gcd(r,p-1)=gcd(r,p+1)=1, 768/768 Schur-Zassenhaus sections satisfy s(Q)==[k]s(G) with 0.000000 bits I(K; C | G, Q), while anomalous G_a (128/128, 0.0670x rho), k_emb=1 F_p^* IC (160/160, 0.0330x-0.0514x amort / 0.0721x-0.1128x cold rho), and k_emb=2 inert G_m (64/64) recover 100% of planted scalars [pcc:unverified].",
+  "validation": null
+}

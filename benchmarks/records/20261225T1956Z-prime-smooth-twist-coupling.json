@@ -1,0 +1,144 @@
+{
+  "branch": "research/prime-smooth-twist-coupling-20261225",
+  "closed_utc": "2026-12-25T19:59:13+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_smooth_twist_coupling_20261225/native/target/release/prime_smooth_twist",
+        "--seeds",
+        "research/prime_field_smooth_twist_coupling_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-smooth-twist-coupling/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T19:56:25+00:00",
+      "wall_s": 8.959
+    }
+  ],
+  "commit": "3537b616857c98cb87123d7d3fdd83a97bfde8fd",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T19:56:24+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-smooth-twist-coupling"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1956Z-prime-smooth-twist-coupling",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "panel1_smooth_curves",
+      "note": "Prime-order 14..22b curves with 101-smooth cyclic twist E^d(F_p) and gcd(N,#E^d)=1",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 32.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "active_oracle_2a_recovered",
+      "note": "Active x-only twist-fault oracle full secret k recoveries out of 32 (max 0.053 ms)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 32.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "cold_s3_mixed_fp_roots",
+      "note": "F_p-rational roots of S_3(x_Q, x_t, u)=0 across 102,400 mixed pairs (100% QNR discriminant)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "exact_fp2_grid_mi_bits",
+      "note": "Max exact subgroup mutual information in bits across 32,768 product-grid E(F_{p^2}) mixed points",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "msolve_s3_df4_ratio",
+      "note": "msolve 0.11.0 F4 d_F4 ratio smooth-twist vs twist-secure (64 runs, 7.0 vs 7.0, peak_cells 1320 vs 1320)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 64,
+      "name": "pollard_rho_smooth_s",
+      "note": "Smooth-twist W=16 Pollard rho mean S_rho (64/64 verified) vs twist-secure control (64/64 verified, ratio 1.1127x, Welch Z=+1.048)",
+      "reference": 2.1212,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "S",
+      "value": 2.3603
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end Rust zero-dep + msolve 0.11.0 clean-tree probe wall time",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 8.959
+    }
+  ],
+  "problem": "ecdlp:prime-smooth-twist-coupling",
+  "raw": [
+    {
+      "bytes": 49591,
+      "path": "benchmarks/20261225-prime-smooth-twist-coupling/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/28/2805a00e7e3224d4ad7beb9fd89de85aeacad65dc1bceba45421c3b87313395b",
+      "sha256": "2805a00e7e3224d4ad7beb9fd89de85aeacad65dc1bceba45421c3b87313395b",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_smooth_twist_coupling_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_smooth_twist_coupling_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-smooth-twist-coupling",
+  "status": "measured",
+  "summary": "Wave 54A smooth quadratic-twist E^d(F_p) coupling audit (32 101-smooth twist curves 14..22b): 100% shared-x invariance (S_3, L_2, psi_ell) & Frobenius split, 32/32 active oracle (<0.06 ms) vs 0/102,400 cold S_3 roots, 0.000000b exact MI, 1.000x msolve F4 parity (64 runs), 128/128 verified W=16 Pollard rho parity (Z=+1.05) + 76 Lean 4 theorems (0 sorry)",
+  "validation": null
+}

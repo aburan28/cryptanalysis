@@ -1,0 +1,250 @@
+# Experiment Spec: PRIME-GALOIS-DREG-PRESENTATION-INV-20261225
+# Resolving open_blocked atlas lead LEAD-ICE-curve-presentation-invariance (EXP-DREG-b2e82f, H-DREG-59fb8b, IDEA-20260922-fac3e7)
+# Implementation Commit: 8622dfc949e60d016000d5eb6ac6169cca107197
+# Otto Audit Status: accept (score 420, 4 entries, head sha256:40fc0b62b86d71015ec19a55e92fd12fa01d4bd204b0429b7d2572544f59cdd9) [pcc:unverified]
+# Lean 4 Verification: 51 theorems (0 sorry) in research/prime_field_galois_dreg_presentation_inv_20261225/lean/GaloisDregPresentationInv.lean [pcc:unverified]
+# Empirical Verdict: CLOSED_OBSTRUCTED (falsifier_triggered=false, Panel 1 240 runs 0 DEGENERATE_UNIT 0/48 Galois d_solv gap 0/24 Galois/GL rank-profile gap 140/140 Rust/msolve parity 72/72 planted recovery 0/24 Velu wins 12/12 unmatched SAT confound, Panel 2 180 runs 180/180 F_p parity exact (9,10,13) S_3 support universal d_solv=8+|B| 0 wins, runtime 25.566s) [pcc:unverified]
+schema: crypto.experiment/v1
+id: EXP-PRIME-GALOIS-DREG-PRESENTATION-INV-001
+version: 1
+title: "Galois-Matched Zero-Gap Control, Certified Velu Isogeny-Edge F4 Transport, and Special-j / GL(N, F_2) Presentation Invariance Audit (LEAD-ICE-curve-presentation-invariance)"
+status: draft
+owner: antigravity
+created: "2026-12-25"
+tags:
+  - binary-ecdlp
+  - prime-field-ecdlp
+  - semaev-summation-polynomial
+  - galois-conjugation
+  - velu-isogeny
+  - boolean-f4
+  - special-j-invariance
+  - lead-atlas-closure
+links:
+  protocol: research/prime_field_galois_dreg_presentation_inv_20261225/PROTOCOL.md
+  results: research/prime_field_galois_dreg_presentation_inv_20261225/REPORT.md
+  predecessors:
+    - LEAD-ICE-curve-presentation-invariance
+    - EXP-DREG-b2e82f
+    - H-DREG-59fb8b
+    - IDEA-20260922-fac3e7
+    - KR-IC-5a43e5
+    - KR-IC-401ebf
+question:
+  summary: >-
+    Resolving open_blocked ic-engine atlas lead LEAD-ICE-curve-presentation-invariance
+    (strictly extending PR #3397 NON-WEIERSTRASS-SUMMATION-MODELS and PR #3424 Panel D
+    IDEA-434 without duplication): (1) over ordinary binary curves E_{a,b} / F_{2^n}
+    (n in {13, 15, 17}, l in {4, 5}, descended m = 2 and chained m = 3), does the
+    Galois-matched Frobenius pair (E^{(2)}, V^{(2)}, x_R^2) verify an exact 0.00%
+    solving-degree and rank-profile gap with 0 DEGENERATE_UNIT artifacts and 100%
+    planted-witness recovery in both msolve 0.11.0 and zero-dep Rust Boolean F4, and
+    does certified binary Velu ell in {3, 5} isogeny transport yield any solving-degree
+    drop beyond GL(l, F_2) coordinate-change noise and random-enrichment controls;
+    (2) over prime-field curves E(F_p) (p in {307, 1009, 4099}, m = 3, |B| in {4, 6, 8})
+    via msolve 0.11.0 --signature-f4 0 on S_4(x_1, x_2, x_3, x_R) = 0 + M_B(x_i) = 0,
+    do j = 0 (9-monomial S_3), j = 1728 (10-monomial S_3), or certified Velu
+    ell in {3, 5} isogeny neighbors lower F4 solving degree d_solv or peak matrix cells
+    relative to generic j (13-monomial S_3) beyond < 1.15x sparsity noise; and (3) does
+    zero-dependency core Lean 4 prove >= 26 theorems (0 sorry) establishing exact char-2
+    Frobenius S_3 isomorphism, invertible GL(N, F_2) degree and graded-ideal invariance,
+    and exact prime-field S_3 support counts (13 / 9 / 10) with universal degree 4?
+  questions:
+    - id: Q1
+      text: "Across n in {13, 15, 17} and l in {4, 5} (Panel 1A descended m=2 and Panel 1B chained m=3), does galois_zero_gap_ctrl achieve 0.00% d_solv gap, 0 rank-profile gap, 0 DEGENERATE_UNIT artifacts, and 100% planted-witness recovery in both msolve 0.11.0 and zero-dep Rust Boolean F4?"
+    - id: Q2
+      text: "Across certified binary Velu ell in {3, 5} edges on identical planted-SAT and UNSAT ECDLP instances, does velu_isogenous_target lower d_solv or total F4 work (charging Velu transport) beyond source_curve_s3, gl_coord_change_ctrl, and random_enrichment_ctrl?"
+    - id: Q3
+      text: "Across p in {307, 1009, 4099} and |B| in {4, 6, 8} (180 msolve 0.11.0 --signature-f4 0 runs with 100% exhaustive group-law solution-set parity), do j = 0 (9-monomial S_3), j = 1728 (10-monomial S_3), or certified Velu ell in {3, 5} neighbors lower F4 solving degree d_solv or achieve >= 1.25x peak-cell reduction vs generic j?"
+    - id: Q4
+      text: "Does zero-dependency core Lean 4 (leanprover/lean4:v4.34.1) prove >= 26 theorems with 0 sorry and standard axioms only covering char-2 Frobenius S_3 isomorphism, GL(N, F_2) degree/d_reg invariance, and prime-field S_3 support (13/9/10) with universal degree 4?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "0.00% Galois solving-degree gap across 48/48 Panel 1A+1B pairs, 0 full-column rank-profile gap across 24/24 Panel 1A pairs, 0 DEGENERATE_UNIT artifacts across all 240 solves, 100% planted-witness recovery, and 140/140 Rust-vs-msolve parity."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "0 systematic d_solv drops for velu_isogenous_target beyond GL(l, F_2) order-noise and random_enrichment_ctrl across all 6 binary Velu edges, with peak cells within constant-factor noise plus strictly positive Velu transport cost."
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: "Exact S_3 monomial counts (9, 10, 13) and 180/180 exhaustive group-law solution-set parity; invariant F4 solving degree d_solv across j = 0, j = 1728, generic j, and Velu ell in {3, 5} neighbors, with peak-cell ratios within < 1.15x sparsity noise."
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: "lean/GaloisDregPresentationInv.lean compiles cleanly under leanprover/lean4:v4.34.1 with >= 26 kernel-checked theorems, 0 sorry, zero external dependencies, and standard axioms only."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-galois-dreg-presentation-inv-20261225
+  commit: 8622dfc949e60d016000d5eb6ac6169cca107197
+  frozen:
+    - path: research/prime_field_galois_dreg_presentation_inv_20261225/PROTOCOL.md
+      sha256: 555d159d853648140a4542212f80f39d760e7e2b1e9400a28718bfcae1f7859f
+    - path: research/prime_field_galois_dreg_presentation_inv_20261225/PREDICTIONS.md
+      sha256: 9697181b77edf96c1a82deff871027f522e930522c14874427cb6e76dfcff03c
+    - path: research/prime_field_galois_dreg_presentation_inv_20261225/SEEDS.json
+      sha256: b171ee29403228a5e70efd02d3932bd952e0442d52ae94cfd28a665368417513
+    - path: research/prime_field_galois_dreg_presentation_inv_20261225/native/Cargo.toml
+      sha256: 87376577e823c6e28b907668c62d33d78ce86bfa57609b2e868c22149c8b499c
+    - path: research/prime_field_galois_dreg_presentation_inv_20261225/lean/GaloisDregPresentationInv.lean
+      sha256: 452a73a7db82f623033854bec4195e6f89d447bfb013127cba9cfcd932bcbd25
+paths:
+  root: research/prime_field_galois_dreg_presentation_inv_20261225
+  out: research/prime_field_galois_dreg_presentation_inv_20261225/results
+matrix:
+  axes:
+    binary_arm:
+      - source_curve_s3
+      - galois_zero_gap_ctrl
+      - gl_coord_change_ctrl
+      - velu_isogenous_target
+      - random_enrichment_ctrl
+    prime_arm:
+      - j0_a0
+      - j1728_b0
+      - generic_j_source
+      - velu_ell3_neighbor
+      - velu_ell5_neighbor
+    n: [13, 15, 17]
+    l: [4, 5]
+    p: [307, 1009, 4099]
+    fb_size: [4, 6, 8]
+  id_template: "n{{n}}-l{{l}}-{{binary_arm}}-p{{p}}-B{{fb_size}}-{{prime_arm}}"
+steps:
+  - id: rust-tests
+    title: "Run zero-dependency Rust unit tests and clippy verification"
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/prime_field_galois_dreg_presentation_inv_20261225/native/Cargo.toml]
+    timeout_s: 60
+    on_failure: stop
+  - id: lean-proofs
+    title: "Kernel-check core Lean 4 proofs of Frobenius S_3 isomorphism, GL(N, F_2) degree invariance, and prime-field S_3 support/degree invariance"
+    scope: once
+    runs_on: host
+    cwd: research/prime_field_galois_dreg_presentation_inv_20261225/lean
+    argv: [lake, build]
+    timeout_s: 60
+    on_failure: stop
+  - id: measure-galois-dreg-presentation-inv
+    title: "Execute Panel 1A/1B binary Galois/GL/Velu F4 transport audit (Rust Boolean F4 + msolve 0.11.0) and Panel 2 prime-field special-j & Velu F4 invariance audit (msolve 0.11.0 --signature-f4 0)"
+    scope: once
+    runs_on: host
+    needs: [rust-tests, lean-proofs]
+    argv:
+      - cargo
+      - run
+      - --release
+      - --manifest-path
+      - research/prime_field_galois_dreg_presentation_inv_20261225/native/Cargo.toml
+      - --
+      - --out
+      - research/prime_field_galois_dreg_presentation_inv_20261225/results/measurements.json
+    timeout_s: 45
+    outputs:
+      - research/prime_field_galois_dreg_presentation_inv_20261225/results/measurements.json
+    gates:
+      after: [evidence-present]
+    evidence: true
+    on_failure: escalate
+gates:
+  - id: evidence-present
+    kind: checks
+    description: "Structured measurements JSON exists on disk after sweep"
+    checks:
+      - kind: file_exists
+        path: research/prime_field_galois_dreg_presentation_inv_20261225/results/measurements.json
+    on_fail: escalate
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      paid: false
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.0125
+metrics:
+  - id: panel1-galois-dsolv-gap-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of Panel 1A+1B Galois-matched pairs with d_solv(E, V) != d_solv(E^(2), V^(2)) (required 0.0)."
+    source:
+      file: research/prime_field_galois_dreg_presentation_inv_20261225/results/measurements.json
+      path: panel1_galois_dsolv_gap_rate
+    primary: true
+  - id: panel1-degenerate-unit-count
+    kind: derived
+    unit: count
+    description: "Total DEGENERATE_UNIT artifacts across all 240 Panel 1A+1B solves (required 0)."
+    source:
+      file: research/prime_field_galois_dreg_presentation_inv_20261225/results/measurements.json
+      path: panel1_degenerate_unit_count
+    primary: true
+  - id: panel1-velu-strict-dsolv-wins
+    kind: derived
+    unit: count
+    description: "Number of Panel 1A+1B UNSAT instances where velu_isogenous_target strictly beats source, GL control, and random enrichment in d_solv."
+    source:
+      file: research/prime_field_galois_dreg_presentation_inv_20261225/results/measurements.json
+      path: panel1_velu_strict_dsolv_wins
+    primary: true
+  - id: panel2-solution-set-parity-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of Panel 2 prime-field msolve runs matching exhaustive group-law enumeration on B^3 (required 1.0)."
+    source:
+      file: research/prime_field_galois_dreg_presentation_inv_20261225/results/measurements.json
+      path: panel2_solution_set_parity_rate
+    primary: true
+  - id: panel2-special-j-dsolv-wins
+    kind: derived
+    unit: count
+    description: "Number of Panel 2 cells where j=0, j=1728, or Velu ell in {3, 5} strictly lowers mean d_solv below generic_j_source on >= 75% of draws."
+    source:
+      file: research/prime_field_galois_dreg_presentation_inv_20261225/results/measurements.json
+      path: panel2_special_j_dsolv_wins
+    primary: true
+outcome:
+  decision_rules:
+    - id: FALSIFIER-PRESENTATION-DREG-DROP
+      about: [Q2, Q3]
+      when: "velu_isogenous_target strictly lowers d_solv below source, GL, and random controls on >= 75% of UNSAT draws in any Panel 1 cell with >= 20% total work reduction (charging Velu transport), OR any Panel 2 special-j/Velu arm lowers d_solv on >= 75% of draws in any cell or cuts peak_f4_cells by >= 1.25x across all 3 primes at |B|=8"
+      verdict: "falsifier-triggered (genuine isogeny-transport or special-j Groebner/F4 solving-degree advantage detected)"
+    - id: CLOSED-OBSTRUCTED-PROOF-AND-EMPIRICAL
+      about: [Q1, Q2, Q3, Q4]
+      when: "Panel 1 confirms 0.00% Galois gap, 0 DEGENERATE_UNIT artifacts, 100% planted-witness recovery, and 140/140 Rust/msolve parity; Panel 2 confirms exact (9, 10, 13) S_3 support and 180/180 exhaustive solution-set parity; FALSIFIER-PRESENTATION-DREG-DROP is NOT triggered in < 45 s; and Lean 4 proves >= 26 theorems with 0 sorry"
+      verdict: "closed_obstructed (proof + binary/prime F4 transport audit close LEAD-ICE-curve-presentation-invariance: Frobenius Galois conjugation is an exact 0-gap isomorphism, GL(N, F_2) preserves degree and d_reg, binary/prime Velu ell in {3, 5} transport yields no d_solv drop beyond order/random noise, and special-j S_3 sparsity leaves deg=4 and F4 solving degree invariant)"
+  invalidation:
+    - "Any nonzero Galois-matched d_solv or Panel 1A rank-profile gap."
+    - "Any DEGENERATE_UNIT artifact, lost planted witness, or Rust-vs-msolve disagreement."
+    - "Any Panel 2 solution-set parity mismatch or wrong S_3 monomial support count."
+    - "Any failed Velu isogeny certification, sorry, or non-standard Lean axiom."
+  censoring:
+    - "Full Panel 1-2 runtime must remain strictly < 45 s with 0 censored draws."
+reporting:
+  results_file: research/prime_field_galois_dreg_presentation_inv_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_galois_dreg_presentation_inv_20261225/results/measurements.json
+    - research/prime_field_galois_dreg_presentation_inv_20261225/REPORT.md
+    - research/prime_field_galois_dreg_presentation_inv_20261225/REPORT.svg
+    - research/prime_field_galois_dreg_presentation_inv_20261225/REPORT.pdf
+    - research/prime_field_galois_dreg_presentation_inv_20261225/otto_lab/ledger.jsonl
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+  escalate_on: [gate_failed, step_failed, spec_drift, any_error]

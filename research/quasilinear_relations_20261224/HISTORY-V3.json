@@ -1,0 +1,61 @@
+{
+  "schema": "quasilinear-relations-corrected-history/v3",
+  "study": "QUASILINEAR-RELATIONS-20261224",
+  "corrected_protocol": "research/quasilinear_relations_20261224/PROTOCOL-V3.md",
+  "source_review_head": "96fd00c5a3",
+  "correction_source_head": "c82de61a866ba6db3e386e0cddd7fa639ad08a95",
+  "disposition": "invalid_measurement_for_performance_accounting_and_admission",
+  "claim_status": "[pcc:unverified]",
+  "claims_withdrawn": [
+    "all performance and constant-factor claims from v1/v2 rows",
+    "positive-any-cell trace decision",
+    "measured p/B^m splitting-wall interpretation",
+    "pooled cross-prime fixed-p slopes",
+    "uncensored growing-r interpretation without 28-bit completions",
+    "2LP description of the implemented pools"
+  ],
+  "preservation_rule": "No legacy raw row, record or manifest is rewritten. This versioned supersession record marks their measurement status; old accepted-coordinate certificates remain historical evidence only.",
+  "legacy_records": [
+    {"path": "benchmarks/records/20261224T2150Z-quasilinear-smoke.json", "sha256": "78df36fbc9bc0a35307a74e35e5a574dc886906dc2f0043b65d0000ceb2cbfa0"},
+    {"path": "benchmarks/records/20261224T2213Z-quasilinear-v2-smoke.json", "sha256": "899eed85d24591ff406d87bce507adb446340339323b975391881ac3b00ab783"},
+    {"path": "benchmarks/records/20261224T2214Z-quasilinear-v2-16.json", "sha256": "6827f2c7baf3d8a7b71820666535e3551484eed5787964d887536bc0bb6450ec"},
+    {"path": "benchmarks/records/20261224T2214Z-quasilinear-v2-20.json", "sha256": "7ca64cb22fb7f2b610da0749a864f0dff713107d64bc7f8421325e0a6da0170c"},
+    {"path": "benchmarks/records/20261224T2214Z-quasilinear-v2-24.json", "sha256": "9d97560a366ea028c17c91b061f97b99353d3d515416e97185e850a9fe386ad9"},
+    {"path": "benchmarks/records/20261224T2214Z-quasilinear-v2-28.json", "sha256": "d54d919661c7eb0b8d69d4567440975a768a77ecbfa71f033bcb08c22f5038ef"}
+  ],
+  "legacy_manifests": [
+    {"path": "research/quasilinear_relations_20261224/ARTIFACTS.json", "sha256": "ef2f2dad9d143ddf9ae4cea48bcb7a2f607cb76ea796c15a55d4962900ef2177"},
+    {"path": "research/quasilinear_relations_20261224/ARTIFACTS-V1.json", "sha256": "bc9368b7057bed676263d3a78c9df7e653a0866fe80a7f1cb2ddd6bd507a3a56"},
+    {"path": "research/quasilinear_relations_20261224/ARTIFACTS-V2-16.json", "sha256": "cfeb681c79d9f8832d066e5dd52564927f3c231af9975c90ba2401dcf7556ed9"},
+    {"path": "research/quasilinear_relations_20261224/ARTIFACTS-V2-20.json", "sha256": "de32d21ffbc70da0de20f3a4f6b77ab2b0d56cf52558681e1acba3655972efe9"},
+    {"path": "research/quasilinear_relations_20261224/ARTIFACTS-V2-24.json", "sha256": "4efbf4c022c179dfafa9bae64974bb8ac7f17cb1a4bd0e3770a1bb8dadbe8429"},
+    {"path": "research/quasilinear_relations_20261224/ARTIFACTS-V2-28.json", "sha256": "caaad013576af8e8c7c60a03752b9f03c3d9462197c3d865a31f80ec70320c30"}
+  ],
+  "legacy_raw_runs": [
+    "ladder-20261224T215928Z",
+    "ladder16-20261224T215928Z",
+    "ladder20-20261224T215928Z",
+    "ladder24-20261224T215928Z",
+    "ladder28-20261224T215928Z",
+    "smoke-20261224T2150Z",
+    "v2-smoke-20261224T2213Z",
+    "v2-16-20261224T2214Z",
+    "v2-20-20261224T2214Z",
+    "v2-24-20261224T2214Z",
+    "v2-28-20261224T2214Z",
+    "v2-all-20261224T2214Z",
+    "ladder-combined-20261224T215928Z",
+    "final-20261224T2214Z"
+  ],
+  "review_defects": [
+    "stale v1 Semaev rows in combined artifact",
+    "A3 partial sign defect and rejected pool candidates",
+    "unenforced work cap",
+    "uncharged independent replay and relation bookkeeping",
+    "positive-any-cell decision",
+    "pooled fixed-p fits and complete-cell censoring",
+    "missing pool components/cycles and per-cell multipoint controls",
+    "Wiedemann premature abort"
+  ],
+  "legacy_close_blocker": "benchrec close is blocked by unrelated benchmarks/records/20261104T0352Z-descent-walks-k0n53.json integrity exclusion; legacy record bytes therefore remain open on disk but are invalid under this supersession manifest."
+}

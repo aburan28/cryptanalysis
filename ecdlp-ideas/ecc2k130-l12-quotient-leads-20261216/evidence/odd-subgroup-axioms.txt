@@ -1,0 +1,1 @@
+'Zhang.BinaryNet.odd_annihilator_exponent_two' depends on axioms: [propext]

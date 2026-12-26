@@ -1,0 +1,181 @@
+schema: crypto.experiment/v1
+id: EXP-PCSR-001
+version: 1
+title: Multivariate Howgrave-Graham / Coppersmith LLL small-root solving of prime-field Semaev polynomials
+status: draft
+owner: antigravity-wave53c
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - coppersmith
+  - howgrave-graham
+  - lll
+  - semaev
+  - lean4
+links:
+  protocol: research/prime_field_coppersmith_semaev_roots_20261225/PROTOCOL.md
+  results: research/prime_field_coppersmith_semaev_roots_20261225/REPORT.md
+question:
+  summary: >-
+    Benchmark live bivariate Howgrave-Graham / Coppersmith LLL small-root solving on
+    S_3^sym(e_1, e_2, x_Q) == 0 (mod p) and S_3^raw(x_1, x_2, x_Q) == 0 (mod p) over
+    28..40b prime-order E(F_p), audit higher-arity S_{m+1}^sym bounds and E2E 14..20b
+    collection against W=16 Pollard rho, and prove the exact obstruction in Lean 4 [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does live exact-BigInt Coppersmith LLL + resultant/Cantor-Zassenhaus on S_3^sym
+        and S_3^raw achieve 100% positive-control recovery at delta=0.08 and collapse
+        at the exact finite-t Jochemsz-May bounds (4t-1)/(24t+12) and (4t-2)/(24t+12)
+        below 1/6, far short of delta_uniq=1/3 and delta_subrho=1/2 [pcc:unverified]?
+    - id: Q2
+      text: >-
+        How do exact Newton-polytope Coppersmith ceilings delta_HG(S_{m+1}^sym) =
+        2/(m(m+1)2^(m-1)) for m=2..5 (plus live S_4^sym LLL) and verified E2E 14..20b
+        p^(1-delta) collection compare against matched W=16 Pollard rho [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Can the exact S_3^sym = S_3^raw identity, finite-t Howgrave-Graham shift-lattice
+        bounds, general-m uniqueness and Coppersmith obstructions, and universal alpha_IC(m) >= 5/6 > 1/2
+        impossibility be formalized in zero-dep Lean 4 v4.34.1 with 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        S_3^sym Coppersmith LLL achieves 100% recovery at delta=0.08 for t in {2,3,4}
+        across 12 curves (28..40b), transitions at (4t-1)/(24t+12), and yields 0%
+        recovery for all delta >= 0.165 [pcc:unverified].
+      confidence: 0.96
+    - id: P2
+      about: [Q1]
+      text: >-
+        S_3^raw Coppersmith LLL collapses strictly earlier than S_3^sym at matched t
+        despite 1.67x..1.75x larger lattice dimension, with 0% recovery for delta >= 0.145 [pcc:unverified].
+      confidence: 0.96
+    - id: P3
+      about: [Q2]
+      text: >-
+        Higher-arity delta_HG(S_{m+1}^sym) collapses from 1/6 (m=2) to 1/24 (m=3), 1/80 (m=4),
+        1/240 (m=5); live S_4^sym recovers 35/35 monomials with monic e_3^4 and 0/16 LLL
+        recoveries at delta in {0.04, 0.08, 0.15, 0.25} [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q2]
+      text: >-
+        Matched W=16 Pollard rho verifies 56/56 solves (14..20b) with OLS exponent in
+        [0.44, 0.56], while verified S_3^sym IC (even with a 1-op idealized oracle)
+        scales as p^(1-delta) with OLS exponents >= 0.60 across delta in {0.25, 0.30, 1/3} [pcc:unverified].
+      confidence: 0.97
+    - id: P5
+      about: [Q3]
+      text: >-
+        Zero-dep Lean 4 v4.34.1 formalization builds in < 5 s with >= 35 theorems,
+        0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-coppersmith-semaev-roots-20261225
+paths:
+  root: research/prime_field_coppersmith_semaev_roots_20261225
+  out: research/prime_field_coppersmith_semaev_roots_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_coppersmith_semaev_roots_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_coppersmith_semaev_roots_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1 and 2 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_coppersmith_semaev_roots_20261225/native/target/release/prime_coppersmith_semaev
+      - --seeds
+      - research/prime_field_coppersmith_semaev_roots_20261225/SEEDS.json
+      - --out
+      - research/prime_field_coppersmith_semaev_roots_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_coppersmith_semaev_roots_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        S_3^sym achieves 100% recovery at delta=0.08 across t in {2,3,4}, collapses
+        at (4t-1)/(24t+12), and yields 0% for all delta >= 0.165 while dominating S_3^raw [pcc:unverified].
+      verdict: >-
+        Negative bivariate Coppersmith result: S_3^sym LLL is tightly capped at
+        delta_HG = 1/6, 3x below delta_subrho = 1/2 [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Higher-arity delta_HG(S_{m+1}^sym) = 2/(m(m+1)2^(m-1)) holds, S_4^sym live check
+        passes, and verified E2E S_3^sym IC exhibits OLS exponent >= 0.60 vs Pollard rho ~0.50 [pcc:unverified].
+      verdict: >-
+        Negative E2E & higher-arity result: Coppersmith-oracle Semaev IC cannot beat
+        Pollard rho at any arity m >= 2 (best exponent >= 5/6 > 1/2) [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly with >= 35 theorems, 0 sorry, standard axioms only [pcc:unverified].
+      verdict: >-
+        Formal algebraic and lattice-bound obstruction certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - S_3^sym positive control at delta=0.08 fails < 100% exact recovery.
+    - Any recovered root fails exact integer zero or curve addition verification.
+    - S_4^sym interpolation residual is nonzero or e_3^4 is non-monic.
+    - Any E2E Pollard rho or S_3^sym IC solve fails [x_rec]P == Q verification.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_coppersmith_semaev_roots_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_coppersmith_semaev_roots_20261225/REPORT.md
+    - research/prime_field_coppersmith_semaev_roots_20261225/REPORT.svg
+    - research/prime_field_coppersmith_semaev_roots_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-coppersmith-semaev-roots
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

@@ -1,0 +1,112 @@
+{
+  "type": "hypothesis",
+  "question_id": "sha256:e15646b3af3d2436dcc42c878d05799d3e89b71fa7088fba7e50c38968891fd6",
+  "title": "Multi-level Fourier magnitude pruning reduces K_eps scaling exponent gamma below 2.2 on Zhang's Section 8.2 congruence windows",
+  "claim": "Sorting and truncating the 2g-level joint periodic indicator Fourier coefficients c(f_1, ..., f_{2g}) at relative l_1 error eps = 2^-20 across A in {2, 3, 4, 5} and g in {1, 2} decreases the fixed-effect scaling exponent gamma_fe (measured in milli-units gamma_fe_milli) by at least 44% relative to the flat-spectrum baseline (reaching gamma_fe <= 2.22).",
+  "mechanism": "Testing whether hyperbolic-cross or l_2-ball decay in the 2g-dimensional discrete Fourier transform over (Z / P_0(B) Z)^{2g} prunes Proposition 8.1's Cartesian product N_f = P_0(B)^{2g} = Theta(Y^4) down to O(Y^2) or O(Y) on Zhang's Section 8.2 damped-congruence and integer-resolving Gaussian-smoothed windows.",
+  "novelty_status": "speculative",
+  "prior_art": "Zhang (2026-12-16) Proposition 8.1 bounds frequency tuples by the full Cartesian product N_f <= D* Y^4; PR #2969 (ZS-1a) fixed per-level period at Theta(B^2), and PR #2973 (ZS-2) refuted smooth-cutoffs, leaving tuple-pruning as a required lever for every remaining three-axis route strictly below c = sqrt(6).",
+  "arms": {
+    "flat_control": {
+      "command": ["python3", "run_arm.py", "flat_control"],
+      "description": "Baseline equal-mass flat spectrum |c(f)| = 1 / N_f across (B, g) requiring ceil((1 - eps) N_f) tuples (gamma_fe ~ 3.98)",
+      "seeds": [101, 102, 103, 104]
+    },
+    "flat_aa": {
+      "command": ["python3", "run_arm.py", "flat_aa"],
+      "description": "Negative A/A control: identical flat-spectrum baseline on disjoint seeds",
+      "seeds": [201, 202, 203, 204]
+    },
+    "single_spike": {
+      "command": ["python3", "run_arm.py", "single_spike"],
+      "description": "Positive delta calibration control: constant indicator c(0)=1, K_eps=1 (gamma_fe = 0.0)",
+      "seeds": [101, 102, 103, 104]
+    },
+    "mesoscopic_sigma_b": {
+      "command": ["python3", "run_arm.py", "mesoscopic_sigma_b"],
+      "description": "Positive bandwidth-pruning diagnostic control: non-admissible coarse Gaussian smoothing sigma = B giving O(Y^2) tuples (gamma_fe ~ 2.0)",
+      "seeds": [101, 102, 103, 104]
+    },
+    "damped_congruence": {
+      "command": ["python3", "run_arm.py", "damped_congruence"],
+      "description": "Candidate 1: Zhang Section 8.2 damped-congruence periodic window (P_f = 24) with exact Lemma 6.1 cleared weights mod seeded auxiliary primes",
+      "seeds": [101, 102, 103, 104]
+    },
+    "gaussian_unit_sigma": {
+      "command": ["python3", "run_arm.py", "gaussian_unit_sigma"],
+      "description": "Candidate 2: Integer-resolving periodized Gaussian-smoothed periodic table (sigma = 0.5) preserving distinct integer-norm separation",
+      "seeds": [101, 102, 103, 104]
+    }
+  },
+  "baseline": "flat_control",
+  "predictions": [
+    {
+      "metric": "gamma_fe_milli",
+      "arm": "damped_congruence",
+      "relative_to": "flat_control",
+      "direction": "decrease",
+      "minimum_effect_ppm": 440000,
+      "kill_below_ppm": 200000,
+      "aggregate": "median"
+    },
+    {
+      "metric": "gamma_fe_milli",
+      "arm": "gaussian_unit_sigma",
+      "relative_to": "flat_control",
+      "direction": "decrease",
+      "minimum_effect_ppm": 440000,
+      "kill_below_ppm": 200000,
+      "aggregate": "median"
+    }
+  ],
+  "controls": [
+    {
+      "kind": "negative",
+      "metric": "gamma_fe_milli",
+      "arm": "flat_aa",
+      "relative_to": "flat_control",
+      "max_abs_effect_ppm": 5000,
+      "aggregate": "median"
+    },
+    {
+      "kind": "positive",
+      "metric": "gamma_fe_milli",
+      "arm": "single_spike",
+      "relative_to": "flat_control",
+      "direction": "decrease",
+      "minimum_effect_ppm": 950000,
+      "aggregate": "median"
+    },
+    {
+      "kind": "positive",
+      "metric": "gamma_fe_milli",
+      "arm": "mesoscopic_sigma_b",
+      "relative_to": "flat_control",
+      "direction": "decrease",
+      "minimum_effect_ppm": 400000,
+      "aggregate": "median"
+    }
+  ],
+  "confounders": [
+    "N_f(B, g) = P_0(B)^(2g) carries a g-dependent prefactor (32/3)^(2g); naive pooled OLS without per-g fixed-effect demeaning would inflate gamma above 4.0 even on a flat spectrum.",
+    "At eps = 2^-30, subtracting kept mass from total mass in f64 loses 30 bits of mantissa; direct tail-first Kahan summation of dropped mass avoids cancellation.",
+    "Coarse Gaussian smoothing sigma = B lowers gamma to ~2.0 only by blurring O(B) adjacent integer norms together and violating Lemma 6.1's simultaneous residue identity."
+  ],
+  "falsification_criterion": "Refuted if damped_congruence and gaussian_unit_sigma decrease gamma_fe_milli by less than 20% (staying at gamma_fe >= 3.2) relative to flat_control while flat_aa, single_spike, and mesoscopic_sigma_b controls all pass.",
+  "interpretation_limits": "Toy parameter grid A in {2, 3, 4, 5}, g in {1, 2}, h = 1 coordinate per level on the published preprint's Section 8.2 finite-Fourier construction; evaluates no elliptic curve or ECDLP instance.",
+  "claim_ceiling": {
+    "tier": "toy",
+    "forbids": [
+      "any claim on cryptographic-size curves",
+      "any ECDLP speedup or security claim",
+      "any unverified PCC claim"
+    ]
+  },
+  "budget": {
+    "wall_clock_seconds_per_run": 60,
+    "max_runs": 24
+  },
+  "code": {
+    "run_arm.py": "082247c61f2c9ecbf98cfb39b091cb585c4118ede1a400bce2e8fcda21b90158"
+  }
+}

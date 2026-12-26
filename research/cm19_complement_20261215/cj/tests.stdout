@@ -1,0 +1,21 @@
+
+running 1 test
+test kernels::cm19_shared_cost ... {"covered":4,"depth":0,"states":1,"visited":1}
+{"covered":20,"depth":1,"states":4,"visited":5}
+{"covered":52,"depth":2,"states":20,"visited":25}
+{"covered":132,"depth":3,"states":114,"visited":139}
+{"covered":308,"depth":4,"states":801,"visited":940}
+{"covered":1028,"depth":5,"states":6780,"visited":7720}
+{"covered":1320,"depth":6,"states":67044,"visited":74764}
+{"win_tie_loss":[[4,0,0],[16,0,0],[32,0,0],[80,0,0],[176,0,0],[720,0,0],[292,0,0]]}
+{"direct_shared":[[381000,799657,6853],[378120,793297,6833]],"matrix":[1,0,4,1],"setup":[612388,677882,23890]}
+{"direct_shared":[[381110,799767,6853],[378340,793517,6833]],"matrix":[1,0,7,1],"setup":[612388,677882,23890]}
+{"direct_shared":[[437300,921227,7603],[401620,843497,7123]],"matrix":[4,6,4,9],"setup":[612388,677882,23890]}
+{"direct_shared":[[437300,921227,7603],[401400,843277,7123]],"matrix":[4,5,7,9],"setup":[612388,677882,23890]}
+{"direct_shared":[[437300,921227,7603],[402740,846117,7143]],"matrix":[9,6,4,4],"setup":[612388,677882,23890]}
+{"direct_shared":[[437300,921227,7603],[402960,846337,7143]],"matrix":[9,5,7,4],"setup":[612388,677882,23890]}
+{"direct_shared":[[445550,938827,7713],[391920,822397,6993]],"matrix":[8,6,7,4],"setup":[612388,677882,23890]}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 80 filtered out; finished in 2.87s
+

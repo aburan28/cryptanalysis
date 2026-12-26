@@ -1,0 +1,8 @@
+retained command evidence: /tmp/cm19-core-evidence-36/command-kwk4hifj
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+  File "tools/lean/current-corpus-gate.py", line 1095, in check_core_lean_projects
+    require(not CORE_FORBIDDEN.search(source), f"forbidden proof escape in {path}")
+  File "tools/lean/current-corpus-gate.py", line 160, in require
+    raise ValueError(message)
+ValueError: forbidden proof escape in research/cm19_complement_20261215/formal/CM19/Boundary.lean

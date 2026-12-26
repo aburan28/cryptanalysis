@@ -1,0 +1,135 @@
+{
+  "branch": "research/bin-halving-rho-step-20261225",
+  "closed_utc": "2026-12-25T16:25:31+00:00",
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "run",
+        "--release",
+        "--manifest-path",
+        "research/bin_halving_rho_step_20261225/native/Cargo.toml",
+        "--",
+        "--out",
+        "research/bin_halving_rho_step_20261225/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T16:21:41+00:00",
+      "wall_s": 42.016
+    }
+  ],
+  "commit": "243ed4be8c2851dde5bfc1afb88e2f1f2da801eb",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T16:21:40+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/bin_halving_rho_step_20261225"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1621Z-bin-halving-rho-step-20261225",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 10000,
+      "name": "panel1_halving_verify_rate",
+      "note": "10,000/10,000 exact [2](half(P))==P and 10,000/10,000 lazy-state mixed-walk checks on sect113r1; AA max dev 0.319%",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "panel1_best_mixed_ns_ratio_w64",
+      "note": "Lowest mixed Zhang-Wang ns/step ratio at W=64 on sect113r1 (zw_mixed_p75: 387.48 ns vs 614.33 ns affine; pure halving 128.37 ns = 1.14M)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.630735
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 4096,
+      "name": "panel2_exact_solves",
+      "note": "4,096/4,096 DP-replayed verified [x]P==Q solves across n in {23,29,37,43} x p_H in {0.0,0.25,0.50,0.75} in 37.436s",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 4096.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 256,
+      "name": "panel2_degenerate_ctrl_collisions",
+      "note": "Exact 0 rho-merge/parallel/self collisions across 256 pure-halving (p_H=1.00) walks (7,864,320 steps) and 256/256 exact endpoints",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 4,
+      "name": "panel2_min_ols_exponent",
+      "note": "Minimum OLS log-log scaling exponent across p_H in {0.0..0.75} on n in {23,29,37,43} (range 0.5026-0.5174; 0 change to Omega(sqrt(r)))",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.502614
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 256,
+      "name": "best_net_ns_per_useful_step_w64",
+      "note": "Best combined net ns/useful_step at W=64 (zw_mixed_p75: 0.6307x ns * 1.5177x n43 steps = 0.9573x, MARGINAL_INCONCLUSIVE vs <0.95 gate; W=16 best 1.0103x; W=1 best 0.7263x)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.957269
+    }
+  ],
+  "problem": "binary-field-ecdlp",
+  "raw": [
+    {
+      "bytes": 16561,
+      "path": "research/bin_halving_rho_step_20261225/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/a9/a9e97c6f8984aef17858f343533bae4f896793c027ab9cc866681c0a32d18049",
+      "sha256": "a9e97c6f8984aef17858f343533bae4f896793c027ab9cc866681c0a32d18049",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/bin_halving_rho_step_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/bin_halving_rho_step_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "bin-halving-rho-step-20261225",
+  "status": "measured",
+  "summary": "BIN-HALVING-RHO-STEP-20261225: Panel 1 sect113r1 10000/10000 halving & mixed verified (AA<=0.32%, pure_halv=128.37ns=1.14M, W=64 p75=0.6307x ns/step); Panel 2 4096/4096 DP-replayed [x]P==Q solves (n=23..43, 0 pure-halving collisions over 7.86M steps, OLS=[0.5026,0.5174], n43 step inflation 1.035x/1.118x/1.518x); net ns/useful_step W1=0.7263x (still 1.95x slower than W64 affine), W16=1.0103x, W64=0.9573x (MARGINAL_INCONCLUSIVE, misses <0.95 gate, 0 exponent change); 41 zero-sorry Lean 4 theorems; Otto audit --reverify exit 0; 37.436s [pcc:unverified]",
+  "validation": null
+}

@@ -1,0 +1,147 @@
+{
+  "branch": "research/bin-quadratised-chain-closure-20261225",
+  "closed_utc": "2026-12-25T15:52:38+00:00",
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "run",
+        "--release",
+        "--manifest-path",
+        "research/bin_quadratised_chain_closure_20261225/native/Cargo.toml",
+        "--",
+        "--out",
+        "research/bin_quadratised_chain_closure_20261225/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T15:48:35+00:00",
+      "wall_s": 20.394
+    }
+  ],
+  "commit": "de703b0133ff536e0e4583ae1152ff6276116415",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T15:48:34+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/bin_quadratised_chain_closure_20261225"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1548Z-bin-quadratised-chain-closure-20261225",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 12,
+      "name": "panel1_exhaustive_triples",
+      "note": "Exhaustive S_3 root triples across 12 binary curves (n in {7,9,11}): 0 mixed, 0 trace mismatches, 46019/46019 lifts",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 8928204.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 32,
+      "name": "panel2_min_mu_over_w_terms_ratio",
+      "note": "Minimum term-count ratio arm3(mu=e2)/arm2(w=xa*xb) across 32 cells (range 1.291x-1.537x; 32/32 identical monomial support)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.291013
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 36,
+      "name": "panel3_arm3_strict_dclose_wins",
+      "note": "Strict Rust MutantXL D_close wins for arm3(mu=e2) vs arm2(w=xa*xb): 0/36 wins, 36/36 ties at D_close=3; arm3/arm2 ops_xor 3.01x-11.15x at m=3",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 36,
+      "name": "panel3_arm4_strict_dclose_wins",
+      "note": "Strict Rust MutantXL D_close wins for arm4(+trace) vs arm1(cubic S_3): 0/36 wins, 36/36 ties at D_close=4",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 19,
+      "name": "panel4_witness_agreement_rate",
+      "note": "Exact 4-arm outer witness set equality and curve-lift verification on 19/19 planted SAT draws (76/76 msolve solves, 0 false refutations)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 11,
+      "name": "panel4_min_cells_arm3_over_arm2",
+      "note": "Minimum msolve 0.11.0 peak F4 matrix-cell ratio arm3(mu=e2)/arm2(w=xa*xb) across 11 cells (range 1.40x-3.87x; 0/51 F4-deg wins)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.396
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 11,
+      "name": "panel4_min_cells_arm2_over_arm1",
+      "note": "Minimum msolve 0.11.0 peak F4 matrix-cell ratio arm2(w=xa*xb)/arm1(cubic S_3) across 11 cells (range 2.31x-41.90x; cubic dominates 11/11)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.3079
+    }
+  ],
+  "problem": "binary-ecdlp",
+  "raw": [
+    {
+      "bytes": 26096,
+      "path": "research/bin_quadratised_chain_closure_20261225/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/7d/7d54fa2f37b0d0d057076f7f174c16406339a2c98ab7bcf9170441324b220e62",
+      "sha256": "7d54fa2f37b0d0d057076f7f174c16406339a2c98ab7bcf9170441324b220e62",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/bin_quadratised_chain_closure_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/bin_quadratised_chain_closure_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "bin-quadratised-chain-closure-20261225",
+  "status": "measured",
+  "summary": "BIN-QUADRATISED-CHAIN-CLOSURE-20261225 (LEAD-ICE-quadratised-chain-representation CLOSED_OBSTRUCTED): P1 8928204 triples (0 mixed, 0 trace mismatch); P2 32/32 identical monomial support with +29.1-53.7% term inflation; P3 192/192 Rust/msolve parity (0/36 arm3 & 0/36 arm4 D_close wins, arm3/arm2 ops_xor 3.01x-11.15x at m=3); P4 280 msolve Boolean F4 runs (19/19 SAT 4-arm witness equality, 0/51 arm3 F4-deg wins, arm3/arm2 peak cells 1.40x-3.87x, arm2/arm1 2.31x-41.90x); runtime 20.302s; Otto audit --reverify exit 0 (score 472); Lean 4 50 theorems 0 sorry [pcc:unverified]",
+  "validation": null
+}

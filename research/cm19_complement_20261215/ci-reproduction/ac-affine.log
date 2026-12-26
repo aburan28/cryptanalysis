@@ -1,0 +1,11 @@
+running receipt-bound checker: research/xedni_lift_optimizer_20261101/lean/check.py
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+  File "tools/lean/current-corpus-gate.py", line 1274, in check_receipt_bound_source
+    context, context_hashes = receipt_source_context(path, record)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/lean/current-corpus-gate.py", line 1211, in receipt_source_context
+    require(hashlib.sha256(raw_receipt).hexdigest() == record["receipt_sha256"],
+  File "tools/lean/current-corpus-gate.py", line 160, in require
+    raise ValueError(message)
+ValueError: frozen receipt changed

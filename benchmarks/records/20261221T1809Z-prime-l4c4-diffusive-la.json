@@ -1,0 +1,154 @@
+{
+  "branch": "research/prime-l4c4-diffusive-la-20261221",
+  "closed_utc": "2026-12-21T18:17:49+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_l4c4_diffusive_la_20261221/native/target/release/prime_field_l4c4_diffusive_la",
+        "--seeds",
+        "research/prime_field_l4c4_diffusive_la_20261221/SEEDS.json",
+        "--out",
+        "research/prime_field_l4c4_diffusive_la_20261221/results-summary.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T18:09:34+00:00",
+      "wall_s": 71.486
+    }
+  ],
+  "commit": "26f4d91cef1279f75fccc9f4ffb28853891d098f",
+  "commit_dirty": false,
+  "created_utc": "2026-12-21T18:09:34+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261221T1809Z-prime-l4c4-diffusive-la",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 200,
+      "name": "l4_bellman_vs_fixed_nominal_query_ratio_n22_b1024_m3",
+      "note": "Bellman zero-excess stopping queries / fixed 1.10x nominal queries at n=22, B=1024, m=3",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.908984
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 200,
+      "name": "l4_er_hypergraph_rel_err_pct_n22_b1024_m3",
+      "note": "Relative rank deviation at t=B between EC Semaev S_3 rows and Erdos-Renyi 3-sparse hypergraph",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "percent",
+      "value": 0.2171
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 200,
+      "name": "l4_fp1d_rel_err_pct_n22_b1024_m3",
+      "note": "Relative rank deviation at t=B of 1D rank-only Fokker-Planck closure dr/dc=1-r^3 (>10% falsifier)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "percent",
+      "value": 12.3358
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "c4_ap_vs_er_ge_muls_ratio_n23_b512_m3",
+      "note": "Markowitz GE F_r muls ratio correlated_ap / erdos_renyi_null at n=23, B=512, m=3",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.964772
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "c4_ap_vs_er_krylov_deg_ratio_n23_b512_m3",
+      "note": "Sparse Wiedemann Krylov minpoly degree ratio correlated_ap / erdos_renyi_null at n=23, B=512, m=3",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.000122
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 16,
+      "name": "c4_planted_banded_ge_speedup_n23_b512_m3",
+      "note": "Planted banded (bw<=7) Markowitz GE speedup erdos_renyi_null / planted_banded at n=23, B=512, m=3",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 39.6058
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 640,
+      "name": "c4_blind_dlp_verified_solves",
+      "note": "Exact blind coordinate-only [x]G=Q DLP recoveries across Markowitz GE and Sparse Wiedemann (640/640)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 640.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "suite_wall_s",
+      "note": "Full L4 (8x400 trajectories) + C4 (640 full-rank matrices) execution wall time",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 71.4754
+    }
+  ],
+  "problem": "prime_l4c4_diffusive_la",
+  "raw": [
+    {
+      "bytes": 31904,
+      "path": "research/prime_field_l4c4_diffusive_la_20261221/results-summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/5d/5d77afd49dd85c14481a1442ffda6082a841d752a14047c32a380955a92a67b8",
+      "sha256": "5d77afd49dd85c14481a1442ffda6082a841d752a14047c32a380955a92a67b8",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_l4c4_diffusive_la_20261221/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_l4c4_diffusive_la_20261221/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-l4c4-diffusive-la",
+  "status": "measured",
+  "summary": "L4-C4 unified prime-field IC measurement: L4 Bellman zero-excess stopping is a <10% nominal constant-factor scheduler (0.9073x-0.9103x, slopes 1.0243/1.1798 >= 1.0), Semaev rank matches Erdos-Renyi hypergraphs (<=0.39% at t=B) while 1D Fokker-Planck errs 12.34%-12.93% at m=3, and C4 correlated-AP walks match Erdos-Renyi null within [0.80, 1.25]x across all 8 cells (640/640 blind DLPs verified; planted_banded up to 39.61x GE and 69.34x Krylov speedup).",
+  "validation": null
+}

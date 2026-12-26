@@ -1,0 +1,95 @@
+{
+  "type": "hypothesis",
+  "question_id": "sha256:f395456f9cee49bc4b58d567c0330bd357e3e120671e0658d9fe2cf4f8b84c74",
+  "title": "C4 correlated arithmetic-progression target walk vs IID uniform and Erdos-Renyi null on Markowitz GE and Sparse Wiedemann",
+  "claim": "Correlated arithmetic-progression target generation R_j = R_0 + [j]T reduces Markowitz GE F_r multiplications or Sparse Wiedemann Krylov minimal-polynomial degree by >= 20% (>= 200000 ppm) relative to Erdos-Renyi m-sparse null matrices at (n=21, B=256, m=3).",
+  "mechanism": "Testing whether sequential group-walk correlations survive Semaev S_3 point decomposition to create low-fill-in or low-degree Krylov subspaces in the mod-r relation matrix.",
+  "novelty_status": "unverified",
+  "arms": {
+    "erdos_renyi_null": {
+      "command": ["python3", "run_arm.py", "c4", "erdos_renyi_null"],
+      "seeds": [1, 2, 3, 4, 5],
+      "description": "Matched row-weight uniform random 3-sparse full-rank matrix over F_r"
+    },
+    "correlated_ap": {
+      "command": ["python3", "run_arm.py", "c4", "correlated_ap"],
+      "seeds": [1, 2, 3, 4, 5],
+      "description": "Arithmetic-progression target walk R_j = R_0 + [j]T"
+    },
+    "iid_uniform": {
+      "command": ["python3", "run_arm.py", "c4", "iid_uniform"],
+      "seeds": [1, 2, 3, 4, 5],
+      "description": "Independent uniform random targets R_j = [a_j]G + [b_j]Q"
+    },
+    "iid_uniform_aa": {
+      "command": ["python3", "run_arm.py", "c4", "iid_uniform_aa"],
+      "seeds": [1, 2, 3, 4, 5],
+      "description": "Disjoint-seed A/A negative control on iid_uniform"
+    },
+    "planted_banded": {
+      "command": ["python3", "run_arm.py", "c4", "planted_banded"],
+      "seeds": [1, 2, 3, 4, 5],
+      "description": "Periodic 8x8 block-banded positive control (bandwidth <= 7)"
+    }
+  },
+  "baseline": "erdos_renyi_null",
+  "predictions": [
+    {
+      "metric": "ge_fr_muls",
+      "arm": "correlated_ap",
+      "relative_to": "erdos_renyi_null",
+      "direction": "decrease",
+      "minimum_effect_ppm": 200000,
+      "kill_below_ppm": 100000
+    },
+    {
+      "metric": "krylov_deg",
+      "arm": "correlated_ap",
+      "relative_to": "erdos_renyi_null",
+      "direction": "decrease",
+      "minimum_effect_ppm": 200000,
+      "kill_below_ppm": 100000
+    }
+  ],
+  "controls": [
+    {
+      "kind": "negative",
+      "metric": "krylov_deg",
+      "arm": "iid_uniform_aa",
+      "relative_to": "iid_uniform",
+      "max_abs_effect_ppm": 50000
+    },
+    {
+      "kind": "positive",
+      "metric": "ge_fr_muls",
+      "arm": "planted_banded",
+      "relative_to": "erdos_renyi_null",
+      "direction": "decrease",
+      "minimum_effect_ppm": 800000
+    },
+    {
+      "kind": "positive",
+      "metric": "krylov_deg",
+      "arm": "planted_banded",
+      "relative_to": "erdos_renyi_null",
+      "direction": "decrease",
+      "minimum_effect_ppm": 800000
+    }
+  ],
+  "confounders": [
+    "Discrete-logarithm scrambling i -> log_G(P_i) randomizing column adjacency",
+    "Coordinate-hashed cyclic shift offset in Semaev S_3 pair index lookup"
+  ],
+  "falsification_criterion": "Refuted if correlated_ap fails to achieve >= 10% (100000 ppm) reduction in Markowitz GE F_r muls or Wiedemann Krylov degree while planted_banded achieves >= 80% (>= 5x) reduction.",
+  "claim_ceiling": {
+    "tier": "toy",
+    "forbids": ["sub_rho_ecdlp", "sparse_la_exponent_reduction"]
+  },
+  "budget": {
+    "wall_clock_seconds_per_run": 60,
+    "max_runs": 25
+  },
+  "code": {
+    "run_arm.py": "3fde9ae1e34cefcee8734e7ebac2f40d44d7fac4e5d332f0b22e086a955cf9ec"
+  }
+}

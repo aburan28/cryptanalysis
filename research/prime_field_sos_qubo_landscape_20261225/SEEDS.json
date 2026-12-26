@@ -1,0 +1,61 @@
+{
+  "study_id": "PRIME-SOS-QUBO-LANDSCAPE-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T19:50:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612255402,
+  "streams": {
+    "panel1_curve_gen": 202612255411,
+    "panel1_target_k": 202612255412,
+    "panel1_s3_target": 202612255413,
+    "panel1_b16_sample": 202612255414,
+    "panel1_anomalous_gen": 202612255415,
+    "panel1_qubo_ctrl": 202612255416,
+    "panel2_curve_gen": 202612255421,
+    "panel2_target_k": 202612255422,
+    "panel2_gw_hyperplanes": 202612255423,
+    "panel2_planted_ctrl": 202612255424,
+    "panel2_anomalous_gen": 202612255425,
+    "panel3_curve_gen": 202612255431,
+    "panel3_target_k": 202612255432,
+    "panel3_sa_rng": 202612255433,
+    "panel3_pt_rng": 202612255434,
+    "panel3_sd_rng": 202612255435,
+    "panel3_rho_rng": 202612255436,
+    "panel3_pos_ctrl": 202612255437
+  },
+  "panel1_bit_schedule": [10, 12, 14, 16],
+  "panel1_params": {
+    "curves_per_bits": 8,
+    "total_curves": 32,
+    "potentials": ["l1_torus_x", "hamming_x", "l2_xy", "residue_s3"],
+    "b16_sample_size": 16384,
+    "anomalous_curves_per_bits": 1,
+    "convex_qubo_per_bits": 1
+  },
+  "panel2_bit_schedule": [6, 8, 10, 12],
+  "panel2_params": {
+    "curves_per_bits": 8,
+    "total_curves": 32,
+    "potentials": ["l1_torus_x", "hamming_x"],
+    "gw_hyperplanes": 256,
+    "admm_max_iters_d2": 400,
+    "admm_max_iters_d4": 250,
+    "planted_trials_per_bits": 4
+  },
+  "panel3_bit_schedule": [12, 13, 14, 15, 16, 17, 18],
+  "panel3_params": {
+    "curves_per_bits_12_16": 4,
+    "curves_per_bits_17_18": 2,
+    "targets_per_curve": 2,
+    "rho_walk_width": 16,
+    "sa_cycle_len_mult": 16,
+    "sa_t_init": 0.5,
+    "sa_t_min": 0.005,
+    "pt_replicas": 8,
+    "pt_t_min": 0.01,
+    "pt_t_max": 1.0,
+    "pt_swap_interval": 4,
+    "eval_budget_mult_n": 6
+  }
+}

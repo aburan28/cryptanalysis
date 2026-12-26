@@ -1,0 +1,25 @@
+{
+  "schema": "cheon-cert-screen.environment/v1",
+  "date_utc": "2026-12-15",
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "machine": "x86_64",
+  "python": "3.14.4",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "cpu": {
+    "vendor_id": "AuthenticAMD",
+    "cpu family": "26",
+    "model": "8",
+    "model name": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "stepping": "1"
+  },
+  "logical_cpu_count": 64,
+  "cgroup": {
+    "cpu.max": "max 100000",
+    "memory.max": "42949672960"
+  },
+  "memory_technology": "unknown",
+  "gpu": [],
+  "timing_measurement": false,
+  "note": "Local producer-side execution under exp compute (~21 min per complete panel run on the shared machine, load ~46; the frozen budget is 120 min per arm run). The complete deterministic panel ran twice; the two documents are byte-identical. The rustup shim was reinstalled (1.29.3, default stable) earlier this session after the widening-regime run; the stable toolchain was used. No isolation tier, timing ratio or hardware exclusivity is claimed."
+}

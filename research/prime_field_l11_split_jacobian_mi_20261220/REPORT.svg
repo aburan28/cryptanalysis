@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440">
+  <rect width="760" height="440" fill="#f8fafc" rx="8"/>
+  <text x="380" y="28" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#0f172a">
+    Experiment L11: Unbiased Mutual Information I(1_{S3}; feature) on (2,2)-Split Genus-2 Jacobians
+  </text>
+  <text x="380" y="46" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#475569">
+    p in {100003, 131071, 199999} · 10 seeds x 4000 pairs/seed · 200-permutation null [pcc:unverified]
+  </text>
+
+  <!-- Plot Area -->
+  <rect x="85" y="70" width="640" height="270" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+
+  <!-- Horizontal Grid Lines (0.0 to 0.50 bits, y=340 down to y=70, scale 540 px/bit) -->
+  <line x1="85" y1="340" x2="725" y2="340" stroke="#94a3b8" stroke-width="1"/>
+  <line x1="85" y1="286" x2="725" y2="286" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="85" y1="232" x2="725" y2="232" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="85" y1="178" x2="725" y2="178" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="85" y1="124" x2="725" y2="124" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="85" y1="70"  x2="725" y2="70"  stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Falsifier threshold line at 0.05 bits (y = 340 - 0.05*540 = 313) -->
+  <line x1="85" y1="313" x2="725" y2="313" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="720" y="309" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#dc2626" font-weight="bold">
+    Falsifier threshold (0.05 bits)
+  </text>
+
+  <!-- Planted control threshold at 0.20 bits (y = 340 - 0.20*540 = 232) -->
+  <line x1="85" y1="232" x2="725" y2="232" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <text x="720" y="227" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#15803d">
+    Positive control floor (0.20 bits)
+  </text>
+
+  <!-- Y-axis Labels -->
+  <text x="78" y="343" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">0.00</text>
+  <text x="78" y="289" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">0.10</text>
+  <text x="78" y="235" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">0.20</text>
+  <text x="78" y="181" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">0.30</text>
+  <text x="78" y="127" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">0.40</text>
+  <text x="78" y="73"  text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">0.50</text>
+  <text x="24" y="205" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#0f172a" transform="rotate(-90 24 205)">
+    Median Unbiased MI (bits)
+  </text>
+
+  <!-- Group 1: p = 100003 (center x = 190) -->
+  <!-- Non-planted arms: all <= 0.0002 bits (bar height 2px visible floor) -->
+  <rect x="115" y="338" width="22" height="2" fill="#2563eb"/>
+  <rect x="141" y="338" width="22" height="2" fill="#0ea5e9"/>
+  <rect x="167" y="338" width="22" height="2" fill="#6366f1"/>
+  <!-- Planted theta_e1: 0.430210 -> h=232.3, y=107.7 -->
+  <rect x="197" y="108" width="28" height="232" fill="#16a34a" rx="2"/>
+  <text x="211" y="103" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" font-weight="bold" fill="#15803d">0.430</text>
+  <!-- Planted theta_mumford: 0.425563 -> h=229.8, y=110.2 -->
+  <rect x="229" y="110" width="28" height="230" fill="#0d9488" rx="2"/>
+  <text x="243" y="105" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" font-weight="bold" fill="#0f766e">0.426</text>
+  <text x="186" y="358" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.5" font-weight="bold" fill="#0f172a">p = 100003 (B=54)</text>
+  <text x="186" y="371" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">non-planted max med: 0.0002</text>
+
+  <!-- Group 2: p = 131071 (center x = 405) -->
+  <rect x="330" y="338" width="22" height="2" fill="#2563eb"/>
+  <rect x="356" y="338" width="22" height="2" fill="#0ea5e9"/>
+  <rect x="382" y="338" width="22" height="2" fill="#6366f1"/>
+  <!-- Planted theta_e1: 0.421122 -> h=227.4, y=112.6 -->
+  <rect x="412" y="113" width="28" height="227" fill="#16a34a" rx="2"/>
+  <text x="426" y="108" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" font-weight="bold" fill="#15803d">0.421</text>
+  <!-- Planted theta_mumford: 0.417396 -> h=225.4, y=114.6 -->
+  <rect x="444" y="115" width="28" height="225" fill="#0d9488" rx="2"/>
+  <text x="458" y="110" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" font-weight="bold" fill="#0f766e">0.417</text>
+  <text x="401" y="358" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.5" font-weight="bold" fill="#0f172a">p = 131071 (B=59)</text>
+  <text x="401" y="371" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">non-planted max med: 0.0004</text>
+
+  <!-- Group 3: p = 199999 (center x = 620) -->
+  <rect x="545" y="338" width="22" height="2" fill="#2563eb"/>
+  <rect x="571" y="337" width="22" height="3" fill="#0ea5e9"/>
+  <rect x="597" y="338" width="22" height="2" fill="#6366f1"/>
+  <!-- Planted theta_e1: 0.421445 -> h=227.6, y=112.4 -->
+  <rect x="627" y="112" width="28" height="228" fill="#16a34a" rx="2"/>
+  <text x="641" y="107" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" font-weight="bold" fill="#15803d">0.421</text>
+  <!-- Planted theta_mumford: 0.418195 -> h=225.8, y=114.2 -->
+  <rect x="659" y="114" width="28" height="226" fill="#0d9488" rx="2"/>
+  <text x="673" y="109" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" font-weight="bold" fill="#0f766e">0.418</text>
+  <text x="616" y="358" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.5" font-weight="bold" fill="#0f172a">p = 199999 (B=68)</text>
+  <text x="616" y="371" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">non-planted max med: 0.0012</text>
+
+  <!-- Legend -->
+  <rect x="85" y="388" width="640" height="38" fill="#f1f5f9" stroke="#cbd5e1" rx="4"/>
+  <rect x="100" y="401" width="12" height="12" fill="#2563eb"/>
+  <text x="117" y="411" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#1e293b">random (theta/div35)</text>
+  <rect x="235" y="401" width="12" height="12" fill="#0ea5e9"/>
+  <text x="252" y="411" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#1e293b">small-x (theta/div35)</text>
+  <rect x="370" y="401" width="12" height="12" fill="#6366f1"/>
+  <text x="387" y="411" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#1e293b">subgroup G_r</text>
+  <rect x="475" y="401" width="12" height="12" fill="#16a34a"/>
+  <text x="492" y="411" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#1e293b">planted theta_e1</text>
+  <rect x="595" y="401" width="12" height="12" fill="#0d9488"/>
+  <text x="612" y="411" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#1e293b">planted theta_mumford</text>
+</svg>

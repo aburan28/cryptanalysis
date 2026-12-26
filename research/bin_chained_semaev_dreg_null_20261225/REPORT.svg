@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="320" viewBox="0 0 920 320">
+<rect width="920" height="320" fill="#ffffff"/>
+<style>text{font-family:Helvetica,sans-serif;fill:#1e293b}.t{font-size:12px;font-weight:bold}.s{font-size:9px;fill:#475569}.a{font-size:8.5px;fill:#334155}.v{font-size:8px;font-weight:bold}</style>
+<text x="460" y="18" text-anchor="middle" class="t">Chained Semaev S3 Boolean Macaulay Deficits vs Matched Nulls &amp; Streaming Item C1 (n=15, D=6)</text>
+<rect x="38" y="42" width="265" height="220" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="170.5" y="36" text-anchor="middle" class="t">A. D=5 Generic Deficit Breakdown</text>
+<line x1="72" y1="238.0" x2="295" y2="238.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="241.0" text-anchor="end" class="a">0</text>
+<line x1="72" y1="194.0" x2="295" y2="194.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="197.0" text-anchor="end" class="a">350</text>
+<line x1="72" y1="150.0" x2="295" y2="150.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="153.0" text-anchor="end" class="a">700</text>
+<line x1="72" y1="106.0" x2="295" y2="106.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="109.0" text-anchor="end" class="a">1050</text>
+<line x1="72" y1="62.0" x2="295" y2="62.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="65.0" text-anchor="end" class="a">1400</text>
+<rect x="86" y="201.1" width="34" height="36.9" fill="#3b82f6"/>
+<rect x="86" y="186.4" width="34" height="14.7" fill="#0d9488"/>
+<rect x="86" y="171.0" width="34" height="15.3" fill="#f97316"/>
+<text x="103.0" y="250" text-anchor="middle" class="a">n=7</text>
+<text x="103.0" y="167.0" text-anchor="middle" class="v">77%</text>
+<rect x="140" y="171.6" width="34" height="66.4" fill="#3b82f6"/>
+<rect x="140" y="142.3" width="34" height="29.3" fill="#0d9488"/>
+<rect x="140" y="124.0" width="34" height="18.3" fill="#f97316"/>
+<text x="157.0" y="250" text-anchor="middle" class="a">n=9</text>
+<text x="157.0" y="120.0" text-anchor="middle" class="v">84%</text>
+<rect x="194" y="194.0" width="34" height="44.0" fill="#3b82f6"/>
+<rect x="194" y="135.5" width="34" height="58.5" fill="#0d9488"/>
+<rect x="194" y="98.8" width="34" height="36.7" fill="#f97316"/>
+<text x="211.0" y="250" text-anchor="middle" class="a">n=11</text>
+<text x="211.0" y="94.8" text-anchor="middle" class="v">74%</text>
+<rect x="248" y="216.6" width="34" height="21.4" fill="#3b82f6"/>
+<rect x="248" y="116.8" width="34" height="99.8" fill="#0d9488"/>
+<rect x="248" y="71.5" width="34" height="45.3" fill="#f97316"/>
+<text x="265.0" y="250" text-anchor="middle" class="a">n=12</text>
+<text x="265.0" y="67.5" text-anchor="middle" class="v">73%</text>
+<rect x="78" y="47" width="8" height="8" fill="#3b82f6"/>
+<text x="89" y="54" class="a">Block</text>
+<rect x="140" y="47" width="8" height="8" fill="#0d9488"/>
+<text x="151" y="54" class="a">Topo+</text>
+<rect x="204" y="47" width="8" height="8" fill="#f97316"/>
+<text x="215" y="54" class="a">Trace resid</text>
+<rect x="335" y="42" width="265" height="220" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="467.5" y="36" text-anchor="middle" class="t">B. Residual D_topo / sr_pred (%)</text>
+<line x1="369" y1="238.0" x2="592" y2="238.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="365" y="241.0" text-anchor="end" class="a">0.0%</text>
+<line x1="369" y1="204.2" x2="592" y2="204.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="365" y="207.2" text-anchor="end" class="a">0.5%</text>
+<line x1="369" y1="170.3" x2="592" y2="170.3" stroke="#e2e8f0" stroke-width="1"/>
+<text x="365" y="173.3" text-anchor="end" class="a">1.0%</text>
+<line x1="369" y1="136.5" x2="592" y2="136.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="365" y="139.5" text-anchor="end" class="a">1.5%</text>
+<line x1="369" y1="102.6" x2="592" y2="102.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="365" y="105.6" text-anchor="end" class="a">2.0%</text>
+<line x1="369" y1="68.8" x2="592" y2="68.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="365" y="71.8" text-anchor="end" class="a">2.5%</text>
+<text x="383" y="250" text-anchor="middle" class="a">7</text>
+<text x="430" y="250" text-anchor="middle" class="a">9</text>
+<text x="477" y="250" text-anchor="middle" class="a">11</text>
+<text x="510" y="250" text-anchor="middle" class="a">12</text>
+<text x="575" y="250" text-anchor="middle" class="a">15</text>
+<circle cx="383.0" cy="82.6" r="3.2" fill="#dc2626"/>
+<circle cx="430.0" cy="134.2" r="3.2" fill="#dc2626"/>
+<circle cx="477.0" cy="155.2" r="3.2" fill="#dc2626"/>
+<circle cx="510.0" cy="155.0" r="3.2" fill="#dc2626"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2" points="383.0,82.6 430.0,134.2 477.0,155.2 510.0,155.0"/>
+<circle cx="383.0" cy="115.5" r="3.2" fill="#2563eb"/>
+<circle cx="430.0" cy="147.7" r="3.2" fill="#2563eb"/>
+<circle cx="477.0" cy="175.4" r="3.2" fill="#2563eb"/>
+<circle cx="510.0" cy="181.5" r="3.2" fill="#2563eb"/>
+<circle cx="575.0" cy="201.1" r="3.2" fill="#2563eb"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="2" points="383.0,115.5 430.0,147.7 477.0,175.4 510.0,181.5 575.0,201.1"/>
+<circle cx="383.0" cy="184.3" r="3.2" fill="#16a34a"/>
+<circle cx="430.0" cy="200.4" r="3.2" fill="#16a34a"/>
+<circle cx="477.0" cy="213.4" r="3.2" fill="#16a34a"/>
+<circle cx="510.0" cy="216.3" r="3.2" fill="#16a34a"/>
+<circle cx="575.0" cy="223.9" r="3.2" fill="#16a34a"/>
+<polyline fill="none" stroke="#16a34a" stroke-width="2" points="383.0,184.3 430.0,200.4 477.0,213.4 510.0,216.3 575.0,223.9"/>
+<line x1="375" y1="52" x2="387" y2="52" stroke="#dc2626" stroke-width="2.5"/>
+<text x="391" y="55" class="a">D=5</text>
+<line x1="430" y1="52" x2="442" y2="52" stroke="#2563eb" stroke-width="2.5"/>
+<text x="446" y="55" class="a">D=4</text>
+<line x1="485" y1="52" x2="497" y2="52" stroke="#16a34a" stroke-width="2.5"/>
+<text x="501" y="55" class="a">D=3</text>
+<rect x="632" y="42" width="260" height="220" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="762.0" y="36" text-anchor="middle" class="t">C. Item C1 (n=15, D=6) RAM Floor</text>
+<line x1="666" y1="238.0" x2="884" y2="238.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="662" y="241.0" text-anchor="end" class="a">0G</text>
+<line x1="666" y1="187.7" x2="884" y2="187.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="662" y="190.7" text-anchor="end" class="a">4G</text>
+<line x1="666" y1="137.4" x2="884" y2="137.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="662" y="140.4" text-anchor="end" class="a">8G</text>
+<line x1="666" y1="87.1" x2="884" y2="87.1" stroke="#e2e8f0" stroke-width="1"/>
+<text x="662" y="90.1" text-anchor="end" class="a">12G</text>
+<line x1="666" y1="137.4" x2="884" y2="137.4" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,3"/>
+<text x="880" y="133.4" text-anchor="end" class="v" fill="#dc2626">8 GiB Floor</text>
+<rect x="684" y="90.5" width="42" height="147.5" fill="#94a3b8"/>
+<text x="705" y="250" text-anchor="middle" class="a">Py sem</text>
+<text x="705" y="86.5" text-anchor="middle" class="v">11.73G</text>
+<rect x="750" y="84.4" width="42" height="153.6" fill="#64748b"/>
+<text x="771" y="250" text-anchor="middle" class="a">Py null</text>
+<text x="771" y="80.4" text-anchor="middle" class="v">12.22G</text>
+<rect x="816" y="215.4" width="42" height="22.6" fill="#16a34a"/>
+<text x="837" y="250" text-anchor="middle" class="a">Rust C1</text>
+<text x="837" y="211.4" text-anchor="middle" class="v">1.80G</text>
+<text x="460" y="294" text-anchor="middle" class="s">Calibration: generic null max |deficit| = 0 | Positive control min z = 38.2 sigma | n=12 msolve F4 max_deg: sem=4.00, topo=4.67, block=5.00 [pcc:unverified]</text>
+<text x="460" y="309" text-anchor="middle" class="s">C1 (n=15, D=6): 546,855 rows x 690,690 active cols (density 0.00597%), 32 Lean 4 theorems (0 sorry) [pcc:unverified]</text>
+</svg>

@@ -1,0 +1,12 @@
+[package]
+name = "prime_walsh_hnp"
+version = "0.1.0"
+edition = "2021"
+description = "Wave 51D zero-dep prime-field E(F_p) FWHT/ANF bit-hardcore audit, 2*beta HNP conversion, and decompression-charged advice frontier"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

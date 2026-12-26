@@ -1,0 +1,209 @@
+schema: crypto.experiment/v1
+id: EXP-PPDV-001
+version: 1
+title: Prime-field E(F_p) pairing degeneracy, Verheul distortion impossibility, Balasubramanian-Koblitz k=ord_N(p) explosion, and truncated-Miller audit
+status: draft
+owner: antigravity-wave60d
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - pairing-degeneracy
+  - verheul-distortion-impossibility
+  - balasubramanian-koblitz
+  - miller-function-audit
+  - mov-frey-ruck
+  - lean4
+links:
+  protocol: research/prime_field_pairing_distortion_verheul_bk_20261225/PROTOCOL.md
+  results: research/prime_field_pairing_distortion_verheul_bk_20261225/REPORT.md
+question:
+  summary: >-
+    Audit all pairing-transfer, distortion-map, embedding-degree, and truncated F_p-only
+    Miller-function pathways for prime-order E(F_p) with live Miller-loop implementations
+    over F_p and F_{p^k} plus constructive Lean 4 verification [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do live Miller-loop reduced Tate pairings achieve 100.0% non-degeneracy, bilinearity,
+        and 64/64 MOV solves on supersingular k=2 distortion controls and 64/64 MOV solves
+        on ordinary k in {2,3,4,6} controls alongside 100.0% self-pairing degeneracy for
+        F_p-rational endomorphisms [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 32 ordinary curves (j=0, j=1728, Velu CM D=-8, generic) does every End(E)
+        commute with Frob_p and force e_r(P, psi(P))=1, and across 2048 random prime-order
+        E(F_p) curves (12..24b) does k=ord_N(p) grow linearly (slope ~1.00) with Artin
+        primitive-root density ~0.37395 and super-exponential L_{p^k}(1/3) divergence [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 32 prime-order curves (12..20b, 32768 points), do raw unexponentiated F_p-only
+        Miller functions fail bilinearity at rate 1-1/p, show max |Z| < 2.0 leakage vs a
+        200-perm null, and yield zero m=2 relation-rate boost (|Z| < 2.0) with 64/64 verified
+        miller_fb_ic solves losing to W=16 Pollard rho [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can alternating-bilinear self-pairing degeneracy, Verheul's distortion-map
+        impossibility, MOV reduction soundness, and BK extension-field lower bounds be proved
+        constructively in zero-dep core Lean 4 v4.34.1 with >= 55 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Supersingular k=2 distortion control achieves 100.0% non-degeneracy, bilinearity,
+        and 64/64 live MOV solves in mu_r(F_{p^2}^*) [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: >-
+        Ordinary k in {2,3,4,6} control achieves 100.0% non-degeneracy, bilinearity, and
+        64/64 live MOV solves with G_2 generator R while F_p-rational endomorphisms yield
+        100.0% self-pairing degeneracy e_r(P, psi(P))==1 [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q2]
+      text: >-
+        All 32 ordinary curves (j=0, j=1728, Velu D=-8, generic) show 100.0% Frobenius
+        commutativity, scalar action psi(P)=[lambda]P, and exact Tate/Weil self-pairing
+        annihilation e_r(P, psi(P))=1, w_r(P, psi(P))=1 [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q2]
+      text: >-
+        Across 2048 random prime-order curves (12..24b), log_2(k) vs log_2(N) OLS slope lies
+        in [0.95, 1.05], Pr[k=N-1] is within 0.04 of Artin 0.3739558, and L_{p^k}(1/3)
+        diverges super-exponentially above O(sqrt(N)) Pollard rho [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q3]
+      text: >-
+        Raw F_p-only Miller functions exhibit >99.9% bilinearity mismatch, pooled max |Z| < 2.0
+        against the 200-perm null, zero m=2 relation-rate boost (|Z| < 2.0), and 64/64
+        verified miller_fb_ic solves strictly slower than W=16 Pollard rho [pcc:unverified].
+      confidence: 0.97
+    - id: P6
+      about: [Q4]
+      text: >-
+        lean/PrimePairingDistortionVerheulBk.lean builds cleanly under v4.34.1 in < 15 s
+        with >= 55 constructive theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-pairing-distortion-verheul-bk-20261225
+paths:
+  root: research/prime_field_pairing_distortion_verheul_bk_20261225
+  out: research/prime_field_pairing_distortion_verheul_bk_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust pairing/Verheul/BK/Miller crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_pairing_distortion_verheul_bk_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_pairing_distortion_verheul_bk_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_pairing_distortion_verheul_bk_20261225/native/target/release/prime_ppdv
+      - --seeds
+      - research/prime_field_pairing_distortion_verheul_bk_20261225/SEEDS.json
+      - --out
+      - research/prime_field_pairing_distortion_verheul_bk_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_pairing_distortion_verheul_bk_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        Control 1A recovers 64/64 live MOV solves and Control 1B recovers 64/64 live MOV
+        solves with 100.0% non-degeneracy/bilinearity and 100.0% rational self-pairing
+        degeneracy [pcc:unverified].
+      verdict: >-
+        Live Miller-loop pairing instrumentation validated on both supersingular distortion
+        and ordinary small-k controls [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        All 32 Verheul curves satisfy 100.0% Frob commutativity and Tate/Weil self-pairing
+        annihilation, and the 2048-curve BK census shows OLS log_2(k) slope in [0.95, 1.05]
+        and Artin-consistent k=N-1 density [pcc:unverified].
+      verdict: >-
+        Verheul ordinary distortion-map impossibility and Balasubramanian-Koblitz linear
+        embedding-degree explosion confirmed [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Raw F_p-only Miller functions show >99.9% bilinearity mismatch, pooled max |Z| < 2.0
+        leakage vs 200-perm null, |Z| < 2.0 relation-rate delta, and 64/64 verified
+        miller_fb_ic solves strictly slower than W=16 Pollard rho [pcc:unverified].
+      verdict: >-
+        Truncated unexponentiated F_p-only Miller functions carry zero exploitable algebraic
+        or statistical leverage for prime-order ECDLP [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 55 constructive theorems, 0 sorry,
+        and standard axioms only [pcc:unverified].
+      verdict: >-
+        Alternating degeneracy, Verheul impossibility, MOV soundness, and BK extension-field
+        lower bounds certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1 MOV control fails recovery or any ordinary rational self-pairing returns != 1.
+    - Any Panel 2A endomorphism fails Frob commutativity or yields non-trivial self-pairing.
+    - Any Panel 2B curve fails prime-order or exact ord_N(p) verification.
+    - Any Panel 3 Pollard rho or miller_fb_ic solve fails [k_rec]P==Q.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_pairing_distortion_verheul_bk_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_pairing_distortion_verheul_bk_20261225/REPORT.md
+    - research/prime_field_pairing_distortion_verheul_bk_20261225/REPORT.svg
+    - research/prime_field_pairing_distortion_verheul_bk_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-pairing-distortion-verheul-bk
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

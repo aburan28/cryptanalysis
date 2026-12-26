@@ -1,0 +1,234 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760">
+<style>
+  text { font-family: DejaVu Sans, Arial, Helvetica, sans-serif; fill: #18212b; }
+  .title { font-size: 16.5px; font-weight: 700; }
+  .subtitle { font-size: 9.0px; fill: #4a5568; }
+  .ptitle { font-size: 12px; font-weight: 700; fill: #0f172a; }
+  .axis { stroke: #334155; stroke-width: 1.1; }
+  .grid { stroke: #e2e8f0; stroke-width: 0.8; stroke-dasharray: 3,3; }
+  .tick { font-size: 9.2px; fill: #475569; }
+  .lbl { font-size: 9.8px; font-weight: 600; fill: #334155; }
+  .note { font-size: 9px; fill: #334155; }
+  .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+</style>
+<rect x="0" y="0" width="1120" height="760" fill="#f8fafc"/>
+<text x="24" y="28" class="title">Wave 51B: Prime-Field Fiber Products C = E x_{P^1} E_aux &amp; Shared-x Weak-Curve Relation Transfer</text>
+<text x="24" y="45" class="subtitle">PRIME-FIBER-PRODUCT-SHARED-X-20261225 | 32 pairs (16 anomalous + 16 supersingular k=2, 12..18b), 30851 SSA/MOV points, 64k E_aux rels, 32k Jac(H) 4-divisors, 128/128 W=16 rho, 70 Lean 4 theorems [pcc:unverified]</text>
+<rect x="20" y="58" width="530" height="326" class="card"/>
+<rect x="570" y="58" width="530" height="326" class="card"/>
+<rect x="20" y="404" width="530" height="336" class="card"/>
+<rect x="570" y="404" width="530" height="336" class="card"/>
+<text x="34" y="80" class="ptitle">A. Exact Kani-Rosen V4 Fiber Product &amp; Shared-x Density |X_shared|/p</text>
+<line x1="78" y1="330.0" x2="526" y2="330.0" class="grid"/>
+<text x="71" y="333.0" text-anchor="end" class="tick">0.22</text>
+<line x1="78" y1="291.7" x2="526" y2="291.7" class="grid"/>
+<text x="71" y="294.7" text-anchor="end" class="tick">0.23</text>
+<line x1="78" y1="253.3" x2="526" y2="253.3" class="grid"/>
+<text x="71" y="256.3" text-anchor="end" class="tick">0.24</text>
+<line x1="78" y1="215.0" x2="526" y2="215.0" class="grid"/>
+<text x="71" y="218.0" text-anchor="end" class="tick">0.25</text>
+<line x1="78" y1="176.7" x2="526" y2="176.7" class="grid"/>
+<text x="71" y="179.7" text-anchor="end" class="tick">0.26</text>
+<line x1="78" y1="138.3" x2="526" y2="138.3" class="grid"/>
+<text x="71" y="141.3" text-anchor="end" class="tick">0.27</text>
+<line x1="78" y1="100.0" x2="526" y2="100.0" class="grid"/>
+<text x="71" y="103.0" text-anchor="end" class="tick">0.28</text>
+<text x="110.0" y="344" text-anchor="middle" class="tick">12b</text>
+<text x="174.0" y="344" text-anchor="middle" class="tick">13b</text>
+<text x="238.0" y="344" text-anchor="middle" class="tick">14b</text>
+<text x="302.0" y="344" text-anchor="middle" class="tick">15b</text>
+<text x="366.0" y="344" text-anchor="middle" class="tick">16b</text>
+<text x="430.0" y="344" text-anchor="middle" class="tick">17b</text>
+<text x="494.0" y="344" text-anchor="middle" class="tick">18b</text>
+<line x1="78" y1="100" x2="78" y2="330" class="axis"/>
+<line x1="78" y1="330" x2="526" y2="330" class="axis"/>
+<line x1="78" y1="215.0" x2="526" y2="215.0" stroke="#0f172a" stroke-width="1.3" stroke-dasharray="5,4"/>
+<text x="522" y="210.0" text-anchor="end" class="note" style="font-weight:700">1/4 = 0.2500 (mean 0.2492)</text>
+<circle cx="101.0" cy="219.2" r="4.0" fill="#2563eb" fill-opacity="0.82" stroke="#1e3a8a" stroke-width="0.7"/>
+<circle cx="110.0" cy="261.2" r="4.0" fill="#2563eb" fill-opacity="0.82" stroke="#1e3a8a" stroke-width="0.7"/>
+<circle cx="119.0" cy="184.6" r="4.0" fill="#2563eb" fill-opacity="0.82" stroke="#1e3a8a" stroke-width="0.7"/>
+<circle cx="165.0" cy="217.1" r="4.0" fill="#2563eb" fill-opacity="0.82" stroke="#1e3a8a" stroke-width="0.7"/>
+<circle cx="174.0" cy="200.3" r="4.0" fill="#2563eb" fill-opacity="0.82" stroke="#1e3a8a" stroke-width="0.7"/>
+<circle cx="183.0" cy="204.2" r="4.0" fill="#2563eb" fill-opacity="0.82" stroke="#1e3a8a" stroke-width="0.7"/>
+<circle cx="229.0" cy="206.3" r="4.0" fill="#2563eb" fill-opacity="0.82" stroke="#1e3a8a" stroke-width="0.7"/>
+<circle cx="238.0" cy="222.5" r="4.0" fill="#2563eb" fill-opacity="0.82" stroke="#1e3a8a" stroke-width="0.7"/>
+<circle cx="247.0" cy="234.2" r="4.0" fill="#2563eb" fill-opacity="0.82" stroke="#1e3a8a" stroke-width="0.7"/>
+<circle cx="293.0" cy="217.1" r="4.0" fill="#2563eb" fill-opacity="0.82" stroke="#1e3a8a" stroke-width="0.7"/>
+<circle cx="302.0" cy="231.8" r="4.0" fill="#2563eb" fill-opacity="0.82" stroke="#1e3a8a" stroke-width="0.7"/>
+<circle cx="375.0" cy="217.1" r="4.0" fill="#2563eb" fill-opacity="0.82" stroke="#1e3a8a" stroke-width="0.7"/>
+<circle cx="357.0" cy="209.2" r="4.0" fill="#2563eb" fill-opacity="0.82" stroke="#1e3a8a" stroke-width="0.7"/>
+<circle cx="430.0" cy="214.9" r="4.0" fill="#2563eb" fill-opacity="0.82" stroke="#1e3a8a" stroke-width="0.7"/>
+<circle cx="439.0" cy="220.7" r="4.0" fill="#2563eb" fill-opacity="0.82" stroke="#1e3a8a" stroke-width="0.7"/>
+<circle cx="485.0" cy="207.7" r="4.0" fill="#2563eb" fill-opacity="0.82" stroke="#1e3a8a" stroke-width="0.7"/>
+<rect x="106.4" y="225.2" width="7.2" height="7.2" fill="#d97706" fill-opacity="0.82" stroke="#92400e" stroke-width="0.7"/>
+<rect x="115.4" y="204.8" width="7.2" height="7.2" fill="#d97706" fill-opacity="0.82" stroke="#92400e" stroke-width="0.7"/>
+<rect x="97.4" y="173.9" width="7.2" height="7.2" fill="#d97706" fill-opacity="0.82" stroke="#92400e" stroke-width="0.7"/>
+<rect x="170.4" y="243.3" width="7.2" height="7.2" fill="#d97706" fill-opacity="0.82" stroke="#92400e" stroke-width="0.7"/>
+<rect x="179.4" y="209.0" width="7.2" height="7.2" fill="#d97706" fill-opacity="0.82" stroke="#92400e" stroke-width="0.7"/>
+<rect x="161.4" y="227.4" width="7.2" height="7.2" fill="#d97706" fill-opacity="0.82" stroke="#92400e" stroke-width="0.7"/>
+<rect x="234.4" y="205.3" width="7.2" height="7.2" fill="#d97706" fill-opacity="0.82" stroke="#92400e" stroke-width="0.7"/>
+<rect x="243.4" y="241.4" width="7.2" height="7.2" fill="#d97706" fill-opacity="0.82" stroke="#92400e" stroke-width="0.7"/>
+<rect x="225.4" y="227.5" width="7.2" height="7.2" fill="#d97706" fill-opacity="0.82" stroke="#92400e" stroke-width="0.7"/>
+<rect x="298.4" y="218.2" width="7.2" height="7.2" fill="#d97706" fill-opacity="0.82" stroke="#92400e" stroke-width="0.7"/>
+<rect x="307.4" y="219.2" width="7.2" height="7.2" fill="#d97706" fill-opacity="0.82" stroke="#92400e" stroke-width="0.7"/>
+<rect x="353.4" y="217.0" width="7.2" height="7.2" fill="#d97706" fill-opacity="0.82" stroke="#92400e" stroke-width="0.7"/>
+<rect x="362.4" y="200.5" width="7.2" height="7.2" fill="#d97706" fill-opacity="0.82" stroke="#92400e" stroke-width="0.7"/>
+<rect x="435.4" y="217.0" width="7.2" height="7.2" fill="#d97706" fill-opacity="0.82" stroke="#92400e" stroke-width="0.7"/>
+<rect x="417.4" y="208.4" width="7.2" height="7.2" fill="#d97706" fill-opacity="0.82" stroke="#92400e" stroke-width="0.7"/>
+<rect x="490.4" y="213.9" width="7.2" height="7.2" fill="#d97706" fill-opacity="0.82" stroke="#92400e" stroke-width="0.7"/>
+<rect x="86" y="106" width="250" height="44" fill="#ffffff" fill-opacity="0.94" stroke="#e2e8f0" rx="4"/>
+<circle cx="98" cy="120" r="4" fill="#2563eb" stroke="#1e3a8a" stroke-width="0.7"/>
+<text x="108" y="123" class="note">Anomalous E_aux (16 pairs, SSA 100%)</text>
+<rect x="94.5" y="132.5" width="7" height="7" fill="#d97706" stroke="#92400e" stroke-width="0.7"/>
+<text x="108" y="139" class="note">Supersingular k=2 (16 pairs, MOV 100%)</text>
+<rect x="86" y="302" width="335" height="22" fill="#ecfdf5" stroke="#6ee7b7" rx="4"/>
+<text x="94" y="317" class="note" style="fill:#065f46;font-weight:700">Kani-Rosen exact: 32/32 (#C~ + 2(p+1) == #E + #E_aux + #H)</text>
+<text x="302.0" y="372" text-anchor="middle" class="lbl">Prime bit-length b</text>
+<text x="36" y="215.0" text-anchor="middle" class="lbl" transform="rotate(-90 36 215.0)">|X_shared| / p</text>
+<text x="584" y="80" class="ptitle">B. Cross-Quotient MI |Z|-Score vs Isomorphic Positive Controls</text>
+<line x1="632" y1="330.0" x2="1076" y2="330.0" class="grid"/>
+<text x="625" y="333.0" text-anchor="end" class="tick">0σ</text>
+<line x1="632" y1="306.9" x2="1076" y2="306.9" class="grid"/>
+<text x="625" y="309.9" text-anchor="end" class="tick">1σ</text>
+<line x1="632" y1="270.3" x2="1076" y2="270.3" class="grid"/>
+<text x="625" y="273.3" text-anchor="end" class="tick">5σ</text>
+<line x1="632" y1="250.2" x2="1076" y2="250.2" class="grid"/>
+<text x="625" y="253.2" text-anchor="end" class="tick">10σ</text>
+<line x1="632" y1="176.3" x2="1076" y2="176.3" class="grid"/>
+<text x="625" y="179.3" text-anchor="end" class="tick">100σ</text>
+<line x1="632" y1="123.0" x2="1076" y2="123.0" class="grid"/>
+<text x="625" y="126.0" text-anchor="end" class="tick">500σ</text>
+<line x1="632" y1="100.0" x2="1076" y2="100.0" class="grid"/>
+<text x="625" y="103.0" text-anchor="end" class="tick">1000σ</text>
+<line x1="632" y1="100" x2="632" y2="330" class="axis"/>
+<line x1="632" y1="330" x2="1076" y2="330" class="axis"/>
+<line x1="632" y1="176.3" x2="1076" y2="176.3" stroke="#059669" stroke-width="1.1" stroke-dasharray="4,4"/>
+<text x="638" y="172.3" class="note" style="fill:#047857;font-weight:700">100σ calibration gate (min pos = 302.5σ)</text>
+<rect x="661.0" y="305.8" width="54" height="24.2" fill="#3b82f6" fill-opacity="0.86" rx="3"/>
+<text x="688.0" y="300.8" text-anchor="middle" class="note" style="font-weight:700">1.1σ</text>
+<text x="688.0" y="343" text-anchor="middle" class="tick">Anomalous</text>
+<text x="688.0" y="354" text-anchor="middle" class="tick">E_aux (mean)</text>
+<rect x="744.0" y="311.0" width="54" height="19.0" fill="#f59e0b" fill-opacity="0.86" rx="3"/>
+<text x="771.0" y="306.0" text-anchor="middle" class="note" style="font-weight:700">0.8σ</text>
+<text x="771.0" y="343" text-anchor="middle" class="tick">Supersing.</text>
+<text x="771.0" y="354" text-anchor="middle" class="tick">E_aux (mean)</text>
+<rect x="827.0" y="269.8" width="54" height="60.2" fill="#64748b" fill-opacity="0.86" rx="3"/>
+<text x="854.0" y="264.8" text-anchor="middle" class="note" style="font-weight:700">5.1σ</text>
+<text x="854.0" y="343" text-anchor="middle" class="tick">Max |Z|</text>
+<text x="854.0" y="354" text-anchor="middle" class="tick">(128 tests)</text>
+<rect x="910.0" y="128.4" width="54" height="201.6" fill="#10b981" fill-opacity="0.86" rx="3"/>
+<text x="937.0" y="123.4" text-anchor="middle" class="note" style="font-weight:700">425.1σ</text>
+<text x="937.0" y="343" text-anchor="middle" class="tick">Pos Ctrl:</text>
+<text x="937.0" y="354" text-anchor="middle" class="tick">iso_same_x</text>
+<rect x="993.0" y="129.2" width="54" height="200.8" fill="#059669" fill-opacity="0.86" rx="3"/>
+<text x="1020.0" y="124.2" text-anchor="middle" class="note" style="font-weight:700">415.3σ</text>
+<text x="1020.0" y="343" text-anchor="middle" class="tick">Pos Ctrl:</text>
+<text x="1020.0" y="354" text-anchor="middle" class="tick">iso_weier_u</text>
+<text x="854.0" y="374" text-anchor="middle" class="note">Pearson max |r| = 0.0696 | Circular max = 0.0736 | Both pos controls 100.0% transfer</text>
+<text x="586" y="215.0" text-anchor="middle" class="lbl" transform="rotate(-90 586 215.0)">MI Z-score (log10(Z+1))</text>
+<text x="34" y="426" class="ptitle">C. Relation-Transfer Hits: E_aux (64k), Vieta-QR Control (64k), Jac(H) (32k)</text>
+<line x1="78" y1="680.0" x2="526" y2="680.0" class="grid"/>
+<text x="71" y="683.0" text-anchor="end" class="tick">0</text>
+<line x1="78" y1="633.2" x2="526" y2="633.2" class="grid"/>
+<text x="71" y="636.2" text-anchor="end" class="tick">20</text>
+<line x1="78" y1="586.4" x2="526" y2="586.4" class="grid"/>
+<text x="71" y="589.4" text-anchor="end" class="tick">40</text>
+<line x1="78" y1="539.6" x2="526" y2="539.6" class="grid"/>
+<text x="71" y="542.6" text-anchor="end" class="tick">60</text>
+<line x1="78" y1="492.8" x2="526" y2="492.8" class="grid"/>
+<text x="71" y="495.8" text-anchor="end" class="tick">80</text>
+<line x1="78" y1="446.0" x2="526" y2="446.0" class="grid"/>
+<text x="71" y="449.0" text-anchor="end" class="tick">100</text>
+<line x1="78" y1="446" x2="78" y2="680" class="axis"/>
+<line x1="78" y1="680" x2="526" y2="680" class="axis"/>
+<rect x="99.1" y="610.5" width="50" height="69.5" fill="#94a3b8" fill-opacity="0.88" rx="3"/>
+<text x="124.1" y="605.5" text-anchor="middle" class="note" style="font-weight:700">29.7</text>
+<text x="124.1" y="693" text-anchor="middle" class="tick">Naive 4/N</text>
+<text x="124.1" y="704" text-anchor="middle" class="tick">(uncoupled)</text>
+<rect x="170.3" y="541.1" width="50" height="138.9" fill="#64748b" fill-opacity="0.88" rx="3"/>
+<text x="195.3" y="536.1" text-anchor="middle" class="note" style="font-weight:700">59.4</text>
+<text x="195.3" y="693" text-anchor="middle" class="tick">Vieta 8/N</text>
+<text x="195.3" y="704" text-anchor="middle" class="tick">(exact null)</text>
+<rect x="241.4" y="539.6" width="50" height="140.4" fill="#0ea5e9" fill-opacity="0.88" rx="3"/>
+<text x="266.4" y="534.6" text-anchor="middle" class="note" style="font-weight:700">60</text>
+<text x="266.4" y="693" text-anchor="middle" class="tick">Vieta-QR</text>
+<text x="266.4" y="704" text-anchor="middle" class="tick">Ctrl (no aux)</text>
+<rect x="312.6" y="520.9" width="50" height="159.1" fill="#2563eb" fill-opacity="0.88" rx="3"/>
+<text x="337.6" y="515.9" text-anchor="middle" class="note" style="font-weight:700">68</text>
+<text x="337.6" y="693" text-anchor="middle" class="tick">E_aux 3-rels</text>
+<text x="337.6" y="704" text-anchor="middle" class="tick">Observed</text>
+<rect x="383.7" y="610.5" width="50" height="69.5" fill="#cbd5e1" fill-opacity="0.88" rx="3"/>
+<text x="408.7" y="605.5" text-anchor="middle" class="note" style="font-weight:700">29.7</text>
+<text x="408.7" y="693" text-anchor="middle" class="tick">Jac(H) 4-div</text>
+<text x="408.7" y="704" text-anchor="middle" class="tick">Rand 8/N</text>
+<rect x="454.9" y="678.0" width="50" height="2.0" fill="#dc2626" fill-opacity="0.88" rx="3"/>
+<text x="479.9" y="673.0" text-anchor="middle" class="note" style="font-weight:700">0</text>
+<text x="479.9" y="693" text-anchor="middle" class="tick">Jac(H) 4-div</text>
+<text x="479.9" y="704" text-anchor="middle" class="tick">Observed</text>
+<rect x="84" y="450" width="436" height="34" fill="#fef2f2" stroke="#fca5a5" rx="4"/>
+<text x="90" y="463" class="note" style="font-size:8.3px;fill:#991b1b;font-weight:700">Discoveries: (1) E_aux 68 vs Vieta-QR 60 (1.13x, pure x1+x2+x3=lam^2 artifact)</text>
+<text x="90" y="477" class="note" style="font-size:8.3px;fill:#991b1b;font-weight:700">(2) Jac(H) 4-divisors: 0/32,000 hits (exact algebraic impossibility via F_p[x]/(f1)=F_p^3)</text>
+<text x="302.0" y="730" text-anchor="middle" class="lbl">Harvested relation family &amp; null baseline</text>
+<text x="36" y="563.0" text-anchor="middle" class="lbl" transform="rotate(-90 36 563.0)">Total E(F_p) Transfer Hits</text>
+<text x="584" y="426" class="ptitle">D. E2E Cost (log2 Group Ops): F_C Shared-x vs F_E vs W=16 Pollard Rho</text>
+<line x1="628" y1="663.3" x2="1076" y2="663.3" class="grid"/>
+<text x="621" y="666.3" text-anchor="end" class="tick">2^7</text>
+<line x1="628" y1="629.9" x2="1076" y2="629.9" class="grid"/>
+<text x="621" y="632.9" text-anchor="end" class="tick">2^8</text>
+<line x1="628" y1="596.4" x2="1076" y2="596.4" class="grid"/>
+<text x="621" y="599.4" text-anchor="end" class="tick">2^9</text>
+<line x1="628" y1="563.0" x2="1076" y2="563.0" class="grid"/>
+<text x="621" y="566.0" text-anchor="end" class="tick">2^10</text>
+<line x1="628" y1="529.6" x2="1076" y2="529.6" class="grid"/>
+<text x="621" y="532.6" text-anchor="end" class="tick">2^11</text>
+<line x1="628" y1="496.1" x2="1076" y2="496.1" class="grid"/>
+<text x="621" y="499.1" text-anchor="end" class="tick">2^12</text>
+<line x1="628" y1="462.7" x2="1076" y2="462.7" class="grid"/>
+<text x="621" y="465.7" text-anchor="end" class="tick">2^13</text>
+<text x="654.4" y="694" text-anchor="middle" class="tick">12b</text>
+<text x="720.2" y="694" text-anchor="middle" class="tick">13b</text>
+<text x="786.1" y="694" text-anchor="middle" class="tick">14b</text>
+<text x="852.0" y="694" text-anchor="middle" class="tick">15b</text>
+<text x="917.9" y="694" text-anchor="middle" class="tick">16b</text>
+<text x="983.8" y="694" text-anchor="middle" class="tick">17b</text>
+<text x="1049.6" y="694" text-anchor="middle" class="tick">18b</text>
+<line x1="628" y1="446" x2="628" y2="680" class="axis"/>
+<line x1="628" y1="680" x2="1076" y2="680" class="axis"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.2" points="654.4,579.3 720.2,580.9 786.1,546.4 852.0,524.4 917.9,523.9 983.8,498.2 1049.6,481.3"/>
+<circle cx="654.4" cy="579.3" r="3.4" fill="#dc2626"/>
+<circle cx="720.2" cy="580.9" r="3.4" fill="#dc2626"/>
+<circle cx="786.1" cy="546.4" r="3.4" fill="#dc2626"/>
+<circle cx="852.0" cy="524.4" r="3.4" fill="#dc2626"/>
+<circle cx="917.9" cy="523.9" r="3.4" fill="#dc2626"/>
+<circle cx="983.8" cy="498.2" r="3.4" fill="#dc2626"/>
+<circle cx="1049.6" cy="481.3" r="3.4" fill="#dc2626"/>
+<polyline fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="5,3" points="654.4,611.8 720.2,600.4 786.1,576.4 852.0,558.3 917.9,528.4 983.8,510.5 1049.6,491.9"/>
+<circle cx="654.4" cy="611.8" r="3.4" fill="#d97706"/>
+<circle cx="720.2" cy="600.4" r="3.4" fill="#d97706"/>
+<circle cx="786.1" cy="576.4" r="3.4" fill="#d97706"/>
+<circle cx="852.0" cy="558.3" r="3.4" fill="#d97706"/>
+<circle cx="917.9" cy="528.4" r="3.4" fill="#d97706"/>
+<circle cx="983.8" cy="510.5" r="3.4" fill="#d97706"/>
+<circle cx="1049.6" cy="491.9" r="3.4" fill="#d97706"/>
+<polyline fill="none" stroke="#059669" stroke-width="2.2" points="654.4,655.1 720.2,649.3 786.1,633.4 852.0,622.9 917.9,598.3 983.8,578.4 1049.6,554.8"/>
+<circle cx="654.4" cy="655.1" r="3.4" fill="#059669"/>
+<circle cx="720.2" cy="649.3" r="3.4" fill="#059669"/>
+<circle cx="786.1" cy="633.4" r="3.4" fill="#059669"/>
+<circle cx="852.0" cy="622.9" r="3.4" fill="#059669"/>
+<circle cx="917.9" cy="598.3" r="3.4" fill="#059669"/>
+<circle cx="983.8" cy="578.4" r="3.4" fill="#059669"/>
+<circle cx="1049.6" cy="554.8" r="3.4" fill="#059669"/>
+<text x="1051.6" y="472.3" text-anchor="end" class="note" style="fill:#b91c1c;font-weight:700">5578 (4.6x rho)</text>
+<text x="1051.6" y="507.9" text-anchor="end" class="note" style="fill:#b45309;font-weight:700">4474 (3.7x rho)</text>
+<text x="1051.6" y="570.8" text-anchor="end" class="note" style="fill:#047857;font-weight:700">1215 (slope 0.499)</text>
+<rect x="636" y="452" width="318" height="68" fill="#ffffff" fill-opacity="0.94" stroke="#e2e8f0" rx="4"/>
+<line x1="644" y1="465" x2="662" y2="465" stroke="#dc2626" stroke-width="2.2"/>
+<text x="668" y="468" class="note">Shared-x F_C m=2 E2E (tpr penalty 4.63x)</text>
+<line x1="644" y1="480" x2="662" y2="480" stroke="#d97706" stroke-width="2.2" stroke-dasharray="5,3"/>
+<text x="668" y="483" class="note">Unfiltered F_E m=2 E2E (ops30 = 1.04M)</text>
+<line x1="644" y1="495" x2="662" y2="495" stroke="#059669" stroke-width="2.2"/>
+<text x="668" y="498" class="note">Matched W=16 Pollard rho (128/128, ops30 = 72.8k)</text>
+<text x="644" y="513" class="note" style="fill:#475569;font-weight:600">F_C/F_E hit ratios: m=1 0.499, m=2 0.290, m=3 0.174</text>
+<text x="852.0" y="730" text-anchor="middle" class="lbl">Prime bit-length b</text>
+<text x="586" y="563.0" text-anchor="middle" class="lbl" transform="rotate(-90 586 563.0)">Total Group Operations (log2)</text>
+</svg>

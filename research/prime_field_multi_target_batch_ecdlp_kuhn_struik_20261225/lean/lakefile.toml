@@ -1,0 +1,6 @@
+name = "multiTargetBatchEcdlpKuhnStruikWall"
+version = "0.1.0"
+defaultTargets = ["MultiTargetBatchEcdlpKuhnStruikWall"]
+
+[[lean_lib]]
+name = "MultiTargetBatchEcdlpKuhnStruikWall"

@@ -1,0 +1,25 @@
+{
+ "artifacts": [
+  {
+   "bytes": 6393,
+   "path": "experiments/rho-walltime-20261031/PROTOCOL.md",
+   "sha256": "0ee22d5c9815b391c3748e792bd95a223a7f3e57cc3164a8073ddd6e36a8bf1f"
+  },
+  {
+   "bytes": 4398,
+   "path": "experiments/rho-walltime-20261031/REPORT.md",
+   "sha256": "04184fce34134cd1a5308c965293ef6891f17f5ca4851b8b9a6dfd9be9068203"
+  }
+ ],
+ "attestation_id": "d1fc763e63759f5fbf841f22a2b6df777fd43a9c2c05e00f515e62d4069da3d1",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "rho-walltime-20261031",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/rho-walltime-20261031/spec.yaml",
+  "sha256": "321e7439cc17d2f163e53c0460e71d75030b2273cbd0d06a3c7ed7f9480e7892"
+ },
+ "zk_proof": false
+}

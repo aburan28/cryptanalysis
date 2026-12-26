@@ -1,0 +1,6 @@
+'PicardMod3Parity.fiberSize_mod3' does not depend on any axioms
+'PicardMod3Parity.affineCount_mod3' depends on axioms: [propext, Quot.sound]
+'PicardMod3Parity.picardCount_mod3' depends on axioms: [propext, Quot.sound]
+'PicardMod3Parity.a1_mod3_general' depends on axioms: [propext, Quot.sound]
+'PicardMod3Parity.a1_mod3_of_q_eq_1_mod_3' depends on axioms: [propext, Quot.sound]
+'PicardMod3Parity.rootCount_mod3_of_a1_zero' depends on axioms: [propext, Quot.sound]

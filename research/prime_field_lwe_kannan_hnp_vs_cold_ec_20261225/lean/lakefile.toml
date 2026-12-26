@@ -1,0 +1,6 @@
+name = "lweKannanHnpVsColdEcWall"
+version = "0.1.0"
+defaultTargets = ["LweKannanHnpVsColdEcWall"]
+
+[[lean_lib]]
+name = "LweKannanHnpVsColdEcWall"

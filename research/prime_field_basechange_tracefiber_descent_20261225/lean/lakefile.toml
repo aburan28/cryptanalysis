@@ -1,0 +1,6 @@
+name = "baseChangeTraceFiber"
+version = "0.1.0"
+defaultTargets = ["BaseChangeTraceFiber"]
+
+[[lean_lib]]
+name = "BaseChangeTraceFiber"

@@ -1,0 +1,250 @@
+ℹ [2/16] Replayed CM19.Complement
+info: CM19/Complement.lean:63:0: 'CM19.poleUnits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Complement.lean:64:0: 'CM19.affineImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Complement.lean:67:0: 'CM19.sextic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Complement.lean:68:0: 'CM19.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Complement.lean:69:0: 'CM19.differentialNumerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Complement.lean:70:0: 'CM19.doubleFibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3/16] Replayed CM19.Graph
+info: CM19/Graph.lean:51:0: 'CM19.mapTriple' does not depend on any axioms
+info: CM19/Graph.lean:52:0: 'CM19.projection' does not depend on any axioms
+info: CM19/Graph.lean:53:0: 'CM19.retraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Graph.lean:54:0: 'CM19.annihilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Graph.lean:55:0: 'CM19.firstProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Graph.lean:87:0: 'CM19.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Graph.lean:115:0: 'CM19.scalarRelation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4/16] Replayed CM19.Descent
+info: CM19/Descent.lean:52:0: 'CM19.conjugateDigit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Descent.lean:53:0: 'CM19.twistSeventh' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Descent.lean:54:0: 'CM19.twistSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Descent.lean:55:0: 'CM19.scaledNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Descent.lean:56:0: 'CM19.fixedPartZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Descent.lean:57:0: 'CM19.uniqueAntiSolution' does not depend on any axioms
+ℹ [5/16] Replayed CM19.Generic
+info: CM19/Generic.lean:71:0: 'CM19.graphOnCurve' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Generic.lean:72:0: 'CM19.normCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Generic.lean:73:0: 'CM19.graphUnits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Generic.lean:74:0: 'CM19.graphSecant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Generic.lean:75:0: 'CM19.firstCongruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Generic.lean:76:0: 'CM19.secondCongruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Generic.lean:110:0: 'CM19.tangentCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Generic.lean:111:0: 'CM19.simpleDivisorRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6/16] Replayed CM19.Mixed
+info: CM19/Mixed.lean:46:0: 'CM19.mixedInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Mixed.lean:47:0: 'CM19.triangularChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Mixed.lean:48:0: 'CM19.mixedRecompose' does not depend on any axioms
+ℹ [7/16] Replayed CM19.Chain
+info: CM19/Chain.lean:66:0: 'CM19.twiceWeight' depends on axioms: [propext, Quot.sound]
+info: CM19/Chain.lean:67:0: 'CM19.chainFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Chain.lean:68:0: 'CM19.chainKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Chain.lean:69:0: 'CM19.chainInvariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Chain.lean:81:0: 'CM19.fifthReturn' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8/16] Replayed CM19.Lift
+info: CM19/Lift.lean:48:0: 'CM19.fourthFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Lift.lean:49:0: 'CM19.cubeLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Lift.lean:50:0: 'CM19.towerFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Lift.lean:51:0: 'CM19.residueUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Lift.lean:64:0: 'CM19.residualExponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9/16] Replayed CM19.Lines
+info: CM19/Lines.lean:35:0: 'CM19.anisotropic' depends on axioms: [propext, Quot.sound]
+info: CM19/Lines.lean:36:0: 'CM19.lineProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Lines.lean:37:0: 'CM19.lineRecovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Lines.lean:68:0: 'CM19.slopeIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Lines.lean:69:0: 'CM19.exceptionalResidue' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Lines.lean:70:0: 'CM19.slopeDecoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10/16] Replayed CM19.Alternate
+info: CM19/Alternate.lean:62:0: 'CM19.alternatingFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Alternate.lean:63:0: 'CM19.alternatingDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Alternate.lean:64:0: 'CM19.alternatingUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Alternate.lean:65:0: 'CM19.alternatingElimination' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [11/16] Replayed CM19.History
+info: CM19/History.lean:51:0: 'CM19.suffixZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/History.lean:52:0: 'CM19.suffixOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/History.lean:53:0: 'CM19.nextSecond' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/History.lean:54:0: 'CM19.firstPrecision' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/History.lean:55:0: 'CM19.splitPrecision' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/History.lean:56:0: 'CM19.precisionGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [12/16] Replayed CM19.Collision
+info: CM19/Collision.lean:34:0: 'CM19.collisionDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Collision.lean:35:0: 'CM19.collisionSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Collision.lean:36:0: 'CM19.agreementGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Collision.lean:37:0: 'CM19.elevenFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [13/16] Replayed CM19.Boundary
+info: CM19/Boundary.lean:59:0: 'CM19.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Boundary.lean:60:0: 'CM19.complementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Boundary.lean:61:0: 'CM19.letterScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Boundary.lean:62:0: 'CM19.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Boundary.lean:63:0: 'CM19.twoFinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Boundary.lean:97:0: 'CM19.stepDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Boundary.lean:98:0: 'CM19.mirrorDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Boundary.lean:99:0: 'CM19.boundaryEquality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Boundary.lean:125:0: 'CM19.fiveDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Boundary.lean:126:0: 'CM19.mirrorScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Boundary.lean:127:0: 'CM19.jointDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+warning: CM19/Boundary.lean:143:30: Variable name `norm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _norm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CM19/Boundary.lean:155:41: This simp argument is unused:
+  Prod.mk.injEq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [residual]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: CM19/Boundary.lean:157:0: 'CM19.originalPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Boundary.lean:158:0: 'CM19.originalTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Boundary.lean:159:0: 'CM19.residualInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+✖ [14/16] Building CM19.Trace (13s)
+trace: .> LEAN_PATH=/workspace/cryptanalysis/research/cm19_complement_20261215/formal/.lake/build/lib/lean /workspace/scratch/lean-4.34.1-linux/bin/lean /workspace/cryptanalysis/research/cm19_complement_20261215/formal/CM19/Trace.lean -o /workspace/cryptanalysis/research/cm19_complement_20261215/formal/.lake/build/lib/lean/CM19/Trace.olean -i /workspace/cryptanalysis/research/cm19_complement_20261215/formal/.lake/build/lib/lean/CM19/Trace.ilean -c /workspace/cryptanalysis/research/cm19_complement_20261215/formal/.lake/build/ir/CM19/Trace.c --setup /workspace/cryptanalysis/research/cm19_complement_20261215/formal/.lake/build/ir/CM19/Trace.setup.json --json
+info: CM19/Trace.lean:28:0: 'CM19.traceFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Trace.lean:29:0: 'CM19.quarticExponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Trace.lean:30:0: 'CM19.quarticProjectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Trace.lean:59:0: 'CM19.mapRepeat' does not depend on any axioms
+info: CM19/Trace.lean:60:0: 'CM19.divisionObstruction' does not depend on any axioms
+info: CM19/Trace.lean:61:0: 'CM19.scaledTraceIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Trace.lean:80:0: 'CM19.liftEleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM19/Trace.lean:81:0: 'CM19.correctionResidue' depends on axioms: [propext, Classical.choice, Quot.sound]
+error: CM19/Trace.lean:109:2: `grind` failed
+case grind.1
+R : Type
+inst : CommRing R
+x p : R
+h : x ^ 2 + 3 * x + 7 = 0
+h_1 : (x * ((4535 + 388 * x) * p) = (4535 + 388 * x) * p) = ¬(x - 1) * (4535 + 388 * x) * p = 0
+left : x * ((4535 + 388 * x) * p) = (4535 + 388 * x) * p
+right : ¬(x - 1) * (4535 + 388 * x) * p = 0
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] x ^ 2 + 3 * x + 7 = 0
+    [prop] (x * ((4535 + 388 * x) * p) = (4535 + 388 * x) * p) = ¬(x - 1) * (4535 + 388 * x) * p = 0
+    [prop] x * ((4535 + 388 * x) * p) = (4535 + 388 * x) * p
+    [prop] ¬(x - 1) * (4535 + 388 * x) * p = 0
+  [eqc] True propositions
+    [prop] ¬(x - 1) * (4535 + 388 * x) * p = 0
+    [prop] x * ((4535 + 388 * x) * p) = (4535 + 388 * x) * p
+    [prop] (x * ((4535 + 388 * x) * p) = (4535 + 388 * x) * p) = ¬(x - 1) * (4535 + 388 * x) * p = 0
+  [eqc] False propositions
+    [prop] (x - 1) * (4535 + 388 * x) * p = 0
+  [eqc] Equivalence classes
+    [eqc] {0, x ^ 2 + 3 * x + 7}
+    [eqc] {x * ((4535 + 388 * x) * p), (4535 + 388 * x) * p}
+  [cases] Case analyses
+    [cases] [1/2]: (x * ((4535 + 388 * x) * p) = (4535 + 388 * x) * p) = ¬(x - 1) * (4535 + 388 * x) * p = 0
+      [cases] source: Initial goal
+  [ematch] E-matching patterns
+    [thm] Nat.pow_pos: [@HPow.hPow `[Nat] `[Nat] `[Nat] `[instHPow] #2 #1]
+    [thm] Nat.div_pow_of_pos: [@HPow.hPow `[Nat] `[Nat] `[Nat] `[instHPow] #2 #1]
+  [ring] Ring `R`
+    [basis] Basis
+      [_] x ^ 2 + 3 * x + 7 = 0
+      [_] 2983 * (x * p) + -7251 * p = 0
+      [_] 16200 * (x * p) + 20881 * p = 0
+      [_] 27719 * (x * p) + 113400 * p = 0
+      [_] 30243 * (x * p) + -194033 * p = 0
+      [_] 284762 * (x * p) + 211701 * p = 0
+      [_] 642585 * (x * p) + 1993334 * p = 0
+      [_] 65579 * (x * p) + -4498095 * p = 0
+      [_] 4694832 * (x * p) + 459053 * p = 0
+      [_] 13625443 * (x * p) + 32863824 * p = 0
+      [_] 8012505 * (x * p) + 95378101 * p = 0
+      [_] 71340586 * (x * p) + -56087535 * p = 0
+      [_] 270109293 * (x * p) + 499384102 * p = 0
+      [_] 310943777 * (x * p) + 1890765051 * p = 0
+      [_] 957933720 * (x * p) + -2176606439 * p = 0
+      [_] 5050407599 * (x * p) + 6705536040 * p = 0
+      [_] 8445686757 * (x * p) + 35352853193 * p = 0
+      [_] 10015792922 * (x * p) + -59119807299 * p = 0
+      [_] 89167186065 * (x * p) + 70110550454 * p = 0
+      [_] 197391007741 * (x * p) + 624170302455 * p = 0
+      [_] 31997279232 * (x * p) + -1381737054187 * p = 0
+      [_] 1477728891883 * (x * p) + 223980954624 * p = 0
+      [_] 4209205721025 * (x * p) + 10344102243181 * p = 0
+      [_] 2283514919894 * (x * p) + 29464440047175 * p = 0
+      [_] 22613895287493 * (x * p) + -15984604439258 * p = 0
+      [_] 83826290301737 * (x * p) + 158297267012451 * p = 0
+      [_] 93181603892760 * (x * p) + 586784032112159 * p = 0
+      [_] 307239220433879 * (x * p) + -652271227249320 * p = 0
+      [_] 1573988888550957 * (x * p) + 2150674543037153 * p = 0
+      [_] 2571292122615718 * (x * p) + 11017922219856699 * p = 0
+      [_] 3304045852009545 * (x * p) + -17999044858310026 * p = 0
+      [_] 27911182414338661 * (x * p) + 23128320964066815 * p = 0
+      [_] 60605226278949168 * (x * p) + 195378276900370627 * p = 0
+      [_] 13562598063523123 * (x * p) + -424236583952644176 * p = 0
+      [_] 464924378143213545 * (x * p) + 94938186444661861 * p = 0
+      [_] 1299834947984978774 * (x * p) + 3254470647002494815 * p = 0
+      [_] 645034196952441507 * (x * p) + 9098844635894851418 * p = 0
+      [_] 7163742045037526897 * (x * p) + -4515239378667090549 * p = 0
+      [_] 26006465513779671240 * (x * p) + 50146194315262688279 * p = 0
+      [_] 27873202226076325441 * (x * p) + 182045258596457698680 * p = 0
+      [_] 98425651918228722357 * (x * p) + -195112415582534278087 * p = 0
+      [_] 490389371337220445158 * (x * p) + 688979563427601056499 * p = 0
+      [_] 782188550584060278975 * (x * p) + 3432725599360543116106 * p = 0
+      [_] 1086159947608362279181 * (x * p) + -5475319854088421952825 * p = 0
+      [_] 8733799696913508790368 * (x * p) + 7603119633258535954267 * p = 0
+      [_] 18598279457481990416837 * (x * p) + 61136597878394561532576 * p = 0
+      [_] 5341759505948590282065 * (x * p) + -130187956202373932917859 * p = 0
+      [_] 146213234720219703764054 * (x * p) + 37392316541640131974455 * p = 0
+      [_] 401247387619018979317707 * (x * p) + 1023492643041537926348378 * p = 0
+      [_] 180249519815519011604743 * (x * p) + 2808731713333132855223949 * p = 0
+      [_] 2267983153886575820409720 * (x * p) + -1261746638708633081233201 * p = 0
+      [_] 8065696100368360542462361 * (x * p) + 15875882077206030742868040 * p = 0
+      [_] 8321206223899050884519043 * (x * p) + 56459872702578523797236527 * p = 0
+      [_] 31496254030881371143679398 * (x * p) + -58248443567293356191633301 * p = 0
+      [_] 152737205659937469622671495 * (x * p) + 220473778216169598005755786 * p = 0
+      [_] 237737838763642810862258699 * (x * p) + 1069160439619562287358700465 * p = 0
+      [_] 355946923328633854771924368 * (x * p) + -1664164871345499676035810893 * p = 0
+      [_] 2732005641331401240351583997 * (x * p) + 2491628463300436983403470576 * p = 0
+      [_] 5704388460693766737651281415 * (x * p) + 19124039489319808682461087979 * p = 0
+      [_] 2010874107238508469507243734 * (x * p) + -39930719224856367163558969905 * p = 0
+      [_] 45963341546571892572080701107 * (x * p) + 14076118750669559286550706138 * p = 0
+      [_] 123813905889046118429691397183 * (x * p) + 321743390826003248004564907749 * p = 0
+      [_] 49698326841135107284509283800 * (x * p) + 866697341223322829007839780281 * p = 0
+      [_] 717602360699917507154311928881 * (x * p) + -347888287887945750991564986600 * p = 0
+      [_] 2500695369987698272454500773243 * (x * p) + 5023216524899422550080183502167 * p = 0
+      [_] 2478869585063672267283318817562 * (x * p) + 17504867589913887907181505412701 * p = 0
+      [_] 10068258834722871105331548960015 * (x * p) + -17352087095445705870983231722934 * p = 0
+      [_] 47556863599614319186977878602979 * (x * p) + 70477811843060097737320842720105 * p = 0
+      [_] 72192778955782859823612793088832 * (x * p) + 332898045197300234308845150220853 * p = 0
+      [_] 116319708329951654838006770954357 * (x * p) + -505349452690480018765289551621824 * p = 0
+      [_] 854308577680334983279309864484895 * (x * p) + 814237958309661583866047396680499 * p = 0
+      [_] 1748687774731343365971882196774186 * (x * p) + 5980160043762344882955169051394265 * p = 0
+      [_] 734096719568314785039522461071707 * (x * p) + -12240814423119403561803175377419302 * p = 0
+      [_] 14443104581824347916921742760634423 * (x * p) + 5138677036978203495276657227501949 * p = 0
+      [_] 38190636708494840255488571054401320 * (x * p) + 101101732072770435418452199324440961 * p = 0
+      [_] 13470178052714085348013513838762999 * (x * p) + 267334456959463881788419997380809240 * p = 0
+      [_] 226923922801321625744379455864520243 * (x * p) + -94291246368998597436094596871340993 * p = 0
+      [_] 775063014772963474669232964464901722 * (x * p) + 1588467459609251380210656191051641701 * p = 0
+      [_] 736721584709639043797042702343063465 * (x * p) + 5425441103410744322684630751254312054 * p = 0
+      [_] 3215276349281827191293502644225121659 * (x * p) + -5157051092967473306579298916401444255 * p = 0
+      [_] 14802880140812954880459806849076809232 * (x * p) + 22506934444972790339054518509575851613 * p = 0
+      [_] 21901705977466074302324902037654576083 * (x * p) + 103620160985690684163218647943537664624 * p = 0
+      [_] 37915043053292461256243941830573936375 * (x * p) + -153311941842262520116274314263582032581 * p = 0
+      [_] 267057071002139903885006139755303841706 * (x * p) + 265405301373047228793707592814017554625 * p = 0
+      [_] 535765911633372482861310826451893970493 * (x * p) + 1869399497014979327195042978287126891942 * p = 0
+      [_] 262101762114861878611110498931444980463 * (x * p) + -3750361381433607380029175785163257793451 * p = 0
+      [_] 4536666667778193015862507281957592734840 * (x * p) + 1834712334804033150277773492520114863241 * p = 0
+      [_] 11775287668530545897309748353352663341279 * (x * p) + 31756666674447351111037550973703149143880 * p = 0
+      [_] 3569196331144286580891694086354840879957 * (x * p) + 82427013679713821281168238473468643388953 * p = 0
+      [_] 71719424686280961538493156214404120749082 * (x * p) + -24984374318010006066241858604483886159699 * p = 0
+      [_] 240142648376852890681721327247696248406945 * (x * p) + 502035972803966730769452093500828845243574 * p = 0
+      [_] 218391972326591941275711888242259899977261 * (x * p) + 1680998538637970234772049290733873738848615 * p = 0
+      [_] 1025822621658194410944913626007094038916832 * (x * p) + -1528743806286143588929983217695819299840827 * p = 0
+      [_] 4606211671260726821764724095717101416591323 * (x * p) + 7180758351607360876614395382049658272417824 * p = 0
+      [_] 6637876662174819588679776905101645977356145 * (x * p) + 32243481698825087752353068670019709916139261 * p = 0
+      [_] 12329851712300628986313737954714771984070826 * (x * p) + -46465136635223737120758438335711521841493015 * p = 0
+      [_] 83454691772125624079699652199855837793705493 * (x * p) + 86308961986104402904196165683003403888495782 * p = 0
+      [_] 164055113330272469334902790916564109492620697 * (x * p) + 584182842404879368557897565398990864555938451 * p =
+            0
+      [_] 92017502414061960553189192649298536078076360 * (x * p) + -1148385793311907285344319536415948766448344879 * p =
+            0
+      [_] 1424438300554093167003887114363844374682573959 * (x * p) + 644122516898433723872324348545089752546534520 * p =
+            0
+      [_] 3629192384763845777139336994546443371501187357 * (x * p) +
+              9971068103878652169027209800546910622778017713 * p =
+            0
+      [_] 916509050412885162390801183092419491725544358 * (x * p) +
+              25404346693346920439975358961825103600508311499 * p =

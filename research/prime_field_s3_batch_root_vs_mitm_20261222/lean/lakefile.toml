@@ -1,0 +1,7 @@
+name = "s3Vieta"
+version = "0.1.0"
+defaultTargets = ["S3Vieta"]
+
+# Core Lean 4 only (no [[require]]).
+[[lean_lib]]
+name = "S3Vieta"

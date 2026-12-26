@@ -1,0 +1,1 @@
+arm=carry_coupled_box seed=101 metrics={"eta_fe_milli": 908, "eta_g1_milli": 1000, "eta_g2_milli": 885, "eta_milli": 940, "max_rank_y289": 215}

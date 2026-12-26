@@ -1,0 +1,6 @@
+bits=16 p=65521 r=65173 t=349 ord_r(p)=65172 attempt=3
+bits=20 p=1048573 r=1049941 t=-1367 ord_r(p)=1049940 attempt=6
+bits=24 p=16777213 r=16777381 t=-167 ord_r(p)=8388690 attempt=11
+bits=28 p=268435399 r=268419587 t=15813 ord_r(p)=268419586 attempt=2
+bits=32 p=4294967291 r=4294965679 t=1613 ord_r(p)=2147482839 attempt=140
+wrote ./frozen_instances.json ./frozen_secrets.json secrets_sha256 9715538e9352473eec26acee7e913f9e673cc038b93bc330f14892441be7e072

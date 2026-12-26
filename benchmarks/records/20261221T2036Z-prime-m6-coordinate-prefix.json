@@ -1,0 +1,84 @@
+{
+  "branch": "codex/prime-m6-coordinate-prefix-20261221",
+  "closed_utc": "2026-12-21T20:43:28+00:00",
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "/usr/bin/time -l -o experiments/prime-m6-coordinate-prefix-20261221/rss.txt python3 experiments/prime-m6-coordinate-prefix-20261221/screen.py > experiments/prime-m6-coordinate-prefix-20261221/raw.jsonl"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T20:36:49+00:00",
+      "wall_s": 3.673
+    }
+  ],
+  "commit": "615b95bd067e4e98ea9638fbd506412576f2b1ef",
+  "commit_dirty": false,
+  "created_utc": "2026-12-21T20:36:44+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261221-prime-m6-coordinate-prefix"
+  ],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261221T2036Z-prime-m6-coordinate-prefix",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 6,
+      "name": "independently_replayed_six_point_hits",
+      "note": "One frozen 3-curve x-bucket/random component panel; no cold ECDLP performance claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 17426.0
+    }
+  ],
+  "problem": "ic:prime-m6-coordinate-prefix",
+  "raw": [
+    {
+      "bytes": 8100,
+      "path": "experiments/prime-m6-coordinate-prefix-20261221/raw.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/2d/2d2ce0a56510bfd1a3ec2fe0c98b6205543de2056a74539436405617d725f12d",
+      "sha256": "2d2ce0a56510bfd1a3ec2fe0c98b6205543de2056a74539436405617d725f12d",
+      "uploaded": false
+    },
+    {
+      "bytes": 777,
+      "path": "experiments/prime-m6-coordinate-prefix-20261221/rss.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/a0/a0418e8248b94b1e2e1abd786dab025e35b1711d693a0620c7f3d25637d2ee27",
+      "sha256": "a0418e8248b94b1e2e1abd786dab025e35b1711d693a0620c7f3d25637d2ee27",
+      "uploaded": false
+    },
+    {
+      "bytes": 502,
+      "path": "experiments/prime-m6-coordinate-prefix-20261221/verification.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/cd/cdd56e1657e44b947d5a29468a6a0bdafa010f8490f0d30e1d0e2f3dd7db997f",
+      "sha256": "cdd56e1657e44b947d5a29468a6a0bdafa010f8490f0d30e1d0e2f3dd7db997f",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_coordinate_prefix_20261221/reports/run-20261221T2036Z/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_coordinate_prefix_20261221/reports/run-20261221T2036Z/graph.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-coordinate-prefix",
+  "status": "measured",
+  "summary": "Exact coordinate-x buckets matched random thinning in a 3-curve toy screen; explicit pair formation retains Omega(r^(2/3)) cold work.",
+  "validation": "experiments/prime-m6-coordinate-prefix-20261221/verification.txt"
+}

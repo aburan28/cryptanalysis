@@ -1,0 +1,11 @@
+{
+  "question_id": "sha256:2855a54b3264d67d96ad7b2644664eee62ff51b55e003b5379c43d10be33c0ab",
+  "statement": "Core Lean 4 package EquivariantPropagator.lean compiles cleanly via `lake build` under leanprover/lean4:v4.34.1 with 0 sorry and standard axioms only across all 21 theorems (G-equivariance, S_3 Semaev orbit soundness, and Z/B Z index-shift constancy obstruction)",
+  "type": "objective",
+  "verifier": {
+    "checker": "check_lean_build.py",
+    "checker_sha256": "10bb142561b8209a70a17705624beb355811f2c8c2d1ff7368a8cd3b8220181a",
+    "kind": "certificate",
+    "timeout_seconds": 180
+  }
+}

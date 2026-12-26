@@ -1,0 +1,970 @@
+{
+  "all_commitments_ok": true,
+  "all_public_Q_eq_dG": true,
+  "all_solver_rows_ok": true,
+  "censored_scalar_rows": 14,
+  "frozen_output_hashes_before_secret_read": {
+    "data/ladder_raw.json": "96e5c1c9519584788181dd8687229bb336044184aafcab535cb29760bc44fcb4",
+    "data/ladder_repeat16.json": "c20b70218a59a7d750ab9cae30406f12e776b1fd7a546341932f07fc192e0c7b"
+  },
+  "note": "Independent affine group law; no solver code imported. Secrets opened only after recording raw-output hashes.",
+  "repeat16_math_byte_equal": true,
+  "row_checks": [
+    {
+      "arm": "bsgs",
+      "bits": 16,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 0,
+      "verified": true
+    },
+    {
+      "arm": "rho",
+      "bits": 16,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 0,
+      "verified": true
+    },
+    {
+      "arm": "direct",
+      "bits": 16,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 0,
+      "verified": true
+    },
+    {
+      "arm": "bm_probe",
+      "bits": 16,
+      "full_rank_L": true,
+      "linear_complexity": 255,
+      "target_index": 0
+    },
+    {
+      "arm": "bsgs",
+      "bits": 16,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 1,
+      "verified": true
+    },
+    {
+      "arm": "rho",
+      "bits": 16,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 1,
+      "verified": true
+    },
+    {
+      "arm": "direct",
+      "bits": 16,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 1,
+      "verified": true
+    },
+    {
+      "arm": "bm_probe",
+      "bits": 16,
+      "full_rank_L": true,
+      "linear_complexity": 255,
+      "target_index": 1
+    },
+    {
+      "arm": "bsgs",
+      "bits": 16,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 2,
+      "verified": true
+    },
+    {
+      "arm": "rho",
+      "bits": 16,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 2,
+      "verified": true
+    },
+    {
+      "arm": "direct",
+      "bits": 16,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 2,
+      "verified": true
+    },
+    {
+      "arm": "bm_probe",
+      "bits": 16,
+      "full_rank_L": true,
+      "linear_complexity": 255,
+      "target_index": 2
+    },
+    {
+      "arm": "bsgs",
+      "bits": 16,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 3,
+      "verified": true
+    },
+    {
+      "arm": "rho",
+      "bits": 16,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 3,
+      "verified": true
+    },
+    {
+      "arm": "direct",
+      "bits": 16,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 3,
+      "verified": true
+    },
+    {
+      "arm": "bm_probe",
+      "bits": 16,
+      "full_rank_L": true,
+      "linear_complexity": 255,
+      "target_index": 3
+    },
+    {
+      "arm": "bsgs",
+      "bits": 16,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 4,
+      "verified": true
+    },
+    {
+      "arm": "rho",
+      "bits": 16,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 4,
+      "verified": true
+    },
+    {
+      "arm": "direct",
+      "bits": 16,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 4,
+      "verified": true
+    },
+    {
+      "arm": "bm_probe",
+      "bits": 16,
+      "full_rank_L": true,
+      "linear_complexity": 255,
+      "target_index": 4
+    },
+    {
+      "arm": "bsgs",
+      "bits": 20,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 0,
+      "verified": true
+    },
+    {
+      "arm": "rho",
+      "bits": 20,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 0,
+      "verified": true
+    },
+    {
+      "arm": "direct",
+      "bits": 20,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 0,
+      "verified": true
+    },
+    {
+      "arm": "bm_probe",
+      "bits": 20,
+      "full_rank_L": true,
+      "linear_complexity": 255,
+      "target_index": 0
+    },
+    {
+      "arm": "bsgs",
+      "bits": 20,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 1,
+      "verified": true
+    },
+    {
+      "arm": "rho",
+      "bits": 20,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 1,
+      "verified": true
+    },
+    {
+      "arm": "direct",
+      "bits": 20,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 1,
+      "verified": true
+    },
+    {
+      "arm": "bm_probe",
+      "bits": 20,
+      "full_rank_L": true,
+      "linear_complexity": 255,
+      "target_index": 1
+    },
+    {
+      "arm": "bsgs",
+      "bits": 20,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 2,
+      "verified": true
+    },
+    {
+      "arm": "rho",
+      "bits": 20,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 2,
+      "verified": true
+    },
+    {
+      "arm": "direct",
+      "bits": 20,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 2,
+      "verified": true
+    },
+    {
+      "arm": "bm_probe",
+      "bits": 20,
+      "full_rank_L": true,
+      "linear_complexity": 255,
+      "target_index": 2
+    },
+    {
+      "arm": "bsgs",
+      "bits": 20,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 3,
+      "verified": true
+    },
+    {
+      "arm": "rho",
+      "bits": 20,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 3,
+      "verified": true
+    },
+    {
+      "arm": "direct",
+      "bits": 20,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 3,
+      "verified": true
+    },
+    {
+      "arm": "bm_probe",
+      "bits": 20,
+      "full_rank_L": true,
+      "linear_complexity": 255,
+      "target_index": 3
+    },
+    {
+      "arm": "bsgs",
+      "bits": 20,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 4,
+      "verified": true
+    },
+    {
+      "arm": "rho",
+      "bits": 20,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 4,
+      "verified": true
+    },
+    {
+      "arm": "direct",
+      "bits": 20,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 4,
+      "verified": true
+    },
+    {
+      "arm": "bm_probe",
+      "bits": 20,
+      "full_rank_L": true,
+      "linear_complexity": 255,
+      "target_index": 4
+    },
+    {
+      "arm": "bsgs",
+      "bits": 24,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 0,
+      "verified": true
+    },
+    {
+      "arm": "rho",
+      "bits": 24,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 0,
+      "verified": true
+    },
+    {
+      "arm": "direct",
+      "bits": 24,
+      "censored": true,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 0,
+      "verified": false
+    },
+    {
+      "arm": "bm_probe",
+      "bits": 24,
+      "full_rank_L": true,
+      "linear_complexity": 255,
+      "target_index": 0
+    },
+    {
+      "arm": "bsgs",
+      "bits": 24,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 1,
+      "verified": true
+    },
+    {
+      "arm": "rho",
+      "bits": 24,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 1,
+      "verified": true
+    },
+    {
+      "arm": "direct",
+      "bits": 24,
+      "censored": true,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 1,
+      "verified": false
+    },
+    {
+      "arm": "bm_probe",
+      "bits": 24,
+      "full_rank_L": true,
+      "linear_complexity": 255,
+      "target_index": 1
+    },
+    {
+      "arm": "bsgs",
+      "bits": 24,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 2,
+      "verified": true
+    },
+    {
+      "arm": "rho",
+      "bits": 24,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 2,
+      "verified": true
+    },
+    {
+      "arm": "direct",
+      "bits": 24,
+      "censored": true,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 2,
+      "verified": false
+    },
+    {
+      "arm": "bm_probe",
+      "bits": 24,
+      "full_rank_L": true,
+      "linear_complexity": 255,
+      "target_index": 2
+    },
+    {
+      "arm": "bsgs",
+      "bits": 24,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 3,
+      "verified": true
+    },
+    {
+      "arm": "rho",
+      "bits": 24,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 3,
+      "verified": true
+    },
+    {
+      "arm": "direct",
+      "bits": 24,
+      "censored": true,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 3,
+      "verified": false
+    },
+    {
+      "arm": "bm_probe",
+      "bits": 24,
+      "full_rank_L": true,
+      "linear_complexity": 255,
+      "target_index": 3
+    },
+    {
+      "arm": "bsgs",
+      "bits": 24,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 4,
+      "verified": true
+    },
+    {
+      "arm": "rho",
+      "bits": 24,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 4,
+      "verified": true
+    },
+    {
+      "arm": "direct",
+      "bits": 24,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 4,
+      "verified": true
+    },
+    {
+      "arm": "bm_probe",
+      "bits": 24,
+      "full_rank_L": true,
+      "linear_complexity": 255,
+      "target_index": 4
+    },
+    {
+      "arm": "bsgs",
+      "bits": 28,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 0,
+      "verified": true
+    },
+    {
+      "arm": "rho",
+      "bits": 28,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 0,
+      "verified": true
+    },
+    {
+      "arm": "direct",
+      "bits": 28,
+      "censored": true,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 0,
+      "verified": false
+    },
+    {
+      "arm": "bm_probe",
+      "bits": 28,
+      "full_rank_L": true,
+      "linear_complexity": 255,
+      "target_index": 0
+    },
+    {
+      "arm": "bsgs",
+      "bits": 28,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 1,
+      "verified": true
+    },
+    {
+      "arm": "rho",
+      "bits": 28,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 1,
+      "verified": true
+    },
+    {
+      "arm": "direct",
+      "bits": 28,
+      "censored": true,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 1,
+      "verified": false
+    },
+    {
+      "arm": "bm_probe",
+      "bits": 28,
+      "full_rank_L": true,
+      "linear_complexity": 255,
+      "target_index": 1
+    },
+    {
+      "arm": "bsgs",
+      "bits": 28,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 2,
+      "verified": true
+    },
+    {
+      "arm": "rho",
+      "bits": 28,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 2,
+      "verified": true
+    },
+    {
+      "arm": "direct",
+      "bits": 28,
+      "censored": true,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 2,
+      "verified": false
+    },
+    {
+      "arm": "bm_probe",
+      "bits": 28,
+      "full_rank_L": true,
+      "linear_complexity": 255,
+      "target_index": 2
+    },
+    {
+      "arm": "bsgs",
+      "bits": 28,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 3,
+      "verified": true
+    },
+    {
+      "arm": "rho",
+      "bits": 28,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 3,
+      "verified": true
+    },
+    {
+      "arm": "direct",
+      "bits": 28,
+      "censored": true,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 3,
+      "verified": false
+    },
+    {
+      "arm": "bm_probe",
+      "bits": 28,
+      "full_rank_L": true,
+      "linear_complexity": 255,
+      "target_index": 3
+    },
+    {
+      "arm": "bsgs",
+      "bits": 28,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 4,
+      "verified": true
+    },
+    {
+      "arm": "rho",
+      "bits": 28,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 4,
+      "verified": true
+    },
+    {
+      "arm": "direct",
+      "bits": 28,
+      "censored": true,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 4,
+      "verified": false
+    },
+    {
+      "arm": "bm_probe",
+      "bits": 28,
+      "full_rank_L": true,
+      "linear_complexity": 255,
+      "target_index": 4
+    },
+    {
+      "arm": "bsgs",
+      "bits": 32,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 0,
+      "verified": true
+    },
+    {
+      "arm": "rho",
+      "bits": 32,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 0,
+      "verified": true
+    },
+    {
+      "arm": "direct",
+      "bits": 32,
+      "censored": true,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 0,
+      "verified": false
+    },
+    {
+      "arm": "bm_probe",
+      "bits": 32,
+      "full_rank_L": true,
+      "linear_complexity": 255,
+      "target_index": 0
+    },
+    {
+      "arm": "bsgs",
+      "bits": 32,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 1,
+      "verified": true
+    },
+    {
+      "arm": "rho",
+      "bits": 32,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 1,
+      "verified": true
+    },
+    {
+      "arm": "direct",
+      "bits": 32,
+      "censored": true,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 1,
+      "verified": false
+    },
+    {
+      "arm": "bm_probe",
+      "bits": 32,
+      "full_rank_L": true,
+      "linear_complexity": 255,
+      "target_index": 1
+    },
+    {
+      "arm": "bsgs",
+      "bits": 32,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 2,
+      "verified": true
+    },
+    {
+      "arm": "rho",
+      "bits": 32,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 2,
+      "verified": true
+    },
+    {
+      "arm": "direct",
+      "bits": 32,
+      "censored": true,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 2,
+      "verified": false
+    },
+    {
+      "arm": "bm_probe",
+      "bits": 32,
+      "full_rank_L": true,
+      "linear_complexity": 255,
+      "target_index": 2
+    },
+    {
+      "arm": "bsgs",
+      "bits": 32,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 3,
+      "verified": true
+    },
+    {
+      "arm": "rho",
+      "bits": 32,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 3,
+      "verified": true
+    },
+    {
+      "arm": "direct",
+      "bits": 32,
+      "censored": true,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 3,
+      "verified": false
+    },
+    {
+      "arm": "bm_probe",
+      "bits": 32,
+      "full_rank_L": true,
+      "linear_complexity": 255,
+      "target_index": 3
+    },
+    {
+      "arm": "bsgs",
+      "bits": 32,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 4,
+      "verified": true
+    },
+    {
+      "arm": "rho",
+      "bits": 32,
+      "censored": false,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 4,
+      "verified": true
+    },
+    {
+      "arm": "direct",
+      "bits": 32,
+      "censored": true,
+      "scalar_matches_secret_and_curve": true,
+      "target_index": 4,
+      "verified": false
+    },
+    {
+      "arm": "bm_probe",
+      "bits": 32,
+      "full_rank_L": true,
+      "linear_complexity": 255,
+      "target_index": 4
+    }
+  ],
+  "rows_verified": 100,
+  "schema": "classical-prime-ecdlp-external-verification/v1",
+  "target_details": [
+    {
+      "Q_eq_dG": true,
+      "bits": 16,
+      "commitment_ok": true,
+      "on_curve": true,
+      "target_index": 0
+    },
+    {
+      "Q_eq_dG": true,
+      "bits": 16,
+      "commitment_ok": true,
+      "on_curve": true,
+      "target_index": 1
+    },
+    {
+      "Q_eq_dG": true,
+      "bits": 16,
+      "commitment_ok": true,
+      "on_curve": true,
+      "target_index": 2
+    },
+    {
+      "Q_eq_dG": true,
+      "bits": 16,
+      "commitment_ok": true,
+      "on_curve": true,
+      "target_index": 3
+    },
+    {
+      "Q_eq_dG": true,
+      "bits": 16,
+      "commitment_ok": true,
+      "on_curve": true,
+      "target_index": 4
+    },
+    {
+      "Q_eq_dG": true,
+      "bits": 20,
+      "commitment_ok": true,
+      "on_curve": true,
+      "target_index": 0
+    },
+    {
+      "Q_eq_dG": true,
+      "bits": 20,
+      "commitment_ok": true,
+      "on_curve": true,
+      "target_index": 1
+    },
+    {
+      "Q_eq_dG": true,
+      "bits": 20,
+      "commitment_ok": true,
+      "on_curve": true,
+      "target_index": 2
+    },
+    {
+      "Q_eq_dG": true,
+      "bits": 20,
+      "commitment_ok": true,
+      "on_curve": true,
+      "target_index": 3
+    },
+    {
+      "Q_eq_dG": true,
+      "bits": 20,
+      "commitment_ok": true,
+      "on_curve": true,
+      "target_index": 4
+    },
+    {
+      "Q_eq_dG": true,
+      "bits": 24,
+      "commitment_ok": true,
+      "on_curve": true,
+      "target_index": 0
+    },
+    {
+      "Q_eq_dG": true,
+      "bits": 24,
+      "commitment_ok": true,
+      "on_curve": true,
+      "target_index": 1
+    },
+    {
+      "Q_eq_dG": true,
+      "bits": 24,
+      "commitment_ok": true,
+      "on_curve": true,
+      "target_index": 2
+    },
+    {
+      "Q_eq_dG": true,
+      "bits": 24,
+      "commitment_ok": true,
+      "on_curve": true,
+      "target_index": 3
+    },
+    {
+      "Q_eq_dG": true,
+      "bits": 24,
+      "commitment_ok": true,
+      "on_curve": true,
+      "target_index": 4
+    },
+    {
+      "Q_eq_dG": true,
+      "bits": 28,
+      "commitment_ok": true,
+      "on_curve": true,
+      "target_index": 0
+    },
+    {
+      "Q_eq_dG": true,
+      "bits": 28,
+      "commitment_ok": true,
+      "on_curve": true,
+      "target_index": 1
+    },
+    {
+      "Q_eq_dG": true,
+      "bits": 28,
+      "commitment_ok": true,
+      "on_curve": true,
+      "target_index": 2
+    },
+    {
+      "Q_eq_dG": true,
+      "bits": 28,
+      "commitment_ok": true,
+      "on_curve": true,
+      "target_index": 3
+    },
+    {
+      "Q_eq_dG": true,
+      "bits": 28,
+      "commitment_ok": true,
+      "on_curve": true,
+      "target_index": 4
+    },
+    {
+      "Q_eq_dG": true,
+      "bits": 32,
+      "commitment_ok": true,
+      "on_curve": true,
+      "target_index": 0
+    },
+    {
+      "Q_eq_dG": true,
+      "bits": 32,
+      "commitment_ok": true,
+      "on_curve": true,
+      "target_index": 1
+    },
+    {
+      "Q_eq_dG": true,
+      "bits": 32,
+      "commitment_ok": true,
+      "on_curve": true,
+      "target_index": 2
+    },
+    {
+      "Q_eq_dG": true,
+      "bits": 32,
+      "commitment_ok": true,
+      "on_curve": true,
+      "target_index": 3
+    },
+    {
+      "Q_eq_dG": true,
+      "bits": 32,
+      "commitment_ok": true,
+      "on_curve": true,
+      "target_index": 4
+    }
+  ],
+  "verified_scalar_rows": 61,
+  "verified_utc": "2026-12-25T13:58:07Z"
+}

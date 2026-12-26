@@ -1,0 +1,239 @@
+# Experiment Spec: PRIME-BGG-TROPICAL-BSG-20261225
+# Wave 48C — Deep Prime-Field E(F_p) Structural Probe (BGG IDEA-152, Tropical/BKK Mixed Volume, BSG Additive Energy)
+# Implementation Commit: e7b3e1caed108cf3ca065ab734c5d8124d50a690
+# Otto Audit Status: accept (score 159, 4 entries, head sha256:385b308af56da5972722e77418ee101a343c3e59399219db83820f4ecf2118b6) [pcc:unverified]
+# Lean 4 Verification: 52 theorems (0 sorry) in research/prime_field_bgg_tropical_bsg_20261225/lean/BggTropicalBsgEnergy.lean [pcc:unverified]
+# Empirical Verdict: CLOSED_OBSTRUCTED (falsifier_triggered=false, P1 32 curves 6848/6848 d^2=0 0/32 reg drops 32/32 Betti match 32/32 split drops, P2 27/27 Cayley=Minkowski & msolve parity S3_MV/Bez=0.500 S4_MV/Bez=0.333 toric=64.0x, P3 48 curves 48/48 Velu & W=16 rho mean_S=2.0678 max|Z|=1.704 AP_sep=2322.3x/251.3x 96/96 exact AP formula, wall_s=41.218s) [pcc:unverified]
+schema: crypto.experiment/v1
+id: EXP-PRIME-BGG-TROPICAL-BSG-001
+version: 1
+title: "Prime-Field E(F_p) Structural Probe: BGG Exterior Kernel (IDEA-152), Tropical/BKK Mixed Volume, and BSG Additive Energy"
+status: draft
+owner: antigravity
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - bgg-correspondence
+  - tate-resolution
+  - idea-152
+  - tropical-geometry
+  - bkk-mixed-volume
+  - additive-combinatorics
+  - bsg-energy
+  - lean4
+links:
+  protocol: research/prime_field_bgg_tropical_bsg_20261225/PROTOCOL.md
+  results: research/prime_field_bgg_tropical_bsg_20261225/REPORT.md
+  predecessors:
+    - IDEA-152
+question:
+  summary: >-
+    Across public synthetic prime-order E(F_p) curves, do three distinct algebraic-geometric
+    and additive-combinatorics mechanisms uncover any sub-rho structural collapse:
+    (1) under the Bernstein-Gel'fand-Gel'fand (BGG) correspondence (IDEA-152), do the
+    exact F_p linear exterior differential matrices d_{k,j} of homogenized prime-field
+    Semaev S_3 and S_4 + factor-base ideals across 32 curves (10..18b, j=0, j=1728, generic)
+    exhibit any Castelnuovo-Mumford regularity drop or early exterior cohomology relative
+    to matched generic complete-intersection nulls (with a planted reducible/split positive
+    control); (2) do exact Newton polytopes NP(S_3), NP(S_4) (raw and elementary-symmetric)
+    and exact BKK mixed volumes / Cayley-trick mixed cells vs dense Bezout and msolve 0.11.0
+    F4 root/cell counts across p in {307, 1009, 4099} and |B| in {4, 6, 8} (with a >=10x
+    toric positive control) ever reduce complexity below O(|B|^m) or Pollard rho; (3) across
+    48 prime-order curves (12..20b) and 6 structured factor bases (interval_x, arith_prog_x,
+    qr_subgroup_x, small_y, velu_isogeny_image, planted_group_ap positive control) plus
+    random_subset_null at B ~ N^{1/3} and N^{1/2}, does any coordinate-defined factor base
+    escape maximal doubling K ~ B/2 or random-null additive energy E_+(A) - (2B^2 - B) ~ B^4/N
+    (benchmarked alongside W=16 Pollard rho); and (4) does zero-dep core Lean 4 prove >=32
+    theorems (0 sorry) formalizing BGG d^2=0, BKK bounds, Cauchy-Schwarz additive energy,
+    AP exact formulas, and BSG/birthday collision lower bounds?
+  questions:
+    - id: Q1
+      text: "Across 32 prime-field curves (10..18b; j=0, j=1728, generic), do exact F_p BGG exterior differential complexes d_{k,j} of homogenized S_3 and S_4 + factor-base ideals satisfy d^2=0 (100%) and match generic complete-intersection Betti tables/regularity while planted_reducible_ctrl cleanly drops regularity?"
+    - id: Q2
+      text: "Across p in {307, 1009, 4099} and |B| in {4, 6, 8}, do exact Newton polytopes and BKK/Cayley-trick mixed volumes of raw and symmetric S_3/S_4 systems confirm only constant-factor MV/Bezout ratios and O(|B|^m) msolve 0.11.0 root/F4 scaling while the sparse toric positive control collapses >=10x?"
+    - id: Q3
+      text: "Across 48 prime-order curves (12..20b) at B ~ N^{1/3} and N^{1/2}, do all 5 coordinate-defined factor bases achieve K ~ B/2 and random-null excess additive energy (|Z| < 2.5) while planted_group_ap separates by >100x (K < 2.0), alongside verified W=16 Pollard rho?"
+    - id: Q4
+      text: "Does zero-dep core Lean 4 (leanprover/lean4:v4.34.1) prove >=32 theorems with 0 sorry and standard axioms only covering BGG d^2=0, BKK bounds, Cauchy-Schwarz additive energy, AP exact formulas, and random-null birthday/BSG collision lower bounds?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "100% exact d^2=0 zero matrices, 0/32 E(F_p) curves drop Castelnuovo-Mumford regularity below generic_null, and 32/32 planted_reducible_ctrl instances drop regularity by 1 [pcc:unverified]."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "Exact MV/Bezout = 0.500 for raw S_3 and 0.333 for raw S_4, 100% msolve 0.11.0 solution parity, no monomial-order collapse below O(|B|^m), and >=10x collapse on toric_sparse_ctrl [pcc:unverified]."
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: "All 5 coordinate-defined factor bases match random_subset_null with |Z| < 2.5 and K ~ B/2, planted_group_ap separates by >100x with K < 2.0, and W=16 Pollard rho recovers 48/48 logs [pcc:unverified]."
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: "Lean 4 compiles >=32 theorems with 0 sorry and standard axioms only [pcc:unverified]."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-bgg-tropical-bsg-20261225
+  commit: e7b3e1caed108cf3ca065ab734c5d8124d50a690
+  frozen:
+    - path: research/prime_field_bgg_tropical_bsg_20261225/PROTOCOL.md
+      sha256: 1325dee5eb877636d4bd81a9ef6a230918f966c72a34300fbc48885f2005ede4
+    - path: research/prime_field_bgg_tropical_bsg_20261225/PREDICTIONS.md
+      sha256: 2b5bfa5a583482297789360a2f5eeec7312f5a9ed1c1a354fc99762f60c7bf61
+    - path: research/prime_field_bgg_tropical_bsg_20261225/SEEDS.json
+      sha256: 4a332546bae765abcea798d70fdd38496125400c2c3941183627f72ae02be169
+    - path: research/prime_field_bgg_tropical_bsg_20261225/native/Cargo.toml
+      sha256: f3f3016226dea1f0a2bda9369183665eada69591da5e100f0fc2fd72e14fe29e
+    - path: research/prime_field_bgg_tropical_bsg_20261225/lean/BggTropicalBsgEnergy.lean
+      sha256: e79f447c2ae686d81b960d4d901404f733528d391eb891c33c674905340fbb2c
+paths:
+  root: research/prime_field_bgg_tropical_bsg_20261225
+  out: research/prime_field_bgg_tropical_bsg_20261225/results
+matrix:
+  axes:
+    panel1_ideal:
+      - s3
+      - s3fb
+      - s4sym
+      - s4symci
+      - s4raw
+      - gennull
+      - split
+    panel2_prime: [307, 1009, 4099]
+    panel2_fb: [4, 6, 8]
+    panel3_family:
+      - intx
+      - apx
+      - qrx
+      - smally
+      - velu
+      - gap
+      - rand
+    panel3_regime: [r13, r12]
+  id_template: "{{panel1_ideal}}-p{{panel2_prime}}-b{{panel2_fb}}-{{panel3_family}}-{{panel3_regime}}"
+steps:
+  - id: rust-tests
+    title: "Run zero-dependency Rust unit tests"
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/prime_field_bgg_tropical_bsg_20261225/native/Cargo.toml]
+    timeout_s: 60
+    on_failure: stop
+  - id: lean-proofs
+    title: "Kernel-check core Lean 4 proofs of BGG d^2=0, BKK bounds, Cauchy-Schwarz additive energy, AP energy, and BSG birthday bounds"
+    scope: once
+    runs_on: host
+    cwd: research/prime_field_bgg_tropical_bsg_20261225/lean
+    argv: [lake, build]
+    timeout_s: 60
+    on_failure: stop
+  - id: measure-bgg-tropical-bsg
+    title: "Execute Panel 1 (BGG exterior kernel), Panel 2 (Tropical/BKK mixed volume + msolve 0.11.0), and Panel 3 (Elliptic additive energy + BSG + W=16 Pollard rho)"
+    scope: once
+    runs_on: host
+    needs: [rust-tests, lean-proofs]
+    argv:
+      - cargo
+      - run
+      - --release
+      - --manifest-path
+      - research/prime_field_bgg_tropical_bsg_20261225/native/Cargo.toml
+      - --
+      - --seeds
+      - research/prime_field_bgg_tropical_bsg_20261225/SEEDS.json
+      - --out
+      - research/prime_field_bgg_tropical_bsg_20261225/results/measurements.json
+    timeout_s: 45
+    on_failure: stop
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      paid: false
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.0125
+metrics:
+  - id: panel1-d2-zero-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of Panel 1 BGG exterior differential compositions d_{k+1,j-1} o d_{k,j} that are identically zero mod p (required 1.0) [pcc:unverified]."
+    source:
+      file: research/prime_field_bgg_tropical_bsg_20261225/results/measurements.json
+      path: panel1.d2_zero_rate
+    primary: true
+  - id: panel1-curve-reg-drop-count
+    kind: derived
+    unit: count
+    description: "Number of E(F_p) curves out of 32 with Castelnuovo-Mumford regularity strictly below generic_null [pcc:unverified]."
+    source:
+      file: research/prime_field_bgg_tropical_bsg_20261225/results/measurements.json
+      path: panel1.curve_reg_drop_count
+    primary: true
+  - id: panel2-s3-mv-bezout-ratio
+    kind: derived
+    unit: ratio
+    description: "Exact BKK mixed volume divided by dense Bezout bound for raw prime-field S_3 + f_B system [pcc:unverified]."
+    source:
+      file: research/prime_field_bgg_tropical_bsg_20261225/results/measurements.json
+      path: panel2.s3_raw_mv_bezout_ratio
+    primary: true
+  - id: panel3-max-coord-abs-z
+    kind: derived
+    unit: ratio
+    description: "Maximum absolute aggregate Z-score of excess additive energy across all 5 coordinate-defined factor bases vs random_subset_null [pcc:unverified]."
+    source:
+      file: research/prime_field_bgg_tropical_bsg_20261225/results/measurements.json
+      path: panel3.max_coord_abs_z
+    primary: true
+  - id: panel3-rho-mean-s
+    kind: derived
+    unit: S
+    description: "Mean group operations divided by sqrt(N) for matched W=16 cycle-free Pollard rho across 48 prime-order curves [pcc:unverified]."
+    source:
+      file: research/prime_field_bgg_tropical_bsg_20261225/results/measurements.json
+      path: panel3.rho_mean_s
+    primary: true
+outcome:
+  decision_rules:
+    - id: FALSIFIER-BGG-TROPICAL-BSG
+      about: [Q1, Q2, Q3]
+      when: "Any E(F_p) curve drops BGG Castelnuovo-Mumford regularity below generic_null, OR any S_3/S_4 system exhibits MV/Bezout < 0.10 or sub-O(|B|^m) msolve F4 collapse, OR any coordinate-defined factor base achieves K < 0.25*B or excess ratio > 1.5 with |Z| >= 3.0"
+      verdict: "falsifier-triggered (genuine prime-field BGG regularity, tropical/BKK, or BSG additive-energy structural advantage detected)"
+    - id: CLOSED-OBSTRUCTED-BGG-TROPICAL-BSG
+      about: [Q1, Q2, Q3, Q4]
+      when: "Panel 1 confirms 100% d^2=0, 0/32 regularity drops, and 32/32 planted_reducible_ctrl drops; Panel 2 confirms constant MV/Bezout (0.500 S_3, 0.333 S_4), 100% msolve parity, and >=10x toric control collapse; Panel 3 confirms all 5 coordinate bases match random_subset_null (|Z| < 2.5, K ~ B/2) while planted_group_ap separates >100x (K < 2.0) and W=16 rho recovers 48/48; runtime < 45 s; and Lean 4 proves >=32 theorems with 0 sorry"
+      verdict: "closed_obstructed (all three prime-field mechanisms — BGG/Tate exterior kernel IDEA-152, tropical/BKK mixed volume & monomial orders, and BSG additive energy — match generic null behavior with no sub-rho compression route)"
+  invalidation:
+    - "Any nonzero entry in any BGG differential square d_{k+1,j-1} o d_{k,j}."
+    - "Failure of any positive control (planted_reducible_ctrl, toric_sparse_ctrl, planted_group_ap)."
+    - "Any msolve solution-set parity mismatch, failed Velu 3-isogeny certification, or failed Pollard rho log verification."
+    - "Any sorry or non-standard axiom in lean/BggTropicalBsgEnergy.lean."
+  censoring:
+    - "Total runtime across Panels 1-3 must remain strictly < 45 s with 0 censored cells."
+reporting:
+  results_file: research/prime_field_bgg_tropical_bsg_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_bgg_tropical_bsg_20261225/results/measurements.json
+    - research/prime_field_bgg_tropical_bsg_20261225/REPORT.md
+    - research/prime_field_bgg_tropical_bsg_20261225/REPORT.svg
+    - research/prime_field_bgg_tropical_bsg_20261225/REPORT.pdf
+    - research/prime_field_bgg_tropical_bsg_20261225/otto_lab/ledger.jsonl
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+  escalate_on: [gate_failed, step_failed, spec_drift, any_error]

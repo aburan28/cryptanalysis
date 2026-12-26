@@ -1,0 +1,15 @@
+{
+  "schema": "quasilinear-relations-seeds/v1",
+  "master_seed": "0x6b65792d636c7964652d66726f67",
+  "generator": "residual_walk::generate_instance StdRng custody; candidate streams use SplitMix64",
+  "bits": [16, 20, 24, 28],
+  "curve_seeds": [11, 23, 37, 53, 71],
+  "beta_schedules": [0.3333333333333333, 0.4],
+  "fixed_p_sweep": {"bits": 24, "beta": [0.25, 0.3333333333333333, 0.4, 0.45]},
+  "partial_pool_epsilon": 0.10,
+  "inversion_weight": 16,
+  "inversion_sensitivity": [0, 32],
+  "streams": ["factor-base", "walk-a", "walk-b", "target-held-out", "mutation-control"],
+  "repeatability": "one identical rerun; not an independent replicate",
+  "caps": {"f_mul_eq": 2000000000, "memory_gib": 2, "cpu_seconds": 600}
+}

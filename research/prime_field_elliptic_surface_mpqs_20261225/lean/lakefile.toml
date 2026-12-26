@@ -1,0 +1,6 @@
+name = "ellipticSurfaceMpqsAudit"
+version = "0.1.0"
+defaultTargets = ["EllipticSurfaceMpqsAudit"]
+
+[[lean_lib]]
+name = "EllipticSurfaceMpqsAudit"

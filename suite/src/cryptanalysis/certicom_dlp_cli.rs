@@ -16,6 +16,7 @@ pub enum Method {
     Bsgs,
     #[value(alias = "ic")]
     IndexCalculus,
+    PrecomputedRho,
 }
 
 #[derive(Args, Debug)]
@@ -68,6 +69,15 @@ pub struct SolveArgs {
     pub max_base_candidates: u64,
     #[arg(long, default_value_t = 1)]
     pub seed: u64,
+    /// Precomputed-rho method: distinguished-point bits (DP probability 2^-dp_bits).
+    #[arg(long, default_value_t = 12)]
+    pub precompute_dp_bits: u32,
+    /// Precomputed-rho method: r-adding walk bucket count (a power of two).
+    #[arg(long, default_value_t = 32)]
+    pub precompute_buckets: u32,
+    /// Precomputed-rho method: offline walk-step budget (also the online cap).
+    #[arg(long, default_value_t = 1_000_000)]
+    pub precompute_steps: u64,
     /// BSGS interval lower bound (default 0).
     #[arg(long)]
     pub interval_lo: Option<String>,
@@ -226,6 +236,24 @@ pub fn run(args: &SolveArgs) -> Result<Value, String> {
                 }
                 None => dlp::index_calculus(&group, &target, &opts, input.as_ref())?,
             }
+        }
+        Method::PrecomputedRho => {
+            let pre = crate::cryptanalysis::preprocessing_rho_ec::PrecomputeOptions {
+                walk: crate::cryptanalysis::preprocessing_rho_ec::WalkParams {
+                    buckets: args.precompute_buckets,
+                    dp_bits: args.precompute_dp_bits,
+                    seed: args.seed,
+                },
+                max_steps: args.precompute_steps,
+                max_entries: opts.max_table_entries,
+                max_walk_steps: opts.max_iterations,
+            };
+            let online = crate::cryptanalysis::preprocessing_rho_ec::OnlineOptions {
+                max_steps: args.precompute_steps,
+                max_walk_steps: opts.max_iterations,
+                max_restarts: opts.max_restarts,
+            };
+            dlp::precomputed_rho_solve(&group, &target, &pre, &online)?
         }
     };
     if let Some(worker) = &worker {

@@ -1,0 +1,44 @@
+{
+  "experiment_id": "FP6-JV-WALK-AND-TESKE-20261222",
+  "protocol_version": 1,
+  "primes": [7, 11, 13, 17],
+  "dlp_primes": [7, 11, 13],
+  "bfs_component_cap": 256,
+  "random_census_samples": {
+    "7": 500,
+    "11": 400,
+    "13": 300,
+    "17": 200
+  },
+  "weak_class_roots": {
+    "7": 24,
+    "11": 32,
+    "13": 32,
+    "17": 24
+  },
+  "dlp_instances_per_prime": {
+    "7": 6,
+    "11": 6,
+    "13": 6
+  },
+  "seeds": {
+    "census_7": 100701,
+    "census_11": 101101,
+    "census_13": 101301,
+    "census_17": 101701,
+    "weak_roots_7": 200701,
+    "weak_roots_11": 201101,
+    "weak_roots_13": 201301,
+    "weak_roots_17": 201701,
+    "dlp_main_7": 300701,
+    "dlp_main_11": 301101,
+    "dlp_main_13": 301301,
+    "dlp_aa_a_7": 400701,
+    "dlp_aa_b_7": 400702,
+    "dlp_aa_a_11": 401101,
+    "dlp_aa_b_11": 401102,
+    "dlp_aa_a_13": 401301,
+    "dlp_aa_b_13": 401302,
+    "planted_control": 500001
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "experiment_id": "MAHALANOBIS-VERONESE-MINORS-20261223",
+  "policy": "isogeny-labs/experiment-seeds/v1",
+  "atlas_leads": [
+    "LEAD-EXO-minors-guess-and-determine"
+  ],
+  "source_papers": [
+    "arXiv:1703.07544v3",
+    "arXiv:2005.05039v3",
+    "arXiv:2310.04132v1",
+    "arXiv:2607.09814v2"
+  ],
+  "master_seed_hex": "0x2310041322607098",
+  "prng": "SplitMix64 (exact 64-bit wrapping Weyl+avalanche stream, deterministic domain-keyed)",
+  "streams": [
+    "A",
+    "A_prime"
+  ],
+  "ladder": {
+    "bit_rungs": [
+      12,
+      15,
+      18,
+      21,
+      24,
+      28
+    ],
+    "instances_per_rung_per_stream": 10,
+    "instances_per_rung_total": 20,
+    "total_curve_instances": 120,
+    "parameterization_rule": "smallest n_prime >= 1 with l = 3 * n_prime and C(2l, l) >= N",
+    "fm_weights": {
+      "mul": 1,
+      "sqr": 1,
+      "inv_headline": 10,
+      "inv_sensitivity": [
+        5,
+        10,
+        40
+      ]
+    },
+    "fm_cap_per_row": 80000000,
+    "randmat_census_kernels_per_instance": 16,
+    "inflated_diagnostic_rungs": [
+      12,
+      15,
+      18
+    ],
+    "inflated_n_prime_delta": 2,
+    "rho_adding_walk_branches": 16
+  },
+  "arms": [
+    "rho_neg_w16",
+    "rho_neg_aa",
+    "V1_all_2_minors",
+    "V2_gesc_schur",
+    "V3a_apm_2",
+    "V3b_apm_3",
+    "V4_gd_defect",
+    "minors_randmat_null",
+    "minors_planted_posctrl"
+  ],
+  "domains": {
+    "instance_gen_stream_a": "0x4D564D2026122301",
+    "instance_gen_stream_a_prime": "0x4D564D2026122302",
+    "rho_neg_w16": "0x4D564D2026122311",
+    "rho_neg_aa": "0x4D564D2026122312",
+    "v1_all_2_minors": "0x4D564D2026122321",
+    "v2_gesc_schur": "0x4D564D2026122322",
+    "v3a_apm_2": "0x4D564D2026122323",
+    "v3b_apm_3": "0x4D564D2026122324",
+    "v4_gd_defect": "0x4D564D2026122325",
+    "minors_randmat_null": "0x4D564D2026122331",
+    "minors_planted_posctrl": "0x4D564D2026122332",
+    "inflated_n_prime_diag": "0x4D564D2026122341"
+  },
+  "falsifier": "LEAD-EXO-minors-guess-and-determine is closed_obstructed (toy scope, implemented variants V1-V4) iff: (1) minors_planted_posctrl recovers [k]P == Q in 1 kernel on 100% (120/120) of 2-dev and 3-dev planted instances and 100% of completed rows across all arms verify [k]P == Q; (2) rho_neg_w16 / rho_neg_aa median FM ratio 95% CI contains 1.00 with alpha_rho ~ 0.50; (3) headline min-median minors variant has fitted OLS exponent lower 95% bootstrap bound alpha_lo > 0.50 and exceeds rho_neg_w16 median FM at every rung (12..28b); and (4) elliptic left-kernel matrices show no structural FM saving over minors_randmat_null uniform random matrices."
+}

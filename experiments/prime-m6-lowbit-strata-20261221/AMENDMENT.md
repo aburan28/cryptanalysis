@@ -1,0 +1,3 @@
+# Pre-repeat control amendment, 2026-12-21 UTC
+
+The first frozen run is retained in `raw-initial.txt`. The shuffled control selected stratum 4 (the projective infinity bucket) on the middle curve. That bucket has zero target hits and is structurally unlike the four finite low-bit buckets, so it is an unsuitable random priority control. Before rerunning, restrict the shuffled first choice to the four finite buckets 0..3. Keep all curves, bases, targets, tuple order, seed streams, costs, and candidate top-stratum rule unchanged. The infinity bucket remains counted in the full table and as an exceptional branch. This amendment changes no candidate output.

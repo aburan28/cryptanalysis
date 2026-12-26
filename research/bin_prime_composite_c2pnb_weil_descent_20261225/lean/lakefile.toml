@@ -1,0 +1,6 @@
+name = "compositeC2pnbWeilDescentVsFp"
+version = "0.1.0"
+defaultTargets = ["CompositeC2pnbWeilDescentVsFp"]
+
+[[lean_lib]]
+name = "CompositeC2pnbWeilDescentVsFp"

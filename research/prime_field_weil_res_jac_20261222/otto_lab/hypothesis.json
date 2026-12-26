@@ -1,0 +1,6 @@
+{
+  "experiment_id": "WEIL-RESTRICTION-JACOBIAN-CLASS-20261222",
+  "lead": "LEAD-TRF-weil-restriction-jacobian-class",
+  "falsifier": "At n = 3, >= 10% of distinct ordinary non-subfield Res_{F_{q^3}/F_q}(E) L-polynomials are realized by a smooth genus-3 hyperelliptic or plane-quartic Jacobian over F_q for all q in {2, 3, 5}.",
+  "checker": "check_results.py"
+}

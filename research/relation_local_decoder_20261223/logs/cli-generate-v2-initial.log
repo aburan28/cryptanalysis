@@ -1,0 +1,28 @@
+{
+  "certificates": 85,
+  "claim_status": "pcc:unverified",
+  "control_failures": 0,
+  "exact_actual": 0,
+  "identity": {
+    "exact_command": "target/release/ca-icx relation-local-decoder-v2 --protocol ../research/relation_local_decoder_20261223/PROTOCOL-V2.md --seeds ../research/relation_local_decoder_20261223/seeds-v2.json --output ../research/relation_local_decoder_20261223/results-v2.jsonl --source-revision c50a39e3b94d9c842d347112de8fc68dff09c688 --json",
+    "protocol_sha256": "b3b46a7af3581110e7590c3f3f4012079c82440f721a3ee3bc3074d6afa58601",
+    "schema": "rld.evidence-identity/v2",
+    "seeds_sha256": "73e204ffcddb024b4dff3ef339ff48dae342feec0f64b58081ed1ecd6d34a283",
+    "source_revision": "c50a39e3b94d9c842d347112de8fc68dff09c688",
+    "study_id": "RLD-20261223-v2"
+  },
+  "operation": "relation_local_decoder_v2",
+  "output": "../research/relation_local_decoder_20261223/results-v2.jsonl",
+  "planted_failures": 0,
+  "reference_failures": 0,
+  "rows": 85,
+  "schema_version": 2,
+  "software": {
+    "arch": "x86_64",
+    "field_backend": "x86_64:vpclmulqdq",
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete",
+  "study_id": "RLD-20261223-v2"
+}

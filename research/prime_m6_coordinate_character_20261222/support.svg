@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 360" role="img" aria-label="Exact six-tuple retention by field and factor-base size">
+<rect width="730" height="360" fill="white"/>
+<text x="50" y="28" font-family="sans-serif" font-size="17" fill="#1e3554">True six-tuples retained by x checksum</text>
+<text x="50" y="48" font-family="sans-serif" font-size="11" fill="#5b6d83">Counts over eight independent bases; each bar is a full frozen arm group.</text>
+<rect x="55" y="248.57" width="45" height="31.43" fill="#3e74aa"/>
+<text x="77" y="238.57" text-anchor="middle" font-family="sans-serif" font-size="12">2</text>
+<text x="77" y="299" text-anchor="middle" font-family="sans-serif" font-size="10">1429</text>
+<text x="77" y="314" text-anchor="middle" font-family="sans-serif" font-size="10">B=4</text>
+<rect x="137" y="60.00" width="45" height="220.00" fill="#3e74aa"/>
+<text x="159" y="50.00" text-anchor="middle" font-family="sans-serif" font-size="12">14</text>
+<text x="159" y="299" text-anchor="middle" font-family="sans-serif" font-size="10">1429</text>
+<text x="159" y="314" text-anchor="middle" font-family="sans-serif" font-size="10">B=8</text>
+<rect x="219" y="280.00" width="45" height="0.00" fill="#3e74aa"/>
+<text x="241" y="270.00" text-anchor="middle" font-family="sans-serif" font-size="12">0</text>
+<text x="241" y="299" text-anchor="middle" font-family="sans-serif" font-size="10">5741</text>
+<text x="241" y="314" text-anchor="middle" font-family="sans-serif" font-size="10">B=5</text>
+<rect x="301" y="154.29" width="45" height="125.71" fill="#3e74aa"/>
+<text x="323" y="144.29" text-anchor="middle" font-family="sans-serif" font-size="12">8</text>
+<text x="323" y="299" text-anchor="middle" font-family="sans-serif" font-size="10">5741</text>
+<text x="323" y="314" text-anchor="middle" font-family="sans-serif" font-size="10">B=10</text>
+<rect x="383" y="280.00" width="45" height="0.00" fill="#3e74aa"/>
+<text x="405" y="270.00" text-anchor="middle" font-family="sans-serif" font-size="12">0</text>
+<text x="405" y="299" text-anchor="middle" font-family="sans-serif" font-size="10">22961</text>
+<text x="405" y="314" text-anchor="middle" font-family="sans-serif" font-size="10">B=6</text>
+<rect x="465" y="217.14" width="45" height="62.86" fill="#3e74aa"/>
+<text x="487" y="207.14" text-anchor="middle" font-family="sans-serif" font-size="12">4</text>
+<text x="487" y="299" text-anchor="middle" font-family="sans-serif" font-size="10">22961</text>
+<text x="487" y="314" text-anchor="middle" font-family="sans-serif" font-size="10">B=12</text>
+<rect x="547" y="264.29" width="45" height="15.71" fill="#e28a3a"/>
+<text x="569" y="254.29" text-anchor="middle" font-family="sans-serif" font-size="12">1</text>
+<text x="569" y="299" text-anchor="middle" font-family="sans-serif" font-size="10">91867</text>
+<text x="569" y="314" text-anchor="middle" font-family="sans-serif" font-size="10">B=7</text>
+<rect x="629" y="217.14" width="45" height="62.86" fill="#e28a3a"/>
+<text x="651" y="207.14" text-anchor="middle" font-family="sans-serif" font-size="12">4</text>
+<text x="651" y="299" text-anchor="middle" font-family="sans-serif" font-size="10">91867</text>
+<text x="651" y="314" text-anchor="middle" font-family="sans-serif" font-size="10">B=14</text>
+<path d="M45 280H715" stroke="#65788e" stroke-width="1"/>
+<text x="50" y="343" font-family="sans-serif" font-size="10" fill="#5b6d83">Orange: family-disjoint holdout. Counts are toy-only; zero does not imply a universal zero probability.</text></svg>

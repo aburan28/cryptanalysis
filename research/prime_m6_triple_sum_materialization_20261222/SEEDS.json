@@ -1,0 +1,8 @@
+{
+  "schema": "prime-m6-triple-sum-seeds/v1",
+  "randomness": "none",
+  "source_law": "exact uniform source over the r-element prime-order group; six-distinct-subset support enumerated",
+  "query_rule": "first 32 coordinate-only even-y points in upper x third, no target scalar or log supplied",
+  "arms": ["flat public low-third base", "scalar-progression low-doubling control with known base scalar labels"],
+  "panel": "PANEL.json"
+}

@@ -1,0 +1,18 @@
+{
+  "backing": [
+    "sha256:63e91d0797f4be8aafbde23804d35a15e18944ec2d8a253d0f682a75f17d6bd9",
+    "sha256:74e7810b88b9468dddfc66e6b6d6917d58d9adec18f8df567091df1bba6325d5",
+    "sha256:3cb5603532d3ed463b982d4e08add0be90320943df4059c7539a6a03b990a35d"
+  ],
+  "kind": "dead_end",
+  "scope": "HOMOTOPY-AND-AGSCORE-SEMAEV-20261221 Part B (G33-001 / LEAD-ICP-public-score-list-decoder), prime-order curves p in {101, 257, 1009, 4099}, |V| in {12, 16, 24, 32}.",
+  "statement": "Public non-histogram reliability scores (quadratic-character Semaev-discriminant and Weierstrass abscissa-proximity) and uniform Guruswami-Sudan multiplicity over L(3O) recover 0 valid held-out m=3 relations while burning 3.4x to 19.2x the total F_p operations of direct MITM point-join (which finds 4,452 relations at 141.52 F_p ops/rel across p in {257, 1009, 4099}), whereas full-pass line interpolants carry >= p message roots.",
+  "tags": [
+    "ecdlp",
+    "ag-codes",
+    "guruswami-sudan",
+    "g33-001",
+    "dead-end"
+  ],
+  "type": "fact"
+}

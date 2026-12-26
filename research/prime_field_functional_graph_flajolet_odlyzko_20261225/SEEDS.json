@@ -1,0 +1,48 @@
+{
+  "study_id": "PRIME-FUNCTIONAL-GRAPH-FLAJOLET-ODLYZKO-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T02:40:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612256503,
+  "streams": {
+    "panel1_curve_gen": 202612256511,
+    "panel1b_squaring_primes": 202612256512,
+    "panel1c_random_maps": 202612256513,
+    "panel2_r_adding_walks": 202612256521,
+    "panel3_graph_walks": 202612256531,
+    "panel3_cold_curves": 202612256532,
+    "panel3_cold_targets": 202612256533,
+    "panel3_cold_walks": 202612256534
+  },
+  "panel12_curve_bits": [
+    10, 10, 10, 10,
+    11, 11, 11, 11, 11,
+    12, 12, 12, 12, 12,
+    13, 13, 13, 13, 13,
+    14, 14, 14, 14, 14
+  ],
+  "panel1b_prime_bits": [
+    10, 10, 10,
+    11, 11, 11,
+    12, 12, 12,
+    13, 13, 13,
+    14, 14, 14, 14
+  ],
+  "panel1b_min_two_adicity": 3,
+  "panel1c_random_reps_per_curve": 32,
+  "panel2_r_values": [2, 4, 8, 16, 32, 64],
+  "panel2_reps_per_curve_r": 16,
+  "panel3_graph_reps_per_curve": 64,
+  "panel3_skew_heavy_p0": 0.5,
+  "panel3_skew_extreme_p0": 0.8,
+  "panel3_cold_curve_bits": [
+    12, 12,
+    13, 13,
+    14, 14,
+    15, 15, 15,
+    16, 16, 16,
+    17, 17,
+    18, 18
+  ],
+  "panel3_cold_targets_per_curve": 4
+}

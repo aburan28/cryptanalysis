@@ -1,0 +1,26 @@
+{
+  "experiment_id": "FQ2-FQ3-DESCENT-VS-RHO-20261222",
+  "pr_reference": 3230,
+  "arm1_fq2": {
+    "primes": [31, 61, 101, 151, 251, 331],
+    "curve_seed": "0xF2_20261222_0001",
+    "secret_seed": "0xF2_SECRET_20261222",
+    "rho_seed": "0xF2_RHO_20261222",
+    "replicates": 3,
+    "aa_control_prime": 101
+  },
+  "arm2_fq3": {
+    "primes": [11, 17, 23, 31, 41, 47],
+    "curve_seed": "0xF3_20261222_0001",
+    "secret_seed": "0xF3_SECRET_20261222",
+    "rho_seed": "0xF3_RHO_20261222",
+    "replicates": 3,
+    "aa_control_prime": 31
+  },
+  "planted_control": {
+    "x_secret": 7
+  },
+  "falsifier": {
+    "ols_slope_upper_ci_threshold": 0.5
+  }
+}

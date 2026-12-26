@@ -1,0 +1,212 @@
+schema: crypto.experiment/v1
+id: EXP-PMMB-001
+version: 1
+title: Prime-field E(F_p) multi-model birational-equivalence and encoding-invariance audit
+status: draft
+owner: antigravity-wave62c
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - birational-equivalence
+  - montgomery
+  - twisted-edwards
+  - jacobi-quartic
+  - hessian
+  - mobius
+  - msolve-f4
+  - lean4
+links:
+  protocol: research/prime_field_multi_model_birational_invariance_20261225/PROTOCOL.md
+  results: research/prime_field_multi_model_birational_invariance_20261225/REPORT.md
+question:
+  summary: >-
+    Test rigorously whether changing the algebraic curve model or coordinate presentation
+    of prime-subgroup E(F_p) among Short Weierstrass, Montgomery, Twisted Edwards, Jacobi
+    Quartic, Hessian, and Mobius charts yields any gain in relation smoothness, coordinate
+    leakage, msolve 0.11.0 F4 complexity, or asymptotic discrete-log exponent beyond
+    constant-factor arithmetic [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Across 32 prime-subgroup E(F_p) curves (14..20b), do all 6 birational curve models
+        verify 100.0% (>= 12,000/12,000) exact round-trip and group-homomorphism identity
+        while Montgomery ladder and Twisted Edwards extended coordinates achieve genuine
+        constant-factor fmul/bit speedups at strictly 1.0000x step count [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 24 prime-subgroup curves (12..18b) and all 7 coordinate encodings, do small-coord
+        m=2,3 relation yields and scalar-sequence pseudorandomness (Pearson |r|, 16x16 MI,
+        512-pt FWHT vs 200-perm null) exhibit max |pooled Z| < 2.0, and do >= 96/96 cold ECDLP
+        solves confirm identical Omega(sqrt(r)) scaling across all curve models [pcc:unverified]?
+    - id: Q3
+      text: >-
+        In live msolve 0.11.0 F4 m=2 point-decomposition shootouts (p in {103, 307, 1009},
+        |B| in {4, 6, 8}), do all uncensored models achieve 100.0% solution-set parity with
+        Montgomery S_3 matching Short Weierstrass S_3 (~1.0x) while 4-variable Edwards,
+        Jacobi Quartic, and Hessian blow up Macaulay cells >> 10x and all models lose to
+        MITM and Pollard rho [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can birational isomorphism relation-set bijection, Montgomery/Weierstrass/Edwards/
+        Jacobi/Hessian/Mobius algebraic identities, and Shoup/Nechaev generic-group encoding
+        invariance with Omega(sqrt(r)) lower bound be proved in zero-dep core Lean 4 v4.34.1
+        with >= 55 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        12,800/12,800 (100.0%) point pairs verify exact birational round-trip and homomorphism
+        across all 6 models; Montgomery ladder achieves >= 1.40x and Twisted Edwards extended
+        >= 1.15x fmul/bit speedup over Short Weierstrass Jacobian at 1.0000x step count
+        [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        All 7 coordinate encodings exhibit max |pooled Z| < 2.0 on both m=2 and m=3 small-coord
+        relation yield vs matched random factor bases, and max |pooled Z| < 2.0 on Pearson |r|,
+        16x16 MI, and 512-pt FWHT peak vs 200-perm null [pcc:unverified].
+      confidence: 0.96
+    - id: P3
+      about: [Q2]
+      text: >-
+        All 128/128 cold ECDLP solves verify [k_rec]G==Q; W=16 Pollard rho scales in [0.44, 0.56]
+        with ~1.0x cross-model step ratio while m=2 IC scales in [0.60, 0.76] and loses strictly
+        to Pollard rho across all models [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q3]
+      text: >-
+        All uncensored msolve 0.11.0 F4 runs verify 100.0% exact solution-set parity; Montgomery
+        S_3 matches Weierstrass S_3 (~1.0x cells), while 4-var Edwards, Jacobi Quartic, and
+        Hessian blow up peak Macaulay cells >= 10x (up to > 200x) and all lose to MITM and rho
+        [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q4]
+      text: >-
+        lean/PrimeMultiModelBirational.lean compiles cleanly under leanprover/lean4:v4.34.1
+        in < 15 s with >= 55 proved theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-multi-model-birational-invariance-20261225
+paths:
+  root: research/prime_field_multi_model_birational_invariance_20261225
+  out: research/prime_field_multi_model_birational_invariance_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust multi-model birational crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_multi_model_birational_invariance_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_multi_model_birational_invariance_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 (including live msolve 0.11.0) under benchrec
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_multi_model_birational_invariance_20261225/native/target/release/prime_multi_model
+      - --seeds
+      - research/prime_field_multi_model_birational_invariance_20261225/SEEDS.json
+      - --out
+      - research/prime_field_multi_model_birational_invariance_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_multi_model_birational_invariance_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        12,800/12,800 point pairs verify exact 6-model birational round-trip and homomorphism,
+        and Montgomery ladder (>= 1.40x) and Twisted Edwards extended (>= 1.15x) reduce fmul/bit
+        at 1.0000x step count [pcc:unverified].
+      verdict: >-
+        Positive control confirmed: all 6 curve models are exact algebraic group isomorphisms
+        with genuine constant-factor arithmetic advantages only [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        All 7 coordinate encodings show max |pooled Z| < 2.0 on m=2,3 relation yield and
+        Pearson/MI/FWHT pseudorandomness, and all 128/128 cold ECDLP solves confirm identical
+        Omega(sqrt(r)) Pollard rho scaling and worse m=2 IC scaling across models [pcc:unverified].
+      verdict: >-
+        Encoding-invariance confirmed: changing curve model yields zero smoothness, zero
+        leakage, and zero asymptotic ECDLP exponent improvement [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        All uncensored msolve 0.11.0 F4 runs verify 100.0% solution-set parity, Montgomery S_3
+        matches Weierstrass S_3 (~1.0x cells), 4-var Edwards/Jacobi/Hessian blow up peak cells
+        >= 10x, and all F4 models lose to MITM and Pollard rho [pcc:unverified].
+      verdict: >-
+        Algebraic F4 obstruction confirmed: non-Weierstrass curve presentations never beat
+        2-variable Semaev S_3 and blow up Macaulay matrices when lifting to 4+ variables
+        [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 compiles cleanly in < 15 s with >= 55 proved theorems, 0 sorry, and
+        standard axioms only [pcc:unverified].
+      verdict: >-
+        Birational relation-set bijection, algebraic model identities, and Shoup/Nechaev
+        encoding-invariance Omega(sqrt(r)) bound certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1 point pair fails round-trip, curve equation, or group homomorphism.
+    - Any Panel 1 scalar multiplication fails exact parity across curve models.
+    - Any Panel 2 cold ECDLP solve fails [k_rec]G==Q verification.
+    - Any uncensored Panel 3 msolve run disagrees on exact solution count across models.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any msolve 0.11.0 subprocess exceeding 2500 ms is killed cleanly and recorded censored.
+reporting:
+  results_file: research/prime_field_multi_model_birational_invariance_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_multi_model_birational_invariance_20261225/REPORT.md
+    - research/prime_field_multi_model_birational_invariance_20261225/REPORT.svg
+    - research/prime_field_multi_model_birational_invariance_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-multi-model-birational-invariance
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

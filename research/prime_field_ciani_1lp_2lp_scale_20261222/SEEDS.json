@@ -1,0 +1,20 @@
+{
+  "experiment_id": "CIANI-1LP-2LP-SCALE-20261222",
+  "lead_closed": "LEAD-TRF-ciani-plane-quartic-cubic-descent",
+  "pr_reference": 3270,
+  "primes": [31, 47, 67, 83, 103, 127],
+  "curve_seed": "0xC1A1_20261222_0001",
+  "stream_a_secret_seed": "0xC1A1_STRMA_20261222",
+  "stream_ap_secret_seed": "0xC1A1_STRMAP_20261222",
+  "solver_seed": "0xC1A1_SOLVE_20261222",
+  "rho_seed": "0xC1A1_RHO_20261222",
+  "aa_control_prime": 47,
+  "planted_control": {
+    "prime": 31,
+    "x_secret": 7
+  },
+  "pure_ic_budget": {
+    "hard_cap_ratio": 0.42,
+    "protocol_max_ratio": 0.45
+  }
+}

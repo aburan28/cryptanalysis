@@ -1,0 +1,56 @@
+{
+  "experiment_id": "RHO-BESTOF-K-INDEGREE-20261222",
+  "lead": "LEAD-RHO-best-of-candidates-indegree",
+  "master_seed": 2026122201,
+  "aa_seed": 2026122299,
+  "solves_per_cell": 40,
+  "dp_bits": 4,
+  "table_size": 32,
+  "escape_multiplier": 20,
+  "batch_sizes": [1, 4, 8, 16, 32, 64, 256],
+  "walks": [
+    "plain_dp_rho",
+    "best_of_2_shared_pm",
+    "best_of_3_rho",
+    "best_of_4_rho"
+  ],
+  "inv_weights": [10, 30],
+  "curves": [
+    {
+      "id": "p65537",
+      "p": 65537,
+      "bits": 17,
+      "a": 2,
+      "b": 25,
+      "n": 65371,
+      "gx": 0,
+      "gy": 5,
+      "seed_offset": 1000
+    },
+    {
+      "id": "p262147",
+      "p": 262147,
+      "bits": 19,
+      "a": 1,
+      "b": 6,
+      "n": 262111,
+      "gx": 0,
+      "gy": 54149,
+      "seed_offset": 2000
+    },
+    {
+      "id": "p1048583",
+      "p": 1048583,
+      "bits": 21,
+      "a": 2,
+      "b": 22,
+      "n": 1048799,
+      "gx": 0,
+      "gy": 432772,
+      "seed_offset": 3000
+    }
+  ],
+  "otto_seeds": 24,
+  "otto_curve": "p65537",
+  "otto_batch_size": 64
+}

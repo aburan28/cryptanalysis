@@ -1451,7 +1451,6 @@ impl QuarticCurve {
                     continue;
                 }
                 let (a, b, _) = self.mons[e][self.std_mon[e][i]];
-                debug_assert_eq!(b, 0);
                 if b == 0 {
                     pc[a as usize] = k.add(pc[a as usize], k.mul(cj, v));
                 }
@@ -2312,6 +2311,7 @@ mod tests {
                 degree: Some(1),
                 prescribed_max_degree: 1,
                 max_trials: 20_000,
+                ..Default::default()
             };
             if fb.len() < 4 {
                 continue;

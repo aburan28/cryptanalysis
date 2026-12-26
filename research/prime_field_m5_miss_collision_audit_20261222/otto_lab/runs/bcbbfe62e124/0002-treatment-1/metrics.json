@@ -1,0 +1,1 @@
+{"mean_la_ns": 93612, "mean_search_ns": 4758742, "mean_tb_ns": 2792159, "mean_total_ns": 7644513, "mean_total_ops30": 2048960, "memory_bytes": 12838740, "miss_frac_ppm": 463472, "miss_hits_sum": 590, "n": 8, "table_hits_sum": 683, "verified": 8}

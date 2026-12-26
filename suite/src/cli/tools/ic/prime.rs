@@ -15,7 +15,7 @@
 //! secp256k1) with a certified group order and planted logarithms.  The
 //! deployed curve itself is never solved.
 //!
-//! Two solvers:
+//! Three solvers:
 //!
 //! - `orbit` (default): the automorphism-orbit pipeline of
 //!   [`prime_orbit_index_calculus`](crate::cryptanalysis::prime_orbit_index_calculus)
@@ -25,6 +25,10 @@
 //! - `semaev`: the reference Semaev `S₃` solvers of
 //!   [`ec_index_calculus_curves`](crate::cryptanalysis::ec_index_calculus_curves),
 //!   for cross-validation on prime-order curves up to 24 bits.
+//! - `unified`: the counted `m = 2` pipeline that composes exact `1LP`
+//!   partial merging with streaming two-core `col_G`-pivot extraction.  It
+//!   runs one public target over a scaled instance; the library test carries
+//!   the full-rank control.
 
 use super::{experiment, params};
 use crate::cryptanalysis::bsgs_fast::FastPoint;
@@ -32,11 +36,13 @@ use crate::cryptanalysis::ec_index_calculus_curves::{
     endomorphism_facts, solve_scaled_instance, CurveKind, EndomorphismFacts, PrimeIcOptions,
     SolverRun, MAX_SEMAEV_BITS,
 };
+use crate::cryptanalysis::ic_boundary::{PrimeCurve, PrimePoint};
 use crate::cryptanalysis::prime_orbit_index_calculus::{
     base_orbits, generate_instance, run_known_answer, BaseSizing, Coefficient, GeneratedInstance,
     OrbitIcOptions, OrbitIcReport, RelationCoordinates, ScaledShape, MAX_FIELD_BITS,
     MIN_FIELD_BITS,
 };
+use crate::cryptanalysis::prime_unified::{solve_prime_unified, UnifiedConfig, UnifiedMode};
 use crate::ecc::{curve::CurveParams, point::Point};
 use clap::{Args, ValueEnum};
 use num_bigint::BigUint;
@@ -85,12 +91,17 @@ pub enum PrimeSolver {
     Orbit,
     /// The reference Semaev S3 solvers, prime-order curves up to 24 bits.
     Semaev,
+    /// The unified `m = 2` path: exact `1LP` partial merging plus streaming
+    /// two-core `col_G`-pivot extraction, with a full-rank control available
+    /// from the library test.
+    Unified,
 }
 impl PrimeSolver {
     fn name(self) -> &'static str {
         match self {
             PrimeSolver::Orbit => "orbit",
             PrimeSolver::Semaev => "semaev",
+            PrimeSolver::Unified => "unified",
         }
     }
 }
@@ -657,6 +668,84 @@ pub fn run(args: PrimeArgs, quiet: bool) -> Result<Value, String> {
             });
             rep.ic.verified && rep.rho.verified
         }
+        PrimeSolver::Unified => {
+            if inst.certificate.cofactor != 1 {
+                return Err(format!(
+                    "--solver unified needs a cofactor-one instance; this scaled instance has cofactor {}",
+                    inst.certificate.cofactor
+                ));
+            }
+            let params = c.params("unified");
+            let p = params
+                .p
+                .to_u64()
+                .ok_or_else(|| "unified path needs a one-word field prime".to_string())?;
+            let a = params
+                .a
+                .to_u64()
+                .ok_or_else(|| "unified path needs a one-word curve coefficient a".to_string())?;
+            let b = params
+                .b
+                .to_u64()
+                .ok_or_else(|| "unified path needs a one-word curve coefficient b".to_string())?;
+            let curve = PrimeCurve::new(p, a, b)?;
+            let field = &c.fast.f;
+            let generator = if c.fast.g.infinity {
+                PrimePoint::INFINITY
+            } else {
+                PrimePoint::affine(field.from_mont(c.fast.g.x), field.from_mont(c.fast.g.y))
+            };
+            let targets = inst.targets(1, args.seed);
+            let (expected, target) = targets[0];
+            let target = if target.infinity {
+                PrimePoint::INFINITY
+            } else {
+                PrimePoint::affine(field.from_mont(target.x), field.from_mont(target.y))
+            };
+            let rep = solve_prime_unified(
+                &curve,
+                generator,
+                target,
+                inst.certificate.subgroup_order,
+                &UnifiedConfig {
+                    mode: UnifiedMode::TwoCoreLp1,
+                    base_size: args.factor_base,
+                    large_prime_multiplier: 4,
+                    max_trials: args.max_trials,
+                    seed: args.seed,
+                    target_walk: false,
+                },
+            );
+            report["result"] = json!({
+                "expected": expected.to_string(),
+                "recovered": rep.recovered.map(|d| d.to_string()),
+                "verified": rep.verified,
+            });
+            report["index_calculus"] = json!({
+                "solver": "prime-unified",
+                "mode": rep.mode,
+                "factor_base_columns": rep.factor_base_columns,
+                "large_prime_columns": rep.large_prime_columns,
+                "summands": 2,
+                "trials": rep.trials,
+                "full_relations": rep.full_relations,
+                "lp1_partials": rep.lp1_partials,
+                "lp1_merged": rep.lp1_merged,
+                "matrix_rank": rep.matrix_rank,
+                "group_ops": {
+                    "adds": rep.group_ops.adds,
+                    "doubles": rep.group_ops.doubles,
+                    "scalar_mults": rep.group_ops.scalar_mults,
+                },
+                "batch_subtractions": rep.batch_subtractions,
+                "sqrt_attempts": rep.sqrt_attempts,
+                "legendre_tests": rep.legendre_tests,
+                "matrix_muls": rep.matrix_muls,
+                "matrix_inversions": rep.matrix_inversions,
+                "wall_seconds": rep.wall_seconds,
+            });
+            rep.verified
+        }
     };
     report["status"] = json!(if complete { "complete" } else { "incomplete" });
     report["elapsed_seconds"] = json!(begin.elapsed().as_secs_f64());
@@ -676,5 +765,19 @@ pub fn run(args: PrimeArgs, quiet: bool) -> Result<Value, String> {
         "Operation counts compare implementations only to within the cost of one affine addition on each side; wall time is reported beside them.",
         "This run does not establish scaling beyond the sizes it ran, or challenge readiness."
     ]);
+    if args.solver == PrimeSolver::Unified {
+        report["scope"] = json!(concat!(
+            "One public planted target on a scaled-down curve with a certified prime group order. ",
+            "The unified path composes exact single-large-prime partial merging with streaming ",
+            "two-core col_G-pivot extraction over the same counted target sampler and factor-base ",
+            "rule as the full-rank control in the library test. Every scalar is accepted only after ",
+            "[d]G == Q. A named curve is inspected for structure only and is never solved."
+        ));
+        report["limitations"] = json!([
+            "The unified relation search is generic; the test compares two finite-size pipelines, not an asymptotic improvement over rho.",
+            "The large-prime pool and elimination are single-threaded producer diagnostics; field-batch, root, lookup and matrix counts are not yet priced in one unit.",
+            "The run does not establish scaling beyond the sizes it ran, or challenge readiness.",
+        ]);
+    }
     Ok(report)
 }

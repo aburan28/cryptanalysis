@@ -1,0 +1,244 @@
+schema: crypto.experiment/v1
+id: EXP-INVERTIBLE-HINT-MAX-AGREEMENT-001
+experiment_tag: INVERTIBLE-HINT-MAX-AGREEMENT-20261222
+version: 1
+title: "Exact & Guruswami-Sudan list-decoding maximal algebraic subset agreement A(d), implicit curve agreement A_alg, and small-x window hint census on E(F_p) (closing LEAD-EXO-invertible-hint-subset)"
+status: draft
+owner: antigravity
+created: "2026-12-22"
+tags:
+  - prime-field-ecdlp
+  - invertible-hint-subset
+  - guruswami-sudan-list-decoding
+  - maximal-polynomial-agreement
+  - lange-winterhof-obstruction
+  - small-x-window-bias
+  - lead-atlas-closure
+links:
+  protocol: research/prime_field_invertible_hint_subset_20261222/PROTOCOL.md
+  results: research/prime_field_invertible_hint_subset_20261222/REPORT.md
+  prs:
+    - isogeny-labs/cryptanalysis#3092
+    - isogeny-labs/cryptanalysis#3352
+question:
+  summary: >-
+    Closing open_blocked exotic atlas lead LEAD-EXO-invertible-hint-subset (RQ-ECDLP-bc7a54,
+    H-ECDLP-f6a43a, resolving unrun census EV-ECDLP-924941): even though full polynomial
+    interpolation of k = log_G(P) across all of E(F_p)* requires degree Omega(n) (#3352), does any
+    ordinary prime-order curve E/F_p admit a dense subset D subset E(F_p)* of size |D| >= n^alpha
+    (alpha > 1/2) on which a low-degree polynomial or implicit algebraic relation H(x(P), y(P),
+    log_G(P)) == 0 (mod p) (or piecewise polynomial, F_2-linear bit, or modular relation on the
+    coordinate-recognizable small-x window D_alpha = {P : x(P) < p^alpha}) agrees above the matched
+    pairing-preserving generic-group permutation null Gamma_perm, enabling random self-reduction
+    [r_i]G + Q in D in n^{1-alpha} < sqrt(n) steps?
+  questions:
+    - id: Q1
+      text: "Do exact bivariate linear agreement A(1), exact / Guruswami-Sudan list-decoded univariate agreements A_x(d) (d in {1, 2, 3, 4}), or implicit algebraic curve agreements A_alg(d_x, d_k) (deg_x <= 2, deg_k <= 2) on Gamma_E exceed the matched generic-group permutation null Gamma_perm by > 3.5 sigma with scaling exponent log A / log n > 0.50 across p in {257, 509, 1009, 2053} on Stream A and Stream A'?"
+    - id: Q2
+      text: "Does the Guruswami-Sudan list-decoder recover 100% of blind planted alpha = 0.65 algebraic-hint subsets across d in {1, 2, 3} and all 5 primes, and does random self-reduction into the planted hint subset solve synthetic blind DLP in < sqrt(n) group operations with 100% verified [k]G == Q?"
+    - id: Q3
+      text: "Does log_G(P) restricted to the recognizable small-x window D_alpha = {P : x(P) < p^alpha} (alpha in {0.60, 0.75}) exhibit any > 3.5 sigma piecewise low-degree polynomial, Walsh-Hadamard F_2-linear bit, Weyl Fourier, or mod-n affine excess over Gamma_perm?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "Primary falsifier NOT triggered: A(1), A_x(1..4), and A_alg(d_x, d_k) on Gamma_E track the Poisson random-incidence null Gamma_perm (~ Theta(k_param ln p / ln ln p)) within |z| <= 3.5 across p = 257..2053 on both streams, with log A / log n << 0.50 and 0 Guruswami-Sudan list candidates above sqrt(d*n)."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "Planted alpha = 0.65 positive control achieves 30/30 (100%) blind Guruswami-Sudan hint polynomial recovery across d in {1, 2, 3} and 320/320 (100%) verified blind synthetic DLP solves with mean group ops ~ n^{0.35} < sqrt(n)."
+      confidence: 0.995
+    - id: P3
+      about: [Q3]
+      text: "Windowed small-x bias falsifier NOT triggered: D_0.60 and D_0.75 show zero replicated > 3.5 sigma piecewise polynomial, linear-bit, Fourier, or mod-n affine excess over matched pairing-preserving Gamma_perm."
+      confidence: 0.98
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-invertible-hint-subset-20261222
+  commit: bf12d0901b736eaa2e3e7a6d83f64f8c33d12fd4
+  frozen:
+    - path: research/prime_field_invertible_hint_subset_20261222/PROTOCOL.md
+      sha256: aae885a051d47d848c6b1e7449e22841aabd39ea1d1304ded4c80cdfe76ffa75
+    - path: research/prime_field_invertible_hint_subset_20261222/PREDICTIONS.md
+      sha256: 86cc36d6230b553cd70f4b7817556a4b5e82a52ffb3c6b3d7de546d5ed7b32af
+    - path: research/prime_field_invertible_hint_subset_20261222/SEEDS.json
+      sha256: 8030863a5edcb34b343692f5b3bc778113e38d23c059dda771e995968663322d
+paths:
+  root: research/prime_field_invertible_hint_subset_20261222
+  out: research/prime_field_invertible_hint_subset_20261222/results
+matrix:
+  axes:
+    prime_p: [101, 257, 509, 1009, 2053]
+    stream: [A, A_prime]
+    degree_d: [1, 2, 3, 4]
+    window_alpha: [0.60, 0.75]
+    arm: [gamma_ec, gamma_perm_null, planted_alpha065]
+  id_template: "p{{prime_p}}-{{stream}}-d{{degree_d}}-{{arm}}"
+steps:
+  - id: rust_tests_and_clippy
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/prime_field_invertible_hint_subset_20261222/native/Cargo.toml]
+    timeout_s: 60
+  - id: lean_proofs
+    scope: once
+    runs_on: host
+    argv: [lake, --dir, research/prime_field_invertible_hint_subset_20261222/lean, build]
+    timeout_s: 60
+  - id: measure_all
+    scope: once
+    runs_on: host
+    needs: [rust_tests_and_clippy, lean_proofs]
+    argv:
+      - research/prime_field_invertible_hint_subset_20261222/native/target/release/invertible_hint_subset
+      - --out
+      - research/prime_field_invertible_hint_subset_20261222/results/measurements.json
+    timeout_s: 90
+    outputs:
+      - research/prime_field_invertible_hint_subset_20261222/results/measurements.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.05
+metrics:
+  - id: exact-a1-ec-vs-null-z
+    kind: derived
+    unit: sigma
+    description: "Standardized z-score of exact bivariate linear maximal agreement A(1) on Gamma_E vs R=16 matched Gamma_perm draws."
+    primary: true
+  - id: exact-a1-log-ratio
+    kind: derived
+    unit: exponent
+    description: "Empirical exponent log(A(1)) / log(n) and OLS slope d log(A(1)) / d log(n) across p in {257, 509, 1009, 2053} vs 0.50 barrier."
+    primary: true
+  - id: ax-max-z-d1-d4
+    kind: derived
+    unit: sigma
+    description: "Maximum z-score across univariate x-only agreements A_x(d) (d in {1, 2, 3, 4}) on Gamma_E vs Gamma_perm."
+    primary: true
+  - id: aalg-max-z-bideg22
+    kind: derived
+    unit: sigma
+    description: "Maximum z-score across implicit bivariate algebraic curve agreements A_alg(d_x, d_k) (deg_x <= 2, deg_k <= 2) on Gamma_E vs Gamma_perm."
+    primary: true
+  - id: planted-recovery-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of blind planted alpha = 0.65 positive-control cells (d in {1, 2, 3}, 30 cells) recovered exactly by Guruswami-Sudan list-decoding (required 1.0)."
+    primary: true
+  - id: planted-dlp-step-exponent
+    kind: derived
+    unit: exponent
+    description: "Fitted OLS exponent d log(mean_group_ops) / d log(n) of planted alpha = 0.65 random self-reduction DLP solves (expected ~ 0.35 < 0.50, 320/320 verified)."
+    primary: true
+  - id: smallx-window-max-z
+    kind: derived
+    unit: sigma
+    description: "Maximum z-score on recognizable small-x windows D_0.60 and D_0.75 across piecewise polynomial, Walsh-Hadamard bit, Weyl Fourier, and mod-n affine tests."
+    primary: false
+outcome:
+  decision_rules:
+    - id: FALSIFIER-INVERTIBLE-HINT-EXCESS
+      about: [Q1, Q3]
+      when: "any A(d), A_alg(d_x, d_k), or windowed A_{D_alpha} on Gamma_E exceeds matched Gamma_perm by z > 3.5 sigma with empirical exponent log A / log n > 0.50 across p = 257..2053, replicated on Stream A and Stream A', or any small-x window bias statistic exceeds z > 3.5 at >= 2 primes in 257..2053 on both streams"
+      verdict: "falsifier-triggered (non-random dense algebraic or small-x hint subset detected on ordinary E(F_p))"
+    - id: LEAD-CLOSED-RANDOM-INCIDENCE-NULL
+      about: [Q1, Q2, Q3]
+      when: "planted_recovery_rate == 1.0 across 30/30 cells, planted DLP verifies 320/320 solves with mean steps < sqrt(n) at p = 257..2053, and neither FALSIFIER-INVERTIBLE-HINT-EXCESS nor FALSIFIER-SMALLX-WINDOW-BIAS triggers"
+      verdict: "lead-closed-algebraic-omega-null (maximal degree-d polynomial, implicit curve, and small-x windowed agreements on ordinary E(F_p) sit inside the generic-group permutation null at Theta(ln p / ln ln p) << sqrt(n), closing the algebraic-omega model of LEAD-EXO-invertible-hint-subset)"
+  invalidation:
+    - "Planted alpha = 0.65 positive control recovery rate < 1.0 (any missed cell out of 30)."
+    - "Any blind synthetic DLP solve failing [k_rec]G_plant == Q (< 320/320) or failing mean_group_ops < sqrt(n) on p = 257..2053."
+    - "Any non-zero sorry or non-standard axiom in lean/InvertibleHintSubset.lean."
+  censoring:
+    - "Total measurement runtime must remain strictly < 90 s."
+reporting:
+  results_file: research/prime_field_invertible_hint_subset_20261222/REPORT.md
+  required_artifacts:
+    - research/prime_field_invertible_hint_subset_20261222/results/measurements.json
+    - research/prime_field_invertible_hint_subset_20261222/REPORT.md
+    - research/prime_field_invertible_hint_subset_20261222/REPORT.svg
+    - research/prime_field_invertible_hint_subset_20261222/REPORT.pdf
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+results:
+  status: measured
+  verdict: lead-closed-algebraic-omega-null
+  falsifier_triggered: false
+  primary_falsifier_triggered: false
+  secondary_window_falsifier_triggered: false
+  total_wall_s: 85.707043
+  primary_cells_count: 10
+  null_permutations_per_cell: 16
+  planted_cells_total: 30
+  planted_cells_recovered: 30
+  planted_recovery_rate: 1.0
+  planted_dlp_solves_total: 320
+  planted_dlp_solves_verified: 320
+  measurements_file: research/prime_field_invertible_hint_subset_20261222/results/measurements.json
+  measurements_sha256: 409eb5832e707debea7ca14713409d7e8344771f0833fd74d790aa643b4f40a0
+  lean_file: research/prime_field_invertible_hint_subset_20261222/lean/InvertibleHintSubset.lean
+  lean_sha256: 64cc067794d21d8ca3c21ae4d0ed9d35d020bfe25107905752c9f04d5412eac7
+  lean_theorems: 36
+  lean_sorry_count: 0
+  benchrec_id: 20261223T0140Z-invertible-hint-subset-20261222
+  otto_head_sha256: 37ae2926b5dee1ab1b35893bbc21cf204218369fd512166380e2d7ca1b85aad8
+  otto_score: 350
+  scaling_exponents_p257_2053:
+    ols_a1_stream_A: 0.133798
+    ols_a1_stream_A_prime: 0.099482
+    ols_ax3_stream_A: 0.055205
+    ols_ax3_stream_A_prime: 0.060325
+    ols_aalg22_stream_A: 0.024639
+    ols_aalg22_stream_A_prime: 0.028364
+    ols_planted_dlp_ops_stream_A: 0.251209
+    ols_planted_dlp_ops_stream_A_prime: 0.270250
+  headline_p2053:
+    stream_A:
+      order_n: 2081
+      exact_a1_ec: 12
+      exact_a1_null_mean: 12.625
+      exact_a1_z: -0.869510
+      log_a1_over_log_n: 0.325224
+      ax_1_to_4_ec: [9, 13, 13, 14]
+      gs_ec_list_sizes_d1_d4: [0, 0, 0, 0]
+      a_alg_11_ec: 12
+      a_alg_22_ec: 17
+      a_alg_22_null_mean: 16.8125
+      a_alg_22_z: 0.250000
+      planted_d2_recovered_agreement: 144
+      planted_dlp_mean_group_ops: 13.3125
+      planted_dlp_ratio_vs_sqrt_n: 0.291826
+    stream_A_prime:
+      order_n: 1987
+      exact_a1_ec: 12
+      exact_a1_null_mean: 12.125
+      exact_a1_z: -0.250000
+      log_a1_over_log_n: 0.327203
+      ax_1_to_4_ec: [9, 12, 14, 14]
+      gs_ec_list_sizes_d1_d4: [0, 0, 0, 0]
+      a_alg_11_ec: 12
+      a_alg_22_ec: 17
+      a_alg_22_null_mean: 16.6875
+      a_alg_22_z: 0.519034
+      planted_d2_recovered_agreement: 140
+      planted_dlp_mean_group_ops: 12.84375
+      planted_dlp_ratio_vs_sqrt_n: 0.288133
+  note: "All empirical figures carry [pcc:unverified]; zero PCC-* IDs minted."

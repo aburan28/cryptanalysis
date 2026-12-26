@@ -1,0 +1,5 @@
+name = "lhw_preproc_frontier"
+defaultTargets = ["LhwPreprocFrontier"]
+
+[[lean_lib]]
+name = "LhwPreprocFrontier"

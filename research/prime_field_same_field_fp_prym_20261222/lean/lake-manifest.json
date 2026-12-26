@@ -1,0 +1,6 @@
+{"version": "1.2.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "same_field_prym_gluing",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

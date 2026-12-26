@@ -1,0 +1,134 @@
+{
+  "branch": "research/prime-lange-winterhof-interp-bound-20261223",
+  "closed_utc": "2026-12-25T15:19:01+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_lange_winterhof_interp_bound_20261223/native/target/release/lange_winterhof_interp_bound",
+        "--out",
+        "research/prime_field_lange_winterhof_interp_bound_20261223/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T15:15:39+00:00",
+      "wall_s": 24.616
+    }
+  ],
+  "commit": "ffa98bbe0f37ddadf1f5965d29a10e2df68545db",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T15:15:39+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1515Z-lange-winterhof-interp-bound-20261223",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 288,
+      "name": "panel1_lw_bound_saturation_cells",
+      "note": "288/288 (100.0%) ordinary prime-order ECDL univariate, bivariate g1, and ECDH square subsets (48 curves 10..16b) hit exact full degree |S|-1 (min ratio 1.000000, min sparsity 0.9887) vs 288/288 planted deg-4 controls [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 288.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 924,
+      "name": "panel2_max_ordinary_weil_ratio",
+      "note": "Max observed bias/(D/sqrt(N)) across 924 exhaustive ordinary prime-order degree-D tests (16..22b; 0/924 > 5.0; adaptive 4-tuple max 2.1657) vs 24/24 planted/cofactor-2 controls >= 24.94 (141..1669 sigma) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 4.703081
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 8,
+      "name": "panel3_ecdl_interp_18b_median_ops30",
+      "note": "Cold ecdl_bivariate_interp_solver median ops30 at 18b vs matched W=16 Montgomery-batched cyclefree_pollard_rho (159,864x slower; 32/32 verified, 0 wrong answers) [pcc:unverified]",
+      "reference": 70491.5,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 11269065915.5
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 32,
+      "name": "panel3_ecdl_interp_exponent_alpha",
+      "note": "OLS log2(ops30)/log2(N) exponent of cold ecdl_bivariate_interp_solver across 12..18b (R2=0.999999; ecdh_square_interp 1.997350) proving exact Omega(N^2) scaling [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        1.993058,
+        2.000178
+      ],
+      "unit": "count",
+      "value": 1.996717
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 32,
+      "name": "panel3_rho_aa_pooled_ratio",
+      "note": "Pooled median ops30 ratio of W=16 cyclefree_pollard_rho vs disjoint-seed A/A control across 32 instances (95% CI contains 1.00) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.974505,
+        1.030535
+      ],
+      "unit": "ratio",
+      "value": 1.001788
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 102,
+      "name": "suite_wall_clock",
+      "note": "Full 3-panel measurement suite wall-clock runtime across 64 threads (< 40 s budget) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 24.594
+    }
+  ],
+  "problem": "prime-ecdlp-lange-winterhof-interp",
+  "raw": [
+    {
+      "bytes": 27654,
+      "path": "research/prime_field_lange_winterhof_interp_bound_20261223/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/ac/ac495792d3592f817a4f874328c5d83a2c3c9b6d4a2c5b2b8f46d715c3201da5",
+      "sha256": "ac495792d3592f817a4f874328c5d83a2c3c9b6d4a2c5b2b8f46d715c3201da5",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_lange_winterhof_interp_bound_20261223/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_lange_winterhof_interp_bound_20261223/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "lange-winterhof-interp-bound-20261223",
+  "status": "measured",
+  "summary": "LANGE-WINTERHOF-AND-LOWDEG-QUERY-BARRIERS-CONFIRMED: 24.59s suite (0 wrong answers); P1 288/288 exact full-degree |S|-1 saturation (min sparsity 0.9887) & 288/288 planted deg-4; P2 0/924 ordinary 16..22b tests > 5*D/sqrt(N) (max 4.703) vs 24/24 planted/cofactor-2 controls (141..1669 sigma); P3 alpha=1.9967 (159,864x worse than W=16 rho at 18b, A/A 1.0018); 32 Lean 4 theorems (0 sorry) [pcc:unverified]",
+  "validation": "research/prime_field_lange_winterhof_interp_bound_20261223/otto_lab/ledger.jsonl"
+}

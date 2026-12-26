@@ -1,0 +1,15 @@
+{
+  "valid": true,
+  "experiment_id": "PAIRING-RECOST-K36-20261222",
+  "all_bilin_ok": true,
+  "all_rho_ok": true,
+  "all_aa_ok": true,
+  "falsifier_f1_triggered": true,
+  "falsifier_f2_triggered": false,
+  "curve_count": 3,
+  "extnfs_curve_count": 7,
+  "lean_axioms": [
+    "propext"
+  ],
+  "lean_sorry_count": 0
+}

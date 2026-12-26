@@ -1,0 +1,155 @@
+{
+  "study_id": "BIN-COFACTOR-PROJECTION-M3-AUDIT-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T18:50:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612255103,
+  "streams": {
+    "panel1_targets": 202612255111,
+    "panel1_ic_walk": 202612255112,
+    "panel1_rho_walk": 202612255113,
+    "panel1_bootstrap": 202612255114,
+    "panel1_synth_curves": 202612255115,
+    "panel2_random_w": 202612255121,
+    "panel2_hold_o_curves": 202612255122
+  },
+  "panel1_params": {
+    "repeats": 20,
+    "rho_walks_per_target": 8,
+    "bootstrap_resamples": 10000,
+    "pricing_band_w": [0.0, 0.1, 1.0],
+    "ladder_curves": [
+      {
+        "id": "f2m15",
+        "kind": "binary_fixed",
+        "degree": 15,
+        "poly_low_terms": [0, 1],
+        "a": 1,
+        "b_hex": "0x524b",
+        "r": 16319,
+        "h": 2,
+        "gx_hex": "0x7b33",
+        "gy_hex": "0x6f56",
+        "m2_rungs": [["std", 15], ["bal", 7]],
+        "m3_rungs": [["bal", 11], ["std", 15]]
+      },
+      {
+        "id": "f2m18",
+        "kind": "binary_fixed",
+        "degree": 18,
+        "poly_low_terms": [0, 3],
+        "a": 0,
+        "b_hex": "0x6507",
+        "r": 32719,
+        "h": 8,
+        "gx_hex": "0x34acd",
+        "gy_hex": "0x3ad23",
+        "m2_rungs": [["std", 32], ["bal", 15]],
+        "m3_rungs": [["bal", 15]]
+      },
+      {
+        "id": "f2m21",
+        "kind": "binary_fixed",
+        "degree": 21,
+        "poly_low_terms": [0, 2],
+        "a": 1,
+        "b_hex": "0x1b6f3b",
+        "r": 1047281,
+        "h": 2,
+        "gx_hex": "0x38dd7",
+        "gy_hex": "0x16960d",
+        "m2_rungs": [["std", 61], ["bal", 31]],
+        "m3_rungs": [["bal", 31], ["std", 61]]
+      },
+      {
+        "id": "f2m24",
+        "kind": "binary_fixed",
+        "degree": 24,
+        "poly_low_terms": [0, 1, 3, 4],
+        "a": 0,
+        "b_hex": "0x5fc9da",
+        "r": 2097533,
+        "h": 8,
+        "gx_hex": "0xa8bb75",
+        "gy_hex": "0xdd68ed",
+        "m2_rungs": [["std", 137], ["bal", 67]],
+        "m3_rungs": [["bal", 67]]
+      },
+      {
+        "id": "f2m27",
+        "kind": "binary_fixed",
+        "degree": 27,
+        "poly_low_terms": [0, 1, 2, 5],
+        "a": 1,
+        "b_hex": "0x845462",
+        "r": 22367531,
+        "h": 6,
+        "gx_hex": "0x4525aa1",
+        "gy_hex": "0x11f1984",
+        "m2_rungs": [["std", 263], ["bal", 127]],
+        "m3_rungs": [["bal", 127]]
+      },
+      {
+        "id": "synth_f2m17_h4",
+        "kind": "binary_synth",
+        "degree": 17,
+        "poly_low_terms": [0, 3],
+        "target_h": 4,
+        "m2_rungs": [["bal", 23]],
+        "m3_rungs": [["bal", 17]]
+      },
+      {
+        "id": "synth_f2m19_h8",
+        "kind": "binary_synth",
+        "degree": 19,
+        "poly_low_terms": [0, 1, 2, 5],
+        "target_h": 8,
+        "m2_rungs": [["bal", 31]],
+        "m3_rungs": [["bal", 23]]
+      },
+      {
+        "id": "synth_f2m23_h4",
+        "kind": "binary_synth",
+        "degree": 23,
+        "poly_low_terms": [0, 5],
+        "target_h": 4,
+        "m2_rungs": [["bal", 53]],
+        "m3_rungs": [["bal", 43]]
+      },
+      {
+        "id": "fp24",
+        "kind": "prime_fixed",
+        "p": 10935329,
+        "a": 5320418,
+        "b": 8535318,
+        "r": 10933753,
+        "h": 1,
+        "gx": 258338,
+        "gy": 9805035,
+        "m2_rungs": [["bal", 111]],
+        "m3_rungs": [["bal", 64]]
+      }
+    ]
+  },
+  "panel2_params": {
+    "prime_degrees": [13, 17, 19, 23, 29, 31, 113, 131, 163, 233, 283, 409, 571],
+    "composite_controls": [12, 16, 20],
+    "exhaustive_max_degree": 19,
+    "sampled_probes_high_degree": 1024,
+    "hold_o_degrees": [15, 17, 19, 21, 23],
+    "hold_o_cofactors": [2, 4],
+    "std_binary_curves": [
+      "ECC2K-130",
+      "K-163",
+      "B-163",
+      "K-233",
+      "B-233",
+      "K-283",
+      "B-283",
+      "K-409",
+      "B-409",
+      "K-571",
+      "B-571"
+    ]
+  }
+}

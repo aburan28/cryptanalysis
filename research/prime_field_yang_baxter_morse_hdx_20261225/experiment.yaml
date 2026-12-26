@@ -1,0 +1,232 @@
+# Experiment Spec: PRIME-YANG-BAXTER-MORSE-HDX-20261225
+# Wave 48B: Elliptic Yang-Baxter / Baxter T-Q (IDEA-102), Forman Discrete Morse Collapsing (IDEA-073), and Garland HDX / Miller-Coboundary Expansion (IDEA-164)
+# Implementation Commit: 22c634672b48fc82a0442ec31fb1722bc939181f
+# Otto Audit Status: accept (score 1000, 4 entries, head sha256:69e5686dc59dbe020cc3898f012044edd1bea05fda7248d21d9802463a14315a) [pcc:unverified]
+# Lean 4 Verification: 43 theorems (0 sorry) in research/prime_field_yang_baxter_morse_hdx_20261225/lean/YangBaxterMorseHdx.lean [pcc:unverified]
+# Empirical Verdict: CLOSED_OBSTRUCTED (falsifier_triggered=false, P1 2250/2250 YBE 576/576 [T,T]=0 70/70 pos_ctrl min_krylov=0.9924 18b_Q/rho=56.67x, P2 4/4 Euler/acyclic/chordal>99% 2/2 e2e 0 crit2_rank anti-collapse Z in [-4.10,-1.26], P3 1554/1554 link deg<=2 0 Garland HDX 4/4 2-cluster flagged 2740/2740 Miller+cocycle skel_max|Z|=1.63, runtime 0.685s) [pcc:unverified]
+schema: crypto.experiment/v1
+id: EXP-PRIME-YANG-BAXTER-MORSE-HDX-001
+version: 1
+title: "Wave 48B Prime-Field E(F_p) Probes: Elliptic Yang-Baxter T-Q (IDEA-102), Forman Morse Collapsing (IDEA-073), and Garland HDX / Miller-Coboundary (IDEA-164)"
+status: draft
+owner: antigravity
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - elliptic-yang-baxter
+  - baxter-t-q
+  - forman-discrete-morse
+  - garland-hdx
+  - miller-coboundary
+  - lean4-formalization
+links:
+  protocol: research/prime_field_yang_baxter_morse_hdx_20261225/PROTOCOL.md
+  results: research/prime_field_yang_baxter_morse_hdx_20261225/REPORT.md
+  predecessors:
+    - IDEA-102
+    - IDEA-073
+    - IDEA-164
+question:
+  summary: >-
+    Testing three untouched prime-field E(F_p) mechanisms against matched W=16 cycle-free
+    Pollard rho and positive/null controls: (1) exact 4x4 Baxter 8-vertex elliptic R(u)
+    and transfer-matrix T(u) / Baxter T-Q recurrence on prime-order subgroups E_k(F_p)[N]
+    (7..18b, L in {2,3,4,5}, IDEA-102); (2) exact acyclic Forman discrete Morse collapsing
+    of 3-uniform Semaev relation simplicial complexes K(F) on prime-order E(F_p) (12..18b)
+    vs random 3-hypergraph null and planted triangulated chordal positive control (IDEA-073);
+    (3) Garland HDX vertex-link spectral gap Lk(v), 1-skeleton expansion vs planted 2-cluster
+    non-expander positive control, and exact Miller-function 1-cochain / 2-coboundary operator
+    delta^1 over F_p (IDEA-164); plus (4) >= 30 zero-sorry core Lean 4 theorems formalizing
+    all three obstructions.
+  questions:
+    - id: Q1
+      text: "Does the exact 4x4 Baxter 8-vertex elliptic R(u) satisfy 100% exact F_p Yang-Baxter equality across >= 1,000 triples and [T(u), T(v)] = 0 for L in {2,3,4,5}, recover 100% of small-order positive controls (N <= 31), and exhibit Theta(N) minimal shift-S_P Krylov dimension across 10..18b losing >= Omega(sqrt(N)) to Pollard rho?"
+    - id: Q2
+      text: "Does exact Forman discrete Morse collapsing of 3-uniform Semaev relation complexes K(F) on 12..18b prime-order E(F_p) preserve exact Euler characteristic and Morse inequalities, collapse > 95% on the planted chordal positive control, yet match matched random 3-hypergraphs (|Z| < 2) with no algebraic rank preservation or sub-rho speedup?"
+    - id: Q3
+      text: "Do vertex links Lk(v) of x-distinct E(F_p) 3-relation complexes obey the structural degree-2 obstruction (Delta(Lk(v)) <= 2, lambda_2 >= 0.707 > 0.5 violating Garland HDX everywhere), do 1-skeleton spectra and Miller-weighted 2-coboundary operators match random nulls (|Z| < 2) while cleanly flagging a planted 2-cluster non-expander (lambda_2 > 0.90)?"
+    - id: Q4
+      text: "Does zero-dependency core Lean 4 (leanprover/lean4:v4.34.1) prove >= 30 theorems with 0 sorry and standard axioms only covering cyclic shift-module periodicity/irreducibility, Forman Euler invariance and Morse/rank bounds, and coboundary exactness delta^1 o delta^0 = 0 plus the degree-2 link obstruction?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "100% exact Yang-Baxter equality across 2,250 triples, 100% transfer-matrix commutativity across L in {2,3,4,5}, 100% nullity-1 Baxter T-Q solutions, 100% (70/70) positive-control k recovery, and Krylov dimension >= N-1 across 10..18b losing Omega(sqrt(N)) to Pollard rho [pcc:unverified]."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "100% Forman Euler-invariance and Z/NZ Morse-inequality verification, > 95% collapse on planted chordal positive controls down to O(1) critical cells, |Z| < 2.0 vs random 3-hypergraph null on E(F_p), and end-to-end collection + LA losing Omega(sqrt(N)) to matched Pollard rho [pcc:unverified]."
+      confidence: 0.98
+    - id: P3
+      about: [Q3]
+      text: "100% of E(F_p) vertex links satisfy Delta(Lk(v)) <= 2 and lambda_2 >= 0.707 > 0.5 (0% Garland HDX), 1-skeleton lambda_2 and Cheeger h_0 match random null within |Z| < 2.0 while planted 2-cluster control flags lambda_2 > 0.90 on 4/4 curves, and Miller collinearity + delta^1 o delta^0 = 0 hold 100% with zero Miller-coboundary rank collapse [pcc:unverified]."
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: "lean/YangBaxterMorseHdx.lean compiles cleanly under leanprover/lean4:v4.34.1 with >= 30 kernel-checked theorems, 0 sorry, zero external dependencies, and standard axioms only [pcc:unverified]."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-yang-baxter-morse-hdx-20261225
+  commit: "22c634672b48fc82a0442ec31fb1722bc939181f"
+  frozen:
+    - path: research/prime_field_yang_baxter_morse_hdx_20261225/PROTOCOL.md
+      sha256: c10b8837f3720cc435c2dca32ac03ae5aecbc1be2a770511776f5d9ad8c695d6
+    - path: research/prime_field_yang_baxter_morse_hdx_20261225/PREDICTIONS.md
+      sha256: b52f6fe8910a46f8b1b252a793b2aa9387e1873f9581d4ceaf6faa2d3c8f2abc
+    - path: research/prime_field_yang_baxter_morse_hdx_20261225/SEEDS.json
+      sha256: 123447f4657bb412640c2c58770ca5141bb36fbf4643cd5beb556a7acfc65464
+    - path: research/prime_field_yang_baxter_morse_hdx_20261225/native/src/main.rs
+      sha256: 8a164e797d408092673af3eca21d4720df99c672cea329bf9bf0b1be1d633149
+    - path: research/prime_field_yang_baxter_morse_hdx_20261225/lean/YangBaxterMorseHdx.lean
+      sha256: 432f676cf6e4171f4643bfc474b68afd281fa8beb6b3393046909a148c4d3618
+paths:
+  root: research/prime_field_yang_baxter_morse_hdx_20261225
+  out: research/prime_field_yang_baxter_morse_hdx_20261225/results
+matrix:
+  axes:
+    panel:
+      - panel1-yang-baxter
+      - panel2-forman-morse
+      - panel3-garland-hdx-miller
+    bits: [10, 12, 14, 16, 18]
+    arm:
+      - ec-true
+      - random-null
+      - positive-control
+  id_template: "{{panel}}-b{{bits}}-{{arm}}"
+steps:
+  - id: rust-tests
+    title: "Run zero-dependency Rust unit tests and clippy verification"
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/prime_field_yang_baxter_morse_hdx_20261225/native/Cargo.toml]
+    timeout_s: 60
+    on_failure: stop
+  - id: lean-proofs
+    title: "Kernel-check core Lean 4 proofs of cyclic shift-module Krylov bound, Forman Morse Euler/rank invariants, and coboundary exactness / link obstruction"
+    scope: once
+    runs_on: host
+    cwd: research/prime_field_yang_baxter_morse_hdx_20261225/lean
+    argv: [lake, build]
+    timeout_s: 60
+    on_failure: stop
+  - id: measure-yang-baxter-morse-hdx
+    title: "Execute 3-panel Rust sweep (IDEA-102 Yang-Baxter/T-Q, IDEA-073 Forman Morse, IDEA-164 Garland HDX & Miller coboundary)"
+    scope: once
+    runs_on: host
+    needs: [rust-tests, lean-proofs]
+    argv:
+      - cargo
+      - run
+      - --release
+      - --manifest-path
+      - research/prime_field_yang_baxter_morse_hdx_20261225/native/Cargo.toml
+      - --
+      - --out
+      - research/prime_field_yang_baxter_morse_hdx_20261225/results/measurements.json
+    timeout_s: 45
+    outputs:
+      - research/prime_field_yang_baxter_morse_hdx_20261225/results/measurements.json
+    gates:
+      after: [evidence-present]
+    evidence: true
+    on_failure: escalate
+gates:
+  - id: evidence-present
+    kind: checks
+    description: "Structured measurements JSON exists on disk after sweep"
+    checks:
+      - kind: file_exists
+        path: research/prime_field_yang_baxter_morse_hdx_20261225/results/measurements.json
+    on_fail: escalate
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      paid: false
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.0125
+metrics:
+  - id: panel1-ybe-exact-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of curve-point triples satisfying exact 8x8 F_p Yang-Baxter equality (required 1.0) [pcc:unverified]."
+    source:
+      file: research/prime_field_yang_baxter_morse_hdx_20261225/results/measurements.json
+      path: panel1.ybe_exact_rate
+    primary: true
+  - id: panel1-min-krylov-ratio
+    kind: derived
+    unit: ratio
+    description: "Minimum KrylovDim / N across all 10..18b curves and observables Q, Lambda_0, Tr(T_L) [pcc:unverified]."
+    source:
+      file: research/prime_field_yang_baxter_morse_hdx_20261225/results/measurements.json
+      path: panel1.min_krylov_ratio
+    primary: true
+  - id: panel2-max-abs-z-collapse
+    kind: derived
+    unit: z_score
+    description: "Maximum |Z|-score of Forman Morse collapse ratio vs matched random 3-hypergraph null across 12..18b [pcc:unverified]."
+    source:
+      file: research/prime_field_yang_baxter_morse_hdx_20261225/results/measurements.json
+      path: panel2.max_abs_z_collapse
+    primary: true
+  - id: panel3-garland-hdx-pass-count
+    kind: derived
+    unit: count
+    description: "Number of E(F_p) vertices across 12..18b satisfying Garland HDX condition lambda_2(Lk(v)) < 0.5 (expected 0) [pcc:unverified]."
+    source:
+      file: research/prime_field_yang_baxter_morse_hdx_20261225/results/measurements.json
+      path: panel3.garland_hdx_pass_count
+    primary: true
+  - id: panel3-planted-2cluster-flagged
+    kind: derived
+    unit: count
+    description: "Number of 12..18b planted 2-cluster non-expander positive controls cleanly flagged with lambda_2 > 0.90 (required 4/4) [pcc:unverified]."
+    source:
+      file: research/prime_field_yang_baxter_morse_hdx_20261225/results/measurements.json
+      path: panel3.planted_2cluster_flagged
+    primary: true
+outcome:
+  decision_rules:
+    - id: FALSIFIER-SUB-RHO-SHORTCUT
+      about: [Q1, Q2, Q3]
+      when: "Any Panel 1 main curve has KrylovDim < 0.5*N or beats Pollard rho; OR Panel 2 Forman collapse deviates by |Z| >= 3.0 across >= 3/4 curves with improved GF(N) reduction or sub-rho cost; OR Panel 3 satisfies Garland HDX lambda_2(Lk(v)) < 0.5 or shows |Z| >= 3.0 cosystolic/spectral shortcut across >= 3/4 curves"
+      verdict: "falsifier-triggered (genuine algebraic-integrable, topological Morse, or HDX/Miller-coboundary sub-rho shortcut detected)"
+    - id: CLOSED-OBSTRUCTED-ALL-THREE-MECHANISMS
+      about: [Q1, Q2, Q3, Q4]
+      when: "Panel 1 confirms 100% YBE, 100% [T,T]=0, 100% nullity-1 T-Q, 100% small-N control recovery, and Theta(N) Krylov dimension losing Omega(sqrt(N)) to rho; Panel 2 confirms 100% Forman Euler/Morse invariants, > 95% chordal control collapse, and random-null parity; Panel 3 confirms 100% Delta(Lk(v)) <= 2 (0 Garland HDX), 4/4 planted 2-cluster flags, 100% Miller collinearity & delta^1 o delta^0 = 0, and random-null parity; FALSIFIER-SUB-RHO-SHORTCUT is NOT triggered in < 45 s; and Lean 4 proves >= 30 theorems with 0 sorry"
+      verdict: "closed_obstructed (all three prime-field E(F_p) mechanisms IDEA-102, IDEA-073, and IDEA-164 are algebraically exact yet structurally obstructed against beating Omega(sqrt(N)) Pollard rho)"
+  invalidation:
+    - "Any Yang-Baxter mismatch, transfer non-commutativity, nonzero T-Q residual, or missed small-N positive-control recovery."
+    - "Any Forman Euler mismatch, gradient cycle, Morse inequality violation, or chordal control collapse < 0.95."
+    - "Any E(F_p) link vertex with Delta(Lk(v)) > 2, failed Miller collinearity or delta^1 o delta^0 = 0 check, or missed planted 2-cluster flag (lambda_2 <= 0.90)."
+    - "Any Lean sorry, non-standard axiom, Rust clippy warning, or benchrec wall time >= 45 s."
+  censoring:
+    - "Full 3-panel sweep must complete in < 45 s with 0 censored cells."
+reporting:
+  results_file: research/prime_field_yang_baxter_morse_hdx_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_yang_baxter_morse_hdx_20261225/results/measurements.json
+    - research/prime_field_yang_baxter_morse_hdx_20261225/REPORT.md
+    - research/prime_field_yang_baxter_morse_hdx_20261225/REPORT.svg
+    - research/prime_field_yang_baxter_morse_hdx_20261225/REPORT.pdf
+    - research/prime_field_yang_baxter_morse_hdx_20261225/otto_lab/ledger.jsonl
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+  escalate_on: [gate_failed, step_failed, spec_drift, any_error]

@@ -1,6 +1,7 @@
 name: GPU RREF experiment evidence
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
@@ -12,7 +13,6 @@ on:
     paths:
       - 'experiments/groebner-perf-20260924/round6/**'
       - 'experiments/groebner-perf-20260924/round7/**'
-      - '.github/workflows/gpu-rref-evidence.yml'
 
 # A new commit supersedes runs for this PR or branch; manual runs stay independent.
 concurrency:
@@ -58,11 +58,14 @@ jobs:
           python experiments/groebner-perf-20260924/round7/audit.py > /dev/null
 
   host-build:
-    runs-on: macos-latest
+    runs-on: ${{ fromJSON(vars.MACOS_RUNS_ON || '["self-hosted","macOS","isogeny-mac"]') }}
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      # The self-hosted runner's launchd PATH does not include Homebrew.
+      - name: Put Homebrew on PATH
+        run: echo "/opt/homebrew/bin" >> "$GITHUB_PATH"
       - name: Pull store data this workflow reads (tools/artifacts)
         shell: bash
         working-directory: ${{ github.workspace }}

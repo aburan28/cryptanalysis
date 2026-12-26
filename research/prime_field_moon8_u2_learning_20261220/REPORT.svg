@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460" width="860" height="460">
+  <rect x="0" y="0" width="860" height="460" fill="#ffffff"/>
+  <text x="430" y="28" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="bold" fill="#0f172a">MOON-8: Unsupervised U^2-Energy Spectral z-Scores Across 16 Cells [pcc:unverified]</text>
+  <text x="430" y="46" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#475569">x-interval V vs 40 random negation-closed nulls (E_2 blue, M teal, A/A grey) · Planted AP control: z_E2 = +130 to +26,217 (16/16 pass)</text>
+
+  <!-- Plot frame: x in [75, 825], y in [75, 345], z in [-4, +4], zero at y=210 (33.75 px per sigma) -->
+  <rect x="75" y="75" width="750" height="270" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <!-- +-3 sigma shaded safe band: z in [-3, +3] => y in [108.75, 311.25] -->
+  <rect x="75" y="108.75" width="750" height="202.5" fill="#ecfdf5" opacity="0.55"/>
+  <!-- Falsifier threshold lines at z = +3 and z = -3 -->
+  <line x1="75" y1="108.75" x2="825" y2="108.75" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <line x1="75" y1="311.25" x2="825" y2="311.25" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <!-- Zero line -->
+  <line x1="75" y1="210" x2="825" y2="210" stroke="#64748b" stroke-width="1"/>
+  <!-- Subtle +-1, +-2 gridlines -->
+  <line x1="75" y1="176.25" x2="825" y2="176.25" stroke="#e2e8f0" stroke-width="0.8"/>
+  <line x1="75" y1="142.5" x2="825" y2="142.5" stroke="#e2e8f0" stroke-width="0.8"/>
+  <line x1="75" y1="243.75" x2="825" y2="243.75" stroke="#e2e8f0" stroke-width="0.8"/>
+  <line x1="75" y1="277.5" x2="825" y2="277.5" stroke="#e2e8f0" stroke-width="0.8"/>
+
+  <!-- Group dividers for 4 (p, beta) blocks -->
+  <line x1="262.5" y1="75" x2="262.5" y2="345" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="450" y1="75" x2="450" y2="345" stroke="#475569" stroke-width="1.4"/>
+  <line x1="637.5" y1="75" x2="637.5" y2="345" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3"/>
+
+  <!-- Y axis labels -->
+  <text x="66" y="79" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">+4</text>
+  <text x="66" y="112" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" font-weight="bold" fill="#dc2626">+3</text>
+  <text x="66" y="146" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">+2</text>
+  <text x="66" y="180" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">+1</text>
+  <text x="66" y="214" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">0</text>
+  <text x="66" y="247" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">-1</text>
+  <text x="66" y="281" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">-2</text>
+  <text x="66" y="315" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" font-weight="bold" fill="#dc2626">-3</text>
+  <text x="66" y="348" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">-4</text>
+  <text x="24" y="210" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="bold" fill="#0f172a" transform="rotate(-90 24 210)">z-score vs 40 nulls</text>
+
+  <!-- Group headers -->
+  <text x="168.75" y="92" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" font-weight="bold" fill="#1e3a8a">p=65537, beta=0.3 (m=28)</text>
+  <text x="356.25" y="92" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" font-weight="bold" fill="#1e3a8a">p=65537, beta=0.5 (m=256)</text>
+  <text x="543.75" y="92" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" font-weight="bold" fill="#1e3a8a">p=262147, beta=0.3 (m=42)</text>
+  <text x="731.25" y="92" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" font-weight="bold" fill="#1e3a8a">p=262147, beta=0.5 (m=512)</text>
+
+  <!-- Data bars: 16 cells, slot width 46.875, center = 75 + (i + 0.5) * 46.875 -->
+  <!-- y(z) = 210 - z * 33.75 -->
+  <!-- Cell 0: 65537, 0.3, bits: z_e2=+0.05 (208.2), z_m=+0.44 (195.1), aa=-0.38 (222.7) -->
+  <rect x="87" y="208.2" width="10" height="1.8" fill="#2563eb"/>
+  <rect x="98" y="195.1" width="10" height="14.9" fill="#0d9488"/>
+  <circle cx="92" cy="222.7" r="3.2" fill="#64748b"/>
+  <!-- Cell 1: grid: z_e2=-1.30 (253.8), z_m=-1.42 (258.1), aa=+0.19 (203.7) -->
+  <rect x="134" y="210" width="10" height="43.8" fill="#2563eb"/>
+  <rect x="145" y="210" width="10" height="48.1" fill="#0d9488"/>
+  <circle cx="139" cy="203.7" r="3.2" fill="#64748b"/>
+  <!-- Cell 2: legendre: z_e2=-2.02 (278.2), z_m=-2.40 (291.1), aa=+0.39 (196.9) -->
+  <rect x="181" y="210" width="10" height="68.2" fill="#2563eb"/>
+  <rect x="192" y="210" width="10" height="81.1" fill="#0d9488"/>
+  <circle cx="186" cy="196.9" r="3.2" fill="#64748b"/>
+  <!-- Cell 3: combined: z_e2=-0.82 (237.8), z_m=-0.98 (243.0), aa=-0.76 (235.5) -->
+  <rect x="228" y="210" width="10" height="27.8" fill="#2563eb"/>
+  <rect x="239" y="210" width="10" height="33.0" fill="#0d9488"/>
+  <circle cx="233" cy="235.5" r="3.2" fill="#64748b"/>
+
+  <!-- Cell 4: 65537, 0.5, bits: z_e2=-0.81 (237.5), z_m=-0.44 (224.8), aa=-1.70 (267.4) -->
+  <rect x="275" y="210" width="10" height="27.5" fill="#2563eb"/>
+  <rect x="286" y="210" width="10" height="14.8" fill="#0d9488"/>
+  <circle cx="280" cy="267.4" r="3.2" fill="#64748b"/>
+  <!-- Cell 5: grid: z_e2=-1.34 (255.1), z_m=+1.22 (168.8), aa=-0.53 (227.9) -->
+  <rect x="322" y="210" width="10" height="45.1" fill="#2563eb"/>
+  <rect x="333" y="168.8" width="10" height="41.2" fill="#0d9488"/>
+  <circle cx="327" cy="227.9" r="3.2" fill="#64748b"/>
+  <!-- Cell 6: legendre: z_e2=-0.11 (213.8), z_m=+1.02 (175.6), aa=-1.42 (258.0) -->
+  <rect x="369" y="210" width="10" height="3.8" fill="#2563eb"/>
+  <rect x="380" y="175.6" width="10" height="34.4" fill="#0d9488"/>
+  <circle cx="374" cy="258.0" r="3.2" fill="#64748b"/>
+  <!-- Cell 7: combined: z_e2=-2.06 (279.6), z_m=+0.72 (185.7), aa=-0.80 (236.8) -->
+  <rect x="415" y="210" width="10" height="69.6" fill="#2563eb"/>
+  <rect x="426" y="185.7" width="10" height="24.3" fill="#0d9488"/>
+  <circle cx="420" cy="236.8" r="3.2" fill="#64748b"/>
+
+  <!-- Cell 8: 262147, 0.3, bits: z_e2=+0.65 (188.2), z_m=+0.70 (186.2), aa=+0.14 (205.4) -->
+  <rect x="462" y="188.2" width="10" height="21.8" fill="#2563eb"/>
+  <rect x="473" y="186.2" width="10" height="23.8" fill="#0d9488"/>
+  <circle cx="467" cy="205.4" r="3.2" fill="#64748b"/>
+  <!-- Cell 9: grid: z_e2=+0.74 (184.9), z_m=+0.47 (194.1), aa=+0.36 (197.8) -->
+  <rect x="509" y="184.9" width="10" height="25.1" fill="#2563eb"/>
+  <rect x="520" y="194.1" width="10" height="15.9" fill="#0d9488"/>
+  <circle cx="514" cy="197.8" r="3.2" fill="#64748b"/>
+  <!-- Cell 10: legendre: z_e2=+0.24 (201.9), z_m=-0.38 (222.7), aa=-0.06 (211.9) -->
+  <rect x="556" y="201.9" width="10" height="8.1" fill="#2563eb"/>
+  <rect x="567" y="210" width="10" height="12.7" fill="#0d9488"/>
+  <circle cx="561" cy="211.9" r="3.2" fill="#64748b"/>
+  <!-- Cell 11: combined: z_e2=+0.65 (188.1), z_m=-0.22 (217.3), aa=-0.50 (227.0) -->
+  <rect x="603" y="188.1" width="10" height="21.9" fill="#2563eb"/>
+  <rect x="614" y="210" width="10" height="7.3" fill="#0d9488"/>
+  <circle cx="608" cy="227.0" r="3.2" fill="#64748b"/>
+
+  <!-- Cell 12: 262147, 0.5, bits: z_e2=-1.69 (267.1), z_m=-0.45 (225.2), aa=+0.60 (189.7) -->
+  <rect x="650" y="210" width="10" height="57.1" fill="#2563eb"/>
+  <rect x="661" y="210" width="10" height="15.2" fill="#0d9488"/>
+  <circle cx="655" cy="189.7" r="3.2" fill="#64748b"/>
+  <!-- Cell 13: grid: z_e2=-0.01 (210.5), z_m=+0.41 (196.1), aa=-0.98 (243.2) -->
+  <rect x="697" y="210" width="10" height="0.5" fill="#2563eb"/>
+  <rect x="708" y="196.1" width="10" height="13.9" fill="#0d9488"/>
+  <circle cx="702" cy="243.2" r="3.2" fill="#64748b"/>
+  <!-- Cell 14: legendre: z_e2=-0.94 (241.6), z_m=+0.02 (209.4), aa=-0.00 (210.1) -->
+  <rect x="744" y="210" width="10" height="31.6" fill="#2563eb"/>
+  <rect x="755" y="209.4" width="10" height="0.6" fill="#0d9488"/>
+  <circle cx="749" cy="210.1" r="3.2" fill="#64748b"/>
+  <!-- Cell 15: combined: z_e2=-3.18 (317.3), z_m=-1.07 (246.2), aa=-0.87 (239.5) -->
+  <rect x="790" y="210" width="10" height="107.3" fill="#d97706"/>
+  <rect x="801" y="210" width="10" height="36.2" fill="#0d9488"/>
+  <circle cx="795" cy="239.5" r="3.2" fill="#64748b"/>
+  <text x="795" y="332" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" font-weight="bold" fill="#b45309">-3.18</text>
+
+  <!-- X-axis span labels -->
+  <g font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155" text-anchor="middle">
+    <text x="98" y="362">bits</text><text x="145" y="362">grid</text><text x="192" y="362">leg</text><text x="239" y="362">comb</text>
+    <text x="286" y="362">bits</text><text x="333" y="362">grid</text><text x="380" y="362">leg</text><text x="426" y="362">comb</text>
+    <text x="473" y="362">bits</text><text x="520" y="362">grid</text><text x="567" y="362">leg</text><text x="614" y="362">comb</text>
+    <text x="661" y="362">bits</text><text x="708" y="362">grid</text><text x="755" y="362">leg</text><text x="801" y="362">comb</text>
+  </g>
+
+  <!-- Legend & summary box -->
+  <rect x="75" y="382" width="750" height="62" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="92" y="396" width="12" height="10" fill="#2563eb"/>
+  <text x="110" y="405" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#0f172a">z_E2 (U^2 Gram, 15/16 in |z|&lt;3)</text>
+  <rect x="300" y="396" width="12" height="10" fill="#0d9488"/>
+  <text x="318" y="405" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#0f172a">z_M (Sumset moment, 16/16 in |z|&lt;3)</text>
+  <circle cx="556" cy="401" r="4" fill="#64748b"/>
+  <text x="566" y="405" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#0f172a">A/A control (16/16 in |z|&lt;3)</text>
+  <line x1="726" y1="401" x2="746" y2="401" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="752" y="405" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#dc2626">+-3 sigma</text>
+  <text x="92" y="428" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">Falsifier (|z|&gt;=3 on both primes): NOT FIRED · Otto audit: 85 entries intact (2/2 refuted) · Lean 4 U2Energy.lean: 0 sorry, [propext, Quot.sound]</text>
+</svg>

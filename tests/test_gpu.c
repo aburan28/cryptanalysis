@@ -4,7 +4,20 @@
 #include "test_fixtures.h"
 #include "gpu_internal.h"
 #include "dlog_checkpoint_internal.h"
+#include "cryptanalysis/ca_wide.h"
+#include "wide_internal.h"
 #include <math.h>
+
+static ca_u256 U256(const char *s)
+{
+    ca_u256 v;
+    if (ca_u256_parse(&v, s) != CA_OK) {
+        fprintf(stderr, "bad constant %s\n", s);
+        ca_test_failures++;
+        memset(&v, 0, sizeof(v));
+    }
+    return v;
+}
 
 static int write_checkpoint_header(const char *path, gpu_rho_checkpoint_header h)
 {
@@ -334,6 +347,304 @@ static void run_solver(const ca_group *g, const ca_elem *gen, ca_gpu_backend be,
     printf("%-28s ops/sqrt(n) = %.2f\n", label, tot / reps / sqrt((double)g->order));
 }
 
+/* ---- wide (two-limb) device arithmetic ---------------------------------- */
+
+/* Parity of the 2-limb device primitives against the exact ca_u256 layer on
+ * two-limb primes: the ecdlp.live curve125 modulus and the fp-j0-b80 corpus
+ * curve. */
+static void test_wide_device_arith(void)
+{
+    static const char *const mods[] = {"0x1ffffffffffffffffffffffffffffff7",
+                                       "0x80000000000000e7e4ef",
+                                       "0x7ffffffffffffffffffffff1"};
+    ca_rng rng;
+    ca_rng_seed(&rng, 11);
+    for (size_t mi = 0; mi < sizeof(mods) / sizeof(mods[0]); mi++) {
+        ca_u256 P;
+        CHECK(ca_u256_parse(&P, mods[mi]) == CA_OK);
+        if (!cw_fits_u64(&P) || ca_u256_bits(&P) > 128) continue; /* two-limb only */
+        uint64_t p[2] = {P.w[0], P.w[1]};
+        uint64_t pinv;
+        {
+            ca_u256 x, m64, y;
+            x = P; /* p mod 2^64 = p.w[0]; p is odd */
+            x.w[1] = x.w[2] = x.w[3] = 0;
+            m64.w[0] = 0;
+            m64.w[1] = 1;
+            m64.w[2] = m64.w[3] = 0;
+            CHECK(ca_u256_invmod(&y, &x, &m64) == CA_OK);
+            pinv = 0 - y.w[0];
+        }
+        uint64_t one[2];
+        {
+            ca_u256 R, r;
+            R.w[0] = R.w[1] = 0;
+            R.w[2] = 1;
+            R.w[3] = 0;
+            CHECK(ca_u256_divmod(&R, &P, NULL, &r) == CA_OK);
+            one[0] = r.w[0];
+            one[1] = r.w[1];
+        }
+        uint64_t R2[2];
+        {
+            ca_u256 R, r;
+            R.w[0] = R.w[1] = R.w[2] = 0;
+            R.w[3] = 1;
+            CHECK(ca_u256_divmod(&R, &P, NULL, &r) == CA_OK);
+            R2[0] = r.w[0];
+            R2[1] = r.w[1];
+        }
+        for (int k = 0; k < 3000; k++) {
+            ca_u256 a, b;
+            a.w[0] = ca_rng_below(&rng, P.w[0] == 0 ? 1 : 0); /* placeholder, set below */
+            /* uniform a, b < P by rejection over 128 bits */
+            do {
+                a.w[0] = ca_rng_next(&rng);
+                a.w[1] = ca_rng_next(&rng);
+            } while (ca_u256_cmp(&a, &P) >= 0);
+            a.w[2] = a.w[3] = 0;
+            do {
+                b.w[0] = ca_rng_next(&rng);
+                b.w[1] = ca_rng_next(&rng);
+            } while (ca_u256_cmp(&b, &P) >= 0);
+            b.w[2] = b.w[3] = 0;
+            uint64_t av[2] = {a.w[0], a.w[1]}, bv[2] = {b.w[0], b.w[1]};
+            uint64_t rr[2], re[2];
+            ca_dev_mont_mul2(rr, av, bv, p, pinv);
+            /* reference: a*b*R^-1 mod P */
+            ca_u256 prod, rin, ref, R;
+            CHECK(ca_u256_mulmod(&prod, &a, &b, &P) == CA_OK);
+            R.w[0] = R.w[1] = 0;
+            R.w[2] = 1;
+            R.w[3] = 0;
+            CHECK(ca_u256_invmod(&rin, &R, &P) == CA_OK);
+            CHECK(ca_u256_mulmod(&ref, &prod, &rin, &P) == CA_OK);
+            re[0] = ref.w[0];
+            re[1] = ref.w[1];
+            CHECK_EQ_U64(rr[0], re[0]);
+            CHECK_EQ_U64(rr[1], re[1]);
+            /* add/sub parity */
+            uint64_t as[2], bs[2];
+            ca_dev_addmod2(as, av, bv, p);
+            ca_u256 sum;
+            ca_u256_add(&sum, &a, &b);
+            if (ca_u256_cmp(&sum, &P) >= 0) ca_u256_sub(&sum, &sum, &P);
+            CHECK_EQ_U64(as[0], sum.w[0]);
+            CHECK_EQ_U64(as[1], sum.w[1]);
+            ca_dev_submod2(bs, av, bv, p);
+            ca_u256 dif;
+            if (ca_u256_sub(&dif, &a, &b)) ca_u256_add(&dif, &dif, &P);
+            CHECK_EQ_U64(bs[0], dif.w[0]);
+            CHECK_EQ_U64(bs[1], dif.w[1]);
+            /* Fermat inverse: mont_mul2(a_m, inv_m) == one, where a_m is the
+             * 2^128-Montgomery form of a */
+            if (k % 50 == 0) {
+                uint64_t am[2], inv[2], chk[2];
+                ca_dev_mont_mul2(am, av, R2, p, pinv); /* a * R^2 * R^-1 = a*R */
+                ca_dev_mont_inv2(inv, am, p, pinv, one);
+                ca_dev_mont_mul2(chk, am, inv, p, pinv);
+                CHECK_EQ_U64(chk[0], one[0]);
+                CHECK_EQ_U64(chk[1], one[1]);
+            }
+        }
+    }
+    printf("wide device arithmetic parity ok\n");
+}
+
+/* The wide walk invariant on fp-j0-b80: every walk state must satisfy
+ * Y = a*base + b*target in canonical coordinates. */
+static void test_wide_walk_invariant(void)
+{
+    ca_u256 p = U256("0x80000000000000e7e4ef"), a, b, q;
+    ca_u256_from_u64(&a, 0);
+    ca_u256_from_u64(&b, 1);
+    q = U256("0xd45d87bf");
+    ca_wgroup g;
+    CHECK(ca_wgroup_ec_init(&g, &p, &a, &b, &q) == CA_OK);
+    const uint64_t gw[CA_WELEM_WORDS] = {0xe96ced26c67e4fc4ULL, 0x2d63ULL, 0, 0,
+                                         0x92280f3b60fba508ULL, 0xd36ULL, 0, 0, 0};
+    ca_welem G, T;
+    CHECK(ca_wgroup_encode(&g, &G, gw) == 1);
+    ca_u256 d;
+    ca_u256_from_u64(&d, 5082);
+    ca_wgroup_mul(&g, &T, &G, &d);
+
+    /* kernel args exactly as the driver builds them */
+    ca_gpu_rho_wide_args A;
+    memset(&A, 0, sizeof(A));
+    A.p[0] = g.p.w[0];
+    A.p[1] = g.p.w[1];
+    A.pinv = g.mont.n0;
+    ca_u256 R, Rm, k;
+    R.w[0] = R.w[1] = 0;
+    R.w[2] = 1;
+    R.w[3] = 0;
+    CHECK(ca_u256_divmod(&R, &g.p, NULL, &Rm) == CA_OK);
+    CHECK(ca_u256_invmod(&k, &Rm, &g.p) == CA_OK);
+    A.one[0] = Rm.w[0];
+    A.one[1] = Rm.w[1];
+    ca_u256 am = g.a_mont;
+    CHECK(ca_u256_mulmod(&am, &am, &k, &g.p) == CA_OK);
+    A.a_mont[0] = am.w[0];
+    A.a_mont[1] = am.w[1];
+    A.q[0] = q.w[0];
+    A.q[1] = q.w[1];
+    A.negmap = 1;
+    A.seed = 0xC0FFEE;
+    A.r = 8;
+    A.steps = 64;
+    A.nthreads = 2;
+    A.dp_mask = 0xff;
+    A.abandon_shift = 8;
+    A.dp_cap = 4096;
+    ca_u256 cv;
+    #define WCONV(dst, e, which)                                                                       do {                                                                                                   ca_u256_mulmod(&cv, (which ? &(e).y : &(e).x), &k, &g.p);                                           (dst)[0] = cv.w[0];                                                                                   (dst)[1] = cv.w[1];                                                                               } while (0)
+    WCONV(A.base_x, G, 0);
+    WCONV(A.base_y, G, 1);
+    WCONV(A.target_x, T, 0);
+    WCONV(A.target_y, T, 1);
+    #undef WCONV
+    size_t nwalks = (size_t)A.nthreads * CA_GPU_W;
+    uint64_t *mult = calloc((size_t)A.r * 8, sizeof(uint64_t));
+    uint64_t *state = calloc(nwalks * 8, sizeof(uint64_t));
+    uint64_t *aux = calloc(nwalks * CA_WGPU_AUX, sizeof(uint64_t));
+    uint64_t *dp = calloc(4096 * 6, sizeof(uint64_t));
+    uint8_t *restart = malloc(nwalks);
+    uint32_t dp_count = 0;
+    CHECK(mult && state && aux && dp && restart);
+    if (!mult || !state || !aux || !dp || !restart) return;
+    memset(restart, 1, nwalks);
+    ca_rng rng;
+    ca_rng_seed(&rng, 4242);
+    for (uint32_t i = 0; i < A.r; i++) {
+        ca_u256 al, be;
+        wrho_rng_below_q(&rng, &al, &q);
+        wrho_rng_below_q(&rng, &be, &q);
+        ca_welem t1, t2, m;
+        ca_wgroup_mul(&g, &t1, &G, &al);
+        ca_wgroup_mul(&g, &t2, &T, &be);
+        ca_wgroup_op(&g, &m, &t1, &t2);
+        ca_u256_mulmod(&cv, &m.x, &k, &g.p);
+        mult[8 * i] = m.inf ? g.p.w[0] : cv.w[0];
+        mult[8 * i + 1] = m.inf ? g.p.w[1] : cv.w[1];
+        ca_u256_mulmod(&cv, &m.y, &k, &g.p);
+        mult[8 * i + 2] = cv.w[0];
+        mult[8 * i + 3] = cv.w[1];
+        mult[8 * i + 4] = al.w[0];
+        mult[8 * i + 5] = al.w[1];
+        mult[8 * i + 6] = be.w[0];
+        mult[8 * i + 7] = be.w[1];
+    }
+    A.mult = mult;
+    A.state = state;
+    A.aux = aux;
+    A.dp_out = dp;
+    A.dp_count = &dp_count;
+    A.restart = restart;
+
+    int bad = 0;
+    uint32_t dps_total = 0;
+    for (int launch = 0; launch < 3; launch++) {
+        dp_count = 0;
+        for (uint32_t tid = 0; tid < A.nthreads; tid++) ca_dev_rho_wide_thread(&A, tid);
+        dps_total += dp_count;
+        for (size_t w = 0; w < nwalks; w++) {
+            uint64_t x[2] = {state[8 * w], state[8 * w + 1]};
+            uint64_t y[2] = {state[8 * w + 2], state[8 * w + 3]};
+            ca_u256 ea, eb;
+            ea.w[0] = state[8 * w + 4];
+            ea.w[1] = state[8 * w + 5];
+            ea.w[2] = ea.w[3] = 0;
+            eb.w[0] = state[8 * w + 6];
+            eb.w[1] = state[8 * w + 7];
+            eb.w[2] = eb.w[3] = 0;
+            CHECK(ca_u256_cmp(&ea, &q) < 0 && ca_u256_cmp(&eb, &q) < 0);
+            /* canonical form of the kernel state */
+            ca_u256 xv, yv;
+            {
+                ca_u256 m;
+                m.w[0] = x[0];
+                m.w[1] = x[1];
+                m.w[2] = m.w[3] = 0;
+                CHECK(ca_u256_mulmod(&xv, &m, &k, &g.p) == CA_OK);
+                m.w[0] = y[0];
+                m.w[1] = y[1];
+                CHECK(ca_u256_mulmod(&yv, &m, &k, &g.p) == CA_OK);
+            }
+            uint64_t words[CA_WELEM_WORDS];
+            words[0] = xv.w[0];
+            words[1] = xv.w[1];
+            words[2] = words[3] = 0;
+            words[4] = yv.w[0];
+            words[5] = yv.w[1];
+            words[6] = words[7] = words[8] = 0;
+            ca_welem got;
+            if (!ca_wgroup_encode(&g, &got, words)) {
+                bad++;
+                continue;
+            }
+            ca_welem t1, t2, sum;
+            ca_wgroup_mul(&g, &t1, &G, &ea);
+            ca_wgroup_mul(&g, &t2, &T, &eb);
+            ca_wgroup_op(&g, &sum, &t1, &t2);
+            if (!ca_wgroup_equal(&g, &got, &sum)) bad++;
+        }
+    }
+    printf("%-34s walks=%zu dps=%u invariant violations=%d\n", "wide walk invariant", nwalks,
+           dps_total, bad);
+    CHECK_EQ_U64((uint64_t)bad, 0);
+    CHECK(dps_total > 0);
+    free(mult);
+    free(state);
+    free(aux);
+    free(dp);
+    free(restart);
+}
+
+/* End-to-end wide GPU rho through the emulator on fp-j0-b80 (known log
+ * 5082), plus the refusals. */
+static void test_wide_solver(void)
+{
+    ca_u256 p = U256("0x80000000000000e7e4ef"), a, b, q;
+    ca_u256_from_u64(&a, 0);
+    ca_u256_from_u64(&b, 1);
+    q = U256("0xd45d87bf");
+    ca_wgroup g;
+    CHECK(ca_wgroup_ec_init(&g, &p, &a, &b, &q) == CA_OK);
+    const uint64_t gw[CA_WELEM_WORDS] = {0xe96ced26c67e4fc4ULL, 0x2d63ULL, 0, 0,
+                                         0x92280f3b60fba508ULL, 0xd36ULL, 0, 0, 0};
+    ca_welem G, T;
+    CHECK(ca_wgroup_encode(&g, &G, gw) == 1);
+    ca_u256 d;
+    ca_u256_from_u64(&d, 5082);
+    ca_wgroup_mul(&g, &T, &G, &d);
+    ca_gpu_rho_params rp;
+    ca_gpu_rho_params_default(&rp);
+    rp.backend = CA_GPU_BACKEND_EMULATE;
+    rp.seed = 9;
+    ca_u256 x;
+    CHECK(ca_gpu_wrho_solve(&g, &G, &T, &rp, &x, NULL) == CA_OK);
+    CHECK(ca_u256_cmp(&x, &d) == 0);
+    /* capped run stops at the limit */
+    rp.max_ops = 1000;
+    CHECK(ca_gpu_wrho_solve(&g, &G, &T, &rp, &x, NULL) == CA_ERR_LIMIT);
+    /* Z_p^* and too-wide orders are refused */
+    CHECK(ca_gpu_wrho_solve(&g, &G, &T, &rp, &x, NULL) == CA_ERR_LIMIT);
+    ca_wgroup zg;
+    ca_u256 zp = U256("0x80000000000000e7e4ef");
+    CHECK(ca_wgroup_zp_init(&zg, &zp, NULL) == CA_OK);
+    CHECK(ca_gpu_wrho_solve(&zg, &G, &T, &rp, &x, NULL) == CA_ERR_UNSUPPORTED);
+    ca_wgroup bigq;
+    ca_u256 qbig;
+    qbig.w[0] = 0;
+    qbig.w[1] = 0;
+    qbig.w[2] = 1;
+    qbig.w[3] = 0; /* 2^128: beyond the wide kernel */
+    CHECK(ca_wgroup_ec_init(&bigq, &p, &a, &b, &qbig) == CA_OK);
+    CHECK(ca_gpu_wrho_solve(&bigq, &G, &T, &rp, &x, NULL) == CA_ERR_UNSUPPORTED);
+    printf("wide solver: known-log solve + limit + refusals ok\n");
+}
+
 static void test_launch_dimension_overflow(void)
 {
     ca_group g;
@@ -369,6 +680,9 @@ int main(void)
     test_launch_dimension_overflow();
     test_dp_capacity();
     test_device_arith();
+    test_wide_device_arith();
+    test_wide_walk_invariant();
+    test_wide_solver();
     ca_group g;
     ca_elem gen;
     /* walk invariant: curves with and without the negation map, and Z_p^* */

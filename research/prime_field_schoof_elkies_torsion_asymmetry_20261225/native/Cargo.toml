@@ -1,0 +1,8 @@
+[package]
+name = "prime_schoof_elkies_asym"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "prime_schoof_elkies_asym"
+path = "src/main.rs"

@@ -1,0 +1,128 @@
+{
+  "branch": "research/prime-ideas-corpus-transforms-20261223",
+  "closed_utc": "2026-12-23T06:09:29+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_ideas_corpus_transforms_20261223/native/target/release/ideas_corpus_transforms",
+        "--out",
+        "research/prime_field_ideas_corpus_transforms_20261223/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-23T06:04:07+00:00",
+      "wall_s": 7.72
+    }
+  ],
+  "commit": "56f29c6602e3c2f03327bcbb2a15a6912cce178c",
+  "commit_dirty": false,
+  "created_utc": "2026-12-23T06:04:07+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261223T0604Z-ideas-corpus-transforms-20261223",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 96,
+      "name": "idea050_spinor_orbit_violations",
+      "note": "ECDLP-IDEA-050: 96/96 (100.0%) ordinary curves (11..18b) violate Valiant's GL_2(F_p)^4 planar spinor-matchgate orbit (rank=3 flattening obstruction; 0/810,000 GL_2(F_5)^4 bases) vs 96/96 planted planar Pfaffian & self-reduction pass [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 96.0
+    },
+    {
+      "baseline": 0.25,
+      "better": "lower",
+      "n": 112,
+      "name": "idea006_elliptic_net_annihilator_slope",
+      "note": "ECDLP-IDEA-006: exact minimal Berlekamp-Massey / Hankel annihilator order r*(N) = N across 112/112 prime-order curves (10..16b) yields OLS slope 1.0000 >= 0.25 falsification gate vs r*=4.00 (112/112 O(1) shift solves) on planted LRS [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1.0
+    },
+    {
+      "baseline": 0.5,
+      "better": "lower",
+      "n": 96,
+      "name": "idea059_min_cremona_saturated_mv_ratio",
+      "note": "ECDLP-IDEA-059: minimum saturated 2D/3D Newton mixed-volume ratio MV_sat / MV_orig = 1.0000 across 96/96 curves (0 strict drops; 1.50x..2.00x de Jonquieres inflation; 0 open-torus witness mismatches) vs 0.5000x BKK syzygy control [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 16,
+      "name": "idea434_yield_spread_decay_slope",
+      "note": "ECDLP-IDEA-434: intra-class m=3 fibering yield spread max(Y)/min(Y)-1 across 16 prime-order Velu 3-volcano classes (91 curves, 12..18b) decays with OLS slope -0.1943 (~ -1/6 binomial noise -> H0 monodromy invariance; 0.0000 Weierstrass u^2 drift) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": -0.194308
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 4,
+      "name": "idea434_cold_velu_ic_18b_gae",
+      "note": "ECDLP-IDEA-434: mean 18-bit cold Velu-class-enum + best-curve m=3 MITM Pure-IC counted ops (119,282.0 GAE = 135.27x matched W=16 Pollard rho 949.8 GAE; 48/48 = 100% verified [k]G_0==Q_0 solves) [pcc:unverified]",
+      "reference": 949.75,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "gae",
+      "value": 119282.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 395,
+      "name": "suite_wall_clock",
+      "note": "Full 4-panel deterministic preflight runtime across 395 prime-field curves and 48 cold ECDLP solves (< 45 s budget) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 7.705
+    }
+  ],
+  "problem": "prime-ecdlp-ideas-corpus-transforms",
+  "raw": [
+    {
+      "bytes": 30479,
+      "path": "research/prime_field_ideas_corpus_transforms_20261223/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/50/50f4de58965af713454509d2e6d124115350fdc6c8bd6c40b77a5221f6405725",
+      "sha256": "50f4de58965af713454509d2e6d124115350fdc6c8bd6c40b77a5221f6405725",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_ideas_corpus_transforms_20261223/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_ideas_corpus_transforms_20261223/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "ideas-corpus-transforms-20261223",
+  "status": "measured",
+  "summary": "All four sub-rho corpus hypotheses falsified (ALL-FOUR-CORPUS-HYPOTHESES-FALSIFIED-NULL-INVARIANTS-CONFIRMED) across 395 prime-field curves and 48/48 verified cold ECDLP solves in 7.705 s while every planted positive control passed at 100%: IDEA-050 96/96 GL_2(F_p)^4 matchgate orbit violation (rank-3 flattening, 0/810,000 GL_2(F_5)^4 bases); IDEA-006 r*(N)=N slope 1.0000 >= 0.25 gate; IDEA-059 min MV_sat/MV_orig = 1.0000 (0 witness mismatches, 1.50x..2.00x de Jonquieres inflation) vs 0.5000x BKK control; IDEA-434 intra-class m=3 yield spread slope -0.1943 (H0 monodromy invariance) and 135.27x cold IC over W=16 Pollard rho at 18b [pcc:unverified]",
+  "validation": "research/prime_field_ideas_corpus_transforms_20261223/otto_lab/ledger.jsonl"
+}

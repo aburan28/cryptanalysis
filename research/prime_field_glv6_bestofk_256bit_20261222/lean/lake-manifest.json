@@ -1,0 +1,6 @@
+{"version": "1.2.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "glv6_bestofk_256bit",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

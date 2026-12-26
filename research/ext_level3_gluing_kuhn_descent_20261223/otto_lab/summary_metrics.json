@@ -1,0 +1,58 @@
+{
+  "cells": {
+    "ciani_2torsion_square|A": {
+      "applicable_curves": 165,
+      "applicable_ppm": 80566,
+      "scanned_curves": 2048
+    },
+    "ciani_2torsion_square|A_prime": {
+      "applicable_curves": 185,
+      "applicable_ppm": 90332,
+      "scanned_curves": 2048
+    },
+    "fp18_kuhn3_coset|A": {
+      "geomean_ops30": 518600461,
+      "verified_solves": 3
+    },
+    "fp18_kuhn3_coset|A_prime": {
+      "geomean_ops30": 445706906,
+      "verified_solves": 3
+    },
+    "fp18_pollard_rho|A": {
+      "geomean_ops30": 133322,
+      "verified_solves": 3
+    },
+    "fp18_pollard_rho|A_prime": {
+      "geomean_ops30": 137443,
+      "verified_solves": 3
+    },
+    "fq2_kuhn3_coset|A": {
+      "geomean_ops30": 26954591,
+      "verified_solves": 18
+    },
+    "fq2_kuhn3_coset|A_prime": {
+      "geomean_ops30": 28176865,
+      "verified_solves": 18
+    },
+    "fq2_native_s3_mitm|A": {
+      "geomean_ops30": 68131,
+      "verified_solves": 18
+    },
+    "fq2_native_s3_mitm|A_prime": {
+      "geomean_ops30": 67975,
+      "verified_solves": 18
+    },
+    "kuhn3_universal|A": {
+      "applicable_curves": 2048,
+      "applicable_ppm": 1000000,
+      "scanned_curves": 2048
+    },
+    "kuhn3_universal|A_prime": {
+      "applicable_curves": 2048,
+      "applicable_ppm": 1000000,
+      "scanned_curves": 2048
+    }
+  },
+  "experiment_id": "EXT-LEVEL3-GLUING-KUHN-DESCENT-20261223",
+  "measurements_sha256": "ca065d1483621ec3f93cbda25a15c3f1adfdfdea25b9645f5ee3a552fd68b3b3"
+}

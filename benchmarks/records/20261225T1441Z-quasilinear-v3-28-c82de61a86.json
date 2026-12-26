@@ -1,0 +1,97 @@
+{
+  "branch": "research/quasilinear-relations-20261224",
+  "closed_utc": null,
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/quasilinear_relations_20261224/run_ladder.py",
+        "--binary",
+        "suite/target/release/examples/quasilinear_relations",
+        "--out",
+        "research/quasilinear_relations_20261224/data/v3-28-20261225T1441Z",
+        "--bits",
+        "28",
+        "--repeat",
+        "--trace-controls"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T14:42:57+00:00",
+      "wall_s": 884.009
+    }
+  ],
+  "commit": "c82de61a866ba6db3e386e0cddd7fa639ad08a95",
+  "commit_dirty": true,
+  "created_utc": "2026-12-25T14:41:36+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1441Z-quasilinear-v3-28-c82de61a86",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 40,
+      "name": "admitted_cells",
+      "note": "clean complete total-work admission",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 40,
+      "name": "cap_exceeded_cells",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 40.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 40,
+      "name": "repeatable_cells",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 40.0
+    }
+  ],
+  "problem": "quasilinear-relations-corrected-v3",
+  "raw": [
+    {
+      "bytes": 13727167,
+      "path": "research/quasilinear_relations_20261224/data/v3-28-20261225T1441Z.tar.gz",
+      "s3_uri": "s3://clyde-frog/artifacts/quasilinear-relations-20261224-v3/packages/v3-28-20261225T1441Z.tar.gz",
+      "sha256": "1af3e350ccbdd9f348e0d95696de9f0bc1c0599777aaf1988bb96d18e155d23e",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": null,
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "quasilinear-v3-28-c82de61a86",
+  "status": "open",
+  "summary": "",
+  "validation": null
+}

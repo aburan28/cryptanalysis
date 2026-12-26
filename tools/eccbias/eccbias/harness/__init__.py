@@ -49,10 +49,12 @@ GENERATORS = {
 
 
 def verify_key(key):
-    """Check that the recorded public part matches d (d*G == Q), independently of the generator.
+    """Check that the recorded public part matches d (d*G == Q).
 
-    Weierstrass curves use python-ecdsa; X25519/Ed25519 use `cryptography` on the raw bytes. Returns
-    True, False, or None when no independent check is available for the curve.
+    Weierstrass curves use python-ecdsa when installed and `cryptography` otherwise.
+    The fallback checks consistency but shares a backend with the python-cryptography
+    generator. X25519/Ed25519 use `cryptography` on the raw bytes. Returns True,
+    False, or None when no check is available for the curve.
     """
     curve = key.curve
     if curve.kind == 'weierstrass' and 'x' in key and 'y' in key:
@@ -60,11 +62,24 @@ def verify_key(key):
             from eccbias.harness.synthetic import _ecdsa_curves
             c = _ecdsa_curves().get(curve.name)
         except ImportError:
+            c = None
+        if c is not None:
+            P = key['d'] * c.generator
+            return P.x() == key['x'] and P.y() == key['y']
+        try:
+            from cryptography.exceptions import UnsupportedAlgorithm
+            from cryptography.hazmat.primitives.asymmetric import ec
+            from eccbias.harness.pylibs import PythonCryptography
+            ec_curve = PythonCryptography('python-cryptography')._curve_obj(curve.name)
+        except (ImportError, AttributeError, KeyError):
             return None
-        if c is None:
+        try:
+            P = ec.derive_private_key(key['d'], ec_curve).public_key().public_numbers()
+        except UnsupportedAlgorithm:
             return None
-        P = key['d'] * c.generator
-        return P.x() == key['x'] and P.y() == key['y']
+        except ValueError:
+            return False
+        return P.x == key['x'] and P.y == key['y']
     if curve.name in ('X25519', 'Ed25519') and 'pub' in key:
         from cryptography.hazmat.primitives import serialization
         from cryptography.hazmat.primitives.asymmetric import x25519, ed25519

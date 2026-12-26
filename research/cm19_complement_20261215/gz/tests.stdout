@@ -1,0 +1,16 @@
+
+running 1 test
+test kernels::cm19_prime_degree ... {"corrections":[],"norm_generator":[-5,-37,-46,-30,-20,10,5,-5,-6,-2],"prime":2,"ratio":6137}
+{"corrections":[4175,15008],"norm_generator":[-14,-5,-12,-37,-31,2,10,6,5,5],"prime":18,"ratio":1327}
+{"corrections":[],"norm_generator":[-30,-31,-5,-20,-52,-6,5,10,-2,-5],"prime":16,"ratio":15906}
+{"corrections":[],"norm_generator":[-46,-14,-52,-5,-30,-5,2,-5,10,-6],"prime":8,"ratio":6648}
+{"corrections":[],"norm_generator":[-52,-12,-20,-46,-5,-5,6,-2,-5,10],"prime":6,"ratio":8180}
+{"corrections":[],"norm_generator":[-37,-30,-14,-31,-35,5,-6,2,5,-10],"prime":4,"ratio":8265}
+{"corrections":[2860,16323],"norm_generator":[-31,-20,-37,-35,-12,5,-2,5,-10,6],"prime":3,"ratio":19060}
+{"corrections":[],"norm_generator":[-12,-46,-35,-14,-37,6,-5,-10,2,5],"prime":13,"ratio":16747}
+{"corrections":[],"norm_generator":[-20,-35,-30,-52,-46,-2,-10,-6,-5,-5],"prime":9,"ratio":15915}
+{"corrections":[],"norm_generator":[-35,-52,-31,-12,-14,-10,-5,5,6,2],"prime":12,"ratio":3300}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 201 filtered out; finished in 0.07s
+

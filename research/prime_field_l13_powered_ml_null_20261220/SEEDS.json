@@ -1,0 +1,20 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "L13-ML-NULL-20261220",
+  "root_seed": 2026122013,
+  "primes": [100003, 131071, 199999],
+  "curve_a": 3,
+  "curve_selection_rule": "Ascending b >= 1; first b with nonsingular y^2 = x^3 + 3x + b over F_p, prime order r = #E(F_p) >= 100001, ordinary (t = p + 1 - r != 0), j not in {0, 1728}.",
+  "factor_base_rule": "F_B = {P = (x, y) in E(F_p)\\{O} : 0 <= x < X_B} with minimal X_B such that |F_B| >= round((6 ln 2)^(1/3) * r^(1/3)).",
+  "train_fraction": 0.8,
+  "split_seed": 2026122014,
+  "shuffle_seed": 2026122015,
+  "bootstrap_seed": 2026122016,
+  "bootstrap_draws": 200,
+  "gbdt_rounds": 50,
+  "gbdt_lr": 0.1,
+  "gbdt_bins": 32,
+  "logreg_epochs": 120,
+  "logreg_l2": 0.001,
+  "otto_seeds": [101, 102, 103, 104, 105]
+}

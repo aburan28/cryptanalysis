@@ -1,0 +1,64 @@
+{
+  "a": "0x15555555555555555555555341571e0f",
+  "b": "0xf684bda12f684bda1308f79f3c0fd9b",
+  "cofactor": "0x4",
+  "embedding_degree_bound": {
+    "greater_than": 24,
+    "k": null
+  },
+  "endomorphism": {
+    "automorphism_group_order": 2,
+    "cm_generator": {
+      "t": 0,
+      "v": 0
+    },
+    "description": "generic NUMS curve: no j=0 or j=1728 automorphism and no efficient CM endomorphism (frobenius discriminant ~ 2^125)",
+    "discriminant": -165328088761825763974771073265722870092,
+    "j": "0x1c1ca7b459edb83ea897ae577889a8be",
+    "kind": "none"
+  },
+  "equation": "y^2 = x^3 + a*x + b",
+  "family": "published-challenge",
+  "field": {
+    "cardinality": "0x1ffffffffffffffffffffffffffffff7",
+    "cardinality_bits": 125,
+    "characteristic": "0x1ffffffffffffffffffffffffffffff7",
+    "degree": 1,
+    "degree_kind": "prime-field",
+    "modulus_prime": true,
+    "type": "prime"
+  },
+  "generator": {
+    "x": "0x15555555555555555555555555562a79",
+    "y": "0xb976324a6df18ef4c6bca2f90249a7e"
+  },
+  "group_order": "0x1fffffffffffffffe18dc8d27eee83ac",
+  "id": "curve125",
+  "j": "0x1c1ca7b459edb83ea897ae577889a8be",
+  "known_log": null,
+  "model": "short-weierstrass",
+  "notes": "ecdlp.live daily challenge curve125 (started 2026-12-09): the CFRG NUMS Montgomery v^2 = u^3 + 163634 u^2 + u over F_{2^125 - 9} in short Weierstrass form (X = u + A/3, Y = v), cofactor 4.  Keys are derived daily from the drand quicknet beacon by RFC 9380 SSWU with DST ECDLP.LIVE-V1-with-CURVE125_XMD:SHA-256_SSWU_RO_; the target recorded here is the round-34945012 (2026-12-19) key.  Order 4n is the published group order; the certificate is the Hasse window, [n]G = O with ord(G) = n, and a probable-primality screen on n.  No structural shortcut is known (embedding degree > 24, CM discriminant ~ 2^125), so the generic cost is ~2^61 Pollard-rho group operations.",
+  "order_certificate": "hasse-window-plus-annihilation",
+  "subgroup_order": "0x7fffffffffffffff86372349fbba0eb",
+  "subgroup_probable_prime": true,
+  "suggested_solvers": [
+    "pollard-rho",
+    "gpu-rho-wide"
+  ],
+  "tags": [
+    "prime-field",
+    "123-bit",
+    "published-challenge",
+    "ecdlp-live",
+    "montgomery-form",
+    "generic"
+  ],
+  "target": {
+    "x": "0x1419a442bac286d44546ce4d1f9dde63",
+    "y": "0xb6d4720701f57fb2195f9915db5d7e8"
+  },
+  "tier": "open",
+  "trace": 2193876637061315660,
+  "verification": "scalar-annihilation",
+  "volcanoes": []
+}

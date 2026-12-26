@@ -2749,6 +2749,256 @@ pub fn mitm_four_decomposition(
     }
 }
 
+// ── Negation-map √2 measurement (pure rho, generic curve) ────────────────
+
+/// Outcome of one pure-rho discrete-log solve on an [`Instance`].
+#[derive(Clone, Copy, Debug)]
+pub struct NegRhoRun {
+    /// Walk group additions (the measured cost). Table set-up is excluded.
+    pub group_ops: u64,
+    /// Restarts on a sterile collision (same `(a, b)` coefficients).
+    pub restarts: u32,
+    /// Fruitless 2-/4-cycles escaped by the cycle-avoidance rule before they
+    /// turned into a sterile collision (0 when `cycle_avoid` is off).
+    pub avoided: u32,
+    /// Recovered log; equals `inst.d` on success.
+    pub recovered: u64,
+}
+
+/// Pure Pollard rho with full-table collision detection on a generic
+/// prime-order curve, optionally folding each walk point to the
+/// canonical representative of its negation class `{P, −P}`.
+///
+/// This is the generic `√2` counterpart of the `√6` [`aut_folded_rho`]
+/// path and the operation-count analogue of the toy measurement in the
+/// `otto` `rho-negation` lab, implemented here on the suite's own curve
+/// arithmetic so the ratio can be cited from the suite's controls
+/// (AGENTS.md, "Rust first").
+///
+/// The walk is an `r`-adding walk `X ← X + R[h(X)]` with `R[j] =
+/// c_j·G + d_j·Q` precomputed once (its cost is excluded via
+/// [`Curve::reset_ops`]); every visited class is kept, so a collision is
+/// seen the step it happens. With `use_negation`, each point and its
+/// coefficients are reduced to the class representative — the only
+/// difference between the two arms, exactly as in the toy lab. The same
+/// never-reuse-an-index rule guards both arms against trivial 2-cycles.
+///
+/// `group_ops` counts walk additions only; `neg` is free (it performs no
+/// field inversion and does not touch the op counter), which is what
+/// makes the negation map a genuine saving rather than an accounting
+/// trick. Returns `None` only if the walk exceeds `max_ops` without a
+/// fruitful collision (an infrastructure stop, not a result).
+pub fn negation_rho_ops(
+    inst: &Instance,
+    r: usize,
+    seed: u64,
+    use_negation: bool,
+    max_ops: u64,
+) -> Option<NegRhoRun> {
+    negation_rho_ops_opt(inst, r, seed, use_negation, false, max_ops)
+}
+
+/// [`negation_rho_ops`] with an optional fruitless-cycle escape.
+///
+/// Under the negation map a step can land the walk back on a canonical class
+/// it already visited with the *same* `(a, b)` relation — a sterile
+/// (fruitless) collision that the baseline turns into a restart, discarding
+/// the walk's progress (Gallant–Lambert–Vanstone 2000; Bos–Kleinjung–Lenstra
+/// 2010; Bernstein–Lange–Schwabe 2011). With `cycle_avoid`, before committing
+/// a step the walk looks the candidate class up in the collision table: if it
+/// is present with the **same** `b`-coefficient (`db == 0`, an imminent
+/// sterile collision) the step index is advanced (deterministically, up to
+/// `r` probes) to escape it, counting one `avoided` event.
+///
+/// Crucially, a candidate present with a **different** `b` (a *fruitful*
+/// collision that recovers the log) is never dodged — it is taken, and the
+/// next iteration solves. Testing `b`-equality rather than mere point
+/// equality is what makes the escape target only genuine fruitless cycles;
+/// the point-only test used previously discarded fruitful solving collisions.
+/// It follows that `avoided > 0` implies the plain-negation arm (identical rng,
+/// identical walk until the first escape) reaches that same sterile collision
+/// and restarts — the invariant the unit test enforces. Each probe is a real,
+/// charged group addition. When `cycle_avoid` is false the behaviour is
+/// byte-identical to [`negation_rho_ops`].
+/// Cycle-avoidance rule for [`negation_rho_ops_mode`]. The variants are kept
+/// deliberately distinct so a benchmark can separate the two changes that were
+/// conflated in PR #3102/#3533: the correctness fix (checking sterility) and
+/// the detection scope (bounded window vs full table).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum AvoidMode {
+    /// No avoidance — plain negation-map rho.
+    None,
+    /// PR #3102's rule: escape when the candidate class equals the committed
+    /// class 2 or 4 steps back, with NO sterility check — so it also dodges a
+    /// *fruitful* (solving) collision whose `b` differs. Retained to measure
+    /// the bug's cost, not for use.
+    BoundedPoint,
+    /// The correctness fix at #3102's detection scope: escape a 2-/4-back
+    /// match ONLY when it is sterile (same `b`). Isolates the fix.
+    BoundedSterile,
+    /// Escape any imminent sterile collision — a candidate already in the full
+    /// `seen` table with the same `b`. Catches fruitless cycles of every
+    /// length (`avoid_restarts → 0`), but a full-table lookahead on each step
+    /// is an **idealized oracle**: it is not realizable in a distinguished-
+    /// point or Floyd/Brent rho, which keep no such table. Treat it as an
+    /// upper bound on the benefit of perfect sterile avoidance, not a
+    /// practical rule.
+    FullTableSterile,
+}
+
+/// [`negation_rho_ops`] with a selectable cycle-avoidance [`AvoidMode`]. A
+/// fruitful collision (candidate seen with a different `b`) is never dodged in
+/// any mode but [`AvoidMode::BoundedPoint`]. Every probed step is a charged
+/// group addition; a restart pays a fresh `a·G + b·Q` (two scalar mults, also
+/// charged), so the op-count difference an avoidance buys is exactly the cost
+/// of the restart it prevents minus the probes it spends.
+pub fn negation_rho_ops_mode(
+    inst: &Instance,
+    r: usize,
+    seed: u64,
+    use_negation: bool,
+    mode: AvoidMode,
+    max_ops: u64,
+) -> Option<NegRhoRun> {
+    let c = &inst.curve;
+    let n = c.n;
+    let mut rng =
+        StdRng::seed_from_u64(seed ^ if use_negation { 0x9E3B_7A11 } else { 0xB45E_0001 });
+
+    // Representative of {P, −P} and the sign applied, or identity.
+    let canon = |pt: &Pt, a: u64, b: u64| -> (Pt, u64, u64) {
+        if use_negation && !pt.inf && pt.y > c.p - pt.y {
+            (c.neg(pt), (n - a) % n, (n - b) % n)
+        } else {
+            (*pt, a, b)
+        }
+    };
+
+    // Step table R[j] = c_j·G + d_j·Q, with its additions excluded.
+    let mut table: Vec<(Pt, u64, u64)> = Vec::with_capacity(r);
+    for _ in 0..r {
+        let cj = rng.gen_range(1..n);
+        let dj = rng.gen_range(1..n);
+        table.push((c.combine(&inst.q, cj, dj), cj, dj));
+    }
+    c.reset_ops();
+
+    let fresh = |rng: &mut StdRng| -> (Pt, u64, u64) {
+        let a = rng.gen_range(1..n);
+        let b = rng.gen_range(1..n);
+        canon(&c.combine(&inst.q, a, b), a, b)
+    };
+
+    let mut seen: FxMap<Pt, (u64, u64)> = FxMap::default();
+    let mut restarts = 0u32;
+    let mut avoided = 0u32;
+    let (mut pt, mut a, mut b) = fresh(&mut rng);
+    let mut last: i64 = -1;
+    // Ring of the last four committed (class, b) pairs for the bounded modes;
+    // newest last. `recent_len` tracks fill.
+    let mut recent: [(Pt, u64); 4] = [(Pt::INFINITY, 0); 4];
+    let mut recent_len = 0usize;
+    // Whether this mode avoids using the bounded window vs the full table.
+    let bounded = matches!(mode, AvoidMode::BoundedPoint | AvoidMode::BoundedSterile);
+    while c.ops() < max_ops {
+        if let Some(&(a2, b2)) = seen.get(&pt) {
+            let db = (b + n - b2) % n;
+            if db != 0 {
+                let recovered = mul_mod((a2 + n - a) % n, inv_mod(db, n), n);
+                return Some(NegRhoRun {
+                    group_ops: c.ops(),
+                    restarts,
+                    avoided,
+                    recovered,
+                });
+            }
+            restarts += 1; // same coefficients: sterile cycle, restart elsewhere
+            let (p2, a3, b3) = fresh(&mut rng);
+            pt = p2;
+            a = a3;
+            b = b3;
+            last = -1;
+            recent_len = 0;
+            continue;
+        }
+        seen.insert(pt, (a, b));
+        if bounded {
+            if recent_len < 4 {
+                recent[recent_len] = (pt, b);
+                recent_len += 1;
+            } else {
+                recent.rotate_left(1);
+                recent[3] = (pt, b);
+            }
+        }
+
+        let base_j = if pt.inf { 0 } else { (pt.x as usize) % r };
+        let mut j = base_j;
+        if j as i64 == last {
+            j = (j + 1) % r;
+        }
+        // Precompute the 2-/4-back committed (class, b) for the bounded modes.
+        let two_back = (recent_len >= 2).then(|| recent[recent_len - 2]);
+        let four_back = (recent_len >= 4).then(|| recent[0]);
+        // Does landing on `cand` close a cycle this mode avoids? A fruitful
+        // collision (same class, different `b`) is never avoided except in the
+        // buggy BoundedPoint mode. Each probe's `c.add` is charged.
+        let mut tries = 0usize;
+        let (np, na, nb) = loop {
+            let (step, cj, dj) = table[j];
+            let cand = canon(&c.add(&pt, &step), (a + cj) % n, (b + dj) % n);
+            tries += 1;
+            let hit = match mode {
+                AvoidMode::None => false,
+                AvoidMode::BoundedPoint => {
+                    // Point match against 2-/4-back, no sterility check (bug).
+                    two_back.is_some_and(|(p, _)| p == cand.0)
+                        || four_back.is_some_and(|(p, _)| p == cand.0)
+                }
+                AvoidMode::BoundedSterile => {
+                    // 2-/4-back point match that is also sterile (same b).
+                    let st = |back: Option<(Pt, u64)>| {
+                        back.is_some_and(|(p, bk)| p == cand.0 && (cand.2 + n - bk) % n == 0)
+                    };
+                    st(two_back) || st(four_back)
+                }
+                AvoidMode::FullTableSterile => seen
+                    .get(&cand.0)
+                    .is_some_and(|&(_, b2)| (cand.2 + n - b2) % n == 0),
+            };
+            if hit && tries < r && c.ops() < max_ops {
+                avoided += 1;
+                j = (j + 1) % r;
+                continue;
+            }
+            break cand;
+        };
+        last = j as i64;
+        pt = np;
+        a = na;
+        b = nb;
+    }
+    None
+}
+
+/// Back-compat wrapper: `cycle_avoid = true` selects the full-table sterile
+/// avoidance ([`AvoidMode::FullTableSterile`]), `false` selects none.
+pub fn negation_rho_ops_opt(
+    inst: &Instance,
+    r: usize,
+    seed: u64,
+    use_negation: bool,
+    cycle_avoid: bool,
+    max_ops: u64,
+) -> Option<NegRhoRun> {
+    let mode = if cycle_avoid {
+        AvoidMode::FullTableSterile
+    } else {
+        AvoidMode::None
+    };
+    negation_rho_ops_mode(inst, r, seed, use_negation, mode, max_ops)
+}
+
 // ── Tests ──────────────────────────────────────────────────────────────
 
 #[cfg(test)]
@@ -3664,6 +3914,84 @@ mod tests {
         for pt in &fb.points {
             assert_eq!(fold(&inst, Fold::Automorphism, pt).0, *pt);
         }
+    }
+
+    #[test]
+    fn negation_rho_recovers_log_and_folds_cheaper() {
+        // Pooled over several generic instances so the √2 saving shows
+        // through per-instance variance; both arms must recover d.
+        let mut base_total = 0u64;
+        let mut neg_total = 0u64;
+        for seed in 0..12u64 {
+            let inst = generate_instance(18, 100 + seed);
+            let base = negation_rho_ops(&inst, 32, seed, false, 1 << 24)
+                .expect("baseline rho converges");
+            let neg = negation_rho_ops(&inst, 32, seed, true, 1 << 24)
+                .expect("negation rho converges");
+            assert_eq!(base.recovered, inst.d, "baseline wrong log");
+            assert_eq!(neg.recovered, inst.d, "negation wrong log");
+            base_total += base.group_ops;
+            neg_total += neg.group_ops;
+        }
+        // The negation arm must be cheaper in aggregate. The ideal is a
+        // 1/√2 ≈ 0.707 ratio; at 18 bits with full-table overhead the
+        // realised ratio is looser, so assert only the direction and a
+        // generous ceiling (no claim about the exact √2 here — that is
+        // the measurement the example reports, not a unit assertion).
+        assert!(
+            neg_total < base_total,
+            "negation not cheaper: neg={neg_total} base={base_total}"
+        );
+        let ratio = neg_total as f64 / base_total as f64;
+        assert!(
+            ratio < 0.95,
+            "negation saving too small to be real: ratio={ratio:.3}"
+        );
+    }
+
+    #[test]
+    fn cycle_avoid_recovers_log_and_cuts_restarts() {
+        // Over a panel that includes restart-heavy instances, the
+        // cycle-avoidance arm must still recover d everywhere and must reduce
+        // the total restart count versus plain negation (fewer sterile
+        // collisions reached), while `avoided` accounts for the escapes.
+        let mut neg_restarts = 0u32;
+        let mut av_restarts = 0u32;
+        let mut av_avoided = 0u32;
+        for seed in 0..256u64 {
+            let inst = generate_instance(16, 1_000 + seed);
+            let neg = negation_rho_ops_opt(&inst, 32, seed, true, false, 1 << 24)
+                .expect("neg converges");
+            let av = negation_rho_ops_opt(&inst, 32, seed, true, true, 1 << 24)
+                .expect("neg+avoid converges");
+            assert_eq!(neg.recovered, inst.d, "neg wrong log seed={seed}");
+            assert_eq!(av.recovered, inst.d, "neg+avoid wrong log seed={seed}");
+            assert_eq!(neg.avoided, 0, "baseline must not avoid");
+            // CORRECTNESS INVARIANT (the sterile-only trigger exists to satisfy
+            // this; the earlier point-match trigger violated it): both arms
+            // share the rng and walk identically until the first avoidance, so
+            // any avoidance means the plain-neg arm reaches that same sterile
+            // collision and restarts. Hence `avoided > 0 ⟹ neg.restarts > 0`.
+            // A fruitful (solving) collision is never dodged.
+            if av.avoided > 0 {
+                assert!(
+                    neg.restarts > 0,
+                    "avoidance fired but neg never restarted (seed={seed}): the \
+                     avoided collision was fruitful (a solve was dodged)"
+                );
+            }
+            neg_restarts += neg.restarts;
+            av_restarts += av.restarts;
+            av_avoided += av.avoided;
+        }
+        // Plain negation does hit sterile cycles on this panel; avoidance must
+        // strictly reduce them and must actually fire.
+        assert!(neg_restarts > 0, "panel has no restarts to cut");
+        assert!(
+            av_restarts < neg_restarts,
+            "avoid did not cut restarts: avoid={av_restarts} neg={neg_restarts}"
+        );
+        assert!(av_avoided > 0, "cycle-avoidance never fired");
     }
 
     #[test]

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420" width="820" height="420">
+  <rect width="820" height="420" fill="#ffffff"/>
+  <text x="410" y="28" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#0f172a">
+    L10: Charged m=3 MITM Cost Ratios Across Curve Models &amp; 2-Isogeny Chain [pcc:unverified]
+  </text>
+  <text x="410" y="46" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#475569">
+    Group-op ratio = 1.000000 identically; weighted field-op ratios in [1.009, 1.413] (P2 band [0.55, 1.50]; falsifier &lt;= 0.50)
+  </text>
+
+  <!-- Chart frame -->
+  <rect x="80" y="68" width="690" height="270" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+
+  <!-- Y axis grid: 0.0 to 1.6 -> y = 338 - (val / 1.6) * 250 -->
+  <!-- 0.50 falsifier threshold: y = 338 - (0.50/1.6)*250 = 259.9 -->
+  <rect x="80" y="260" width="690" height="78" fill="#fef2f2" opacity="0.75"/>
+  <line x1="80" y1="260" x2="770" y2="260" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <text x="764" y="254" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="bold" fill="#dc2626">
+    Falsifier threshold (&lt;= 0.50, &gt;= 2x cheaper)
+  </text>
+
+  <!-- P2 band [0.55, 1.50]: 0.55 -> y=252.1, 1.50 -> y=103.6 -->
+  <line x1="80" y1="104" x2="770" y2="104" stroke="#0284c7" stroke-width="1" stroke-dasharray="4,4"/>
+  <text x="764" y="99" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#0369a1">P2 upper bound (1.50)</text>
+
+  <!-- Baseline 1.00: y = 338 - (1.0/1.6)*250 = 181.75 -->
+  <line x1="80" y1="182" x2="770" y2="182" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <text x="764" y="177" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155">Baseline sw_e0 &amp; P1 group-op ratio (1.000)</text>
+
+  <!-- Y axis ticks -->
+  <g font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#334155" text-anchor="end">
+    <text x="72" y="341">0.00</text>
+    <text x="72" y="263">0.50</text>
+    <text x="72" y="185">1.00</text>
+    <text x="72" y="107">1.50</text>
+  </g>
+  <text x="24" y="203" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.5" font-weight="bold" fill="#0f172a" transform="rotate(-90 24 203)">
+    Cost Ratio vs sw_e0
+  </text>
+
+  <!-- 5 arm groups: centers at 150, 285, 420, 555, 690 -->
+  <!-- Each arm has 3 bars: group_op ratio (slate), p=131071 c0 fop ratio (blue), p=262147 c0 fop ratio (teal) -->
+  <!-- sw_e0: 1.000, 1.000, 1.000 (h=156.25, y=181.75) -->
+  <rect x="111" y="182" width="22" height="156" fill="#64748b"/>
+  <rect x="137" y="182" width="22" height="156" fill="#2563eb"/>
+  <rect x="163" y="182" width="22" height="156" fill="#0d9488"/>
+  <text x="148" y="176" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#0f172a">1.000</text>
+
+  <!-- mont_e0: 1.000, 1.0094 (y=180.3, h=157.7), 1.0092 (y=180.3, h=157.7) -->
+  <rect x="246" y="182" width="22" height="156" fill="#64748b"/>
+  <rect x="272" y="180" width="22" height="158" fill="#2563eb"/>
+  <rect x="298" y="180" width="22" height="158" fill="#0d9488"/>
+  <text x="283" y="174" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#0f172a">1.009</text>
+
+  <!-- ed_e0: 1.000, 1.4131 (y=117.2, h=220.8), 1.4011 (y=119.1, h=218.9) -->
+  <rect x="381" y="182" width="22" height="156" fill="#64748b"/>
+  <rect x="407" y="117" width="22" height="221" fill="#2563eb"/>
+  <rect x="433" y="119" width="22" height="219" fill="#0d9488"/>
+  <text x="420" y="112" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#0f172a">1.401-1.413</text>
+
+  <!-- sw_e1: 1.000, 1.0400 (y=175.5, h=162.5), 1.0283 (y=177.3, h=160.7) -->
+  <rect x="516" y="182" width="22" height="156" fill="#64748b"/>
+  <rect x="542" y="176" width="22" height="162" fill="#2563eb"/>
+  <rect x="568" y="177" width="22" height="161" fill="#0d9488"/>
+  <text x="555" y="170" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#0f172a">1.028-1.040</text>
+
+  <!-- sw_e2: 1.000, 1.0800 (y=169.3, h=168.7), 1.0567 (y=172.9, h=165.1) -->
+  <rect x="651" y="182" width="22" height="156" fill="#64748b"/>
+  <rect x="677" y="169" width="22" height="169" fill="#2563eb"/>
+  <rect x="703" y="173" width="22" height="165" fill="#0d9488"/>
+  <text x="690" y="163" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#0f172a">1.057-1.080</text>
+
+  <!-- X axis labels -->
+  <g font-family="DejaVu Sans, sans-serif" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">
+    <text x="148" y="356">sw_e0 (base)</text>
+    <text x="283" y="356">mont_e0</text>
+    <text x="418" y="356">ed_e0</text>
+    <text x="553" y="356">sw_e1 (phi0)</text>
+    <text x="688" y="356">sw_e2 (phi1 o phi0)</text>
+  </g>
+
+  <!-- Legend -->
+  <rect x="175" y="378" width="12" height="12" fill="#64748b"/>
+  <text x="193" y="388" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">Group-op ratio (all curves = 1.000000)</text>
+  <rect x="410" y="378" width="12" height="12" fill="#2563eb"/>
+  <text x="428" y="388" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">Weighted fop ratio (p=131071)</text>
+  <rect x="595" y="378" width="12" height="12" fill="#0d9488"/>
+  <text x="613" y="388" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">Weighted fop ratio (p=262147)</text>
+</svg>

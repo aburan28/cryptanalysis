@@ -258,6 +258,13 @@ both the query and sparse seed-log linear algebra. The next obligation is a
 compressed large logged set and log functional, not another explicit small
 seed. [pcc:unverified]
 
+The [known-log progression note](known_log_progression_limit.md) checks a
+compact large-set candidate. A rank-`d` scalar grid with `M` parameter
+tuples has at most `k^d M` distinct `k`-fold sums, although it has `M^k`
+formal words. At arity four, an interval of known multiples reaches at most
+`4M-3` group targets. Subexponential grid size therefore has subexponential
+fourfold coverage, even if its logs are supplied for free. [pcc:unverified]
+
 | Fixture | Scope |
 | --- | --- |
 | [Frey–Rück script](frey_ruck_witness.py) and [output](frey_ruck_witness.txt) | Point counts, pairing, bilinearity and discrete logarithm in one subgroup of order seven over $\mathbb F_{29}$ |
@@ -855,6 +862,17 @@ constant-bond linear tensor train with a global output.
 python3 "$fixture_dir/higher_genus_norm_tensor.py" |
   diff -u "$fixture_dir/higher_genus_norm_tensor.json" -
 python3 -m py_compile "$fixture_dir/higher_genus_norm_tensor.py"
+```
+
+The [short Abel-orbit control](known_log_abel_orbit_limit.md)
+checks the first `p` additive multiples from every affine point on the four
+retained toy genus-two fields. Neither `p=53` nor `p=61` supplies four
+distinct-abscissa hits in a tested orbit prefix. This is a finite source
+limit, not an asymptotic lower bound or a faster DLP algorithm. [pcc:unverified]
+
+```sh
+python3 "$fixture_dir/known_log_abel_orbit.py" |
+  diff -u "$fixture_dir/known_log_abel_orbit.json" -
 ```
 
 The [known-log fiber note](known_log_fiber_sourcing_limit.md) rules out a

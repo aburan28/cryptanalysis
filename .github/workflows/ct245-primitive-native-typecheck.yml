@@ -2,16 +2,23 @@
 # Typecheck ONLY; no original native experiment, timing or ECDLP solve.
 name: CT245 CT244 primitive clocks exact-source native typecheck
 on:
+  workflow_dispatch:
   pull_request:
     paths:
-      - '.github/workflows/ct245-primitive-native-typecheck.yml'
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/ct244_primitive_probe.py'
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/CT245_NATIVE_TYPECHECK_PROTOCOL.md'
 permissions:
   contents: read
+# A newer push to the same pull request cancels this workflow's run for the
+# older commit. Every other event (push, schedule, dispatch) gets a group of
+# its own and is never cancelled, so a run that records results is never lost.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   ct245-checked-release:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 15
     env:
       ARTIFACTS_PULL_SOURCE: remote
@@ -185,12 +192,13 @@ jobs:
           PY
           rustfmt --edition 2021 --config skip_children=true --emit stdout "$b/fixed-jacobian-chain-priced-01/src/lib.rs" >/dev/null
           git hash-object "$b/fixed-jacobian-chain-priced-01/src/lib.rs" | tee ct245-evidence/generated-priced-rust-git-blob.txt
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.99.1
       - name: Rust 1.99.1 release semantic typecheck ONLY (no binary execution)
         shell: bash
         run: |
           set -euo pipefail
-          rustup toolchain install 1.99.1 --profile minimal
-          rustup default 1.99.1
           { rustc -Vv; cargo -V; } | tee ct245-evidence/rust-toolchain.txt
           b=experiments/chained-transfer-public-target
           timeout 360s cargo check --release --manifest-path "$b/fixed-jacobian-chain-priced-01/Cargo.toml" \
@@ -203,4 +211,4 @@ jobs:
         with:
           name: ct245-ct244-release-typecheck-evidence
           path: ct245-evidence/
-          retention-days: 30
+          retention-days: 7

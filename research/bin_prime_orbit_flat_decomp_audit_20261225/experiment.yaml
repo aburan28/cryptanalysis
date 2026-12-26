@@ -1,0 +1,217 @@
+schema: crypto.experiment/v1
+id: EXP-BPOF-001
+version: 1
+title: Co-designed binary affine-2-flat / orbit-canonical factor bases, Frobenius search symmetry audit, and prime-field Aut(E) orbit ceiling
+status: draft
+owner: antigravity-wave59d
+created: "2026-12-26"
+tags:
+  - binary-ecdlp
+  - koblitz-curves
+  - factor-base-design
+  - frobenius-symmetry
+  - sat-vs-mitm
+  - prime-field-ecdlp
+  - automorphism-orbit-quotient
+  - lean4
+links:
+  protocol: research/bin_prime_orbit_flat_decomp_audit_20261225/PROTOCOL.md
+  results: research/bin_prime_orbit_flat_decomp_audit_20261225/REPORT.md
+question:
+  summary: >-
+    Resolve and close LEAD-ICB-kic-golden-base-exact-decomp and
+    LEAD-ICB-frobenius-search-symmetry and audit their prime-field E(F_p) CM
+    analogs (j=0, 1728, generic) via 4 zero-mock Rust + cadical 2.1.3 + core
+    Lean 4 v4.34.1 panels [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        On real binary Koblitz curves E_a(F_{2^n}) (n in {13, 17, 19, 23, 29}),
+        do linear subspaces, E_a-pure affine 2-flats, or tau-orbit-canonical
+        abscissa pools beat matched random bases in m=2 or m=3 relation yield
+        (|Z| < 2.0), and does live cadical 2.1.3 flat SAT lose strictly to exact
+        MITM lookup on identical seeded instances (n in {13, 17, 19}) [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does naive fixed-target tau-symmetry breaking on non-tau-invariant V
+        cause false UNSAT (> 0% in live cadical 2.1.3 and exhaustive search),
+        does Proposition T confirm tau^j(Q) in V+V <-> Q in tau^{-j}(V)+tau^{-j}(V)
+        with >= 0.95x charged per-attempt cost, and do tau-orbit LA quotienting
+        (n-fold compression) and <-1, tau>-quotiented Koblitz rho (sqrt(2n)
+        speedup) recover 100% of verified discrete logs [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 24 prime-field E(F_p) curves (12..18b; j=0 |Aut|=6, j=1728
+        |Aut|=4, generic |Aut|=2), do AP flats and Aut(E)-orbit-canonical bases
+        match random m=2 yield (|Z| < 2.0), achieve exact |Aut|/2 LA compression
+        (3x, 2x, 1x), and hit the exact sqrt(|Aut|) Pollard rho ceiling across
+        96/96 verified solves with 0 sub-rho routes [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can Proposition T, the Non-Invariant Subspace Unsoundness Lemma,
+        Conjugate Relation Row Collapse, and the Automorphism-Quotient Generic
+        Floor Omega(sqrt(N / |Aut|)) be proved constructively in zero-dep Lean 4
+        v4.34.1 with >= 55 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Matched-cardinality linear subspaces, affine 2-flats, and tau-orbit-canonical
+        pools match random m=2 and m=3 yield (|Z| < 2.0); 36/36 live cadical 2.1.3
+        flat SAT solves match exact MITM with 100% solution parity while losing
+        strictly in wall time [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Naive fixed-target tau-symmetry breaking on non-tau-invariant V exhibits
+        > 50% false UNSAT in live cadical 2.1.3 (36 paired solves) and exhaustive
+        checks (320 planted instances), while unfiltered search recovers 100% [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q2]
+      text: >-
+        Proposition T holds with 100% bijection across all 5 degrees n in
+        {13, 17, 19, 23, 29} and >= 0.95x charged per-attempt cost; tau-orbit LA
+        compresses matrix columns by exact factor n (36/36 verified solves) and
+        <-1, tau>-quotiented rho achieves sqrt(2n) speedup (80/80 verified solves),
+        strictly beating IC across n=17..29 [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q3]
+      text: >-
+        Across 24 prime-field curves (12..18b), AP flats and Aut(E)-orbit-canonical
+        bases match random m=2 yield (|Z| < 2.0), orbit-compressed LA achieves
+        exact 3x/2x/1x column reduction (96/96 verified IC solves), and 96/96
+        verified Aut(E)-quotiented rho solves hit the exact sqrt(|Aut|) ceiling
+        (<= sqrt(6) = 2.45x) with 0 sub-rho routes [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q4]
+      text: >-
+        lean/BinPrimeOrbitFlatDecomp.lean compiles cleanly in < 15 s under Lean 4
+        v4.34.1 with >= 55 constructive theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/bin-prime-orbit-flat-decomp-audit-20261225
+paths:
+  root: research/bin_prime_orbit_flat_decomp_audit_20261225
+  out: research/bin_prime_orbit_flat_decomp_audit_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/bin_prime_orbit_flat_decomp_audit_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/bin_prime_orbit_flat_decomp_audit_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/bin_prime_orbit_flat_decomp_audit_20261225/native/target/release/bin_prime_orbit_flat_decomp
+      - --seeds
+      - research/bin_prime_orbit_flat_decomp_audit_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-bin-prime-orbit-flat-decomp-audit/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-bin-prime-orbit-flat-decomp-audit/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        All co-designed binary bases match random m=2 and m=3 yield (|Z| < 2.0)
+        and live cadical 2.1.3 achieves 100% witness parity while strictly losing
+        to exact MITM in wall time across n in {13, 17, 19} [pcc:unverified].
+      verdict: >-
+        LEAD-ICB-kic-golden-base-exact-decomp closed obstructed: affine 2-flats
+        and orbit-canonical pools yield zero coverage bonus beyond tau-orbit
+        deduplication, and flat SAT is strictly dominated by exact MITM / rho [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Fixed-target tau-breaking produces > 0% false UNSAT on non-tau-invariant V,
+        Proposition T holds with 100% bijection and >= 0.95x charged cost, and
+        tau-orbit LA quotient (n-fold) + <-1, tau>-rho (sqrt(2n)) recover 100%
+        of verified discrete logs [pcc:unverified].
+      verdict: >-
+        LEAD-ICB-frobenius-search-symmetry closed obstructed: fixed-target
+        tau-breaking is unsound, conjugate scanning equals n charged attempts,
+        and valid Frobenius compression is exhausted by tau-orbit LA quotienting
+        and sqrt(2n) Koblitz rho [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        All 24 prime-field curves confirm |Z| < 2.0 AP/orbit yield parity, exact
+        3x/2x/1x LA compression (96/96 verified solves), and exact sqrt(|Aut|)
+        rho ceiling across 96/96 verified solves with 0 sub-rho routes [pcc:unverified].
+      verdict: >-
+        Prime-field E(F_p) analog closed obstructed: |Aut(E)| in {2, 4, 6} caps
+        orbit acceleration strictly at <= sqrt(6) (2.45x) [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 55 constructive theorems,
+        0 sorry, and standard axioms only [pcc:unverified].
+      verdict: >-
+        Proposition T, Non-Invariant Unsoundness, Conjugate Row Collapse, and
+        Automorphism-Quotient Generic Floor certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any discrete-log recovery fails exact curve verification [k_rec]G == Q.
+    - Any live cadical 2.1.3 unfiltered SAT solve disagrees with exhaustive MITM.
+    - Any Proposition T shift shows a bijection mismatch between tau^j(Q) in V+V and Q in tau^{-j}(V)+tau^{-j}(V).
+  censoring:
+    - Any cadical 2.1.3 call exceeding the 2.0 s per-call timeout is explicitly recorded censored and never dropped.
+reporting:
+  results_file: research/bin_prime_orbit_flat_decomp_audit_20261225/REPORT.md
+  required_artifacts:
+    - research/bin_prime_orbit_flat_decomp_audit_20261225/REPORT.md
+    - research/bin_prime_orbit_flat_decomp_audit_20261225/REPORT.svg
+    - research/bin_prime_orbit_flat_decomp_audit_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-bin-prime-orbit-flat-decomp-audit
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: ask
+    open_pr: ask

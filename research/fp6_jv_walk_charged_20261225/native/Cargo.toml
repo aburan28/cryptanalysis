@@ -1,0 +1,10 @@
+[package]
+name = "fp6_jv_walk_charged"
+version = "0.1.0"
+edition = "2021"
+description = "Wave 51A zero-dependency E(F_{p^6}) Joux-Vitse weak-class genus-3 cover sieve and isogeny-walk audit"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

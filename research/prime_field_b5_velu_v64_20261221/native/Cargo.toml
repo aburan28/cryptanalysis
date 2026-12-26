@@ -1,0 +1,9 @@
+[package]
+name = "prime_b5_velu_v64"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]

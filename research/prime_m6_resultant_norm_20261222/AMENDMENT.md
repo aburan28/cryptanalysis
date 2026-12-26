@@ -1,0 +1,5 @@
+# Dated exceptional-degree correction
+
+At `2026-12-22T14:18:48Z`, the first independent Sage replay of frozen `candidate.json` found that the copied closed quadratic `S4` formula was applied when `S3(u,u,Z)` has degree one. The candidate's `S4` coefficients disagreed with Sage on `(1,1,1)` at `r=4073`; its reported degree-drop count was zero versus Sage's 1,210 on the first rung. The first candidate file and freeze remain immutable evidence of the invalid run. No conclusion is drawn from its norm values or costs. [pcc:unverified]
+
+The corrected harness uses `Res_Z(a1 Z+a0, b2 Z^2+b1 Z+b0)=b2 a0^2-b1 a0 a1+b0 a1^2` when the first leading coefficient vanishes, and `a0^2` if the first polynomial is constant. The original quadratic formula remains for genuine degree two. Rerun the same predeclared inputs, source law, and stopping rule into `candidate-v2.json`, freeze the v2 output before independent replay, then compare every factor with Sage. This amendment changes correctness handling only and is recorded before the corrected outcome. [pcc:unverified]

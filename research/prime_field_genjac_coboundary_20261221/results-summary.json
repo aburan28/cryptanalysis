@@ -1,0 +1,52 @@
+{
+  "study_id": "GEN-JAC-COBOUNDARY-AND-MOV",
+  "root_seed": 2026122101,
+  "wall_seconds": 0.455174,
+  "falsifier_fired": false,
+  "hasse_census": {
+    "p_exhaustive": 17,
+    "exhaustive_nonsingular_curves": 272,
+    "exhaustive_prime_order_non_anomalous": 32,
+    "exhaustive_coprime_all_three": 32,
+    "p_sampled": 1009,
+    "sampled_nonsingular_curves": 256,
+    "sampled_prime_order_non_anomalous": 23,
+    "sampled_coprime_all_three": 23
+  },
+  "ordinary_prime_rows": [
+    {"p": 1009, "curves_tested": 4, "orders": [1013, 953, 1019, 977], "all_coprime_p_pm1": true, "targets_tested": 64, "all_sections_exact": true},
+    {"p": 10007, "curves_tested": 4, "orders": [10163, 9859, 9929, 10061], "all_coprime_p_pm1": true, "targets_tested": 64, "all_sections_exact": true},
+    {"p": 65537, "curves_tested": 4, "orders": [65839, 65179, 65449, 65713], "all_coprime_p_pm1": true, "targets_tested": 64, "all_sections_exact": true}
+  ],
+  "ordinary_extension_arms": [
+    {"arm": "cuspidal_ga", "targets_tested": 192, "cocycle_triples_checked": 384, "cocycle_defects": 0, "section_hom_checked": 192, "section_hom_defects": 0, "section_tautology_passes": 192, "presentation_invariance_passes": 192, "cond_mutual_info_bits": 0.000000, "unsplit_naive_scalar_matches": 0},
+    {"arm": "witt_carry_ga", "targets_tested": 192, "cocycle_triples_checked": 384, "cocycle_defects": 0, "section_hom_checked": 192, "section_hom_defects": 0, "section_tautology_passes": 192, "presentation_invariance_passes": 192, "cond_mutual_info_bits": 0.000000, "unsplit_naive_scalar_matches": 0},
+    {"arm": "split_nodal_gm", "targets_tested": 192, "cocycle_triples_checked": 384, "cocycle_defects": 0, "section_hom_checked": 192, "section_hom_defects": 0, "section_tautology_passes": 192, "presentation_invariance_passes": 192, "cond_mutual_info_bits": 0.000000, "unsplit_naive_scalar_matches": 0},
+    {"arm": "inert_nodal_gm", "targets_tested": 192, "cocycle_triples_checked": 384, "cocycle_defects": 0, "section_hom_checked": 192, "section_hom_defects": 0, "section_tautology_passes": 192, "presentation_invariance_passes": 192, "cond_mutual_info_bits": 0.000000, "unsplit_naive_scalar_matches": 0}
+  ],
+  "anomalous_positive_control": {
+    "p": 1009,
+    "curves": 4,
+    "targets": 128,
+    "cuspidal_ga_recovered": 128,
+    "witt_ga_recovered": 128,
+    "rho_recovered": 128,
+    "mean_cuspidal_fp_muls": 1211.000,
+    "mean_rho_fp_muls": 18062.883,
+    "ga_over_rho_mul_ratio": 0.067044
+  },
+  "fermat_boundary_check": {"p": 65537, "odd_prime_divisors_of_p_minus_1": 0, "odd_prime_divisors_of_p_plus_1": [3, 11, 331]},
+  "kemb1_gm_ic_ladder": [
+    {"p": 10007, "r": 5003, "cofactor": 2, "fb_bound": 23, "fb_size": 9, "targets": 32, "ic_recovered": 32, "rho_recovered": 32, "setup_fp_muls": 1439, "mean_online_ic_fp_muls": 1250.781, "mean_amortized_ic_fp_muls": 1295.750, "cold_single_ic_fp_muls": 2691, "mean_rho_fp_muls": 25225.938, "amortized_ic_over_rho_ratio": 0.051366, "cold_ic_over_rho_ratio": 0.106676},
+    {"p": 65543, "r": 32771, "cofactor": 2, "fb_bound": 43, "fb_size": 14, "targets": 32, "ic_recovered": 32, "rho_recovered": 32, "setup_fp_muls": 1453, "mean_online_ic_fp_muls": 1150.500, "mean_amortized_ic_fp_muls": 1195.906, "cold_single_ic_fp_muls": 2590, "mean_rho_fp_muls": 31893.125, "amortized_ic_over_rho_ratio": 0.037497, "cold_ic_over_rho_ratio": 0.081209},
+    {"p": 262147, "r": 43691, "cofactor": 6, "fb_bound": 59, "fb_size": 17, "targets": 32, "ic_recovered": 32, "rho_recovered": 32, "setup_fp_muls": 1951, "mean_online_ic_fp_muls": 1622.969, "mean_amortized_ic_fp_muls": 1683.938, "cold_single_ic_fp_muls": 3583, "mean_rho_fp_muls": 34007.250, "amortized_ic_over_rho_ratio": 0.049517, "cold_ic_over_rho_ratio": 0.105360},
+    {"p": 1048589, "r": 262147, "cofactor": 4, "fb_bound": 79, "fb_size": 22, "targets": 32, "ic_recovered": 32, "rho_recovered": 32, "setup_fp_muls": 2096, "mean_online_ic_fp_muls": 1654.281, "mean_amortized_ic_fp_muls": 1719.781, "cold_single_ic_fp_muls": 3751, "mean_rho_fp_muls": 52043.219, "amortized_ic_over_rho_ratio": 0.033045, "cold_ic_over_rho_ratio": 0.072075},
+    {"p": 4194287, "r": 2097143, "cofactor": 2, "fb_bound": 107, "fb_size": 28, "targets": 32, "ic_recovered": 32, "rho_recovered": 32, "setup_fp_muls": 7016, "mean_online_ic_fp_muls": 5147.344, "mean_amortized_ic_fp_muls": 5366.594, "cold_single_ic_fp_muls": 12150, "mean_rho_fp_muls": 107733.438, "amortized_ic_over_rho_ratio": 0.049814, "cold_ic_over_rho_ratio": 0.112778}
+  ],
+  "kemb2_inert_gm_ladder": [
+    {"p": 1009, "curve_order": 1010, "r": 101, "targets": 16, "mov_recovered": 16},
+    {"p": 10007, "curve_order": 10008, "r": 139, "targets": 16, "mov_recovered": 16},
+    {"p": 65537, "curve_order": 65538, "r": 331, "targets": 16, "mov_recovered": 16},
+    {"p": 262147, "curve_order": 262148, "r": 65537, "targets": 16, "mov_recovered": 16}
+  ]
+}

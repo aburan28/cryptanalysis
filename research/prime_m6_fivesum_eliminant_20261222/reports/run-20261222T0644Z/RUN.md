@@ -1,0 +1,9 @@
+# Run 20261222T0644Z — five-sum eliminant output gate
+
+The [protocol](../../PROTOCOL.md) froze at 2026-12-22T06:42:04Z UTC in commit `0d2150bf9b`. The benchmark command started at 2026-12-22T06:44:04Z UTC on a shared macOS 27.2 arm64 host and exited zero after 5.04 s: `python3 research/prime_m6_fivesum_eliminant_20261222/harness.py > research/prime_m6_fivesum_eliminant_20261222/results.jsonl`. Independent command: `sage -python research/prime_m6_fivesum_eliminant_20261222/independent_sage.py > research/prime_m6_fivesum_eliminant_20261222/sage_audit.jsonl`. The exact five-subset census completed for all four rungs. [pcc:unverified]
+
+SHA-256: [harness](../../harness.py) `792a90d5eb9eeae337741b2e2b699afd76c28f7dea1d086409320c74a0b71c20`; [raw](../../results.jsonl) `070c31e0c4586173276e0da97cb74d55cf1e79352b200ea5191262b2c68ae4ce`; [Sage source](../../independent_sage.py) `2faf4fe894c8c75e85c483c6d750d3007e80db3352a090664de4a611d41bfcbf`; [Sage output](../../sage_audit.jsonl) `2b11a185a3a5bea974101d92309fd122d3d62bcf95b9b49cd698aa83ee8f8dfc`. The 4/4 full-point/x-key support, all per-pin exclusion masks and exact p_rel rows agree. The [benchmark record](../../../../benchmarks/records/20261222T0644Z-prime-m6-fivesum-eliminant-gate.json) pins command, host and raw hashes. [pcc:unverified]
+
+The table uses explicit affine group additions and counted Fp M/S/A/I; inversion exponentiation is included in M/S once. The fixed Q cost query uses coordinates only. There is no cold ECDLP solve, relation-rank certificate or matched-rho attack comparison. [pcc:unverified]
+
+A post-run [exceptional-branch control](../../exceptional_controls.json) checked infinity identity, valid opposite-x cancellation and finite doubling on the first panel curve; SHA-256 `3deca5536468f99358e98fa4f22be16070668846c3b809b8a263a3be3695e040`. This does not enter natural-source yield. [pcc:unverified]

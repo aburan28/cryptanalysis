@@ -1,0 +1,91 @@
+{
+  "type": "hypothesis",
+  "title": "3D LLL char-0 lift increases m=2 relation hits over generic F_p null",
+  "claim": "Lifting generic prime-order curves E/F_p via 3D LLL congruence reduction increases total m=2 mod-p relation hits by at least 20% over cardinality-matched random E(F_p) null.",
+  "mechanism": "If small-height char-0 lifts compress canonical height of lifted factor-base points, accidental mod-p relation smoothness should exceed the random O(1/p) baseline.",
+  "novelty_status": "unverified",
+  "prior_art": "Silverman-Suzuki canonical height lower bounds; Xedni calculus (Silverman 1998).",
+  "arms": {
+    "baseline": {
+      "command": [
+        "python3",
+        "measure.py",
+        "--arm",
+        "baseline"
+      ],
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    "random_lll": {
+      "command": [
+        "python3",
+        "measure.py",
+        "--arm",
+        "random_lll"
+      ],
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    "aa": {
+      "command": [
+        "python3",
+        "measure.py",
+        "--arm",
+        "aa"
+      ],
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "baseline": "baseline",
+  "predictions": [
+    {
+      "metric": "m2_hits",
+      "arm": "random_lll",
+      "relative_to": "baseline",
+      "direction": "increase",
+      "minimum_effect_ppm": 200000,
+      "kill_below_ppm": 100000,
+      "aggregate": "sum"
+    }
+  ],
+  "controls": [
+    {
+      "kind": "negative",
+      "metric": "m2_hits",
+      "arm": "aa",
+      "relative_to": "baseline",
+      "max_abs_effect_ppm": 200000,
+      "aggregate": "sum"
+    }
+  ],
+  "confounders": [
+    "Small factor base M=10 yields low absolute counts at p >= 16411.",
+    "measure.py replays the exact Rust experiment summary in results-summary.json."
+  ],
+  "falsification_criterion": "Refuted if total m=2 hits for random_lll are less than 10% above baseline.",
+  "interpretation_limits": "Covers p in {1009, 4099, 16411, 65537} with 20 curves per prime per stratum; all empirical values are [pcc:unverified].",
+  "claim_ceiling": {
+    "tier": "toy",
+    "forbids": [
+      "any claim about cryptographic-size curves",
+      "any claim of a blind DLP speedup"
+    ]
+  },
+  "budget": {
+    "wall_clock_seconds_per_run": 60,
+    "max_runs": 20
+  },
+  "code": {
+    "measure.py": "4c77a7ebd7853bc60fc78f84ef6a5544beb9ef5e4b3eb1135a0d8b1d7e6080a7"
+  }
+}

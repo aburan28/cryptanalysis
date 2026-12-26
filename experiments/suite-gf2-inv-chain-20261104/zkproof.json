@@ -1,0 +1,20 @@
+{
+ "artifacts": [
+  {
+   "bytes": 4726,
+   "path": "experiments/suite-gf2-inv-chain-20261104/REPORT.md",
+   "sha256": "891693bc6b97ba8577c46bd5016ae5ca8c02eb290d905de35010f09ec12f00fa"
+  }
+ ],
+ "attestation_id": "cedb430982fa0ecd936e6e329eaadc439cb99b180ef6209a7743cfee37b392e7",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "suite-gf2-inv-chain-20261104",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/suite-gf2-inv-chain-20261104/spec.yaml",
+  "sha256": "16fa4591ff93bb382076675146c55fd9476abd83b04ff33c97bc658b6fb03731"
+ },
+ "zk_proof": false
+}

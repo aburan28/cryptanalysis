@@ -1,0 +1,180 @@
+schema: crypto.experiment/v1
+id: EXP-BIN-FFD-AUDIT-001
+version: 1
+title: "Binary first-fall-degree assumptions audit: four-degree separation, Nagao Lemma 4/Prop 5, Semaev A1, omega=9/4 barrier, and Lean 4 scoped theorem"
+status: draft
+owner: antigravity
+created: "2026-12-25"
+tags:
+  - binary-ecdlp
+  - first-fall-degree
+  - semaev-assumption-1
+  - nagao-lemma-4
+  - kosters-yeo
+  - lean4-formalization
+  - lead-atlas-closure
+links:
+  protocol: research/bin_first_fall_degree_audit_20261225/PROTOCOL.md
+  results: research/bin_first_fall_degree_audit_20261225/REPORT.md
+question:
+  summary: >-
+    Resolving LEAD-ICE-first-fall-degree-assumptions (KR-IC-139da0, KR-IC-889857, GOAL-SEMBIN-fcb7a2,
+    GOAL-SEMBIN-5078bc): do exact GF(2) Boolean-quotient closure measurements cross-checked with
+    msolve 0.11.0 across n in {4,5,6,7,8,9,11} and m in {2,3}, Nagao Lemma 4/Prop 5 audits, an
+    omega=9/4 cost barrier audit, and a core Lean 4 Scoped First-Fall Theorem confirm that all four
+    degree notions (d_fake_ff, d_true_ff, d_reg, d_F4) strictly separate, that uniform degree-2 trace
+    falls, Nagao Lemma 4/Prop 5, and Semaev Assumption 1 (d_F4 <= 4) fail, and that even under the
+    contested FFD premise at omega=9/4 ECC2K-130 stays >= 2^68.96 vs rho 2^60.8 with zero prime-field
+    transfer [pcc:unverified]?
+  questions:
+    - id: Q1
+      text: "Does the exact n=n'=4, x_R=1 finite counterexample yield 0 new degree-2 ideal classes and 12 new closed degree-3 classes (direct ranks 1/11/53, closed ranks 1/11/79, d_fake_ff=2 < d_true_ff=3 < d_F4=4), refuting the uniform degree-2 trace-fall bridge [pcc:unverified]?"
+    - id: Q2
+      text: "Do Nagao Lemma 4 (d_F <= d'_F), linear-recombination invariance of d_true_ff, and Nagao Prop. 5 coset-shift invariance (V -> V + c) fail over F_2, while U-4 unreduced-degree bookkeeping recovers 100% of sound Lemma 4 inferences [pcc:unverified]?"
+    - id: Q3
+      text: "Across 128 synthetic ordinary binary curves (n in {4..11}, m in {2,3}) cross-checked with msolve 0.11.0, does d_F4 grow strictly above d_true_ff and exceed 4 at m=3, n=11 even when d_true_ff <= 3, while prime-field E(F_p) controls show zero Boolean-quotient transfer [pcc:unverified]?"
+    - id: Q4
+      text: "Under c = 2*omega/3 at the omega=9/4 operational barrier, does ECC2K-130 (n=131) stay >= 2^68.96 vs matched rho 2^60.8 (+8.16 bits), and does a zero-dep Lean 4 formalization (>= 35 theorems, 0 sorry) establish the Scoped First-Fall Theorem and refutations [pcc:unverified]?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "n=n'=4, x_R=1 reproduces SHA-256 89ab8e66... and yields direct ranks (1,11,53), closed ranks (1,11,79), new_falls (0,0,12), closure witness 53->54, set-OR 64/256 mismatch, and d_fake_ff=2 < d_true_ff=3 < d_F4=4 [pcc:unverified]."
+      confidence: 0.995
+    - id: P2
+      about: [Q2]
+      text: "Nagao Lemma 4 Witnesses A and B give d'_F=2 < d_F=3 in both true-side placements, random N=3 multilinear pairs violate in [18%,30%], U-4 recovers 100%, GL recombination raises d_true_ff 2->3, and coset shifts change d_F4 and/or d_true_ff [pcc:unverified]."
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: "Across 128 binary instances (64 Stream A + 64 Stream A'), dual closure algorithms agree 128/128, d_F4 > d_true_ff on >70%, m=3 n=11 reaches d_F4 >= 5 > 4 refuting Semaev Assumption 1, and prime-field controls show zero Boolean collapse [pcc:unverified]."
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: "At omega=9/4, c=3/2 keeps n=131 >= 2^68.96 (+8.16 bits above rho 2^60.8) and K-163 above rho 2^77.2 with transfers_to_prime_field_fp=false; Lean 4 builds cleanly with >= 35 theorems, 0 sorry, standard axioms only [pcc:unverified]."
+      confidence: 0.995
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/bin-first-fall-degree-audit-20261225
+  commit: 459465ca8c1dd735a13c7f9df54fceaf3057d513
+  frozen:
+    - path: research/bin_first_fall_degree_audit_20261225/PROTOCOL.md
+      sha256: e79fe59347b27577f9e4fd81d992cd0059de51fb22216da179a471c817ca8434
+    - path: research/bin_first_fall_degree_audit_20261225/PREDICTIONS.md
+      sha256: 1a9498b3799881264d66bd45890d3c70f6e6f516f23469a05942d1fce773d2b7
+    - path: research/bin_first_fall_degree_audit_20261225/SEEDS.json
+      sha256: f0f7e2e2e3ef8ee7b7945ced2c9b4b05aa11d21da2a68e45307eb7cbe1302b4a
+paths:
+  root: research/bin_first_fall_degree_audit_20261225
+  out: research/bin_first_fall_degree_audit_20261225/results
+matrix:
+  axes:
+    panel: [p1a-counterexample, p1b-nagao, p1c-gap-ladder, p2-omega-barrier, p3-lean4]
+    stream: [a, a-prime]
+  id_template: "{{panel}}-{{stream}}"
+steps:
+  - id: rust-tests-and-clippy
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/bin_first_fall_degree_audit_20261225/native/Cargo.toml]
+    timeout_s: 60
+  - id: lean-proofs
+    scope: once
+    runs_on: host
+    argv: [lake, --dir, research/bin_first_fall_degree_audit_20261225/lean, build]
+    timeout_s: 60
+  - id: measure-all
+    scope: once
+    runs_on: host
+    needs: [rust-tests-and-clippy, lean-proofs]
+    argv:
+      - research/bin_first_fall_degree_audit_20261225/native/target/release/bin_ffd_audit
+      - --seeds
+      - research/bin_first_fall_degree_audit_20261225/SEEDS.json
+      - --out
+      - research/bin_first_fall_degree_audit_20261225/results/measurements.json
+    timeout_s: 45
+    outputs:
+      - research/bin_first_fall_degree_audit_20261225/results/measurements.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.05
+metrics:
+  - id: counterexample-deg2-new-classes
+    kind: counted
+    unit: count
+    description: "New closed Boolean-quotient low-degree classes at degree 2 on n=n'=4, x_R=1 (expected 0) [pcc:unverified]."
+    primary: true
+  - id: counterexample-deg3-new-classes
+    kind: counted
+    unit: count
+    description: "New closed Boolean-quotient low-degree classes at degree 3 on n=n'=4, x_R=1 (expected 12) [pcc:unverified]."
+    primary: true
+  - id: nagao-lemma4-violation-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of 400 random N=3 multilinear pairs violating d_F <= d'_F [pcc:unverified]."
+    primary: true
+  - id: gap-ladder-df4-exceeds-dtrue-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of 128 synthetic binary Semaev instances with d_F4 > d_true_ff [pcc:unverified]."
+    primary: true
+  - id: gap-ladder-max-df4
+    kind: counted
+    unit: degree
+    description: "Maximum msolve 0.11.0 F4 step degree observed across n in {4..11}, m in {2,3} (refutes d_F4 <= 4 if >= 5) [pcc:unverified]."
+    primary: true
+  - id: omega-9-4-n131-margin-over-rho-bits
+    kind: derived
+    unit: bits
+    description: "Bits by which contested FFD cost at omega=9/4 exceeds matched rho 2^60.8 on ECC2K-130 (n=131) [pcc:unverified]."
+    primary: true
+  - id: lean-proved-theorems
+    kind: counted
+    unit: count
+    description: "Number of zero-sorry standard-axiom theorems proved in lean/FirstFallDegreeAudit.lean [pcc:unverified]."
+    primary: true
+outcome:
+  decision_rules:
+    - id: FALSIFIER-FFD-SAVES-SUBEXP-ROUTE
+      about: [Q1, Q2, Q3]
+      when: "d_true_ff=2 holds uniformly without exception across all 128 instances and n=n'=4 x_R=1, OR d_F4 <= 4 and d_F4 <= d_true_ff hold universally across all 128 instances, OR Nagao Lemma 4 holds universally over F_2 without U-4 [pcc:unverified]"
+      verdict: "falsifier-triggered (uniform first-fall bridge survives)"
+    - id: LEAD-RESOLVED-OBSTRUCTED
+      about: [Q1, Q2, Q3, Q4]
+      when: "P1-P4 hold, dual closure methods agree 128/128, msolve confirms d_F4 >= 5 at m=3 n=11, Nagao Lemma 4 and Prop 5 counterexamples certify, omega=9/4 stays >= +8.16 bits above rho at n=131 with zero prime-field transfer, and Lean 4 builds cleanly with >= 35 theorems and 0 sorry [pcc:unverified]"
+      verdict: "lead-resolved-obstructed (all uniform FFD bridges refuted; Scoped First-Fall Theorem proved in Lean 4)"
+  invalidation:
+    - "Any SHA-256 mismatch on n=n'=4, x_R=1 or disagreement between the two Boolean closure engines [pcc:unverified]."
+    - "Any msolve 0.11.0 execution failure or non-zero exit code on the 128-instance ladder [pcc:unverified]."
+    - "Any sorry, native_decide, or non-standard axiom in lean/FirstFallDegreeAudit.lean [pcc:unverified]."
+  censoring:
+    - "Total benchrec wall-clock runtime must remain strictly < 45 s [pcc:unverified]."
+reporting:
+  results_file: research/bin_first_fall_degree_audit_20261225/REPORT.md
+  required_artifacts:
+    - research/bin_first_fall_degree_audit_20261225/results/measurements.json
+    - research/bin_first_fall_degree_audit_20261225/REPORT.md
+    - research/bin_first_fall_degree_audit_20261225/REPORT.svg
+    - research/bin_first_fall_degree_audit_20261225/REPORT.pdf
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

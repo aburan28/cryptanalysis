@@ -1,0 +1,5 @@
+name = "grumpy_advice_schedule_ladder"
+defaultTargets = ["GrumpyAdviceScheduleLadder"]
+
+[[lean_lib]]
+name = "GrumpyAdviceScheduleLadder"

@@ -1,0 +1,67 @@
+{
+  "experiment": "PRIME-GALOIS-DREG-PRESENTATION-INV-20261225",
+  "atlas_lead": "LEAD-ICE-curve-presentation-invariance",
+  "sub_refs": ["EXP-DREG-b2e82f", "H-DREG-59fb8b", "IDEA-20260922-fac3e7"],
+  "panel1_binary": {
+    "fields": {
+      "13": [4, 3, 1, 0],
+      "15": [1, 0],
+      "17": [3, 0]
+    },
+    "n_values": [13, 15, 17],
+    "l_values": [4, 5],
+    "velu_degrees": [3, 5],
+    "arms": [
+      "source_curve_s3",
+      "galois_zero_gap_ctrl",
+      "gl_coord_change_ctrl",
+      "velu_isogenous_target",
+      "random_enrichment_ctrl"
+    ],
+    "panel1a_descended_s3": {
+      "m": 2,
+      "sat_draws_per_curve": 1,
+      "unsat_draws_per_curve": 1,
+      "max_degree_scan": 5,
+      "include_unmatched_galois_confound": true,
+      "msolve_threads": 1
+    },
+    "panel1b_chained_m3": {
+      "m": 3,
+      "sat_draws_per_curve": 1,
+      "unsat_draws_per_curve": 1,
+      "rust_crosscheck_cells": [{"n": 13, "m": 3, "l": 4}],
+      "msolve_threads": 4
+    },
+    "worker_concurrency": 8
+  },
+  "panel2_prime_special_j": {
+    "primes": [307, 1009, 4099],
+    "m": 3,
+    "fb_sizes": [4, 6, 8],
+    "arms": [
+      "j0_a0",
+      "j1728_b0",
+      "generic_j_source",
+      "velu_ell3_neighbor",
+      "velu_ell5_neighbor"
+    ],
+    "curves": {
+      "307":  {"j0": [0, 1], "j1728": [1, 0], "generic": [1, 15]},
+      "1009": {"j0": [0, 1], "j1728": [1, 0], "generic": [1, 6]},
+      "4099": {"j0": [0, 1], "j1728": [1, 0], "generic": [1, 13]}
+    },
+    "sat_draws_per_cell_arm": 2,
+    "unsat_draws_per_cell_arm": 2,
+    "msolve_threads": 1,
+    "msolve_signature_f4": 0,
+    "worker_concurrency": 8
+  },
+  "seeds": {
+    "panel1_curve_select_seed": 2026122571,
+    "panel1a_draw_seed": 2026122572,
+    "panel1b_draw_seed": 2026122573,
+    "panel1_gl_seed": 2026122574,
+    "panel2_draw_seed": 2026122575
+  }
+}

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="320" viewBox="0 0 760 320">
+  <rect width="760" height="320" fill="#ffffff"/>
+  <text x="380" y="24" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0f172a">SIG-D6-SYZYGY-CASCADE-20261222: Non-Rewritable Syzygies N_syz(D) vs n</text>
+  <text x="380" y="39" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">Planted unit-slope control: d2=1.0000, d3=1.0000 (exact +1.0000 expected)</text>
+  <line x1="70" y1="265.0" x2="730" y2="265.0" stroke="#e2e8f0" stroke-width="1"/><text x="62" y="269.0" text-anchor="end" font-size="11" fill="#475569">0</text><line x1="70" y1="210.0" x2="730" y2="210.0" stroke="#e2e8f0" stroke-width="1"/><text x="62" y="214.0" text-anchor="end" font-size="11" fill="#475569">1593</text><line x1="70" y1="155.0" x2="730" y2="155.0" stroke="#e2e8f0" stroke-width="1"/><text x="62" y="159.0" text-anchor="end" font-size="11" fill="#475569">3185</text><line x1="70" y1="100.0" x2="730" y2="100.0" stroke="#e2e8f0" stroke-width="1"/><text x="62" y="104.0" text-anchor="end" font-size="11" fill="#475569">4778</text><line x1="70" y1="45.0" x2="730" y2="45.0" stroke="#e2e8f0" stroke-width="1"/><text x="62" y="49.0" text-anchor="end" font-size="11" fill="#475569">6370</text>
+  <line x1="70" y1="45" x2="70" y2="265" stroke="#334155" stroke-width="1.2"/>
+  <line x1="70" y1="265" x2="730" y2="265" stroke="#334155" stroke-width="1.2"/>
+  <text x="70.0" y="283" text-anchor="middle" font-size="12" fill="#334155">n=6</text><text x="290.0" y="283" text-anchor="middle" font-size="12" fill="#334155">n=9</text><text x="510.0" y="283" text-anchor="middle" font-size="12" fill="#334155">n=12</text><text x="730.0" y="283" text-anchor="middle" font-size="12" fill="#334155">n=15</text>
+  <polyline fill="none" stroke="#b91c1c" stroke-width="2.2" points="70.0,265.0 290.0,265.0 510.0,232.4 730.0,73.7"/>
+  <circle cx="70.0" cy="265.0" r="4" fill="#b91c1c"/><circle cx="290.0" cy="265.0" r="4" fill="#b91c1c"/><circle cx="510.0" cy="232.4" r="4" fill="#b91c1c"/><circle cx="730.0" cy="73.7" r="4" fill="#b91c1c"/>
+  <polyline fill="none" stroke="#1d4ed8" stroke-width="2.2" stroke-dasharray="6,4" points="70.0,265.0 290.0,265.0 510.0,236.5 730.0,81.0"/>
+  <circle cx="70.0" cy="265.0" r="4" fill="#1d4ed8"/><circle cx="290.0" cy="265.0" r="4" fill="#1d4ed8"/><circle cx="510.0" cy="236.5" r="4" fill="#1d4ed8"/><circle cx="730.0" cy="81.0" r="4" fill="#1d4ed8"/>
+  <polyline fill="none" stroke="#ea580c" stroke-width="2.2" points="70.0,264.3 290.0,259.9 510.0,235.6 730.0,194.6"/>
+  <circle cx="70.0" cy="264.3" r="4" fill="#ea580c"/><circle cx="290.0" cy="259.9" r="4" fill="#ea580c"/><circle cx="510.0" cy="235.6" r="4" fill="#ea580c"/><circle cx="730.0" cy="194.6" r="4" fill="#ea580c"/>
+  <polyline fill="none" stroke="#0f766e" stroke-width="2.2" stroke-dasharray="4,4" points="70.0,264.6 290.0,260.4 510.0,236.1 730.0,203.6"/>
+  <circle cx="70.0" cy="264.6" r="4" fill="#0f766e"/><circle cx="290.0" cy="260.4" r="4" fill="#0f766e"/><circle cx="510.0" cy="236.1" r="4" fill="#0f766e"/><circle cx="730.0" cy="203.6" r="4" fill="#0f766e"/>
+  <g font-family="sans-serif" font-size="11" fill="#0f172a">
+    <line x1="90" y1="302" x2="112" y2="302" stroke="#b91c1c" stroke-width="2.2"/>
+    <text x="116" y="306">S3 D=6</text>
+    <line x1="190" y1="302" x2="212" y2="302" stroke="#1d4ed8" stroke-width="2.2" stroke-dasharray="6,4"/>
+    <text x="216" y="306">Null D=6</text>
+    <line x1="290" y1="302" x2="312" y2="302" stroke="#ea580c" stroke-width="2.2"/>
+    <text x="316" y="306">S3 D=5</text>
+    <line x1="390" y1="302" x2="412" y2="302" stroke="#0f766e" stroke-width="2.2" stroke-dasharray="4,4"/>
+    <text x="416" y="306">Null D=5</text>
+  </g>
+</svg>

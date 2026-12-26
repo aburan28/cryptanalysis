@@ -1,0 +1,23 @@
+{
+  "study_id": "RHO-NEG-ESCAPE-ABLATION-20261222",
+  "curve_gen_seed": 2026122201,
+  "stream_a_seed": 2026122211,
+  "stream_a_prime_seed": 2026122229,
+  "step_table_seed": 2026122237,
+  "bootstrap_seed": 2026122243,
+  "bootstrap_resamples": 2000,
+  "bit_sizes": [20, 22, 24],
+  "dp_bits": {
+    "20": 4,
+    "22": 5,
+    "24": 6
+  },
+  "walkers": 16,
+  "solves_per_stream": 200,
+  "arms": [
+    "rho_plain_no_neg",
+    "rho_neg_doubling_escape",
+    "rho_neg_tag_perturb",
+    "rho_neg_r32_doubling"
+  ]
+}

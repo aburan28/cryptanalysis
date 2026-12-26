@@ -1,0 +1,80 @@
+{
+  "cells": {
+    "bsgs_plain|A": {
+      "median_ops30_18b": 6546,
+      "sum_median_ops30_12_18b": 15098,
+      "verified": 16
+    },
+    "bsgs_plain|A_prime": {
+      "median_ops30_18b": 6714,
+      "sum_median_ops30_12_18b": 15651,
+      "verified": 16
+    },
+    "cyclefree_pollard_rho_aa|A": {
+      "median_ops30_18b": 69684,
+      "sum_median_ops30_12_18b": 193176,
+      "verified": 16
+    },
+    "cyclefree_pollard_rho_aa|A_prime": {
+      "median_ops30_18b": 66296,
+      "sum_median_ops30_12_18b": 194088,
+      "verified": 16
+    },
+    "cyclefree_pollard_rho_w16|A": {
+      "median_ops30_18b": 75424,
+      "sum_median_ops30_12_18b": 204990,
+      "verified": 16
+    },
+    "cyclefree_pollard_rho_w16|A_prime": {
+      "median_ops30_18b": 67899,
+      "sum_median_ops30_12_18b": 191041,
+      "verified": 16
+    },
+    "ecdh_square_interp_solver|A": {
+      "median_ops30_18b": 12785534780,
+      "sum_median_ops30_12_18b": 13475852944,
+      "verified": 16
+    },
+    "ecdh_square_interp_solver|A_prime": {
+      "median_ops30_18b": 10392399861,
+      "sum_median_ops30_12_18b": 10985014546,
+      "verified": 16
+    },
+    "ecdl_bivariate_interp_solver|A": {
+      "median_ops30_18b": 12785986830,
+      "sum_median_ops30_12_18b": 13476436658,
+      "verified": 16
+    },
+    "ecdl_bivariate_interp_solver|A_prime": {
+      "median_ops30_18b": 10392807636,
+      "sum_median_ops30_12_18b": 10985542018,
+      "verified": 16
+    },
+    "ecdl_univariate_x|A": {
+      "cells": 144,
+      "median_deg_ppm": 1000000
+    },
+    "ecdl_univariate_x|A_prime": {
+      "cells": 144,
+      "median_deg_ppm": 1000000
+    },
+    "planted_lowdeg_posctrl|A": {
+      "cells": 144,
+      "median_deg_ppm": 1455
+    },
+    "planted_lowdeg_posctrl|A_prime": {
+      "cells": 144,
+      "median_deg_ppm": 1443
+    },
+    "rand_perm_null|A": {
+      "cells": 144,
+      "median_deg_ppm": 1000000
+    },
+    "rand_perm_null|A_prime": {
+      "cells": 144,
+      "median_deg_ppm": 1000000
+    }
+  },
+  "experiment_id": "LANGE-WINTERHOF-INTERP-BOUND-20261223",
+  "source": "results/measurements.json"
+}

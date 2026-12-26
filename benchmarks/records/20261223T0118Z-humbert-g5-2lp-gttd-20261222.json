@@ -1,0 +1,116 @@
+{
+  "branch": "research/prime-humbert-g5-2lp-gttd-20261222",
+  "closed_utc": "2026-12-23T01:25:33+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_humbert_g5_2lp_gttd_20261222/native/target/release/humbert_g5_2lp_gttd",
+        "--out",
+        "research/prime_field_humbert_g5_2lp_gttd_20261222/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-23T01:18:08+00:00",
+      "wall_s": 87.665
+    }
+  ],
+  "commit": "c21ec507329bfbbccbfbd0139d570153e68baefb",
+  "commit_dirty": false,
+  "created_utc": "2026-12-23T01:18:08+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261223T0118Z-humbert-g5-2lp-gttd-20261222",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 2,
+      "name": "humbert_0lp_q1327_mean_ops30",
+      "note": "q=1327 (r=775,217,362,141, 39.50b) Stream A+A' mean ops30 for matched-base humbert_0lp (|B|=252) [pcc:unverified]",
+      "reference": 249205615.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 10595782415.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 2,
+      "name": "humbert_1lp_2core_q1327_mean_ops30",
+      "note": "q=1327 Stream A+A' mean ops30 for humbert_1lp_2core (|B|=252, |L|=424) [pcc:unverified]",
+      "reference": 249205615.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 535410291.5
+    },
+    {
+      "baseline": 535410291.5,
+      "better": "lower",
+      "n": 2,
+      "name": "humbert_2lp_gttd_q1327_mean_ops30",
+      "note": "q=1327 Stream A+A' mean ops30 for humbert_2lp_gttd (0.9039x vs cyclefree_pollard_rho, 47.50 pure balanced 2LP cycles) [pcc:unverified]",
+      "reference": 249205615.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 225267066.5
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 2,
+      "name": "humbert_0lp_full_q1327_mean_ops30",
+      "note": "q=1327 Stream A+A' mean ops30 for full-rational-base humbert_0lp_full (|B_full|=676) [pcc:unverified]",
+      "reference": 249205615.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 143170999.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 2,
+      "name": "cyclefree_pollard_rho_q1327_mean_ops30",
+      "note": "q=1327 Stream A+A' mean ops30 for 16-lane Montgomery-batched DP cyclefree_pollard_rho [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "fmul",
+      "value": 249205615.0
+    }
+  ],
+  "problem": "quartic-ecdlp-humbert-g5",
+  "raw": [
+    {
+      "bytes": 44224,
+      "path": "research/prime_field_humbert_g5_2lp_gttd_20261222/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/79/799ae37a7a8929f62dcffb1b85d47306c74f32d7c40c3db2f1c765186d24594f",
+      "sha256": "799ae37a7a8929f62dcffb1b85d47306c74f32d7c40c3db2f1c765186d24594f",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_humbert_g5_2lp_gttd_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_humbert_g5_2lp_gttd_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "humbert-g5-2lp-gttd-20261222",
+  "status": "measured",
+  "summary": "70/70 blind F_{q^4} ECDLP solves verified under 2|B U L|/sqrt(r) <= 0.0322 < 0.45: GTTD 2LP closes 4.00..47.50 pure balanced cycles/solve, cuts ops30 by 49.42% over 1LP 2-core, achieves OLS slope 0.0359/0.0809 in log(r), and beats cyclefree_pollard_rho at q=1327 (0.9039x); strict conjunctive falsifier FALSIFIED due to cofactor-12 blip 4.761x->5.060x at q=619->907; zero transfer to prime-field E(F_p) [pcc:unverified]",
+  "validation": "research/prime_field_humbert_g5_2lp_gttd_20261222/otto_lab/ledger.jsonl"
+}

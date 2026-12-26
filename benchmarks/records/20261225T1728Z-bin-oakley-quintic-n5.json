@@ -1,0 +1,147 @@
+{
+  "branch": "research/bin-oakley-quintic-n5-20261225",
+  "closed_utc": "2026-12-25T17:32:25+00:00",
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "run",
+        "--release",
+        "--manifest-path",
+        "research/bin_oakley_quintic_n5_20261225/native/Cargo.toml",
+        "--",
+        "--out",
+        "research/bin_oakley_quintic_n5_20261225/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T17:28:32+00:00",
+      "wall_s": 22.391
+    }
+  ],
+  "commit": "ccbcee705f48c3b86e4098a99088d928ed186cc4",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T17:28:31+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/bin_oakley_quintic_n5_20261225"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1728Z-bin-oakley-quintic-n5",
+  "metrics": [
+    {
+      "baseline": 38.6032,
+      "better": "lower",
+      "n": null,
+      "name": "k5_frob_sparse_rho",
+      "note": "Calibrated F_q-independent K_5 (Frob S6_red D=2^16 Sparse-FGLM) vs GHS M0 break-even 38.60b",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "log2_gae",
+      "value": 41.9228
+    },
+    {
+      "baseline": 38.6032,
+      "better": "lower",
+      "n": null,
+      "name": "k5_unred_dense_rho",
+      "note": "Calibrated F_q-independent K_5 (Unreduced S6 D=2^20 Dense FGLM) vs GHS M0 break-even 38.60b",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "log2_gae",
+      "value": 56.8845
+    },
+    {
+      "baseline": 0.0,
+      "better": "higher",
+      "n": null,
+      "name": "best_direct_vs_ghs_m0",
+      "note": "Best direct n=5 M0 time margin vs GHS genus-16 across Oakley G3/G4 (dominated)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "log2_gae",
+      "value": -3.3196
+    },
+    {
+      "baseline": 0.0,
+      "better": "higher",
+      "n": null,
+      "name": "best_direct_vs_ghs_m1",
+      "note": "Best direct n=5 M1 mesh AT margin vs GHS genus-16 across Oakley G3/G4 (dominated)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "log2_gae",
+      "value": -21.546
+    },
+    {
+      "baseline": 0.0,
+      "better": "higher",
+      "n": null,
+      "name": "best_direct_vs_ghs_m2",
+      "note": "Best direct n=5 M2 TxM-p0 margin vs GHS genus-16 across Oakley G3/G4 (dominated)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "log2_gae",
+      "value": -3.7637
+    },
+    {
+      "baseline": 0.0,
+      "better": "higher",
+      "n": null,
+      "name": "best_direct_vs_rho_m0",
+      "note": "Direct n=5 Frob S6_red Sparse-FGLM M0 margin vs matched rho on Oakley Group 4 (+7.57b, yet loses to GHS by -3.33b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "log2_gae",
+      "value": 7.572
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 28,
+      "name": "sat_witness_accuracy",
+      "note": "28/28 live cadical+kissat planted-SAT witnesses verified on E(F_{2^{5p}}); 0 false-SAT",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    }
+  ],
+  "problem": "ecdlp",
+  "raw": [
+    {
+      "bytes": 31926,
+      "path": "research/bin_oakley_quintic_n5_20261225/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/2a/2aa5d31733655d6c0b58756cb665aa96afa5e74af4a6dc7d575b6c0b0bd1c40a",
+      "sha256": "2aa5d31733655d6c0b58756cb665aa96afa5e74af4a6dc7d575b6c0b0bd1c40a",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/bin_oakley_quintic_n5_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/bin_oakley_quintic_n5_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "bin-oakley-quintic-n5",
+  "status": "measured",
+  "summary": "LEAD-ICB-oakley-quintic-tower closed_dominated_by_ghs_genus16: 16x char-2 Frobenius-square S6 reduction (D=2^20->2^16, 5/5 msolve agreement, 0/83521 EXP-OAKLEY-2c0552 disagreements) gives K5=2^41.92b sparse-FGLM, still losing to GHS genus-16 on Oakley G3 & G4 across M0 (-3.32b), M1 (-21.55b), M2 (-3.76b); live SAT 28/28 verified (0 false-SAT, crossover p*=10.48); 38 zero-sorry Lean 4 theorems; transfers_to_prime_field_fp=false [pcc:unverified].",
+  "validation": null
+}

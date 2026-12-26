@@ -1,0 +1,12 @@
+[package]
+name = "prime_multi_target_batch"
+version = "0.1.0"
+edition = "2021"
+description = "Wave 104B zero-dep prime-field E(F_p) multi-target batch ECDLP (Kuhn-Struik / Oorschot-Wiener), Batch BSGS, self-shifted single-target refutation, and cross-target leakage audit"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

@@ -1,0 +1,22 @@
+r=4073 n=11 hits=21/19 evals=91016/91064
+r=65831 n=17 hits=3/4 evals=202388/202300
+r=131009 n=19 hits=2/3 evals=239363/239168
+r=524497 n=24 hits=0/0 evals=331776/331776
+        0.63 real         0.53 user         0.00 sys
+             2228224  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                 317  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   2  voluntary context switches
+                   9  involuntary context switches
+          8974050556  instructions retired
+          2281932525  cycles elapsed
+             1425768  peak memory footprint

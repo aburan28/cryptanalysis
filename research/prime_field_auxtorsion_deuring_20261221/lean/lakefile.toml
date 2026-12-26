@@ -1,0 +1,7 @@
+name = "auxTorsionDeuring"
+version = "0.1.0"
+defaultTargets = ["AuxTorsionDeuring"]
+
+# Core Lean 4 only (zero external dependencies).
+[[lean_lib]]
+name = "AuxTorsionDeuring"

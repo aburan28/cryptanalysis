@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420" width="820" height="420">
+  <rect x="0" y="0" width="820" height="420" fill="#f8fafc"/>
+  <text x="410" y="30" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#0f172a">LP-2CORE-CYCLEBASIS-20261222: Total Charged Ops vs Prime Order (p = 262147..4194319)</text>
+  <text x="410" y="48" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#475569">Mean log2(total charged F_p + F_r + table ops) across 20 blind targets/cell, |L_1| = 4B [pcc:unverified]</text>
+
+  <!-- Left panel: m = 2 -->
+  <rect x="55" y="75" width="330" height="250" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="220" y="95" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="bold" fill="#1e293b">m = 2 (log2 ops vs log2 r)</text>
+  <!-- Gridlines y: 12..24 -->
+  <line x1="55" y1="125" x2="385" y2="125" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="55" y1="175" x2="385" y2="175" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="55" y1="225" x2="385" y2="225" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="55" y1="275" x2="385" y2="275" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="48" y="129" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">22</text>
+  <text x="48" y="179" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">19</text>
+  <text x="48" y="229" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">16</text>
+  <text x="48" y="279" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">13</text>
+  <text x="80" y="340" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">18b</text>
+  <text x="165" y="340" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">19b</text>
+  <text x="260" y="340" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">21b</text>
+  <text x="360" y="340" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">23b</text>
+  <!-- m=2 full_only_2core (red, censored) -->
+  <polyline fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3" points="80,117 165,100 260,116 360,113"/>
+  <!-- m=2 lp2_2core (orange) -->
+  <polyline fill="none" stroke="#ea580c" stroke-width="2" points="80,208 165,199 260,192 360,167"/>
+  <!-- m=2 lp1_2core (blue) -->
+  <polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="80,215 165,203 260,197 360,174"/>
+  <!-- m=2 cyclefree_pollard_rho (green) -->
+  <polyline fill="none" stroke="#16a34a" stroke-width="2.2" points="80,275 165,266 260,208 360,239"/>
+
+  <!-- Right panel: m = 3 -->
+  <rect x="445" y="75" width="330" height="250" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="610" y="95" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="bold" fill="#1e293b">m = 3 (log2 ops vs log2 r)</text>
+  <line x1="445" y1="125" x2="775" y2="125" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="445" y1="175" x2="775" y2="175" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="445" y1="225" x2="775" y2="225" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="445" y1="275" x2="775" y2="275" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="438" y="129" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">22</text>
+  <text x="438" y="179" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">19</text>
+  <text x="438" y="229" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">16</text>
+  <text x="438" y="279" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">13</text>
+  <text x="470" y="340" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">18b</text>
+  <text x="555" y="340" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">19b</text>
+  <text x="650" y="340" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">21b</text>
+  <text x="750" y="340" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">23b</text>
+  <!-- m=3 full_only_2core (red) -->
+  <polyline fill="none" stroke="#dc2626" stroke-width="2" points="470,153 555,149 650,128 750,99"/>
+  <!-- m=3 lp2_2core (orange) -->
+  <polyline fill="none" stroke="#ea580c" stroke-width="2" points="470,158 555,148 650,133 750,106"/>
+  <!-- m=3 lp1_2core (blue) -->
+  <polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="470,165 555,158 650,145 750,111"/>
+  <!-- m=3 cyclefree_pollard_rho (green) -->
+  <polyline fill="none" stroke="#16a34a" stroke-width="2.2" points="470,277 555,269 650,257 750,242"/>
+
+  <!-- Legend -->
+  <rect x="85" y="362" width="650" height="36" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="105" y1="380" x2="130" y2="380" stroke="#dc2626" stroke-width="2.2"/>
+  <text x="136" y="384" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1e293b">full_only_2core (m=3 slope 0.867)</text>
+  <line x1="305" y1="380" x2="330" y2="380" stroke="#ea580c" stroke-width="2.2"/>
+  <text x="336" y="384" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1e293b">lp2_2core (slope 0.610 / 0.792)</text>
+  <line x1="490" y1="380" x2="515" y2="380" stroke="#2563eb" stroke-width="2.2"/>
+  <text x="521" y="384" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1e293b">lp1_2core (slope 0.614 / 0.825)</text>
+  <line x1="650" y1="380" x2="675" y2="380" stroke="#16a34a" stroke-width="2.2"/>
+  <text x="681" y="384" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1e293b">rho (0.533)</text>
+</svg>

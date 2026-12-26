@@ -1,0 +1,8 @@
+[package]
+name = "prime_jacobi_theta_riemann"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "prime_jacobi_theta_riemann"
+path = "src/main.rs"

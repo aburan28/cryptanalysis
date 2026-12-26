@@ -1,0 +1,29 @@
+{
+  "experiment-seeds/v1": {
+    "study": "PRIME-ORBIT-CYCLIC-INDEX-20261219-DEVELOPMENT",
+    "created": "2026-12-19",
+    "master_seed": "0x6379636c69632d76",
+    "seed_width_bits": 64,
+    "prng": {
+      "library": "rand 0.8.8",
+      "type": "rand::rngs::StdRng",
+      "algorithm": "ChaCha12",
+      "initialization": "StdRng::seed_from_u64 with the explicit per-cell seed"
+    },
+    "instance_seeds": [11, 29, 47],
+    "curve_kinds": ["generic", "j0", "j1728"],
+    "field_bits": [20, 24],
+    "relation_modes": ["full"],
+    "targets_per_e2e": 2,
+    "streams": {
+      "curve_and_planted_target": "generate_instance(ScaledShape::of_kind(kind), bits, None, seed); planted scalar is evaluator-only",
+      "factor_base": "OrbitFactorBase::select(curve, auto_orbits(curve, 2.0), seed)",
+      "relation_walk": "solve_logs options seed = cell seed with the source's existing domain separation",
+      "e2e_targets": "GeneratedInstance::targets(2, seed XOR 0x9e3779b97f4a7c15)",
+      "schedule": "ABBA repeated three times; repeated seeds are timing repeats, not independent replicates"
+    },
+    "development_reuse": "Seeds 11/29/47 appeared in the negative filter panel. They are development-only for cyclic indexing.",
+    "held_out": {"seeds": [53, 71, 89], "status": "reserved; freeze a separate manifest before execution"},
+    "privacy": "Public synthetic toy fixtures only"
+  }
+}

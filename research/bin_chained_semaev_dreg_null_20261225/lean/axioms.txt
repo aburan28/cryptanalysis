@@ -1,0 +1,11 @@
+'ChainedSemaevDregNull.boolMonoCount_self_eq_pow2' depends on axioms: [propext, Quot.sound]
+'ChainedSemaevDregNull.boolMonoCount_le_pow2' depends on axioms: [propext, Quot.sound]
+'ChainedSemaevDregNull.ladder_macaulay_basis_sizes' does not depend on any axioms
+'ChainedSemaevDregNull.semaev_blockA_trace_collapse' does not depend on any axioms
+'ChainedSemaevDregNull.block_syzygy_deficit_lower_bound' depends on axioms: [propext, Quot.sound]
+'ChainedSemaevDregNull.block_subring_saturation_syzygies' depends on axioms: [propext, Quot.sound]
+'ChainedSemaevDregNull.n12_blockA_subring_gap_concrete' does not depend on any axioms
+'ChainedSemaevDregNull.generic_deg4_trivial_syzygies' depends on axioms: [propext, Quot.sound]
+'ChainedSemaevDregNull.frobenius_subspace_dim_mismatch' does not depend on any axioms
+'ChainedSemaevDregNull.uncalibrated_semireg_false_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChainedSemaevDregNull.deficit_absorption_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]

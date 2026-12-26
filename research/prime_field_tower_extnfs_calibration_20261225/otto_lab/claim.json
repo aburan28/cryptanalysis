@@ -1,0 +1,12 @@
+{
+  "falsifier_triggered": false,
+  "h_pair_62e9cc_pass": true,
+  "f121_full_verified": 119,
+  "coprime_towers_passed": 12,
+  "retrodiction_anchors_passed": 6,
+  "lean_file": "TowerExtnfsCalibration.lean",
+  "lean_sha256": "05befc84177f3044bff52f1ef578530785cfe8e88872f945bcab754393262d3e",
+  "lean_theorems": 40,
+  "measurements_file": "measurements.json",
+  "measurements_sha256": "81a274737ccbd0da618ff3eda8f07091c58ea543fe54a13da5cd89f0ecc47ca8"
+}

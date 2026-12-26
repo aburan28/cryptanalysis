@@ -1,0 +1,8 @@
+
+running 1 test
+test kernels::cm19_transport_cycles ... {"generators":[15773,18637,3993,17975,3940],"paths":[[0,0,0,0,0,0,0,0,1,1,2,2,2,2,2,2,3,3,3,3,3],[0,0,2,3]],"roots":[6451,12732],"size":19182,"steps":1,"wrap":[4305,8309]}
+{"class_steps":8720,"corrected":104192465,"corrected_period":355245,"cycles":{"19184":1},"exact_action":112069433,"exact_period":32295,"five_action":121680071,"five_period":710490,"graph_steps":95920,"joint_corrected":3097736400,"joint_steps":3097736400,"return_ratio":[14149,10122],"shift":4}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 173 filtered out; finished in 0.05s
+

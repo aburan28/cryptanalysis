@@ -17,8 +17,11 @@ dependencies = [
 
 [project.optional-dependencies]
 analysis = ["numpy>=1.20", "scipy>=1.6", "matplotlib>=3.3"]
-# extra implementations the harness can drive
+# Preserve the existing full harness for reproducible research plans.
 harness = ["ecdsa>=0.13", "pycryptodome>=3.9", "pynacl>=1.4", "coincurve>=13"]
+# Use this extra when python-ecdsa and signed synthetic controls are not needed.
+safe-harness = ["pycryptodome>=3.9", "pynacl>=1.4", "coincurve>=13"]
+research-harness = ["ecdsa>=0.13", "pycryptodome>=3.9", "pynacl>=1.4", "coincurve>=13"]
 dev = ["pytest>=8", "numpy>=1.20", "scipy>=1.6", "matplotlib>=3.3"]
 
 [project.scripts]

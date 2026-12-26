@@ -149,7 +149,7 @@ impl PipelineSpec {
             self.solver.as_deref().unwrap_or("—"),
             p(&self.solver_params),
             self.targets.name(),
-        ) + &if self.linalg.is_empty() || self.linalg == "incremental-gauss" {
+        ) + &if self.linalg.is_empty() || self.linalg == "structured-gauss" {
             String::new()
         } else {
             format!(" + {}", self.linalg)

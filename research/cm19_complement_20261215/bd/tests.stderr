@@ -1,0 +1,6 @@
+
+thread 'eleven::cm19_residual_kernels' (50039) panicked at suite/tests/cm19/eleven.rs:2925:13:
+assertion `left == right` failed
+  left: 4
+ right: 5
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

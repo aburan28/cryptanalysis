@@ -1,0 +1,7 @@
+name = "thetaRiemannF4"
+version = "0.1.0"
+defaultTargets = ["ThetaRiemannF4"]
+
+# Core Lean 4 only (lean-toolchain pins leanprover/lean4:v4.34.1); no [[require]].
+[[lean_lib]]
+name = "ThetaRiemannF4"

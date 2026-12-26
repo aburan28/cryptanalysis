@@ -1,0 +1,144 @@
+{
+  "branch": "research/prime-elliptic-surface-mpqs-20261225",
+  "closed_utc": "2026-12-25T19:45:28+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_elliptic_surface_mpqs_20261225/native/target/release/prime_surface_mpqs",
+        "--seeds",
+        "research/prime_field_elliptic_surface_mpqs_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-elliptic-surface-mpqs/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T19:42:09+00:00",
+      "wall_s": 18.992
+    }
+  ],
+  "commit": "3d65f9e981b9c5984c389279fb4f029dff36b46c",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T19:42:09+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-elliptic-surface-mpqs"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1942Z-prime-elliptic-surface-mpqs",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 32,
+      "name": "svp4_geom_ratio",
+      "note": "4D Mestre specialization kernel SVP / random_4pt_null geometric-mean ratio (Z=+0.389, OLS beta=0.2724)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.981921
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 32,
+      "name": "fb_target_section_pooled_z",
+      "note": "Section-combination B=48 target-shifted 3-point yield pooled Z vs random_pt",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": -0.420969
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 12,
+      "name": "mpqs_enrich_32_40b",
+      "note": "Integer MPQS L(1/2) positive control mean B-smoothness enrichment across 32..40b (20/20 factored, 0/64805 periodicity mismatches)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 73.9132
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1280,
+      "name": "elliptic_max_dft",
+      "note": "Max normalized l-periodicity DFT across all 32 curves x 4 families x 5 primes x (2pt,3pt); vs MPQS min 18.73",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 3.074891
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 40,
+      "name": "elliptic_max_pooled_ell_z",
+      "note": "Max Stouffer-pooled |Z_ell| across all 4 elliptic sieve families and l in {3,5,7,11,13}; vs MPQS min 415.6",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.949965
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "pollard_rho_18b_s",
+      "note": "18b W=16 Pollard rho S_rho (128/128 verified, ops30=21752) vs 3-pt IC sieve S=7.349 (ops30=544829) and 2-pt MITM S=2.613 (ops30=56845)",
+      "reference": 7.349163,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "S",
+      "value": 1.900815
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end Rust zero-dep probe wall time (Panels 1+2)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 18.992
+    }
+  ],
+  "problem": "ecdlp:prime-elliptic-surface-mpqs",
+  "raw": [
+    {
+      "bytes": 56184,
+      "path": "benchmarks/20261225-prime-elliptic-surface-mpqs/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/9c/9c787823663bc114a5456e6ffb2f7649dd2b32174a988d768be043e3e9d019ce",
+      "sha256": "9c787823663bc114a5456e6ffb2f7649dd2b32174a988d768be043e3e9d019ce",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_elliptic_surface_mpqs_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_elliptic_surface_mpqs_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-elliptic-surface-mpqs",
+  "status": "measured",
+  "summary": "Wave 53A prime-field Mestre elliptic-surface specializations (32 curves 12..18b, 128/128 on-curve, 32/32 8D ctrl, 4D svp/null=0.9819 Z=+0.389) and integer MPQS positive control (20/20 factored 24..40b, 73.9x enrich, 0/64805 mismatches) vs 32 E(F_p) parametric polynomial/cut sieves (max DFT=3.075, max pooled |Z|=1.950, 384/384 E2E solves) + 59 Lean 4 theorems",
+  "validation": null
+}

@@ -1,0 +1,9 @@
+{
+  "type": "question",
+  "title": "Do coordinate-constructible factor bases on prime-order elliptic curves obey the Poisson decomposition law below the e/(e-1) Sidon B_m ceiling (M1) with zero exploitable low-degree coordinate tilt G_hat (L1)?",
+  "decision_target": "Across ordinary prime-order curves y^2 = x^3 + 3x + b at p in {4099, 16411, 65537} (2 curves/prime, m in {2, 3}), determine whether x-interval and Kummer/Dickson factor bases sit within +-4% of Y_Poisson(lambda) = 1 - exp(-lambda) (while only planted log-space Bose-Chowla/greedy Sidon B_m sets saturate Y(V) = lambda) and whether degree-1..3 polynomial/Legendre coordinate filters w(x(Q)) achieve held-out tilt gain G_hat materially above 1.0.",
+  "scope": {
+    "claim_ceiling": "Toy prime-order curves p in {4099, 16411, 65537}; exact census evidence for Cross-Math L1 + Mythos M1 only; no coordinate-input ECDLP solver and no PCC claim.",
+    "curves": "y^2 = x^3 + 3x + b over F_p (ordinary, prime order r != p, j != 0, 1728)"
+  }
+}

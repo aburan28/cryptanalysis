@@ -1,0 +1,901 @@
+{
+  "certificate_sha256": "97206914c3124b7708100108f5c1f20238ecb5ed0570c0bedc049ed88fc17cad",
+  "checks": {
+    "all_18_prior_relation_endpoints_replay": true,
+    "all_23_coefficient_derived_edges_covered": true,
+    "all_23_fixtures_and_anchors_non_2_torsion": true,
+    "all_23_signs_unique_under_the_anchored_kummer_lemma": true,
+    "all_six_input_hashes_bound": true,
+    "all_three_mutations_rejected": true,
+    "basis_and_orientation_signs_agree_for_all_23": true,
+    "fresh_destination_arithmetic_not_claimed": true,
+    "generic_two_lift_and_exceptional_atlas_not_claimed": true,
+    "isolated_2_2_1_fixture_covered_by_negative_P_plus_Q_plus_R": true,
+    "protocol_hash_bound": true
+  },
+  "complexity_reduction_established": false,
+  "conditional_generic_chart": {
+    "collision_implication": "K(D+A)=K(-D+A) implies 2D=0 or 2A=0",
+    "exact_translated_kummer_formula_implemented": false,
+    "formal_proof_assistant_receipt_present": false,
+    "generic_two_lift_structure_verified": false,
+    "primary_anchor": "pi(P)",
+    "selection_rule": "select T in {D,-D} with K(T+pi(P))=K(pi(X+P))",
+    "unique_away_from": [
+      "2D=0",
+      "2A=0"
+    ]
+  },
+  "curve": "P-224",
+  "exceptional_boundary": {
+    "additional_components": [
+      "source addition/projective poles",
+      "2D=0",
+      "2A=0",
+      "identity"
+    ],
+    "exceptional_atlas_verified": false,
+    "tian_graph_localization_factors": [
+      "disc(U)",
+      "v2",
+      "h0(s,v)",
+      "G0(source)"
+    ]
+  },
+  "exceptional_fibers_verified": false,
+  "finite_anchored_sign_atlas_verified": true,
+  "finite_atlas": {
+    "anchor_priority": [
+      "+P",
+      "-P",
+      "+Q",
+      "-Q",
+      "+R",
+      "-R",
+      "+P_plus_Q_plus_R",
+      "-P_plus_Q_plus_R"
+    ],
+    "coverage_by_signed_anchor": {
+      "+P": 12,
+      "-P": 8,
+      "-P_plus_Q_plus_R": 1,
+      "-Q": 2
+    },
+    "edges": [
+      {
+        "alternate_inverse_divisor_sha256": "871b1dfa1ea08cc1ca558370e8b5209011a4489a0d1f72325b13f8264478f3f0",
+        "anchor": "P",
+        "anchor_non_2_torsion": true,
+        "anchor_sign": 1,
+        "coefficient_identity_verified": true,
+        "fixture": "P",
+        "fixture_coefficients": [
+          1,
+          0,
+          0
+        ],
+        "fixture_non_2_torsion": true,
+        "fresh_destination_arithmetic_executed": false,
+        "neighbor": "two_P",
+        "neighbor_coefficients": [
+          2,
+          0,
+          0
+        ],
+        "neighbor_selected_divisor_sha256": "c79b9b473d693fc25cd42dde01ba5b6e52c5f8511b285ed1afc2e8b69a70b465",
+        "oriented_anchor_divisor_sha256": "1aa0d9783991c6edf420ab63205c5b8291837fbb10a0bb28b32df038bf403c46",
+        "prior_exact_relation_receipt_bound": false,
+        "selected_divisor_sha256": "1aa0d9783991c6edf420ab63205c5b8291837fbb10a0bb28b32df038bf403c46",
+        "unique_sign_deduced": true
+      },
+      {
+        "alternate_inverse_divisor_sha256": "888ae9dc9d26c43e8707e0d795ea1d2e657302e76707b097f3dafb7fdfd15955",
+        "anchor": "P",
+        "anchor_non_2_torsion": true,
+        "anchor_sign": 1,
+        "coefficient_identity_verified": true,
+        "fixture": "P_plus_Q",
+        "fixture_coefficients": [
+          1,
+          1,
+          0
+        ],
+        "fixture_non_2_torsion": true,
+        "fresh_destination_arithmetic_executed": false,
+        "neighbor": "two_P_plus_Q",
+        "neighbor_coefficients": [
+          2,
+          1,
+          0
+        ],
+        "neighbor_selected_divisor_sha256": "9b5213cad3ba7bbecd809b44a3879fb7ae29f696e40401c50a8524565e8d6f62",
+        "oriented_anchor_divisor_sha256": "1aa0d9783991c6edf420ab63205c5b8291837fbb10a0bb28b32df038bf403c46",
+        "prior_exact_relation_receipt_bound": false,
+        "selected_divisor_sha256": "29efa471365164ae4f07909b1abf4f728164e8d678402d8a99ef8c058da8bf50",
+        "unique_sign_deduced": true
+      },
+      {
+        "alternate_inverse_divisor_sha256": "c1f4e065f83fda8d3cb35169271b67ded83294e091e09ed6706f68fcb3a5e536",
+        "anchor": "P",
+        "anchor_non_2_torsion": true,
+        "anchor_sign": -1,
+        "coefficient_identity_verified": true,
+        "fixture": "P_plus_Q_plus_R",
+        "fixture_coefficients": [
+          1,
+          1,
+          1
+        ],
+        "fixture_non_2_torsion": true,
+        "fresh_destination_arithmetic_executed": false,
+        "neighbor": "Q_plus_R",
+        "neighbor_coefficients": [
+          0,
+          1,
+          1
+        ],
+        "neighbor_selected_divisor_sha256": "225db6dbc2c40d048ef674f1cb0c61ae84bfa651a4baa3ae19015bbf8a586d23",
+        "oriented_anchor_divisor_sha256": "871b1dfa1ea08cc1ca558370e8b5209011a4489a0d1f72325b13f8264478f3f0",
+        "prior_exact_relation_receipt_bound": false,
+        "selected_divisor_sha256": "a7049d2453c0be192553036dfdf0b4145b4cafde869175e888c3f81d879b9f96",
+        "unique_sign_deduced": true
+      },
+      {
+        "alternate_inverse_divisor_sha256": "2a40874ca460e77476aed7d1d10db37cdd0c96f67af55203e064e32ec81e965b",
+        "anchor": "P",
+        "anchor_non_2_torsion": true,
+        "anchor_sign": -1,
+        "coefficient_identity_verified": true,
+        "fixture": "P_plus_Q_plus_two_R",
+        "fixture_coefficients": [
+          1,
+          1,
+          2
+        ],
+        "fixture_non_2_torsion": true,
+        "fresh_destination_arithmetic_executed": false,
+        "neighbor": "Q_plus_two_R",
+        "neighbor_coefficients": [
+          0,
+          1,
+          2
+        ],
+        "neighbor_selected_divisor_sha256": "d1d62751b708332094c6ca7f4c4842771677881c00aa2f792dca57a6415a0720",
+        "oriented_anchor_divisor_sha256": "871b1dfa1ea08cc1ca558370e8b5209011a4489a0d1f72325b13f8264478f3f0",
+        "prior_exact_relation_receipt_bound": false,
+        "selected_divisor_sha256": "c49f1d2c80b712a6ae93f284020ee9eb4f7590f5ebc2add01b383c58a9e71749",
+        "unique_sign_deduced": true
+      },
+      {
+        "alternate_inverse_divisor_sha256": "ae6a378fc960e66fdf8653e380865b2656777e56bbbce15f87f3a7828ff1b42e",
+        "anchor": "P",
+        "anchor_non_2_torsion": true,
+        "anchor_sign": 1,
+        "coefficient_identity_verified": true,
+        "fixture": "P_plus_R",
+        "fixture_coefficients": [
+          1,
+          0,
+          1
+        ],
+        "fixture_non_2_torsion": true,
+        "fresh_destination_arithmetic_executed": false,
+        "neighbor": "two_P_plus_R",
+        "neighbor_coefficients": [
+          2,
+          0,
+          1
+        ],
+        "neighbor_selected_divisor_sha256": "d7f22c59d6ba7907ff6c3f19166109a2874616299e196584900cee02256a3ee5",
+        "oriented_anchor_divisor_sha256": "1aa0d9783991c6edf420ab63205c5b8291837fbb10a0bb28b32df038bf403c46",
+        "prior_exact_relation_receipt_bound": false,
+        "selected_divisor_sha256": "522e91d928550ea35a885d4d3787a49bee3d89fa5f743fbe28cc6564642be65e",
+        "unique_sign_deduced": true
+      },
+      {
+        "alternate_inverse_divisor_sha256": "dcbe26ec1d5ac1789f809c6f902b4fcb3d4a50bd9bb610879efb14f54350d70f",
+        "anchor": "P",
+        "anchor_non_2_torsion": true,
+        "anchor_sign": -1,
+        "coefficient_identity_verified": true,
+        "fixture": "P_plus_three_R",
+        "fixture_coefficients": [
+          1,
+          0,
+          3
+        ],
+        "fixture_non_2_torsion": true,
+        "fresh_destination_arithmetic_executed": false,
+        "neighbor": "three_R",
+        "neighbor_coefficients": [
+          0,
+          0,
+          3
+        ],
+        "neighbor_selected_divisor_sha256": "ed9873828ab844def4565eaa3ee817dfaa01813ddb40a1a51a5620f959c2b9ce",
+        "oriented_anchor_divisor_sha256": "871b1dfa1ea08cc1ca558370e8b5209011a4489a0d1f72325b13f8264478f3f0",
+        "prior_exact_relation_receipt_bound": false,
+        "selected_divisor_sha256": "bd971af2731324866c46b1b3892cfb935c42d90ae4d5c5e9422935a16af126c8",
+        "unique_sign_deduced": true
+      },
+      {
+        "alternate_inverse_divisor_sha256": "43325a617bbd143ec951a4be736be600c732fe69b0c79e05785446e715fd3c7f",
+        "anchor": "P",
+        "anchor_non_2_torsion": true,
+        "anchor_sign": -1,
+        "coefficient_identity_verified": true,
+        "fixture": "P_plus_two_Q",
+        "fixture_coefficients": [
+          1,
+          2,
+          0
+        ],
+        "fixture_non_2_torsion": true,
+        "fresh_destination_arithmetic_executed": false,
+        "neighbor": "two_Q",
+        "neighbor_coefficients": [
+          0,
+          2,
+          0
+        ],
+        "neighbor_selected_divisor_sha256": "b501ac52e8a7df2e9e885c929e5d7bafc0c1864c92a9452a08c978ae8ca684c4",
+        "oriented_anchor_divisor_sha256": "871b1dfa1ea08cc1ca558370e8b5209011a4489a0d1f72325b13f8264478f3f0",
+        "prior_exact_relation_receipt_bound": false,
+        "selected_divisor_sha256": "e86e4f85b47ae68da2d2c5a802ccc46e5c1246f60dd3b43f32c0d864e41e4933",
+        "unique_sign_deduced": true
+      },
+      {
+        "alternate_inverse_divisor_sha256": "adae57a3bd73654bdf88a7c62de454ff375b7eb5d7d645c06c62857a5451f997",
+        "anchor": "P",
+        "anchor_non_2_torsion": true,
+        "anchor_sign": -1,
+        "coefficient_identity_verified": true,
+        "fixture": "P_plus_two_R",
+        "fixture_coefficients": [
+          1,
+          0,
+          2
+        ],
+        "fixture_non_2_torsion": true,
+        "fresh_destination_arithmetic_executed": false,
+        "neighbor": "two_R",
+        "neighbor_coefficients": [
+          0,
+          0,
+          2
+        ],
+        "neighbor_selected_divisor_sha256": "d085e6b70d607baa3f0bddca94457d5fcf4d135dd8dbb8bc1af0a9569cc5c6b9",
+        "oriented_anchor_divisor_sha256": "871b1dfa1ea08cc1ca558370e8b5209011a4489a0d1f72325b13f8264478f3f0",
+        "prior_exact_relation_receipt_bound": true,
+        "selected_divisor_sha256": "fe4d27c1cea96c193acce6874db94fc4fe0b0a0930b44162ce166f5fb03489bb",
+        "unique_sign_deduced": true
+      },
+      {
+        "alternate_inverse_divisor_sha256": "c609bf277c91d101638f77937f55b3704c17912f055d44c7d76d9f03447d7233",
+        "anchor": "P",
+        "anchor_non_2_torsion": true,
+        "anchor_sign": 1,
+        "coefficient_identity_verified": true,
+        "fixture": "Q",
+        "fixture_coefficients": [
+          0,
+          1,
+          0
+        ],
+        "fixture_non_2_torsion": true,
+        "fresh_destination_arithmetic_executed": false,
+        "neighbor": "P_plus_Q",
+        "neighbor_coefficients": [
+          1,
+          1,
+          0
+        ],
+        "neighbor_selected_divisor_sha256": "29efa471365164ae4f07909b1abf4f728164e8d678402d8a99ef8c058da8bf50",
+        "oriented_anchor_divisor_sha256": "1aa0d9783991c6edf420ab63205c5b8291837fbb10a0bb28b32df038bf403c46",
+        "prior_exact_relation_receipt_bound": false,
+        "selected_divisor_sha256": "81104bf8ca7f8cca126bca51b83f75fc97ada2b6d06c840c7bc47c4535f48b8a",
+        "unique_sign_deduced": true
+      },
+      {
+        "alternate_inverse_divisor_sha256": "4a1caa3753b3d6392c4b44b3e67ac9b7e8d23cc0b74934c1922030f566c65a16",
+        "anchor": "P",
+        "anchor_non_2_torsion": true,
+        "anchor_sign": 1,
+        "coefficient_identity_verified": true,
+        "fixture": "Q_plus_R",
+        "fixture_coefficients": [
+          0,
+          1,
+          1
+        ],
+        "fixture_non_2_torsion": true,
+        "fresh_destination_arithmetic_executed": false,
+        "neighbor": "P_plus_Q_plus_R",
+        "neighbor_coefficients": [
+          1,
+          1,
+          1
+        ],
+        "neighbor_selected_divisor_sha256": "a7049d2453c0be192553036dfdf0b4145b4cafde869175e888c3f81d879b9f96",
+        "oriented_anchor_divisor_sha256": "1aa0d9783991c6edf420ab63205c5b8291837fbb10a0bb28b32df038bf403c46",
+        "prior_exact_relation_receipt_bound": false,
+        "selected_divisor_sha256": "225db6dbc2c40d048ef674f1cb0c61ae84bfa651a4baa3ae19015bbf8a586d23",
+        "unique_sign_deduced": true
+      },
+      {
+        "alternate_inverse_divisor_sha256": "1c336180b07a20aaeea099c0c2899dca76283945674e887d332622f812f80db7",
+        "anchor": "P",
+        "anchor_non_2_torsion": true,
+        "anchor_sign": 1,
+        "coefficient_identity_verified": true,
+        "fixture": "Q_plus_two_R",
+        "fixture_coefficients": [
+          0,
+          1,
+          2
+        ],
+        "fixture_non_2_torsion": true,
+        "fresh_destination_arithmetic_executed": false,
+        "neighbor": "P_plus_Q_plus_two_R",
+        "neighbor_coefficients": [
+          1,
+          1,
+          2
+        ],
+        "neighbor_selected_divisor_sha256": "c49f1d2c80b712a6ae93f284020ee9eb4f7590f5ebc2add01b383c58a9e71749",
+        "oriented_anchor_divisor_sha256": "1aa0d9783991c6edf420ab63205c5b8291837fbb10a0bb28b32df038bf403c46",
+        "prior_exact_relation_receipt_bound": false,
+        "selected_divisor_sha256": "d1d62751b708332094c6ca7f4c4842771677881c00aa2f792dca57a6415a0720",
+        "unique_sign_deduced": true
+      },
+      {
+        "alternate_inverse_divisor_sha256": "934f36d94c6df5190622932be987a88f279bb82bb2cfe37b11c6f42df5c95081",
+        "anchor": "P",
+        "anchor_non_2_torsion": true,
+        "anchor_sign": 1,
+        "coefficient_identity_verified": true,
+        "fixture": "R",
+        "fixture_coefficients": [
+          0,
+          0,
+          1
+        ],
+        "fixture_non_2_torsion": true,
+        "fresh_destination_arithmetic_executed": false,
+        "neighbor": "P_plus_R",
+        "neighbor_coefficients": [
+          1,
+          0,
+          1
+        ],
+        "neighbor_selected_divisor_sha256": "522e91d928550ea35a885d4d3787a49bee3d89fa5f743fbe28cc6564642be65e",
+        "oriented_anchor_divisor_sha256": "1aa0d9783991c6edf420ab63205c5b8291837fbb10a0bb28b32df038bf403c46",
+        "prior_exact_relation_receipt_bound": true,
+        "selected_divisor_sha256": "85401ff2a4e6753b0aee2babb85bb4b72998dbbedf22f5062d98229f429fe0ca",
+        "unique_sign_deduced": true
+      },
+      {
+        "alternate_inverse_divisor_sha256": "31d300261625107dfac4884fd315074418e86cba096a176a755d2413ba68aee8",
+        "anchor": "P",
+        "anchor_non_2_torsion": true,
+        "anchor_sign": -1,
+        "coefficient_identity_verified": true,
+        "fixture": "four_P",
+        "fixture_coefficients": [
+          4,
+          0,
+          0
+        ],
+        "fixture_non_2_torsion": true,
+        "fresh_destination_arithmetic_executed": false,
+        "neighbor": "three_P",
+        "neighbor_coefficients": [
+          3,
+          0,
+          0
+        ],
+        "neighbor_selected_divisor_sha256": "9c6aaa206b3a0c3e3a71bcf08296f30606c30ec649f3d29615fbc1710e5a8a68",
+        "oriented_anchor_divisor_sha256": "871b1dfa1ea08cc1ca558370e8b5209011a4489a0d1f72325b13f8264478f3f0",
+        "prior_exact_relation_receipt_bound": true,
+        "selected_divisor_sha256": "cebbf08dc7b66676c8a9fc0d8ad3d8daacdd41301784352c4703dd714aa09e30",
+        "unique_sign_deduced": true
+      },
+      {
+        "alternate_inverse_divisor_sha256": "b17350682ceb8fe9cfc47b126ac763e31e539ea0315feb1e3d47f669db020901",
+        "anchor": "P",
+        "anchor_non_2_torsion": true,
+        "anchor_sign": 1,
+        "coefficient_identity_verified": true,
+        "fixture": "three_P",
+        "fixture_coefficients": [
+          3,
+          0,
+          0
+        ],
+        "fixture_non_2_torsion": true,
+        "fresh_destination_arithmetic_executed": false,
+        "neighbor": "four_P",
+        "neighbor_coefficients": [
+          4,
+          0,
+          0
+        ],
+        "neighbor_selected_divisor_sha256": "cebbf08dc7b66676c8a9fc0d8ad3d8daacdd41301784352c4703dd714aa09e30",
+        "oriented_anchor_divisor_sha256": "1aa0d9783991c6edf420ab63205c5b8291837fbb10a0bb28b32df038bf403c46",
+        "prior_exact_relation_receipt_bound": true,
+        "selected_divisor_sha256": "9c6aaa206b3a0c3e3a71bcf08296f30606c30ec649f3d29615fbc1710e5a8a68",
+        "unique_sign_deduced": true
+      },
+      {
+        "alternate_inverse_divisor_sha256": "9efa957a222f27c89b84d6ece09109fcafcb05ae3938907b2298bc824eeedb22",
+        "anchor": "Q",
+        "anchor_non_2_torsion": true,
+        "anchor_sign": -1,
+        "coefficient_identity_verified": true,
+        "fixture": "three_Q",
+        "fixture_coefficients": [
+          0,
+          3,
+          0
+        ],
+        "fixture_non_2_torsion": true,
+        "fresh_destination_arithmetic_executed": false,
+        "neighbor": "two_Q",
+        "neighbor_coefficients": [
+          0,
+          2,
+          0
+        ],
+        "neighbor_selected_divisor_sha256": "b501ac52e8a7df2e9e885c929e5d7bafc0c1864c92a9452a08c978ae8ca684c4",
+        "oriented_anchor_divisor_sha256": "c609bf277c91d101638f77937f55b3704c17912f055d44c7d76d9f03447d7233",
+        "prior_exact_relation_receipt_bound": true,
+        "selected_divisor_sha256": "f84928ab1ea3d8af122b6ebc4a0a918d3dc768c8cc13e17ba5baa9ca4a4f2b4c",
+        "unique_sign_deduced": true
+      },
+      {
+        "alternate_inverse_divisor_sha256": "c828d375fcfdb1f710cbc2b0fdedc007721241d1b104dcc8a4b5eb7759b45221",
+        "anchor": "P",
+        "anchor_non_2_torsion": true,
+        "anchor_sign": 1,
+        "coefficient_identity_verified": true,
+        "fixture": "three_R",
+        "fixture_coefficients": [
+          0,
+          0,
+          3
+        ],
+        "fixture_non_2_torsion": true,
+        "fresh_destination_arithmetic_executed": false,
+        "neighbor": "P_plus_three_R",
+        "neighbor_coefficients": [
+          1,
+          0,
+          3
+        ],
+        "neighbor_selected_divisor_sha256": "bd971af2731324866c46b1b3892cfb935c42d90ae4d5c5e9422935a16af126c8",
+        "oriented_anchor_divisor_sha256": "1aa0d9783991c6edf420ab63205c5b8291837fbb10a0bb28b32df038bf403c46",
+        "prior_exact_relation_receipt_bound": false,
+        "selected_divisor_sha256": "ed9873828ab844def4565eaa3ee817dfaa01813ddb40a1a51a5620f959c2b9ce",
+        "unique_sign_deduced": true
+      },
+      {
+        "alternate_inverse_divisor_sha256": "c09c1d2fcc8f89562bbf3bf41080f65dd8a87cb8202e806bb87580e83d74a477",
+        "anchor": "P",
+        "anchor_non_2_torsion": true,
+        "anchor_sign": 1,
+        "coefficient_identity_verified": true,
+        "fixture": "two_P",
+        "fixture_coefficients": [
+          2,
+          0,
+          0
+        ],
+        "fixture_non_2_torsion": true,
+        "fresh_destination_arithmetic_executed": false,
+        "neighbor": "three_P",
+        "neighbor_coefficients": [
+          3,
+          0,
+          0
+        ],
+        "neighbor_selected_divisor_sha256": "9c6aaa206b3a0c3e3a71bcf08296f30606c30ec649f3d29615fbc1710e5a8a68",
+        "oriented_anchor_divisor_sha256": "1aa0d9783991c6edf420ab63205c5b8291837fbb10a0bb28b32df038bf403c46",
+        "prior_exact_relation_receipt_bound": true,
+        "selected_divisor_sha256": "c79b9b473d693fc25cd42dde01ba5b6e52c5f8511b285ed1afc2e8b69a70b465",
+        "unique_sign_deduced": true
+      },
+      {
+        "alternate_inverse_divisor_sha256": "15b6773ec7e5f02cba5706960e8279f41b7a42eb344be0777662fd1c74433755",
+        "anchor": "P",
+        "anchor_non_2_torsion": true,
+        "anchor_sign": -1,
+        "coefficient_identity_verified": true,
+        "fixture": "two_P_plus_Q",
+        "fixture_coefficients": [
+          2,
+          1,
+          0
+        ],
+        "fixture_non_2_torsion": true,
+        "fresh_destination_arithmetic_executed": false,
+        "neighbor": "P_plus_Q",
+        "neighbor_coefficients": [
+          1,
+          1,
+          0
+        ],
+        "neighbor_selected_divisor_sha256": "29efa471365164ae4f07909b1abf4f728164e8d678402d8a99ef8c058da8bf50",
+        "oriented_anchor_divisor_sha256": "871b1dfa1ea08cc1ca558370e8b5209011a4489a0d1f72325b13f8264478f3f0",
+        "prior_exact_relation_receipt_bound": false,
+        "selected_divisor_sha256": "9b5213cad3ba7bbecd809b44a3879fb7ae29f696e40401c50a8524565e8d6f62",
+        "unique_sign_deduced": true
+      },
+      {
+        "alternate_inverse_divisor_sha256": "b42c1d8133ad77ad47e003374e9fb678bf42aedf1b68ea3b4d339dd3880f00d2",
+        "anchor": "P",
+        "anchor_non_2_torsion": true,
+        "anchor_sign": -1,
+        "coefficient_identity_verified": true,
+        "fixture": "two_P_plus_R",
+        "fixture_coefficients": [
+          2,
+          0,
+          1
+        ],
+        "fixture_non_2_torsion": true,
+        "fresh_destination_arithmetic_executed": false,
+        "neighbor": "P_plus_R",
+        "neighbor_coefficients": [
+          1,
+          0,
+          1
+        ],
+        "neighbor_selected_divisor_sha256": "522e91d928550ea35a885d4d3787a49bee3d89fa5f743fbe28cc6564642be65e",
+        "oriented_anchor_divisor_sha256": "871b1dfa1ea08cc1ca558370e8b5209011a4489a0d1f72325b13f8264478f3f0",
+        "prior_exact_relation_receipt_bound": false,
+        "selected_divisor_sha256": "d7f22c59d6ba7907ff6c3f19166109a2874616299e196584900cee02256a3ee5",
+        "unique_sign_deduced": true
+      },
+      {
+        "alternate_inverse_divisor_sha256": "1180812480c313ed8f3166afa7d1f803178dfa8fd09a262220ef63e3d00c78b7",
+        "anchor": "P_plus_Q_plus_R",
+        "anchor_non_2_torsion": true,
+        "anchor_sign": -1,
+        "coefficient_identity_verified": true,
+        "fixture": "two_P_plus_two_Q_plus_R",
+        "fixture_coefficients": [
+          2,
+          2,
+          1
+        ],
+        "fixture_non_2_torsion": true,
+        "fresh_destination_arithmetic_executed": false,
+        "neighbor": "P_plus_Q",
+        "neighbor_coefficients": [
+          1,
+          1,
+          0
+        ],
+        "neighbor_selected_divisor_sha256": "29efa471365164ae4f07909b1abf4f728164e8d678402d8a99ef8c058da8bf50",
+        "oriented_anchor_divisor_sha256": "c1f4e065f83fda8d3cb35169271b67ded83294e091e09ed6706f68fcb3a5e536",
+        "prior_exact_relation_receipt_bound": false,
+        "selected_divisor_sha256": "68d27f5a9cd91c0945c332fbd824056bc6e287bc2cb1c74998d56da3c8bcb882",
+        "unique_sign_deduced": true
+      },
+      {
+        "alternate_inverse_divisor_sha256": "407312543b746ef1dbbb39d79d1d02b0df84142df05ccecf02d7817726cd158c",
+        "anchor": "P",
+        "anchor_non_2_torsion": true,
+        "anchor_sign": 1,
+        "coefficient_identity_verified": true,
+        "fixture": "two_Q",
+        "fixture_coefficients": [
+          0,
+          2,
+          0
+        ],
+        "fixture_non_2_torsion": true,
+        "fresh_destination_arithmetic_executed": false,
+        "neighbor": "P_plus_two_Q",
+        "neighbor_coefficients": [
+          1,
+          2,
+          0
+        ],
+        "neighbor_selected_divisor_sha256": "e86e4f85b47ae68da2d2c5a802ccc46e5c1246f60dd3b43f32c0d864e41e4933",
+        "oriented_anchor_divisor_sha256": "1aa0d9783991c6edf420ab63205c5b8291837fbb10a0bb28b32df038bf403c46",
+        "prior_exact_relation_receipt_bound": false,
+        "selected_divisor_sha256": "b501ac52e8a7df2e9e885c929e5d7bafc0c1864c92a9452a08c978ae8ca684c4",
+        "unique_sign_deduced": true
+      },
+      {
+        "alternate_inverse_divisor_sha256": "9f9cab4ddf4bd92dd8d6983e9f6e9d74cea75c73497671a47cbd79f17c4f4aa4",
+        "anchor": "Q",
+        "anchor_non_2_torsion": true,
+        "anchor_sign": -1,
+        "coefficient_identity_verified": true,
+        "fixture": "two_Q_plus_R",
+        "fixture_coefficients": [
+          0,
+          2,
+          1
+        ],
+        "fixture_non_2_torsion": true,
+        "fresh_destination_arithmetic_executed": false,
+        "neighbor": "Q_plus_R",
+        "neighbor_coefficients": [
+          0,
+          1,
+          1
+        ],
+        "neighbor_selected_divisor_sha256": "225db6dbc2c40d048ef674f1cb0c61ae84bfa651a4baa3ae19015bbf8a586d23",
+        "oriented_anchor_divisor_sha256": "c609bf277c91d101638f77937f55b3704c17912f055d44c7d76d9f03447d7233",
+        "prior_exact_relation_receipt_bound": false,
+        "selected_divisor_sha256": "f11f9cfee6cf6916a2e67349e7c38b33dc67f42ab8b16213a9e748cceabfa55f",
+        "unique_sign_deduced": true
+      },
+      {
+        "alternate_inverse_divisor_sha256": "f54e41dceeb5163187713d036615ce94f3da0b5736f8e75715937ac949cd7526",
+        "anchor": "P",
+        "anchor_non_2_torsion": true,
+        "anchor_sign": 1,
+        "coefficient_identity_verified": true,
+        "fixture": "two_R",
+        "fixture_coefficients": [
+          0,
+          0,
+          2
+        ],
+        "fixture_non_2_torsion": true,
+        "fresh_destination_arithmetic_executed": false,
+        "neighbor": "P_plus_two_R",
+        "neighbor_coefficients": [
+          1,
+          0,
+          2
+        ],
+        "neighbor_selected_divisor_sha256": "fe4d27c1cea96c193acce6874db94fc4fe0b0a0930b44162ce166f5fb03489bb",
+        "oriented_anchor_divisor_sha256": "1aa0d9783991c6edf420ab63205c5b8291837fbb10a0bb28b32df038bf403c46",
+        "prior_exact_relation_receipt_bound": true,
+        "selected_divisor_sha256": "d085e6b70d607baa3f0bddca94457d5fcf4d135dd8dbb8bc1af0a9569cc5c6b9",
+        "unique_sign_deduced": true
+      }
+    ],
+    "fixture_count": 23,
+    "prior_exact_relation_receipt_edge_count": 7
+  },
+  "format": "nist-p224-anchored-kummer-sign-chart-v1",
+  "fresh_destination_arithmetic_executed": false,
+  "generic_two_lift_structure_verified": false,
+  "input_sha256": {
+    "p224_additive_ladder.json": "741f9d6f852ff767716841e7800dc72a89eabe5524887882596d8c3abb5cd172",
+    "p224_basis_homomorphism.json": "45ca874e689680c8ca621f09f0a451be90a09f03644a5e8a63d58670d466ddc9",
+    "p224_interpolation_destination_orientation.json": "7ec52f2adf0b26dbb53836725388a5eba47d9a113dc07cdac3b695c22ce564f4",
+    "p224_symbolic_tian_graph.json": "c6c3beba7773a103641ab3277e3e8e76edc372d08412729afb2b9be60ce6c2eb",
+    "p224_tian_sign_obstruction.json": "25d15449283c623e2c9dd8a2133050dc7610e4f45a68a5f4aaf4ac16d6b43b49",
+    "p224_weight_four_rational_destination_orientation.json": "86895ade010c6eb9f9d99486b19395ae321901ef10ff8d883e4d1ebb3d9b935b"
+  },
+  "measured_wall_seconds": 0.006192132997966837,
+  "mutation_controls": {
+    "P_anchor_sign_flipped_neighbor_held_at_two_P": {
+      "mutated_sum": [
+        0,
+        0,
+        0
+      ],
+      "rejected": true,
+      "retained_neighbor": [
+        2,
+        0,
+        0
+      ]
+    },
+    "P_neighbor_advanced_from_two_P_to_three_P": {
+      "actual_sum": [
+        2,
+        0,
+        0
+      ],
+      "mutated_neighbor": [
+        3,
+        0,
+        0
+      ],
+      "rejected": true
+    },
+    "isolated_source_changed_to_2P_plus_Q_plus_R": {
+      "anchor": "-P_plus_Q_plus_R",
+      "mutated_source": [
+        2,
+        1,
+        1
+      ],
+      "mutated_sum": [
+        1,
+        0,
+        0
+      ],
+      "original_source": [
+        2,
+        2,
+        1
+      ],
+      "rejected": true,
+      "retained_neighbor": [
+        1,
+        1,
+        0
+      ]
+    }
+  },
+  "polarized_dual_composition_verified": false,
+  "prior_destination_relation_replay": {
+    "relation_count": 18,
+    "relations": [
+      {
+        "coefficient_identity_verified": true,
+        "left": "P",
+        "receipt": "p224_interpolation_destination_orientation.json",
+        "result": "P_plus_R",
+        "right": "R",
+        "unique_destination_relation_reported": true
+      },
+      {
+        "coefficient_identity_verified": true,
+        "left": "Q",
+        "receipt": "p224_interpolation_destination_orientation.json",
+        "result": "Q_plus_R",
+        "right": "R",
+        "unique_destination_relation_reported": true
+      },
+      {
+        "coefficient_identity_verified": true,
+        "left": "R",
+        "receipt": "p224_interpolation_destination_orientation.json",
+        "result": "two_R",
+        "right": "R",
+        "unique_destination_relation_reported": true
+      },
+      {
+        "coefficient_identity_verified": true,
+        "left": "P_plus_Q",
+        "receipt": "p224_interpolation_destination_orientation.json",
+        "result": "P_plus_Q_plus_R",
+        "right": "R",
+        "unique_destination_relation_reported": true
+      },
+      {
+        "coefficient_identity_verified": true,
+        "left": "Q",
+        "receipt": "p224_interpolation_destination_orientation.json",
+        "result": "two_Q",
+        "right": "Q",
+        "unique_destination_relation_reported": true
+      },
+      {
+        "coefficient_identity_verified": true,
+        "left": "P_plus_Q",
+        "receipt": "p224_interpolation_destination_orientation.json",
+        "result": "P_plus_two_Q",
+        "right": "Q",
+        "unique_destination_relation_reported": true
+      },
+      {
+        "coefficient_identity_verified": true,
+        "left": "two_P",
+        "receipt": "p224_interpolation_destination_orientation.json",
+        "result": "two_P_plus_Q",
+        "right": "Q",
+        "unique_destination_relation_reported": true
+      },
+      {
+        "coefficient_identity_verified": true,
+        "left": "two_P",
+        "receipt": "p224_interpolation_destination_orientation.json",
+        "result": "three_P",
+        "right": "P",
+        "unique_destination_relation_reported": true
+      },
+      {
+        "coefficient_identity_verified": true,
+        "left": "two_P",
+        "receipt": "p224_interpolation_destination_orientation.json",
+        "result": "two_P_plus_R",
+        "right": "R",
+        "unique_destination_relation_reported": true
+      },
+      {
+        "coefficient_identity_verified": true,
+        "left": "P",
+        "receipt": "p224_interpolation_destination_orientation.json",
+        "result": "P_plus_two_R",
+        "right": "two_R",
+        "unique_destination_relation_reported": true
+      },
+      {
+        "coefficient_identity_verified": true,
+        "left": "two_Q",
+        "receipt": "p224_interpolation_destination_orientation.json",
+        "result": "two_Q_plus_R",
+        "right": "R",
+        "unique_destination_relation_reported": true
+      },
+      {
+        "coefficient_identity_verified": true,
+        "left": "P_plus_Q",
+        "receipt": "p224_interpolation_destination_orientation.json",
+        "result": "P_plus_Q_plus_two_R",
+        "right": "two_R",
+        "unique_destination_relation_reported": true
+      },
+      {
+        "coefficient_identity_verified": true,
+        "left": "two_Q",
+        "receipt": "p224_weight_four_rational_destination_orientation.json",
+        "result": "three_Q",
+        "right": "Q",
+        "unique_destination_relation_reported": true
+      },
+      {
+        "coefficient_identity_verified": true,
+        "left": "three_P",
+        "receipt": "p224_weight_four_rational_destination_orientation.json",
+        "result": "four_P",
+        "right": "P",
+        "unique_destination_relation_reported": true
+      },
+      {
+        "coefficient_identity_verified": true,
+        "left": "two_R",
+        "receipt": "p224_weight_four_rational_destination_orientation.json",
+        "result": "three_R",
+        "right": "R",
+        "unique_destination_relation_reported": true
+      },
+      {
+        "coefficient_identity_verified": true,
+        "left": "P_plus_R",
+        "receipt": "p224_weight_four_rational_destination_orientation.json",
+        "result": "P_plus_three_R",
+        "right": "two_R",
+        "unique_destination_relation_reported": true
+      },
+      {
+        "coefficient_identity_verified": true,
+        "left": "Q",
+        "receipt": "p224_weight_four_rational_destination_orientation.json",
+        "result": "Q_plus_two_R",
+        "right": "two_R",
+        "unique_destination_relation_reported": true
+      },
+      {
+        "coefficient_identity_verified": true,
+        "left": "two_P_plus_Q",
+        "receipt": "p224_weight_four_rational_destination_orientation.json",
+        "result": "two_P_plus_two_Q_plus_R",
+        "right": "Q_plus_R",
+        "unique_destination_relation_reported": true
+      }
+    ]
+  },
+  "protocol_sha256": "14d6aa0ac8605719ab8fbe992e49142a2632b809175e7e17dc7aea3c2918452a",
+  "scope": "conditional anchored-Kummer uniqueness lemma and derived exact 23-fixture coefficient atlas over prior destination receipts; no fresh destination arithmetic, generic Tian two-lift proof, exceptional atlas, transpose, composition, DLP reduction, or speedup",
+  "selected_kernel_verified": false,
+  "standing": "producer-unverified",
+  "subgroup": {
+    "order": "0xffffffffffffffffffffffffffff16a2e0b8f03e13dd29455c5c2a3d",
+    "order_is_odd": true,
+    "source_basis_determinant": -18,
+    "source_basis_determinant_is_a_unit_mod_order": true,
+    "three_is_a_unit_mod_order": true,
+    "two_is_a_unit_mod_order": true
+  },
+  "symbolic_global_map_verified": false,
+  "uniqueness_proof_obligation": {
+    "case_equal_gives": "2D=0",
+    "case_inverse_gives": "2A=0",
+    "identity_requires_separate_chart": true,
+    "kummer_equality_iff_equal_up_to_sign_assumed": true,
+    "odd_subgroup_excludes_nonzero_2_torsion": true
+  }
+}

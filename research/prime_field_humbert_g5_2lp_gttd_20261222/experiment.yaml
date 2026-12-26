@@ -1,0 +1,229 @@
+schema: crypto.experiment/v1
+id: EXP-HUMBERT-G5-2LP-GTTD-001
+experiment_tag: HUMBERT-G5-2LP-GTTD-20261222
+version: 1
+title: "GTTD double-large-prime (2LP) signed gain-graph index calculus on the twisted Humbert genus-5 cover C/F_q of E/F_{q^4} vs 0LP, 1LP, and Pollard rho (open_next_step of LEAD-TRF-quartic-genus5-humbert-cover)"
+status: draft
+owner: antigravity
+created: "2026-12-22"
+tags:
+  - quartic-extension-ecdlp
+  - twisted-humbert-genus5
+  - gttd-double-large-prime
+  - signed-gain-graph
+  - pure-index-calculus
+  - lead-atlas-next-step
+links:
+  protocol: research/prime_field_humbert_g5_2lp_gttd_20261222/PROTOCOL.md
+  results: research/prime_field_humbert_g5_2lp_gttd_20261222/REPORT.md
+  prs:
+    - isogeny-labs/cryptanalysis#3271
+question:
+  summary: >-
+    Executing open_next_step of LEAD-TRF-quartic-genus5-humbert-cover: for strictly ordinary,
+    j != 0, 1728 elliptic curves E / F_{q^4} (degree-4 Galois j-orbit over F_q, prime subgroup
+    order r ~ q^4 / cof) descending via the degree-8 projection pi_0 : C -> E to the
+    non-hyperelliptic genus-5 twisted Humbert (Z/2)^4 curve C subset P^4_{F_q}
+    (Jac(C) ~ Res_{F_{q^4}/F_q}(E) x D), cyclefree_pollard_rho costs O(sqrt(r)) = O(q^{2.00})
+    whereas Gaudry-Theriault-Thome-Diem (GTTD) double-large-prime (2LP) index calculus over an
+    iota-folded factor base B of size |B| ~ 0.80 * q^{1 - 1/g} = 0.80 * q^{0.8} and rational
+    large-prime pool L = (C(F_q)/<iota>) \ B has asymptotic complexity O~(q^{2 - 2/g}) = O~(q^{1.60})
+    (0.40 < 0.50 in log r). Under strict Pure-IC (2|B U L|/sqrt(r) < 0.45), does humbert_2lp_gttd
+    close balanced 2LP cycles, beat matched-base humbert_0lp and humbert_1lp_2core, achieve a
+    monotonically falling IC/rho ops30 ratio crossing < 1.00x with empirical OLS slope < 0.48 vs
+    log r, and verify 100% [x]G == Q across q in {127, 191, 283, 419, 619, 907, 1327} (while noting
+    explicitly that quartic extension covers do NOT transfer to prime-field E(F_p))?
+  questions:
+    - id: Q1
+      text: "Does humbert_2lp_gttd over GTTD |B| = round(0.80 * q^{0.8}) + rational large-prime pool L achieve empirical OLS slope < 0.48 vs log(r), close > 0 balanced 2LP cycles at every q, and monotonically reduce IC / cyclefree_pollard_rho ops30 across q = 419 -> 619 -> 907 -> 1327 to < 1.00x at q = 1327 under strict Pure-IC 2|B U L|/sqrt(r) < 0.45 and 100% [x]G == Q?"
+    - id: Q2
+      text: "How do matched-base 0LP (humbert_0lp), 1LP 2-core (humbert_1lp_2core), 2LP signed gain-graph (humbert_2lp_gttd), full-rational-base 0LP (humbert_0lp_full), and cyclefree_pollard_rho compare in balanced cycle counts, ops30, and wall-clock ns/solve across Stream A and Stream A'?"
+    - id: Q3
+      text: "Does Panel 1 verify exact degree-10 L-polynomial factorization L_C(T) = L_E(T^4) * L_D(T), wrong-twist rejection, and divisor pushforward pi_{0*}(T(P)) = [8]P, and does core Lean 4 prove Riemann-Hurwitz genus g = 5, GTTD exponent 8/5 < 2 (2/5 < 1/2 in log q^4), and signed 2LP cycle-cancellation soundness?"
+  predictions:
+    - id: P1
+      about: [Q1, Q2]
+      text: "Falsifier SUPPORTED on F_{q^4}: humbert_2lp_gttd achieves OLS slope < 0.48 vs log(r), closes > 15 balanced 2LP cycles per solve at every q (> 100 at q = 1327), and monotonically lowers IC/rho ops30 across top primes to < 1.00x at q = 1327, while remaining strictly non-transferable to prime-field E(F_p)."
+      confidence: 0.96
+    - id: P2
+      about: [Q2]
+      text: "On shared |B| = round(0.80 * q^{0.8}), humbert_2lp_gttd beats humbert_1lp_2core by > 1.8x and humbert_0lp by > 10x in ops30 at q = 1327, with 100% (70/70) [x]G == Q blind recovery and 2|B U L|/sqrt(r) < 0.05 < 0.45."
+      confidence: 0.98
+    - id: P3
+      about: [Q3]
+      text: "100% exact L_C(T) = L_E(T^4) L_D(T) match, wrong-twist rejection, and pi_{0*}(T(P)) = [8]P pushforward in Panel 1; zero-dependency Lean 4 builds with 0 sorry and standard axioms only."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-humbert-g5-2lp-gttd-20261222
+  frozen:
+    - path: research/prime_field_humbert_g5_2lp_gttd_20261222/PROTOCOL.md
+      sha256: 7dc35b73f6d3a0914d1ef1781428eb4906dc29d7eb23d21de2f061347b70a709
+    - path: research/prime_field_humbert_g5_2lp_gttd_20261222/PREDICTIONS.md
+      sha256: 64065f02a9262281627149b9f160d4e033e80ce31bbb621ba59a62bad3cca58b
+    - path: research/prime_field_humbert_g5_2lp_gttd_20261222/SEEDS.json
+      sha256: 77a4a84a23ac8b9e32dc71fdbaae7896d5649f7258d70cd80b9cf761f1d5d001
+paths:
+  root: research/prime_field_humbert_g5_2lp_gttd_20261222
+  out: research/prime_field_humbert_g5_2lp_gttd_20261222/results
+matrix:
+  axes:
+    base_prime_q: [127, 191, 283, 419, 619, 907, 1327]
+    solver: [humbert_0lp, humbert_1lp_2core, humbert_2lp_gttd, humbert_0lp_full, cyclefree_pollard_rho]
+    stream: [A, A_prime]
+  id_template: "q{{base_prime_q}}-{{solver}}-{{stream}}"
+steps:
+  - id: rust_tests_and_clippy
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/prime_field_humbert_g5_2lp_gttd_20261222/native/Cargo.toml]
+    timeout_s: 60
+  - id: lean_proofs
+    scope: once
+    runs_on: host
+    argv: [lake, --dir, research/prime_field_humbert_g5_2lp_gttd_20261222/lean, build]
+    timeout_s: 60
+  - id: measure_all
+    scope: once
+    runs_on: host
+    needs: [rust_tests_and_clippy, lean_proofs]
+    argv:
+      - research/prime_field_humbert_g5_2lp_gttd_20261222/native/target/release/humbert_g5_2lp_gttd
+      - --out
+      - research/prime_field_humbert_g5_2lp_gttd_20261222/results/measurements.json
+    timeout_s: 90
+    outputs:
+      - research/prime_field_humbert_g5_2lp_gttd_20261222/results/measurements.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.05
+metrics:
+  - id: exact-recovery-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of blind ECDLP solves verifying [x]G == Q on E(F_{q^4})[r] across all 70 invocations (required 1.0)."
+    primary: true
+  - id: pure-ic-max-ratio
+    kind: derived
+    unit: ratio
+    description: "Maximum un-folded 2(|B| + |L|) / sqrt(r) across all 14 cells (required < 0.45)."
+    primary: true
+  - id: mean-ops30
+    kind: counted
+    unit: fmul
+    description: "Stream A + Stream A' mean cold charged field/scalar operations (ops30) per blind solve."
+    primary: true
+  - id: mean-wall-ns
+    kind: timing
+    unit: ns
+    description: "Stream A + Stream A' mean cold wall-clock nanoseconds per blind solve."
+    primary: true
+  - id: balanced-2lp-cycles
+    kind: counted
+    unit: count
+    description: "Exact closed balanced 2LP signed gain-graph cycles per humbert_2lp_gttd solve."
+    primary: true
+  - id: ols-slope-log-r
+    kind: derived
+    unit: exponent
+    description: "OLS slope of log(mean ops30) vs log(r) across q (GTTD theoretical 0.40 vs Pollard rho 0.50)."
+    primary: true
+outcome:
+  decision_rules:
+    - id: FALSIFIER-GTTD-2LP-SUB-RHO-SUPPORTED
+      about: [Q1, Q2]
+      when: "exact_recovery_rate == 1.0, controls pass, pure_ic_max_ratio < 0.45, balanced_2lp_cycles > 0 in every cell, humbert_2lp_gttd beats humbert_0lp and humbert_1lp_2core at q in {419,619,907,1327}, humbert_2lp_gttd/rho ops30 decreases monotonically across q = 419..1327 to < 1.00 at q = 1327, and humbert_2lp_gttd OLS slope vs log(r) < 0.48"
+      verdict: "supported-on-fq4-nontransferable-to-fp (GTTD 2LP q^{1.6} exponent route is live at toy scale on quartic extension E(F_{q^4}), strictly non-transferable to prime-field E(F_p))"
+    - id: FALSIFIER-NOT-TRIGGERED
+      about: [Q1, Q2]
+      when: "exact_recovery_rate == 1.0 and controls pass, but FALSIFIER-GTTD-2LP-SUB-RHO-SUPPORTED criteria do not all hold"
+      verdict: "falsified (2LP gain graph fails to realize sub-rho scaling or crossover at tested toy primes)"
+  invalidation:
+    - "Any blind solve failing [x]G == Q verification on E(F_{q^4})[r]."
+    - "Any Panel 1 L-polynomial, wrong-twist, pushforward, planted, or A/A control failure."
+    - "Any non-zero sorry or non-standard axiom in lean/HumbertG5Gttd.lean."
+  censoring:
+    - "Full measurement binary runtime across Panel 1 + Panel 2 + Controls must finish in < 90 s."
+reporting:
+  results_file: research/prime_field_humbert_g5_2lp_gttd_20261222/REPORT.md
+  required_artifacts:
+    - research/prime_field_humbert_g5_2lp_gttd_20261222/results/measurements.json
+    - research/prime_field_humbert_g5_2lp_gttd_20261222/REPORT.md
+    - research/prime_field_humbert_g5_2lp_gttd_20261222/REPORT.svg
+    - research/prime_field_humbert_g5_2lp_gttd_20261222/REPORT.pdf
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+results:
+  status: completed
+  verdict: FALSIFIED-CONJUNCTIVE-MONOTONICITY-SUB-RHO-CROSSOVER-OBSERVED
+  falsifier_triggered: false
+  transfers_to_prime_field_fp: false
+  commit_1_freeze_sha: 47d94a4e825fba4e4056f7bb5bfb2bc07dced4de
+  commit_2_implement_sha: c21ec507329bfbbccbfbd0139d570153e68baefb
+  measurements_file: research/prime_field_humbert_g5_2lp_gttd_20261222/results/measurements.json
+  measurements_sha256: 799ae37a7a8929f62dcffb1b85d47306c74f32d7c40c3db2f1c765186d24594f
+  benchrec_record: benchmarks/records/20261223T0118Z-humbert-g5-2lp-gttd-20261222.json
+  otto_ledger: research/prime_field_humbert_g5_2lp_gttd_20261222/otto_lab/ledger.jsonl
+  otto_entries: 48
+  lean_theorems: 29
+  lean_sorry_count: 0
+  summary_metrics:
+    total_blind_solves: 70
+    verified_blind_solves: 70
+    exact_recovery_rate: 1.0
+    max_pure_ic_folded_ratio: 0.016120
+    max_pure_ic_unfolded_ratio: 0.032240
+    elapsed_s: 87.6639
+    peak_rss_kb: 6964
+    otto_ab_2lp_vs_1lp_ops30_reduction_pct: 49.42
+    ols_slope_log_r_all_7:
+      humbert_0lp: 0.040284
+      humbert_1lp_2core: 0.089523
+      humbert_2lp_gttd: 0.035877
+      humbert_0lp_full: -0.017794
+      cyclefree_pollard_rho: 0.449948
+    ols_slope_log_r_top_4:
+      humbert_0lp: 0.158237
+      humbert_1lp_2core: 0.134400
+      humbert_2lp_gttd: 0.080930
+      humbert_0lp_full: 0.059937
+      cyclefree_pollard_rho: 0.579464
+    q1327_mean_ops30:
+      humbert_0lp: 10595782415.0
+      humbert_1lp_2core: 535410291.5
+      humbert_2lp_gttd: 225267066.5
+      humbert_0lp_full: 143170999.0
+      cyclefree_pollard_rho: 249205615.0
+    q1327_ratio_2lp_over_rho: 0.903941
+    q1327_mean_balanced_2lp_cycles: 47.5
+    q1327_mean_closed_2lp_cycles: 147.0
+  note: >-
+    Executes open_next_step of LEAD-TRF-quartic-genus5-humbert-cover [pcc:unverified]: 70/70 (100%)
+    blind ECDLP solves verify [x]G == Q under strict Pure-IC (2|B U L|/sqrt(r) <= 0.0322 < 0.45),
+    with 3/3 exact degree-10 L_C(T) = L_E(T^4) L_D(T) matches and 5/5 pi_{0*}(T(P)) = [8]P checks
+    [pcc:unverified]. On GTTD |B| = round(0.80 * q^{0.8}), humbert_2lp_gttd closes 4.00..47.50 pure
+    balanced 2LP cycles/solve, cuts ops30 by 49.42% (Otto-corroborated) over 1LP 2-core, achieves
+    OLS slope 0.0359 (all-7) and 0.0809 (top-4) in log(r) (< 0.48), and drops IC/rho ops30 by
+    139.26x from 125.88x (q=127) to 0.9039x (< 1.00x, beating cyclefree_pollard_rho!) at q=1327
+    (r=775,217,362,141, 39.50b), while the strict conjunctive falsifier records FALSIFIED due to a
+    single cofactor-12 (#E/r=12 vs 4) plateau 4.761x -> 5.060x at q=619 -> 907 [pcc:unverified].
+    Strictly specific to F_{q^4}; zero transfer to prime-field E(F_p).

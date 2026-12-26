@@ -1,0 +1,103 @@
+{
+  "candidate_sha256": "d6dc36409c7ac5c249e0e2f3b03bb44fc87e3379ee761ce5207ef03cc9d009c9",
+  "rho_verified": 4,
+  "rows": [
+    {
+      "hits_verified": 0,
+      "m": 1,
+      "order_verified": true,
+      "r": 4073,
+      "sources_verified": 64,
+      "support_verified": 1
+    },
+    {
+      "hits_verified": 17,
+      "m": 2,
+      "order_verified": true,
+      "r": 4073,
+      "sources_verified": 64,
+      "support_verified": 844
+    },
+    {
+      "hits_verified": 62,
+      "m": 3,
+      "order_verified": true,
+      "r": 4073,
+      "sources_verified": 64,
+      "support_verified": 3909
+    },
+    {
+      "hits_verified": 0,
+      "m": 1,
+      "order_verified": true,
+      "r": 65831,
+      "sources_verified": 64,
+      "support_verified": 7
+    },
+    {
+      "hits_verified": 3,
+      "m": 2,
+      "order_verified": true,
+      "r": 65831,
+      "sources_verified": 64,
+      "support_verified": 2975
+    },
+    {
+      "hits_verified": 35,
+      "m": 3,
+      "order_verified": true,
+      "r": 65831,
+      "sources_verified": 64,
+      "support_verified": 35191
+    },
+    {
+      "hits_verified": 0,
+      "m": 1,
+      "order_verified": true,
+      "r": 131009,
+      "sources_verified": 64,
+      "support_verified": 28
+    },
+    {
+      "hits_verified": 7,
+      "m": 2,
+      "order_verified": true,
+      "r": 131009,
+      "sources_verified": 64,
+      "support_verified": 7944
+    },
+    {
+      "hits_verified": 38,
+      "m": 3,
+      "order_verified": true,
+      "r": 131009,
+      "sources_verified": 64,
+      "support_verified": 80865
+    },
+    {
+      "hits_verified": 0,
+      "m": 1,
+      "order_verified": true,
+      "r": 524497,
+      "sources_verified": 64,
+      "support_verified": 84
+    },
+    {
+      "hits_verified": 2,
+      "m": 2,
+      "order_verified": true,
+      "r": 524497,
+      "sources_verified": 64,
+      "support_verified": 17410
+    },
+    {
+      "hits_verified": 25,
+      "m": 3,
+      "order_verified": true,
+      "r": 524497,
+      "sources_verified": 64,
+      "support_verified": 191439
+    }
+  ],
+  "schema": "prime-m6-multiplier-audit/1"
+}

@@ -1,0 +1,8 @@
+[package]
+name = "prime_mw_cdh_ddh"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "prime_mw_cdh_ddh"
+path = "src/main.rs"

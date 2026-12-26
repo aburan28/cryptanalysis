@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="290" viewBox="0 0 760 290">
+  <rect width="760" height="290" fill="#f8fafc" rx="8"/>
+  <text x="380" y="28" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="bold" fill="#0f172a">Prime-Field ECDLP Campaign Exponent Hierarchy (PRIME-FIELD-SYNTHESIS-20261222)</text>
+  <text x="380" y="45" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#475569">Proved in Lean 4 v4.34.1 (CampaignSynthesis.lean, 0 sorry) and verified in Rust [pcc:unverified]</text>
+
+  <!-- Axis baseline -->
+  <line x1="210" y1="62" x2="210" y2="255" stroke="#94a3b8" stroke-width="1"/>
+  <line x1="210" y1="255" x2="710" y2="255" stroke="#94a3b8" stroke-width="1"/>
+  <!-- Scale: 0.0 -> 210, 1.6 -> 710 (312.5 px per unit) -->
+  <!-- Grid ticks -->
+  <g font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569" text-anchor="middle">
+    <line x1="366" y1="62" x2="366" y2="255" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <text x="366" y="270" fill="#0f766e" font-weight="bold">0.50 (rho)</text>
+    <text x="210" y="270">0.00</text>
+    <text x="398" y="270" fill="none">.</text>
+    <text x="523" y="270">1.00</text>
+    <text x="679" y="270">1.50</text>
+  </g>
+
+  <!-- Bars -->
+  <g font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1e293b">
+    <text x="200" y="80" text-anchor="end">Pollard rho barrier (1/2)</text>
+    <rect x="210" y="69" width="156" height="14" fill="#0f766e" rx="2"/>
+    <text x="372" y="80" font-size="9" fill="#0f766e" font-weight="bold">0.500</text>
+
+    <text x="200" y="103" text-anchor="end">m=5 left table build (3/5)</text>
+    <rect x="210" y="92" width="188" height="14" fill="#0284c7" rx="2"/>
+    <text x="404" y="103" font-size="9">0.600 (#3360)</text>
+
+    <text x="200" y="126" text-anchor="end">Ciani full_only OLS (~2/3)</text>
+    <rect x="210" y="115" width="207" height="14" fill="#2563eb" rx="2"/>
+    <text x="423" y="126" font-size="9">0.662 (#3359)</text>
+
+    <text x="200" y="149" text-anchor="end">naive_neg_k8 trap (3/4)</text>
+    <rect x="210" y="138" width="234" height="14" fill="#7c3aed" rx="2"/>
+    <text x="450" y="149" font-size="9">0.750 (#3171 fixed)</text>
+
+    <text x="200" y="172" text-anchor="end">Cyclic d=2 floor (g=2)</text>
+    <rect x="210" y="161" width="313" height="14" fill="#d97706" rx="2"/>
+    <text x="529" y="172" font-size="9">1.000 (#3347)</text>
+
+    <text x="200" y="195" text-anchor="end">Cyclic d=3 floor (g=3)</text>
+    <rect x="210" y="184" width="417" height="14" fill="#ea580c" rx="2"/>
+    <text x="633" y="195" font-size="9">1.333 (#3347)</text>
+
+    <text x="200" y="218" text-anchor="end">Cyclic d=4 floor (g=4)</text>
+    <rect x="210" y="207" width="469" height="14" fill="#dc2626" rx="2"/>
+    <text x="685" y="218" font-size="9">1.500</text>
+
+    <text x="200" y="241" text-anchor="end">Cyclic d=5 floor (g=5)</text>
+    <rect x="210" y="230" width="500" height="14" fill="#991b1b" rx="2"/>
+    <text x="716" y="241" font-size="9">1.600</text>
+  </g>
+</svg>

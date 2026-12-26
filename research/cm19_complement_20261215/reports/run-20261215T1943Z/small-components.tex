@@ -1,0 +1,14 @@
+\input{slice-common}
+\begin{document}
+\heading{SMALL COMPONENTS / AK--AO}{Two components become independent at length 32}
+On the rational group of order eleven and a complementary subgroup of order 23, a single chain can realize every pair of actions allowed by its determinant once the length reaches 32. At length 31, exactly one pair is missing.
+\plot{joint-slice}
+\small Left, the number of rationally equal word pairs also agreeing on exactly 23 or 529 inputs of the second component. The count scale is logarithmic above one. Right, distinct pairs of matrices at each fixed length. M denotes millions.\normalsize
+\subhead{Which differences survive?}
+The \evidence{ak/tests.stdout}{kernel calculation} and \evidence{al/tests.stdout}{point permutations} agree through length thirteen. At nine steps, eight rationally equal pairs agree on a line of 23 inputs. One such line is the diagonal. At ten steps, two pairs agree on all 529 inputs. The other prime factor, 710491, still distinguishes them.
+\subhead{Where independence starts}
+Blocks of five or eleven identical steps isolate the two actions, giving a \evidence{am/tests.stdout}{sufficient bound} of 327. The \evidence{an/tests.stdout}{exact enumeration} grew words at both ends and compared all entries. At length 31 only $(5I,15I)$ was missing. The two next letters take that pair to different positions. Each letter permutes the slice, so together they fill all 16,030,080 positions.
+\subhead{A separate check}
+A \evidence{ao/tests.stdout}{split enumeration} found no word for the missing pair at 31 and 68 for each continuation at 32. All determinant classes have occurred in full by length 86. The \record{suite/tests/cm19/eleven.rs}{isolated tests} used one worker, 120 seconds and 2 GiB each. This result concerns the two small components only.
+\finishreport
+\end{document}

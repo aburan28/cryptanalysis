@@ -1,0 +1,5 @@
+# Cold rho control amendment v3 before rerun
+
+The first amended cross-restart table implementation (`cold_control.py` SHA-256 `966a681a90880b1e13c5f8ca84a23ecde358dcaba4aefd3dbd0ccb3bd955ffb4`) also failed on `r=63647`, target 0: all eight starts ended in fruitless cycles under one shared jump map. Its stderr receipt SHA-256 is `f52e504314bc9b5f45385e91fff610da491e2b7ba8856cf28909285e022ee4a1`. This is a failed baseline control and is retained, not erased. [pcc:unverified]
+
+Before the next run, keep the same coordinate-only holdouts, 32 jumps per walk, eight starts and step cap. **Rekey the 32 jump coefficients for each restart** using the already frozen SHA domains at index `(target*8+restart)*32+j`, and charge all eight potential jump-table constructions. Retain canonical negation, Brent within-walk cycle detection, and the global cross-restart collision table. This adaptive rho tuning is a correctness control only; it cannot support a speedup or inferential comparison. If it still fails, report the failure/censoring and use a separately specified plain rho control rather than silently weakening the baseline. [pcc:unverified]

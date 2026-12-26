@@ -1,0 +1,6 @@
+{
+  "type": "question",
+  "title": "L4 driven-diffusion optimal stopping and C4 correlated-target relation-matrix linear algebra",
+  "decision_target": "Decide whether Bellman optimal rank-verification stopping saves >= 10% of nominal queries with sublinear B/p_hit scaling (L4), or whether arithmetic-progression target walks reduce Markowitz GE F_r multiplications or Sparse Wiedemann Krylov minimal-polynomial degree by > 20% (< 0.80x) relative to IID and Erdos-Renyi m-sparse null matrices (C4).",
+  "scope": "Prime-order ordinary elliptic curves over F_p (n = 17..23 bits), Semaev S_2/S_3 decomposition, Fokker-Planck rank growth, Bellman SDP verification cadence, Markowitz GE, Sparse Wiedemann, and core Lean 4 DiffusiveStopping."
+}

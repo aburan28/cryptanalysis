@@ -1,0 +1,5 @@
+name = "bin_koblitz_volcano_floor"
+defaultTargets = ["BinKoblitzVolcanoFloor"]
+
+[[lean_lib]]
+name = "BinKoblitzVolcanoFloor"

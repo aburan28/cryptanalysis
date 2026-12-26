@@ -1,0 +1,365 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="780" viewBox="0 0 1140 780">
+<style>
+  text { font-family: DejaVu Sans, Arial, Helvetica, sans-serif; fill: #18212b; }
+  .title { font-size: 15.2px; font-weight: 700; }
+  .subtitle { font-size: 9.6px; fill: #4a5568; }
+  .ptitle { font-size: 11.8px; font-weight: 700; fill: #0f172a; }
+  .axis { stroke: #334155; stroke-width: 1.1; }
+  .grid { stroke: #e2e8f0; stroke-width: 0.8; stroke-dasharray: 3,3; }
+  .tick { font-size: 9.2px; fill: #475569; }
+  .lbl { font-size: 9.6px; font-weight: 600; fill: #334155; }
+  .note { font-size: 8.8px; fill: #334155; }
+  .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+</style>
+<rect x="0" y="0" width="1140" height="780" fill="#f8fafc"/>
+<text x="24" y="27" class="title">Wave 97A: Cayley-Graph Cheeger Conductance, A* Search &amp; ALT Metric Distortion vs Prime-Order E(F_p)</text>
+<text x="24" y="44" class="subtitle">PRIME-CAYLEY-GRAPH-CHEEGER-MINCUT-ASTAR-METRIC-EC-WALL-20261225 | 16 tori, 16 Cayley 8..14b, 16 spectral 8..11b, 28 cold 12..18b (28k pairs), 143 Lean 4 thms | Wall 1.14s [pcc:unverified]</text>
+<rect x="20" y="56" width="540" height="346" class="card"/>
+<rect x="580" y="56" width="540" height="346" class="card"/>
+<rect x="20" y="418" width="540" height="346" class="card"/>
+<rect x="580" y="418" width="540" height="346" class="card"/>
+<text x="36" y="78" class="ptitle">A. Positive Controls: 2D Torus A* (262x) &amp; Cayley Bidir-BFS Paradox</text>
+<line x1="80" y1="352.0" x2="536" y2="352.0" class="grid"/>
+<text x="73" y="355.0" text-anchor="end" class="tick">2</text>
+<line x1="80" y1="315.7" x2="536" y2="315.7" class="grid"/>
+<text x="73" y="318.7" text-anchor="end" class="tick">4</text>
+<line x1="80" y1="279.4" x2="536" y2="279.4" class="grid"/>
+<text x="73" y="282.4" text-anchor="end" class="tick">6</text>
+<line x1="80" y1="243.1" x2="536" y2="243.1" class="grid"/>
+<text x="73" y="246.1" text-anchor="end" class="tick">8</text>
+<line x1="80" y1="206.9" x2="536" y2="206.9" class="grid"/>
+<text x="73" y="209.9" text-anchor="end" class="tick">10</text>
+<line x1="80" y1="170.6" x2="536" y2="170.6" class="grid"/>
+<text x="73" y="173.6" text-anchor="end" class="tick">12</text>
+<line x1="80" y1="134.3" x2="536" y2="134.3" class="grid"/>
+<text x="73" y="137.3" text-anchor="end" class="tick">14</text>
+<line x1="80" y1="98.0" x2="536" y2="98.0" class="grid"/>
+<text x="73" y="101.0" text-anchor="end" class="tick">16</text>
+<line x1="105.3" y1="98" x2="105.3" y2="352" class="grid"/>
+<text x="105.3" y="366" text-anchor="middle" class="tick">8</text>
+<line x1="206.7" y1="98" x2="206.7" y2="352" class="grid"/>
+<text x="206.7" y="366" text-anchor="middle" class="tick">10</text>
+<line x1="308.0" y1="98" x2="308.0" y2="352" class="grid"/>
+<text x="308.0" y="366" text-anchor="middle" class="tick">12</text>
+<line x1="409.3" y1="98" x2="409.3" y2="352" class="grid"/>
+<text x="409.3" y="366" text-anchor="middle" class="tick">14</text>
+<line x1="510.7" y1="98" x2="510.7" y2="352" class="grid"/>
+<text x="510.7" y="366" text-anchor="middle" class="tick">16</text>
+<line x1="80" y1="98" x2="80" y2="352" class="axis"/>
+<line x1="80" y1="352" x2="536" y2="352" class="axis"/>
+<polyline fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,3" points="105.3,267.0 138.0,242.5 164.6,233.6 197.2,228.6 223.9,211.5 253.2,198.8 277.6,193.1 308.0,188.6 340.6,179.9 367.3,168.8 389.8,158.5 409.3,158.1 442.0,144.6 468.6,125.0 491.1,116.9 510.7,113.6"/>
+<circle cx="105.3" cy="267.0" r="2.3" fill="#94a3b8"/>
+<circle cx="138.0" cy="242.5" r="2.3" fill="#94a3b8"/>
+<circle cx="164.6" cy="233.6" r="2.3" fill="#94a3b8"/>
+<circle cx="197.2" cy="228.6" r="2.3" fill="#94a3b8"/>
+<circle cx="223.9" cy="211.5" r="2.3" fill="#94a3b8"/>
+<circle cx="253.2" cy="198.8" r="2.3" fill="#94a3b8"/>
+<circle cx="277.6" cy="193.1" r="2.3" fill="#94a3b8"/>
+<circle cx="308.0" cy="188.6" r="2.3" fill="#94a3b8"/>
+<circle cx="340.6" cy="179.9" r="2.3" fill="#94a3b8"/>
+<circle cx="367.3" cy="168.8" r="2.3" fill="#94a3b8"/>
+<circle cx="389.8" cy="158.5" r="2.3" fill="#94a3b8"/>
+<circle cx="409.3" cy="158.1" r="2.3" fill="#94a3b8"/>
+<circle cx="442.0" cy="144.6" r="2.3" fill="#94a3b8"/>
+<circle cx="468.6" cy="125.0" r="2.3" fill="#94a3b8"/>
+<circle cx="491.1" cy="116.9" r="2.3" fill="#94a3b8"/>
+<circle cx="510.7" cy="113.6" r="2.3" fill="#94a3b8"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.0" points="79.2,268.9 95.2,271.3 128.0,249.5 146.4,251.2 164.7,253.1 171.3,245.9 231.0,222.4 239.3,213.9 280.7,197.1 288.1,194.8 289.5,194.0 338.3,168.3 345.0,179.8 379.1,157.8 381.9,150.6 390.7,156.1"/>
+<circle cx="79.2" cy="268.9" r="2.5" fill="#dc2626"/>
+<circle cx="95.2" cy="271.3" r="2.5" fill="#dc2626"/>
+<circle cx="128.0" cy="249.5" r="2.5" fill="#dc2626"/>
+<circle cx="146.4" cy="251.2" r="2.5" fill="#dc2626"/>
+<circle cx="164.7" cy="253.1" r="2.5" fill="#dc2626"/>
+<circle cx="171.3" cy="245.9" r="2.5" fill="#dc2626"/>
+<circle cx="231.0" cy="222.4" r="2.5" fill="#dc2626"/>
+<circle cx="239.3" cy="213.9" r="2.5" fill="#dc2626"/>
+<circle cx="280.7" cy="197.1" r="2.5" fill="#dc2626"/>
+<circle cx="288.1" cy="194.8" r="2.5" fill="#dc2626"/>
+<circle cx="289.5" cy="194.0" r="2.5" fill="#dc2626"/>
+<circle cx="338.3" cy="168.3" r="2.5" fill="#dc2626"/>
+<circle cx="345.0" cy="179.8" r="2.5" fill="#dc2626"/>
+<circle cx="379.1" cy="157.8" r="2.5" fill="#dc2626"/>
+<circle cx="381.9" cy="150.6" r="2.5" fill="#dc2626"/>
+<circle cx="390.7" cy="156.1" r="2.5" fill="#dc2626"/>
+<polyline fill="none" stroke="#ea580c" stroke-width="1.9" stroke-dasharray="4,2" points="79.2,295.4 95.2,300.1 128.0,270.7 146.4,281.0 164.7,285.1 171.3,276.8 231.0,264.6 239.3,256.5 280.7,245.4 288.1,241.5 289.5,243.6 338.3,221.2 345.0,227.5 379.1,220.6 381.9,196.1 390.7,210.6"/>
+<circle cx="79.2" cy="295.4" r="2.4" fill="#ea580c"/>
+<circle cx="95.2" cy="300.1" r="2.4" fill="#ea580c"/>
+<circle cx="128.0" cy="270.7" r="2.4" fill="#ea580c"/>
+<circle cx="146.4" cy="281.0" r="2.4" fill="#ea580c"/>
+<circle cx="164.7" cy="285.1" r="2.4" fill="#ea580c"/>
+<circle cx="171.3" cy="276.8" r="2.4" fill="#ea580c"/>
+<circle cx="231.0" cy="264.6" r="2.4" fill="#ea580c"/>
+<circle cx="239.3" cy="256.5" r="2.4" fill="#ea580c"/>
+<circle cx="280.7" cy="245.4" r="2.4" fill="#ea580c"/>
+<circle cx="288.1" cy="241.5" r="2.4" fill="#ea580c"/>
+<circle cx="289.5" cy="243.6" r="2.4" fill="#ea580c"/>
+<circle cx="338.3" cy="221.2" r="2.4" fill="#ea580c"/>
+<circle cx="345.0" cy="227.5" r="2.4" fill="#ea580c"/>
+<circle cx="379.1" cy="220.6" r="2.4" fill="#ea580c"/>
+<circle cx="381.9" cy="196.1" r="2.4" fill="#ea580c"/>
+<circle cx="390.7" cy="210.6" r="2.4" fill="#ea580c"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.1" points="79.2,312.3 95.2,304.0 128.0,306.8 146.4,305.4 164.7,289.7 171.3,289.1 231.0,284.7 239.3,286.6 280.7,271.5 288.1,272.5 289.5,268.1 338.3,258.7 345.0,260.4 379.1,253.4 381.9,253.2 390.7,252.3"/>
+<circle cx="79.2" cy="312.3" r="2.6" fill="#2563eb"/>
+<circle cx="95.2" cy="304.0" r="2.6" fill="#2563eb"/>
+<circle cx="128.0" cy="306.8" r="2.6" fill="#2563eb"/>
+<circle cx="146.4" cy="305.4" r="2.6" fill="#2563eb"/>
+<circle cx="164.7" cy="289.7" r="2.6" fill="#2563eb"/>
+<circle cx="171.3" cy="289.1" r="2.6" fill="#2563eb"/>
+<circle cx="231.0" cy="284.7" r="2.6" fill="#2563eb"/>
+<circle cx="239.3" cy="286.6" r="2.6" fill="#2563eb"/>
+<circle cx="280.7" cy="271.5" r="2.6" fill="#2563eb"/>
+<circle cx="288.1" cy="272.5" r="2.6" fill="#2563eb"/>
+<circle cx="289.5" cy="268.1" r="2.6" fill="#2563eb"/>
+<circle cx="338.3" cy="258.7" r="2.6" fill="#2563eb"/>
+<circle cx="345.0" cy="260.4" r="2.6" fill="#2563eb"/>
+<circle cx="379.1" cy="253.4" r="2.6" fill="#2563eb"/>
+<circle cx="381.9" cy="253.2" r="2.6" fill="#2563eb"/>
+<circle cx="390.7" cy="252.3" r="2.6" fill="#2563eb"/>
+<polyline fill="none" stroke="#059669" stroke-width="2.2" points="105.3,334.7 138.0,321.1 164.6,317.4 197.2,316.1 223.9,306.8 253.2,300.1 277.6,298.0 308.0,296.8 340.6,292.4 367.3,287.0 389.8,282.0 409.3,282.0 442.0,275.5 468.6,264.5 491.1,260.9 510.7,259.3"/>
+<circle cx="105.3" cy="334.7" r="2.6" fill="#059669"/>
+<circle cx="138.0" cy="321.1" r="2.6" fill="#059669"/>
+<circle cx="164.6" cy="317.4" r="2.6" fill="#059669"/>
+<circle cx="197.2" cy="316.1" r="2.6" fill="#059669"/>
+<circle cx="223.9" cy="306.8" r="2.6" fill="#059669"/>
+<circle cx="253.2" cy="300.1" r="2.6" fill="#059669"/>
+<circle cx="277.6" cy="298.0" r="2.6" fill="#059669"/>
+<circle cx="308.0" cy="296.8" r="2.6" fill="#059669"/>
+<circle cx="340.6" cy="292.4" r="2.6" fill="#059669"/>
+<circle cx="367.3" cy="287.0" r="2.6" fill="#059669"/>
+<circle cx="389.8" cy="282.0" r="2.6" fill="#059669"/>
+<circle cx="409.3" cy="282.0" r="2.6" fill="#059669"/>
+<circle cx="442.0" cy="275.5" r="2.6" fill="#059669"/>
+<circle cx="468.6" cy="264.5" r="2.6" fill="#059669"/>
+<circle cx="491.1" cy="260.9" r="2.6" fill="#059669"/>
+<circle cx="510.7" cy="259.3" r="2.6" fill="#059669"/>
+<rect x="88" y="104" width="268" height="86" fill="#ffffff" fill-opacity="0.93" stroke="#e2e8f0" rx="4"/>
+<line x1="94" y1="117" x2="112" y2="117" stroke="#dc2626" stroke-width="2.0"/>
+<text x="118" y="120" class="note">Cayley unidir BFS (slope 1.10, diam&lt;=6)</text>
+<line x1="94" y1="132" x2="112" y2="132" stroke="#94a3b8" stroke-width="2.0" stroke-dasharray="5,3"/>
+<text x="118" y="135" class="note">2D torus unidir BFS (slope 0.99)</text>
+<line x1="94" y1="147" x2="112" y2="147" stroke="#ea580c" stroke-width="2.0" stroke-dasharray="4,2"/>
+<text x="118" y="150" class="note">Cayley shared-ball bidir (slope 0.81)</text>
+<line x1="94" y1="162" x2="112" y2="162" stroke="#2563eb" stroke-width="2.0"/>
+<text x="118" y="165" class="note">Cayley split-basis MITM (slope 0.54, 64/64)</text>
+<line x1="94" y1="177" x2="112" y2="177" stroke="#059669" stroke-width="2.0"/>
+<text x="118" y="180" class="note">2D torus exact A* (slope 0.48, 262x)</text>
+<text x="308.0" y="390" text-anchor="middle" class="lbl">Graph size log2(N)</text>
+<text x="36" y="225.0" text-anchor="middle" class="lbl" transform="rotate(-90 36 225.0)">Visited nodes log2(V)</text>
+<text x="596" y="78" class="ptitle">B. Cheeger Conductance: 2D Torus 1/sqrt(N) Wall vs Cay(E(F_p), S)</text>
+<line x1="640" y1="335.1" x2="1096" y2="335.1" class="grid"/>
+<text x="633" y="338.1" text-anchor="end" class="tick">-8</text>
+<line x1="640" y1="301.2" x2="1096" y2="301.2" class="grid"/>
+<text x="633" y="304.2" text-anchor="end" class="tick">-7</text>
+<line x1="640" y1="267.3" x2="1096" y2="267.3" class="grid"/>
+<text x="633" y="270.3" text-anchor="end" class="tick">-6</text>
+<line x1="640" y1="233.5" x2="1096" y2="233.5" class="grid"/>
+<text x="633" y="236.5" text-anchor="end" class="tick">-5</text>
+<line x1="640" y1="199.6" x2="1096" y2="199.6" class="grid"/>
+<text x="633" y="202.6" text-anchor="end" class="tick">-4</text>
+<line x1="640" y1="165.7" x2="1096" y2="165.7" class="grid"/>
+<text x="633" y="168.7" text-anchor="end" class="tick">-3</text>
+<line x1="640" y1="131.9" x2="1096" y2="131.9" class="grid"/>
+<text x="633" y="134.9" text-anchor="end" class="tick">-2</text>
+<line x1="640" y1="98.0" x2="1096" y2="98.0" class="grid"/>
+<text x="633" y="101.0" text-anchor="end" class="tick">-1</text>
+<line x1="688.0" y1="98" x2="688.0" y2="352" class="grid"/>
+<text x="688.0" y="366" text-anchor="middle" class="tick">8</text>
+<line x1="784.0" y1="98" x2="784.0" y2="352" class="grid"/>
+<text x="784.0" y="366" text-anchor="middle" class="tick">10</text>
+<line x1="880.0" y1="98" x2="880.0" y2="352" class="grid"/>
+<text x="880.0" y="366" text-anchor="middle" class="tick">12</text>
+<line x1="976.0" y1="98" x2="976.0" y2="352" class="grid"/>
+<text x="976.0" y="366" text-anchor="middle" class="tick">14</text>
+<line x1="1072.0" y1="98" x2="1072.0" y2="352" class="grid"/>
+<text x="1072.0" y="366" text-anchor="middle" class="tick">16</text>
+<line x1="640" y1="98" x2="640" y2="352" class="axis"/>
+<line x1="640" y1="352" x2="1096" y2="352" class="axis"/>
+<polyline fill="none" stroke="#7c3aed" stroke-width="2.0" points="644.7,121.0 650.5,130.9 668.4,120.8 681.5,132.1 697.3,127.9 711.4,135.1 715.9,138.7 729.0,128.7 743.3,124.4 767.7,138.0 775.6,131.4 782.1,143.3 804.0,133.6 814.8,136.5 817.3,129.7 817.8,129.6"/>
+<circle cx="644.7" cy="121.0" r="2.6" fill="#7c3aed"/>
+<circle cx="650.5" cy="130.9" r="2.6" fill="#7c3aed"/>
+<circle cx="668.4" cy="120.8" r="2.6" fill="#7c3aed"/>
+<circle cx="681.5" cy="132.1" r="2.6" fill="#7c3aed"/>
+<circle cx="697.3" cy="127.9" r="2.6" fill="#7c3aed"/>
+<circle cx="711.4" cy="135.1" r="2.6" fill="#7c3aed"/>
+<circle cx="715.9" cy="138.7" r="2.6" fill="#7c3aed"/>
+<circle cx="729.0" cy="128.7" r="2.6" fill="#7c3aed"/>
+<circle cx="743.3" cy="124.4" r="2.6" fill="#7c3aed"/>
+<circle cx="767.7" cy="138.0" r="2.6" fill="#7c3aed"/>
+<circle cx="775.6" cy="131.4" r="2.6" fill="#7c3aed"/>
+<circle cx="782.1" cy="143.3" r="2.6" fill="#7c3aed"/>
+<circle cx="804.0" cy="133.6" r="2.6" fill="#7c3aed"/>
+<circle cx="814.8" cy="136.5" r="2.6" fill="#7c3aed"/>
+<circle cx="817.3" cy="129.7" r="2.6" fill="#7c3aed"/>
+<circle cx="817.8" cy="129.6" r="2.6" fill="#7c3aed"/>
+<polyline fill="none" stroke="#059669" stroke-width="2.2" points="644.7,131.9 650.5,131.9 668.4,131.9 681.5,131.4 697.3,137.6 711.4,135.1 715.9,137.5 729.0,137.3 743.3,142.8 767.7,141.2 775.6,139.6 782.1,142.5 804.0,144.5 814.8,145.4 817.3,144.8 817.8,145.8"/>
+<circle cx="644.7" cy="131.9" r="2.8" fill="#059669"/>
+<circle cx="650.5" cy="131.9" r="2.8" fill="#059669"/>
+<circle cx="668.4" cy="131.9" r="2.8" fill="#059669"/>
+<circle cx="681.5" cy="131.4" r="2.8" fill="#059669"/>
+<circle cx="697.3" cy="137.6" r="2.8" fill="#059669"/>
+<circle cx="711.4" cy="135.1" r="2.8" fill="#059669"/>
+<circle cx="715.9" cy="137.5" r="2.8" fill="#059669"/>
+<circle cx="729.0" cy="137.3" r="2.8" fill="#059669"/>
+<circle cx="743.3" cy="142.8" r="2.8" fill="#059669"/>
+<circle cx="767.7" cy="141.2" r="2.8" fill="#059669"/>
+<circle cx="775.6" cy="139.6" r="2.8" fill="#059669"/>
+<circle cx="782.1" cy="142.5" r="2.8" fill="#059669"/>
+<circle cx="804.0" cy="144.5" r="2.8" fill="#059669"/>
+<circle cx="814.8" cy="145.4" r="2.8" fill="#059669"/>
+<circle cx="817.3" cy="144.8" r="2.8" fill="#059669"/>
+<circle cx="817.8" cy="145.8" r="2.8" fill="#059669"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,2" points="644.7,141.2 650.5,140.6 668.4,140.0 681.5,139.7 697.3,146.6 711.4,144.1 715.9,145.5 729.0,145.5 743.3,152.1 767.7,150.0 775.6,150.3 782.1,150.5 804.0,153.7 814.8,155.1 817.3,154.9 817.8,155.3"/>
+<circle cx="644.7" cy="141.2" r="2.2" fill="#2563eb"/>
+<circle cx="650.5" cy="140.6" r="2.2" fill="#2563eb"/>
+<circle cx="668.4" cy="140.0" r="2.2" fill="#2563eb"/>
+<circle cx="681.5" cy="139.7" r="2.2" fill="#2563eb"/>
+<circle cx="697.3" cy="146.6" r="2.2" fill="#2563eb"/>
+<circle cx="711.4" cy="144.1" r="2.2" fill="#2563eb"/>
+<circle cx="715.9" cy="145.5" r="2.2" fill="#2563eb"/>
+<circle cx="729.0" cy="145.5" r="2.2" fill="#2563eb"/>
+<circle cx="743.3" cy="152.1" r="2.2" fill="#2563eb"/>
+<circle cx="767.7" cy="150.0" r="2.2" fill="#2563eb"/>
+<circle cx="775.6" cy="150.3" r="2.2" fill="#2563eb"/>
+<circle cx="782.1" cy="150.5" r="2.2" fill="#2563eb"/>
+<circle cx="804.0" cy="153.7" r="2.2" fill="#2563eb"/>
+<circle cx="814.8" cy="155.1" r="2.2" fill="#2563eb"/>
+<circle cx="817.3" cy="154.9" r="2.2" fill="#2563eb"/>
+<circle cx="817.8" cy="155.3" r="2.2" fill="#2563eb"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.3" points="688.0,199.6 718.9,210.5 744.2,219.4 775.1,230.3 800.3,239.2 828.1,249.0 851.2,257.2 880.0,267.3 910.9,278.2 936.2,287.1 957.5,294.7 976.0,301.2 1006.9,312.1 1032.2,321.0 1053.5,328.5 1072.0,335.1"/>
+<circle cx="688.0" cy="199.6" r="2.8" fill="#dc2626"/>
+<circle cx="718.9" cy="210.5" r="2.8" fill="#dc2626"/>
+<circle cx="744.2" cy="219.4" r="2.8" fill="#dc2626"/>
+<circle cx="775.1" cy="230.3" r="2.8" fill="#dc2626"/>
+<circle cx="800.3" cy="239.2" r="2.8" fill="#dc2626"/>
+<circle cx="828.1" cy="249.0" r="2.8" fill="#dc2626"/>
+<circle cx="851.2" cy="257.2" r="2.8" fill="#dc2626"/>
+<circle cx="880.0" cy="267.3" r="2.8" fill="#dc2626"/>
+<circle cx="910.9" cy="278.2" r="2.8" fill="#dc2626"/>
+<circle cx="936.2" cy="287.1" r="2.8" fill="#dc2626"/>
+<circle cx="957.5" cy="294.7" r="2.8" fill="#dc2626"/>
+<circle cx="976.0" cy="301.2" r="2.8" fill="#dc2626"/>
+<circle cx="1006.9" cy="312.1" r="2.8" fill="#dc2626"/>
+<circle cx="1032.2" cy="321.0" r="2.8" fill="#dc2626"/>
+<circle cx="1053.5" cy="328.5" r="2.8" fill="#dc2626"/>
+<circle cx="1072.0" cy="335.1" r="2.8" fill="#dc2626"/>
+<rect x="808" y="104" width="276" height="76" fill="#ffffff" fill-opacity="0.93" stroke="#e2e8f0" rx="4"/>
+<line x1="814" y1="117" x2="832" y2="117" stroke="#7c3aed" stroke-width="2.0"/>
+<text x="838" y="120" class="note">Cayley S_rand sweep (mean 0.255, min 0.198)</text>
+<line x1="814" y1="133" x2="832" y2="133" stroke="#059669" stroke-width="2.0"/>
+<text x="838" y="136" class="note">Cayley S_pow2 sweep (mean 0.218, h&gt;=4.0)</text>
+<line x1="814" y1="149" x2="832" y2="149" stroke="#2563eb" stroke-width="2.0" stroke-dasharray="4,2"/>
+<text x="838" y="152" class="note">Cayley S_pow2 Cheeger LB (min 0.155)</text>
+<line x1="814" y1="165" x2="832" y2="165" stroke="#dc2626" stroke-width="2.0"/>
+<text x="838" y="168" class="note">2D torus sweep Phi=1/m (OLS -0.500 -&gt; 0)</text>
+<text x="1088" y="342" text-anchor="end" class="note" style="fill:#b91c1c;font-weight:700">Torus m=256: Phi=0.0039 (56x below EC Cayley)</text>
+<text x="868.0" y="390" text-anchor="middle" class="lbl">Graph size log2(N)</text>
+<text x="596" y="225.0" text-anchor="middle" class="lbl" transform="rotate(-90 596 225.0)">Conductance log2(Phi)</text>
+<text x="36" y="440" class="ptitle">C. Metric Distortion Wall: 28,000 Cold E(F_p) Pairs vs Torus Control</text>
+<line x1="80" y1="706.0" x2="536" y2="706.0" class="grid"/>
+<text x="73" y="709.0" text-anchor="end" class="tick">0.00</text>
+<line x1="80" y1="645.0" x2="536" y2="645.0" class="grid"/>
+<text x="73" y="648.0" text-anchor="end" class="tick">0.25</text>
+<line x1="80" y1="584.0" x2="536" y2="584.0" class="grid"/>
+<text x="73" y="587.0" text-anchor="end" class="tick">0.50</text>
+<line x1="80" y1="523.0" x2="536" y2="523.0" class="grid"/>
+<text x="73" y="526.0" text-anchor="end" class="tick">0.75</text>
+<line x1="80" y1="462.0" x2="536" y2="462.0" class="grid"/>
+<text x="73" y="465.0" text-anchor="end" class="tick">1.00</text>
+<line x1="80" y1="584.0" x2="536" y2="584.0" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"/>
+<line x1="80" y1="462" x2="80" y2="706" class="axis"/>
+<line x1="80" y1="706" x2="536" y2="706" class="axis"/>
+<rect x="93.6" y="462.0" width="30" height="244.0" fill="#059669" fill-opacity="0.85" rx="2"/>
+<text x="108.6" y="458.0" text-anchor="middle" class="note">1.000</text>
+<rect x="127.6" y="462.0" width="30" height="244.0" fill="#1e293b" fill-opacity="0.78" rx="2"/>
+<text x="142.6" y="458.0" text-anchor="middle" class="note">1.0000</text>
+<text x="125.6" y="722" text-anchor="middle" class="tick">Torus d_1</text>
+<rect x="184.8" y="584.3" width="30" height="121.7" fill="#dc2626" fill-opacity="0.85" rx="2"/>
+<text x="199.8" y="580.3" text-anchor="middle" class="note">0.499</text>
+<rect x="218.8" y="704.0" width="30" height="2.0" fill="#1e293b" fill-opacity="0.78" rx="2"/>
+<text x="233.8" y="700.0" text-anchor="middle" class="note">0.0007</text>
+<text x="216.8" y="722" text-anchor="middle" class="tick">|xP-xQ|</text>
+<rect x="276.0" y="583.0" width="30" height="123.0" fill="#ea580c" fill-opacity="0.85" rx="2"/>
+<text x="291.0" y="579.0" text-anchor="middle" class="note">0.504</text>
+<rect x="310.0" y="704.0" width="30" height="2.0" fill="#1e293b" fill-opacity="0.78" rx="2"/>
+<text x="325.0" y="700.0" text-anchor="middle" class="note">0.0028</text>
+<text x="308.0" y="722" text-anchor="middle" class="tick">pop(x^x)</text>
+<rect x="367.2" y="584.8" width="30" height="121.2" fill="#d97706" fill-opacity="0.85" rx="2"/>
+<text x="382.2" y="580.8" text-anchor="middle" class="note">0.497</text>
+<rect x="401.2" y="704.0" width="30" height="2.0" fill="#1e293b" fill-opacity="0.78" rx="2"/>
+<text x="416.2" y="700.0" text-anchor="middle" class="note">0.0004</text>
+<text x="399.2" y="722" text-anchor="middle" class="tick">|yP-yQ|</text>
+<rect x="458.4" y="585.3" width="30" height="120.7" fill="#7c3aed" fill-opacity="0.85" rx="2"/>
+<text x="473.4" y="581.3" text-anchor="middle" class="note">0.495</text>
+<rect x="492.4" y="704.0" width="30" height="2.0" fill="#1e293b" fill-opacity="0.78" rx="2"/>
+<text x="507.4" y="700.0" text-anchor="middle" class="note">0.0011</text>
+<text x="490.4" y="722" text-anchor="middle" class="tick">ALT-16</text>
+<text x="530" y="478" text-anchor="end" class="note">Colored = ROC AUC (0.50 null) | Dark = |Pearson r|</text>
+<text x="530" y="493" text-anchor="end" class="note" style="fill:#b91c1c;font-weight:700">Cold max|r|=0.0028, max MI=0.00062b, dist=4898x</text>
+<text x="308.0" y="752" text-anchor="middle" class="lbl">Heuristic candidate (left: 2D torus positive control; right: 4 cold EC probes)</text>
+<text x="36" y="584.0" text-anchor="middle" class="lbl" transform="rotate(-90 36 584.0)">ROC AUC / |Pearson r|</text>
+<text x="596" y="440" class="ptitle">D. Live 12b..18b Cold EC Benchmarks: A*/ALT (0/28) vs W=16 Pollard Rho</text>
+<line x1="640" y1="703.4" x2="1096" y2="703.4" class="grid"/>
+<text x="633" y="706.4" text-anchor="end" class="tick">6</text>
+<line x1="640" y1="661.1" x2="1096" y2="661.1" class="grid"/>
+<text x="633" y="664.1" text-anchor="end" class="tick">8</text>
+<line x1="640" y1="618.8" x2="1096" y2="618.8" class="grid"/>
+<text x="633" y="621.8" text-anchor="end" class="tick">10</text>
+<line x1="640" y1="576.4" x2="1096" y2="576.4" class="grid"/>
+<text x="633" y="579.4" text-anchor="end" class="tick">12</text>
+<line x1="640" y1="534.1" x2="1096" y2="534.1" class="grid"/>
+<text x="633" y="537.1" text-anchor="end" class="tick">14</text>
+<line x1="640" y1="491.8" x2="1096" y2="491.8" class="grid"/>
+<text x="633" y="494.8" text-anchor="end" class="tick">16</text>
+<line x1="660.7" y1="460" x2="660.7" y2="714" class="grid"/>
+<text x="660.7" y="728" text-anchor="middle" class="tick">12b</text>
+<line x1="729.8" y1="460" x2="729.8" y2="714" class="grid"/>
+<text x="729.8" y="728" text-anchor="middle" class="tick">13b</text>
+<line x1="798.9" y1="460" x2="798.9" y2="714" class="grid"/>
+<text x="798.9" y="728" text-anchor="middle" class="tick">14b</text>
+<line x1="868.0" y1="460" x2="868.0" y2="714" class="grid"/>
+<text x="868.0" y="728" text-anchor="middle" class="tick">15b</text>
+<line x1="937.1" y1="460" x2="937.1" y2="714" class="grid"/>
+<text x="937.1" y="728" text-anchor="middle" class="tick">16b</text>
+<line x1="1006.2" y1="460" x2="1006.2" y2="714" class="grid"/>
+<text x="1006.2" y="728" text-anchor="middle" class="tick">17b</text>
+<line x1="1075.3" y1="460" x2="1075.3" y2="714" class="grid"/>
+<text x="1075.3" y="728" text-anchor="middle" class="tick">18b</text>
+<line x1="640" y1="460" x2="640" y2="714" class="axis"/>
+<line x1="640" y1="714" x2="1096" y2="714" class="axis"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.2" points="660.7,577.0 729.8,559.6 798.9,552.2 868.0,534.1 937.1,517.7 1006.2,506.6 1075.3,492.2"/>
+<circle cx="660.7" cy="577.0" r="3.0" fill="#dc2626"/>
+<circle cx="729.8" cy="559.6" r="3.0" fill="#dc2626"/>
+<circle cx="798.9" cy="552.2" r="3.0" fill="#dc2626"/>
+<circle cx="868.0" cy="534.1" r="3.0" fill="#dc2626"/>
+<circle cx="937.1" cy="517.7" r="3.0" fill="#dc2626"/>
+<circle cx="1006.2" cy="506.6" r="3.0" fill="#dc2626"/>
+<circle cx="1075.3" cy="492.2" r="3.0" fill="#dc2626"/>
+<polyline fill="none" stroke="#7c3aed" stroke-width="2.0" stroke-dasharray="5,3" points="660.7,591.0 729.8,563.4 798.9,552.2 868.0,538.2 937.1,519.1 1006.2,507.0 1075.3,493.8"/>
+<circle cx="660.7" cy="591.0" r="2.7" fill="#7c3aed"/>
+<circle cx="729.8" cy="563.4" r="2.7" fill="#7c3aed"/>
+<circle cx="798.9" cy="552.2" r="2.7" fill="#7c3aed"/>
+<circle cx="868.0" cy="538.2" r="2.7" fill="#7c3aed"/>
+<circle cx="937.1" cy="519.1" r="2.7" fill="#7c3aed"/>
+<circle cx="1006.2" cy="507.0" r="2.7" fill="#7c3aed"/>
+<circle cx="1075.3" cy="493.8" r="2.7" fill="#7c3aed"/>
+<polyline fill="none" stroke="#059669" stroke-width="2.4" points="660.7,696.8 729.8,679.6 798.9,673.6 868.0,662.1 937.1,643.5 1006.2,639.2 1075.3,625.9"/>
+<circle cx="660.7" cy="696.8" r="3.2" fill="#059669"/>
+<circle cx="729.8" cy="679.6" r="3.2" fill="#059669"/>
+<circle cx="798.9" cy="673.6" r="3.2" fill="#059669"/>
+<circle cx="868.0" cy="662.1" r="3.2" fill="#059669"/>
+<circle cx="937.1" cy="643.5" r="3.2" fill="#059669"/>
+<circle cx="1006.2" cy="639.2" r="3.2" fill="#059669"/>
+<circle cx="1075.3" cy="625.9" r="3.2" fill="#059669"/>
+<text x="1069.3" y="506.2" text-anchor="end" class="note" style="fill:#b91c1c;font-weight:700">0/28 sub-rho (79.8x rho at 18b, capped!)</text>
+<text x="1069.3" y="617.9" text-anchor="end" class="note" style="fill:#047857;font-weight:700">112/112 rho, 720 B RAM (slope 0.511)</text>
+<rect x="648" y="466" width="318" height="72" fill="#ffffff" fill-opacity="0.93" stroke="#e2e8f0" rx="4"/>
+<line x1="654" y1="479" x2="672" y2="479" stroke="#dc2626" stroke-width="2.0"/>
+<text x="678" y="482" class="note">Cold A* coord probe (capped 4*sqrt(N) pops, 0/28 solves)</text>
+<line x1="654" y1="495" x2="672" y2="495" stroke="#7c3aed" stroke-width="2.0" stroke-dasharray="5,3"/>
+<text x="678" y="498" class="note">Cold ALT-16 landmark probe (capped 4*sqrt(N) pops, 0/28)</text>
+<line x1="654" y1="511" x2="672" y2="511" stroke="#059669" stroke-width="2.0"/>
+<text x="678" y="514" class="note">W=16 negation Pollard rho (112/112, O(1) 720 B RAM)</text>
+<text x="678" y="530" class="note">secp256k1: diam&lt;=256, bidir&gt;=2^128 RAM vs rho O(1) RAM</text>
+<text x="868.0" y="752" text-anchor="middle" class="lbl">Cold prime-order curve bit-length n</text>
+<text x="596" y="587.0" text-anchor="middle" class="lbl" transform="rotate(-90 596 587.0)">Work cost log2(EC group ops)</text>
+</svg>

@@ -1,0 +1,10 @@
+{
+  "note": "replay check: the panel re-run from the frozen streams; verdicts and counted operations must be identical; wall times are blunted; a repeatability check, not an independent sample",
+  "primary_rows": 7056,
+  "replay_rows": 7056,
+  "compared_rows": 7056,
+  "rows_differing_in_verdict_or_counters": 0,
+  "cells": 84,
+  "rho_rows_differing": 0,
+  "identical": true
+}

@@ -1,0 +1,117 @@
+{
+  "branch": "codex/prime-m6-polynomial-graph-20261222",
+  "closed_utc": "2026-12-22T18:08:31+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_polynomial_graph_20261222/screen.py",
+        "dev"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T17:59:06+00:00",
+      "wall_s": 0.31
+    }
+  ],
+  "commit": "2727d6b2651c6fbf5d9ef0940f3356fcb5a97e46",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T17:58:48+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T1758Z-polynomial-graph-dev-20261222",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "degree2_primary_p20011_full_gate",
+      "note": "Derived scalar sum of counted Fp M/S/A/I primitives from exact useful S=285, setup and 16 source queries",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 142063.0
+    }
+  ],
+  "problem": "prime-field-ecdlp-polynomial-graph",
+  "raw": [
+    {
+      "bytes": 18795,
+      "path": "research/prime_m6_polynomial_graph_20261222/candidate-dev.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/2f/2f1ddaca4c3d38cdfbca82cff115d6f97643e21dde2c19729018a857f7e94850",
+      "sha256": "2f1ddaca4c3d38cdfbca82cff115d6f97643e21dde2c19729018a857f7e94850",
+      "uploaded": false
+    },
+    {
+      "bytes": 299,
+      "path": "research/prime_m6_polynomial_graph_20261222/candidate-dev-freeze.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/85/85f5be6faebe3e2f088ce87273051abeb2864cc01bbff5f418999cf9365f6813",
+      "sha256": "85f5be6faebe3e2f088ce87273051abeb2864cc01bbff5f418999cf9365f6813",
+      "uploaded": false
+    },
+    {
+      "bytes": 11385,
+      "path": "research/prime_m6_polynomial_graph_20261222/curve-selection.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/93/931fb7760ec0ffe91c8e253d7c0c2ff7b85ff53257b2ddea77e043afc461bb30",
+      "sha256": "931fb7760ec0ffe91c8e253d7c0c2ff7b85ff53257b2ddea77e043afc461bb30",
+      "uploaded": false
+    },
+    {
+      "bytes": 3451,
+      "path": "research/prime_m6_polynomial_graph_20261222/summary.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/b4/b4d6170e2baf15146c04264d4c78078964bece7715000795b4033484f9a419ed",
+      "sha256": "b4d6170e2baf15146c04264d4c78078964bece7715000795b4033484f9a419ed",
+      "uploaded": false
+    },
+    {
+      "bytes": 6664,
+      "path": "research/prime_m6_polynomial_graph_20261222/audit.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/f7/f70c7c7e70a517702513c84556f4a802db013f9a62f23564e78d2da9bb95a5e1",
+      "sha256": "f70c7c7e70a517702513c84556f4a802db013f9a62f23564e78d2da9bb95a5e1",
+      "uploaded": false
+    },
+    {
+      "bytes": 757,
+      "path": "research/prime_m6_polynomial_graph_20261222/rho.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/a7/a7786080add2b99d25cead8460d8b3121d4a7035b5318fb720913c7cba6856d8",
+      "sha256": "a7786080add2b99d25cead8460d8b3121d4a7035b5318fb720913c7cba6856d8",
+      "uploaded": false
+    },
+    {
+      "bytes": 751,
+      "path": "research/prime_m6_polynomial_graph_20261222/rho-classic.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/60/60d9e761b48521b830466d1e706350a6a771c6f397373908b85276a521827284",
+      "sha256": "60d9e761b48521b830466d1e706350a6a771c6f397373908b85276a521827284",
+      "uploaded": false
+    },
+    {
+      "bytes": 284,
+      "path": "research/prime_m6_polynomial_graph_20261222/exceptions.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/a4/a402350b662b0c49e95d8e6157f3566b238e721dbb690e255c488cf5f101a09e",
+      "sha256": "a402350b662b0c49e95d8e6157f3566b238e721dbb690e255c488cf5f101a09e",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_polynomial_graph_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_polynomial_graph_20261222/support.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "polynomial-graph-dev-20261222",
+  "status": "measured",
+  "summary": "Toy-only scoped negative: explicit graph dictionary has optimistic Omega(S+r/S) cold work",
+  "validation": null
+}

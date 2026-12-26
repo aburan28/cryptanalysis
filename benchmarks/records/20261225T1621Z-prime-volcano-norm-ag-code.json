@@ -1,0 +1,190 @@
+{
+  "branch": "research/prime-volcano-norm-ag-code-20261225",
+  "closed_utc": "2026-12-25T16:26:21+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_volcano_norm_ag_code_20261225/native/target/release/volcano_ag_study",
+        "--seeds",
+        "research/prime_field_volcano_norm_ag_code_20261225/SEEDS.json",
+        "--out",
+        "research/prime_field_volcano_norm_ag_code_20261225/data/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T16:21:46+00:00",
+      "wall_s": 7.216
+    }
+  ],
+  "commit": "71213b8ffb0da77bd475e915ca62fe3d1313ad8a",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T16:21:46+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1621Z-prime-volcano-norm-ag-code",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 35,
+      "name": "arm_a_svp2_slope",
+      "note": "2D O-ideal SVP Euclidean slope on small-|D| CM curves 14..22b",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.472408,
+        0.538999
+      ],
+      "unit": "ratio",
+      "value": 0.50306
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 35,
+      "name": "arm_a_babai2_slope",
+      "note": "2D Voronoi/Babai CVP residual norm slope on small-|D| CM curves",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.495772,
+        0.529552
+      ],
+      "unit": "ratio",
+      "value": 0.513139
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 55,
+      "name": "arm_a_generic_rho_slope",
+      "note": "Matched cycle-free Pollard rho ops30 slope across 55 curves",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.490486,
+        0.518855
+      ],
+      "unit": "ratio",
+      "value": 0.504354
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 5,
+      "name": "arm_a_d3_orbit_speedup",
+      "note": "O*-orbit rho speedup on D=-3 (|Aut|=6, bounded by sqrt(6)=2.449)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.202028
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 5,
+      "name": "arm_a_d4_orbit_speedup",
+      "note": "O*-orbit rho speedup on D=-4 (|Aut|=4, bounded by sqrt(4)=2.000)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.982793
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 600,
+      "name": "arm_b_planted_recovery_rate",
+      "note": "Exact F_p elliptic AG syndrome decoder positive control (600/600)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 1200,
+      "name": "arm_b_real_target_recovery_rate",
+      "note": "Real ECDLP target syndromes s(Q), s(-Q) decoded (0/1200)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 2000,
+      "name": "arm_b_sub_dist_survival_rate",
+      "note": "Sub-distance t=m-2 solution survival rate (0/2000, d_perp >= m)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 4,
+      "name": "arm_b_ag_m4_slope",
+      "note": "Direct AG m=4 (t=3) rank-check search lower-bound ops30 slope",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 4,
+      "name": "arm_b_ag_m3_slope",
+      "note": "AG m=3 BSGS + 3x3 RR rank verification ops30 slope (O(sqrt N) memory)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.305978,
+        0.553411
+      ],
+      "unit": "ratio",
+      "value": 0.477751
+    }
+  ],
+  "problem": "prime-field-volcano-norm-ag-code",
+  "raw": [
+    {
+      "bytes": 72688,
+      "path": "research/prime_field_volcano_norm_ag_code_20261225/data/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/24/24333818ac1415b2e05e09f90ed73454af466f0bfa91c49b5e5da2b52d3d3785",
+      "sha256": "24333818ac1415b2e05e09f90ed73454af466f0bfa91c49b5e5da2b52d3d3785",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_volcano_norm_ag_code_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_volcano_norm_ag_code_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-volcano-norm-ag-code",
+  "status": "measured",
+  "summary": "Wave 46B: both prime-field volcano O-ideal norm decomposition (55 curves, 30/30 exact norm N, 100% r=3,4 collapse, 10/10 Velu floors, slopes ~0.50) and elliptic AG Goppa code C_L(D,mO) decoding (100% planted recovery, 0% real targets, 0% sub-dist survival, 100% Abel-Jacobi at t=m-1, 0.05% chance hits at t=m) confirm exact obstructions with zero sub-rho route; 40 Lean 4 theorems (0 sorry).",
+  "validation": null
+}

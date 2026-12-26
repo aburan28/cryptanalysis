@@ -1,0 +1,6 @@
+name = "prime1lp2lpPercolation"
+version = "0.1.0"
+defaultTargets = ["Prime1lp2lpPercolation"]
+
+[[lean_lib]]
+name = "Prime1lp2lpPercolation"

@@ -1,0 +1,12 @@
+[package]
+name = "prime_swu_oblivious_dlog"
+version = "0.1.0"
+edition = "2021"
+description = "Wave 99C zero-dep RFC-9380 Simplified-SWU hash-to-curve oblivious sampling & prime-field E(F_p) dlog rigidity audit (EXP-PHRO-001)"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

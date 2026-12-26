@@ -1,0 +1,10 @@
+    Blocking waiting for file lock on build directory
+   Compiling cryptanalysis-suite v0.1.0 (/home/adamburan/work/wt-relation-local-decoder-20261223/suite)
+    Finished `release` profile [optimized] target(s) in 18m 12s
+     Running tests/icx.rs (target/release/build/cryptanalysis-suite/49367c261c0b7f33/out/icx-49367c261c0b7f33)
+
+running 1 test
+test relation_local_v2_certificates_replay_from_emitted_jsonl ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 23 filtered out; finished in 0.14s
+

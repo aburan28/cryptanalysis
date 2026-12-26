@@ -1,0 +1,101 @@
+{
+  "branch": "research/prime-g33-cp-evaluator-20261222",
+  "closed_utc": "2026-12-22T06:52:20+00:00",
+  "commands": [
+    {
+      "argv": [
+        "sha256sum",
+        "research/prime_field_g33_cp_eval_20261222/data/results.json",
+        "research/prime_field_g33_cp_eval_20261222/data/results_aa.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T06:52:20+00:00",
+      "wall_s": 0.002
+    }
+  ],
+  "commit": "13eda5596e8f1b7e15c462645959e9958496a366",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T06:52:12+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_g33_cp_eval_20261222"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T0652Z-g33-009-cp-evaluator",
+  "metrics": [
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": null,
+      "name": "s4_cp_vs_mitm_ratio_p65537_v24",
+      "note": "cp_rank6_s4 / direct_secant_mitm_join charged_eq_muls w10 at p=65537, |V|=24 [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 29.13
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": null,
+      "name": "s5_ord4_rank6_vs_gen_rank15_p65537",
+      "note": "S_5 order-4 (rank 6) / generic (rank 15) charged_eq_muls w10 at p=65537, |V|=12 [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.765
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "pollard_rho_mean_eq_muls_p65537",
+      "note": "Cycle-free Pollard rho mean charged_eq_muls w10 over 3 blind trials at p=65537 [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "fmul",
+      "value": 14674.0
+    }
+  ],
+  "problem": "prime_field_g33_cp_eval",
+  "raw": [
+    {
+      "bytes": 24155,
+      "path": "research/prime_field_g33_cp_eval_20261222/data/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/7e/7e95c3769747d0a5e8312946d6798626217beadfac7ed3268000a176436bceaa",
+      "sha256": "7e95c3769747d0a5e8312946d6798626217beadfac7ed3268000a176436bceaa",
+      "uploaded": false
+    },
+    {
+      "bytes": 24155,
+      "path": "research/prime_field_g33_cp_eval_20261222/data/results_aa.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/7e/7e95c3769747d0a5e8312946d6798626217beadfac7ed3268000a176436bceaa",
+      "sha256": "7e95c3769747d0a5e8312946d6798626217beadfac7ed3268000a176436bceaa",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_g33_cp_eval_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_g33_cp_eval_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "g33-009-cp-evaluator",
+  "status": "measured",
+  "summary": "G33-009-CP-EVALUATOR-20261222 measured: falsifier NOT triggered; exact ranks 4/4, parity 40/40, A/A byte-identical; direct MITM and Pollard rho dominate explicit CP evaluators [pcc:unverified].",
+  "validation": null
+}

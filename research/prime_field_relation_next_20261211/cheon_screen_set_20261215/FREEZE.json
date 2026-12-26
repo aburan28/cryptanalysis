@@ -1,0 +1,21 @@
+{
+  "schema": "cheon-screen-set.freeze/v1",
+  "study_id": "CHEON-SCREEN-SET-20261215",
+  "frozen_at": "2026-12-15",
+  "base_commit": "4581225ab38d6f75d4ba8692759ca66ef0086e3b",
+  "predecessor_studies": [
+    "CHEON-TAIL-SCREEN-20261214",
+    "CHEON-CERT-SCREEN-20261215"
+  ],
+  "before_outcomes": true,
+  "sha256": {
+    "PROTOCOL.md": "002110a674f8e11175b83997c1d35d822d4a21f88c5fb23b0f6fe22fd8b0a6b0",
+    "PREDICTIONS.json": "dcb3dfbdc16ae3ba9d52c57c6bcdcf366ed20bccae5ba7966176557c65b2b84c",
+    "seed_manifest.json": "90dcde665b355cdf0c7e8e61bbec62692d919649877aef0d0dbfced813b7cd21",
+    "input.json": "92ffdce51425d2531ceee035379ffb37a530927d12c503dc5f6622a4c7b1b088",
+    "research_notes/prime_field_relation_next_20261211/cheon_screen_set_20261215.md": "4ed3fc79da2ece329fd7576f414b671ee4af7a939b448bb18c4484d70c6eb564"
+  },
+  "amendments": [],
+  "outcome_rows_at_freeze": 0,
+  "amendment_rule": "Any protocol, corpus, parameter, prediction or cost-boundary change requires a dated pre-outcome amendment and new hashes; post-outcome changes cannot redefine the frozen gates."
+}

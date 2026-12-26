@@ -1,0 +1,26 @@
+{
+  "experiment_id": "RES-JAC-SCALE-N3-N5-20261222",
+  "prng": "SplitMix64",
+  "part_a_n3": {
+    "q5": {
+      "hyperelliptic": { "seed": 202612220501, "samples": 200000 },
+      "plane_quartic": { "seed": 202612220502, "samples": 200000 }
+    },
+    "q7": {
+      "hyperelliptic": { "seed": 202612220701, "samples": 200000 },
+      "plane_quartic": { "seed": 202612220702, "samples": 200000 }
+    },
+    "q11": {
+      "hyperelliptic": { "seed": 202612221101, "samples": 250000 },
+      "plane_quartic": { "seed": 202612221102, "samples": 150000 }
+    },
+    "q13": {
+      "hyperelliptic": { "seed": 202612221301, "samples": 250000 },
+      "plane_quartic": { "seed": 202612221302, "samples": 100000 }
+    }
+  },
+  "part_b_n5": {
+    "q2_artin_schreier": { "seed": 202612220205, "samples": 100000 },
+    "q3_hyperelliptic":  { "seed": 202612220305, "samples": 100000 }
+  }
+}

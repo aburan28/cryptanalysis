@@ -1,0 +1,16 @@
+{
+  "backing": [
+    "sha256:52ba21a26f17e9a7a1a4502512437ee5b9cce4e64be69ef442b4401208e83310",
+    "sha256:cc02a9b0cf54dc7c416be6df2601277776ca8cf810cf24a3229f244cd23059ad"
+  ],
+  "kind": "dead_end",
+  "scope": "Prime-field ECDLP m=3 Semaev Boolean Macaulay CDCL / SAT-PDP propagators",
+  "statement": "L6 equivariant G-orbit Boolean Macaulay propagation is a dead end for sub-enumerative prime-field m=3 Semaev decomposition: 0% of x_R-dependent Semaev clauses transfer across targets and non-constant x(P_i) over F_p obstructs Z/B Z index-shift orbits for fixed x_R, capping conflict reduction at the constant |S_3|=6 slot-permutation ceiling (e_norm ~ 1.00 >= 0.70 C5 kill gate)",
+  "tags": [
+    "l6-orbit-propagator",
+    "c5-kill-gate",
+    "shift-obstruction",
+    "dead-end"
+  ],
+  "type": "fact"
+}

@@ -1,0 +1,101 @@
+{
+  "branch": "research/prime-l13-powered-ml-null-20261220",
+  "closed_utc": "2026-12-21T05:53:37+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_l13_powered_ml_null_20261220/native/target/release/l13_powered_ml_null",
+        "--out",
+        "research/prime_field_l13_powered_ml_null_20261220/results-summary.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T05:49:14+00:00",
+      "wall_s": 157.342
+    }
+  ],
+  "commit": "53c5ceda7ac90be9e1055fef2192bca419bca1cd",
+  "commit_dirty": false,
+  "created_utc": "2026-12-21T05:49:14+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261221T0549Z-prime-l13-ml-null",
+  "metrics": [
+    {
+      "baseline": 0.5,
+      "better": "higher",
+      "n": 72,
+      "name": "max_real_s3_auc",
+      "note": "Max held-out ROC-AUC across 72 real 1_{S_3} cells (6 feature sets x 2 models x 3 curves + 3 grouped-CV folds); 0/72 falsifier, 0/72 Bonferroni-significant [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.49363,
+        0.508906
+      ],
+      "unit": "ratio",
+      "value": 0.508906
+    },
+    {
+      "baseline": 0.5,
+      "better": "higher",
+      "n": 48,
+      "name": "min_planted_control_auc",
+      "note": "Min held-out ROC-AUC across 48 planted positive control cells (x mod 2 and chi(x+1)); 48/48 >= 0.95 [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.99998,
+        1.0
+      ],
+      "unit": "ratio",
+      "value": 0.99998
+    },
+    {
+      "baseline": 0.5,
+      "better": "higher",
+      "n": 12,
+      "name": "max_shuffled_null_auc",
+      "note": "Max held-out ROC-AUC across 12 shuffled-label negative control cells [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.495664,
+        0.508169
+      ],
+      "unit": "ratio",
+      "value": 0.508169
+    }
+  ],
+  "problem": "prime-field-ecdlp-ml-null",
+  "raw": [
+    {
+      "bytes": 39732,
+      "path": "research/prime_field_l13_powered_ml_null_20261220/results-summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/7f/7f7ea1bb1f2e04594ec14dd7edb08dc608f78532c4230d3955e7e781e6b02b3a",
+      "sha256": "7f7ea1bb1f2e04594ec14dd7edb08dc608f78532c4230d3955e7e781e6b02b3a",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_l13_powered_ml_null_20261220/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_l13_powered_ml_null_20261220/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-l13-ml-null",
+  "status": "measured",
+  "summary": "L13 powered ML null on prime-field curve coordinates (p in {100003,131071,199999}, 431,458 affine points): 72/72 real 1_{S_3} cells <= 0.52 (range [0.4936, 0.5089], 0/72 falsifier, 0/72 Bonferroni-significant), 48/48 planted positive controls >= 0.999980, 12/12 shuffled null <= 0.5082, Otto harness refuted & audit PASS [pcc:unverified].",
+  "validation": null
+}

@@ -127,8 +127,20 @@ pub struct StructuredGauss {
     pub peak_nonzeros: u64,
 }
 
+/// Largest `cols` for which the flat column->rows bitset is built; the
+/// layout costs `cols * ceil(cols/64)` u64s (<= 8 MiB at this bound).
+const BITSET_MAX_COLS: usize = 8192;
+
 impl StructuredGauss {
     pub fn new(cols: usize, modulus: u64) -> Self {
+        // Increment 19: the column->rows bitset stride is a bound on the
+        // words per column (a stored row's index is always < rows.len()
+        // <= cols, since every stored row claims a distinct pivot column).
+        let stride = if cols <= BITSET_MAX_COLS {
+            cols.div_ceil(64)
+        } else {
+            0
+        };
         Self {
             modulus,
             cols,
@@ -151,10 +163,36 @@ impl StructuredGauss {
             *w = (*w as i32 + delta).max(0) as u32;
         }
     }
+
+    /// Set the bits of every column `row` holds, for stored row `i`.
+    fn bitset_set(&mut self, i: usize, row: &Sparse) {
+        let s = self.col_bits_stride;
+        if s == 0 {
+            return;
+        }
+        let w = i >> 6;
+        let b = 1u64 << (i & 63);
+        for &(c, _) in row {
+            self.col_rows[c * s + w] |= b;
+        }
+    }
+
+    /// Clear the bits of every column `row` holds, for stored row `i`.
+    fn bitset_clear(&mut self, i: usize, row: &Sparse) {
+        let s = self.col_bits_stride;
+        if s == 0 {
+            return;
+        }
+        let w = i >> 6;
+        let b = !(1u64 << (i & 63));
+        for &(c, _) in row {
+            self.col_rows[c * s + w] &= b;
+        }
+    }
 }
 
 impl RelationSolver for StructuredGauss {
-    fn add_row(&mut self, dense: Vec<u64>, mut rhs: u64) -> RowStatus {
+    fn add_row(&mut self, dense: Vec<u64>, rhs: u64) -> RowStatus {
         let m = self.modulus;
         debug_assert_eq!(dense.len(), self.cols);
         let mut row: Sparse = dense
@@ -223,27 +261,10 @@ impl RelationSolver for StructuredGauss {
         self.nonzeros += row.len() as u64;
         self.note_weight(&row, 1);
         self.peak_nonzeros = self.peak_nonzeros.max(self.nonzeros);
+        self.bitset_set(self.rows.len(), &row);
         self.rows.push(row);
         self.rhs.push(rhs);
         RowStatus::Independent
-    }
-
-    fn pinned(&self, col: usize) -> Option<u64> {
-        let i = self.row_of_pivot[col]?;
-        let row = &self.rows[i];
-        (row.len() == 1 && row[0].0 == col).then_some(self.rhs[i])
-    }
-
-    fn rank(&self) -> usize {
-        self.rows.len()
-    }
-
-    fn dependent(&self) -> u64 {
-        self.dependent
-    }
-
-    fn work(&self) -> (u64, &'static str) {
-        (self.row_ops, "row_ops")
     }
 }
 

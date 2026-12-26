@@ -1,0 +1,51 @@
+{
+  "cells": {
+    "cyclefree_pollard_rho|A": {
+      "c24_mean_ops30": 47751,
+      "sum_mean_ops30_20_24b": 95266,
+      "verified_solves_20_24b": 144
+    },
+    "cyclefree_pollard_rho|A_prime": {
+      "c24_mean_ops30": 50188,
+      "sum_mean_ops30_20_24b": 98356,
+      "verified_solves_20_24b": 144
+    },
+    "endpoint_bp_mitm_dlp|A": {
+      "c24_mean_ops30": 139444,
+      "sum_mean_ops30_20_24b": 252778,
+      "verified_solves_20_24b": 144
+    },
+    "endpoint_bp_mitm_dlp|A_prime": {
+      "c24_mean_ops30": 130328,
+      "sum_mean_ops30_20_24b": 239889,
+      "verified_solves_20_24b": 144
+    },
+    "kummer_dedup_16b|A": {
+      "max6_z_x1000": 2645,
+      "x_msb4_z_x1000": 490
+    },
+    "kummer_dedup_16b|A_prime": {
+      "max6_z_x1000": 2361,
+      "x_msb4_z_x1000": 380
+    },
+    "legacy_with_rep_16b|A": {
+      "random_bij_z_x1000": 14327,
+      "x_msb4_z_x1000": 12261
+    },
+    "legacy_with_rep_16b|A_prime": {
+      "random_bij_z_x1000": 15146,
+      "x_msb4_z_x1000": 15706
+    },
+    "planted_sidechannel_bp_dlp|A": {
+      "c24_mean_ops30": 2571,
+      "sum_mean_ops30_20_24b": 7068,
+      "verified_solves_20_24b": 144
+    },
+    "planted_sidechannel_bp_dlp|A_prime": {
+      "c24_mean_ops30": 2555,
+      "sum_mean_ops30_20_24b": 7075,
+      "verified_solves_20_24b": 144
+    }
+  },
+  "experiment_id": "LOSSY-DOUBLING-PROPAGATION-24B-20261223"
+}

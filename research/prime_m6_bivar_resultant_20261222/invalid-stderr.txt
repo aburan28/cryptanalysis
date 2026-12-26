@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/var/folders/cj/2r80qnks3h50r83ztw0tlcqw0000gn/T/m6-bivar-invalid-9u9k0wba/harness.py", line 576, in <module>
+    main()
+    ~~~~^^
+  File "/var/folders/cj/2r80qnks3h50r83ztw0tlcqw0000gn/T/m6-bivar-invalid-9u9k0wba/harness.py", line 566, in main
+    row=run_curve(spec)
+  File "/var/folders/cj/2r80qnks3h50r83ztw0tlcqw0000gn/T/m6-bivar-invalid-9u9k0wba/harness.py", line 547, in run_curve
+    row = sieve_trial(F,a,b,base,item,ids,g,basis)
+  File "/var/folders/cj/2r80qnks3h50r83ztw0tlcqw0000gn/T/m6-bivar-invalid-9u9k0wba/harness.py", line 481, in sieve_trial
+    coeff = interpolate_h(F, a, b, jkl, source['R'][0], basis)
+  File "/var/folders/cj/2r80qnks3h50r83ztw0tlcqw0000gn/T/m6-bivar-invalid-9u9k0wba/harness.py", line 456, in interpolate_h
+    assert v == resultant(F, s4(F, x, y, jkl[0], a, b), B)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

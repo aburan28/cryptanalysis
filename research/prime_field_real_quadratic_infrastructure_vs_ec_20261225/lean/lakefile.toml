@@ -1,0 +1,6 @@
+name = "realQuadraticInfrastructureVsEc"
+version = "0.1.0"
+defaultTargets = ["RealQuadraticInfrastructureVsEc"]
+
+[[lean_lib]]
+name = "RealQuadraticInfrastructureVsEc"

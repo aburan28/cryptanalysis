@@ -1,0 +1,25 @@
+{
+ "artifacts": [
+  {
+   "bytes": 3380,
+   "path": "experiments/ic-pair-index-gather-20261117/PROTOCOL.md",
+   "sha256": "b37ee9e5b6acec9211133dc3f97fdfd7b61255db45f0271bfc11e681327c8403"
+  },
+  {
+   "bytes": 13737,
+   "path": "experiments/ic-pair-index-gather-20261117/REPORT.md",
+   "sha256": "d9cad140f9c0a26302c32e17290f65ac2127c9c937585ccbcfdb2e5afd1d85d6"
+  }
+ ],
+ "attestation_id": "e576d2faa8956faf15ab5446f97e91c56ea89d5c60e417b618c26e41ef150eaa",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "ic-pair-index-gather-20261117",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/ic-pair-index-gather-20261117/spec.yaml",
+  "sha256": "a534ebee12ebc2b50e2693507f48b333912c0182ff74a7ef0e0bdd60403251b8"
+ },
+ "zk_proof": false
+}

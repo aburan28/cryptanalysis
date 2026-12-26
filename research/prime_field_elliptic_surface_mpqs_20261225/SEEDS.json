@@ -1,0 +1,70 @@
+{
+  "study_id": "PRIME-ELLIPTIC-SURFACE-MPQS-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T19:30:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612255301,
+  "streams": {
+    "panel1_prime_gen": 202612255311,
+    "panel1_kernel_null": 202612255312,
+    "panel1_fb_weights": 202612255313,
+    "panel1_fb_targets": 202612255314,
+    "panel1_fb_random_null": 202612255315,
+    "panel2_mpqs_semiprimes": 202612255321,
+    "panel2_mpqs_rand_int": 202612255322,
+    "panel2_curve_gen": 202612255331,
+    "panel2_poly_coeffs": 202612255332,
+    "panel2_random_targets": 202612255333,
+    "panel2_e2e_targets": 202612255341,
+    "panel2_rho_walks": 202612255342
+  },
+  "panel1_mestre_surface": {
+    "fixed_roots": [0, 1, 2, 3, 4, 6, 9],
+    "primary_section_indices": [0, 1, 2, 3],
+    "moving_section_indices": [0, 1, 2, 7],
+    "bit_schedule": [
+      12, 12, 12, 12, 12,
+      13, 13, 13, 13, 13,
+      14, 14, 14, 14, 14,
+      15, 15, 15, 15, 15,
+      16, 16, 16, 16,
+      17, 17, 17, 17,
+      18, 18, 18, 18
+    ],
+    "kernel_null_replicates": 64,
+    "factor_base_size": 48,
+    "fb_random_replicates": 8,
+    "fb_targets_per_curve": 16,
+    "low_height_t_bound": 256
+  },
+  "panel2_mpqs_control": {
+    "bit_lengths": [24, 28, 32, 36, 40],
+    "semiprimes_per_bit": 4,
+    "smooth_prime_bounds": [13, 19, 29, 41, 53],
+    "smooth_half_widths": [12, 16, 24, 32, 48],
+    "smooth_multipliers": 20,
+    "smooth_random_samples": 100000,
+    "factor_prime_bounds": [150, 260, 450, 750, 1200],
+    "factor_half_widths": [2048, 4096, 8192, 16384, 32768],
+    "periodicity_primes": [3, 5, 7, 11, 13],
+    "periodicity_window": 2048
+  },
+  "panel2_elliptic_sieve": {
+    "bit_schedule": [
+      12, 12, 12, 12, 12,
+      13, 13, 13, 13, 13,
+      14, 14, 14, 14, 14,
+      15, 15, 15, 15, 15,
+      16, 16, 16, 16,
+      17, 17, 17, 17,
+      18, 18, 18, 18
+    ],
+    "sieve_length": 2048,
+    "b2_sqrt_scale": 0.35,
+    "b3_cbrt_scale": 0.65,
+    "random_null_replicates": 4,
+    "periodicity_primes": [3, 5, 7, 11, 13],
+    "e2e_targets_per_curve": 4,
+    "rho_walk_width": 16
+  }
+}

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="460" viewBox="0 0 800 460">
+  <rect width="800" height="460" fill="#ffffff"/>
+  <text x="400" y="28" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="bold" fill="#0f172a">Kangaroo vs Cycle-Free Pollard Rho Interval Crossover (Pooled 22-24b)</text>
+  <text x="400" y="46" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#475569">Ordinary j != 0, 1728 prime-order curves | 7,200/7,200 verified [x]G == Q | Falsifier TRIGGERED [pcc:unverified]</text>
+
+  <!-- Left panel: Ratio vs rho across alpha -->
+  <rect x="65" y="70" width="420" height="295" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="275" y="64" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#123d68">Pooled 22-24b Ratio (kangaroo_tw / cyclefree_pollard_rho)</text>
+
+  <!-- Y gridlines (0.0 to 1.4) -->
+  <line x1="65" y1="365" x2="485" y2="365" stroke="#94a3b8" stroke-width="1"/>
+  <text x="58" y="369" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">0.0</text>
+  <line x1="65" y1="322.9" x2="485" y2="322.9" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="326.9" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">0.2</text>
+  <line x1="65" y1="280.7" x2="485" y2="280.7" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="284.7" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">0.4</text>
+  <line x1="65" y1="238.6" x2="485" y2="238.6" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="242.6" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">0.6</text>
+  <line x1="65" y1="196.4" x2="485" y2="196.4" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="200.4" text-anchor="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">0.8</text>
+  <line x1="65" y1="154.3" x2="485" y2="154.3" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <text x="58" y="158.3" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="bold" fill="#dc2626">1.0</text>
+  <line x1="65" y1="112.1" x2="485" y2="112.1" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="116.1" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">1.2</text>
+  <line x1="65" y1="70" x2="485" y2="70" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="74" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">1.4</text>
+
+  <!-- X axis labels: alpha = 0.50 -> 90, 0.70 -> 246, 0.85 -> 363, 0.95 -> 441, 1.00 -> 480 -->
+  <text x="90" y="382" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">0.50</text>
+  <text x="246" y="382" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">0.70</text>
+  <text x="363" y="382" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">0.85</text>
+  <text x="441" y="382" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">0.95</text>
+  <text x="480" y="382" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">1.00</text>
+  <text x="275" y="400" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#0f172a">Interval exponent alpha (W_int = floor(n^alpha))</text>
+
+  <!-- steps ratio polyline -->
+  <polyline fill="none" stroke="#1d4ed8" stroke-width="2.4"
+    points="90,359.7 246,338.6 363,275.9 441,175.1 480,89.8"/>
+  <circle cx="90" cy="359.7" r="3.5" fill="#1d4ed8"/>
+  <circle cx="246" cy="338.6" r="3.5" fill="#1d4ed8"/>
+  <circle cx="363" cy="275.9" r="3.5" fill="#1d4ed8"/>
+  <circle cx="441" cy="175.1" r="3.5" fill="#1d4ed8"/>
+  <circle cx="480" cy="89.8" r="3.5" fill="#1d4ed8"/>
+
+  <!-- ops30 ratio polyline -->
+  <polyline fill="none" stroke="#0f766e" stroke-width="2.4"
+    points="90,358.1 246,341.8 363,297.6 441,227.8 480,169.1"/>
+  <circle cx="90" cy="358.1" r="3.5" fill="#0f766e"/>
+  <circle cx="246" cy="341.8" r="3.5" fill="#0f766e"/>
+  <circle cx="363" cy="297.6" r="3.5" fill="#0f766e"/>
+  <circle cx="441" cy="227.8" r="3.5" fill="#0f766e"/>
+  <circle cx="480" cy="169.1" r="3.5" fill="#0f766e"/>
+
+  <!-- wall_ns ratio polyline -->
+  <polyline fill="none" stroke="#b45309" stroke-width="2.0" stroke-dasharray="3,2"
+    points="90,357.4 246,341.5 363,298.0 441,230.5 480,173.5"/>
+
+  <!-- Crossover marker alpha*_steps = 0.9640 -> x = 452 -->
+  <line x1="452" y1="70" x2="452" y2="365" stroke="#1d4ed8" stroke-width="1" stroke-dasharray="2,3"/>
+  <text x="447" y="84" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#1d4ed8">alpha*_steps = 0.9640</text>
+
+  <!-- Legend -->
+  <rect x="82" y="82" width="168" height="62" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+  <line x1="92" y1="98" x2="112" y2="98" stroke="#1d4ed8" stroke-width="2.4"/>
+  <text x="118" y="101" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#0f172a">steps / rho_steps</text>
+  <line x1="92" y1="115" x2="112" y2="115" stroke="#0f766e" stroke-width="2.4"/>
+  <text x="118" y="118" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#0f172a">ops30 / rho_ops30</text>
+  <line x1="92" y1="132" x2="112" y2="132" stroke="#b45309" stroke-width="2.0" stroke-dasharray="3,2"/>
+  <text x="118" y="135" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#0f172a">wall_ns / rho_wall_ns</text>
+
+  <!-- Right panel: Setup ops30 share at alpha = 1.00 (Stream A) -->
+  <rect x="525" y="70" width="245" height="295" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="647" y="64" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#123d68">Setup Share of ops30 (Stream A, alpha=1.00)</text>
+
+  <!-- Bars: 0% to 60% -> height 240px (y=340 down to y=100) -->
+  <line x1="545" y1="340" x2="755" y2="340" stroke="#94a3b8" stroke-width="1"/>
+  <text x="541" y="343" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">0%</text>
+  <line x1="545" y1="260" x2="755" y2="260" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="541" y="263" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">20%</text>
+  <line x1="545" y1="180" x2="755" y2="180" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="541" y="183" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">40%</text>
+  <line x1="545" y1="100" x2="755" y2="100" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="541" y="103" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">60%</text>
+
+  <!-- 20b: rho 54.7% (218.8px), kang 9.4% (37.6px) -->
+  <rect x="560" y="121.2" width="22" height="218.8" fill="#1e496f"/>
+  <text x="571" y="116" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#1e496f">54.7%</text>
+  <rect x="584" y="302.4" width="22" height="37.6" fill="#0f766e"/>
+  <text x="595" y="297" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#0f766e">9.4%</text>
+  <text x="583" y="356" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">20b</text>
+
+  <!-- 22b: rho 40.1% (160.4px), kang 5.7% (22.8px) -->
+  <rect x="628" y="179.6" width="22" height="160.4" fill="#1e496f"/>
+  <text x="639" y="174" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#1e496f">40.1%</text>
+  <rect x="652" y="317.2" width="22" height="22.8" fill="#0f766e"/>
+  <text x="663" y="312" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#0f766e">5.7%</text>
+  <text x="651" y="356" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">22b</text>
+
+  <!-- 24b: rho 25.9% (103.6px), kang 3.1% (12.4px) -->
+  <rect x="696" y="236.4" width="22" height="103.6" fill="#1e496f"/>
+  <text x="707" y="231" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#1e496f">25.9%</text>
+  <rect x="720" y="327.6" width="22" height="12.4" fill="#0f766e"/>
+  <text x="731" y="322" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#0f766e">3.1%</text>
+  <text x="719" y="356" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">24b</text>
+
+  <rect x="622" y="84" width="136" height="36" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+  <rect x="629" y="92" width="10" height="8" fill="#1e496f"/>
+  <text x="644" y="100" font-family="DejaVu Sans, sans-serif" font-size="8.8" fill="#0f172a">rho (64 scalar muls)</text>
+  <rect x="629" y="106" width="10" height="8" fill="#0f766e"/>
+  <text x="644" y="114" font-family="DejaVu Sans, sans-serif" font-size="8.8" fill="#0f172a">kangaroo (17 scalar muls)</text>
+
+  <text x="400" y="432" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#64748b">Lean 4 crossover bound: 0.3926 &lt; 31415/80000 &lt; pi/8 &lt; 31416/80000 &lt;= 0.3927 (10 theorems, 0 sorry, standard axioms)</text>
+</svg>

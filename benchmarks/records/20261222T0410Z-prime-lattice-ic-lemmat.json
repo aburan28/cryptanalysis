@@ -1,0 +1,164 @@
+{
+  "branch": "research/prime-lattice-ic-lemmat-20261221",
+  "closed_utc": "2026-12-22T04:13:42+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_lattice_ic_lemmat_20261221/native/target/release/lattice_ic_lemmat",
+        "--json",
+        "research/prime_field_lattice_ic_lemmat_20261221/results-summary.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T04:10:10+00:00",
+      "wall_s": 0.429
+    }
+  ],
+  "commit": "b4d838221c597e0ac03509f99e216c24312208fa",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T04:10:10+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T0410Z-prime-lattice-ic-lemmat",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "rank2_f25_false_solves",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 72,
+      "name": "lemma_t_floor_passed",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 72.0
+    },
+    {
+      "baseline": 1.0,
+      "better": "higher",
+      "n": 3,
+      "name": "f43_newton_shift_vs_s3_ratio",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.8033
+    },
+    {
+      "baseline": 1.0,
+      "better": "higher",
+      "n": 3,
+      "name": "f97_newton_shift_vs_s3_ratio",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0039
+    },
+    {
+      "baseline": 1.0,
+      "better": "higher",
+      "n": 3,
+      "name": "f101_newton_shift_vs_s3_ratio",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.1682
+    },
+    {
+      "baseline": 1.0,
+      "better": "higher",
+      "n": 3,
+      "name": "f97_gauss_lll_vs_s3_ratio",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.2
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 3,
+      "name": "p65537_gauss_lll_vs_rho_ratio",
+      "note": "",
+      "reference": 1.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 54.8554
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 3,
+      "name": "p65537_newton_shift_vs_rho_ratio",
+      "note": "",
+      "reference": 1.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 14.6465
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 3,
+      "name": "p65537_native_s3_vs_rho_ratio",
+      "note": "",
+      "reference": 1.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 11.3393
+    }
+  ],
+  "problem": "prime_lattice_ic_lemmat",
+  "raw": [
+    {
+      "bytes": 2968,
+      "path": "research/prime_field_lattice_ic_lemmat_20261221/results-summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/aa/aadc2d087650241032a77cf2ed7c4d7e83c78038c24525f8a03a82fb5cd6d322",
+      "sha256": "aadc2d087650241032a77cf2ed7c4d7e83c78038c24525f8a03a82fb5cd6d322",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_lattice_ic_lemmat_20261221/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_lattice_ic_lemmat_20261221/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-lattice-ic-lemmat",
+  "status": "measured",
+  "summary": "LATTICE-IC-LEMMA-T-20261221: Lean 4 LemmaTFloor verified (0 sorry, [propext, Quot.sound]); 72/72 Lemma T checks pass; 21/21 planted controls pass; F_25 Z/2xZ/12 rejected with 0 false solves. Pre-registered falsifier triggered on core density_ppm via newton_shift incremental pa+/-G amortization (F_43: 2732 vs 1515, F_97: 1039 vs 1035, F_101: 1410 vs 1207), while gauss_lll_sv is strictly dominated (-77.4% in Otto F_97) and 0/4 scaling rungs beat cyclefree_pollard_rho (at p=65537: 11.34x-54.86x slower).",
+  "validation": null
+}

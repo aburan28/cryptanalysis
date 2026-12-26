@@ -1,0 +1,25 @@
+{
+ "artifacts": [
+  {
+   "bytes": 7608,
+   "path": "experiments/ic-walk-batching-20261116/PROTOCOL.md",
+   "sha256": "dea8660b9d1bd85852bda110fb4119de0c0c378b2afa77bae0eb3c8c051c20d4"
+  },
+  {
+   "bytes": 7392,
+   "path": "experiments/ic-walk-batching-20261116/REPORT.md",
+   "sha256": "636f8344fbfdeaf227d1965f4e4d4528db57e7bb0446a3298a7623269c877ac8"
+  }
+ ],
+ "attestation_id": "326807508ae79462f38778e3594ce1a7ae3e4c97bcc9df84be8c0c37af589f3d",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "ic-walk-batching-20261116",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/ic-walk-batching-20261116/spec.yaml",
+  "sha256": "f9cb0198ed48ca39bc4e8214c17e43d745e1af837f9e19cd8ee9afba0fa61490"
+ },
+ "zk_proof": false
+}

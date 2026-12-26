@@ -1,10 +1,33 @@
 # Data files live in the artifact store
 
-Run outputs, relation tables, raw logs and compressed archives are kept in S3,
-not in Git. The tip tree of this repository was dominated by them (about 4.0 GB
+Run outputs, relation tables, raw logs and compressed archives are kept in
+object storage, not in Git. The tip tree of this repository was dominated by
+them (about 4.0 GB
 of 4.7 GB of tracked blobs), which made `actions/checkout` fail with "unable to
 write file". The store moves bytes and checks them; it makes no claim about what
 the bytes mean, and the evidence rules in `AGENTS.md` apply unchanged.
+
+The tool supports GCS through an authenticated `gcloud` CLI. Historical
+manifest entries have no `store` field and use the checked-in S3 remote. New
+GCS entries carry `"store": "gcs"` and use the configured `gcs_remote`;
+`pull` and `verify --remote` route each entry to its own store. To push new
+research evidence to GCS, set
+`ARTIFACTS_REMOTE=gs://setec-astronomy/cryptanalysis-artifacts/store` for that
+command. `ARTIFACTS_GCS_REMOTE` supplies the same store location when working
+on an older branch whose checked-in config predates this setting. Set
+`ARTIFACTS_GCLOUD` when the CLI is not at the default executable
+path. GCS uploads use a zero-generation precondition, store the SHA-256 in
+custom metadata, and check it on later reads. Downloads are hashed against
+the manifest before publication.
+
+GitHub Actions can read the GCS evidence prefix through the
+`github-cryptanalysis` workload identity pool and the
+`cryptanalysis-gcs-ci` service account. The `gcs-artifacts` PR label runs a
+read check using `google-github-actions/auth@v3` and
+`google-github-actions/setup-gcloud@v3`. The service account has a
+prefix-scoped `storage.objects.get` grant and no upload role. Workflows that
+consume GCS-tagged manifests must authenticate before `pull`; keep credentials
+out of Git.
 
 ## What lives where
 

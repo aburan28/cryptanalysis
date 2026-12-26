@@ -1,0 +1,204 @@
+schema: crypto.experiment/v1
+id: EXP-PSQL-001
+version: 1
+title: Prime-field E(F_p) Lasserre/SoS relaxations, Goemans-Williamson rounding, and QUBO/Ising landscape audit
+status: draft
+owner: antigravity-wave54b
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - lasserre-sos
+  - goemans-williamson
+  - qubo-ising
+  - simulated-annealing
+  - parallel-tempering
+  - lean4
+links:
+  protocol: research/prime_field_sos_qubo_landscape_20261225/PROTOCOL.md
+  results: research/prime_field_sos_qubo_landscape_20261225/REPORT.md
+question:
+  summary: >-
+    Test whether Lasserre/SoS degree-2 and degree-4 moment relaxations,
+    Goemans-Williamson spectral rounding, or QUBO/Ising energy-landscape solvers
+    (steepest descent, Simulated Annealing, Parallel Tempering) can exploit any
+    hidden coordinate-distance geometry on prime-order E(F_p) relative to anomalous
+    p-adic lift and planted convex controls and matched W=16 Pollard rho [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do coordinate-only energy potentials (l1_torus_x, hamming_x, l2_xy, residue_s3)
+        on 32 prime-order E(F_p) curves (b in {10, 12, 14, 16}) exhibit nonzero
+        1-bit-flip autocorrelation, sub-exponential local minima below 2^b/(b+1),
+        or non-vanishing steepest-descent basins [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Do Degree-2 and Degree-4 Lasserre/SoS PSD moment relaxations and
+        Goemans-Williamson spectral rounding achieve nonzero alignment or above-random
+        (1/2^b) recovery of k* on prime-order E(F_p) (b in {6, 8, 10, 12}) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Do live steepest descent, Simulated Annealing (SA), and 8-replica Parallel
+        Tempering (PT) achieve sub-linear (< 1.00) scaling on 12..18b prime-order
+        E(F_p) or compete with matched W=16 cycle-free Pollard rho (~0.50) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can hypercube local-minima explosion ((b+1)*E[M_loc] = 2^b), anomalous
+        Hamming unimodality (M_loc = 1), uniform Lasserre moment-matrix PSD
+        admissibility (M_2 = I), GW sign-flip invariance, and Omega(2^b) vs O(2^(b/2))
+        separation be proved in zero-dep Lean 4 v4.34.1 (>= 35 theorems, 0 sorry) [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        All 4 coordinate potentials on 32 prime-order E(F_p) curves satisfy
+        |rho_1| < 0.05 and mean Walsh degree within 0.35 of b/2 [pcc:unverified].
+      confidence: 0.96
+    - id: P2
+      about: [Q1]
+      text: >-
+        Strict local-minima ratio M_loc / (2^b/(b+1)) stays in [0.90, 1.10] on
+        continuous coordinate potentials while |Basin(k*)|/2^b vanishes as O(b/2^b) [pcc:unverified].
+      confidence: 0.96
+    - id: P3
+      about: [Q1]
+      text: >-
+        Anomalous p-adic lift (anomalous_psi_hamming) and convex_qubo_ctrl achieve
+        exact M_loc = 1, mean rho_1 > 0.80, and 100.0% steepest-descent recovery
+        in <= b steps [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q2]
+      text: >-
+        Planted Ising, planted Max-Cut, and anomalous controls achieve > 95%
+        Goemans-Williamson recovery, whereas prime-order E(F_p) Degree-2 and
+        Degree-4 Lasserre relaxations match random 1/2^b guessing (|Z| < 2.5) [pcc:unverified].
+      confidence: 0.95
+    - id: P5
+      about: [Q3]
+      text: >-
+        Live SD, SA, and 8-replica PT scale with OLS log-log exponent in [0.85, 1.15]
+        (~Theta(N)) on 12..18b E(F_p), while matched W=16 Pollard rho verifies 48/48
+        solves with exponent in [0.42, 0.58] (~Theta(sqrt(N))) [pcc:unverified].
+      confidence: 0.96
+    - id: P6
+      about: [Q4]
+      text: >-
+        Core Lean 4 v4.34.1 formalization builds cleanly with >= 35 theorems,
+        0 sorry, and standard core axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-sos-qubo-landscape-20261225
+paths:
+  root: research/prime_field_sos_qubo_landscape_20261225
+  out: research/prime_field_sos_qubo_landscape_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_sos_qubo_landscape_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_sos_qubo_landscape_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_sos_qubo_landscape_20261225/native/target/release/prime_sos_qubo
+      - --seeds
+      - research/prime_field_sos_qubo_landscape_20261225/SEEDS.json
+      - --out
+      - research/prime_field_sos_qubo_landscape_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_sos_qubo_landscape_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        Positive controls satisfy M_loc = 1 and 100% <= b step recovery while
+        prime-order E(F_p) potentials have |rho_1| < 0.05 and M_loc/(2^b/(b+1)) in [0.90, 1.10] [pcc:unverified].
+      verdict: >-
+        Negative landscape result: prime-order E(F_p) coordinate energies form
+        uncorrelated white-noise landscapes with exponentially many local minima [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Planted Ising, Max-Cut, and anomalous controls reach > 95% GW recovery while
+        prime-order E(F_p) Degree-2 and Degree-4 Lasserre relaxations satisfy |Z| < 2.5 [pcc:unverified].
+      verdict: >-
+        Negative SoS/SDP result: low-degree Lasserre moment relaxations and
+        Goemans-Williamson rounding extract zero spectral alignment with k* [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        SD, SA, and 8-replica PT scale in [0.85, 1.15] on 12..18b E(F_p) while
+        matched W=16 Pollard rho verifies 48/48 solves in [0.42, 0.58] [pcc:unverified].
+      verdict: >-
+        Negative metaheuristic result: SA and Parallel Tempering degrade to Theta(N)
+        blind search, O(sqrt(N)) slower than Pollard rho [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly with >= 35 theorems, 0 sorry, standard axioms only [pcc:unverified].
+      verdict: >-
+        Formal landscape and Lasserre obstruction theorems certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - S_3(x(P_1), x(P_2), x(P_1 + P_2)) mod p != 0 on any test curve.
+    - Anomalous p-adic lift fails psi([k]P) = k mod p or M_loc != 1 on anomalous_psi_hamming.
+    - Planted Ising or planted Max-Cut GW recovery falls below 95%.
+    - Symmetric eigensolver residual > 1e-8 or PSD feasibility violation > 1e-8.
+    - Any solver claims a solution with [k_rec]P != +/-Q.
+  censoring:
+    - Any Panel 3 solver instance hitting the 6*N evaluation cap is recorded censored and never silently dropped.
+reporting:
+  results_file: research/prime_field_sos_qubo_landscape_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_sos_qubo_landscape_20261225/REPORT.md
+    - research/prime_field_sos_qubo_landscape_20261225/REPORT.svg
+    - research/prime_field_sos_qubo_landscape_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-sos-qubo-landscape
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: ask
+    open_pr: ask

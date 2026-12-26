@@ -1,0 +1,6 @@
+{"version": "1.2.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "odd_ghs_floor",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

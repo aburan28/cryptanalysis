@@ -1,0 +1,118 @@
+{
+  "branch": "research/bin-first-fall-degree-audit-20261225",
+  "closed_utc": "2026-12-25T16:53:14+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/bin_first_fall_degree_audit_20261225/native/target/release/bin_ffd_audit",
+        "--seeds",
+        "research/bin_first_fall_degree_audit_20261225/SEEDS.json",
+        "--out",
+        "research/bin_first_fall_degree_audit_20261225/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T16:48:59+00:00",
+      "wall_s": 7.037
+    }
+  ],
+  "commit": "90b3e86403be536a5fea8fe699b93633ee8a92db",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T16:48:59+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1648Z-bin-first-fall-degree-audit-20261225",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "counterexample_n4_deg2_new_classes",
+      "note": "New closed Boolean-quotient low-degree classes at degree 2 on n=n'=4, x_R=1 (closed ranks 1/11/79, new 0/0/12; d_fake=2<d_true=3<d_F4=4<d_reg=5) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 400,
+      "name": "nagao_lemma4_inside_violation_rate",
+      "note": "Fraction of 400 seeded N=3 quadratic multilinear pairs violating d_F(F U S_fe) <= d'_F (266/400; 0 U-4 false positives on 84/84 discharged) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.665
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 128,
+      "name": "gap_ladder_df4_gt_dtrue_rate",
+      "note": "Fraction of 128 synthetic ordinary binary Semaev systems (n=4..11, m=2,3) where msolve 0.11.0 d_F4 > d_true_ff (101/128; 100% on m=2 n>=7) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.789062
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 128,
+      "name": "gap_ladder_max_d_f4",
+      "note": "Maximum msolve 0.11.0 F4 step degree observed across n=4..11, m=2,3 (9/10 m=3, n=11 quadratic S_4 systems reach d_F4=5 > 4, refuting Semaev Assumption 1) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 5.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "lean4_proved_theorems",
+      "note": "Zero-sorry standard-axiom theorems proved in lean/FirstFallDegreeAudit.lean on Lean 4 v4.34.1 [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 43.0
+    }
+  ],
+  "problem": "ecdlp:bin_first_fall_degree_audit",
+  "raw": [
+    {
+      "bytes": 44566,
+      "path": "research/bin_first_fall_degree_audit_20261225/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/03/034aa5d7209d4fa3ad801b192e1508af6f3a11e9a5077cb0bdcc18c731f25800",
+      "sha256": "034aa5d7209d4fa3ad801b192e1508af6f3a11e9a5077cb0bdcc18c731f25800",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/bin_first_fall_degree_audit_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/bin_first_fall_degree_audit_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "bin-first-fall-degree-audit-20261225",
+  "status": "measured",
+  "summary": "LEAD-RESOLVED-OBSTRUCTED: n=n'=4 counterexample certified (0 deg-2 new classes, d_fake=2<d_true=3<d_F4=4<d_reg=5), Nagao Lemma 4 & Prop 5 refuted (U-4 0 false pos, recomb 2->3, coset shifts), 101/128 gap ladder d_F4>d_true_ff with 9/10 m=3 n=11 hitting d_F4=5>4, omega=9/4 keeps n=131 +8.16b above rho (0 F_p transfer), 43 Lean 4 theorems (0 sorry), Otto audit --reverify exit 0 [pcc:unverified].",
+  "validation": null
+}

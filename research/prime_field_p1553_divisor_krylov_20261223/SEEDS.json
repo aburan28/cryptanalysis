@@ -1,0 +1,51 @@
+{
+  "experiment_id": "P1553-DIVISOR-KRYLOV-20261223",
+  "policy": "isogeny-labs/experiment-seeds/v1",
+  "atlas_leads": [
+    "LEAD-EXO-ideas-corpus-algebraic-transforms"
+  ],
+  "corpus_hypotheses": [
+    "ECDLP-IDEA-012",
+    "P1553-R2-QUERY2P1",
+    "ECDLP-IDEA-056"
+  ],
+  "master_seed_hex": "0x1553005620261223",
+  "prng": "SplitMix64 (exact 64-bit wrapping Weyl+avalanche stream, deterministic domain-keyed)",
+  "part1_biconditionality_primes": [257, 521, 1031, 2053, 4099, 8209],
+  "part1_curves_per_prime_per_stream": 4,
+  "part1_total_curves": 48,
+  "part1_tuples_per_curve": 2500,
+  "part1_tt_deck_sizes_B": [6, 8, 10, 12, 14],
+  "part1_tt_field_primes": [257, 1031],
+  "part1_ap_blind_targets_per_cell": 2000,
+  "part1_bisection_deck_sizes_B": [8, 16, 32, 64],
+  "part1_bisection_queries_per_cell": 32,
+  "part1_ntt_positive_control_modulus": 7681,
+  "part1_ntt_positive_control_primitive_root": 17,
+  "part1_ntt_transform_len": 512,
+  "part2_krylov_primes": [65521, 131071, 262139],
+  "part2_curves_per_prime_per_stream": 4,
+  "part2_total_curves": 24,
+  "part2_deck_sizes_L": [8, 12, 16, 24, 32, 48],
+  "part2_block_sizes": [1, 2, 4],
+  "part2_phase1_exhaustive_sizes_L": [8, 12],
+  "part3_targets_per_rung_per_stream": 16,
+  "part3_total_targets_per_rung": 32,
+  "part3_e2e_prime_curves_16_to_22b": [
+    {"bits": 16, "id": "p65521",   "p":   65521, "a": 1, "b":  35, "r":   65761, "gx": 2, "gy":   36051, "dp_bits": 4},
+    {"bits": 18, "id": "p262147",  "p":  262147, "a": 1, "b":   6, "r":  262111, "gx": 2, "gy":       4, "dp_bits": 5},
+    {"bits": 20, "id": "p1048583", "p": 1048583, "a": 1, "b": 104, "r": 1048601, "gx": 4, "gy":   49280, "dp_bits": 6},
+    {"bits": 22, "id": "p4194319", "p": 4194319, "a": 1, "b":  57, "r": 4194389, "gx": 2, "gy": 1628463, "dp_bits": 7}
+  ],
+  "domains": {
+    "stream_a_part1_bicond": "0x1111155320261223",
+    "stream_a_prime_part1_bicond": "0x2222155320261223",
+    "stream_a_part1_tt_and_bisect": "0x3333155320261223",
+    "stream_a_prime_part1_tt_and_bisect": "0x4444155320261223",
+    "stream_a_part2_krylov": "0x5555005620261223",
+    "stream_a_prime_part2_krylov": "0x6666005620261223",
+    "stream_a_part3_e2e_ecdlp": "0x7777E2EE20261223",
+    "stream_a_prime_part3_e2e_ecdlp": "0x8888E2EE20261223"
+  },
+  "falsifier": "Both ECDLP-IDEA-012 / P1553 (m=5 L(3O) determinant Fermat zero-mask & Query2P1 subdeck bisection) and ECDLP-IDEA-056 (Shared-Module A_L Block-Krylov two-transition intersection) are refuted as sub-rho prime-field ECDLP mechanisms if D_R^{[d]} middle-cut TT rank hits B^2 saturation at d <= 4 << p - 1 across B in {6,8,10,12,14} with elliptic Query2P1 query exponent kappa_hat >= 2.50 > 0.25, elliptic two-transition Krylov minimal-polynomial dimension scales with alpha_hat >= 1.95 > 1.25 (while planted shared-module control achieves alpha_plant in [0.95, 1.05]), and cyclefree_pollard_rho (W=16) beats p1553_det_bisect_ic, krylov_two_trans_ic, and m5_asym_3_2_mitm in median cold ops30 and wall ms at 20b and 22b with 100% (512/512) [k]G == Q verification."
+}

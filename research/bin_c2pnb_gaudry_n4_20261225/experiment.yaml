@@ -1,0 +1,205 @@
+# Experiment Spec: BIN-C2PNB-GAUDRY-N4-20261225
+# Resolving LEAD-ICB-composite-degree-c2pnb (H-BINSTD-307b43, H-BINSTD-e241a8, EV-BINSTD-f541ea, EV-BINSTD-91ea96)
+schema: crypto.experiment/v1
+id: EXP-BIN-C2PNB-GAUDRY-N4-001
+version: 1
+title: "Composite-Degree ANSI X9.62 c2pnb176..368 Gaudry-Diem n=4 pi_16 Orbit-Base C1 Toy Ladder, Frobenius-Square Reduction, and c2tnb Primitive-Prime Null"
+status: draft
+owner: antigravity
+created: "2026-12-25"
+tags:
+  - ecdlp
+  - binary-curves
+  - ansi-x962-c2pnb
+  - gaudry-diem-n4
+  - weil-descent
+  - frobenius-orbit
+  - three-metric-cost-model
+  - lead-atlas-closure
+links:
+  protocol: research/bin_c2pnb_gaudry_n4_20261225/PROTOCOL.md
+  results: research/bin_c2pnb_gaudry_n4_20261225/REPORT.md
+  predecessors:
+    - LEAD-ICB-composite-degree-c2pnb
+    - H-BINSTD-307b43
+    - H-BINSTD-e241a8
+    - EV-BINSTD-f541ea
+    - EV-BINSTD-91ea96
+question:
+  summary: >-
+    Resolving LEAD-ICB-composite-degree-c2pnb (H-BINSTD-307b43, H-BINSTD-e241a8): on the five
+    composite-degree ANSI X9.62 binary curves c2pnb176v1/208w1/272w1/304w1/368w1 over F_{2^{16k}},
+    does fixed-n=4 Gaudry-Diem decomposition with a pi_16-orbit factor base and 2LP achieve
+    measured and extrapolated c_trial <= 2^{27} rho steps (preserving the mesh area-time win at
+    c2pnb304w1/368w1) or c_trial > 2^{27} (dominated on every memory-charged metric), what is the
+    exact effect of characteristic-2 Frobenius-square reduction (D=4096 -> D_red=512), and does
+    any of this transfer to prime-degree binary c2tnb or prime-field E(F_p) curves?
+  questions:
+    - id: Q1
+      text: "Does Arm A certify H-BINSTD-307b43 on all 5 ANSI X9.62 c2pnb curves (exact Weil recursion, h=#E(F_{2^16}), gcd(h,r)=1, G intersect E(F_{2^16})={O}, phi-stable factor counts (3,5,17,3,3), orbit size 2k, and toy subfield-base zero/positive controls)?"
+    - id: Q2
+      text: "Does Arm B's live C1 toy ladder (E/F_{2^4} lifted to F_{2^{4k}}, k in {5,7,9,11,13}) with native F4+Sparse-FGLM+Cantor-Zassenhaus root-finding cross-checked by msolve 0.11.0 pin exact d_solv, D=4096 vs D_red=512, c_trial(k) scaling with 95% CIs, H0/H1/H2 rates, and complete end-to-end DLP solves at k=5,7?"
+    - id: Q3
+      text: "Does Arm C certify H-BINSTD-e241a8 on the prime-degree binary null ladder (p in {19,23,29,31,37} and deployed c2tnb primes {191,239,359,431}) with exact 0 intermediate subfields and transfers_to_prime_field_fp=false?"
+    - id: Q4
+      text: "What is the certified Arm D three-metric (M0 time, M1 mesh AT, M2 TxMem vs vOW & MM-1) verdict across c2pnb176..368 at the measured c_trial, and does lean/BinC2pnbGaudryN4.lean prove >= 28 zero-sorry Lean 4 theorems?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "All 5 c2pnb rows pass exact Weil recursion, gcd(h,r)=1, structural emptiness, factor counts (3,5,17,3,3), matched rho within 0.05b, and toy subfield zero/positive controls."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "Native F4 and msolve 0.11.0 agree on D=4096 (d_solv=26) for unreduced S5 and D_red=512 (d_solv=14) for Frobenius-square-reduced S5_red; Frobenius-reduced c_trial extrapolates well below 2^{27} rho steps while unreduced dense FGLM exceeds 2^{27}; end-to-end k=5,7 DLP solves achieve 100% verified recovery."
+      confidence: 0.95
+    - id: P3
+      about: [Q3]
+      text: "All prime-degree binary curves have 0 proper intermediate subfields and 0 fixed-n=4 towers; HOLD-N separates primitive primes (f=2) from p=31 (f=7); transfers_to_prime_field_fp=false."
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: "Under Frobenius-reduced D_red=512 (c_trial <= 2^{27}), C1 wins M0 (5/5 rows) and M1 mesh-a (272w1/304w1/368w1), while remaining dominated on M2 TxM-p0, TxM-b-best, and MM-1 across all 5 rows; Lean 4 proves >= 28 theorems with 0 sorry."
+      confidence: 0.95
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/bin-c2pnb-gaudry-n4-20261225
+paths:
+  root: research/bin_c2pnb_gaudry_n4_20261225
+  out: research/bin_c2pnb_gaudry_n4_20261225/results
+matrix:
+  axes:
+    c2pnb_curve: [c2pnb176v1, c2pnb208w1, c2pnb272w1, c2pnb304w1, c2pnb368w1]
+    representation: [unreduced-d4096, frob-square-d512]
+    cost_metric: [m0-time, m1-mesh-a, m1-mesh-b, m2-txm-p0, m2-txm-best, m2-mm1]
+  id_template: "{{c2pnb_curve}}-{{representation}}-{{cost_metric}}"
+steps:
+  - id: rust-tests
+    title: "Run zero-dependency Rust unit tests and clippy checks"
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/bin_c2pnb_gaudry_n4_20261225/native/Cargo.toml]
+    timeout_s: 60
+    on_failure: stop
+  - id: lean-proofs
+    title: "Kernel-check core Lean 4 formalization"
+    scope: once
+    runs_on: host
+    cwd: research/bin_c2pnb_gaudry_n4_20261225/lean
+    argv: [lake, build]
+    timeout_s: 60
+    on_failure: stop
+  - id: measure-c2pnb-gaudry-n4
+    title: "Execute Arms A-D (structural emptiness, C1 toy ladder + msolve cross-check, c2tnb null ladder, three-metric c2pnb cost table)"
+    scope: once
+    runs_on: host
+    needs: [rust-tests, lean-proofs]
+    argv:
+      - cargo
+      - run
+      - --release
+      - --manifest-path
+      - research/bin_c2pnb_gaudry_n4_20261225/native/Cargo.toml
+      - --
+      - --out
+      - research/bin_c2pnb_gaudry_n4_20261225/results/measurements.json
+    timeout_s: 45
+    outputs:
+      - research/bin_c2pnb_gaudry_n4_20261225/results/measurements.json
+    gates:
+      after: [evidence-present]
+    evidence: true
+    on_failure: escalate
+gates:
+  - id: evidence-present
+    kind: checks
+    description: "Structured measurements JSON exists on disk after run"
+    checks:
+      - kind: file_exists
+        path: research/bin_c2pnb_gaudry_n4_20261225/results/measurements.json
+    on_fail: escalate
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      paid: false
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.0125
+metrics:
+  - id: arm-a-c2pnb-verified-count
+    kind: derived
+    unit: count
+    description: "Number of ANSI X9.62 c2pnb rows passing Weil recursion, gcd(h,r)=1, subfield emptiness, and phi-stable census (required 5)."
+    source:
+      file: research/bin_c2pnb_gaudry_n4_20261225/results/measurements.json
+      path: arm_a_c2pnb_verified_count
+    primary: true
+  - id: arm-b-ctrial-frob-sparse-log2
+    kind: derived
+    unit: log2_rho_steps
+    description: "Extrapolated log2(c_trial) in rho-step units at c2pnb304w1 under Frobenius-square-reduced S5_red (D_red=512, sparse-FGLM + F4 + root-finding)."
+    source:
+      file: research/bin_c2pnb_gaudry_n4_20261225/results/measurements.json
+      path: arm_b_ctrial_frob_sparse_304_log2
+    primary: true
+  - id: arm-b-ctrial-unreduced-dense-log2
+    kind: derived
+    unit: log2_rho_steps
+    description: "Extrapolated log2(c_trial) in rho-step units at c2pnb304w1 under unreduced S5 (D=4096, dense FGLM)."
+    source:
+      file: research/bin_c2pnb_gaudry_n4_20261225/results/measurements.json
+      path: arm_b_ctrial_unreduced_dense_304_log2
+    primary: true
+  - id: arm-b-dlp-recovery-rate
+    kind: derived
+    unit: ratio
+    description: "End-to-end synthetic toy DLP recovery rate across k=5 and k=7 instances vs matched quotiented Pollard rho (required 1.0)."
+    source:
+      file: research/bin_c2pnb_gaudry_n4_20261225/results/measurements.json
+      path: arm_b_dlp_recovery_rate
+    primary: true
+outcome:
+  decision_rules:
+    - id: FALSIFIER-INSTRUMENT-FAILURE
+      about: [Q1, Q2, Q3, Q4]
+      when: "arm_a_c2pnb_verified_count < 5, OR arm_b_msolve_agreement == false, OR arm_b_dlp_recovery_rate < 1.0, OR arm_c_null_pass == false, OR arm_d_t0_repro_pass == false"
+      verdict: "falsifier-triggered"
+    - id: GATE-PASS-FROB-REDUCED-M1-ALIVE-M2-DOMINATED
+      about: [Q1, Q2, Q3, Q4]
+      when: "arm_b_ctrial_frob_sparse_304_log2 <= 27.0, arm_b_ctrial_frob_dense_304_log2 <= 27.0, arm_d_m1_mesh_a_304_margin > 0.0, arm_d_m2_txm_p0_max_margin < 0.0, transfers_to_prime_field_fp == false"
+      verdict: "c_trial_le_2p27_via_frob_square_reduction (M0+M1 mesh-a win alive at c2pnb272/304/368; M2 TxM-p0 & MM-1 remain dominated on all 5 rows; transfers_to_prime_field_fp=false)"
+    - id: GATE-FAIL-DOMINATED-ALL-MEM-METRICS
+      about: [Q1, Q2, Q3, Q4]
+      when: "arm_b_ctrial_frob_sparse_304_log2 > 27.0"
+      verdict: "c_trial_gt_2p27_dominated_all_memory_metrics"
+  invalidation:
+    - "Any discrepancy between native Rust F4 and msolve 0.11.0 on d_solv or quotient dimension D."
+    - "Any failed DLP recovery at k=5 or k=7."
+    - "Any sorry or non-standard axiom in lean/BinC2pnbGaudryN4.lean."
+  censoring:
+    - "Total benchrec runtime must remain strictly < 45 s."
+reporting:
+  results_file: research/bin_c2pnb_gaudry_n4_20261225/REPORT.md
+  required_artifacts:
+    - research/bin_c2pnb_gaudry_n4_20261225/results/measurements.json
+    - research/bin_c2pnb_gaudry_n4_20261225/REPORT.md
+    - research/bin_c2pnb_gaudry_n4_20261225/REPORT.svg
+    - research/bin_c2pnb_gaudry_n4_20261225/REPORT.pdf
+    - research/bin_c2pnb_gaudry_n4_20261225/otto_lab/ledger.jsonl
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+  escalate_on: [gate_failed, step_failed, spec_drift, any_error]

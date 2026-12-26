@@ -1,0 +1,38 @@
+{
+  "schema": "research.seeds/v1",
+  "experiment_id": "EXP-DREG-NULL-001",
+  "frozen_utc": "2026-12-25T16:10:00Z",
+  "prng": "SplitMix64(seed ^ (n<<32) ^ (arm_tag<<16) ^ (deg<<8))",
+  "ladder_n": [7, 9, 11, 12],
+  "ladder_D": [3, 4, 5],
+  "d6_cells": [
+    {"n": 12, "D": 6, "seeds": [2026]},
+    {"n": 15, "D": 6, "seeds": [2026]}
+  ],
+  "n15_exact_cells": [
+    {"n": 15, "D": 3, "seeds": [2026, 2027, 2028]},
+    {"n": 15, "D": 4, "seeds": [2026, 2027, 2028]},
+    {"n": 15, "D": 5, "seeds": [2026]}
+  ],
+  "arm_seeds": {
+    "chained_s3_true": [2026, 2027, 2028],
+    "null_semiregular_generic": [2026, 2027, 2028],
+    "null_block_matched": [2026, 2027, 2028],
+    "null_topology_matched": [2026, 2027, 2028],
+    "planted_low_dreg_degenerate": [2026, 2027, 2028]
+  },
+  "generic_n12_d5_seeds": [2026],
+  "msolve_n": [7, 9, 11, 12],
+  "msolve_seeds": [2026, 2027, 2028],
+  "msolve_timeout_s": 4,
+  "core_dense_cap_rows": 20000,
+  "streaming_slice_rows": 4096,
+  "planted_affine_falls": 4,
+  "canonical_irreducible_polys_hex": {
+    "7": "0x83",
+    "9": "0x211",
+    "11": "0x805",
+    "12": "0x1053",
+    "15": "0x8003"
+  }
+}

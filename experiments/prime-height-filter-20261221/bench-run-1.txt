@@ -1,0 +1,9 @@
+p=127 a=2 b=3 order=106 H=25 B=15 setup_ms=836 trials=20000 hits=3238 probe_ms=1446834 rel_yield=0.16190000 expected_trials=6.18 total_for_B_rel=7538.44
+p=251 a=2 b=3 order=232 H=39 B=23 setup_ms=1629 trials=20000 hits=2107 probe_ms=1563376 rel_yield=0.10535000 expected_trials=9.49 total_for_B_rel=18694.80
+p=499 a=2 b=3 order=504 H=62 B=41 setup_ms=2884 trials=20000 hits=1657 probe_ms=1678418 rel_yield=0.08285000 expected_trials=12.07 total_for_B_rel=44413.96
+p=1019 a=2 b=3 order=1032 H=101 B=51 setup_ms=5489 trials=20000 hits=928 probe_ms=1982776 rel_yield=0.04640000 expected_trials=21.55 total_for_B_rel=114456.22
+p=2039 a=2 b=3 order=2000 H=160 B=49 setup_ms=9562 trials=20000 hits=549 probe_ms=2183453 rel_yield=0.02745000 expected_trials=36.43 total_for_B_rel=204442.14
+p=4099 a=2 b=3 order=4036 H=256 B=47 setup_ms=11380 trials=20000 hits=220 probe_ms=1685532 rel_yield=0.01100000 expected_trials=90.91 total_for_B_rel=371470.93
+p=2579 a=983 b=1748 order=2621 H=188 B=58 setup_ms=9181 trials=20000 hits=444 probe_ms=1787790 rel_yield=0.02220000 expected_trials=45.05 total_for_B_rel=242721.14
+p=2467 a=1762 b=180 order=2437 H=182 B=60 setup_ms=9345 trials=20000 hits=473 probe_ms=1886028 rel_yield=0.02365000 expected_trials=42.28 total_for_B_rel=248587.45
+p=3079 a=551 b=876 order=3169 H=211 B=58 setup_ms=10090 trials=20000 hits=384 probe_ms=1787586 rel_yield=0.01920000 expected_trials=52.08 total_for_B_rel=280089.97

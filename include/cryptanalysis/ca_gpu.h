@@ -21,6 +21,7 @@
 #define CA_GPU_H
 
 #include "ca_group.h"
+#include "ca_wide.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -73,6 +74,27 @@ CA_API ca_status ca_gpu_rho_solve_checkpointed(const ca_group *g, const ca_elem 
                                                 uint32_t checkpoint_interval,
                                                 int verbose, uint64_t *x,
                                                 ca_stats *st);
+
+/* Wide GPU rho: the same search as ca_gpu_rho_solve for an elliptic curve
+ * E(F_p) with p < 2^128 and a prime subgroup order q < 2^128 (the group and
+ * points are the wide-layer ca_wgroup / ca_welem types; `params` is the same
+ * ca_gpu_rho_params, whose `order`-sized fields all apply).  The device walk
+ * is the two-limb twin of the one-word kernel and is run through the same
+ * backend selection, DP protocol and checkpoint rules; every recovered
+ * scalar is verified by a scalar multiplication before it is returned.
+ * Subgroup orders of 128 bits or more, and Z_p^* groups, are refused with
+ * CA_ERR_UNSUPPORTED -- use ca_wrho_solve_u256 on the CPU for those. */
+CA_API ca_status ca_gpu_wrho_solve(const ca_wgroup *g, const ca_welem *base,
+                                   const ca_welem *target, const ca_gpu_rho_params *params,
+                                   ca_u256 *x, ca_stats *st);
+
+CA_API ca_status ca_gpu_wrho_solve_checkpointed(const ca_wgroup *g, const ca_welem *base,
+                                                const ca_welem *target,
+                                                const ca_gpu_rho_params *params,
+                                                const char *checkpoint_path,
+                                                uint32_t progress_interval,
+                                                uint32_t checkpoint_interval, int verbose,
+                                                ca_u256 *x, ca_stats *st);
 
 /* 1 if the library was built with the CUDA backend (CA_CUDA=ON). */
 CA_API int ca_gpu_cuda_compiled(void);

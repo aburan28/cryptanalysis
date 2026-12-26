@@ -1,0 +1,156 @@
+{
+  "branch": "research/prime-hgj-bcj-representation-20261225",
+  "closed_utc": "2026-12-25T19:57:29+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_hgj_bcj_representation_20261225/native/target/release/prime_hgj_bcj",
+        "--seeds",
+        "research/prime_field_hgj_bcj_representation_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-hgj-bcj-representation/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T19:54:29+00:00",
+      "wall_s": 9.977
+    }
+  ],
+  "commit": "21a26dcdbe7a3b76002bce2c672d9a9acebacd3b",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T19:54:28+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-hgj-bcj-representation"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1954Z-prime-hgj-bcj-representation",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p1_mitm_slope",
+      "note": "Panel 1 Z/2^b Z Subset-Sum MITM OLS exponent (16..28b, 64/64 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.514042
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p1_hgj_slope",
+      "note": "Panel 1 Z/2^b Z Subset-Sum HGJ {0,1} OLS exponent (2.86x fewer ops than MITM at 28b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.38021
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p1_bcj_slope",
+      "note": "Panel 1 Z/2^b Z Subset-Sum BCJ {-1,0,+1} OLS exponent (1.69x fewer ops than MITM at 28b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.365689
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 32768,
+      "name": "p2_smooth_survival",
+      "note": "Positive Control 2 smooth-cofactor M|#E(F_p) exact homomorphic conditional survival (32768/32768)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p2_prime_r_times_survival",
+      "note": "Prime-order E(F_p) mean R*survival across 24 curves, 4 filters, R in {4..64} (1.97M trials)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.998991
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p2_prime_max_abs_z_curve",
+      "note": "Max pooled |Z| across all 24 prime-order curves vs 1/R independence (max filter |Z|=1.476)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.739283
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 8,
+      "name": "p2_rho_22b_s",
+      "note": "22b W=16 cycle-free Pollard rho S_rho (96/96 verified, 0 restarts) vs non-homomorphic HGJ (R=8) S=13.40",
+      "reference": 13.3994,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "S",
+      "value": 1.8767
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end Rust zero-dep probe wall time (Panels 1+2)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 9.977
+    }
+  ],
+  "problem": "ecdlp:prime-hgj-bcj-representation",
+  "raw": [
+    {
+      "bytes": 26913,
+      "path": "benchmarks/20261225-prime-hgj-bcj-representation/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e3/e35bb3ea54f24d1b0916f421e163d86164953cf3c3eeff54496ec86a476472b1",
+      "sha256": "e35bb3ea54f24d1b0916f421e163d86164953cf3c3eeff54496ec86a476472b1",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_hgj_bcj_representation_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_hgj_bcj_representation_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-hgj-bcj-representation",
+  "status": "measured",
+  "summary": "Wave 53D HGJ & BCJ representation splitting: Z/2^b Z pos control 64/64 verified (HGJ 0.3802, BCJ 0.3657 vs MITM 0.5140); smooth-cofactor 32768/32768 (100.0%) vs 24 prime-order curves 1/R cancellation (R*p=0.9990, max|Z|=1.74); 96/96 E2E ECDLP non-hom HGJ 0.5126 & BCJ 0.6183 lose to W=16 rho 0.5117; 67 Lean 4 theorems (0 sorry)",
+  "validation": null
+}

@@ -1,0 +1,1 @@
+arm=kemb1_gm_ic_transfer seed=104 metrics={"amortized_fp_muls_top": 1767, "recovery_ppm": 1000000, "remaining_entropy_ppm": 0}

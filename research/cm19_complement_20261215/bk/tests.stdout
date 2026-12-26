@@ -1,0 +1,16 @@
+
+running 1 test
+test kernels::cm19_polar_chains ... {"bridge":156,"cubic":40}
+{"complete":156,"depth":0,"found":[false,false,false,false,false,false,false,false,false,false]}
+{"complete":584,"depth":1,"found":[false,false,false,false,false,false,false,false,false,false]}
+{"complete":1948,"depth":2,"found":[false,false,false,false,false,false,false,false,false,false]}
+{"complete":6000,"depth":3,"found":[false,false,false,false,false,false,false,false,false,false]}
+{"complete":17996,"depth":4,"found":[false,false,false,false,false,false,false,false,false,false]}
+{"complete":54104,"depth":5,"found":[false,false,false,false,false,false,false,false,false,false]}
+{"depth":6,"h":8019,"indices":[28,122,21,10,36,28,2],"k":9,"matrix":[[-115,-48],[44,-44],[0,-42],[183,48]]}
+{"depth":6,"h":8019,"indices":[28,122,21,10,36,28,0],"k":2,"matrix":[[-115,-48],[44,-44],[221,23],[169,84]]}
+{"complete":159012,"depth":6,"found":[false,true,false,false,false,false,false,false,true,false]}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 55 filtered out; finished in 0.82s
+

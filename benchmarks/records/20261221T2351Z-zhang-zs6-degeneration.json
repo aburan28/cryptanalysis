@@ -1,0 +1,154 @@
+{
+  "branch": "claude/zs-lane-20261221",
+  "closed_utc": "2026-12-22T00:50:25+00:00",
+  "commands": [
+    {
+      "argv": [
+        "suite/target/release/examples/zhang_degeneration",
+        "--stage-a",
+        "ecdlp-ideas/zhang-l-half-sphere-sums-20261216/stage-a/results.jsonl",
+        "--seed-hex",
+        "afb01db68d20c4c2dae4cc369e16219fa695c62d2f3f1db5d5f3b17b57057c91",
+        "--kmax",
+        "400",
+        "--window",
+        "16",
+        "--commit",
+        "a2540a3bfa8a2e68e46ecc5077cfd879f70649f3",
+        "--out",
+        "ecdlp-ideas/zhang-l-half-sphere-sums-20261216/zs6-degeneration/results.jsonl"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T23:51:47+00:00",
+      "wall_s": 2799.33
+    },
+    {
+      "argv": [
+        "suite/target/release/examples/zhang_degeneration",
+        "--stage-a",
+        "ecdlp-ideas/zhang-l-half-sphere-sums-20261216/stage-a/results.jsonl",
+        "--seed-hex",
+        "afb01db68d20c4c2dae4cc369e16219fa695c62d2f3f1db5d5f3b17b57057c91",
+        "--kmax",
+        "640",
+        "--window",
+        "16",
+        "--only",
+        "fp|",
+        "--commit",
+        "a2540a3bfa8a2e68e46ecc5077cfd879f70649f3",
+        "--out",
+        "ecdlp-ideas/zhang-l-half-sphere-sums-20261216/zs6-degeneration/results_fp_kmax640.jsonl"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T00:44:27+00:00",
+      "wall_s": 144.238
+    }
+  ],
+  "commit": "a2540a3bfa8a2e68e46ecc5077cfd879f70649f3",
+  "commit_dirty": true,
+  "created_utc": "2026-12-21T23:51:40+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpus_online": 4,
+    "hostname": "vm",
+    "isolation": "unstated",
+    "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39"
+  },
+  "id": "20261221T2351Z-zhang-zs6-degeneration",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 20,
+      "name": "values_compared_exact",
+      "note": "kmax=400 panel: specialised degenerated value vs Stage A Net reference, exact field equality; supplementary fp kmax=640 run compares 92 more",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 450.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 20,
+      "name": "mismatches",
+      "note": "kill criterion: any mismatch; none in 450 + 92 (fp, kmax 640) values and 48 stress-arm values",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 20,
+      "name": "censored_at_kmax400",
+      "note": "8 prime-field values resolved at kmax=640; 2 C_65(1,0) values (Y=65) remain censored",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 10.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 14,
+      "name": "kneeded_c17_over_y2_koblitz",
+      "note": "K_needed(C_{17,(1,0)})/Y^2 = 144/289 on the Koblitz instances; 180/289 = 0.623 on prime-field; paper (5.2) uses 4 Y^2",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.498
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 20,
+      "name": "e_used_panel",
+      "note": "smallest precision e needed at toy size: Lemma 6.1 minimal-table weights have common denominator 1 (h=1,2), so M0 = p",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    }
+  ],
+  "problem": "zhang-sphere-sum-degeneration-series-ring",
+  "raw": [
+    {
+      "bytes": 276963,
+      "path": "ecdlp-ideas/zhang-l-half-sphere-sums-20261216/zs6-degeneration/results.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/9d/9dce1134f8d4a3df3b6a46ac0a4e51bfbe55936bb8edac4028c2e4c8dfc62d78",
+      "sha256": "9dce1134f8d4a3df3b6a46ac0a4e51bfbe55936bb8edac4028c2e4c8dfc62d78",
+      "uploaded": false
+    },
+    {
+      "bytes": 54861,
+      "path": "ecdlp-ideas/zhang-l-half-sphere-sums-20261216/zs6-degeneration/results_fp_kmax640.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/04/04ae3926d99d512463f767a2cf8cdd7f4aed4df139335ae8afbeaf5b1320a1fe",
+      "sha256": "04ae3926d99d512463f767a2cf8cdd7f4aed4df139335ae8afbeaf5b1320a1fe",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "ecdlp-ideas/zhang-l-half-sphere-sums-20261216/zs6-degeneration/RESULT.md",
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "zhang-zs6-degeneration",
+  "status": "measured",
+  "summary": "ZS-1/ZS-6 milestone 1: Section 5 degeneration of Zhang's preprint specialised at S=1 equals the Stage A net exactly on the 20 frozen toy instances (450 + 92 values, 0 mismatches, 2 censored C_65); actual K/e far below the paper's bounds; e_used=0 at toy size; exact computation, no cost claim, no D* measurement",
+  "validation": null
+}

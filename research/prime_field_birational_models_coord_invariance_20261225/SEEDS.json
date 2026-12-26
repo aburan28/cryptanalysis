@@ -1,0 +1,57 @@
+{
+  "study_id": "PRIME-BIRATIONAL-MODELS-MONTGOMERY-EDWARDS-HESSIAN-INVARIANCE-20261225",
+  "experiment_id": "EXP-PMED-001",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T23:00:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612259503,
+  "streams": {
+    "panel1_mont_ed_curves": 202612259511,
+    "panel1_hessian_curves": 202612259512,
+    "panel1_isomorphism_points": 202612259513,
+    "panel2_cofactor_targets": 202612259521,
+    "panel3a_cold_prime_curves": 202612259531,
+    "panel3b_bm_curves": 202612259532,
+    "panel3b_mobius_mats": 202612259533,
+    "panel3c_subgroup_targets": 202612259534,
+    "panel3c_cold_targets": 202612259535,
+    "panel3c_mobius_mats": 202612259536,
+    "panel4_rho_targets": 202612259541,
+    "panel4_rho_walks": 202612259542,
+    "panel4_cold_mobius_probes": 202612259543
+  },
+  "panel1_params": {
+    "mont_ed_bit_schedule": [12, 12, 12, 14, 14, 14, 16, 16, 16, 18, 18, 18],
+    "hessian_bit_schedule": [12, 12, 12, 14, 14, 14, 16, 16, 16, 18, 18, 18],
+    "points_per_curve": 1000
+  },
+  "panel2_params": {
+    "targets_per_mont_ed_curve": 1000,
+    "targets_per_hessian_curve": 1000
+  },
+  "panel3a_params": {
+    "cold_prime_bit_schedule": [
+      12, 12, 12, 12, 12, 12, 12,
+      14, 14, 14, 14, 14, 14, 14,
+      16, 16, 16, 16, 16, 16, 16,
+      18, 18, 18, 18, 18, 18, 18
+    ]
+  },
+  "panel3b_params": {
+    "bm_bit_schedule": [9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 11, 11, 11, 11, 11, 11],
+    "mobius_transforms_per_curve": 4
+  },
+  "panel3c_params": {
+    "targets_per_cofactor_curve": 1000,
+    "targets_per_cold_curve": 500,
+    "smoothness_bound": 13,
+    "mi_coord_bins": 16,
+    "cold_mobius_transforms_per_curve": 4
+  },
+  "panel4_params": {
+    "rho_walk_width": 16,
+    "targets_per_cofactor_curve": 8,
+    "targets_per_cold_curve": 8,
+    "cold_mobius_search_count": 16
+  }
+}

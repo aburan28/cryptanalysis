@@ -1,0 +1,80 @@
+{
+  "branch": "research/prime-odd-ghs-humbert-20261222",
+  "closed_utc": "2026-12-22T06:24:38+00:00",
+  "commands": [
+    {
+      "argv": [
+        "./research/prime_field_odd_ghs_humbert_20261222/native/target/release/odd_ghs_humbert",
+        "--out",
+        "research/prime_field_odd_ghs_humbert_20261222/results-summary.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T06:21:32+00:00",
+      "wall_s": 5.792
+    }
+  ],
+  "commit": "7d842fda838b456e10d54c17b5d8d650e9f6c20b",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T06:21:32+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T0621Z-prime-odd-ghs-humbert",
+  "metrics": [
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": null,
+      "name": "humbert_g5_vs_rho_ratio_q19",
+      "note": "median_cover_total_fpm / median_rho_fpm at q=19 over F_{q^4}",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 22.549
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": null,
+      "name": "humbert_g5_vs_rho_ratio_q13",
+      "note": "median_cover_total_fpm / median_rho_fpm at q=13 over F_{q^4}",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 9.6066
+    }
+  ],
+  "problem": "prime_odd_ghs_humbert",
+  "raw": [
+    {
+      "bytes": 6341,
+      "path": "research/prime_field_odd_ghs_humbert_20261222/results-summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/d3/d3e959665929737488802ecfb2c3fa93c4a6d62b324c6034dfd8641f721fc205",
+      "sha256": "d3e959665929737488802ecfb2c3fa93c4a6d62b324c6034dfd8641f721fc205",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_odd_ghs_humbert_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_odd_ghs_humbert_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-odd-ghs-humbert",
+  "status": "measured",
+  "summary": "Both leads negative/genus-floor obstructed: 0/954 (n=3) and 0/400 (n=5) orbit-n curves admit g_full<=n; Humbert g=5 V4 cover is 9.61x-22.55x slower than cyclefree_pollard_rho in cold F_q FPM over F_{q^4}; 80/80 Kani-Rosen exact and 80/80 rho verified; falsifier not triggered.",
+  "validation": null
+}

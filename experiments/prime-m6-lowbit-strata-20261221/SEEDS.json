@@ -1,0 +1,13 @@
+{
+  "schema": "experiment-seeds/v1",
+  "prng": "SplitMix64 v1, u64 wrapping arithmetic",
+  "curves": [
+    {"p": 2579, "null_base_seed": 2316723803877618689, "target_seed": 2316723803877618690, "shuffle_seed": 2316723803877618691},
+    {"p": 33647, "null_base_seed": 2316723803877659757, "target_seed": 2316723803877659758, "shuffle_seed": 2316723803877659759},
+    {"p": 63211, "null_base_seed": 2316723803877689321, "target_seed": 2316723803877689322, "shuffle_seed": 2316723803877689323}
+  ],
+  "targets_per_curve": 8,
+  "tuple_order": "lexicographic indices i,j,k",
+  "independent_replicates": 1,
+  "failure_policy": "retain every curve, target, zero-hit case and assertion failure"
+}

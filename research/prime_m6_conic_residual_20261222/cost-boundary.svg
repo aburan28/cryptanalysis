@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 225" role="img" aria-label="Exact asymptotic exponent boundary: rho one half, direct three plus three two thirds, conic residual one">
+<rect width="720" height="225" fill="#15243B"/>
+<text x="30" y="32" fill="#FFFFFF" font-family="Arial" font-size="18" font-weight="bold">Exact work boundary at B = r^(1/6)</text>
+<text x="30" y="58" fill="#C7D5E6" font-family="Arial" font-size="12">Exponents are algebraic terms, not fits to toy measurements</text>
+<line x1="185" y1="185" x2="665" y2="185" stroke="#8098AF"/>
+<rect x="185" y="75" width="240" height="23" fill="#8FE3C0"/><text x="30" y="91" fill="#FFFFFF" font-family="Arial" font-size="13">cold rho</text><text x="435" y="91" fill="#FFFFFF" font-family="Arial" font-size="12">r^(1/2)</text>
+<rect x="185" y="112" width="320" height="23" fill="#6BBDE3"/><text x="30" y="128" fill="#FFFFFF" font-family="Arial" font-size="13">direct 3+3</text><text x="515" y="128" fill="#FFFFFF" font-family="Arial" font-size="12">r^(2/3)</text>
+<rect x="185" y="149" width="480" height="23" fill="#FFB36B"/><text x="30" y="165" fill="#FFFFFF" font-family="Arial" font-size="13">conic residual</text><text x="625" y="165" fill="#15243B" font-family="Arial" font-size="12">r^1</text>
+<text x="185" y="205" fill="#C7D5E6" font-family="Arial" font-size="11">0</text><text x="655" y="205" fill="#C7D5E6" font-family="Arial" font-size="11">1</text>
+</svg>

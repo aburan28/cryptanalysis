@@ -1,0 +1,35 @@
+{
+ "artifacts": [
+  {
+   "bytes": 172,
+   "path": "experiments/ic-bench/results/.artifacts.json",
+   "sha256": "6b2adf0bca9b83c041091b4959c41d7f5f9f77daa3d669d51d28840e406455f5"
+  },
+  {
+   "bytes": 140,
+   "path": "experiments/ic-bench/results/.gitignore",
+   "sha256": "172a036ed469e5ee458d7f0d0d0a7f18460a9c72f6d56ef5b1816ef43b39754e"
+  },
+  {
+   "bytes": 53089,
+   "path": "experiments/ic-bench/results/paper-style-n13-primary.jsonl",
+   "sha256": "05a36231663d3a1a1ffc4bbfb75ab672a16e1a3d56e19d448ee1c682f935af8c"
+  },
+  {
+   "bytes": 6063,
+   "path": "experiments/ic-bench/results/paper-style-n13-primary.md",
+   "sha256": "8af8482d609fdf3fdd529fdc2aaabd1b377fd6306bbb2df27afeaf73683ba412"
+  }
+ ],
+ "attestation_id": "6c9791476e7447474f2d841a8de8246da4ca6fd17707b321f301149b825e5481",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "ic-bench",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/ic-bench/spec.yaml",
+  "sha256": "19ea478024f4151123a7fe57e2572d12ddd72cf48fe17ed1509d72095eebf43a"
+ },
+ "zk_proof": false
+}

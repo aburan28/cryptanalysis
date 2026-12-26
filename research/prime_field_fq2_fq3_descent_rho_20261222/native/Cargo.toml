@@ -1,0 +1,12 @@
+[package]
+name = "fq2_fq3_descent_rho"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "fq2_fq3_descent_rho"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = true

@@ -1,0 +1,628 @@
+{
+  "branch": "codex/prime-m6-multiplier-20261222",
+  "closed_utc": "2026-12-22T12:03:58.326587+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_multiplier_closure_20261222/harness.py",
+        "--output",
+        "research/prime_m6_multiplier_closure_20261222/candidate-repeat.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T12:01:08.800724+00:00",
+      "wall_s": 12.277748791995691
+    }
+  ],
+  "commit": "0d8fefaefc4a09086a6fe1f14e68b042249cfb34",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T12:02:07.621002+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_m6_multiplier_closure_20261222"
+  ],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T1158Z-prime-m6-multiplier",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "geometric_p_rel_r4073_m1",
+      "note": "Toy component only; candidate did not solve ECDLP; one-hit quotient assumes every geometric hit is useful",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.00024551927326295114
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "cold_one_hit_fp_ops_r4073_m1",
+      "note": "Toy component only; candidate did not solve ECDLP; one-hit quotient assumes every geometric hit is useful",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 5106781.5
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "triple_lookup_entries_r4073_m1",
+      "note": "Toy component only; candidate did not solve ECDLP; one-hit quotient assumes every geometric hit is useful",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 20
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "geometric_p_rel_r4073_m2",
+      "note": "Toy component only; candidate did not solve ECDLP; one-hit quotient assumes every geometric hit is useful",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.20721826663393075
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "cold_one_hit_fp_ops_r4073_m2",
+      "note": "Toy component only; candidate did not solve ECDLP; one-hit quotient assumes every geometric hit is useful",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 34567.73672615521
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "triple_lookup_entries_r4073_m2",
+      "note": "Toy component only; candidate did not solve ECDLP; one-hit quotient assumes every geometric hit is useful",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 220
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "geometric_p_rel_r4073_m3",
+      "note": "Toy component only; candidate did not solve ECDLP; one-hit quotient assumes every geometric hit is useful",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.959734839184876
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "cold_one_hit_fp_ops_r4073_m3",
+      "note": "Toy component only; candidate did not solve ECDLP; one-hit quotient assumes every geometric hit is useful",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 41356.52592175109
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "triple_lookup_entries_r4073_m3",
+      "note": "Toy component only; candidate did not solve ECDLP; one-hit quotient assumes every geometric hit is useful",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 816
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "geometric_p_rel_r65831_m1",
+      "note": "Toy component only; candidate did not solve ECDLP; one-hit quotient assumes every geometric hit is useful",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.00010633288268444958
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "cold_one_hit_fp_ops_r65831_m1",
+      "note": "Toy component only; candidate did not solve ECDLP; one-hit quotient assumes every geometric hit is useful",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 28924097.07589286
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "triple_lookup_entries_r65831_m1",
+      "note": "Toy component only; candidate did not solve ECDLP; one-hit quotient assumes every geometric hit is useful",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 35
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "geometric_p_rel_r65831_m2",
+      "note": "Toy component only; candidate did not solve ECDLP; one-hit quotient assumes every geometric hit is useful",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.04519147514089107
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "cold_one_hit_fp_ops_r65831_m2",
+      "note": "Toy component only; candidate did not solve ECDLP; one-hit quotient assumes every geometric hit is useful",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 373689.22231617646
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "triple_lookup_entries_r65831_m2",
+      "note": "Toy component only; candidate did not solve ECDLP; one-hit quotient assumes every geometric hit is useful",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 364
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "geometric_p_rel_r65831_m3",
+      "note": "Toy component only; candidate did not solve ECDLP; one-hit quotient assumes every geometric hit is useful",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.5345657820783521
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "cold_one_hit_fp_ops_r65831_m3",
+      "note": "Toy component only; candidate did not solve ECDLP; one-hit quotient assumes every geometric hit is useful",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 164874.25676531286
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "triple_lookup_entries_r65831_m3",
+      "note": "Toy component only; candidate did not solve ECDLP; one-hit quotient assumes every geometric hit is useful",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1330
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "geometric_p_rel_r131009_m1",
+      "note": "Toy component only; candidate did not solve ECDLP; one-hit quotient assumes every geometric hit is useful",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0002137257745651062
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "cold_one_hit_fp_ops_r131009_m1",
+      "note": "Toy component only; candidate did not solve ECDLP; one-hit quotient assumes every geometric hit is useful",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 20259788.316964287
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "triple_lookup_entries_r131009_m1",
+      "note": "Toy component only; candidate did not solve ECDLP; one-hit quotient assumes every geometric hit is useful",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 56
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "geometric_p_rel_r131009_m2",
+      "note": "Toy component only; candidate did not solve ECDLP; one-hit quotient assumes every geometric hit is useful",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.06063705546947156
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "cold_one_hit_fp_ops_r131009_m2",
+      "note": "Toy component only; candidate did not solve ECDLP; one-hit quotient assumes every geometric hit is useful",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 443399.26168727974
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "triple_lookup_entries_r131009_m2",
+      "note": "Toy component only; candidate did not solve ECDLP; one-hit quotient assumes every geometric hit is useful",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 560
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "geometric_p_rel_r131009_m3",
+      "note": "Toy component only; candidate did not solve ECDLP; one-hit quotient assumes every geometric hit is useful",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.6172476700074041
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "cold_one_hit_fp_ops_r131009_m3",
+      "note": "Toy component only; candidate did not solve ECDLP; one-hit quotient assumes every geometric hit is useful",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 247849.15658543562
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "triple_lookup_entries_r131009_m3",
+      "note": "Toy component only; candidate did not solve ECDLP; one-hit quotient assumes every geometric hit is useful",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 2024
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "geometric_p_rel_r524497_m1",
+      "note": "Toy component only; candidate did not solve ECDLP; one-hit quotient assumes every geometric hit is useful",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.00016015344225038465
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "cold_one_hit_fp_ops_r524497_m1",
+      "note": "Toy component only; candidate did not solve ECDLP; one-hit quotient assumes every geometric hit is useful",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 39310761.43303572
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "triple_lookup_entries_r524497_m1",
+      "note": "Toy component only; candidate did not solve ECDLP; one-hit quotient assumes every geometric hit is useful",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 84
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "geometric_p_rel_r524497_m2",
+      "note": "Toy component only; candidate did not solve ECDLP; one-hit quotient assumes every geometric hit is useful",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.03319370749499044
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "cold_one_hit_fp_ops_r524497_m2",
+      "note": "Toy component only; candidate did not solve ECDLP; one-hit quotient assumes every geometric hit is useful",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1244245.600328475
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "triple_lookup_entries_r524497_m2",
+      "note": "Toy component only; candidate did not solve ECDLP; one-hit quotient assumes every geometric hit is useful",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 816
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "geometric_p_rel_r524497_m3",
+      "note": "Toy component only; candidate did not solve ECDLP; one-hit quotient assumes every geometric hit is useful",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.36499541465442126
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "cold_one_hit_fp_ops_r524497_m3",
+      "note": "Toy component only; candidate did not solve ECDLP; one-hit quotient assumes every geometric hit is useful",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 532371.8396742892
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "triple_lookup_entries_r524497_m3",
+      "note": "Toy component only; candidate did not solve ECDLP; one-hit quotient assumes every geometric hit is useful",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 2925
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "rho_cold_fp_ops_r4073",
+      "note": "Matched same-target cold correctness control; one run, not a speed estimate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 54102
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "rho_cold_fp_ops_r65831",
+      "note": "Matched same-target cold correctness control; one run, not a speed estimate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 176679
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "rho_cold_fp_ops_r131009",
+      "note": "Matched same-target cold correctness control; one run, not a speed estimate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 205157
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "rho_cold_fp_ops_r524497",
+      "note": "Matched same-target cold correctness control; one run, not a speed estimate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 5410610
+    }
+  ],
+  "problem": "ecdlp:prime-m6-multiplier",
+  "raw": [
+    {
+      "bytes": 3570,
+      "path": "research/prime_m6_multiplier_closure_20261222/PROTOCOL.md",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/82/82041c36a96175cb86770b4bb4ff56c65e9c213be5296de1b73aec8079b829e9",
+      "sha256": "82041c36a96175cb86770b4bb4ff56c65e9c213be5296de1b73aec8079b829e9",
+      "uploaded": false
+    },
+    {
+      "bytes": 753,
+      "path": "research/prime_m6_multiplier_closure_20261222/CORRECTION_PROTOCOL.md",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/08/087fe9ddef5563156e09cdbbcac1f53f4501e2926dc8db4862b0f28187e62579",
+      "sha256": "087fe9ddef5563156e09cdbbcac1f53f4501e2926dc8db4862b0f28187e62579",
+      "uploaded": false
+    },
+    {
+      "bytes": 8941,
+      "path": "research/prime_m6_multiplier_closure_20261222/harness.py",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/0c/0cd70408ddbdc97ff246e465b632b5a042f9f0a86b8eb94be011f5c9e08de6e8",
+      "sha256": "0cd70408ddbdc97ff246e465b632b5a042f9f0a86b8eb94be011f5c9e08de6e8",
+      "uploaded": false
+    },
+    {
+      "bytes": 14922,
+      "path": "research/prime_m6_multiplier_closure_20261222/candidate.json.gz",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/75/757d3841c673367a4f06b30cb832c24a2ee403026727ac5003d9c6cc7878d684",
+      "sha256": "757d3841c673367a4f06b30cb832c24a2ee403026727ac5003d9c6cc7878d684",
+      "uploaded": false
+    },
+    {
+      "bytes": 436,
+      "path": "research/prime_m6_multiplier_closure_20261222/candidate-freeze.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e4/e4a7da9a2222a25445f60be0ec5c91961eb5729d8ac5a24d81559afe8b2bfe3f",
+      "sha256": "e4a7da9a2222a25445f60be0ec5c91961eb5729d8ac5a24d81559afe8b2bfe3f",
+      "uploaded": false
+    },
+    {
+      "bytes": 14924,
+      "path": "research/prime_m6_multiplier_closure_20261222/candidate-repeat.json.gz",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/32/32a5e754b62b1058fd8fd03be987cffb70c22b3482a6a23b49787bed784da40e",
+      "sha256": "32a5e754b62b1058fd8fd03be987cffb70c22b3482a6a23b49787bed784da40e",
+      "uploaded": false
+    },
+    {
+      "bytes": 960,
+      "path": "research/prime_m6_multiplier_closure_20261222/repeat-command.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/71/713fe938a6e0b94341995a13e20a86cd1d869525975b1681271288592e4cd1f5",
+      "sha256": "713fe938a6e0b94341995a13e20a86cd1d869525975b1681271288592e4cd1f5",
+      "uploaded": false
+    },
+    {
+      "bytes": 5143,
+      "path": "research/prime_m6_multiplier_closure_20261222/rho.py",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/58/58d43af0e892c5ccb3a63747b89e1098045e481ca87df9cc8af6a9c701abbdbc",
+      "sha256": "58d43af0e892c5ccb3a63747b89e1098045e481ca87df9cc8af6a9c701abbdbc",
+      "uploaded": false
+    },
+    {
+      "bytes": 5535,
+      "path": "research/prime_m6_multiplier_closure_20261222/rho.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/d7/d7d3b22274d2a0c0045f79f332ff3ecdf872df5da1f08a94bdd639dd357b56b2",
+      "sha256": "d7d3b22274d2a0c0045f79f332ff3ecdf872df5da1f08a94bdd639dd357b56b2",
+      "uploaded": false
+    },
+    {
+      "bytes": 4524,
+      "path": "research/prime_m6_multiplier_closure_20261222/audit.py",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/3f/3f0af905dcccfe992199718f2ca38586cdc75da81ea4967d3e086ffcce95091c",
+      "sha256": "3f0af905dcccfe992199718f2ca38586cdc75da81ea4967d3e086ffcce95091c",
+      "uploaded": false
+    },
+    {
+      "bytes": 2119,
+      "path": "research/prime_m6_multiplier_closure_20261222/audit.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/86/86b75a616989b137eecfd6f1ec04cdd703b7a7e484c28a79d2e59967b8634f0a",
+      "sha256": "86b75a616989b137eecfd6f1ec04cdd703b7a7e484c28a79d2e59967b8634f0a",
+      "uploaded": false
+    },
+    {
+      "bytes": 5770,
+      "path": "research/prime_m6_multiplier_closure_20261222/REPORT.md",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/d5/d51f9fb271ca13c12f85dea01640f57b6ab6d7186ccab5fc8d99c0407dd86cb5",
+      "sha256": "d51f9fb271ca13c12f85dea01640f57b6ab6d7186ccab5fc8d99c0407dd86cb5",
+      "uploaded": false
+    },
+    {
+      "bytes": 1003,
+      "path": "research/prime_m6_multiplier_closure_20261222/NEGATIVE_RESULTS.md",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/a8/a8c957f2b146457a12cb24c2bb0dd7bcbdb62287baac11419f08957f4ba9c4d5",
+      "sha256": "a8c957f2b146457a12cb24c2bb0dd7bcbdb62287baac11419f08957f4ba9c4d5",
+      "uploaded": false
+    },
+    {
+      "bytes": 3660,
+      "path": "research/prime_m6_multiplier_closure_20261222/REPORT.pdf",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/5b/5b79dda4883fd345438d03e6500d07d298c9c2ffe41eda64e0cc41113d2a233d",
+      "sha256": "5b79dda4883fd345438d03e6500d07d298c9c2ffe41eda64e0cc41113d2a233d",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_multiplier_closure_20261222/REPORT.pdf",
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-multiplier",
+  "status": "measured",
+  "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+  "validation": "research/prime_m6_multiplier_closure_20261222/audit.json"
+}

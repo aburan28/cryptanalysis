@@ -1,0 +1,153 @@
+{
+  "branch": "research/bin-icperf-writability-20261225",
+  "closed_utc": "2026-12-25T17:36:31+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/bin_icperf_writability_20261225/native/target/release/bin_icperf_writability",
+        "--seeds",
+        "research/bin_icperf_writability_20261225/SEEDS.json",
+        "--out",
+        "research/bin_icperf_writability_20261225/data"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T17:31:27+00:00",
+      "wall_s": 35.632
+    }
+  ],
+  "commit": "edc6b055f32ddd7e77730f18dafaf8e3ea6fb97a",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T17:31:26+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1731Z-bin-icperf-writability",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "chained_anf_discrepancies",
+      "note": "0/144 discrepancies vs closed-form chained S_3 monomial formula [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "frob_boolean_max_deg_drop",
+      "note": "0/164 Boolean ANF degree drop under Frobenius squaring vs 2.0x #3482 control [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "ev784_max_abs_err_bits",
+      "note": "Max abs replication error vs EV-ICPERF-784b25 across 8 curves [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "log2_gae",
+      "value": 2.842e-14
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "chained_solve_dreg_m0_min_deficit_bits",
+      "note": "Min M0 Block-Wiedemann solve deficit above rho for chained S_3 across n in {113..571} [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "log2_gae",
+      "value": 230.4757
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "crossover_unchained_write_m0",
+      "note": "Exact prime crossover n* for unchained write-only ANF under M0 (M1=479, M2=593) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 383.0
+    }
+  ],
+  "problem": "binary-ic-writability-boundary",
+  "raw": [
+    {
+      "bytes": 1680,
+      "path": "research/bin_icperf_writability_20261225/data/summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/f5/f55e4accc28755ecba42323462c44138d715f98e4b968ae2fe87a383f9437f96",
+      "sha256": "f55e4accc28755ecba42323462c44138d715f98e4b968ae2fe87a383f9437f96",
+      "uploaded": false
+    },
+    {
+      "bytes": 78568,
+      "path": "research/bin_icperf_writability_20261225/data/panel1_chained_anf.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/cf/cfc144bf24dc75b2bcf53324a42f5fc99834c12ef086371a30e87930f1557d4f",
+      "sha256": "cfc144bf24dc75b2bcf53324a42f5fc99834c12ef086371a30e87930f1557d4f",
+      "uploaded": false
+    },
+    {
+      "bytes": 8499,
+      "path": "research/bin_icperf_writability_20261225/data/panel1_unchained_anf.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/7a/7ab80544595d1b7938e868841835f31ff18df24bff13d034c7c9890ad8b866a0",
+      "sha256": "7ab80544595d1b7938e868841835f31ff18df24bff13d034c7c9890ad8b866a0",
+      "uploaded": false
+    },
+    {
+      "bytes": 440,
+      "path": "research/bin_icperf_writability_20261225/data/panel1_frob_control.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/39/393a767aef2009265bc7a98014ea09493279a42e0716e7b38811aaf7cd3672fc",
+      "sha256": "393a767aef2009265bc7a98014ea09493279a42e0716e7b38811aaf7cd3672fc",
+      "uploaded": false
+    },
+    {
+      "bytes": 229792,
+      "path": "research/bin_icperf_writability_20261225/data/panel2_deployed_ladder.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/30/3067bb825db98ecf2c9bca68f836f9800cf76c7f839139bb93780ca026bca18a",
+      "sha256": "3067bb825db98ecf2c9bca68f836f9800cf76c7f839139bb93780ca026bca18a",
+      "uploaded": false
+    },
+    {
+      "bytes": 132585,
+      "path": "research/bin_icperf_writability_20261225/data/panel2_crossover_sweep.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/45/45f780131fc8f546caa753be2c944c90b29db48d1669528fff2e56ce1c9dd680",
+      "sha256": "45f780131fc8f546caa753be2c944c90b29db48d1669528fff2e56ce1c9dd680",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/bin_icperf_writability_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/bin_icperf_writability_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "bin-icperf-writability",
+  "status": "measured",
+  "summary": "Resolved LEAD-ICP-icperf-writability-boundary: 0/144 chained ANF discrepancies, 0/164 Boolean Frobenius drop vs 2.0x #3482 control, EV-ICPERF-784b25 err<1e-13b, unchained write n*=(383,479,593) under M0/M1/M2, chained S_3 full solve n*=infinity (+166.6b XL / +230.5b D_reg min deficit), 36 Lean theorems [pcc:unverified]",
+  "validation": null
+}

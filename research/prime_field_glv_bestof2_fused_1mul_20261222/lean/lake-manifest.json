@@ -1,0 +1,6 @@
+{"version": "1.2.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "glv_bestof2_fused_1mul",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

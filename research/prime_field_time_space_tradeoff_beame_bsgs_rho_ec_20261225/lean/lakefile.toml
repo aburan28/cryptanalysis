@@ -1,0 +1,6 @@
+name = "branchingProgramTimeSpaceTradeoffEcWall"
+version = "0.1.0"
+defaultTargets = ["BranchingProgramTimeSpaceTradeoffEcWall"]
+
+[[lean_lib]]
+name = "BranchingProgramTimeSpaceTradeoffEcWall"

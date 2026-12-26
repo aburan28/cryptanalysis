@@ -86,9 +86,14 @@ static ca_status brute_force(const ca_group *g, const ca_elem *base, const ca_el
          * word, no vtable calls.  group_ops is charged one per product, as
          * by the generic loop below. */
         uint64_t c = cur.w[0], n = 0;
-        const uint64_t t = target->w[0], b = base->w[0];
+        /* ca_mont_mul returns a lazy residue in [0, 2p) for p < 2^62 (see
+         * ca_group.h), so the same group element has two representations, r
+         * and r + p.  Comparing the raw words would miss a solution whose
+         * representation differs from the target's; canonicalise both, as
+         * zp_equal does.  One conditional subtraction per candidate. */
+        const uint64_t t = ca_fp_canon(target->w[0], g->p), b = base->w[0];
         for (uint64_t k = lo;; k++) {
-            if (c == t) {
+            if (ca_fp_canon(c, g->p) == t) {
                 *x = k;
                 if (st) st->group_ops += n;
                 return CA_OK;

@@ -1,0 +1,206 @@
+schema: crypto.experiment/v1
+id: EXP-PFPX-001
+version: 1
+title: Prime-field fiber product V4 Kani-Rosen decomposition and shared-x weak-curve transfer audit
+status: draft
+owner: antigravity-wave51b
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - fiber-product
+  - kani-rosen
+  - anomalous-curve
+  - supersingular-mov
+  - genus-2-quotient
+  - lean4
+links:
+  protocol: research/prime_field_fiber_product_shared_x_20261225/PROTOCOL.md
+  results: research/prime_field_fiber_product_shared_x_20261225/REPORT.md
+question:
+  summary: >-
+    Test whether forming the exact fiber product C = E x_{P^1} E_aux of a hard
+    prime-order target curve E(F_p) with a weak auxiliary curve E_aux(F_p)
+    (anomalous #E_aux = p or supersingular k = 2) over the same prime field F_p
+    transfers any discrete-log information or group relations from E_aux or
+    Jac(H) to E(F_p) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does the projective Kani-Rosen V4 point-count identity
+        #C~(F_p) + 2(p + 1) = #E(F_p) + #E_aux(F_p) + #H(F_p) hold identically across
+        32 prime-field pairs (16 anomalous + 16 supersingular k=2, 12..18b) with
+        |X_shared|/p -> 0.25 and 100% verified SSA and MOV weak-curve oracles [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 24,000+ shared-x points, 64,000 E_aux 3-relations, and 32,000 Jac(H)
+        4-divisors, does any discrete-log mutual information or relation-coincidence
+        rate transfer to E(F_p) above random baselines while isomorphic positive controls
+        achieve 100% transfer and > 100 sigma MI [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Does filtering an x-interval factor base [1..L] to shared-x points F_C incur
+        exact 1/2^m smoothness penalties (1/2, 1/4, 1/8) relative to unfiltered F_E
+        and remain strictly behind matched W=16 cycle-free Pollard rho [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can Q[V_4] Kani-Rosen idempotent orthogonality, the exact fiber-product
+        point-count theorem, Riemann-Hurwitz genus decomposition, 1/2^m filtration
+        penalty, and coprime-order Hom(E_aux, E) = 0 be proved in zero-dep Lean 4
+        v4.34.1 with >= 35 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        All 32/32 pairs satisfy the projective Kani-Rosen identity with 0 discrepancy,
+        |X_shared|/p in [0.22, 0.28] (mean within 0.005 of 0.2500), and 100% verified
+        SSA and MOV oracles [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Cross-quotient discrete-log MI across m in {2,3,4,8} matches the 20-replicate
+        permutation null (mean |Z| < 1.5, max |Z| < 4.5) with |r| < 0.15 [pcc:unverified].
+      confidence: 0.96
+    - id: P3
+      about: [Q2]
+      text: >-
+        Relation-coincidence transfer from 64,000 E_aux 3-relations and 32,000 Jac(H)
+        4-divisors matches random baselines (4/N and 8/N) within a 2.5x Poisson
+        envelope [pcc:unverified].
+      confidence: 0.96
+    - id: P4
+      about: [Q2]
+      text: >-
+        Isomorphic positive controls (iso_same_x and iso_weierstrass_u) achieve
+        100.0% relation transfer and > 100 sigma MI separation at m = 8 on all
+        32/32 curves [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q3]
+      text: >-
+        Shared-x filtration imposes ~1/2 (m=1), ~1/4 (m=2), and ~1/8 (m=3) penalties
+        vs unfiltered F_E, and 128/128 matched W=16 Pollard rho solves verify cleanly
+        and dominate both F_C and F_E collection [pcc:unverified].
+      confidence: 0.98
+    - id: P6
+      about: [Q4]
+      text: >-
+        Zero-dep Lean 4 v4.34.1 formalization compiles in < 5 s with >= 35 theorems,
+        0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-fiber-product-shared-x-20261225
+paths:
+  root: research/prime_field_fiber_product_shared_x_20261225
+  out: research/prime_field_fiber_product_shared_x_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep crate and run release unit tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_fiber_product_shared_x_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_fiber_product_shared_x_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_fiber_product_shared_x_20261225/native/target/release/prime_fiber_product
+      - --seeds
+      - research/prime_field_fiber_product_shared_x_20261225/SEEDS.json
+      - --out
+      - research/prime_field_fiber_product_shared_x_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_fiber_product_shared_x_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        All 32/32 pairs satisfy Kani-Rosen identically, |X_shared|/p -> 0.25, and
+        SSA/MOV oracles verify 100% [pcc:unverified].
+      verdict: >-
+        Exact fiber-product V4 geometry and weak-curve oracles calibrated [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Isomorphic positive controls achieve 100% transfer and > 100 sigma MI while
+        anomalous and supersingular pairs match permutation null and 4/N, 8/N
+        random transfer baselines [pcc:unverified].
+      verdict: >-
+        Decisive negative result: orthogonal V4 isogeny factors E_aux and Jac(H)
+        transfer zero discrete-log or relation advantage to prime-order E(F_p) [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Shared-x filtration imposes ~1/2^m penalties vs unfiltered F_E and loses to
+        matched W=16 Pollard rho on 128/128 verified solves [pcc:unverified].
+      verdict: >-
+        Shared-x fiber-product sieving is strictly dominated by unfiltered E(F_p)
+        and Pollard rho [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly with >= 35 theorems, 0 sorry, standard axioms only [pcc:unverified].
+      verdict: >-
+        Kani-Rosen V4 orthogonality, point-count, and filtration theorems certified
+        in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Kani-Rosen point-count discrepancy across the 32 pairs.
+    - Any SSA or MOV weak-curve oracle verification failure.
+    - Any isomorphic positive control with transfer < 100% or Z <= 100 sigma.
+    - Any Pollard rho solve failing [x_rec]G_E == Q_E verification.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_fiber_product_shared_x_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_fiber_product_shared_x_20261225/REPORT.md
+    - research/prime_field_fiber_product_shared_x_20261225/REPORT.svg
+    - research/prime_field_fiber_product_shared_x_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-fiber-product-shared-x
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

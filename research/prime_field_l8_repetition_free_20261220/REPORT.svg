@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" width="820" height="330">
+  <rect width="820" height="330" fill="#ffffff"/>
+  <text x="410" y="24" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="bold" fill="#0f172a">Experiment L8: Repetition-Free Smooth Set (S_m vs S_m^rep) at m = 3, 4</text>
+
+  <!-- Left Panel: Density Ratio -->
+  <g transform="translate(55, 50)">
+    <text x="155" y="-8" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#123d68">Exact Density Ratio |S_m| / |S_m^rep|</text>
+    <!-- Plot box: width 310, height 210, y range [0.65, 1.05] (span 0.40 -> 525 px/unit) -->
+    <rect x="0" y="0" width="310" height="210" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <!-- P1 band m=3 [0.95, 1.00]: y from 26.25 to 52.5 -->
+    <rect x="0" y="26.25" width="310" height="26.25" fill="#dbeafe" opacity="0.65"/>
+    <!-- P1 band m=4 [0.85, 1.00]: y from 26.25 to 105 -->
+    <rect x="0" y="52.5" width="310" height="52.5" fill="#fef3c7" opacity="0.45"/>
+    <!-- Grid lines -->
+    <line x1="0" y1="26.25" x2="310" y2="26.25" stroke="#94a3b8" stroke-dasharray="3,3" stroke-width="0.9"/>
+    <line x1="0" y1="78.75" x2="310" y2="78.75" stroke="#cbd5e1" stroke-width="0.7"/>
+    <line x1="0" y1="131.25" x2="310" y2="131.25" stroke="#cbd5e1" stroke-width="0.7"/>
+    <line x1="0" y1="183.75" x2="310" y2="183.75" stroke="#cbd5e1" stroke-width="0.7"/>
+    <!-- Y labels -->
+    <text x="-8" y="30" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">1.00</text>
+    <text x="-8" y="82" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">0.90</text>
+    <text x="-8" y="135" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">0.80</text>
+    <text x="-8" y="187" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">0.70</text>
+    <!-- X labels: p = 100003 (x=55), 131071 (x=155), 199999 (x=255) -->
+    <text x="55" y="226" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">100003</text>
+    <text x="155" y="226" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">131071</text>
+    <text x="255" y="226" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">199999</text>
+    <text x="155" y="244" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#475569">Prime modulus p</text>
+
+    <!-- m=3 series: 0.9670 (y=43.57), 0.9713 (y=41.32), 0.9737 (y=40.06) -->
+    <polyline fill="none" stroke="#1d4ed8" stroke-width="2.2" points="55,43.6 155,41.3 255,40.1"/>
+    <circle cx="55" cy="43.6" r="4" fill="#1d4ed8"/>
+    <circle cx="155" cy="41.3" r="4" fill="#1d4ed8"/>
+    <circle cx="255" cy="40.1" r="4" fill="#1d4ed8"/>
+    <text x="55" y="35" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#1e3a8a">0.967</text>
+    <text x="155" y="33" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#1e3a8a">0.971</text>
+    <text x="255" y="32" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#1e3a8a">0.974</text>
+
+    <!-- m=4 series: 0.7641 (y=150.10), 0.7749 (y=144.43), 0.7946 (y=134.09) -->
+    <polyline fill="none" stroke="#d97706" stroke-width="2.2" points="55,150.1 155,144.4 255,134.1"/>
+    <rect x="51" y="146.1" width="8" height="8" fill="#d97706"/>
+    <rect x="151" y="140.4" width="8" height="8" fill="#d97706"/>
+    <rect x="251" y="130.1" width="8" height="8" fill="#d97706"/>
+    <text x="55" y="167" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#92400e">0.764 (B=18)</text>
+    <text x="155" y="161" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#92400e">0.775 (B=19)</text>
+    <text x="255" y="151" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#92400e">0.795 (B=21)</text>
+
+    <!-- Legend -->
+    <circle cx="18" cy="193" r="3.5" fill="#1d4ed8"/>
+    <text x="26" y="196" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#1e293b">m=3 (B=46..58, in P1)</text>
+    <rect x="160" y="189.5" width="7" height="7" fill="#d97706"/>
+    <text x="171" y="196" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#1e293b">m=4 (6/B finite-B gap)</text>
+  </g>
+
+  <!-- Right Panel: Charged MITM Decoder Cost Ratio -->
+  <g transform="translate(465, 50)">
+    <text x="155" y="-8" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#123d68">Charged MITM Cost Ratio T_D(S_m) / T_D(S_m^rep)</text>
+    <!-- Plot box: width 310, height 210, y range [0.45, 1.15] (span 0.70 -> 300 px/unit) -->
+    <rect x="0" y="0" width="310" height="210" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <!-- P2 band [0.90, 1.10]: y from 15 to 75 -->
+    <rect x="0" y="15" width="310" height="60" fill="#dcfce7" opacity="0.75"/>
+    <!-- Parity 1.00 line: y = 45 -->
+    <line x1="0" y1="45" x2="310" y2="45" stroke="#475569" stroke-dasharray="3,3" stroke-width="1"/>
+    <!-- Falsifier 0.50 line: y = 195 -->
+    <line x1="0" y1="195" x2="310" y2="195" stroke="#dc2626" stroke-dasharray="5,3" stroke-width="1.3"/>
+    <text x="304" y="190" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.5" font-weight="bold" fill="#dc2626">Falsifier (&lt;= 0.50: &gt;= 2x cheaper)</text>
+    <!-- Grid lines -->
+    <line x1="0" y1="15" x2="310" y2="15" stroke="#cbd5e1" stroke-width="0.7"/>
+    <line x1="0" y1="75" x2="310" y2="75" stroke="#cbd5e1" stroke-width="0.7"/>
+    <line x1="0" y1="135" x2="310" y2="135" stroke="#cbd5e1" stroke-width="0.7"/>
+    <!-- Y labels -->
+    <text x="-8" y="19" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">1.10</text>
+    <text x="-8" y="49" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">1.00</text>
+    <text x="-8" y="79" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">0.90</text>
+    <text x="-8" y="139" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">0.70</text>
+    <text x="-8" y="199" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#dc2626">0.50</text>
+    <!-- X labels -->
+    <text x="55" y="226" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">100003</text>
+    <text x="155" y="226" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">131071</text>
+    <text x="255" y="226" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">199999</text>
+    <text x="155" y="244" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#475569">Prime modulus p</text>
+
+    <!-- m=3 cost ratio: 1.0101 (y=42.0), 1.0112 (y=41.6), 1.0113 (y=41.6) -->
+    <polyline fill="none" stroke="#1d4ed8" stroke-width="2.2" points="55,42.0 155,41.6 255,41.6"/>
+    <circle cx="55" cy="42.0" r="4" fill="#1d4ed8"/>
+    <circle cx="155" cy="41.6" r="4" fill="#1d4ed8"/>
+    <circle cx="255" cy="41.6" r="4" fill="#1d4ed8"/>
+    <text x="55" y="57" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#1e3a8a">1.010</text>
+    <text x="155" y="57" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#1e3a8a">1.011</text>
+    <text x="255" y="57" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#1e3a8a">1.011</text>
+
+    <!-- m=4 cost ratio: 1.0882 (y=18.5), 1.0501 (y=30.0), 1.0523 (y=29.3) -->
+    <polyline fill="none" stroke="#d97706" stroke-width="2.2" points="55,18.5 155,30.0 255,29.3"/>
+    <rect x="51" y="14.5" width="8" height="8" fill="#d97706"/>
+    <rect x="151" y="26.0" width="8" height="8" fill="#d97706"/>
+    <rect x="251" y="25.3" width="8" height="8" fill="#d97706"/>
+    <text x="55" y="11" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#92400e">1.088</text>
+    <text x="155" y="22" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#92400e">1.050</text>
+    <text x="255" y="21" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#92400e">1.052</text>
+
+    <!-- Legend -->
+    <rect x="12" y="96" width="12" height="8" fill="#dcfce7" stroke="#86efac"/>
+    <text x="28" y="103" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#1e293b">P2 band [0.90, 1.10] (6/6 confirmed)</text>
+    <text x="12" y="120" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">Otto pooled effect: +5.34% (refuted &gt;= 2x)</text>
+  </g>
+</svg>

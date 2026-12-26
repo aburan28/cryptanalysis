@@ -1,0 +1,36 @@
+\input{polar-chain-common}
+\begin{document}
+\heading{POLARIZED CHAINS / BK--BO}{When a polarized chain reaches the target}
+Start and end in the fixed mixed form on the CM19 product. The Jacobian interpretation assumes the \evidence{README.md}{mixed pairing identities}. After the common factor $U$, require the rational pair $(\rho W,\rho W+kTQ)$ on the admitted domain, where $T$ is trace.
+\subhead{Exact length criterion}
+\[
+\boxed{n\text{ cubic steps}}\quad\longrightarrow\quad
+\boxed{\text{one step of multiplier }11}
+\]
+With either intermediate form, the target occurs exactly when $n\ge6$ and $4k=\pm3^n$ modulo eleven. The residual multiplier is $11\cdot3^n$.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$k$ up to sign & 1 & 2 & 3 & 4 & 5\\
+\midrule
+First cubic depth & 9 & 6 & 10 & 8 & 7\\
+\bottomrule
+\end{tabular}
+\end{center}
+The \evidence{bk/tests.stdout}{full matrix search} and \evidence{bl/tests.stdout}{column search} agree through depth six. The \evidence{bm/tests.stdout}{local division test} shows the step of multiplier eleven can always come last. Modulo three each form has four isotropic lines. The cubic kernels cover all four.
+\subhead{Why the criterion persists}
+The \evidence{bn/tests.stdout}{projected counts} below are for one allowed determinant sign. Each nonzero determinant permits 1,320 matrices. Once both signs are full, a compatible cubic transition carries them bijectively to the next two slices.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Depth & 6 & 7 & 8\\
+\midrule
+Product endpoint & 968 & 1,144 & 1,320\\
+Mixed endpoint & 900 & 1,292 & 1,320\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subhead{A shortest chain on points}
+For $k=1$ the \evidence{bo2/tests.stdout}{coordinate replay} matched all 1,320 prefixes. On the first eleven accepted pairs the chain used 74,230 field multiplications. The collapsed matrix used 76,370, reduction on the primary subgroup 31,260 and shared trace 19,496. All rejection vectors agreed.
+\finishreport
+\end{document}

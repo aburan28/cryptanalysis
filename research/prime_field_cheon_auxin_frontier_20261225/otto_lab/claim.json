@@ -1,0 +1,10 @@
+{
+  "measurements_file": "measurements.json",
+  "measurements_sha256": "db79e41514bdb7ee33c25439bb1a8a860bc9139f30d0f028ca1ce4e5d5c6a50e",
+  "lean_file": "CheonAuxinFrontier.lean",
+  "lean_sha256": "660a2bcdcd5cab8d3e0f5a6ab89bc90f48bb895d60cdeff91fdfc429add5e180",
+  "panel1_exact_solves": 660,
+  "panel2_deployed_curves": 8,
+  "lean_theorems": 39,
+  "falsifier_triggered": false
+}

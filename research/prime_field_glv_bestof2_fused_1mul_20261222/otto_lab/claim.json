@@ -1,0 +1,16 @@
+{
+  "experiment_id": "GLV-BESTOF2-FUSED-1MUL-20261222",
+  "total_solves": 6400,
+  "total_verified": 6400,
+  "verdict": "REFUTED_WALL",
+  "full_vs_glv6_steps_ppm": 902836,
+  "full_vs_glv6_wall_ppm": 1009061,
+  "fused_1mul_vs_glv6_steps_ppm": 914861,
+  "fused_1mul_vs_glv6_steps_ci_lo_ppm": 872299,
+  "fused_1mul_vs_glv6_steps_ci_hi_ppm": 958817,
+  "fused_1mul_vs_glv6_wall_ppm": 1028401,
+  "fused_1mul_vs_full_ops30_ppm": 865073,
+  "k3_vs_glv6_steps_ppm": 811138,
+  "k3_vs_glv6_wall_ppm": 1077001,
+  "max_mean_restarts_ppm": 175000
+}

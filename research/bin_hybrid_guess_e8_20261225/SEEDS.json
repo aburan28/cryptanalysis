@@ -1,0 +1,88 @@
+{
+  "study_id": "BIN-HYBRID-GUESS-E8-20261225",
+  "lead_id": "LEAD-ICE-hybrid-guess-determine-l7",
+  "created_utc": "2026-12-25T16:40:00Z",
+  "prng": "SplitMix64",
+  "curve_family": "binary_koblitz_b1",
+  "degree_cap": 4,
+  "k_max": 3,
+  "cells": [
+    {"id": "l4", "m": 3, "n": 10, "ell": 4, "n_vars": 22, "n_eqs": 20, "unsat_draws": 8, "sat_controls": 2, "msolve_check_unsat": 8, "seed": 16295770309544345604},
+    {"id": "l5", "m": 3, "n": 13, "ell": 5, "n_vars": 28, "n_eqs": 26, "unsat_draws": 10, "sat_controls": 2, "msolve_check_unsat": 4, "seed": 16295770309544345605},
+    {"id": "l6", "m": 3, "n": 16, "ell": 6, "n_vars": 34, "n_eqs": 32, "unsat_draws": 10, "sat_controls": 2, "msolve_check_unsat": 4, "seed": 16295770309544345606},
+    {"id": "l7", "m": 3, "n": 19, "ell": 7, "n_vars": 40, "n_eqs": 38, "unsat_draws": 10, "sat_controls": 2, "msolve_check_unsat": 0, "seed": 16295770309544345607},
+    {"id": "e8", "m": 3, "n": 22, "ell": 8, "n_vars": 46, "n_eqs": 44, "unsat_draws": 8, "sat_controls": 1, "msolve_check_unsat": 0, "seed": 16295770309544345608}
+  ],
+  "control_seeds": {
+    "random_var_order": 998877665544332211,
+    "semi_regular_null": 112233445566778899,
+    "draws_per_ell_controls": 4
+  },
+  "historical_l7_draws": [
+    {
+      "source": "dreg_hybrid_guess_20261024/draws/m3-19-7f.jsonl",
+      "draw": 0,
+      "n": 19,
+      "ell": 7,
+      "v_basis": [418126, 409255, 259742, 358232, 170187, 313338, 376668],
+      "x_r": 453641,
+      "expected_solutions": 0
+    },
+    {
+      "source": "dreg_hybrid_guess_20261024/draws/m3-19-7f.jsonl",
+      "draw": 1,
+      "n": 19,
+      "ell": 7,
+      "v_basis": [344335, 33738, 444878, 291871, 132418, 381127, 207765],
+      "x_r": 284074,
+      "expected_solutions": 0
+    }
+  ],
+  "frozen_e8_draws": [
+    {
+      "source": "dreg_closure_guess_20261022/draws/m3-22-8.jsonl",
+      "draw": 0,
+      "n": 22,
+      "ell": 8,
+      "v_basis": [1332972, 2203566, 1690417, 1322954, 1345513, 1912563, 2740965, 3158859],
+      "x_r": 1043130,
+      "expected_solutions": 0
+    },
+    {
+      "source": "dreg_closure_guess_20261022/draws/m3-22-8.jsonl",
+      "draw": 3,
+      "n": 22,
+      "ell": 8,
+      "v_basis": [1146949, 829906, 182238, 1307896, 3388418, 1323979, 1011509, 4193980],
+      "x_r": 2751656,
+      "expected_solutions": 0
+    },
+    {
+      "source": "dreg_closure_guess_20261022/draws/m3-22-8.jsonl",
+      "draw": 5,
+      "n": 22,
+      "ell": 8,
+      "v_basis": [2761001, 1061671, 2845465, 3093480, 803010, 20375, 565231, 3513073],
+      "x_r": 1777950,
+      "expected_solutions": 0
+    },
+    {
+      "source": "dreg_closure_guess_20261022/draws/m3-22-8.jsonl",
+      "draw": 6,
+      "n": 22,
+      "ell": 8,
+      "v_basis": [1116192, 777029, 1815534, 680486, 1870002, 1409639, 1170471, 486170],
+      "x_r": 3587507,
+      "expected_solutions": 0
+    }
+  ],
+  "frozen_e8_sat_control": {
+    "source": "dreg_closure_guess_20261022/draws/m3-22-8.jsonl",
+    "draw": 1,
+    "n": 22,
+    "ell": 8,
+    "v_basis": [334153, 3451135, 2819091, 4181276, 2795240, 632367, 4107881, 3479999],
+    "x_r": 2765832,
+    "expected_solutions": 6
+  }
+}

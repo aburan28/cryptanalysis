@@ -1,0 +1,58 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj
+4 0 obj << /Length 2135 >> stream
+BT
+/F1 9 Tf
+40 760 Td
+12 TL
+(FROBENIUS-CHAIN-MOD-N-20261222 Summary [pcc:unverified]) Tj
+T* (Lead: LEAD-ICE-subspace-frobenius-chain-mod-n) Tj
+T* (Verdict: FALSIFIED \(fails <0.50x max_f4_cols and >15% slope vs flat_sym_poly\)) Tj
+T* () Tj
+T* (Pooled mean metrics \(p in {65537, 131713}, 720 msolve -v 2 -t 1 runs\):) Tj
+T* (m  k  arm                 D_wall  max_cols  wall_ms) Tj
+T* (2  3  frob_chain_mod_n      5.08     17.55    36.01) Tj
+T* (2  3  flat_sym_poly         7.00     22.88    34.88) Tj
+T* (2  3  point_level_chain     5.85     25.57    34.94) Tj
+T* (2  4  frob_chain_mod_n      7.45     66.25    35.51) Tj
+T* (2  4  flat_sym_poly        15.00     78.42    36.38) Tj
+T* (2  4  point_level_chain     5.97     62.08    34.71) Tj
+T* (2  5  frob_chain_mod_n      9.00    260.00    35.36) Tj
+T* (2  5  flat_sym_poly        31.00    288.00    35.53) Tj
+T* (2  5  point_level_chain     6.00    235.53    36.66) Tj
+T* (3  3  frob_chain_mod_n      6.10     32.70    35.38) Tj
+T* (3  3  flat_sym_poly         5.10     12.90    34.83) Tj
+T* (3  3  point_level_chain     7.00    362.90    44.18) Tj
+T* (3  4  frob_chain_mod_n      7.00    170.88    37.40) Tj
+T* (3  4  flat_sym_poly        10.00     45.00    34.24) Tj
+T* (3  4  point_level_chain     7.00   2797.50   153.71) Tj
+T* (3  5  frob_chain_mod_n      7.00    947.35    52.15) Tj
+T* (3  5  flat_sym_poly        19.00    144.00    39.95) Tj
+T* (3  5  point_level_chain     7.00  15493.00  1708.16) Tj
+T* () Tj
+T* (Falsifier checks at m=3, k=5 \(pooled\):) Tj
+T* (  frob/flat  max_cols ratio: 6.579x  \(FAIL < 0.50x\)) Tj
+T* (  frob/point max_cols ratio: 0.061x  \(PASS < 0.50x, 32.8x faster\)) Tj
+T* (  m=3 log2\(cols\) slopes: frob=2.4283, flat=1.7403 \(-39.5%\), point=2.7080 \(+10.3%\)) Tj
+T* () Tj
+T* (Squarefree-divisor discovery: frob_chain_mod_n == flat_sym_poly on 240/240 \(100%\).) Tj
+T* (All 13 mismatches vs point_level_chain are targets whose only solutions have repeated roots.) Tj
+T* (Lean 4: FrobChainModN.lean builds cleanly \(0 sorry, standard axioms only\).) Tj
+T* (Rust: zero-dep #![forbid\(unsafe_code\)], 6/6 tests pass, clippy -D warnings clean.) Tj
+ET
+endstream endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000002428 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+2496
+%%EOF

@@ -1,0 +1,62 @@
+{
+  "cells": {
+    "p20b_bsgs_plain|A": {
+      "median_ops30": 47824,
+      "verified_targets": 16
+    },
+    "p20b_bsgs_plain|A_prime": {
+      "median_ops30": 48759,
+      "verified_targets": 16
+    },
+    "p20b_padic_search|A": {
+      "median_ops30": 7678544,
+      "verified_targets": 16
+    },
+    "p20b_padic_search|A_prime": {
+      "median_ops30": 6328080,
+      "verified_targets": 16
+    },
+    "p20b_pollard_rho|A": {
+      "median_ops30": 30342,
+      "verified_targets": 16
+    },
+    "p20b_pollard_rho|A_prime": {
+      "median_ops30": 23900,
+      "verified_targets": 16
+    },
+    "panel12_anomalous_dual_ctrl|A": {
+      "non_ggm_signal_ppm": 1000000,
+      "recovered_controls": 92
+    },
+    "panel12_anomalous_dual_ctrl|A_prime": {
+      "non_ggm_signal_ppm": 1000000,
+      "recovered_controls": 92
+    },
+    "panel12_ordinary_prime_to_p|A": {
+      "non_ggm_signal_ppm": 0,
+      "probes_and_cells": 24080
+    },
+    "panel12_ordinary_prime_to_p|A_prime": {
+      "non_ggm_signal_ppm": 0,
+      "probes_and_cells": 24080
+    },
+    "panel3_lubin_tate_ctrl|A": {
+      "scalar_mi_microbits": 999937,
+      "recoveries": 320
+    },
+    "panel3_lubin_tate_ctrl|A_prime": {
+      "scalar_mi_microbits": 999937,
+      "recoveries": 320
+    },
+    "panel3_ordinary_division_fibers|A": {
+      "scalar_mi_microbits": 0,
+      "fibers_tested": 1280
+    },
+    "panel3_ordinary_division_fibers|A_prime": {
+      "scalar_mi_microbits": 0,
+      "fibers_tested": 1280
+    }
+  },
+  "experiment_id": "PADIC-VALUATION-JET-RAMIFICATION-20261223",
+  "measurements_sha256": "912038bdafc96bf9f0264350ba9a533937bced2ebf333467aa2541575146e01a"
+}

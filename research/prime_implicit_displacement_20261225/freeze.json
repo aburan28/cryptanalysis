@@ -1,0 +1,29 @@
+{
+  "censoring": "None planned for toy microbench; any timeout reported explicitly",
+  "claim_class": "toy component and scoped negative only",
+  "controls": "Same coordinate-only targets, cold plain and negation-aware Pollard rho, with Fp field-operation counters; no E2E candidate claim",
+  "curves": [
+    {
+      "a": 21,
+      "b": 1717,
+      "p": 20011,
+      "r": 19979
+    },
+    {
+      "a": 22,
+      "b": 267,
+      "p": 40009,
+      "r": 40111
+    }
+  ],
+  "primary_endpoint": "(base and pair setup + mean full trial field operations times B / exact p_rel) / sqrt(r); B is an optimistic relation count, not a rank certificate",
+  "schema": "implicit-displacement-freeze/v1",
+  "source_sha256": {
+    "controls.py": "dee00fc6076e4051a6449a8523699751c7f62301c5349f700bf6c011ad2ebe19",
+    "micro.py": "75aa1e0b2b78538709e660d6143fdcc30847e3b345f5b16b164f16afc00452cc",
+    "screen.py": "b74065b056a24704c72711da2465573526a2ecd2727595851a5b3d8ff4953014"
+  },
+  "stage": "final",
+  "target_law": "SHA256-seeded coordinate x rejection with random y sign; reject base, negative base, infinity and duplicates; no scalar input",
+  "targets_per_curve": 8
+}

@@ -59,10 +59,18 @@ WALK  ?= sigma
 BATCH ?= 16
 
 ifeq ($(WALK),sigma)
-# The campaign fleet's preset (github.com/aburan28/crypto ecc2k130/aws/build.sh):
-# two 256-thread blocks per SM, the Frobenius masks in shared memory.
-THREADS   ?= 256
-MINBLOCKS ?= 2
+# The campaign's walk.  Geometry: one block of 512 threads per SM.  Measured
+# 2026-12-25 on this node (RTX PRO 6000 Max-Q + RTX PRO 4500, both devices
+# under identical load): +3.97% median over the fleet's 2x256 preset across
+# 3 interleaved bench pairs (2454.0 -> 2551.5 M it/s; per-pair +4.02/+4.30/
+# +3.21%).  Points identical (sorted DP-record set hash over both devices),
+# and a 60 s health run on each device checked 10.2M reports fault-free with
+# 88/88 golden-model re-walks.  The campaign fleet's preset (github.com/
+# aburan28/crypto ecc2k130/aws/build.sh) is two 256-thread blocks per SM;
+# fleet builds that pass THREADS/MINBLOCKS explicitly are unaffected.  The
+# Frobenius masks stay in shared memory.
+THREADS   ?= 512
+MINBLOCKS ?= 1
 WALKDEFS  := -DECC_WALK_TABLE=0 -DECC_PACKED_SHARED_SIGMA=1
 else ifeq ($(WALK),table)
 # One block of 512 threads keeps one copy of the 48.7 KB walk table in shared
@@ -98,7 +106,8 @@ DEFS := -DECC_BATCH=$(BATCH) -DECC_THREADS=$(THREADS) -DECC_MINBLOCKS=$(MINBLOCK
         -DECC_PACKED_WEIGHTED_PREFIX=2 -DECC_PACKED_COMPACT_STATE=1 $(WALKDEFS)
 
 .PHONY: all test gpu bench verify health cpu cpu-bench cpu-verify metal metal-test metal-bench \
-        metal-verify clean
+        metal-verify ecdlp-test ecdlp-bench ecdlp-gate ecdlp-rr131 ecdlp-net131 ecdlp-gauss131 \
+        ecdlp-e2e clean
 
 all: test
 
@@ -222,6 +231,111 @@ $(CLIENT): src/ec2k_gpu.cu $(HDRS) $(BUILD)/model.o $(OBJ)/hostcheck.o | $(OBJ)
 
 bench: $(CLIENT)
 	$(CLIENT) bench --steps 1024 --launches 64
+
+# ---- the auxiliary-prime phase sum (Section 6 of the verified algorithm) ---
+# The box evaluator for the prefix sums: sum_{z in [0,L)^a} gamma^Phi(z) in
+# F_l, with Phi the quadratic form of Section 6.4.  It is the inner loop the
+# Section 6.4 Fourier inversion runs once per node of the auxiliary prime.
+ECDLPTEST := $(BUILD)/ecdlp/ecdlp-test
+ECDLPBENCH := $(BUILD)/ecdlp/ecdlp-bench
+
+$(BUILD)/ecdlp:
+	mkdir -p $@
+
+$(ECDLPTEST): src/ecdlp_test.cu src/ecdlp_phase.cu $(HDRS) | $(BUILD)/ecdlp
+	$(check-ptxas)
+	$(NVCC) -O3 -std=c++17 $(ARCH) $(DEFS) -Xptxas -v -lineinfo -Xcompiler -O3 \
+	    -Iinclude src/ecdlp_test.cu src/ecdlp_phase.cu -o $@ 2>&1 \
+	    | grep -E "Compiling entry|Used|spill|error" | grep -v "0 bytes spill" || true
+	@test -x $@
+
+$(ECDLPBENCH): src/ecdlp_bench.cu src/ecdlp_phase.cu $(HDRS) | $(BUILD)/ecdlp
+	$(check-ptxas)
+	$(NVCC) -O3 -std=c++17 $(ARCH) $(DEFS) -Xptxas -v -lineinfo -Xcompiler -O3 \
+	    -Iinclude src/ecdlp_bench.cu src/ecdlp_phase.cu -o $@ 2>&1 \
+	    | grep -E "Compiling entry|Used|spill|error" | grep -v "0 bytes spill" || true
+	@test -x $@
+
+# The device check: the kernel against the plain reference on small boxes and
+# against an independent host transcription of the row algorithm on large ones.
+ecdlp-test: $(ECDLPTEST)
+	$(ECDLPTEST) 0
+
+ecdlp-bench: $(ECDLPBENCH)
+	$(ECDLPBENCH) 0 3 256 20
+
+# The two-half gate on the Certicom ECC2K-130 challenge: the CM splits of the
+# group order and of the prime subgroup order, and the cost model.  The
+# device result is compared with the host reference on every run.
+ECDLPGATE := $(BUILD)/ecdlp/ecdlp-gate
+
+$(ECDLPGATE): src/ecdlp_gate.cu include/ca_gate.cuh $(HDRS) | $(BUILD)/ecdlp
+	$(check-ptxas)
+	$(NVCC) -O3 -std=c++17 $(ARCH) $(DEFS) -Xptxas -v -lineinfo -Xcompiler -O3 \
+	    -Iinclude src/ecdlp_gate.cu -o $@ 2>&1 \
+	    | grep -E "Compiling entry|Used|spill|error" | grep -v "0 bytes spill" || true
+	@test -x $@
+
+ecdlp-gate: $(ECDLPGATE)
+	$(ECDLPGATE) 0
+
+# Stage-2 (uncolored.md + elliptic-moments.md) d x N Riemann-Roch evaluation
+# matrix and Frobenius-twisted Cauchy-Binet (1 + 2^k)-moment engine on ECC2K-130.
+ECDLPRR131 := $(BUILD)/ecdlp/ecdlp-rr131
+ECDLP_DEVICE ?= 1
+
+$(ECDLPRR131): src/ecdlp_rr131.cu include/ecdlp_rr131.cuh $(HDRS) | $(BUILD)/ecdlp
+	$(check-ptxas)
+	$(NVCC) -O3 -std=c++17 $(ARCH) -Xptxas -v -lineinfo -Xcompiler -O3 \
+	    -Iinclude src/ecdlp_rr131.cu -o $@ 2>&1 \
+	    | grep -E "Compiling entry|Used|spill|error" | grep -v "0 bytes spill" || true
+	@test -x $@
+
+ecdlp-rr131: $(ECDLPRR131)
+	$(ECDLPRR131) --verify --device $(ECDLP_DEVICE)
+
+# GF(2^131) rank-2 elliptic net (Stange DoubleAndAdd + Elliptic Somos-4 range
+# kernel) and Zhang Section 4 GPU sphere-sum + witness-extraction solver.
+ECDLPNET131 := $(BUILD)/ecdlp/ecdlp-net131
+
+$(ECDLPNET131): src/ecdlp_net131.cu include/ecdlp_net131.cuh $(HDRS) | $(BUILD)/ecdlp
+	$(check-ptxas)
+	$(NVCC) -O3 -std=c++17 $(ARCH) -DECC_PACKED_INLINE_POLY=0 -DNET_RANGE_BATCH=8 -DNET_RAY_LB=2 \
+	    -Xptxas -v -lineinfo -Xcompiler -O3 -Iinclude src/ecdlp_net131.cu -o $@ 2>&1 \
+	    | grep -E "Compiling entry|Used|spill|error" | grep -v "0 bytes spill" || true
+	@test -x $@
+
+ecdlp-net131: $(ECDLPNET131)
+	$(ECDLPNET131) --verify --sphere-solve --device $(ECDLP_DEVICE)
+
+# Warp-cooperative CUDA evaluator of lattice-Gaussian sums by the
+# middle-lattice.md eq. (6) partial-Poisson middle-band factorization.
+ECDLPGAUSS131 := $(BUILD)/ecdlp/ecdlp-gauss131
+
+$(ECDLPGAUSS131): src/ecdlp_gauss131.cu include/ecdlp_gauss131.cuh $(HDRS) | $(BUILD)/ecdlp
+	$(check-ptxas)
+	$(NVCC) -O3 -std=c++17 $(ARCH) -Xptxas -v -lineinfo -Xcompiler -O3 \
+	    -Iinclude src/ecdlp_gauss131.cu -o $@ 2>&1 \
+	    | grep -E "Compiling entry|Used|spill|error" | grep -v "0 bytes spill" || true
+	@test -x $@
+
+ecdlp-gauss131: $(ECDLPGAUSS131)
+	$(ECDLPGAUSS131) --verify --device $(ECDLP_DEVICE)
+
+# Unified Section 7 reduced-period slab + Gauss-Legendre + lattice-Gaussian
+# batch evaluator (f64 and 256-bit Q64.192 dyadic) for the Rust e2e driver.
+ECDLPE2E := $(BUILD)/ecdlp/ecdlp-e2e
+
+$(ECDLPE2E): src/ecdlp_e2e.cu include/ecdlp_e2e.cuh include/ecdlp_dyadic256.cuh include/ca_gate.cuh $(HDRS) | $(BUILD)/ecdlp
+	$(check-ptxas)
+	$(NVCC) -O3 -std=c++17 $(ARCH) -Xptxas -v -lineinfo -Xcompiler -O3,-pthread \
+	    -Iinclude src/ecdlp_e2e.cu -o $@.tmp 2>&1 \
+	    | grep -E "Compiling entry|Used|spill|error" | grep -v "0 bytes spill" || true
+	mv -f $@.tmp $@
+	@test -x $@
+
+ecdlp-e2e: $(ECDLPE2E)
+	$(ECDLPE2E) --verify --device $(ECDLP_DEVICE)
 
 # dp-weight 46 makes a point appear about once in 2^13 steps, so six launches
 # of 96 steps report hundreds of thousands of points; the first 300 are

@@ -1,0 +1,6 @@
+[package]
+name = "lhw_modular_filter_price"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]

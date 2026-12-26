@@ -251,10 +251,12 @@ static _Noreturn void usage(void)
         "            [--max-seconds S] [--max-walkers W] [--checkin-every N]\n"
         "            [--lease-secs S] [--idle-when-solved]\n"
         "  coord-status [--coordinator URL] [--token-file F]\n"
-        "  wide  gen|bsgs|kangaroo|rho|dlog --group zp|ec --p P [--a A --b B] [--order N]\n"
+        "  wide  gen|bsgs|kangaroo|rho|gpu-rho|dlog --group zp|ec --p P [--a A --b B] [--order N]\n"
         "        [--cofactor C] --g G --h H [--lo LO --width W] [--q Q] [--x X] [--seed S]\n"
+        "        rho also takes [--dp-bits D] [--max-ops M] [--r R] [--walks W]\n"
         "        groups and discrete logs for primes, orders and scalars up to 2^256\n"
-        "        (P, N, scalars: decimal or 0x hex; EC points: \"x,y\" or O; width, q < 2^64)\n");
+        "        (P, N, scalars: decimal or 0x hex; EC points: \"x,y\" or O; width < 2^64;\n"
+        "        rho's prime subgroup order q < 2^256)\n");
     exit(2);
 }
 
@@ -2023,14 +2025,62 @@ static int cmd_wide(void)
         rc = ca_wpohlig_hellman(&g, &base, &target, NULL, NULL, NULL, &x, &st);
     } else if (!strcmp(op, "rho")) {
         ca_u256 q = opt_u256("--q");
-        uint64_t q64;
-        if (!ca_u256_to_u64(&q, &q64)) die("--q (prime subgroup order) must be below 2^64");
         ca_rho_params rp;
         ca_rho_params_default(&rp);
         rp.seed = opt_u64("--seed", 0);
-        uint64_t d;
-        rc = ca_wrho_solve(&g, &base, &target, q64, &rp, &d, &st);
-        if (rc == CA_OK) ca_u256_from_u64(&x, d);
+        if (opt("--dp-bits")) rp.dp_bits = (int32_t)opt_u64("--dp-bits", 0);
+        if (opt("--max-ops")) rp.max_ops = opt_u64("--max-ops", 0);
+        if (opt("--r")) rp.r = (uint32_t)opt_u64("--r", 0);
+        if (opt("--walks")) rp.walks_per_thread = (uint32_t)opt_u64("--walks", 0);
+        rc = ca_wrho_solve_u256(&g, &base, &target, &q, &rp, &x, &st);
+    } else if (!strcmp(op, "gpu-rho")) {
+        /* The two-limb GPU rho for p < 2^128 and prime subgroup order
+         * q < 2^128: same flags as `solve --alg gpu-rho`, plus the
+         * durable-run flags of the other wide solvers. */
+        ca_gpu_rho_params gp;
+        ca_gpu_rho_params_default(&gp);
+        const char *be = opt("--backend");
+        if (be) {
+            if (!strcmp(be, "auto"))
+                gp.backend = CA_GPU_BACKEND_AUTO;
+            else if (!strcmp(be, "cuda"))
+                gp.backend = CA_GPU_BACKEND_CUDA;
+            else if (!strcmp(be, "emulate"))
+                gp.backend = CA_GPU_BACKEND_EMULATE;
+            else
+                die("--backend must be auto, cuda or emulate");
+        }
+        gp.device = opt("--device") ? opt_i32_auto("--device") : 0;
+        gp.threads_per_block = opt_u32("--tpb", 0);
+        gp.blocks = opt_u32("--blocks", 0);
+        gp.steps_per_launch = opt_u32("--steps", 0);
+        gp.r = opt_u32("--r", 0);
+        gp.dp_bits = opt_i32_auto("--dp-bits");
+        gp.negation_map = !flag("--no-negation");
+        gp.seed = opt_u64("--seed", 0);
+        gp.max_ops = opt_u64("--max-ops", 0);
+        const char *ckpt = opt("--checkpoint");
+        if (ckpt) {
+            rc = ca_gpu_wrho_solve_checkpointed(&g, &base, &target, &gp, ckpt,
+                                                opt_u32("--progress-secs", 0),
+                                                opt_u32("--checkpoint-secs", 0),
+                                                flag("--verbose") ? 1 : 0, &x, &st);
+        } else {
+            rc = ca_gpu_wrho_solve(&g, &base, &target, &gp, &x, &st);
+        }
+        if (rc == CA_OK) {
+            printf("{\"status\":\"ok\",\"alg\":\"gpu-rho\",");
+            print_u256_json("x", &x);
+            printf(",\"launches\":%u,", st.reserved);
+            print_stats(&st);
+            printf("}\n");
+            return 0;
+        }
+        printf("{\"status\":\"%s\",\"alg\":\"gpu-rho\",", ca_status_string(rc));
+        print_stats(&st);
+        printf("}\n");
+        fprintf(stderr, "error: %s %s\n", ca_status_string(rc), ca_last_error());
+        return 1;
     } else if (!strcmp(op, "bsgs") || !strcmp(op, "kangaroo")) {
         ca_u256 lo;
         if (opt("--lo")) {

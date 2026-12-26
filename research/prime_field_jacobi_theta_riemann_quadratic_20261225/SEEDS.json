@@ -1,0 +1,48 @@
+{
+  "study_id": "PRIME-JACOBI-THETA-RIEMANN-QUADRATIC-RELATIONS-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T06:10:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612257504,
+  "streams": {
+    "curve_gen_h8": 202612257511,
+    "curve_gen_h4": 202612257512,
+    "panel1_arith_pairs": 202612257521,
+    "panel1_ladder_scalars": 202612257522,
+    "panel2_isogeny_pts": 202612257531,
+    "panel2_cofactor_trials": 202612257532,
+    "panel3a_s3_triples": 202612257541,
+    "panel3b_smoothness_pts": 202612257542,
+    "panel3b_energy_samples": 202612257543,
+    "panel3c_rho_targets": 202612257551,
+    "panel3c_rho_walks": 202612257552,
+    "panel3c_ic_targets": 202612257553,
+    "panel3c_ic_relations": 202612257554
+  },
+  "h8_curve_bits": [
+    12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 19, 19, 20, 20
+  ],
+  "h4_curve_bits": [
+    12, 13, 14, 15, 16, 17, 18, 19, 20
+  ],
+  "panel1_params": {
+    "pairs_per_curve": 200,
+    "doublings_per_curve": 100,
+    "ladder_scalars_per_curve": 20
+  },
+  "panel2_params": {
+    "isogeny_pts_per_curve": 200,
+    "cofactor_trials_per_curve": 32
+  },
+  "panel3_params": {
+    "s3_triples_per_curve": 200,
+    "smoothness_curves": 16,
+    "smoothness_pts_per_curve": 2500,
+    "smoothness_fb_density": 0.05,
+    "energy_sample_cap": 96,
+    "s3_yield_trials_per_curve": 400,
+    "ecdlp_max_bits": 18,
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4
+  }
+}

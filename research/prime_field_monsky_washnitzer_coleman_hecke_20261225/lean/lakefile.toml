@@ -1,0 +1,5 @@
+name = "monsky_washnitzer_coleman_hecke"
+defaultTargets = ["MonskyWashnitzerColemanHecke"]
+
+[[lean_lib]]
+name = "MonskyWashnitzerColemanHecke"

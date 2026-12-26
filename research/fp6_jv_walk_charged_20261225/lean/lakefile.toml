@@ -1,0 +1,6 @@
+name = "fp6JvWalkCharged"
+version = "0.1.0"
+defaultTargets = ["Fp6JvWalkCharged"]
+
+[[lean_lib]]
+name = "Fp6JvWalkCharged"

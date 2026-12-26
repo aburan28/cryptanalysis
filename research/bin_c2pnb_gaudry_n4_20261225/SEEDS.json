@@ -1,0 +1,29 @@
+{
+  "schema": "crypto.seeds/v1",
+  "experiment": "BIN-C2PNB-GAUDRY-N4-20261225",
+  "frozen_at": "2026-12-25",
+  "master_seed": 2026122547,
+  "arm_a_c2pnb_curves": [
+    {"name": "c2pnb176v1", "k": 11, "m": 176, "t": 147, "h": 65390, "frozen_rho_bits": 78.10},
+    {"name": "c2pnb208w1", "k": 13, "m": 208, "t": 441, "h": 65096, "frozen_rho_bits": 93.98},
+    {"name": "c2pnb272w1", "k": 17, "m": 272, "t": 251, "h": 65286, "frozen_rho_bits": 125.78},
+    {"name": "c2pnb304w1", "k": 19, "m": 304, "t": 467, "h": 65070, "frozen_rho_bits": 141.71},
+    {"name": "c2pnb368w1", "k": 23, "m": 368, "t": 145, "h": 65392, "frozen_rho_bits": 173.57}
+  ],
+  "arm_b_toy_ladder": {
+    "k_rungs": [5, 7, 9, 11, 13],
+    "live_f4_fglm_trials_per_rung": [8, 8, 8, 6, 6],
+    "mitm_stat_trials_per_rung": {"5": 8000, "7": 8000, "9": 4000},
+    "dlp_solve_seeds": {"k5": [101, 202, 303], "k7": [404, 505, 606]},
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 918273645,
+    "percolation_sim_sizes": [93, 315, 10000, 100000],
+    "percolation_seed": 314159265
+  },
+  "arm_c_null_ladder": {
+    "toy_primes": [19, 23, 29, 31, 37],
+    "deployed_c2tnb_primes": [191, 239, 359, 431],
+    "prime_field_controls": ["secp256k1", "NIST-P256"]
+  },
+  "msolve_crosscheck_seed": 271828182
+}

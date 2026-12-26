@@ -1,0 +1,95 @@
+{
+  "type": "hypothesis",
+  "question_id": "sha256:6191628736d097b8c575784f8d41ff6630f857d77510c43a71818bbed45491e6",
+  "title": "Twisted-Humbert genus-5 cover beats cyclefree_pollard_rho over F_{q^4}",
+  "claim": "Twisted-Humbert V4-quotient genus-5 cover IC uses fewer cold F_q multiplications than cyclefree_pollard_rho over F_{q^4} across q in {7,11,13,17,19}.",
+  "mechanism": "Kani-Rosen V4 splitting of C into E1 x E2 x Jac(C3) reduces relation cost over F_q.",
+  "novelty_status": "adaptation",
+  "arms": {
+    "baseline": {
+      "command": [
+        "python3",
+        "measure_arm.py",
+        "baseline"
+      ],
+      "description": "cyclefree_pollard_rho cold F_q FPM on largest prime subgroup of E(F_{q^4})",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "humbert_g5": {
+      "command": [
+        "python3",
+        "measure_arm.py",
+        "humbert_g5"
+      ],
+      "description": "twisted-Humbert genus-5 V4 cover cold F_q FPM (relation + sparse LA)",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "aa": {
+      "command": [
+        "python3",
+        "measure_arm.py",
+        "aa"
+      ],
+      "description": "A/A baseline control reading identical rho values",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  },
+  "baseline": "baseline",
+  "predictions": [
+    {
+      "metric": "fpm",
+      "arm": "humbert_g5",
+      "relative_to": "baseline",
+      "direction": "decrease",
+      "minimum_effect_ppm": 100000,
+      "kill_below_ppm": 50000,
+      "aggregate": "sum"
+    }
+  ],
+  "controls": [
+    {
+      "kind": "negative",
+      "metric": "fpm",
+      "arm": "aa",
+      "relative_to": "baseline",
+      "max_abs_effect_ppm": 10000,
+      "aggregate": "sum"
+    }
+  ],
+  "confounders": [
+    "small-q sampling variance in smooth 5-tuple hits"
+  ],
+  "falsification_criterion": "Kill if humbert_g5 total cold F_q FPM fails to decrease by >= 5% relative to cyclefree_pollard_rho.",
+  "claim_ceiling": {
+    "tier": "exploratory",
+    "forbids": [
+      "pcc-verified",
+      "cryptographic-scale"
+    ]
+  },
+  "budget": {
+    "wall_clock_seconds_per_run": 30,
+    "max_runs": 30
+  },
+  "code": {
+    "measure_arm.py": "d7d0950dcd206118c738bfc5ad9a18c8568cc8b283735ddaf5d2ad5719ffc117"
+  }
+}

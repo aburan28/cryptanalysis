@@ -1,0 +1,5 @@
+name = "j1728_aut4"
+defaultTargets = ["J1728Aut4"]
+
+[[lean_lib]]
+name = "J1728Aut4"

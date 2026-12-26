@@ -1,0 +1,217 @@
+# Experiment Spec: LHW-MODULAR-FILTER-PRICE-20261223
+# Closing open_next_step atlas lead LEAD-RHO-lhw-modular-filter-price (EXP-LHW-9adf78, H-LHW-371a91, H-LHW-90bf21, IDEA-20260930-750de2)
+# Implementation Commit: 42634d657a4c94dd86c7787364bffa67801e9728
+# Otto Audit Status: accept (score 4480, 4 entries, head sha256:b61fc908709cc0dd95aa707540b0a7e96c72ad294f7c6e5cefb11bc049ecd5f5) [pcc:unverified]
+# Lean 4 Verification: 53 theorems (0 sorry) in research/prime_field_lhw_modular_filter_price_20261223/lean/LhwModularFilterPrice.lean [pcc:unverified]
+# Empirical Verdict: CLOSED_OBSTRUCTED (falsifier_triggered=false, Panel 1 140/140 exact cells, min R_worst=3.8730 >= 0.50, conservation=1.000000, Panel 2 4480/4480 exact solves in 7.584s, visible/mitm<=0.764x vs group_guess/mitm=5.72x-122.64x) [pcc:unverified]
+schema: crypto.experiment/v1
+id: EXP-LHW-MODULAR-FILTER-PRICE-001
+version: 1
+title: "Residue-guess price G_M = |rho_M(W(m, w))| of modular (mod-M) representation filters in prime-order elliptic curve groups (LEAD-RHO-lhw-modular-filter-price)"
+status: draft
+owner: antigravity
+created: "2026-12-23"
+tags:
+  - prime-field-ecdlp
+  - low-hamming-weight
+  - modular-representation-filter
+  - residue-guess-price
+  - mersenne-fermat-folding
+  - lead-atlas-closure
+links:
+  protocol: research/prime_field_lhw_modular_filter_price_20261223/PROTOCOL.md
+  results: research/prime_field_lhw_modular_filter_price_20261223/REPORT.md
+  predecessors:
+    - LEAD-RHO-lhw-modular-filter-price
+    - EXP-LHW-9adf78
+    - H-LHW-371a91
+    - H-LHW-90bf21
+    - IDEA-20260930-750de2
+    - KN-LIT-2177
+question:
+  summary: >-
+    Closing open_next_step generic-rho atlas lead LEAD-RHO-lhw-modular-filter-price
+    (EXP-LHW-9adf78, H-LHW-371a91, IDEA-20260930-750de2): for low-Hamming-weight scalar
+    sets W(m, w) in a prime-order elliptic curve group E(F_p) (p = 2^61 - 1, prime order
+    n > 2^61 > 2^40), what is the exact residue-guess multiplier G_M = |rho_M(W(m, w))|
+    and concentration D_M across Mersenne (2^k - 1), Fermat (2^k + 1), and generic odd
+    prime moduli M, does representation-sum conservation hold identically on disjoint splits,
+    and does hidden x mod M completely erase modular representation-filter speedups in E2E
+    prime-order ECDLP solves compared to visible-scalar filtering and unfiltered Coppersmith
+    split MITM?
+  questions:
+    - id: Q1
+      text: "Across (m, w) in {(16,4), (20,4), (24,4), (24,5), (32,4), (32,5), (40,4)} and 20 Mersenne, Fermat, and odd prime moduli, does exact G_M satisfy G_M >= C(k, w) on all fold moduli, R_worst = min_M(C_M^worst / B) >= 0.50 (outcome E1 of H-LHW-371a91), and exact disjoint-split pair-join conservation S_join(rho_M(W)) == |L_1| * |L_2|?"
+    - id: Q2
+      text: "On E2E prime-order E(F_p) LHW-ECDLP targets (n = 64/cell across (20,4), (24,4), (24,5), (32,4), (32,5)), does visible-residue filtering (planted_visible_mod_M_rep) achieve ~M-fold candidate-pair/table reduction and multi-fold ops30 speedup while hidden-residue group_mod_M_rep_guess completely loses the gain and costs >= 1.0x (and up to G_M-fold) more ops30 than unfiltered coppersmith_split_mitm?"
+    - id: Q3
+      text: "Does a zero-dependency core Lean 4 formalization prove H-LHW-371a91 with >= 24 theorems and 0 sorry (coverage lower bound G_M <= |R_tried|, representation-sum conservation, prime-order visibility obstruction Hom(Z/NZ, Z/MZ) = {0}, and Mersenne/Fermat folding bounds)?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "Panel 1 exact DP and independent exhaustive enumeration agree on 140/140 cells, G_M >= C(k, w) holds everywhere, Mersenne folding satisfies G_{2^k-1} <= sum_{j=1}^w C(k, j) < 2^k - 1 for w < k, blocking positive control P_c achieves C_255/B = 0.1879 <= 0.25 with monotone decay in q, conservation_ratio == 1.000000 everywhere, and R_worst >= 0.50 on every cell (E1)."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "All 4,480/4,480 E2E prime-order E(F_p) solves verify [x]P == Q in < 40 s; planted_visible_mod_M_rep beats coppersmith_split_mitm by ~2.0x-6.0x in ops30 with ~M-fold candidate-pair reduction, whereas hidden-residue group_mod_M_rep_guess pays the residue-guess multiplier and costs >= 5x more ops30 than coppersmith_split_mitm on every (m, w, M) cell (even under optimal descending-mass ordering)."
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: "lean/LhwModularFilterPrice.lean compiles cleanly under leanprover/lean4:v4.34.1 with >= 24 theorems, 0 sorry, zero external dependencies, and standard axioms only."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-lhw-modular-filter-price-20261223
+  commit: 42634d657a4c94dd86c7787364bffa67801e9728
+  frozen:
+    - path: research/prime_field_lhw_modular_filter_price_20261223/PROTOCOL.md
+      sha256: 276cf6db96a848a5621a632feb107b0275f0fd73e0be7fdc7649fd73c66f476f
+    - path: research/prime_field_lhw_modular_filter_price_20261223/PREDICTIONS.md
+      sha256: 7de8f144480e55f67815ab95cf5cf5133f24bdc4a4abd182a87326f3b9000fca
+    - path: research/prime_field_lhw_modular_filter_price_20261223/SEEDS.json
+      sha256: bc4325c54e7cabf856a58a933d71e9e8de3d7cf94bddbdb651fd3e6730a3a2ae
+    - path: research/prime_field_lhw_modular_filter_price_20261223/native/Cargo.toml
+      sha256: fe8a13096ad8bfe3336db819a1eafab0f36c68f4dd63238315d555fa40f44b1e
+    - path: research/prime_field_lhw_modular_filter_price_20261223/lean/LhwModularFilterPrice.lean
+      sha256: 576f1574d501747ce25776e591fa0c2d0d04b2ce629188b4a03ec859fc81484e
+paths:
+  root: research/prime_field_lhw_modular_filter_price_20261223
+  out: research/prime_field_lhw_modular_filter_price_20261223/results
+matrix:
+  axes:
+    panel1_regime: ["16-4", "20-4", "24-4", "24-5", "32-4", "32-5", "40-4"]
+    panel2_regime: ["20-4", "24-4", "24-5", "32-4", "32-5"]
+    panel2_mod: [61, 63, 65, 255]
+    arm:
+      - planted_visible_mod_M_rep
+      - group_mod_M_rep_guess
+      - coppersmith_split_mitm
+      - cyclefree_pollard_rho
+  id_template: "{{panel2_regime}}-M{{panel2_mod}}-{{arm}}"
+steps:
+  - id: rust-tests
+    title: "Run zero-dependency Rust unit tests and clippy verification"
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/prime_field_lhw_modular_filter_price_20261223/native/Cargo.toml]
+    timeout_s: 60
+    on_failure: stop
+  - id: lean-proofs
+    title: "Kernel-check core Lean 4 proofs of H-LHW-371a91 (coverage, conservation, prime-order visibility obstruction, Mersenne/Fermat folding)"
+    scope: once
+    runs_on: host
+    cwd: research/prime_field_lhw_modular_filter_price_20261223/lean
+    argv: [lake, build]
+    timeout_s: 60
+    on_failure: stop
+  - id: measure-modular-filter-price
+    title: "Execute Panel 1 exact residue census (140 cells + controls) and Panel 2 E2E prime-order E(F_p) benchmark (4,480 verified solves)"
+    scope: once
+    runs_on: host
+    needs: [rust-tests, lean-proofs]
+    argv:
+      - cargo
+      - run
+      - --release
+      - --manifest-path
+      - research/prime_field_lhw_modular_filter_price_20261223/native/Cargo.toml
+      - --
+      - --out
+      - research/prime_field_lhw_modular_filter_price_20261223/results/measurements.json
+    timeout_s: 40
+    outputs:
+      - research/prime_field_lhw_modular_filter_price_20261223/results/measurements.json
+    gates:
+      after: [evidence-present]
+    evidence: true
+    on_failure: escalate
+gates:
+  - id: evidence-present
+    kind: checks
+    description: "Structured measurements JSON exists on disk after sweep"
+    checks:
+      - kind: file_exists
+        path: research/prime_field_lhw_modular_filter_price_20261223/results/measurements.json
+    on_fail: escalate
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      paid: false
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.012
+metrics:
+  - id: panel2-exact-recovery-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of 4,480 E2E prime-order E(F_p) solves verifying [x]P == Q, x < 2^m, popcount(x) == w (required 1.0)."
+    source:
+      file: research/prime_field_lhw_modular_filter_price_20261223/results/measurements.json
+      path: panel2_exact_recovery_rate
+    primary: true
+  - id: panel1-min-r-worst
+    kind: derived
+    unit: ratio
+    description: "Minimum worst-case guess-and-kangaroo ratio R_worst = min_M (C_M^worst / B) across all 7 Panel 1 cells (E1 requires >= 0.50)."
+    source:
+      file: research/prime_field_lhw_modular_filter_price_20261223/results/measurements.json
+      path: panel1_min_r_worst
+    primary: true
+  - id: panel1-min-conservation-ratio
+    kind: derived
+    unit: ratio
+    description: "Minimum disjoint-split representation-sum conservation ratio S_join(rho_M(W)) / (|L_1| * |L_2|) across 140 Panel 1 cells (exact 1.0)."
+    source:
+      file: research/prime_field_lhw_modular_filter_price_20261223/results/measurements.json
+      path: panel1_min_conservation_ratio
+    primary: true
+  - id: panel2-min-group-vs-mitm-ops30-ratio
+    kind: derived
+    unit: ratio
+    description: "Minimum ops30 ratio of hidden-residue group_mod_M_rep_guess (descending-mass order) over unfiltered coppersmith_split_mitm across all 20 (m, w, M) cells."
+    source:
+      file: research/prime_field_lhw_modular_filter_price_20261223/results/measurements.json
+      path: panel2_min_group_vs_mitm_ops30_ratio
+    primary: true
+outcome:
+  decision_rules:
+    - id: FALSIFIER-LHW-MODULAR-FILTER-WIN
+      about: [Q1, Q2]
+      when: "any fold modulus violates G_M >= C(k, w), OR Panel 1 R_worst <= 0.25 at >= 2 cells decreasing in m, OR Panel 2 group_mod_M_rep_guess beats coppersmith_split_mitm (< 0.90x ops30), OR disjoint-split conservation_ratio < 1.0"
+      verdict: "falsifier-triggered (counterexample modular filter breaks H-LHW-371a91)"
+    - id: CLOSED-OBSTRUCTED-PROOF-AND-EMPIRICAL
+      about: [Q1, Q2, Q3]
+      when: "panel2_exact_recovery_rate == 1.0 in < 40 s, FALSIFIER-LHW-MODULAR-FILTER-WIN is NOT triggered (R_worst >= 0.50, conservation == 1.0, group_mod_M_rep_guess >= 1.0x coppersmith_split_mitm everywhere), blocking controls pass, and Lean 4 proves H-LHW-371a91 with >= 24 theorems and 0 sorry"
+      verdict: "closed_obstructed (proof + E2E prime-order benchmark confirm residue-guess multiplier G_M completely erases mod-M representation filtering in prime-order groups)"
+  invalidation:
+    - "Any DP vs exhaustive enumeration mismatch in Panel 1, or blocking control M5 / decay ladder failure."
+    - "Any of the 4,480 Panel 2 solves failing [x]P == Q, x < 2^m, or popcount(x) == w."
+    - "Any non-zero sorry or non-standard axiom in lean/LhwModularFilterPrice.lean."
+  censoring:
+    - "Full Panel 1 + Panel 2 runtime must remain strictly < 40 s."
+reporting:
+  results_file: research/prime_field_lhw_modular_filter_price_20261223/REPORT.md
+  required_artifacts:
+    - research/prime_field_lhw_modular_filter_price_20261223/results/measurements.json
+    - research/prime_field_lhw_modular_filter_price_20261223/REPORT.md
+    - research/prime_field_lhw_modular_filter_price_20261223/REPORT.svg
+    - research/prime_field_lhw_modular_filter_price_20261223/REPORT.pdf
+    - research/prime_field_lhw_modular_filter_price_20261223/otto_lab/ledger.jsonl
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+  escalate_on: [gate_failed, step_failed, spec_drift, any_error]

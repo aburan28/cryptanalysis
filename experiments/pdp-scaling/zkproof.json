@@ -1,0 +1,140 @@
+{
+ "artifacts": [
+  {
+   "bytes": 6356,
+   "path": "experiments/pdp-scaling/results/collect_a.jsonl",
+   "sha256": "ffadd671e17918721aba3b1e450b5060d7a5dd1e5e69d01785d3df7ac90fee3b"
+  },
+  {
+   "bytes": 6909,
+   "path": "experiments/pdp-scaling/results/collect_b.jsonl",
+   "sha256": "1cf09b28ceaedc671f85c7636345ed018d5b414f9b9fe811d4b50fc98b709014"
+  },
+  {
+   "bytes": 11129,
+   "path": "experiments/pdp-scaling/results/compact_corpus_100.json",
+   "sha256": "2ccc317a6ca2bcacbac5c15dbbfd3aaafe5875af98579c9886e2627bd5233184"
+  },
+  {
+   "bytes": 473233,
+   "path": "experiments/pdp-scaling/results/compact_milestones.json",
+   "sha256": "a602353a8d7fad78f7af35dd0054a7a74aa57c56c666d8e472958d58380d2f62"
+  },
+  {
+   "bytes": 4339,
+   "path": "experiments/pdp-scaling/results/compact_summary.md",
+   "sha256": "257cb49fcc2023758a9cc9d224cf0f71e9a015712dce874d68e461fe1edaf0bf"
+  },
+  {
+   "bytes": 101220,
+   "path": "experiments/pdp-scaling/results/fixed_phase_larger.json",
+   "sha256": "71173efe0fe527d0552e885eeb012b9125497c20ddbac7ac5561265a66513306"
+  },
+  {
+   "bytes": 186489,
+   "path": "experiments/pdp-scaling/results/fixed_phase_matched.json",
+   "sha256": "9532f74fdaa897864e1c1c68cbb120bbec0af960e96d21a4205398f1f2801564"
+  },
+  {
+   "bytes": 3256,
+   "path": "experiments/pdp-scaling/results/fixed_phase_summary.md",
+   "sha256": "c9a4464aa5ba9f046cc10c4d04e6aa586392825bd103231eafcdc090cfa1e893"
+  },
+  {
+   "bytes": 981,
+   "path": "experiments/pdp-scaling/results/fixed_phase_tests.txt",
+   "sha256": "c0bb8807c08b6f0a5d52851313b512fa8ff214b4a40df5988fce1afde04d6186"
+  },
+  {
+   "bytes": 4220,
+   "path": "experiments/pdp-scaling/results/mitm_m3.csv",
+   "sha256": "7a035d760121b3e02c00a164f4516a21a95ced9feb501124f748e4c7fbbd5060"
+  },
+  {
+   "bytes": 3158,
+   "path": "experiments/pdp-scaling/results/mitm_m4.csv",
+   "sha256": "036b3ea64500353dd36fc46db121c2ed30cc3e4e2e74491fab1c4ca28190ce0e"
+  },
+  {
+   "bytes": 2152,
+   "path": "experiments/pdp-scaling/results/mitm_m5.csv",
+   "sha256": "e28e33608cab0da4c6d64309d8e972dbefc0d7b2ca02f9fb99f89d6fdc5bdd7b"
+  },
+  {
+   "bytes": 3170,
+   "path": "experiments/pdp-scaling/results/msolve_m3.csv",
+   "sha256": "480bae7c58ad0a1852d1f3b9e152119ab8fd3ea0da285a90ddc429658b152cfd"
+  },
+  {
+   "bytes": 3219,
+   "path": "experiments/pdp-scaling/results/sat_m3.csv",
+   "sha256": "af6bdc0af43a0e391bcb818303d66dad10b95cea8bd1959f434302872c4783f4"
+  },
+  {
+   "bytes": 1336,
+   "path": "experiments/pdp-scaling/results/sat_m3_random.csv",
+   "sha256": "4dd3d0c6ba8f39174fb02aa810ec836eefc3ddf5ba1586b464012278accdb6a7"
+  },
+  {
+   "bytes": 1968,
+   "path": "experiments/pdp-scaling/results/sat_m4.csv",
+   "sha256": "4040e1654eb93fcca834ff3e4c5360e7e709afa6bb6275d7a526f3c042476092"
+  },
+  {
+   "bytes": 1356,
+   "path": "experiments/pdp-scaling/results/sat_m5.csv",
+   "sha256": "074662a766a91561aa9dd54c9a31ac6cbdfe2342bfe12bba576f3f3d2607a470"
+  },
+  {
+   "bytes": 218091,
+   "path": "experiments/pdp-scaling/results/toy_domain_matched.json",
+   "sha256": "fd5ab534b6a2213115cb1ae59de2bf295256f07efce4c745cdaddc98e2dc116f"
+  },
+  {
+   "bytes": 1001,
+   "path": "experiments/pdp-scaling/results/toy_domain_summary.md",
+   "sha256": "f5a4384753154d721319643f08e414cd7dd0a44b39e6e719861e1c6d2a368635"
+  },
+  {
+   "bytes": 2102,
+   "path": "experiments/pdp-scaling/results/toy_domain_tests.txt",
+   "sha256": "50cca6ce0767d95379a7be99a3a36a9416f8faeb5048719dd59b7df92da41189"
+  },
+  {
+   "bytes": 4815,
+   "path": "experiments/pdp-scaling/results/wdsat_fork_m3.csv",
+   "sha256": "8b91c57ee11a6242b7affeb967392445b47b425ea572504eb48457357f888d51"
+  },
+  {
+   "bytes": 3915,
+   "path": "experiments/pdp-scaling/results/wdsat_fork_xg_m3.csv",
+   "sha256": "6a1a2d30e495b6e57bde8320e943d6d5321f47a8892dd537e7d72071c8b25ca6"
+  },
+  {
+   "bytes": 9225,
+   "path": "experiments/pdp-scaling/results/wdsat_m3.csv",
+   "sha256": "f2c8722f625d79d75e347d6401df5853647dd8bad4522a7adfaffd34e8cf477f"
+  },
+  {
+   "bytes": 5825,
+   "path": "experiments/pdp-scaling/results/wdsat_trace_m3.csv",
+   "sha256": "0c25c2dc1cb05fae6d0cf020cd9d88871614eadef6944f87d8024add5a57efb7"
+  },
+  {
+   "bytes": 3795,
+   "path": "experiments/pdp-scaling/results/wdsat_xg_m3.csv",
+   "sha256": "7a759d122a931fd6a6c4c69b332bd86de302b5b8055416d311fc2e00661eeaf1"
+  }
+ ],
+ "attestation_id": "09e1dc7c7be43417e52fbcffc56d53aebdcde9dfdd268a5de5d522693c5b1ac7",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "pdp-scaling",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/pdp-scaling/spec.yaml",
+  "sha256": "05a88df3946608979f84c31bb04562650f9562cb5eb684aa4a778f08726b8f91"
+ },
+ "zk_proof": false
+}

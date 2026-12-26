@@ -1,0 +1,37 @@
+{
+  "schema": "cheon-widening-regime.predictions/v1",
+  "study_id": "CHEON-WIDENING-REGIME-20261215",
+  "frozen_before_outcomes": true,
+  "hypothesis_under_test": {
+    "id": "H-XEDN-4a5b50 (widening-regime successor)",
+    "statement_scope": "Does the prescribed-lift family ever produce a row outside the degree-through-three alias span, and does a wider regime (larger subgroups, wider relation boxes) change that? No claim about the original 32-pair corpus, which stays VLT1 ciphertext remotely."
+  },
+  "predictions": [
+    {
+      "id": "P1",
+      "prediction": "Continuity and losslessness at bound 8: the box arm and the selector+screen arm produce identical ordered relation rows and identical target recovery sets on all six primes; on p=43 and p=101 the bound-8 relation rows equal the frozen selector+screen panel's rows (16 and 1 relations).",
+      "falsifier": "Any row or recovery-set difference between the arms at bound 8, or any difference against the frozen selector+screen data on the old primes."
+    },
+    {
+      "id": "P2",
+      "prediction": "Monotonicity: certified relation counts are non-decreasing across the bound arms B=8, 16, 32 on every prime, and strictly increasing on at least one prime.",
+      "falsifier": "Any prime where a wider box produces fewer certified relations, or no strict increase anywhere."
+    },
+    {
+      "id": "P3",
+      "prediction": "The bet: non-alias rank beyond degree three is at least 1 on at least one (prime, bound >= 16) cell.",
+      "falsifier": "Non-alias rank zero on every cell including the widened arms."
+    },
+    {
+      "id": "P4",
+      "prediction": "Every returned coordinate-only candidate on both arms is coordinate-checked and correct.",
+      "falsifier": "Any invalid or incorrect returned candidate."
+    },
+    {
+      "id": "P5",
+      "prediction": "Starvation: the bound-8 arm produces at most 4 certified relations in total across the four new primes (131, 353, 461, 563), and at least one new prime produces none.",
+      "falsifier": "More than 4 bound-8 relations across the new primes, or every new prime producing at least one."
+    }
+  ],
+  "decision": "A positive non-alias rank on any widened cell reopens the family's promotion question at that regime and is reported with its exact row and alias classification; an all-zero outcome is a strong bounded negative (the alias span covers even wide boxes at these sizes) and is retained as such. Any incomplete run is inconclusive, not negative."
+}

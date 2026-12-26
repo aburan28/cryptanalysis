@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="230" viewBox="0 0 680 230">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="340" y="22" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">Pooled 24-26 Bit Ratios vs glv6_only (1.0 = Parity, Lower Is Better) [pcc:unverified]</text>
+<line x1="60" y1="171.1" x2="650" y2="171.1" stroke="#e2e8f0" stroke-width="1"/>
+<text x="54" y="174.1" font-family="DejaVu Sans, sans-serif" font-size="9" text-anchor="end" fill="#475569">0.80</text>
+<line x1="60" y1="151.6" x2="650" y2="151.6" stroke="#dc2626" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="54" y="154.6" font-family="DejaVu Sans, sans-serif" font-size="9" text-anchor="end" fill="#475569">0.94</text>
+<line x1="60" y1="143.3" x2="650" y2="143.3" stroke="#334155" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="54" y="146.3" font-family="DejaVu Sans, sans-serif" font-size="9" text-anchor="end" fill="#475569">1.00</text>
+<line x1="60" y1="115.5" x2="650" y2="115.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="54" y="118.5" font-family="DejaVu Sans, sans-serif" font-size="9" text-anchor="end" fill="#475569">1.20</text>
+<line x1="60" y1="87.7" x2="650" y2="87.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="54" y="90.7" font-family="DejaVu Sans, sans-serif" font-size="9" text-anchor="end" fill="#475569">1.40</text>
+<line x1="60" y1="59.9" x2="650" y2="59.9" stroke="#e2e8f0" stroke-width="1"/>
+<text x="54" y="62.9" font-family="DejaVu Sans, sans-serif" font-size="9" text-anchor="end" fill="#475569">1.60</text>
+<text x="165" y="203" font-family="DejaVu Sans, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#1e293b">Steps Ratio</text>
+<rect x="111.0" y="156.8" width="34" height="28.2" fill="#2563eb" rx="2"/>
+<text x="128.0" y="152.8" font-family="DejaVu Sans, sans-serif" font-size="8" text-anchor="middle" fill="#0f172a">0.903</text>
+<rect x="149.0" y="155.1" width="34" height="29.9" fill="#0d9488" rx="2"/>
+<text x="166.0" y="151.1" font-family="DejaVu Sans, sans-serif" font-size="8" text-anchor="middle" fill="#0f172a">0.915</text>
+<rect x="187.0" y="169.6" width="34" height="15.4" fill="#d97706" rx="2"/>
+<text x="204.0" y="165.6" font-family="DejaVu Sans, sans-serif" font-size="8" text-anchor="middle" fill="#0f172a">0.811</text>
+<text x="355" y="203" font-family="DejaVu Sans, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#1e293b">ops30 Ratio</text>
+<rect x="301.0" y="88.5" width="34" height="96.5" fill="#2563eb" rx="2"/>
+<text x="318.0" y="84.5" font-family="DejaVu Sans, sans-serif" font-size="8" text-anchor="middle" fill="#0f172a">1.394</text>
+<rect x="339.0" y="114.6" width="34" height="70.4" fill="#0d9488" rx="2"/>
+<text x="356.0" y="110.6" font-family="DejaVu Sans, sans-serif" font-size="8" text-anchor="middle" fill="#0f172a">1.206</text>
+<rect x="377.0" y="57.3" width="34" height="127.7" fill="#d97706" rx="2"/>
+<text x="394.0" y="53.3" font-family="DejaVu Sans, sans-serif" font-size="8" text-anchor="middle" fill="#0f172a">1.619</text>
+<text x="545" y="203" font-family="DejaVu Sans, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#1e293b">Wall ns Ratio</text>
+<rect x="491.0" y="142.0" width="34" height="43.0" fill="#2563eb" rx="2"/>
+<text x="508.0" y="138.0" font-family="DejaVu Sans, sans-serif" font-size="8" text-anchor="middle" fill="#0f172a">1.009</text>
+<rect x="529.0" y="139.4" width="34" height="45.6" fill="#0d9488" rx="2"/>
+<text x="546.0" y="135.4" font-family="DejaVu Sans, sans-serif" font-size="8" text-anchor="middle" fill="#0f172a">1.028</text>
+<rect x="567.0" y="132.6" width="34" height="52.4" fill="#d97706" rx="2"/>
+<text x="584.0" y="128.6" font-family="DejaVu Sans, sans-serif" font-size="8" text-anchor="middle" fill="#0f172a">1.077</text>
+<rect x="120" y="213" width="10" height="10" fill="#2563eb" rx="1"/>
+<text x="134" y="222" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155">full</text>
+<rect x="250" y="213" width="10" height="10" fill="#0d9488" rx="1"/>
+<text x="264" y="222" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155">fused_1mul</text>
+<rect x="380" y="213" width="10" height="10" fill="#d97706" rx="1"/>
+<text x="394" y="222" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155">fused_1mul_k3</text>
+<line x1="515" y1="218" x2="532" y2="218" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3,2"/>
+<text x="536" y="222" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#dc2626">0.94 step gate</text>
+</svg>

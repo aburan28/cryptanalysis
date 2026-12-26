@@ -1,0 +1,66 @@
+{
+  "type": "hypothesis",
+  "question_id": "sha256:f395456f9cee49bc4b58d567c0330bd357e3e120671e0658d9fe2cf4f8b84c74",
+  "title": "L4 Bellman optimal rank-verification stopping vs fixed 1.10x over-collection and per-step online pivot tracking",
+  "claim": "Bellman zero-excess rank-verification stopping reduces required relation queries by >= 15% (>= 150000 ppm) relative to fixed 1.10x over-collection at (n=22, B=256, m=3).",
+  "mechanism": "Dynamic-programming causal-slack verification cadence delta*(R) = (B - 1) - R stops at exact hitting time tau_{B-1} with zero excess rows, eliminating fixed over-collection slack.",
+  "novelty_status": "adaptation",
+  "arms": {
+    "fixed_overcollect": {
+      "command": ["python3", "run_arm.py", "l4", "fixed_overcollect"],
+      "seeds": [1, 2, 3, 4, 5, 6],
+      "description": "Fixed 1.10x nominal over-collection budget"
+    },
+    "bellman_optimal": {
+      "command": ["python3", "run_arm.py", "l4", "bellman_optimal"],
+      "seeds": [1, 2, 3, 4, 5, 6],
+      "description": "Bellman SDP zero-excess rank-verification scheduler"
+    },
+    "online_pivot": {
+      "command": ["python3", "run_arm.py", "l4", "online_pivot"],
+      "seeds": [1, 2, 3, 4, 5, 6],
+      "description": "Per-step online Gaussian pivot tracker"
+    },
+    "online_aa": {
+      "command": ["python3", "run_arm.py", "l4", "online_aa"],
+      "seeds": [1, 2, 3, 4, 5, 6],
+      "description": "Disjoint-seed A/A negative control on online_pivot"
+    }
+  },
+  "baseline": "fixed_overcollect",
+  "predictions": [
+    {
+      "metric": "queries",
+      "arm": "bellman_optimal",
+      "relative_to": "fixed_overcollect",
+      "direction": "decrease",
+      "minimum_effect_ppm": 150000,
+      "kill_below_ppm": 100000
+    }
+  ],
+  "controls": [
+    {
+      "kind": "negative",
+      "metric": "queries",
+      "arm": "online_aa",
+      "relative_to": "online_pivot",
+      "max_abs_effect_ppm": 150000
+    }
+  ],
+  "confounders": [
+    "Coupon-collector tail stragglers when tau_{B-1} exceeds nominal 1.10x budget",
+    "Batch rank-check overhead versus per-step incremental pivot reduction"
+  ],
+  "falsification_criterion": "Refuted if query reduction of bellman_optimal relative to fixed_overcollect is < 10% (< 100000 ppm), proving optimal stopping is strictly a < 10% constant-factor scheduler.",
+  "claim_ceiling": {
+    "tier": "toy",
+    "forbids": ["asymptotic_exponent_reduction", "beats_pollard_rho"]
+  },
+  "budget": {
+    "wall_clock_seconds_per_run": 60,
+    "max_runs": 24
+  },
+  "code": {
+    "run_arm.py": "3fde9ae1e34cefcee8734e7ebac2f40d44d7fac4e5d332f0b22e086a955cf9ec"
+  }
+}

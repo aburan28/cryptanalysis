@@ -1,0 +1,109 @@
+{
+  "arms": {
+    "c5_plain_macaulay": {
+      "command": [
+        "python3",
+        "run_arm.py",
+        "c5_plain_macaulay"
+      ],
+      "description": "C5 baseline storing K=16 plain target-transferable Macaulay clauses",
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    "c5_plain_macaulay_aa": {
+      "command": [
+        "python3",
+        "run_arm.py",
+        "c5_plain_macaulay_aa"
+      ],
+      "description": "Independent-seed A/A negative control for c5_plain_macaulay",
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    "l6_orbit_equivariant": {
+      "command": [
+        "python3",
+        "run_arm.py",
+        "l6_orbit_equivariant"
+      ],
+      "description": "L6 equivariant Orbit Propagator storing K=16 G-orbit representatives plus sound S_3 online nogood orbits",
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    "planted_control": {
+      "command": [
+        "python3",
+        "run_arm.py",
+        "planted_control"
+      ],
+      "description": "Synthetic S_3 x Z/B Z-invariant circular pigeonhole SAT positive control",
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "baseline": "c5_plain_macaulay",
+  "budget": {
+    "max_runs": 12,
+    "wall_clock_seconds_per_run": 120
+  },
+  "claim": "L6 G-orbit learning collapses prime-field m=3 Semaev CDCL conflicts by >= 85% (850,000 ppm) relative to C5, matching G = S_3 x Z/B Z invariant systems",
+  "claim_ceiling": {
+    "forbids": [
+      "sub-rho ECDLP runtime claim"
+    ],
+    "tier": "toy"
+  },
+  "code": {
+    "run_arm.py": "5e8dbbece7f6025382b6b41570f3a17b7a708508a47de36cba6e010d5576e18a"
+  },
+  "confounders": [
+    "Constant-factor S_3 slot symmetry (|S_3|=6) vs growing Z/B Z shift symmetry",
+    "Instrument power verified by planted_control (> 99% collapse when S_3 x Z/B Z holds)"
+  ],
+  "controls": [
+    {
+      "arm": "c5_plain_macaulay_aa",
+      "kind": "negative",
+      "max_abs_effect_ppm": 250000,
+      "metric": "conflicts",
+      "relative_to": "c5_plain_macaulay"
+    },
+    {
+      "arm": "planted_control",
+      "direction": "decrease",
+      "kind": "positive",
+      "metric": "conflicts",
+      "minimum_effect_ppm": 850000,
+      "relative_to": "c5_plain_macaulay"
+    }
+  ],
+  "falsification_criterion": "Refuted if conflict reduction falls below 780,000 ppm (trapped below the |S_3|=6 constant-factor ceiling with e_norm >= 0.70)",
+  "mechanism": "Requires cyclic Z/B Z index-shift orbits to transfer across or within fixed-target Semaev S_3(x(P_{i_1}), x(P_{i_2}), x(P_{i_3}), x_R) = 0 constraints",
+  "novelty_status": "speculative",
+  "parent": "sha256:85e9e13dffc8f9d4aa4b5cab89283dea7b81b7967cfe3b5db26792c63de9294e",
+  "predictions": [
+    {
+      "arm": "l6_orbit_equivariant",
+      "direction": "decrease",
+      "kill_below_ppm": 780000,
+      "metric": "conflicts",
+      "minimum_effect_ppm": 850000,
+      "relative_to": "c5_plain_macaulay"
+    }
+  ],
+  "question_id": "sha256:2855a54b3264d67d96ad7b2644664eee62ff51b55e003b5379c43d10be33c0ab",
+  "title": "L6 equivariant G-orbit propagator achieves sub-enumerative (> 85%) conflict collapse beyond the |S_3|=6 slot-symmetry ceiling",
+  "type": "hypothesis"
+}

@@ -1,0 +1,21 @@
+error[E0425]: cannot find value `search` in this scope
+    --> suite/tests/cm19/kernels.rs:3861:14
+     |
+3861 |     for w in search.records {
+     |              ^^^^^^ not found in this scope
+
+error[E0425]: cannot find value `search` in this scope
+    --> suite/tests/cm19/kernels.rs:3865:71
+     |
+3865 |             values[i + 1] = apply_stable(values[a], values[b], k, s, &search.powers);
+     |                                                                       ^^^^^^ not found in this scope
+
+error[E0425]: cannot find value `search` in this scope
+    --> suite/tests/cm19/kernels.rs:3870:44
+     |
+3870 |             .map(|&v| canonical_stable(v, &search.powers))
+     |                                            ^^^^^^ not found in this scope
+
+error: aborting due to 3 previous errors
+
+For more information about this error, try `rustc --explain E0425`.

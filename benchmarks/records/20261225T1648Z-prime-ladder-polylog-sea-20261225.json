@@ -1,0 +1,118 @@
+{
+  "branch": "research/prime-ladder-polylog-sea-20261225",
+  "closed_utc": "2026-12-25T16:51:20+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/tmp/plps_target/release/prime_ladder_polylog_sea",
+        "--seeds",
+        "research/prime_field_ladder_polylog_sea_20261225/SEEDS.json",
+        "--out",
+        "research/prime_field_ladder_polylog_sea_20261225/results/summary.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T16:48:06+00:00",
+      "wall_s": 13.674
+    }
+  ],
+  "commit": "ddcabd7dcac08db3be78f6e3b0a6af6a44efe5af",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T16:48:05+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1648Z-prime-ladder-polylog-sea-20261225",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 36,
+      "name": "f4_rows_exponent",
+      "note": "OLS slope of log2(F4 rows reduced) vs scalar bits b=3..8 against matched W=16 Pollard kangaroo slope 0.5309 [pcc:unverified]",
+      "reference": 0.530874,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.389924
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 36,
+      "name": "f4_cells_exponent",
+      "note": "OLS slope of log2(peak F4 Macaulay cells) vs scalar bits b=3..8 against matched W=16 Pollard kangaroo [pcc:unverified]",
+      "reference": 0.530874,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.280042
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "wall_total_s",
+      "note": "Total clean-tree wall time for all 3 empirical panels from frozen SEEDS.json [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 13.6704
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1024,
+      "name": "polylog_reciprocity_verified",
+      "note": "Exact Weil reciprocity checks passing prod_P d_P(f,g)==1 across 16 prime-order curves [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1024.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 192,
+      "name": "sea_classification_matches",
+      "note": "Exact SEA Elkies/Atkin classification parity across 48 prime-order curves x ell in {3,5,7,11} [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 192.0
+    }
+  ],
+  "problem": "ecdlp:prime-ladder-polylog-sea",
+  "raw": [
+    {
+      "bytes": 12260,
+      "path": "research/prime_field_ladder_polylog_sea_20261225/results/summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/0e/0e30e7a4c2c17d4b8d6c0b5471042baf85d2abc509e3df51d7356194fdf1969d",
+      "sha256": "0e30e7a4c2c17d4b8d6c0b5471042baf85d2abc509e3df51d7356194fdf1969d",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_ladder_polylog_sea_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_ladder_polylog_sea_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-ladder-polylog-sea-20261225",
+  "status": "measured",
+  "summary": "Wave 48A prime-field structural probe (13.67s clean tree): IDEA-111 refuted (F4 rows slope 1.39, cells 2.28 vs rho 0.53, 36/36 exact); IDEA-119 refuted (1024/1024 Weil reciprocity, 60/60 Fp* control, prime-order max MI 0.0012b); SEA orthogonal (192/192 match, 82/82 Velu, 100% cofactor control, prime-order max MI 0.0044b); 38 Lean 4.34.1 theorems [pcc:unverified]",
+  "validation": null
+}

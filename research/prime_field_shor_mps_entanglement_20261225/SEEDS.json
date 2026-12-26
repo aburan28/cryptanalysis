@@ -1,0 +1,42 @@
+{
+  "study_id": "PRIME-SHOR-MPS-ENTANGLEMENT-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T20:05:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612255404,
+  "streams": {
+    "panel1_curve_gen": 202612255411,
+    "panel1_anomalous_gen": 202612255412,
+    "panel1_coset_keys": 202612255413,
+    "panel1_perm_null": 202612255414,
+    "panel1_pow2_shift": 202612255415,
+    "panel2_curve_gen": 202612255421,
+    "panel2_rho_targets": 202612255422,
+    "panel2_rho_walks": 202612255423,
+    "panel2_perm_null": 202612255424
+  },
+  "panel1_bit_schedule": [6, 7, 8, 9, 10],
+  "panel1_curves_per_bit": 4,
+  "panel1_params": {
+    "anomalous_curves_per_bit": 2,
+    "anomalous_small_mult": 3,
+    "coset_small_k": 3,
+    "perm_null_replicates": 3,
+    "truncation_chis": [2, 4, 8, 16, 32],
+    "jacobi_max_sweeps": 64,
+    "jacobi_tol": 1e-13,
+    "sv_rank_tol": 1e-10
+  },
+  "panel2_bit_schedule": [10, 11, 12, 13, 14, 15, 16, 17, 18],
+  "panel2_curves_per_bit": 4,
+  "panel2_params": {
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4,
+    "rho_max_steps_factor": 40,
+    "null_replicates_per_bit": 2,
+    "target_fidelity": 0.5,
+    "jacobi_max_sweeps": 64,
+    "jacobi_tol": 1e-13,
+    "sv_rank_tol": 1e-10
+  }
+}

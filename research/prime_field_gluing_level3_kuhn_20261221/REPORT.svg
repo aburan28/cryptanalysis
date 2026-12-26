@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 540" width="860" height="540">
+  <rect x="0" y="0" width="860" height="540" fill="#f8fafc"/>
+  <rect x="12" y="10" width="836" height="46" rx="6" fill="#0f172a"/>
+  <text x="26" y="30" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#f8fafc">
+    GLUING-LEVEL3-AND-KUHN-EXTENSION-20261221: Level-3 (3,3)-Gluing &amp; Chebyshev-Kuhn Extension Covers
+  </text>
+  <text x="26" y="47" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#cbd5e1">
+    136/136 blind [x]G = Q solves verified · Falsifier: FALSE (Clifford-Riemann-Roch conservation holds) · Lean 4 (17 decls, 0 sorry) · [pcc:unverified]
+  </text>
+
+  <!-- Panel 1: Stratum 1 F_p (3 | t_E) -->
+  <rect x="14" y="66" width="410" height="218" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="26" y="85" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="bold" fill="#123d68">
+    Stratum 1: Prime-Field F_p (3 | t_E, p in {271, 523, 1021, 2029})
+  </text>
+  <text x="26" y="99" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">
+    Geomean Cold FPM (8 cells, rep 0..1) — Residual deg = 2 vs S_3 deg = 1 [pcc:unverified]
+  </text>
+
+  <!-- Horizontal log10 bars for Stratum 1 at p = 2029 (rep 0) -->
+  <text x="26" y="122" font-family="DejaVu Sans, sans-serif" font-size="8.5" font-weight="bold" fill="#1e293b">p = 2029 (n = 2039, t_E = -9, |B| = 18, rep 0):</text>
+
+  <text x="26" y="142" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#334155">Kuhn deg-3 (g=2)</text>
+  <rect x="132" y="132" width="230" height="13" rx="2" fill="#dc2626"/>
+  <text x="367" y="142" font-family="DejaVu Sans, sans-serif" font-size="8.0" fill="#991b1b">5.76M FPM</text>
+
+  <text x="26" y="162" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#334155">Twist (2,2) (g=2)</text>
+  <rect x="132" y="152" width="221" height="13" rx="2" fill="#ea580c"/>
+  <text x="358" y="162" font-family="DejaVu Sans, sans-serif" font-size="8.0" fill="#9a3412">4.26M FPM</text>
+
+  <text x="26" y="182" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#334155">Self (2,2) (g=2)</text>
+  <rect x="132" y="172" width="168" height="13" rx="2" fill="#d97706"/>
+  <text x="306" y="182" font-family="DejaVu Sans, sans-serif" font-size="8.0" fill="#92400e">480k FPM</text>
+
+  <text x="26" y="202" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#334155">Native S_3 (g=1)</text>
+  <rect x="132" y="192" width="103" height="13" rx="2" fill="#0284c7"/>
+  <text x="241" y="202" font-family="DejaVu Sans, sans-serif" font-size="8.0" fill="#075985">30.9k FPM</text>
+
+  <text x="26" y="222" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#334155">Pollard rho</text>
+  <rect x="132" y="212" width="48" height="13" rx="2" fill="#16a34a"/>
+  <text x="186" y="222" font-family="DejaVu Sans, sans-serif" font-size="8.0" fill="#166534">2.28k FPM</text>
+
+  <rect x="24" y="236" width="390" height="39" rx="4" fill="#f1f5f9"/>
+  <text x="32" y="251" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#1e293b">
+    • Geomean Kuhn / rho = 1406.09x · Kuhn / S_3 = 164.02x · Kuhn / Self-(2,2) = 7.62x
+  </text>
+  <text x="32" y="266" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#1e293b">
+    • GL_2(F_3): 18/18 det=-1 reversals satisfy 3 | t_E; Prym 2-torsion odd matches = 0/231
+  </text>
+
+  <!-- Panel 2: Stratum 2 F_{q^2} Non-Square C_1 Complement -->
+  <rect x="436" y="66" width="410" height="218" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="448" y="85" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="bold" fill="#123d68">
+    Stratum 2: Quadratic F_{q^2} (q in {31, 61, 101, 151}, 3 | t_E)
+  </text>
+  <text x="448" y="99" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">
+    Non-Square C_1 (#E = 2n, 0 Velu escapes) vs Admissible (2,2) Weil Descent [pcc:unverified]
+  </text>
+
+  <text x="448" y="122" font-family="DejaVu Sans, sans-serif" font-size="8.5" font-weight="bold" fill="#1e293b">q = 151 (q^2 = 22,801, n = 11,503, |B| = 46, rep 0):</text>
+
+  <text x="448" y="144" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#334155">Kuhn F_{q^2} (g=2)</text>
+  <rect x="556" y="134" width="222" height="14" rx="2" fill="#dc2626"/>
+  <text x="783" y="144" font-family="DejaVu Sans, sans-serif" font-size="8.0" fill="#991b1b">444.8M</text>
+
+  <text x="448" y="167" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#334155">Native S_3 F_{q^2}</text>
+  <rect x="556" y="157" width="118" height="14" rx="2" fill="#0284c7"/>
+  <text x="680" y="167" font-family="DejaVu Sans, sans-serif" font-size="8.0" fill="#075985">323.5k</text>
+
+  <text x="448" y="190" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#334155">Admissible (2,2) F_q</text>
+  <rect x="556" y="180" width="84" height="14" rx="2" fill="#7c3aed"/>
+  <text x="646" y="190" font-family="DejaVu Sans, sans-serif" font-size="8.0" fill="#5b21b6">39.2k (9.68x &lt; S_3)</text>
+
+  <text x="448" y="213" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#334155">Pollard rho F_{q^2}</text>
+  <rect x="556" y="203" width="48" height="14" rx="2" fill="#16a34a"/>
+  <text x="610" y="213" font-family="DejaVu Sans, sans-serif" font-size="8.0" fill="#166534">5.17k</text>
+
+  <rect x="446" y="236" width="390" height="39" rx="4" fill="#f1f5f9"/>
+  <text x="454" y="251" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#1e293b">
+    • Geomean Kuhn / S_3 = 736.61x · Kuhn / rho = 13,529.29x (0 extra unknowns)
+  </text>
+  <text x="454" y="266" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#1e293b">
+    • q = 101 (2 mod 3): 0 Galois (3,3)-conjugate roots; q in {31,61,151}: F_{q^8} splitting
+  </text>
+
+  <!-- Panel 3: Stratum 3 F_{q^3} Non-Square C_1 vs Velu-Routed Ciani (2,2,2) -->
+  <rect x="14" y="296" width="518" height="230" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="26" y="315" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="bold" fill="#123d68">
+    Stratum 3: Cubic F_{q^3} (q in {11, 17, 23, 31}) — Panel 3A vs Panel 3B Velu-Ciani
+  </text>
+  <text x="26" y="329" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">
+    Panel 3A (4 not | #E, 0 Ciani escapes) &amp; Panel 3B (Z/4Z origin -&gt; 2-isogeny -&gt; C_Ciani/F_q) [pcc:unverified]
+  </text>
+
+  <text x="26" y="351" font-family="DejaVu Sans, sans-serif" font-size="8.5" font-weight="bold" fill="#1e293b">Panel 3B at q = 31 (q^3 = 29,791, n = 7,489, |B| = 32, rep 0):</text>
+
+  <text x="26" y="373" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#334155">Kuhn deg-3 F_{q^3}</text>
+  <rect x="148" y="363" width="275" height="14" rx="2" fill="#dc2626"/>
+  <text x="428" y="373" font-family="DejaVu Sans, sans-serif" font-size="8.0" fill="#991b1b">6.85B FPM (13.4M tr)</text>
+
+  <text x="26" y="396" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#334155">Velu-Ciani (total)</text>
+  <rect x="148" y="386" width="186" height="14" rx="2" fill="#7c3aed"/>
+  <text x="339" y="396" font-family="DejaVu Sans, sans-serif" font-size="8.0" fill="#5b21b6">14.1M FPM (533 tr!)</text>
+
+  <text x="26" y="419" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#334155">Native S_3 F_{q^3}</text>
+  <rect x="148" y="409" width="132" height="14" rx="2" fill="#0284c7"/>
+  <text x="285" y="419" font-family="DejaVu Sans, sans-serif" font-size="8.0" fill="#075985">552.8k FPM (6,741 tr)</text>
+
+  <text x="26" y="442" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#334155">Pollard rho F_{q^3}</text>
+  <rect x="148" y="432" width="66" height="14" rx="2" fill="#16a34a"/>
+  <text x="220" y="442" font-family="DejaVu Sans, sans-serif" font-size="8.0" fill="#166534">14.5k FPM (79 tr)</text>
+
+  <rect x="24" y="458" width="498" height="58" rx="4" fill="#f1f5f9"/>
+  <text x="32" y="473" font-family="DejaVu Sans, sans-serif" font-size="8.1" fill="#1e293b">
+    • Panel 3A (4 not | #E): 0/8 Ciani Velu escapes; Geomean Kuhn / S_3 = 7,027.55x · Kuhn / rho = 67,724.37x
+  </text>
+  <text x="32" y="488" font-family="DejaVu Sans, sans-serif" font-size="8.1" fill="#1e293b">
+    • Panel 3B (Z/4Z -&gt; Ciani): Velu-Ciani beats Kuhn by 141.76x geomean FPM (485.02x at q = 31) and cuts
+  </text>
+  <text x="32" y="503" font-family="DejaVu Sans, sans-serif" font-size="8.1" fill="#1e293b">
+    trials 12.6x below S_3 (533 vs 6,741), while O(q^3) brute-force Velu scan dominates total cold FPM
+  </text>
+
+  <!-- Panel 4: Formal Proofs, Otto Audit & Falsifier Verdict -->
+  <rect x="544" y="296" width="302" height="230" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="556" y="315" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="bold" fill="#123d68">
+    Formal &amp; Harness Verification
+  </text>
+  <text x="556" y="329" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">
+    Core Lean 4.34.1 + Otto Reverify + Benchrec
+  </text>
+
+  <rect x="556" y="341" width="278" height="52" rx="4" fill="#ecfdf5" stroke="#86efac" stroke-width="1"/>
+  <text x="564" y="356" font-family="DejaVu Sans, sans-serif" font-size="8.5" font-weight="bold" fill="#14532d">
+    Lean 4: Level3KuhnGluing.lean (0 sorry)
+  </text>
+  <text x="564" y="370" font-family="DejaVu Sans, sans-serif" font-size="7.9" fill="#166534">
+    • 17 audited decls, 0 native_decide, std axioms
+  </text>
+  <text x="564" y="384" font-family="DejaVu Sans, sans-serif" font-size="7.9" fill="#166534">
+    • GL_2(F_3) trace &amp; q mod 3 laws + Kuhn + CRR tax
+  </text>
+
+  <rect x="556" y="401" width="278" height="52" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="564" y="416" font-family="DejaVu Sans, sans-serif" font-size="8.5" font-weight="bold" fill="#1e3a8a">
+    Otto Lab &amp; Benchrec Clean-Tree Audit
+  </text>
+  <text x="564" y="430" font-family="DejaVu Sans, sans-serif" font-size="7.9" fill="#1e40af">
+    • 24/24 Otto runs -&gt; refuted + V0-cert + V1-lean
+  </text>
+  <text x="564" y="444" font-family="DejaVu Sans, sans-serif" font-size="7.9" fill="#1e40af">
+    • otto audit --reverify exit 0 · commit_dirty=false
+  </text>
+
+  <rect x="556" y="461" width="278" height="54" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+  <text x="564" y="476" font-family="DejaVu Sans, sans-serif" font-size="8.5" font-weight="bold" fill="#7f1d1d">
+    Pre-Registered Falsifier Verdict: FALSE
+  </text>
+  <text x="564" y="490" font-family="DejaVu Sans, sans-serif" font-size="7.9" fill="#991b1b">
+    • No sub-rho F_p FPM; no extension win over S_3
+  </text>
+  <text x="564" y="504" font-family="DejaVu Sans, sans-serif" font-size="7.9" fill="#991b1b">
+    • LEAD-TRF-trace-level-gluing closed for protocol
+  </text>
+</svg>

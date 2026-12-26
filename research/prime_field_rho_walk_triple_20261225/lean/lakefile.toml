@@ -1,0 +1,7 @@
+name = "primeRhoWalkTriple"
+version = "0.1.0"
+defaultTargets = ["PrimeRhoWalkTriple"]
+
+# Core Lean 4 only (zero external dependencies, no [[require]]).
+[[lean_lib]]
+name = "PrimeRhoWalkTriple"

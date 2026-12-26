@@ -1,0 +1,6 @@
+name = "char0_xedni_height"
+version = "0.1.0"
+defaultTargets = ["XedniHeight"]
+
+[[lean_lib]]
+name = "XedniHeight"

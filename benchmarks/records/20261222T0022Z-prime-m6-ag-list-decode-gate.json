@@ -1,0 +1,68 @@
+{
+  "branch": "research/prime-m6-ag-list-decode-20261222",
+  "closed_utc": "2026-12-22T00:26:27+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/bin/sh",
+        "-c",
+        "/tmp/prime_m6_ag_list_decode_gate > research/prime_m6_ag_list_decode_20261222/raw.csv"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T00:22:36+00:00",
+      "wall_s": 0.118
+    }
+  ],
+  "commit": "78854f3e6ae85ed44dc5f14e79976ca083a0a61c",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T00:22:09+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T0022Z-prime-m6-ag-list-decode-gate",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "exact-six-point-support-largest-rung",
+      "note": "Independent full-point six-distinct-subset replay on the frozen ordinary prime-order curve p=524287, r=524497, N=19; diagnostic, not a solver yield.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 26007.0
+    }
+  ],
+  "problem": "prime-field-six-summand-decomposition",
+  "raw": [
+    {
+      "bytes": 977,
+      "path": "research/prime_m6_ag_list_decode_20261222/raw.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/6e/6eb2208a40f426210578727e0e09492461468ed1764e5a7641f4cbdee0a30206",
+      "sha256": "6eb2208a40f426210578727e0e09492461468ed1764e5a7641f4cbdee0a30206",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_ag_list_decode_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_ag_list_decode_20261222/capture_gap.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-ag-list-decode-gate",
+  "status": "measured",
+  "summary": "Exact natural six-subset support and Fp ledgers on four ordinary prime-field toys; standard-radius zero-word decoding misses seven-zero relations and independent uniform words have a super-rho optimistic capture bound.",
+  "validation": null
+}

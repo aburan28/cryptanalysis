@@ -1,0 +1,214 @@
+schema: crypto.experiment/v1
+id: EXP-PRNS-001
+version: 1
+title: Residue Number System (RNS), Chinese Remainder Theorem (CRT), and Garner decomposition wall on prime-order E(F_p)
+status: draft
+owner: antigravity-wave107a
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - rns
+  - crt
+  - garner-reconstruction
+  - pohlig-hellman
+  - ring-homomorphism-obstruction
+  - representation-invariance
+  - lean4
+links:
+  protocol: research/prime_field_rns_crt_garner_decomposition_ec_20261225/PROTOCOL.md
+  results: research/prime_field_rns_crt_garner_decomposition_ec_20261225/REPORT.md
+question:
+  summary: >-
+    Test whether Chinese Remainder Theorem (CRT), Residue Number System (RNS), or
+    Garner mixed-radix decomposition can break prime-order E(F_p) ECDLP below Pollard
+    rho via group-order CRT splitting (Pohlig-Hellman), coordinate-level RNS arithmetic
+    over F_p, or naive integer-lift coordinate reduction mod small primes m_i
+    [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do Panel 1 and Panel 2 positive controls verify 24/24 exact Pohlig-Hellman +
+        Garner CRT solves on 12..20b smooth-order curves (q_max <= 37) beating full-order
+        Pollard rho with sub-rho OLS << 0.50, and 24,000/24,000 field + 2,400/2,400 curve
+        exact arithmetic parity for multi-channel RNS/Garner over F_p [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 28 cold prime-order E(F_p) curves (12..18b, 28,000 targets), do 420/420
+        (curve, q) pairs verify gcd(N, q) = 1 (0/28 CRT quotients), do RNS channels
+        m_j in {3,5,7,11,13,17} show 0/28 leaking curves (ROC-AUC ~ 0.50, MI_bc ~ 0,
+        max |Z| < 3.5), and does naive integer-lift reduction E(Z/pZ) -/-> E(Z/m_i Z)
+        suffer > 90% homomorphism breakdown on 28/28 curves (0/28 CRT-lift solves)
+        [pcc:unverified]?
+    - id: Q3
+      text: >-
+        In head-to-head W = 16 negation Pollard rho across 112 cold targets (28 curves),
+        do native F_p and exact RNS/Garner F_p achieve 112/112 verified solves with exact
+        1.000000x step parity (Welch Z = 0.0000, O(1) RAM < 1 KiB) and > 1.0x RNS wall
+        overhead, and can >= 165 constructive theorems be proved in pure core Lean 4
+        v4.34.1 using [propext, Quot.sound] only [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Panel 1 Pohlig-Hellman + Garner CRT achieves 24/24 exact solves on smooth-order
+        12..20b curves (q_max <= 37) with OLS slope < 0.25 and strong speedup over
+        full-order W = 16 Pollard rho (24/24 verified, OLS ~ 0.50) [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: >-
+        Panel 2 exact RNS/Garner modular arithmetic (prod m_j > 2*p^2) achieves
+        24,000/24,000 field add/mul parity and 2,400/2,400 E(F_p) point-add/scalar-mul
+        parity across 24 primes (12..18b) [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q2]
+      text: >-
+        Panel 3A verifies 420/420 gcd(N, q) = 1 across 28 cold prime-order curves and
+        15 small primes q in {2..47}, yielding 0/28 non-trivial CRT quotients and 0/28
+        Pohlig-Hellman splits [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q2]
+      text: >-
+        Panel 3A RNS residue channels m_j in {3,5,7,11,13,17} across 28,000 cold targets
+        yield 0/28 leaking curves (mean ROC-AUC ~ 0.50, MI_bc ~ 0, match ~ 1/m_j,
+        max |Z| < 3.5) [pcc:unverified].
+      confidence: 0.97
+    - id: P5
+      about: [Q2]
+      text: >-
+        Panel 3B naive integer-lift reduction mod m_i in {5,7,11,13,17} suffers > 90%
+        homomorphism breakdown on 28/28 cold curves (28,000 targets) with 0/28 CRT-lift
+        solves [pcc:unverified].
+      confidence: 0.99
+    - id: P6
+      about: [Q3]
+      text: >-
+        Panel 4 native vs exact RNS/Garner W = 16 negation Pollard rho verifies 112/112
+        solves for both arms with exact 112/112 step parity (1.000000x, Welch Z = 0.0000,
+        OLS ~ 0.50, RAM < 1 KiB) and > 1.0x RNS wall overhead [pcc:unverified].
+      confidence: 0.99
+    - id: P7
+      about: [Q3]
+      text: >-
+        lean/RnsCrtGarnerDecompositionEcWall.lean builds under leanprover/lean4:v4.34.1
+        in < 15 s with >= 165 public constructive theorems, 0 sorry, 0 custom axioms,
+        0 native_decide, and [propext, Quot.sound] only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-rns-crt-garner-decomposition-ec-20261225
+paths:
+  root: research/prime_field_rns_crt_garner_decomposition_ec_20261225
+  out: research/prime_field_rns_crt_garner_decomposition_ec_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust RNS/CRT/Garner crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_rns_crt_garner_decomposition_ec_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify pure core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_rns_crt_garner_decomposition_ec_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, 3A, 3B, and 4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_rns_crt_garner_decomposition_ec_20261225/native/target/release/prime_rns_crt_garner_ec
+      - --seeds
+      - research/prime_field_rns_crt_garner_decomposition_ec_20261225/SEEDS.json
+      - --out
+      - research/prime_field_rns_crt_garner_decomposition_ec_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_rns_crt_garner_decomposition_ec_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        Panel 1 verifies 24/24 smooth-order Pohlig-Hellman + Garner CRT solves with
+        OLS < 0.25 beating full-order Pollard rho, and Panel 2 verifies 24,000/24,000
+        field parity and 2,400/2,400 E(F_p) curve parity for RNS/Garner [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: CRT/Garner decomposes smooth group orders into
+        sub-rho work and provides exact coordinate-level F_p/E(F_p) arithmetic
+        [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Panel 3A verifies 420/420 gcd(N, q) = 1 (0/28 CRT quotients) and 0/28 leaking
+        curves across 28,000 targets (max |Z| < 3.5), while Panel 3B verifies > 90%
+        naive lift-reduction breakdown on 28/28 curves (0/28 CRT-lift solves)
+        [pcc:unverified].
+      verdict: >-
+        Group-order indivisibility, RNS-channel zero-information, and zero ring-homomorphism
+        carry-wrap obstructions confirmed on cold prime-order E(F_p) [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Panel 4 verifies 112/112 native and RNS Pollard rho solves with 112/112 exact
+        step parity (1.000000x, Welch Z = 0.0000, RAM < 1 KiB) and > 1.0x RNS wall
+        overhead, and Lean 4 proves >= 165 constructive theorems with 0 sorry and
+        [propext, Quot.sound] only [pcc:unverified].
+      verdict: >-
+        Exact representation invariance and complete RNS/CRT/Garner ECDLP wall confirmed
+        both empirically and formally in pure core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1 Pohlig-Hellman or Pollard rho solve fails [k_rec]G == Q.
+    - Any Panel 2 RNS/Garner field or curve parity check mismatches native arithmetic.
+    - Any Panel 3A cold curve fails primality or gcd(N, q) = 1.
+    - Any Panel 4 Pollard rho solve fails [k_rec]G == Q or native-vs-RNS step parity.
+    - Any sorry, custom axiom, native_decide, or Classical.choice appears in Lean 4.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_rns_crt_garner_decomposition_ec_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_rns_crt_garner_decomposition_ec_20261225/REPORT.md
+    - research/prime_field_rns_crt_garner_decomposition_ec_20261225/REPORT.svg
+    - research/prime_field_rns_crt_garner_decomposition_ec_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-rns-crt-garner-decomposition-ec
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

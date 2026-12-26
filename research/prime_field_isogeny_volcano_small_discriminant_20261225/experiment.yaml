@@ -1,0 +1,216 @@
+schema: crypto.experiment/v1
+id: EXP-PIVS-001
+version: 1
+title: Isogeny-volcano navigation (Phi_2, Phi_3, Phi_5) and small-discriminant endomorphism-ring coordinates on prime-order E(F_p)
+status: draft
+owner: antigravity-wave68b
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - isogeny-volcano
+  - modular-polynomials
+  - small-discriminant-cm
+  - endomorphism-ring
+  - pollard-rho
+  - semaev-relations
+  - lean4
+links:
+  protocol: research/prime_field_isogeny_volcano_small_discriminant_20261225/PROTOCOL.md
+  results: research/prime_field_isogeny_volcano_small_discriminant_20261225/REPORT.md
+question:
+  summary: >-
+    Test rigorously whether isogeny-volcano navigation via classical modular polynomials
+    Phi_2, Phi_3, Phi_5 or small-discriminant endomorphism-ring coordinates (|D| in
+    {3, 4, 7, 8, 11, 15, 19}) yield more independent mod-N relations, higher Semaev
+    smoothness, or any sub-rho (< O(sqrt(N))) ECDLP speedup on prime-order E(F_p), and
+    measure the exact fundamental discriminant |d_K| and minimum non-scalar endomorphism
+    degree floor on generic prime-order E(F_p) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do our exact zero-dep Rust Phi_2, Phi_3, Phi_5 modular polynomials, complete 2- and
+        3-isogeny volcano mappers, and small-|D| (|D| in {3, 4, 7, 8, 11, 15, 19}) CM
+        endomorphism and 2D Cornacchia/Babai engines achieve 100.0% algebraic verification
+        across all positive controls [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On small-|D| curves (14..22b), do phi-pushed relations add 0 independent mod-N rank,
+        do phi-closed and volcano-guided factor bases show zero Semaev m=2,3 smoothness
+        enrichment, and do all ECDLP walks and 2D endomorphism BSGS remain locked on
+        alpha = 0.50 (Omega(sqrt(N))) with only the known sqrt(|Aut(E)|) constant factor on
+        |D| in {3, 4} [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 350 generic prime-order E(F_p) curves (12..24b), does median |d_K| scale as
+        Theta(p) with > 80% having conductor f <= 4 and minimum non-scalar endomorphism
+        degree deg_min(phi) >= ceil(|d_K|/4) = Theta(p) (and >= sqrt(|d_K|)/2 = Omega(sqrt(p)))
+        [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can Frobenius discriminant positivity, cofactor parity obstructions, endomorphism
+        eigenvalue congruences, exact mod-N rank invariance of phi-pushed relations, the
+        |Aut(E)| <= 6 constant ceiling, 2D box-area Omega(sqrt(N)) preservation, and
+        4*deg(phi) >= |d_K| be proved in zero-dep core Lean 4 v4.34.1 with >= 65 theorems
+        and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        100.0% of explicit Velu 2-, 3-, and 5-isogenies satisfy Phi_ell(j(E), j(E')) == 0
+        mod p, 16/16 complete 2- and 3-isogeny volcanoes match h = v_ell((t^2 - 4p)/d_K)/2
+        exactly, and 21/21 small-|D| CM curves verify H_D(j) == 0, phi(P) == [lambda]P,
+        and 420/420 2D Babai decompositions with max(|k_1|, |k_2|)/sqrt(N) < 2.0 [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        100.0% of phi-pushed relations satisfy phi(R) == [lambda]R mod N with delta_rank = 0
+        in mod-N Gaussian elimination, and non-tautological Semaev m=2,3 yields across B_x,
+        B_phi, B_volc, and ordinary controls match random Poisson null with pooled |Z| < 2.0
+        [pcc:unverified].
+      confidence: 0.97
+    - id: P3
+      about: [Q2]
+      text: >-
+        In the 14..22b live ECDLP shootout, 100.0% of solves verify [k_rec]G == Q;
+        rho_aut4 and rho_aut6 achieve ~1.41x and ~1.73x over rho_neg; deg >= 2 endomorphism
+        walks achieve <= 1.0x in ops30; and all 6 arms (including bsgs_2d_endo) have OLS
+        slopes alpha in [0.45, 0.55] [pcc:unverified].
+      confidence: 0.97
+    - id: P4
+      about: [Q3]
+      text: >-
+        Across 350 random prime-order E(F_p) curves (12..24b), median |d_K| scales linearly
+        with p (OLS slope in [0.90, 1.10]), > 80% have conductor f <= 4, 0 curves at 16..24b
+        have |d_K| <= 19, and deg_min(phi) >= ceil(|d_K|/4) scales as Theta(p) [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q4]
+      text: >-
+        lean/IsogenyVolcanoSmallDiscriminant.lean builds cleanly under leanprover/lean4:v4.34.1
+        in < 15 s with >= 65 theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-isogeny-volcano-small-discriminant-20261225
+paths:
+  root: research/prime_field_isogeny_volcano_small_discriminant_20261225
+  out: research/prime_field_isogeny_volcano_small_discriminant_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep isogeny-volcano and small-|D| crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_isogeny_volcano_small_discriminant_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_isogeny_volcano_small_discriminant_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_isogeny_volcano_small_discriminant_20261225/native/target/release/prime_pivs
+      - --seeds
+      - research/prime_field_isogeny_volcano_small_discriminant_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-isogeny-volcano-small-discriminant/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-isogeny-volcano-small-discriminant/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        100.0% Phi_2/Phi_3/Phi_5 parity on all Velu isogenies, 16/16 exact volcano height
+        agreement, 21/21 CM Hilbert-class and eigenvalue verifications, and 420/420 exact
+        2D Babai short-vector decompositions [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: exact modular polynomial navigation, volcano mapping,
+        and small-|D| endomorphism coordinates operate at 100.0% algebraic precision
+        [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        delta_rank == 0 on 100.0% of phi-pushed relation systems, pooled Semaev smoothness
+        |Z| < 2.0 across B_x/B_phi/B_volc, 100.0% verified live ECDLP solves, exact
+        sqrt(|Aut(E)|) constant speedups only on |D| in {3, 4}, and all arms locked on
+        OLS slope alpha in [0.45, 0.55] [pcc:unverified].
+      verdict: >-
+        Negative ECDLP result confirmed: isogeny volcanoes and small-|D| endomorphism
+        coordinates yield zero independent mod-N rank, zero Semaev enrichment, and zero
+        sub-rho exponent shift on prime-order E(F_p) [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Across 350 generic prime-order E(F_p) curves (12..24b), median |d_K| scales linearly
+        with p (slope in [0.90, 1.10]), > 80% have f <= 4, and deg_min(phi) >= ceil(|d_K|/4)
+        scales as Theta(p) [pcc:unverified].
+      verdict: >-
+        Generic discriminant floor confirmed: random prime-order E(F_p) curves have
+        |d_K| = Theta(p) and no low-degree non-scalar endomorphisms [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 65 theorems, 0 sorry, and standard
+        axioms only [pcc:unverified].
+      verdict: >-
+        Isogeny-volcano discriminant, rank-invariance, automorphism-ceiling, 2D box-area,
+        and endomorphism-degree floor theorems certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Phi_ell(j(E), j(E')) != 0 mod p on an explicit Velu isogeny.
+    - Any volcano height mismatch h_emp != v_ell((t^2 - 4p)/d_K)/2.
+    - Any CM curve failing H_D(j) == 0, phi(P) == [lambda]P, or 2D Babai reconstruction.
+    - Any live ECDLP solve failing [k_rec]G == Q.
+    - Any sorry, custom axiom, or native_decide in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_isogeny_volcano_small_discriminant_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_isogeny_volcano_small_discriminant_20261225/REPORT.md
+    - research/prime_field_isogeny_volcano_small_discriminant_20261225/REPORT.svg
+    - research/prime_field_isogeny_volcano_small_discriminant_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-isogeny-volcano-small-discriminant
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

@@ -1,0 +1,25 @@
+{
+ "artifacts": [
+  {
+   "bytes": 2663,
+   "path": "experiments/ic-simd-output-20261116/PROTOCOL.md",
+   "sha256": "175e3e6fe8de059c25a614ee74c089cca715c2a9f4642843be8608434c048028"
+  },
+  {
+   "bytes": 11736,
+   "path": "experiments/ic-simd-output-20261116/REPORT.md",
+   "sha256": "b3cfe1d2ee91dcf7d7f6e791d4f0103f5e2e0a781d2b48ac1304acb79b342c4a"
+  }
+ ],
+ "attestation_id": "e59ed12f7a3e75db35b59c6da7c8c5223b611a91d073fc7aa4aef6a32f2b5b85",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "ic-simd-output-20261116",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/ic-simd-output-20261116/spec.yaml",
+  "sha256": "52aad8f2233d8509c1cc6e120d48677d3424cb9a8d33663f810a95b9eb9e7c23"
+ },
+ "zk_proof": false
+}

@@ -1,0 +1,390 @@
+{
+ "artifacts": [
+  {
+   "bytes": 1437,
+   "path": "experiments/mu4_word_exact_lookup_20261208/PROTOCOL.md",
+   "sha256": "78c9ccc6d342389fdc6f8686fe851984d5e07c5700bba7061b3c5b06ddb27947"
+  },
+  {
+   "bytes": 1255,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/report.pdf",
+   "sha256": "2217e88a53293291ede4226724446cc35483dafcc6e3b297797f2841cf64c9ad"
+  },
+  {
+   "bytes": 8,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-00-mu4-fast.exit",
+   "sha256": "e67403f811c9e0307b56d6067ee62452c96101087926773b09f24f8f923fb7db"
+  },
+  {
+   "bytes": 0,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-00-mu4-fast.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 5602,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-00-mu4-fast.stdout.json",
+   "sha256": "10e886d066c5249d34413eb8c60a8357d474bb7f7674adffeb0cb2fff73a0382"
+  },
+  {
+   "bytes": 8,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-00-mu4-ref.exit",
+   "sha256": "e67403f811c9e0307b56d6067ee62452c96101087926773b09f24f8f923fb7db"
+  },
+  {
+   "bytes": 0,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-00-mu4-ref.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 5595,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-00-mu4-ref.stdout.json",
+   "sha256": "521b64a3be781ac571bf7d5cd9473e8401c334ed5632acfb412504f1f8d494c6"
+  },
+  {
+   "bytes": 8,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-00-native-a.exit",
+   "sha256": "e67403f811c9e0307b56d6067ee62452c96101087926773b09f24f8f923fb7db"
+  },
+  {
+   "bytes": 0,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-00-native-a.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 5590,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-00-native-a.stdout.json",
+   "sha256": "88672e8553373124c4bbab364db827295fba97f14cebc76471d1f872b274a5ed"
+  },
+  {
+   "bytes": 8,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-00-native-b.exit",
+   "sha256": "e67403f811c9e0307b56d6067ee62452c96101087926773b09f24f8f923fb7db"
+  },
+  {
+   "bytes": 0,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-00-native-b.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 5590,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-00-native-b.stdout.json",
+   "sha256": "aa1607116716b16a5541ea2d86d2f51cee1e508882c376978d2b6c57022fc53b"
+  },
+  {
+   "bytes": 8,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-01-mu4-fast.exit",
+   "sha256": "e67403f811c9e0307b56d6067ee62452c96101087926773b09f24f8f923fb7db"
+  },
+  {
+   "bytes": 0,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-01-mu4-fast.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 5613,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-01-mu4-fast.stdout.json",
+   "sha256": "1a0e496f6142a7924a298903a8ba8193ba1d87a4660900650e357fe50cc1a58a"
+  },
+  {
+   "bytes": 8,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-01-mu4-ref.exit",
+   "sha256": "e67403f811c9e0307b56d6067ee62452c96101087926773b09f24f8f923fb7db"
+  },
+  {
+   "bytes": 0,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-01-mu4-ref.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 5606,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-01-mu4-ref.stdout.json",
+   "sha256": "93c1f9757521c6f894712f1c3cb8de2193b68496f397161fe14574e152e7ab60"
+  },
+  {
+   "bytes": 8,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-01-native-a.exit",
+   "sha256": "e67403f811c9e0307b56d6067ee62452c96101087926773b09f24f8f923fb7db"
+  },
+  {
+   "bytes": 0,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-01-native-a.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 5590,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-01-native-a.stdout.json",
+   "sha256": "48e8d52e4eb610c785cc593b868ab7684046f07110535bd299088549382049c2"
+  },
+  {
+   "bytes": 8,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-01-native-b.exit",
+   "sha256": "e67403f811c9e0307b56d6067ee62452c96101087926773b09f24f8f923fb7db"
+  },
+  {
+   "bytes": 0,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-01-native-b.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 5591,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-01-native-b.stdout.json",
+   "sha256": "ac13421c9273bdd5cdae5f48c9070696ebb3983402c66157e0273268c14e1f8b"
+  },
+  {
+   "bytes": 8,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-02-mu4-fast.exit",
+   "sha256": "e67403f811c9e0307b56d6067ee62452c96101087926773b09f24f8f923fb7db"
+  },
+  {
+   "bytes": 0,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-02-mu4-fast.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 5598,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-02-mu4-fast.stdout.json",
+   "sha256": "f3711925c334088b7e0d1f632543a237bf09f28f2c702fe43fb74ccea3c58f42"
+  },
+  {
+   "bytes": 8,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-02-mu4-ref.exit",
+   "sha256": "e67403f811c9e0307b56d6067ee62452c96101087926773b09f24f8f923fb7db"
+  },
+  {
+   "bytes": 0,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-02-mu4-ref.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 5597,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-02-mu4-ref.stdout.json",
+   "sha256": "21c04f5e612b538896fb4c0bc666c1afb2b8bd12864dca94c57ebe92a87be38c"
+  },
+  {
+   "bytes": 8,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-02-native-a.exit",
+   "sha256": "e67403f811c9e0307b56d6067ee62452c96101087926773b09f24f8f923fb7db"
+  },
+  {
+   "bytes": 0,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-02-native-a.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 5590,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-02-native-a.stdout.json",
+   "sha256": "73f9286831588cb9279580b9c80c4aad67bcc276af48232ba3ae88312092e0ce"
+  },
+  {
+   "bytes": 8,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-02-native-b.exit",
+   "sha256": "e67403f811c9e0307b56d6067ee62452c96101087926773b09f24f8f923fb7db"
+  },
+  {
+   "bytes": 0,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-02-native-b.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 5591,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-02-native-b.stdout.json",
+   "sha256": "48374f31abbc262737aa877d3453ef8dbfbb71ea930e84476c6ffe3edf785b16"
+  },
+  {
+   "bytes": 8,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-03-mu4-fast.exit",
+   "sha256": "e67403f811c9e0307b56d6067ee62452c96101087926773b09f24f8f923fb7db"
+  },
+  {
+   "bytes": 0,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-03-mu4-fast.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 5612,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-03-mu4-fast.stdout.json",
+   "sha256": "32a375991972bd93fa93c82ebb063fa93ccc05ae6b246d8d80fa2b2ac1e785ef"
+  },
+  {
+   "bytes": 8,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-03-mu4-ref.exit",
+   "sha256": "e67403f811c9e0307b56d6067ee62452c96101087926773b09f24f8f923fb7db"
+  },
+  {
+   "bytes": 0,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-03-mu4-ref.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 5607,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-03-mu4-ref.stdout.json",
+   "sha256": "07086deed7c8ed7d5154d76d716248741ed1740cd4c1d5402819604942673f42"
+  },
+  {
+   "bytes": 8,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-03-native-a.exit",
+   "sha256": "e67403f811c9e0307b56d6067ee62452c96101087926773b09f24f8f923fb7db"
+  },
+  {
+   "bytes": 0,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-03-native-a.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 5589,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-03-native-a.stdout.json",
+   "sha256": "e540373703eb32758f1ff4e11b5abddf75b190828c8af50e6b38ba26c75c7ab5"
+  },
+  {
+   "bytes": 8,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-03-native-b.exit",
+   "sha256": "e67403f811c9e0307b56d6067ee62452c96101087926773b09f24f8f923fb7db"
+  },
+  {
+   "bytes": 0,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-03-native-b.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 5593,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-03-native-b.stdout.json",
+   "sha256": "fb502c376c5961933d003723067abf61e7a6b3661c88e0490429f10317c8a6eb"
+  },
+  {
+   "bytes": 8,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-04-mu4-fast.exit",
+   "sha256": "e67403f811c9e0307b56d6067ee62452c96101087926773b09f24f8f923fb7db"
+  },
+  {
+   "bytes": 0,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-04-mu4-fast.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 5612,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-04-mu4-fast.stdout.json",
+   "sha256": "b0db2bf528c4e77eb8795d6eefc468d7ee117d3b2d445325696a6e16a66ba481"
+  },
+  {
+   "bytes": 8,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-04-mu4-ref.exit",
+   "sha256": "e67403f811c9e0307b56d6067ee62452c96101087926773b09f24f8f923fb7db"
+  },
+  {
+   "bytes": 0,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-04-mu4-ref.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 5607,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-04-mu4-ref.stdout.json",
+   "sha256": "77c0770387f8258f0af42587a7d2f744b54e6647a222465027b65db51b8896da"
+  },
+  {
+   "bytes": 8,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-04-native-a.exit",
+   "sha256": "e67403f811c9e0307b56d6067ee62452c96101087926773b09f24f8f923fb7db"
+  },
+  {
+   "bytes": 0,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-04-native-a.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 5602,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-04-native-a.stdout.json",
+   "sha256": "be8f357ecd90831fa5b2730aa532e768943628d9b8c5c8e68245ee24b9d65719"
+  },
+  {
+   "bytes": 8,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-04-native-b.exit",
+   "sha256": "e67403f811c9e0307b56d6067ee62452c96101087926773b09f24f8f923fb7db"
+  },
+  {
+   "bytes": 0,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-04-native-b.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 5605,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-04-native-b.stdout.json",
+   "sha256": "4993d7f86da6d5219feb73848d0ecb0736191551225e6777de9de28c50b7f7ea"
+  },
+  {
+   "bytes": 8,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-05-mu4-fast.exit",
+   "sha256": "e67403f811c9e0307b56d6067ee62452c96101087926773b09f24f8f923fb7db"
+  },
+  {
+   "bytes": 0,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-05-mu4-fast.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 5601,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-05-mu4-fast.stdout.json",
+   "sha256": "97e9b9a1f03a8571d9cceb9c95a636458178f3be1764b78dc1a523a7d58ac0f0"
+  },
+  {
+   "bytes": 8,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-05-mu4-ref.exit",
+   "sha256": "e67403f811c9e0307b56d6067ee62452c96101087926773b09f24f8f923fb7db"
+  },
+  {
+   "bytes": 0,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-05-mu4-ref.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 5599,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-05-mu4-ref.stdout.json",
+   "sha256": "93c77858f17390d2b7da4485ab18d8b73f4c1a14fadf3570f27803765feb508e"
+  },
+  {
+   "bytes": 8,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-05-native-a.exit",
+   "sha256": "e67403f811c9e0307b56d6067ee62452c96101087926773b09f24f8f923fb7db"
+  },
+  {
+   "bytes": 0,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-05-native-a.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 5593,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-05-native-a.stdout.json",
+   "sha256": "67d63fad6804b806c113cab9576bd78ce341cceab6c0fb188af89020f0a84cfc"
+  },
+  {
+   "bytes": 8,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-05-native-b.exit",
+   "sha256": "e67403f811c9e0307b56d6067ee62452c96101087926773b09f24f8f923fb7db"
+  },
+  {
+   "bytes": 0,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-05-native-b.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 5606,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/round-05-native-b.stdout.json",
+   "sha256": "589ed8946c42950fcad344ab85f5259b1dfd26075244fcf3e22e150d5f0e07d0"
+  },
+  {
+   "bytes": 6370,
+   "path": "experiments/mu4_word_exact_lookup_20261208/results/summary.json",
+   "sha256": "165ee5fea78dd032a06fbd9b1fa62ec10809525593f19460e1f1986d1ff42d51"
+  }
+ ],
+ "attestation_id": "2c7638fb2769a9ae3260d54e231d774633c37eb88140b8edff3ce9244aa5094e",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "mu4_word_exact_lookup_20261208",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/mu4_word_exact_lookup_20261208/spec.yaml",
+  "sha256": "43daa815513133ebf6b028eed6c3ae17c0c64264a696b3554af64c558c1ef515"
+ },
+ "zk_proof": false
+}

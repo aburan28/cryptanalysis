@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <rect width="880" height="420" fill="#f8fafc"/>
+  <text x="440" y="26" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">ZS6-HALF-LEVEL-PAIRING: Carry-Coupled SVD Rank Scaling and g=2 Across-Level Unfolding [pcc:unverified]</text>
+
+  <!-- Panel A: Log-Log (u, v) SVD Rank R_eps vs Y = B^g -->
+  <rect x="36" y="46" width="396" height="334" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="234" y="68" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#123d68" text-anchor="middle">(a) Two-Branch (u, v) SVD Rank R_eps vs Y = B^g (eps = 1e-9)</text>
+
+  <!-- Axes Panel A: x maps ln(Y) in [ln(5)=1.609, ln(289)=5.666] -> [86, 406]; y maps ln(R) in [0, 5.666] -> [326, 92] -->
+  <line x1="86" y1="326" x2="408" y2="326" stroke="#475569" stroke-width="1.2"/>
+  <line x1="86" y1="90" x2="86" y2="326" stroke="#475569" stroke-width="1.2"/>
+
+  <!-- Grid lines & Y ticks: R = 1 (y=326), 5 (y=259.5), 25 (y=193.1), 100 (y=135.8), 289 (y=92) -->
+  <line x1="86" y1="259.5" x2="406" y2="259.5" stroke="#e2e8f0" stroke-width="0.8"/>
+  <line x1="86" y1="193.1" x2="406" y2="193.1" stroke="#e2e8f0" stroke-width="0.8"/>
+  <line x1="86" y1="135.8" x2="406" y2="135.8" stroke="#e2e8f0" stroke-width="0.8"/>
+  <line x1="86" y1="92.0" x2="406" y2="92.0" stroke="#e2e8f0" stroke-width="0.8"/>
+
+  <text x="80" y="329" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155" text-anchor="end">1</text>
+  <text x="80" y="263" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155" text-anchor="end">5</text>
+  <text x="80" y="196" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155" text-anchor="end">25</text>
+  <text x="80" y="139" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155" text-anchor="end">100</text>
+  <text x="80" y="95" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155" text-anchor="end">289</text>
+
+  <!-- X ticks: Y = 5 (86), 10 (140.6), 17 (198.4), 25 (228.8), 100 (338.0), 289 (406.0) -->
+  <text x="86" y="341" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#334155" text-anchor="middle">5</text>
+  <text x="141" y="341" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#334155" text-anchor="middle">10</text>
+  <text x="198" y="341" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#334155" text-anchor="middle">17</text>
+  <text x="229" y="341" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#334155" text-anchor="middle">25</text>
+  <text x="338" y="341" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#334155" text-anchor="middle">100</text>
+  <text x="406" y="341" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#334155" text-anchor="middle">289</text>
+  <text x="246" y="357" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">Level box size Y = B^g (log scale)</text>
+  <text x="52" y="208" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle" transform="rotate(-90 52 208)">Numerical rank R_eps</text>
+
+  <!-- Falsifier threshold curve R = Y^0.5: Y=5->2.24(y=292.8), Y=289->17(y=209.0) -->
+  <line x1="86" y1="292.8" x2="406" y2="209.0" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="315" y="223" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#dc2626">Falsifier ceiling Y^0.5</text>
+
+  <!-- Arm C: carry_coupled_box (median R = Y: 5,10,17,25,100,289; seed101 Y=289 is 215 -> y=104.2) -->
+  <polyline points="86,259.5 140.6,230.9 198.4,209.0 228.8,193.1 338.0,135.8 406.0,92.0" fill="none" stroke="#1d4ed8" stroke-width="2.3"/>
+  <circle cx="86" cy="259.5" r="3.5" fill="#1d4ed8"/>
+  <circle cx="140.6" cy="230.9" r="3.5" fill="#1d4ed8"/>
+  <circle cx="198.4" cy="209.0" r="3.5" fill="#1d4ed8"/>
+  <circle cx="228.8" cy="193.1" r="3.5" fill="#1d4ed8"/>
+  <circle cx="338.0" cy="135.8" r="3.5" fill="#1d4ed8"/>
+  <circle cx="406.0" cy="92.0" r="3.5" fill="#1d4ed8"/>
+
+  <!-- Arms D & E: carry_coupled_sphere & two_branch_net (4, 10, 16, 22, 100, 286) -->
+  <polyline points="86,268.7 140.6,230.9 198.4,211.5 228.8,198.4 338.0,135.8 406.0,92.4" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="3,2"/>
+  <rect x="83" y="265.7" width="6" height="6" fill="#7c3aed"/>
+  <rect x="137.6" y="227.9" width="6" height="6" fill="#7c3aed"/>
+  <rect x="195.4" y="208.5" width="6" height="6" fill="#7c3aed"/>
+  <rect x="225.8" y="195.4" width="6" height="6" fill="#7c3aed"/>
+  <rect x="335.0" y="132.8" width="6" height="6" fill="#7c3aed"/>
+  <rect x="403.0" y="89.4" width="6" height="6" fill="#7c3aed"/>
+
+  <!-- Arm A sphere: carry_free_polarized_sphere (3, 4, 6, 5, 11, 21) -->
+  <polyline points="86,280.6 140.6,268.7 198.4,252.0 228.8,259.5 338.0,227.0 406.0,200.3" fill="none" stroke="#0d9488" stroke-width="1.8"/>
+  <circle cx="86" cy="280.6" r="3" fill="#0d9488"/>
+  <circle cx="140.6" cy="268.7" r="3" fill="#0d9488"/>
+  <circle cx="198.4" cy="252.0" r="3" fill="#0d9488"/>
+  <circle cx="228.8" cy="259.5" r="3" fill="#0d9488"/>
+  <circle cx="338.0" cy="227.0" r="3" fill="#0d9488"/>
+  <circle cx="406.0" cy="200.3" r="3" fill="#0d9488"/>
+
+  <!-- Control Smooth: smooth_nonwrapping_control (5, 6, 7, 7, 7, 7 -> y=245.7) -->
+  <polyline points="86,259.5 140.6,252.0 198.4,245.7 228.8,245.7 338.0,245.7 406.0,245.7" fill="none" stroke="#d97706" stroke-width="1.8"/>
+  <circle cx="86" cy="259.5" r="2.8" fill="#d97706"/>
+  <circle cx="198.4" cy="245.7" r="2.8" fill="#d97706"/>
+  <circle cx="406.0" cy="245.7" r="2.8" fill="#d97706"/>
+
+  <!-- Arm A box: carry_free_polarized_box (R = 1 -> y=326) -->
+  <line x1="86" y1="326" x2="406" y2="326" stroke="#16a34a" stroke-width="2.2"/>
+
+  <!-- Legend Panel A -->
+  <text x="94" y="108" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#1d4ed8">● Arm C K_box (eta=0.985, med 1.000)</text>
+  <text x="94" y="121" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#7c3aed">■ Arms D/E K_full, K_net (eta=1.037)</text>
+  <text x="94" y="134" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#0d9488">● Arm A K_polar sphere (O(g B^2) slices)</text>
+  <text x="94" y="147" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#d97706">● Smooth control (R_eps &lt;= 7, eta=0.067)</text>
+  <text x="94" y="160" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#16a34a">― Arm A K_polar box (R_eps = 1, eta=0)</text>
+
+  <!-- Panel B: g = 2 Across-Level Unfolding Rank ((u0, v0) vs (u1, v1)) -->
+  <rect x="448" y="46" width="396" height="334" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="646" y="68" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#123d68" text-anchor="middle">(b) g=2 Across-Level Unfolding Rank vs Radix B (P2 vs P3)</text>
+
+  <!-- Axes Panel B: x = B in {5 (530), 10 (646), 17 (776)}; y = ln(R_lvl) in [0..5.666] -> [326..92] -->
+  <line x1="496" y1="326" x2="816" y2="326" stroke="#475569" stroke-width="1.2"/>
+  <line x1="496" y1="90" x2="496" y2="326" stroke="#475569" stroke-width="1.2"/>
+
+  <line x1="496" y1="280.6" x2="816" y2="280.6" stroke="#e2e8f0" stroke-width="0.8"/>
+  <line x1="496" y1="204.5" x2="816" y2="204.5" stroke="#e2e8f0" stroke-width="0.8"/>
+  <line x1="496" y1="135.8" x2="816" y2="135.8" stroke="#e2e8f0" stroke-width="0.8"/>
+  <line x1="496" y1="92.0" x2="816" y2="92.0" stroke="#e2e8f0" stroke-width="0.8"/>
+
+  <text x="490" y="329" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155" text-anchor="end">1</text>
+  <text x="490" y="284" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155" text-anchor="end">3</text>
+  <text x="490" y="208" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155" text-anchor="end">19</text>
+  <text x="490" y="139" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155" text-anchor="end">100</text>
+  <text x="490" y="95" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155" text-anchor="end">289</text>
+
+  <text x="536" y="341" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#334155" text-anchor="middle">B=5 (Y=25)</text>
+  <text x="656" y="341" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#334155" text-anchor="middle">B=10 (Y=100)</text>
+  <text x="776" y="341" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#334155" text-anchor="middle">B=17 (Y=289)</text>
+  <text x="656" y="357" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">Radix B = A^2 + 1 at g = 2 levels</text>
+
+  <!-- Arm A polarized box: 1, 1, 1 -->
+  <polyline points="536,326 656,326 776,326" fill="none" stroke="#16a34a" stroke-width="2.0"/>
+  <circle cx="536" cy="326" r="3.2" fill="#16a34a"/>
+  <circle cx="656" cy="326" r="3.2" fill="#16a34a"/>
+  <circle cx="776" cy="326" r="3.2" fill="#16a34a"/>
+
+  <!-- Arm B K_digit box (P2a exact 3-carry Kronecker separation: 3, 3, 3 -> y=280.6, err <= 7.6e-16) -->
+  <polyline points="536,280.6 656,280.6 776,280.6" fill="none" stroke="#0284c7" stroke-width="2.3"/>
+  <circle cx="536" cy="280.6" r="3.8" fill="#0284c7"/>
+  <circle cx="656" cy="280.6" r="3.8" fill="#0284c7"/>
+  <circle cx="776" cy="280.6" r="3.8" fill="#0284c7"/>
+  <text x="665" y="294" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#0284c7" text-anchor="middle">P2a K_digit: exact rank = 3 (err &lt; 8e-16)</text>
+
+  <!-- Arm C K_box (cross-term 2 B d0 d1 jump: 2B - 1 = 9, 19, 33 -> y = 235.2, 204.5, 181.6) -->
+  <polyline points="536,235.2 656,204.5 776,181.6" fill="none" stroke="#1d4ed8" stroke-width="2.3"/>
+  <circle cx="536" cy="235.2" r="3.8" fill="#1d4ed8"/>
+  <circle cx="656" cy="204.5" r="3.8" fill="#1d4ed8"/>
+  <circle cx="776" cy="181.6" r="3.8" fill="#1d4ed8"/>
+  <text x="772" y="196" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#1d4ed8" text-anchor="end">K_box: 2B-1 = 9, 19, 33</text>
+
+  <!-- Arm D K_full sphere (13, 38, 100 -> y = 220.1, 175.8, 135.8) -->
+  <polyline points="536,220.1 656,175.8 776,135.8" fill="none" stroke="#ea580c" stroke-width="2.0"/>
+  <circle cx="536" cy="220.1" r="3.3" fill="#ea580c"/>
+  <circle cx="656" cy="175.8" r="3.3" fill="#ea580c"/>
+  <circle cx="776" cy="135.8" r="3.3" fill="#ea580c"/>
+
+  <!-- Arm E K_net two-branch parallelogram (21, 100, 286 -> y = 200.3, 135.8, 92.4) -->
+  <polyline points="536,200.3 656,135.8 776,92.4" fill="none" stroke="#7c3aed" stroke-width="2.3"/>
+  <rect x="533" y="197.3" width="6" height="6" fill="#7c3aed"/>
+  <rect x="653" y="132.8" width="6" height="6" fill="#7c3aed"/>
+  <rect x="773" y="89.4" width="6" height="6" fill="#7c3aed"/>
+
+  <!-- Legend Panel B -->
+  <text x="504" y="106" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#7c3aed">■ Arm E K_net (u+v, u-v): 21, 100, 286 ~ B^2</text>
+  <text x="504" y="119" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#ea580c">● Arm D K_full sphere: 13, 38, 100 ~ B^2</text>
+  <text x="504" y="132" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#1d4ed8">● Arm C K_box (2B d0 d1): 9, 19, 33 = 2B-1</text>
+  <text x="504" y="145" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#0284c7">● Arm B K_digit (3^g carry): 3, 3, 3 = O(1)</text>
+  <text x="504" y="158" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#16a34a">● Arm A K_polar box: 1, 1, 1</text>
+
+  <!-- Bottom PR #2970 closure banner -->
+  <rect x="36" y="388" width="808" height="24" rx="4" fill="#e2e8f0"/>
+  <text x="440" y="404" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#1e293b" text-anchor="middle">PR #2970 Constant-Map Read-Back: e_node remains 6.0000 (c = sqrt(12) = 3.464102); 0 / 72 lattice routes below sqrt(6) survive [pcc:unverified]</text>
+</svg>

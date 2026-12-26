@@ -1,0 +1,111 @@
+{
+  "branch": "research/prime-cheon-auxin-frontier-20261225",
+  "closed_utc": "2026-12-25T15:12:49+00:00",
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "run",
+        "--release",
+        "--manifest-path",
+        "research/prime_field_cheon_auxin_frontier_20261225/native/Cargo.toml",
+        "--",
+        "--out",
+        "research/prime_field_cheon_auxin_frontier_20261225/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T15:09:24+00:00",
+      "wall_s": 14.073
+    }
+  ],
+  "commit": "86f84b71cf44f8123207e426edce068cd6dddf34",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T15:09:24+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_cheon_auxin_frontier_20261225"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1509Z-cheon-auxin-frontier-20261225",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 660,
+      "name": "panel1_exact_solves",
+      "note": "100% verified [x]P == Q across 15 ordinary curves (24b..40b) in 13.314s",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 660.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 4,
+      "name": "panel1_d65536_step_ratio_max",
+      "note": "Max measured/theory step ratio on planted d=65536 (32b..40b, range 1.03x-1.84x)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.8424
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 16,
+      "name": "panel1_min_safe_null_vs_rho_ops30",
+      "note": "Min ops30 ratio of Cheon r-1 (d=1,2) over cold W=16 Pollard rho on safe-prime nulls (range 4.90x-15.79x)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 4.9009
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 8,
+      "name": "panel2_max_cold_gain_bits",
+      "note": "Max Cheon bit gain across 8 deployed curves at cold D_max=1 (exact 0.0000 bits on 8/8 curves)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "log2_gae",
+      "value": 0.0
+    }
+  ],
+  "problem": "ecdlp:cheon_auxin_frontier_20261225",
+  "raw": [
+    {
+      "bytes": 73753,
+      "path": "research/prime_field_cheon_auxin_frontier_20261225/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/db/db79e41514bdb7ee33c25439bb1a8a860bc9139f30d0f028ca1ce4e5d5c6a50e",
+      "sha256": "db79e41514bdb7ee33c25439bb1a8a860bc9139f30d0f028ca1ce4e5d5c6a50e",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_cheon_auxin_frontier_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_cheon_auxin_frontier_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "cheon-auxin-frontier-20261225",
+  "status": "measured",
+  "summary": "660/660 exact Panel 1 solves (13.314s, d=65536 ratio 1.03x-1.84x, CRT slope 0.2440, r+1 slope 0.3122, safe-null >=4.90x rho), 8/8 deployed curves verified (0.0000b cold gain), 39 zero-sorry Lean 4 theorems, Otto audit accept",
+  "validation": null
+}

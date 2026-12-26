@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="315" viewBox="0 0 860 315">
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<text x="430" y="20" font-family="DejaVu Sans, sans-serif" font-size="11.2" font-weight="bold" fill="#0f172a" text-anchor="middle">AKSHIMA-BTN-CROSSOVER-AUDIT-20261223: Toy BTN Treewidth/Contraction Wall &amp; Deployed-Curve Cost Floors</text>
+<rect x="56" y="44" width="356" height="222" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="234.0" y="36" font-family="DejaVu Sans, sans-serif" font-size="9.0" font-weight="bold" fill="#1e3a8a" text-anchor="middle">A. Panel 1: Exact Cost (log2 ops) &amp; Treewidth vs Curve Bits</text>
+<line x1="56" y1="266.0" x2="412" y2="266.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="51" y="269.0" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#475569" text-anchor="end">0</text>
+<line x1="56" y1="227.4" x2="412" y2="227.4" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="51" y="230.4" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#475569" text-anchor="end">20</text>
+<line x1="56" y1="188.8" x2="412" y2="188.8" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="51" y="191.8" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#475569" text-anchor="end">40</text>
+<line x1="56" y1="150.2" x2="412" y2="150.2" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="51" y="153.2" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#475569" text-anchor="end">60</text>
+<line x1="56" y1="111.6" x2="412" y2="111.6" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="51" y="114.6" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#475569" text-anchor="end">80</text>
+<line x1="56" y1="73.0" x2="412" y2="73.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="51" y="76.0" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#475569" text-anchor="end">100</text>
+<line x1="56.0" y1="44" x2="56.0" y2="266" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="56.0" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#475569" text-anchor="middle">10b</text>
+<line x1="145.0" y1="44" x2="145.0" y2="266" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="145.0" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#475569" text-anchor="middle">12b</text>
+<line x1="234.0" y1="44" x2="234.0" y2="266" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="234.0" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#475569" text-anchor="middle">14b</text>
+<line x1="323.0" y1="44" x2="323.0" y2="266" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="323.0" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#475569" text-anchor="middle">16b</text>
+<line x1="412.0" y1="44" x2="412.0" y2="266" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="412.0" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#475569" text-anchor="middle">18b</text>
+<text x="234.0" y="291" font-family="DejaVu Sans, sans-serif" font-size="7.8" fill="#1e293b" text-anchor="middle">Prime Group Order Bits (30 prime-order curves, 6/rung)</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="1.6" points="56.0,153.0 145.0,137.3 234.0,106.6 323.0,81.4 412.0,57.9"/>
+<circle cx="56.0" cy="153.0" r="2.1" fill="#dc2626"/>
+<circle cx="145.0" cy="137.3" r="2.1" fill="#dc2626"/>
+<circle cx="234.0" cy="106.6" r="2.1" fill="#dc2626"/>
+<circle cx="323.0" cy="81.4" r="2.1" fill="#dc2626"/>
+<circle cx="412.0" cy="57.9" r="2.1" fill="#dc2626"/>
+<rect x="62" y="47.5" width="154" height="9.4" fill="#ffffff" fill-opacity="0.88"/>
+<line x1="65" y1="52.0" x2="78" y2="52.0" stroke="#dc2626" stroke-width="1.6"/>
+<text x="81" y="54.5" font-family="DejaVu Sans, sans-serif" font-size="6.5" fill="#0f172a">BTN log2 FLOPs (total)</text>
+<polyline fill="none" stroke="#ea580c" stroke-width="1.6" stroke-dasharray="4,2" points="56.0,175.3 145.0,160.6 234.0,130.8 323.0,106.3 412.0,83.4"/>
+<circle cx="56.0" cy="175.3" r="2.1" fill="#ea580c"/>
+<circle cx="145.0" cy="160.6" r="2.1" fill="#ea580c"/>
+<circle cx="234.0" cy="130.8" r="2.1" fill="#ea580c"/>
+<circle cx="323.0" cy="106.3" r="2.1" fill="#ea580c"/>
+<circle cx="412.0" cy="83.4" r="2.1" fill="#ea580c"/>
+<rect x="62" y="57.7" width="154" height="9.4" fill="#ffffff" fill-opacity="0.88"/>
+<line x1="65" y1="62.2" x2="78" y2="62.2" stroke="#ea580c" stroke-width="1.6" stroke-dasharray="4,2"/>
+<text x="81" y="64.7" font-family="DejaVu Sans, sans-serif" font-size="6.5" fill="#0f172a">BTN log2 ops30 (total)</text>
+<polyline fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="2,2" points="56.0,168.5 145.0,154.0 234.0,125.1 323.0,101.9 412.0,80.7"/>
+<circle cx="56.0" cy="168.5" r="2.1" fill="#7c3aed"/>
+<circle cx="145.0" cy="154.0" r="2.1" fill="#7c3aed"/>
+<circle cx="234.0" cy="125.1" r="2.1" fill="#7c3aed"/>
+<circle cx="323.0" cy="101.9" r="2.1" fill="#7c3aed"/>
+<circle cx="412.0" cy="80.7" r="2.1" fill="#7c3aed"/>
+<rect x="62" y="67.9" width="154" height="9.4" fill="#ffffff" fill-opacity="0.88"/>
+<line x1="65" y1="72.4" x2="78" y2="72.4" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="2,2"/>
+<text x="81" y="74.9" font-family="DejaVu Sans, sans-serif" font-size="6.5" fill="#0f172a">BTN tw_minfill (slope=5.90)</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.6" points="56.0,243.4 145.0,240.5 234.0,237.0 323.0,233.8 412.0,229.8"/>
+<circle cx="56.0" cy="243.4" r="2.1" fill="#2563eb"/>
+<circle cx="145.0" cy="240.5" r="2.1" fill="#2563eb"/>
+<circle cx="234.0" cy="237.0" r="2.1" fill="#2563eb"/>
+<circle cx="323.0" cy="233.8" r="2.1" fill="#2563eb"/>
+<circle cx="412.0" cy="229.8" r="2.1" fill="#2563eb"/>
+<rect x="62" y="78.1" width="154" height="9.4" fill="#ffffff" fill-opacity="0.88"/>
+<line x1="65" y1="82.6" x2="78" y2="82.6" stroke="#2563eb" stroke-width="1.6"/>
+<text x="81" y="85.1" font-family="DejaVu Sans, sans-serif" font-size="6.5" fill="#0f172a">Hashed-FB sumset log2 ops</text>
+<polyline fill="none" stroke="#15803d" stroke-width="1.6" points="56.0,252.8 145.0,251.5 234.0,250.0 323.0,249.5 412.0,247.7"/>
+<circle cx="56.0" cy="252.8" r="2.1" fill="#15803d"/>
+<circle cx="145.0" cy="251.5" r="2.1" fill="#15803d"/>
+<circle cx="234.0" cy="250.0" r="2.1" fill="#15803d"/>
+<circle cx="323.0" cy="249.5" r="2.1" fill="#15803d"/>
+<circle cx="412.0" cy="247.7" r="2.1" fill="#15803d"/>
+<rect x="62" y="88.3" width="154" height="9.4" fill="#ffffff" fill-opacity="0.88"/>
+<line x1="65" y1="92.8" x2="78" y2="92.8" stroke="#15803d" stroke-width="1.6"/>
+<text x="81" y="95.3" font-family="DejaVu Sans, sans-serif" font-size="6.5" fill="#0f172a">W=16 Pollard rho log2 ops</text>
+<polyline fill="none" stroke="#0d9488" stroke-width="1.6" stroke-dasharray="4,2" points="56.0,252.8 145.0,252.3 234.0,251.8 323.0,251.4 412.0,251.1"/>
+<circle cx="56.0" cy="252.8" r="2.1" fill="#0d9488"/>
+<circle cx="145.0" cy="252.3" r="2.1" fill="#0d9488"/>
+<circle cx="234.0" cy="251.8" r="2.1" fill="#0d9488"/>
+<circle cx="323.0" cy="251.4" r="2.1" fill="#0d9488"/>
+<circle cx="412.0" cy="251.1" r="2.1" fill="#0d9488"/>
+<rect x="62" y="98.5" width="154" height="9.4" fill="#ffffff" fill-opacity="0.88"/>
+<line x1="65" y1="103.0" x2="78" y2="103.0" stroke="#0d9488" stroke-width="1.6" stroke-dasharray="4,2"/>
+<text x="81" y="105.5" font-family="DejaVu Sans, sans-serif" font-size="6.5" fill="#0f172a">Planted tw=2 chain log2 FLOPs</text>
+<rect x="474" y="44" width="362" height="222" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="655.0" y="36" font-family="DejaVu Sans, sans-serif" font-size="9.0" font-weight="bold" fill="#1e3a8a" text-anchor="middle">B. Panel 3: Deployed-Curve Bit-Cost Floors vs Pollard Rho</text>
+<line x1="474" y1="266.0" x2="836" y2="266.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="469" y="269.0" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#475569" text-anchor="end">0b</text>
+<line x1="474" y1="214.4" x2="836" y2="214.4" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="469" y="217.4" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#475569" text-anchor="end">200b</text>
+<line x1="474" y1="162.7" x2="836" y2="162.7" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="469" y="165.7" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#475569" text-anchor="end">400b</text>
+<line x1="474" y1="111.1" x2="836" y2="111.1" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="469" y="114.1" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#475569" text-anchor="end">600b</text>
+<line x1="474" y1="59.5" x2="836" y2="59.5" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="469" y="62.5" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#475569" text-anchor="end">800b</text>
+<rect x="482.0" y="233.5" width="13.3" height="32.5" fill="#15803d"/>
+<rect x="496.8" y="226.4" width="13.3" height="39.6" fill="#2563eb"/>
+<rect x="511.6" y="198.4" width="13.3" height="67.6" fill="#ea580c"/>
+<rect x="526.4" y="158.9" width="13.3" height="107.1" fill="#dc2626"/>
+<text x="511.6" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#475569" text-anchor="middle">Curve25519</text>
+<rect x="551.2" y="233.0" width="13.3" height="33.0" fill="#15803d"/>
+<rect x="566.0" y="226.7" width="13.3" height="39.3" fill="#2563eb"/>
+<rect x="580.8" y="197.3" width="13.3" height="68.7" fill="#ea580c"/>
+<rect x="595.6" y="159.6" width="13.3" height="106.4" fill="#dc2626"/>
+<text x="580.8" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#475569" text-anchor="middle">secp256k1</text>
+<rect x="620.4" y="233.0" width="13.3" height="33.0" fill="#15803d"/>
+<rect x="635.2" y="226.7" width="13.3" height="39.3" fill="#2563eb"/>
+<rect x="650.0" y="197.3" width="13.3" height="68.7" fill="#ea580c"/>
+<rect x="664.8" y="159.6" width="13.3" height="106.4" fill="#dc2626"/>
+<text x="650.0" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#475569" text-anchor="middle">P-256</text>
+<rect x="689.6" y="216.4" width="13.3" height="49.6" fill="#15803d"/>
+<rect x="704.4" y="209.9" width="13.3" height="56.1" fill="#2563eb"/>
+<rect x="719.2" y="164.1" width="13.3" height="101.9" fill="#ea580c"/>
+<rect x="734.0" y="109.8" width="13.3" height="156.2" fill="#dc2626"/>
+<text x="719.2" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#475569" text-anchor="middle">P-384</text>
+<rect x="758.8" y="198.8" width="13.3" height="67.2" fill="#15803d"/>
+<rect x="773.6" y="191.9" width="13.3" height="74.1" fill="#2563eb"/>
+<rect x="788.4" y="128.7" width="13.3" height="137.3" fill="#ea580c"/>
+<rect x="803.2" y="56.5" width="13.3" height="209.5" fill="#dc2626"/>
+<text x="788.4" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#475569" text-anchor="middle">P-521</text>
+<text x="655.0" y="291" font-family="DejaVu Sans, sans-serif" font-size="7.8" fill="#1e293b" text-anchor="middle">Deployed Curves (all recursion guard u = 0; s &lt;&lt; 2^(2^17))</text>
+<rect x="480" y="47.5" width="118" height="9.4" fill="#ffffff" fill-opacity="0.88"/>
+<rect x="483" y="48.8" width="9" height="6.2" fill="#15803d"/>
+<text x="496" y="54.5" font-family="DejaVu Sans, sans-serif" font-size="6.6" fill="#0f172a">Pollard rho (b_r/2)</text>
+<rect x="480" y="57.900000000000006" width="118" height="9.4" fill="#ffffff" fill-opacity="0.88"/>
+<rect x="483" y="59.2" width="9" height="6.2" fill="#2563eb"/>
+<text x="496" y="64.9" font-family="DejaVu Sans, sans-serif" font-size="6.6" fill="#0f172a">Cons. Call Prefix</text>
+<rect x="480" y="68.3" width="118" height="9.4" fill="#ffffff" fill-opacity="0.88"/>
+<rect x="483" y="69.6" width="9" height="6.2" fill="#ea580c"/>
+<text x="496" y="75.3" font-family="DejaVu Sans, sans-serif" font-size="6.6" fill="#0f172a">Sparse LA (w=2)</text>
+<rect x="480" y="78.7" width="118" height="9.4" fill="#ffffff" fill-opacity="0.88"/>
+<rect x="483" y="80.0" width="9" height="6.2" fill="#dc2626"/>
+<text x="496" y="85.7" font-family="DejaVu Sans, sans-serif" font-size="6.6" fill="#0f172a">Cons. Dense LA (w=3)</text>
+</svg>

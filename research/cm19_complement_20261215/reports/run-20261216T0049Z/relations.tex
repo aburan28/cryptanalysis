@@ -1,0 +1,27 @@
+\input{descent-common}
+\begin{document}
+\heading{FULL RELATIONS / ET--EX}{Recovering relations costs less than recovering points}
+For invertible actions $A,B$ on the cyclic square $H^2$, their outputs have the same vanishing linear combinations on every input exactly when $AB^{-1}$ is a unit scalar. Testing the coordinate axes forces the off-diagonal entries to vanish. Testing the diagonal forces both diagonal entries to agree.
+\subhead{Three classes with the same rational action}
+The eight unrestricted and two separable exact loops reduce to \evidence{et/tests.stdout}{two primitive classes} $M,P$. The integer map $(x,y)\mapsto(y,x+y)$ is a third. If a mixed similitude of multiplier $h$ agrees in relations with a primitive one of multiplier $u$, then
+\[
+ 36hu<N^2\quad\Longrightarrow\quad
+ \text{the matrices are proportional over the order}.
+\]
+The product with the primitive adjugate is scalar on $H^2$. Its off-diagonal entries and diagonal difference are divisible by $N$ and bounded in absolute value by $6\sqrt{hu}$. The \evidence{ev/tests.stdout}{minimum normalizations} have multipliers 21 and 300.
+\subhead{What the inverse leaves behind}
+The \evidence{ew/tests.stdout}{minimum loops} leave $-21$ and $-180+60\pi$. Both fix rational points and preserve every relation. For the first, \evidence{eu/tests.stdout}{fusing the formulas} and \evidence{ex/tests.stdout}{correcting the scalar} give these costs on the first panel, including the common oracle and verification.
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule
+Computation & Base products\\
+\midrule
+Integer control, different full relation class & 13,570,420\\
+Fused return preserving relations & 20,425,433\\
+Exact recovery, unsigned scalar & 58,573,829\\
+Exact recovery, centered scalar & 52,910,787\\
+Exact recovery, least order norm & 57,952,857\\
+\bottomrule\end{tabular}
+\end{center}
+The translated panel adds 71,808 to each row.
+\finishreport
+\end{document}

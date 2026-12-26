@@ -1,0 +1,26 @@
+
+running 1 test
+test kernels::cm19_exact_returns ... {"exact":1,"h":1,"power":0,"scalars":[[1,true]],"separable":0}
+{"exact":1,"h":1,"power":0,"scalars":[[1,true]],"separable":1}
+{"exact":0,"h":21,"power":1,"scalars":[[1977296432,false]],"separable":0}
+{"exact":0,"h":67,"power":1,"scalars":[[67,false]],"separable":1}
+{"exact":0,"h":111,"power":2,"scalars":[[111,false]],"separable":0}
+{"exact":0,"h":111,"power":2,"scalars":[[111,false]],"separable":1}
+{"exact":0,"h":78,"power":3,"scalars":[[78,false]],"separable":0}
+{"exact":0,"h":78,"power":3,"scalars":[[78,false]],"separable":1}
+{"exact":0,"h":131,"power":4,"scalars":[[1977296322,false]],"separable":0}
+{"exact":0,"h":131,"power":4,"scalars":[[1977296322,false]],"separable":1}
+{"exact":0,"h":56,"power":5,"scalars":[[56,false]],"separable":0}
+{"exact":0,"h":87,"power":5,"scalars":[[1977296366,false]],"separable":1}
+{"exact":0,"h":131,"power":6,"scalars":[[1977296322,false]],"separable":0}
+{"exact":0,"h":131,"power":6,"scalars":[[1977296322,false]],"separable":1}
+{"exact":0,"h":78,"power":7,"scalars":[[78,false]],"separable":0}
+{"exact":0,"h":78,"power":7,"scalars":[[78,false]],"separable":1}
+{"exact":0,"h":111,"power":8,"scalars":[[111,false]],"separable":0}
+{"exact":0,"h":111,"power":8,"scalars":[[111,false]],"separable":1}
+{"exact":0,"h":21,"power":9,"scalars":[[1977296432,false]],"separable":0}
+{"exact":0,"h":67,"power":9,"scalars":[[67,false]],"separable":1}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 133 filtered out; finished in 0.04s
+

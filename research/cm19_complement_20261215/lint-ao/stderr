@@ -1,0 +1,17 @@
+error: the loop variable `bit` is only used to index `steps`
+    --> suite/tests/cm19/eleven.rs:1200:24
+     |
+1200 |             for bit in 0..2 {
+     |                        ^^^^
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#needless_range_loop
+     = note: `-D clippy::needless-range-loop` implied by `-D warnings`
+     = help: to override `-D warnings` add `#[allow(clippy::needless_range_loop)]`
+help: consider using an iterator
+     |
+1200 -             for bit in 0..2 {
+1200 +             for <item> in &steps {
+     |
+
+error: aborting due to 1 previous error
+

@@ -1,0 +1,19 @@
+# Pre-Registered Predictions (`PRIME-POLLARD-STRASSEN-FME-GCD-20261225`)
+
+All thresholds and expected ranges below are frozen before implementation and measurement (`[pcc:unverified]`).
+
+- **P1 (Positive Control — Pollard–Strassen `O(N^{1/4} log^2 N)` Integer Factoring):** Across all `20` balanced synthetic semiprimes (`24..40b`), both `pollard_strassen_fme` and `trial_division` recover exact nontrivial factors (`20/20`, `100%`). The OLS log-log `ops` scaling exponent of `pollard_strassen_fme` falls in `[0.24, 0.35]` (decisively below `0.50`) versus `[0.47, 0.53]` for `trial_division`, and `pollard_strassen_fme` strictly beats `trial_division` in `ops` (and wall time on `36..40b`, with crossover in `32..40b`) (`[pcc:unverified]`).
+  - *Instrument failure threshold:* Any failed factorization, any NTT/FME vs schoolbook/Horner discrepancy, or Pollard–Strassen `ops` slope `>= 0.38` `[pcc:unverified]`.
+
+- **P2 (Prime-Order `E(F_p)` FME & Half-GCD BSGS Never Reach Sub-`0.50` Scaling):** Across all `20` NTT-friendly prime-order $E(\mathbb{F}_p)$ curves (`14..22b`, `100%` NTT-vs-schoolbook parity and `100%` `[k_rec]G == Q` verification), both `fme_bsgs_poly` and `fme_gcd_poly` exhibit OLS `ops30` scaling slopes `>= 0.50` (specifically in `[0.52, 0.68]` reflecting the $\sqrt{N} \log^2 N$ polylogarithmic factor) and are strictly slower in BOTH `ops30` and wall time than BOTH `hash_bsgs` and `pollard_rho_w16` on `20/20` curves (`14..22b`) (`[pcc:unverified]`).
+  - *Falsification of obstruction / positive lead:* If `fme_bsgs_poly` or `fme_gcd_poly` achieved an OLS `ops30` slope `< 0.45` or beat `hash_bsgs` or `pollard_rho_w16` in `ops30` on `>= 5` curves at `18..22b` `[pcc:unverified]`.
+
+- **P3 (Sub-$\sqrt{N}$ `B = N^{1/4}` Blowup on Prime-Order `E(F_p)`):** Directly setting the Pollard–Strassen parameter $B = \lceil N^{1/4} \rceil$ in `sub_sqrt_fme` forces $M = \lceil N/B \rceil \approx N^{3/4}$ giant steps across all `20` curves (`14..22b`), producing an OLS `ops30` scaling slope in `[0.72, 0.85]` (`>> 0.50`) and growing monotonically worse relative to balanced `fme_bsgs_poly`, `hash_bsgs`, and `pollard_rho_w16` (`[pcc:unverified]`).
+  - *Instrument failure threshold:* Any `sub_sqrt_fme` failure to recover `k` or OLS `ops30` slope `< 0.65` `[pcc:unverified]`.
+
+- **P4 (NTT-Batched Semaev `S_3` `m = 2` Decomposition Remains `>= O(N^{1/2} log^2 N)`):** Across all `20` curves (`14..22b`), `s3_fme_m2` achieves `20/20` exact `[k_rec]G == Q` solves with `100%` algebraic verification $S_3(x_1, r, x_Q) = 0$, scales at OLS `ops30` slope `>= 0.50` (expected `[0.52, 0.72]`), and remains strictly slower in `ops30` and wall time than both `hash_bsgs` and `pollard_rho_w16` across all `20/20` curves (`[pcc:unverified]`).
+  - *Falsification of obstruction / positive lead:* If `s3_fme_m2` achieved OLS `ops30` slope `< 0.45` or beat `pollard_rho_w16` in `ops30` `[pcc:unverified]`.
+
+- **P5 (Baseline Calibration — `hash_bsgs` & `pollard_rho_w16`):** Across all `20` curves (`14..22b`), `hash_bsgs` (`20/20` verified) and `pollard_rho_w16` (`80/80` verified across `4` targets/curve, `O(1)` memory) both exhibit OLS `ops30` scaling exponents in `[0.46, 0.54]` consistent with $\Theta(N^{1/2})$, with `pollard_rho_w16` using constant $O(1)$ working memory (`< 2 KiB`) versus growing $O(\sqrt{N})$ memory for all polynomial/BSGS methods (`[pcc:unverified]`).
+
+- **P6 (Zero-Dependency Core Lean 4 Formalization):** `lean/PollardStrassenFmeGcd.lean` compiles cleanly under `leanprover/lean4:v4.34.1` in `< 5 s` with `>= 35` theorems, `0 sorry`, standard axioms only (`propext`, `Classical.choice`, `Quot.sound` at most), certifying the AM-GM square-root gap between `N^{1/4}` factoring and `N^{1/2}` ECDLP, subproduct-tree degree conservation, and bidirectional GCD root characterization (`[pcc:unverified]`).

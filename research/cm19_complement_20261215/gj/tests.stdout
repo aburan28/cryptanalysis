@@ -1,0 +1,24 @@
+
+running 1 test
+test eleven::cm19_tower_recovery ... {"a":2,"cofactor":1525,"k":1,"twist":16775}
+{"setup":[338786,378980,16147,427]}
+{"arm":0,"counts":[397540,144210,9669,55],"level":0}
+{"arm":0,"counts":[397540,144210,9669,55],"level":1}
+{"arm":0,"counts":[397540,144210,9669,55],"level":2}
+{"arm":0,"counts":[397540,144210,9669,55],"level":3}
+{"arm":0,"counts":[397540,144210,9669,55],"level":4}
+{"arm":1,"counts":[5096520,849530,85272,33],"level":0}
+{"arm":1,"counts":[5135020,894300,87164,33],"level":1}
+{"arm":1,"counts":[5131520,890230,86992,33],"level":2}
+{"arm":1,"counts":[5128020,886160,86820,33],"level":3}
+{"arm":1,"counts":[5124520,882090,86648,33],"level":4}
+{"arm":2,"counts":[83160,53350,2959,33],"level":0}
+{"arm":2,"counts":[83160,53350,2959,33],"level":1}
+{"arm":2,"counts":[83160,53350,2959,33],"level":2}
+{"arm":2,"counts":[83160,53350,2959,33],"level":3}
+{"arm":2,"counts":[83160,53350,2959,33],"level":4}
+{"actual_level":2,"primary_exceptional_residue":4381,"rejected_for_level":1}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 185 filtered out; finished in 2.46s
+

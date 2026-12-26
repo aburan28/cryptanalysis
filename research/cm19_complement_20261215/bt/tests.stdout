@@ -1,0 +1,19 @@
+
+running 1 test
+test kernels::cm19_content_intersections ... {"depth":0,"prefixes":1,"primitive_matrices":44}
+{"depth":1,"prefixes":4,"primitive_matrices":136}
+{"depth":2,"prefixes":12,"primitive_matrices":448}
+{"depth":3,"prefixes":36,"primitive_matrices":1384}
+{"depth":4,"prefixes":108,"primitive_matrices":3952}
+{"depth":5,"prefixes":324,"primitive_matrices":12136}
+{"depth":6,"prefixes":972,"primitive_matrices":36448}
+{"depth":7,"prefixes":2916,"primitive_matrices":108424}
+{"depth":8,"prefixes":8748,"primitive_matrices":326992}
+{"depth":9,"prefixes":26244,"primitive_matrices":980296}
+{"depth":10,"prefixes":78732,"primitive_matrices":2937088}
+(depth, k, exponent) counts {(6, 2, 0): 2, (6, 9, 0): 2, (7, 5, 0): 4, (7, 5, 1): 2, (7, 6, 0): 4, (7, 6, 1): 2, (8, 4, 0): 8, (8, 7, 0): 8, (9, 1, 0): 16, (9, 1, 1): 2, (9, 10, 0): 16, (9, 10, 1): 2, (10, 3, 0): 86, (10, 3, 1): 8, (10, 3, 2): 2, (10, 8, 0): 86, (10, 8, 1): 8, (10, 8, 2): 2}
+{"extension":[4,12,36,108,324,972,2916,8748,26244,78732],"level_counts":[0,6668,1110,395,138,54,16,2,2,0,0],"longest_prefix":7}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 64 filtered out; finished in 1.60s
+

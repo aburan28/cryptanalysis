@@ -1,0 +1,6 @@
+name = "d3_tangent_pullback"
+version = "0.1.0"
+defaultTargets = ["D3TangentPullback"]
+
+[[lean_lib]]
+name = "D3TangentPullback"

@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="336" viewBox="0 0 860 336">
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<text x="430" y="18" font-family="DejaVu Sans, sans-serif" font-size="10.8" font-weight="bold" fill="#0f172a" text-anchor="middle">CORPUS-FINAL5-SCALAR-SUNIT-20261223: 4-Module Audit of Final 5 Active Ideas-Corpus Rows (IDEA-003, 008, 007, 009, 011)</text>
+<rect x="44" y="38" width="368" height="126" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="228.0" y="31" font-family="DejaVu Sans, sans-serif" font-size="8.4" font-weight="bold" fill="#1e3a8a" text-anchor="middle">M1. IDEA-003 &amp; 008: Cheon O(N^0.25) vs Rho &amp; Corr. kappa+delta (10..18b)</text>
+<line x1="66" y1="137.7" x2="294" y2="137.7" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="63" y="140.2" font-family="DejaVu Sans, sans-serif" font-size="6.4" fill="#475569" text-anchor="end">10^2.0</text>
+<line x1="66" y1="111.9" x2="294" y2="111.9" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="63" y="114.4" font-family="DejaVu Sans, sans-serif" font-size="6.4" fill="#475569" text-anchor="end">10^2.5</text>
+<line x1="66" y1="86.1" x2="294" y2="86.1" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="63" y="88.6" font-family="DejaVu Sans, sans-serif" font-size="6.4" fill="#475569" text-anchor="end">10^3.0</text>
+<line x1="66" y1="60.3" x2="294" y2="60.3" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="63" y="62.8" font-family="DejaVu Sans, sans-serif" font-size="6.4" fill="#475569" text-anchor="end">10^3.5</text>
+<polyline fill="none" stroke="#16a34a" stroke-width="1.9" points="70.0,137.6 125.0,129.0 180.0,119.8 235.0,111.2 290.0,101.2"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,2" points="70.0,131.4 125.0,111.6 180.0,96.0 235.0,80.6 290.0,61.7"/>
+<circle cx="70.0" cy="137.6" r="2.2" fill="#16a34a"/>
+<circle cx="70.0" cy="131.4" r="2.2" fill="#2563eb"/>
+<text x="70.0" y="159" font-family="DejaVu Sans, sans-serif" font-size="6.4" fill="#475569" text-anchor="middle">10b</text>
+<circle cx="125.0" cy="129.0" r="2.2" fill="#16a34a"/>
+<circle cx="125.0" cy="111.6" r="2.2" fill="#2563eb"/>
+<text x="125.0" y="159" font-family="DejaVu Sans, sans-serif" font-size="6.4" fill="#475569" text-anchor="middle">12b</text>
+<circle cx="180.0" cy="119.8" r="2.2" fill="#16a34a"/>
+<circle cx="180.0" cy="96.0" r="2.2" fill="#2563eb"/>
+<text x="180.0" y="159" font-family="DejaVu Sans, sans-serif" font-size="6.4" fill="#475569" text-anchor="middle">14b</text>
+<circle cx="235.0" cy="111.2" r="2.2" fill="#16a34a"/>
+<circle cx="235.0" cy="80.6" r="2.2" fill="#2563eb"/>
+<text x="235.0" y="159" font-family="DejaVu Sans, sans-serif" font-size="6.4" fill="#475569" text-anchor="middle">16b</text>
+<circle cx="290.0" cy="101.2" r="2.2" fill="#16a34a"/>
+<circle cx="290.0" cy="61.7" r="2.2" fill="#2563eb"/>
+<text x="290.0" y="159" font-family="DejaVu Sans, sans-serif" font-size="6.4" fill="#475569" text-anchor="middle">18b</text>
+<rect x="302" y="46" width="102" height="110" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.7"/>
+<text x="353" y="57" font-family="DejaVu Sans, sans-serif" font-size="6.5" font-weight="bold" fill="#0f172a" text-anchor="middle">Exponents vs 0.50</text>
+<rect x="314" y="127.5" width="18" height="12.5" fill="#16a34a"/>
+<text x="323" y="125.5" font-family="DejaVu Sans, sans-serif" font-size="6.0" font-weight="bold" fill="#16a34a" text-anchor="middle">0.24</text>
+<text x="323" y="150" font-family="DejaVu Sans, sans-serif" font-size="5.6" fill="#334155" text-anchor="middle">Cheon</text>
+<rect x="344" y="109.7" width="18" height="30.3" fill="#f59e0b"/>
+<text x="353" y="107.7" font-family="DejaVu Sans, sans-serif" font-size="6.0" font-weight="bold" fill="#f59e0b" text-anchor="middle">0.58</text>
+<text x="353" y="150" font-family="DejaVu Sans, sans-serif" font-size="5.6" fill="#334155" text-anchor="middle">Decay</text>
+<rect x="374" y="86.3" width="18" height="53.7" fill="#dc2626"/>
+<text x="383" y="84.3" font-family="DejaVu Sans, sans-serif" font-size="6.0" font-weight="bold" fill="#dc2626" text-anchor="middle">1.03</text>
+<text x="383" y="150" font-family="DejaVu Sans, sans-serif" font-size="5.6" fill="#334155" text-anchor="middle">Biquad</text>
+<line x1="308" y1="113.9" x2="398" y2="113.9" stroke="#0f172a" stroke-width="0.8" stroke-dasharray="2,2"/>
+<text x="70" y="52" font-family="DejaVu Sans, sans-serif" font-size="6.5" font-weight="bold" fill="#15803d">Oracle Cheon (5.84x &lt; rho @ 18b)</text>
+<text x="70" y="62" font-family="DejaVu Sans, sans-serif" font-size="6.3" fill="#dc2626">Ord Weil e_N=1: 80/80 | SS ctrl: 20/20</text>
+<rect x="456" y="38" width="380" height="126" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="646.0" y="31" font-family="DejaVu Sans, sans-serif" font-size="8.4" font-weight="bold" fill="#1e3a8a" text-anchor="middle">M2. IDEA-007: Cold Miller S-Unit vs Bare m=3 MITM vs W=16 Rho (10..18b)</text>
+<line x1="482" y1="141.5" x2="824" y2="141.5" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="479" y="144.0" font-family="DejaVu Sans, sans-serif" font-size="6.4" fill="#475569" text-anchor="end">10^2.2</text>
+<line x1="482" y1="115.7" x2="824" y2="115.7" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="479" y="118.2" font-family="DejaVu Sans, sans-serif" font-size="6.4" fill="#475569" text-anchor="end">10^3.0</text>
+<line x1="482" y1="89.9" x2="824" y2="89.9" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="479" y="92.4" font-family="DejaVu Sans, sans-serif" font-size="6.4" fill="#475569" text-anchor="end">10^3.8</text>
+<line x1="482" y1="64.1" x2="824" y2="64.1" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="479" y="66.6" font-family="DejaVu Sans, sans-serif" font-size="6.4" fill="#475569" text-anchor="end">10^4.6</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="1.8" points="486.0,107.0 569.0,96.8 652.0,85.4 735.0,72.0 818.0,56.7"/>
+<circle cx="486.0" cy="107.0" r="2.2" fill="#dc2626"/>
+<circle cx="569.0" cy="96.8" r="2.2" fill="#dc2626"/>
+<circle cx="652.0" cy="85.4" r="2.2" fill="#dc2626"/>
+<circle cx="735.0" cy="72.0" r="2.2" fill="#dc2626"/>
+<circle cx="818.0" cy="56.7" r="2.2" fill="#dc2626"/>
+<polyline fill="none" stroke="#7c3aed" stroke-width="1.8" points="486.0,114.2 569.0,103.1 652.0,90.9 735.0,76.8 818.0,60.0"/>
+<circle cx="486.0" cy="114.2" r="2.2" fill="#7c3aed"/>
+<circle cx="569.0" cy="103.1" r="2.2" fill="#7c3aed"/>
+<circle cx="652.0" cy="90.9" r="2.2" fill="#7c3aed"/>
+<circle cx="735.0" cy="76.8" r="2.2" fill="#7c3aed"/>
+<circle cx="818.0" cy="60.0" r="2.2" fill="#7c3aed"/>
+<polyline fill="none" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="4,2" points="486.0,142.7 569.0,133.0 652.0,122.7 735.0,111.9 818.0,100.3"/>
+<circle cx="486.0" cy="142.7" r="2.2" fill="#16a34a"/>
+<circle cx="569.0" cy="133.0" r="2.2" fill="#16a34a"/>
+<circle cx="652.0" cy="122.7" r="2.2" fill="#16a34a"/>
+<circle cx="735.0" cy="111.9" r="2.2" fill="#16a34a"/>
+<circle cx="818.0" cy="100.3" r="2.2" fill="#16a34a"/>
+<text x="486.0" y="159" font-family="DejaVu Sans, sans-serif" font-size="6.4" fill="#475569" text-anchor="middle">10b</text>
+<text x="569.0" y="159" font-family="DejaVu Sans, sans-serif" font-size="6.4" fill="#475569" text-anchor="middle">12b</text>
+<text x="652.0" y="159" font-family="DejaVu Sans, sans-serif" font-size="6.4" fill="#475569" text-anchor="middle">14b</text>
+<text x="735.0" y="159" font-family="DejaVu Sans, sans-serif" font-size="6.4" fill="#475569" text-anchor="middle">16b</text>
+<text x="818.0" y="159" font-family="DejaVu Sans, sans-serif" font-size="6.4" fill="#475569" text-anchor="middle">18b</text>
+<text x="488" y="52" font-family="DejaVu Sans, sans-serif" font-size="6.6" font-weight="bold" fill="#dc2626">Miller S-Unit SLP: lambda=0.622 (22.4x &gt; rho @ 18b) | 0 shortcuts</text>
+<text x="488" y="62" font-family="DejaVu Sans, sans-serif" font-size="6.4" fill="#7c3aed">Bare m=3 MITM (0.664) | Planted 180/180 acc, Corrupt 180/180 rej</text>
+<text x="488" y="72" font-family="DejaVu Sans, sans-serif" font-size="6.4" font-weight="bold" fill="#15803d">W=16 Pollard Rho (slope=0.527, 180/180 verified cold solves)</text>
+<rect x="44" y="196" width="368" height="124" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="228.0" y="189" font-family="DejaVu Sans, sans-serif" font-size="8.4" font-weight="bold" fill="#1e3a8a" text-anchor="middle">M3. IDEA-009: Trace-Zero Transfer Rate (%) — Ordinary vs Controls</text>
+<rect x="80.0" y="218.3" width="32" height="81.7" fill="#16a34a"/>
+<text x="96.0" y="215.8" font-family="DejaVu Sans, sans-serif" font-size="6.5" font-weight="bold" fill="#16a34a" text-anchor="middle">100%</text>
+<text x="96.0" y="313" font-family="DejaVu Sans, sans-serif" font-size="5.8" fill="#334155" text-anchor="middle">SS k=2 Dist.</text>
+<rect x="148.0" y="218.3" width="32" height="81.7" fill="#16a34a"/>
+<text x="164.0" y="215.8" font-family="DejaVu Sans, sans-serif" font-size="6.5" font-weight="bold" fill="#16a34a" text-anchor="middle">100%</text>
+<text x="164.0" y="313" font-family="DejaVu Sans, sans-serif" font-size="5.8" fill="#334155" text-anchor="middle">MNT k=3 Oracle</text>
+<rect x="216.0" y="298.0" width="32" height="2.0" fill="#dc2626"/>
+<text x="232.0" y="295.5" font-family="DejaVu Sans, sans-serif" font-size="6.5" font-weight="bold" fill="#dc2626" text-anchor="middle">0%</text>
+<text x="232.0" y="313" font-family="DejaVu Sans, sans-serif" font-size="5.8" fill="#334155" text-anchor="middle">Ord Incl. Tr=0</text>
+<rect x="284.0" y="298.0" width="32" height="2.0" fill="#dc2626"/>
+<text x="300.0" y="295.5" font-family="DejaVu Sans, sans-serif" font-size="6.5" font-weight="bold" fill="#dc2626" text-anchor="middle">0%</text>
+<text x="300.0" y="313" font-family="DejaVu Sans, sans-serif" font-size="5.8" fill="#334155" text-anchor="middle">Ord Comm. End</text>
+<rect x="352.0" y="298.0" width="32" height="2.0" fill="#dc2626"/>
+<text x="368.0" y="295.5" font-family="DejaVu Sans, sans-serif" font-size="6.5" font-weight="bold" fill="#dc2626" text-anchor="middle">0%</text>
+<text x="368.0" y="313" font-family="DejaVu Sans, sans-serif" font-size="5.8" fill="#334155" text-anchor="middle">MNT Pub. End</text>
+<text x="60" y="209" font-family="DejaVu Sans, sans-serif" font-size="6.5" fill="#0f172a">144 ord (E,k) pairs (k in 2,3,5): 1,440/1,440 Tr_k(i(R))=[k]R!=O | pi*psi=psi*pi =&gt; 0 transfers</text>
+<rect x="456" y="196" width="380" height="124" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="646.0" y="189" font-family="DejaVu Sans, sans-serif" font-size="8.4" font-weight="bold" fill="#1e3a8a" text-anchor="middle">M4. IDEA-011: Elliptic Period Omega(N) vs Rho vs F_N^* Control (10..18b)</text>
+<line x1="482" y1="299.7" x2="824" y2="299.7" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="479" y="302.2" font-family="DejaVu Sans, sans-serif" font-size="6.4" fill="#475569" text-anchor="end">10^2.0</text>
+<line x1="482" y1="276.9" x2="824" y2="276.9" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="479" y="279.4" font-family="DejaVu Sans, sans-serif" font-size="6.4" fill="#475569" text-anchor="end">10^3.0</text>
+<line x1="482" y1="254.0" x2="824" y2="254.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="479" y="256.5" font-family="DejaVu Sans, sans-serif" font-size="6.4" fill="#475569" text-anchor="end">10^4.0</text>
+<line x1="482" y1="231.1" x2="824" y2="231.1" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="479" y="233.6" font-family="DejaVu Sans, sans-serif" font-size="6.4" fill="#475569" text-anchor="end">10^5.0</text>
+<line x1="482" y1="212.9" x2="824" y2="212.9" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="479" y="215.4" font-family="DejaVu Sans, sans-serif" font-size="6.4" fill="#475569" text-anchor="end">10^5.8</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="1.8" points="486.0,267.7 569.0,255.3 652.0,241.2 735.0,226.6 818.0,213.0"/>
+<circle cx="486.0" cy="267.7" r="2.2" fill="#dc2626"/>
+<circle cx="569.0" cy="255.3" r="2.2" fill="#dc2626"/>
+<circle cx="652.0" cy="241.2" r="2.2" fill="#dc2626"/>
+<circle cx="735.0" cy="226.6" r="2.2" fill="#dc2626"/>
+<circle cx="818.0" cy="213.0" r="2.2" fill="#dc2626"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,2" points="486.0,297.2 569.0,289.0 652.0,285.8 735.0,273.1 818.0,265.5"/>
+<circle cx="486.0" cy="297.2" r="2.2" fill="#2563eb"/>
+<circle cx="569.0" cy="289.0" r="2.2" fill="#2563eb"/>
+<circle cx="652.0" cy="285.8" r="2.2" fill="#2563eb"/>
+<circle cx="735.0" cy="273.1" r="2.2" fill="#2563eb"/>
+<circle cx="818.0" cy="265.5" r="2.2" fill="#2563eb"/>
+<polyline fill="none" stroke="#16a34a" stroke-width="1.8" points="486.0,293.9 569.0,292.7 652.0,289.4 735.0,286.8 818.0,283.9"/>
+<circle cx="486.0" cy="293.9" r="2.2" fill="#16a34a"/>
+<circle cx="569.0" cy="292.7" r="2.2" fill="#16a34a"/>
+<circle cx="652.0" cy="289.4" r="2.2" fill="#16a34a"/>
+<circle cx="735.0" cy="286.8" r="2.2" fill="#16a34a"/>
+<circle cx="818.0" cy="283.9" r="2.2" fill="#16a34a"/>
+<text x="486.0" y="314" font-family="DejaVu Sans, sans-serif" font-size="6.4" fill="#475569" text-anchor="middle">10b</text>
+<text x="569.0" y="314" font-family="DejaVu Sans, sans-serif" font-size="6.4" fill="#475569" text-anchor="middle">12b</text>
+<text x="652.0" y="314" font-family="DejaVu Sans, sans-serif" font-size="6.4" fill="#475569" text-anchor="middle">14b</text>
+<text x="735.0" y="314" font-family="DejaVu Sans, sans-serif" font-size="6.4" fill="#475569" text-anchor="middle">16b</text>
+<text x="818.0" y="314" font-family="DejaVu Sans, sans-serif" font-size="6.4" fill="#475569" text-anchor="middle">18b</text>
+<text x="488" y="209" font-family="DejaVu Sans, sans-serif" font-size="6.5" font-weight="bold" fill="#dc2626">Elliptic Period I_H: slope=1.031 (199.8x &gt; rho @ 18b, 60/60 solves)</text>
+<text x="488" y="219" font-family="DejaVu Sans, sans-serif" font-size="6.4" fill="#2563eb">W=16 Pollard Rho (60/60)</text>
+<text x="624" y="219" font-family="DejaVu Sans, sans-serif" font-size="6.4" font-weight="bold" fill="#15803d">F_N^* Control: slope=0.194 (60/60)</text>
+</svg>

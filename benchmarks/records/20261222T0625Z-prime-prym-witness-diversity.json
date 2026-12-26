@@ -1,0 +1,109 @@
+{
+  "branch": "research/prime-prym-witness-diversity-20261221",
+  "closed_utc": "2026-12-22T06:40:30+00:00",
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "run",
+        "--release",
+        "--manifest-path",
+        "research/prime_field_prym_witness_diversity_20261221/native/Cargo.toml",
+        "--",
+        "--json-out",
+        "research/prime_field_prym_witness_diversity_20261221/results-summary.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T06:25:48+00:00",
+      "wall_s": 10.9
+    }
+  ],
+  "commit": "88e6f9230e65a60dc5527131fbcab964d3a24e54",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T06:25:48+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T0625Z-prime-prym-witness-diversity",
+  "metrics": [
+    {
+      "baseline": 15530.5556,
+      "better": "lower",
+      "n": null,
+      "name": "prym_attached_fmul_per_indep_rel_p16411_b16",
+      "note": "Universal self-gluing p=16411 |B|=16 rep0 charged F_p muls/indep rel vs matched native Semaev S_3 [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "fmul",
+      "value": 40565551.1111
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "prym_attached_cold_solve_fmul_p16411_b16",
+      "note": "Universal self-gluing p=16411 |B|=16 rep0 cold solve charged F_p muls vs cycle-free Pollard rho [pcc:unverified]",
+      "reference": 9049.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 365089960.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 48,
+      "name": "blind_target_q_recoveries",
+      "note": "48/48 blind [x_rec]G == Q and 100% folded atom-log recoveries across 24 cells x 2 replicates [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 48.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "naive_prym_max_rank_ratio",
+      "note": "Maximum unfolded naive im(1 - iota_1) mod-r rank/|B| ceiling (15/32 = |B|/2 - 1; 0 identifiable unfolded atoms) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.46875
+    }
+  ],
+  "problem": "prime_prym_witness_diversity",
+  "raw": [
+    {
+      "bytes": 74859,
+      "path": "research/prime_field_prym_witness_diversity_20261221/results-summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e7/e7edb02dd067f103c294d4d9a2b88007700e498c7e64fa86099b77b28549b1e8",
+      "sha256": "e7edb02dd067f103c294d4d9a2b88007700e498c7e64fa86099b77b28549b1e8",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_prym_witness_diversity_20261221/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_prym_witness_diversity_20261221/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-prym-witness-diversity",
+  "status": "measured",
+  "summary": "Settled LEAD-ICP-prym-witness-diversity across 24 cells x 2 replicates (4.4M naive Prym attempts, 1.2M cubic-pencil attempts, 56.7M attached Prym trials): naive unfolded Prym caps at rank <= |B|/2 - 1 (0 identifiable atoms, up to 8,236x duplication); folded E_1-coset symmetry-broken attached Prym recovers 48/48 blind targets and 100% folded atom logs but costs 42.3x-5,194.7x more charged F_p muls/indep rel than matched native S_3 on p >= 1009 (falsifier not fired) [pcc:unverified]",
+  "validation": null
+}

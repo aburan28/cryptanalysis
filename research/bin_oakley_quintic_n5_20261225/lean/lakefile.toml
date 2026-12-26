@@ -1,0 +1,5 @@
+name = "bin-oakley-quintic-n5"
+defaultTargets = ["BinOakleyQuinticN5"]
+
+[[lean_lib]]
+name = "BinOakleyQuinticN5"

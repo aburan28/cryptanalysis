@@ -1,0 +1,117 @@
+{
+  "branch": "feat/upbeat-dirac-429syq",
+  "closed_utc": "2026-12-16T20:54:33+00:00",
+  "commands": [
+    {
+      "argv": [
+        "suite/target/release/examples/zhang_weight_tables",
+        "--h1",
+        "2:32",
+        "--h2",
+        "2:16",
+        "--h3",
+        "2:6",
+        "--cap-rows-multiple",
+        "8",
+        "--commit",
+        "c71fcb5601f38c9f0f89adb2a4d6a73099088685",
+        "--out",
+        "ecdlp-ideas/zhang-l-half-sphere-sums-20261216/zs1a-weight-tables/results.jsonl"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-16T20:50:26+00:00",
+      "wall_s": 19.365
+    }
+  ],
+  "commit": "c71fcb5601f38c9f0f89adb2a4d6a73099088685",
+  "commit_dirty": false,
+  "created_utc": "2026-12-16T20:47:48+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261216-zhang-zs1a"
+  ],
+  "host": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cpus_online": 4,
+    "hostname": "vm",
+    "isolation": "unstated",
+    "platform": "Linux-6.18.44-fc-v2641-x86_64-with-glibc2.39"
+  },
+  "id": "20261216T2047Z-zhang-zs1a-weight-tables",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 7,
+      "name": "hmin_exponent_h2",
+      "note": "log-log slope of H_min vs B at h=2 on B>=17; 1.97 on B>=65; preregistered kill threshold 1.8",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        1.777,
+        1.897
+      ],
+      "unit": "ratio",
+      "value": 1.837
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "cells",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 27.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "hpaper_over_hmin_h2_b257",
+      "note": "constant-level gain of the minimal table over the paper's bound at h=2, B=257",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 119.7
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "hmin_over_b2_h2_b257",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0223
+    }
+  ],
+  "problem": "zhang-sphere-sum-common-weight-table-length",
+  "raw": [
+    {
+      "bytes": 6193,
+      "path": "ecdlp-ideas/zhang-l-half-sphere-sums-20261216/zs1a-weight-tables/results.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/11/11941e909b087a65adf4a535f5bed42794ad7b71ec98b8d84c2c7177eda04d24",
+      "sha256": "11941e909b087a65adf4a535f5bed42794ad7b71ec98b8d84c2c7177eda04d24",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "ecdlp-ideas/zhang-l-half-sphere-sums-20261216/zs1a-weight-tables/RESULT.md",
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "zhang-zs1a-weight-tables",
+  "status": "measured",
+  "summary": "ZS-1a: minimal common-weight table length H_min(B,h) tracks the orbit-row count B^h/(4^h h!) up to the paper's Theta(h B^2) ceiling; h=2 exponent 1.84 (1.97 on B>=65) kills the short-table lever at the exponent level; constant-level gain ~120x per level over the paper's bound; exact computation, no cost claim",
+  "validation": null
+}

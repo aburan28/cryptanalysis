@@ -1,0 +1,107 @@
+{
+  "branch": "research/prime-m2-serre-tate-audit-20261221",
+  "closed_utc": "2026-12-21T17:56:24+00:00",
+  "commands": [
+    {
+      "argv": [
+        "env",
+        "RAYON_NUM_THREADS=1",
+        "OMP_NUM_THREADS=1",
+        "research/prime_field_m2_serre_tate_audit_20261221/native/target/release/m2-serre-tate-audit",
+        "--out",
+        "research/prime_field_m2_serre_tate_audit_20261221/results-summary.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T17:56:23+00:00",
+      "wall_s": 0.555
+    }
+  ],
+  "commit": "a7024cfb7ce163abeef1c1e4266df7433dc30c8a",
+  "commit_dirty": false,
+  "created_utc": "2026-12-21T17:56:23+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261221T1756Z-prime-m2-serre-tate-r1",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 4800,
+      "name": "prime_to_p_hat_q_mismatch_rate",
+      "note": "Proportion of mismatches hat{Q} != [k]hat{G} mod p^4 across all 12 prime-to-p curves (ordinary, supersingular a_p=0, trace-2 a_p=2), both minimal and perturbed Z/p^4 Z curve lifts, and both minimal and arbitrary formal-kernel shifted point lifts (0 / 4,800) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1200,
+      "name": "supersingular_hat_q_mismatch_rate",
+      "note": "Supersingular stratum (a_p=0, #E=p+1, p in {101,257,1009}) hat{Q} != [k]hat{G} mod p^4 mismatch rate across canonical and perturbed Z/p^4 Z curve lifts (0 / 1,200), confirming Mythos M2 wrong-exception prediction [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1200,
+      "name": "anomalous_smart_k_mod_p_recovery_rate",
+      "note": "Anomalous positive control (a_p=1, #E=p, p in {101,257,1009}) exact k mod p recovery rate via (I1) formal-group logarithm ratio across both curve lifts and both point lifts (1,200 / 1,200 = 100%) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 24,
+      "name": "prime_to_p_max_exhaustive_pop_z_score",
+      "note": "Maximum exhaustive population z-score max|rho|*sqrt(r-2) across all 24 prime-to-p cells and coordinate-only instruments (I1, I3, I4) (<= 4.0 falsifier ceiling; 0 replicated 4-sigma cells) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.533227
+    }
+  ],
+  "problem": "ic:m2-serre-tate-split-audit",
+  "raw": [
+    {
+      "bytes": 37972,
+      "path": "research/prime_field_m2_serre_tate_audit_20261221/results-summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/5c/5c8bc31ef94a0499bb28a443d7bf6aaf71a92c11f95e35c1b0c206faeac3df49",
+      "sha256": "5c8bc31ef94a0499bb28a443d7bf6aaf71a92c11f95e35c1b0c206faeac3df49",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_m2_serre_tate_audit_20261221/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_m2_serre_tate_audit_20261221/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m2-serre-tate-r1",
+  "status": "measured",
+  "summary": "Mythos M2 Serre-Tate Z/p^4 Z splitting audit across 15 cyclic Weierstrass curves (p in {101,257,1009}) and four trace strata (ordinary r!=p, supersingular a_p=0, trace-2 a_p=2, anomalous a_p=1), two Z/p^4 Z curve lifts (minimal and perturbed A+p, B+2p), and four local p-adic instruments (I1 formal log, I2 Hensel CRT r-torsion projector, I3 local MTT quadratic discrepancy, I4 lifted division-polynomial valuation), plus core Lean 4 SerreTateSplit.lean (0 sorry) and Otto lab audit (70 entries). Falsifier did not fire: P1 confirmed 4,800/4,800 (0 mismatches, 0.000 bits k-leakage beyond Q mod p, confirming supersingular a_p=0 splits identically); P2 confirmed 1,200/1,200 (100% Smart k mod p recovery and MTT mod p^3 leak on anomalous control) [pcc:unverified].",
+  "validation": null
+}

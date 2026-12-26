@@ -1,0 +1,8 @@
+{
+  "exact_solves": 192,
+  "falsifier_triggered": false,
+  "lean_file": "SameFieldPrymGluing.lean",
+  "lean_sha256": "6fa142fbe21f38f303834097c6301213bd4420405a8d1b7f2726bd88b60e70be",
+  "measurements_file": "measurements.json",
+  "measurements_sha256": "f30d1dc1641d014aea6424f09a67454d707d83a2f2d91fd368daed529eb5da67"
+}

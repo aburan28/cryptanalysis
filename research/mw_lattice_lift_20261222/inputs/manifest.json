@@ -1,0 +1,33 @@
+{
+  "schema": "mw-lattice-inputs/v1",
+  "source_repo": "crypto-autoresearcher",
+  "source_revision": "651b0619302d9b3dea9f2fdc56d189609b0a126a",
+  "source_prefix": "experiments/semaev-alternatives-20261105/results/SA-23/work",
+  "coefficient_order": "high-to-low X | high-to-low Y; one sign representative per line",
+  "cells": [
+    {
+      "p": 11, "d": 6, "chi": 1, "t0": 2, "U": 7, "rank": 4,
+      "signed_sections": 8, "lattice_determinant": "16", "greedy_determinant": "16",
+      "path": "s_11_6.txt",
+      "sha256": "3269868800e14fb216d82a7fcd6b5d55161778e25b1903cff5e6745774870665",
+      "archived_discovery_wall_seconds_reported": "0.00",
+      "discovery_cost_note": "two-decimal historical resolution; unresolved small cost, never treated as zero"
+    },
+    {
+      "p": 47, "d": 12, "chi": 2, "t0": 2, "U": 12, "rank": 7,
+      "signed_sections": 34, "lattice_determinant": "3072", "greedy_determinant": "3072",
+      "path": "s_47_12.txt",
+      "sha256": "8149391eb4c3a6d6673d84e5bc8c082619ba6eed18ec092cd6b02c7a10a8962b",
+      "archived_discovery_wall_seconds_reported": "11.92",
+      "discovery_cost_note": "historical exhaustive enumeration; included separately in cold cost"
+    },
+    {
+      "p": 17, "d": 18, "chi": 3, "t0": 2, "U": 17, "rank": 16,
+      "signed_sections": 240, "lattice_determinant": "18939904", "greedy_determinant": "170459136",
+      "path": "s_17_18.txt",
+      "sha256": "4e1ead927dbbfd1029e1f1d1fa280246936dd42fb01ad465e661f55fb6cb8283",
+      "archived_discovery_wall_seconds_reported": "38.67",
+      "discovery_cost_note": "historical exhaustive enumeration; saturation is mandatory"
+    }
+  ]
+}

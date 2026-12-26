@@ -1,0 +1,4 @@
+{
+  "expected_verdict": "TRIPLE_LEADS_RESOLVED_CONSTANT_FACTORS_ONLY",
+  "results_file": "results/measurements.json"
+}

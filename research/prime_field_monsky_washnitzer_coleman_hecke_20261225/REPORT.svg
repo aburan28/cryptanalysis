@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="315" viewBox="0 0 740 315">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="370.0" y="19" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.4" font-weight="bold" fill="#0f172a">MONSKY-WASHNITZER-COLEMAN-HECKE-20261225: Kedlaya H1_MW, Coleman Integration &amp; X0(ell) Hecke Walks</text>
+<text x="142.0" y="36" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.6" font-weight="bold" fill="#1e293b">A. Panel 1: Kedlaya H1_MW &amp; v_p(1-a)</text>
+<line x1="42" y1="248.0" x2="242" y2="248.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="38" y="251.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#475569">0%</text>
+<line x1="42" y1="199.4" x2="242" y2="199.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="38" y="202.4" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#475569">25%</text>
+<line x1="42" y1="150.9" x2="242" y2="150.9" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="38" y="153.9" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#475569">50%</text>
+<line x1="42" y1="102.3" x2="242" y2="102.3" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="38" y="105.3" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#475569">75%</text>
+<line x1="42" y1="53.7" x2="242" y2="53.7" stroke="#94a3b8" stroke-width="0.9" stroke-dasharray="3,2"/>
+<text x="38" y="56.7" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#475569">100%</text>
+<rect x="51.0" y="53.7" width="22.0" height="194.3" fill="#0284c7" opacity="0.90" rx="1.2"/>
+<text x="62.0" y="50.7" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#0f172a">100%</text>
+<text x="62.0" y="259" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.9" fill="#0f172a">tr p3</text>
+<rect x="91.0" y="53.7" width="22.0" height="194.3" fill="#0ea5e9" opacity="0.90" rx="1.2"/>
+<text x="102.0" y="50.7" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#0f172a">100%</text>
+<text x="102.0" y="259" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.9" fill="#0f172a">det p3</text>
+<rect x="131.0" y="53.7" width="22.0" height="194.3" fill="#2563eb" opacity="0.90" rx="1.2"/>
+<text x="142.0" y="50.7" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#0f172a">100%</text>
+<text x="142.0" y="259" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.9" fill="#0f172a">alpha</text>
+<rect x="171.0" y="53.7" width="22.0" height="194.3" fill="#16a34a" opacity="0.90" rx="1.2"/>
+<text x="182.0" y="50.7" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#0f172a">100%</text>
+<text x="182.0" y="259" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.9" fill="#0f172a">ord v=0</text>
+<rect x="211.0" y="53.7" width="22.0" height="194.3" fill="#dc2626" opacity="0.90" rx="1.2"/>
+<text x="222.0" y="50.7" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#0f172a">100%</text>
+<text x="222.0" y="259" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.9" fill="#0f172a">ano v=1</text>
+<text x="387.0" y="36" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.6" font-weight="bold" fill="#1e293b">B. Panel 2: Coleman I_Col Signal (%)</text>
+<line x1="286" y1="248.0" x2="488" y2="248.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="282" y="251.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#475569">0%</text>
+<line x1="286" y1="199.4" x2="488" y2="199.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="282" y="202.4" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#475569">25%</text>
+<line x1="286" y1="150.9" x2="488" y2="150.9" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="282" y="153.9" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#475569">50%</text>
+<line x1="286" y1="102.3" x2="488" y2="102.3" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="282" y="105.3" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#475569">75%</text>
+<line x1="286" y1="53.7" x2="488" y2="53.7" stroke="#94a3b8" stroke-width="0.9" stroke-dasharray="3,2"/>
+<text x="282" y="56.7" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#475569">100%</text>
+<rect x="295.2" y="53.7" width="22.0" height="194.3" fill="#16a34a" opacity="0.90" rx="1.2"/>
+<text x="306.2" y="50.7" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.6" fill="#0f172a">100%</text>
+<text x="306.2" y="259" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#0f172a">E(Q) rec</text>
+<rect x="335.6" y="53.7" width="22.0" height="194.3" fill="#059669" opacity="0.90" rx="1.2"/>
+<text x="346.6" y="50.7" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.6" fill="#0f172a">100%</text>
+<text x="346.6" y="259" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#0f172a">Anom rec</text>
+<rect x="376.0" y="53.7" width="22.0" height="194.3" fill="#2563eb" opacity="0.90" rx="1.2"/>
+<text x="387.0" y="50.7" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.6" fill="#0f172a">100%</text>
+<text x="387.0" y="259" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#0f172a">Noise id</text>
+<rect x="416.4" y="246.5" width="22.0" height="1.5" fill="#dc2626" opacity="0.90" rx="1.2"/>
+<text x="427.4" y="243.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.6" fill="#0f172a">0.00%</text>
+<text x="427.4" y="259" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#0f172a">Ord!=0</text>
+<rect x="456.8" y="248.0" width="22.0" height="0.0" fill="#f59e0b" opacity="0.90" rx="1.2"/>
+<text x="467.8" y="245.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.6" fill="#0f172a">0.00%</text>
+<text x="467.8" y="259" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#0f172a">MI*100</text>
+<text x="630.0" y="36" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.6" font-weight="bold" fill="#1e293b">C. Panel 3: Hecke / Rho ops30</text>
+<line x1="532" y1="248.0" x2="728" y2="248.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="528" y="251.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#475569">0x</text>
+<line x1="532" y1="197.0" x2="728" y2="197.0" stroke="#dc2626" stroke-width="0.9" stroke-dasharray="3,2"/>
+<text x="528" y="200.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#475569">1x</text>
+<line x1="532" y1="146.0" x2="728" y2="146.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="528" y="149.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#475569">2x</text>
+<line x1="532" y1="95.0" x2="728" y2="95.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="528" y="98.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#475569">3x</text>
+<line x1="532" y1="44.0" x2="728" y2="44.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="528" y="47.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#475569">4x</text>
+<text x="556.5" y="259" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#0f172a">12b</text>
+<rect x="539.5" y="196.0" width="10.0" height="52.0" fill="#0ea5e9" opacity="0.90" rx="1.0"/>
+<rect x="551.5" y="195.1" width="10.0" height="52.9" fill="#2563eb" opacity="0.90" rx="1.0"/>
+<rect x="563.5" y="185.2" width="10.0" height="62.8" fill="#dc2626" opacity="0.90" rx="1.0"/>
+<text x="605.5" y="259" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#0f172a">14b</text>
+<rect x="588.5" y="196.2" width="10.0" height="51.8" fill="#0ea5e9" opacity="0.90" rx="1.0"/>
+<rect x="600.5" y="194.2" width="10.0" height="53.8" fill="#2563eb" opacity="0.90" rx="1.0"/>
+<rect x="612.5" y="184.7" width="10.0" height="63.3" fill="#dc2626" opacity="0.90" rx="1.0"/>
+<text x="654.5" y="259" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#0f172a">16b</text>
+<rect x="637.5" y="196.4" width="10.0" height="51.6" fill="#0ea5e9" opacity="0.90" rx="1.0"/>
+<rect x="649.5" y="194.1" width="10.0" height="53.9" fill="#2563eb" opacity="0.90" rx="1.0"/>
+<rect x="661.5" y="182.1" width="10.0" height="65.9" fill="#dc2626" opacity="0.90" rx="1.0"/>
+<text x="703.5" y="259" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#0f172a">18b</text>
+<rect x="686.5" y="196.6" width="10.0" height="51.4" fill="#0ea5e9" opacity="0.90" rx="1.0"/>
+<rect x="698.5" y="187.9" width="10.0" height="60.1" fill="#2563eb" opacity="0.90" rx="1.0"/>
+<rect x="710.5" y="181.8" width="10.0" height="66.2" fill="#dc2626" opacity="0.90" rx="1.0"/>
+<rect x="38" y="274" width="8" height="7" fill="#0284c7" rx="1"/>
+<text x="49" y="281" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#334155">Kedlaya Exact</text>
+<rect x="132" y="274" width="8" height="7" fill="#16a34a" rx="1"/>
+<text x="143" y="281" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#334155">v_p(1-a)=0/1</text>
+<rect x="236" y="274" width="8" height="7" fill="#059669" rx="1"/>
+<text x="247" y="281" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#334155">E(Q)/Anom Ctrl</text>
+<rect x="344" y="274" width="8" height="7" fill="#dc2626" rx="1"/>
+<text x="355" y="281" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#334155">Ord Canon !=0</text>
+<rect x="444" y="274" width="8" height="7" fill="#0ea5e9" rx="1"/>
+<text x="455" y="281" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#334155">Iso3 Transfer</text>
+<rect x="536" y="274" width="8" height="7" fill="#2563eb" rx="1"/>
+<text x="547" y="281" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#334155">Hecke Walk l=3</text>
+<rect x="632" y="274" width="8" height="7" fill="#dc2626" rx="1"/>
+<text x="643" y="281" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#334155">Hecke Walk l=5</text>
+<text x="370" y="303" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#475569">All numbers [pcc:unverified]. Panel 1: 56 curves mod p^3; Panel 2: 50 ord + 48 E(Q) + 24 anom; Panel 3: 624 isogenies, 640 E2E solves.</text>
+</svg>

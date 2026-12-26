@@ -1,0 +1,7 @@
+
+running 1 test
+test kernels::cm19_dual_descent ... {"action":67722959,"entry":[115878,-51279],"factors":[[11,7,8],[23,11,21],[710491,226314,109606]],"inverse":176311374,"period":710490}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 164 filtered out; finished in 0.00s
+

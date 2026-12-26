@@ -1,0 +1,26 @@
+{
+  "experiment_id": "M7-ASYMMETRIC-SPLIT-20261222",
+  "inv_weight": 30,
+  "rho_batch_w": 16,
+  "rho_r_steps": 32,
+  "build_batch": 128,
+  "fused_chunk": 256,
+  "miss_collision_cache": false,
+  "stream_a_targets": 8,
+  "stream_a_prime_targets": 4,
+  "domains": {
+    "stream_a_targets": "0x1212343456567878",
+    "stream_a_prime_targets": "0x9A9ABCBCDEF01234",
+    "ic_stream_a": "0x565678789A9ABCBC",
+    "ic_stream_a_prime": "0x5B5B6C6C7D7D8E8E",
+    "rho_stream_a": "0xABABCDCD12345678",
+    "rho_stream_a_prime": "0xA1A1B2B2C3C3D4D4"
+  },
+  "curves": [
+    {"id": "p1048583", "bits": 20, "p": 1048583, "a": 1, "b": 104, "r": 1048601, "gx": 4, "gy": 49280, "dp_bits": 6},
+    {"id": "p4194319", "bits": 22, "p": 4194319, "a": 1, "b": 57, "r": 4194389, "gx": 2, "gy": 1628463, "dp_bits": 7},
+    {"id": "p16777259", "bits": 24, "p": 16777259, "a": 1, "b": 17, "r": 16781879, "gx": 1, "gy": 7999105, "dp_bits": 8},
+    {"id": "p67108879", "bits": 26, "p": 67108879, "a": 1, "b": 70, "r": 67103587, "gx": 1, "gy": 2026705, "dp_bits": 9}
+  ],
+  "falsifier": "m6_asym_4_2 or m7_asym_4_3 beats m5_asym_3_2 by >= 1.25x OR beats cyclefree_pollard_rho in cold total_ns AND ops30 at p = 26 bits with 100% [x]G == Q."
+}

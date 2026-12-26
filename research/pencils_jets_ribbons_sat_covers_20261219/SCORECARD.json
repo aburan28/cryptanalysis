@@ -1,0 +1,70 @@
+{
+  "schema": "lead-priority/v1",
+  "rubric": "LEAD_SCORING.md",
+  "standing": "Implementation fixtures only; no natural end-to-end evidence and no independent replay. Every lead is capped at 24 and remains research-only.",
+  "leads": [
+    {
+      "lead_id": "cover-norm-pushforward",
+      "evidence_events": ["identity", "planted_control"],
+      "score": 10,
+      "natural_targets": false,
+      "full_cost_boundary": false,
+      "independent_replay": false,
+      "matched_direct_pdp": false,
+      "best_ic_and_rho": false,
+      "cap": 24,
+      "information_value": 8,
+      "estimated_cpu_hours": 4,
+      "priority": 20.0
+    },
+    {
+      "lead_id": "large-prime-cycle-composition",
+      "evidence_events": ["identity", "planted_control"],
+      "score": 10,
+      "natural_targets": false,
+      "full_cost_boundary": false,
+      "independent_replay": false,
+      "matched_direct_pdp": false,
+      "best_ic_and_rho": false,
+      "cap": 24,
+      "information_value": 7,
+      "estimated_cpu_hours": 2,
+      "priority": 35.0
+    },
+    {
+      "lead_id": "sat-dpll-toy",
+      "evidence_events": ["identity", "planted_control"],
+      "score": 10,
+      "natural_targets": false,
+      "full_cost_boundary": false,
+      "independent_replay": false,
+      "matched_direct_pdp": false,
+      "best_ic_and_rho": false,
+      "cap": 24,
+      "information_value": 4,
+      "estimated_cpu_hours": 1,
+      "priority": 40.0
+    },
+    {
+      "lead_id": "torsion-orbit-folding",
+      "evidence_events": ["identity", "planted_control"],
+      "score": 10,
+      "natural_targets": false,
+      "full_cost_boundary": false,
+      "independent_replay": false,
+      "matched_direct_pdp": false,
+      "best_ic_and_rho": false,
+      "cap": 24,
+      "information_value": 5,
+      "estimated_cpu_hours": 1,
+      "priority": 50.0
+    }
+  ],
+  "ordering": [
+    "torsion-orbit-folding",
+    "sat-dpll-toy",
+    "large-prime-cycle-composition",
+    "cover-norm-pushforward"
+  ],
+  "note": "Priority ranks cheap discriminating experiments only. It is not an attack-strength ranking. Scores use only events implemented in current fixtures; no natural, baseline, replay, or end-to-end events are inferred."
+}

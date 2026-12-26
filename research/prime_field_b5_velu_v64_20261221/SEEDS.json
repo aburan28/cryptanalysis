@@ -1,0 +1,140 @@
+{
+  "experiment-seeds/v1": {
+    "study": "B5-A5-VELU-V64-AND-CHAINED-XDBL-20261221",
+    "directory": "research/prime_field_b5_velu_v64_20261221",
+    "created": "2026-12-21T17:50:00Z",
+    "frozen_before_outcomes": true,
+    "prng": {
+      "name": "splitmix64",
+      "version": "1",
+      "note": "64-bit splitmix64 seeded from the first 8 bytes (little-endian u64) of SHA256(ASCII(stream_name) || root_bytes) xor cell-index domain separation; bounded draws use unbiased rejection sampling."
+    },
+    "root_phrase": "B5-A5-VELU-V64-AND-CHAINED-XDBL-20261221",
+    "root": "38524542c226ae8e587c1481106cb1702b36b39ad264e0e7daf490363be3bf2c",
+    "derivation": "stream_digest = SHA256(ASCII(stream_name) || bytes.fromhex(root)); seed_u64 = u64::from_le_bytes(stream_digest[0..8])",
+    "streams": {
+      "arm1_planted": {
+        "sha256": "8a72df6980cbaf5860d46b965f1797a3ce469faa1edcf6f917c9766a31795846",
+        "purpose": "Draws 10 planted SAT decompositions per (prime, arity m in {2,3}, k) cell from the on-curve factor base; identical target points x_R are shared across velu_chain, xdbl_chain, and flat_kernel_poly."
+      },
+      "arm1_random_unsat": {
+        "sha256": "f54ab474f45ea15f2deab79bfe71fef52af5e0c703184ac28cff85d273f357bd",
+        "purpose": "Draws 10 uniform random on-curve UNSAT target abscissae x_R in x(E(F_p)) verified outside all m-summand images of V, V_sq, and V_rand, shared identically across all 5 presentations."
+      },
+      "arm1_random_base": {
+        "sha256": "332e54034194742cbd56c99294b4bf0683b2f278c70a20b2fc5b36ce9e9b557d",
+        "purpose": "Draws uniform random |V|-subsets V_rand of x(E(F_p)) without replacement for random_split_poly."
+      },
+      "arm1_aa_replay": {
+        "sha256": "d1663700fe2e7acb7b55c1deb01f71f8c7649b56813610246c5040aee590a155",
+        "purpose": "Independent A/A control stream for disjoint-seed replicate comparison and deterministic msolve replay check."
+      },
+      "arm2_dlp_targets": {
+        "sha256": "74c36d9f4ec6b5b8433b37de41a4a054181b616ad042f737176cd104ffc39656",
+        "purpose": "Evaluator-custody secret scalars x_secret in {1..r-1} (8 independent blind targets per curve bit-size 20, 22, 24); solvers receive only public affine coordinates Q = [x_secret]G."
+      },
+      "arm2_walk_salt": {
+        "sha256": "1379630be7f4f1a02b4730cfd8d2989caa98cf83c35babc3afed1a353dc2da87",
+        "purpose": "Public deterministic 32-branch R-adding walk derivation salt shared identically between ENC-0.2 and matched distinguished-point Pollard rho across w in {0, 2, 4, 6}."
+      },
+      "arm2_aa_walk_salt": {
+        "sha256": "349721653e389e3a1260577c917bc24ab52e970677497969658731688dcbd323",
+        "purpose": "Independent A/A control walk salt on disjoint seeds to measure instrument variance."
+      }
+    },
+    "arm1_instances": [
+      {
+        "id": "V1_131713",
+        "p": 131713,
+        "a": 6,
+        "b": 131706,
+        "x0": 1,
+        "curve_order": 131776,
+        "omega64": 19350,
+        "sq_alpha": 1,
+        "velu_seed_x": 2,
+        "velu_ck": {
+          "3": 7645,
+          "4": 73331,
+          "5": 9307,
+          "6": 55728
+        },
+        "fixture": "public-synthetic"
+      },
+      {
+        "id": "V2_65537",
+        "p": 65537,
+        "a": 61594,
+        "b": 34758,
+        "x0": 50275,
+        "curve_order": 65344,
+        "omega64": 8224,
+        "sq_alpha": 3,
+        "velu_seed_x": 4,
+        "velu_ck": {
+          "3": 20083,
+          "4": 46029,
+          "5": 19889,
+          "6": 49902
+        },
+        "fixture": "public-synthetic"
+      }
+    ],
+    "arm2_instances": [
+      {
+        "id": "A5_20BIT",
+        "bits": 20,
+        "p": 786433,
+        "target_a": 3,
+        "target_b": 28,
+        "r": 785333,
+        "generator": [1, 160689],
+        "aux_a": 786192,
+        "aux_b": 240,
+        "aux_x0": 1,
+        "aux_order": 786176,
+        "aux_seed_x": 3,
+        "aux_c6": 475778,
+        "velu_k": 6,
+        "fb_on_target": 35,
+        "fixture": "public-synthetic"
+      },
+      {
+        "id": "A5_22BIT",
+        "bits": 22,
+        "p": 3146497,
+        "target_a": 3,
+        "target_b": 3,
+        "r": 3146041,
+        "generator": [1, 312160],
+        "aux_a": 3145626,
+        "aux_b": 870,
+        "aux_x0": 1,
+        "aux_order": 3149696,
+        "aux_seed_x": 6,
+        "aux_c6": 229759,
+        "velu_k": 6,
+        "fb_on_target": 32,
+        "fixture": "public-synthetic"
+      },
+      {
+        "id": "A5_24BIT",
+        "bits": 24,
+        "p": 12583297,
+        "target_a": 3,
+        "target_b": 85,
+        "r": 12580571,
+        "generator": [1, 1761145],
+        "aux_a": 12581998,
+        "aux_b": 2590,
+        "aux_x0": 2,
+        "aux_order": 12584896,
+        "aux_seed_x": 5,
+        "aux_c6": 5789540,
+        "velu_k": 6,
+        "fb_on_target": 35,
+        "fixture": "public-synthetic"
+      }
+    ]
+  }
+}

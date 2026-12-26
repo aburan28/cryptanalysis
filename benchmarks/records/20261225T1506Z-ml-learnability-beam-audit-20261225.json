@@ -1,0 +1,135 @@
+{
+  "branch": "research/prime-ml-learnability-beam-audit-20261225",
+  "closed_utc": "2026-12-25T15:09:52+00:00",
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "run",
+        "--release",
+        "--manifest-path",
+        "research/prime_field_ml_learnability_beam_audit_20261225/native/Cargo.toml",
+        "--",
+        "--out",
+        "research/prime_field_ml_learnability_beam_audit_20261225/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T15:06:18+00:00",
+      "wall_s": 15.316
+    }
+  ],
+  "commit": "cd701f3d0499bb384584c1414e1079e488379966",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T15:06:18+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_ml_learnability_beam_audit_20261225"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1506Z-ml-learnability-beam-audit-20261225",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 3840,
+      "name": "panel2_exact_solves",
+      "note": "100% verified [x]P == Q across 48 fresh 12b..18b curves x 16 targets x 5 arms (0 rho A/A drift) in 15.295s",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 3840.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 24576,
+      "name": "panel1_min_pos_control_acc",
+      "note": "Minimum held-out accuracy across authentic cofactor-2 Legendre (100.0%) and planted coordinate-bit positive controls (z>=156.7)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.999919
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24576,
+      "name": "panel1_max_genuine_abs_z",
+      "note": "Maximum |z| excess over 50% chance across 9 learner-target genuine prime-order E(F_p) aggregates (<3.0; pooled diff +0.074%, TOST [-0.17%,+0.32%])",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.742918
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 192,
+      "name": "panel2_min_beam_vs_rho_amort_ops30",
+      "note": "Minimum m=16 amortized ops30 ratio of EXP-ECDLP-9f7772 x_mod_7/beam 8 over cold W=16 Pollard rho (range 5.25x-6.01x; cold 30.98x-33.27x)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 5.248028
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 192,
+      "name": "panel2_min_beam_vs_bl_amort_ops30",
+      "note": "Minimum m=16 amortized ops30 ratio of EXP-ECDLP-9f7772 over matched-memory (2048-entry) Bernstein-Lange (range 21.15x-58.64x; online 319.99x-1057.40x)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 21.148099
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "panel3_max_genuine_r2_corr",
+      "note": "Maximum held-out latent-linearization R^2_corr on genuine prime-order E(F_p) (vs >=0.9953 on planted additive/torus controls)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.001034
+    }
+  ],
+  "problem": "prime-field-ecdlp",
+  "raw": [
+    {
+      "bytes": 52933,
+      "path": "research/prime_field_ml_learnability_beam_audit_20261225/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/dd/dde8665ac3fe9694913f76d3c67f6497f1eb0b28cb50900f6e8b4533bb4b961e",
+      "sha256": "dde8665ac3fe9694913f76d3c67f6497f1eb0b28cb50900f6e8b4533bb4b961e",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_ml_learnability_beam_audit_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_ml_learnability_beam_audit_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "ml-learnability-beam-audit-20261225",
+  "status": "measured",
+  "summary": "ML-LEARNABILITY-BEAM-AUDIT-20261225: Panel 1 pos>=99.99% (z>=156.7) vs genuine E(F_p) 49.79% (max|z|=2.74, pooled TOST [-0.17%,+0.32%]); Panel 2 3840/3840 exact solves (0 rho A/A drift, 1/768 chance beam hit, EXP-9f7772 5.25x-6.01x worse than cold rho and 21.15x-58.64x worse than equal-memory Bernstein-Lange); Panel 3 pos R^2>=0.9953 vs genuine R^2_corr<=0.0010; runtime 15.295s; Otto audit --reverify exit 0; Lean 4 41 theorems 0 sorry [pcc:unverified]",
+  "validation": null
+}

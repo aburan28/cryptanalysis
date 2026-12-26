@@ -1,0 +1,13 @@
+{
+  "measurements_file": "measurements.json",
+  "measurements_sha256": "31274454ff0e180814a37c4f7cb73262d932121b03358532478f3ea60479a133",
+  "lean_file": "WeilTorelliDihedralPrym.lean",
+  "lean_sha256": "57b0497bea8c1a015b9b4dde1896caff74516df84861201a273d745ef87c7f59",
+  "lean_theorems": 39,
+  "arm_a_q2_pairs": "2/2",
+  "arm_a_q3_pairs": "5/5",
+  "arm_b_homomorphisms": 192,
+  "arm_b_exact_solves": 204,
+  "falsifier_triggered": false,
+  "transfers_to_prime_field_fp": false
+}

@@ -1,0 +1,5 @@
+{
+  "type": "question",
+  "title": "Does the two-branch radix-B carry-coupled quadratic-congruence and sphere-cutoff kernel K(u, v) in Zhang's L_q[1/2] schedule collapse in SVD rank to O(Y^{<= 0.5}) (validating fewer-levels 2g -> g, Y^4 -> Y^2), or do intra-level 2 u_l v_l, cross-level 2 B^{l+m} d_l d_m, and two-branch (u + v, u - v) couplings force Theta(Y) rank?",
+  "decision_target": "Whether numerical SVD rank R_eps (eps = 1e-9) across A in {2, 3, 4} (B = A^2 + 1 in {5, 10, 17}) and g in {1, 2} (Y = B^g in {5..289}) scales as eta <= 0.50 (validating fewer-levels toward c = 2.8284) or stays at eta >= 0.80 (refuting rank collapse and closing the last open lever of PR #2970's 72-cell lattice)."
+}

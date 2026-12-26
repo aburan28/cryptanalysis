@@ -1,0 +1,33 @@
+{
+  "experiment": "EWALK-NONAUT-EQUIV-20261222",
+  "lead": "LEAD-RHO-non-automorphism-equivalence",
+  "hypothesis": "H-EWALK-29cb90",
+  "trials_per_cell": 32,
+  "base_seed": 20261222,
+  "seeds": [
+    20261222, 20261223, 20261224, 20261225, 20261226, 20261227, 20261228, 20261229,
+    20261230, 20261231, 20261232, 20261233, 20261234, 20261235, 20261236, 20261237,
+    20261238, 20261239, 20261240, 20261241, 20261242, 20261243, 20261244, 20261245,
+    20261246, 20261247, 20261248, 20261249, 20261250, 20261251, 20261252, 20261253
+  ],
+  "generic_curves": [
+    {"p": 1009, "a": 1, "b": 79, "order": 1009, "anomalous": true, "h_list": [2, 3, 6, 9, 12, 24, 48]},
+    {"p": 4099, "a": 1, "b": 76, "order": 4177, "anomalous": false, "h_list": [2, 3, 6, 12, 16, 24, 48]},
+    {"p": 16411, "a": 1, "b": 36, "order": 16657, "anomalous": false, "h_list": [2, 3, 6, 12, 24, 48]},
+    {"p": 65537, "a": 1, "b": 295, "order": 65521, "anomalous": false, "h_list": [2, 3, 6, 12, 24, 40, 48]}
+  ],
+  "aut_controls": [
+    {"p": 1009, "j": 0, "a": 0, "b": 11, "order": 967, "subgroup_order": 967, "aut_order": 6},
+    {"p": 4099, "j": 0, "a": 0, "b": 32, "order": 4039, "subgroup_order": 577, "aut_order": 6},
+    {"p": 16411, "j": 0, "a": 0, "b": 243, "order": 16531, "subgroup_order": 271, "aut_order": 6},
+    {"p": 65537, "j": 1728, "a": 3, "b": 0, "order": 66050, "subgroup_order": 1321, "aut_order": 4}
+  ],
+  "invariant_degrees": [1, 2, 3, 4, 8],
+  "legendre_shifts": [0, 1, 2, 3, 5, 7],
+  "random_poly_samples": 16,
+  "falsifier": {
+    "min_primes_p_ge_4099": 2,
+    "part_a_min_h": 7,
+    "part_b_variance_ratio_threshold": 0.50
+  }
+}

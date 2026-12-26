@@ -1,0 +1,7 @@
+
+running 1 test
+test kernels::cm19_positive_quotient ... {"degree":367987489,"dimension":4,"norm_one":19184,"shift_coefficients":[[1365,1461],[17818,1279]]}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 156 filtered out; finished in 0.00s
+

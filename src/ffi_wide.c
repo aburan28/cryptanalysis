@@ -93,7 +93,13 @@ int caw_is_identity(const caw_ctx *ctx, const uint64_t a[9])
 {
     ca_clear_error();
     ca_welem e;
-    DEC(ctx, e, a);
+    /* A predicate, not a status: DEC would return CA_ERR_INVALID, which is 1
+     * and so indistinguishable from "true", making an off-curve point report
+     * itself as the identity.  Answer 0, as ca_ctx_is_identity does. */
+    if (!ca_wgroup_encode(&ctx->g, &e, a)) {
+        ca_set_error("element is not in the group");
+        return 0;
+    }
     return ca_wgroup_is_identity(&ctx->g, &e);
 }
 
@@ -133,8 +139,12 @@ int caw_equal(const caw_ctx *ctx, const uint64_t a[9], const uint64_t b[9])
 {
     ca_clear_error();
     ca_welem ea, eb;
-    DEC(ctx, ea, a);
-    DEC(ctx, eb, b);
+    /* As caw_is_identity: CA_ERR_INVALID is 1, so an unencodable operand
+     * used to compare equal to everything.  Answer 0, as ca_ctx_equal does. */
+    if (!ca_wgroup_encode(&ctx->g, &ea, a) || !ca_wgroup_encode(&ctx->g, &eb, b)) {
+        ca_set_error("element is not in the group");
+        return 0;
+    }
     return ca_wgroup_equal(&ctx->g, &ea, &eb);
 }
 
@@ -248,6 +258,29 @@ int caw_rho(const caw_ctx *ctx, const uint64_t base[9], const uint64_t target[9]
         ca_u256_from_u64(&dd, d);
         put(x, &dd);
     }
+    return rc;
+}
+
+int caw_rho_u256(const caw_ctx *ctx, const uint64_t base[9], const uint64_t target[9],
+                 const uint64_t q[4], const ca_ffi_options *o, uint64_t x[4], ca_stats *st)
+{
+    ca_clear_error();
+    ca_welem b, t;
+    int rc = wsolve_setup(ctx, base, target, &b, &t);
+    if (rc != CA_OK) return rc;
+    ca_u256 qq = load4(q);
+    ca_rho_params p;
+    ca_rho_params_default(&p);
+    if (o) {
+        p.r = o->rho_r;
+        p.dp_bits = o->rho_dp_bits;
+        p.walks_per_thread = o->rho_walks_per_thread;
+        p.seed = o->seed;
+        p.max_ops = o->max_ops;
+    }
+    ca_u256 xx;
+    rc = ca_wrho_solve_u256(&ctx->g, &b, &t, &qq, &p, &xx, st);
+    if (rc == CA_OK) put(x, &xx);
     return rc;
 }
 

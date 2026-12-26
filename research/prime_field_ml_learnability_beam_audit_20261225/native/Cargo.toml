@@ -1,0 +1,11 @@
+[package]
+name = "ml-learnability-beam-audit"
+version = "0.1.0"
+edition = "2021"
+
+[workspace]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

@@ -1,0 +1,70 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+5 0 obj
+<< /Length 2399 >>
+stream
+BT
+/F1 9 Tf
+40 740 Td
+13 TL
+/F1 12 Tf
+(M6-4-2-VS-M5-3-2-CROSSOVER-20261222 Summary [pcc:unverified]) Tj T*
+/F1 9 Tf
+(Follow-up to PR #3381 | Stream A + A' \(n=12/cell, 192/192 verified [x]G==Q\)) Tj T*
+() Tj T*
+(Falsifier Verdict: TRIGGERED \(part 1 only; no sub-rho crossover\).) Tj T*
+(At 28b: m6_asym_4_2 \(12.183 ms, 3,201,635 ops30\) beat m5_asym_3_2 \(12.891 ms, 3,872,176\).) Tj T*
+(At 28b: cyclefree_pollard_rho = 1.188 ms, 291,002 ops30 \(10.26x faster than m6\).) Tj T*
+() Tj T*
+(Bits  Arm                    |B|   L_ent  R_ent   tb_ms   sr_ms  tot_ms      ops30) Tj T*
+(  22  m5_asym_3_2             21    6167    441   0.155   1.686   1.926    583,766) Tj T*
+(  22  m6_asym_4_2             13    9548    169   0.254   1.139   1.414    482,002) Tj T*
+(  22  m7_asym_5_2              9    8361     81   0.260   1.929   2.186    762,254) Tj T*
+(  22  cyclefree_pollard_rho    0       0      0   0.000   0.352   0.352     32,104) Tj T*
+(  24  m5_asym_3_2             28   14644    784   0.366   3.060   3.527    983,563) Tj T*
+(  24  m6_asym_4_2             16   22016    256   0.545   2.187   2.845    897,496) Tj T*
+(  24  m7_asym_5_2             11   22363    121   0.574   2.598   3.249  1,084,635) Tj T*
+(  24  cyclefree_pollard_rho    0       0      0   0.000   0.476   0.476     65,352) Tj T*
+(  26  m5_asym_3_2             37   33552   1369   0.758   4.870   5.742  1,876,134) Tj T*
+(  26  m6_asym_4_2             20   51303    400   1.302   4.075   5.418  1,654,887) Tj T*
+(  26  m7_asym_5_2             13   50973    169   1.258   5.369   6.669  2,104,466) Tj T*
+(  26  cyclefree_pollard_rho    0       0      0   0.000   0.741   0.741    148,930) Tj T*
+(  28  m5_asym_3_2             49   78439   2401   1.794  10.875  12.891  3,872,176) Tj T*
+(  28  m6_asym_4_2             25  130575    625   3.308   8.834  12.183  3,201,635) Tj T*
+(  28  m7_asym_5_2             16  142503    256   3.410   8.792  12.225  3,905,720) Tj T*
+(  28  cyclefree_pollard_rho    0       0      0   0.000   1.188   1.188    291,002) Tj T*
+() Tj T*
+(tb_ms local slope [26->28] vs Lean-proved \(k-2\)/k:) Tj T*
+(  m5_asym_3_2: 0.621 \(theory 3/5 = 0.600\)) Tj T*
+(  m6_asym_4_2: 0.673 \(theory 2/3 = 0.667\)) Tj T*
+(  m7_asym_5_2: 0.719 \(theory 5/7 = 0.714\)) Tj T*
+() Tj T*
+(Lean 4: 14 theorems, 0 sorry, standard axioms only.) Tj T*
+(Otto audit --reverify: 10 entries, chain intact, exit 0.) Tj T*
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000309 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2759
+%%EOF

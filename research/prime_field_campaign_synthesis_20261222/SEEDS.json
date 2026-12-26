@@ -1,0 +1,15 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "PRIME-FIELD-SYNTHESIS-20261222",
+  "root_seed": 2026122201,
+  "gh_pr_range": [3135, 3360],
+  "gh_list_limit": 250,
+  "lean_toolchain": "leanprover/lean4:v4.34.1",
+  "key_prs": [
+    3135, 3171, 3178, 3193, 3197, 3247, 3251, 3253, 3256,
+    3270, 3271, 3273, 3276, 3286, 3288, 3289, 3290, 3293,
+    3340, 3341, 3347, 3348, 3349, 3350, 3351, 3352, 3354,
+    3355, 3356, 3357, 3358, 3359, 3360
+  ],
+  "note": "Deterministic synthesis study over verified GitHub PR metadata and origin/main benchmark records. Zero RNG curve solves."
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "M3-EPSILON-PARITY-20261221",
+  "root_seed": 2026122103,
+  "confirm_root_seed": 2026122199,
+  "planted_control_seed": 2026122177,
+  "otto_shuffle_seed": 2026122155,
+  "primes": [4099, 16411, 65537],
+  "curves_per_prime": 2,
+  "samples_per_cell": 1000,
+  "confirm_samples_per_flagged_curve": 3000,
+  "panel_4099_curve": "p4099-c0",
+  "panel_4099_samples_per_rule": 100,
+  "linear_mask_count": 16,
+  "randomized_lift_shift_set": [-2, -1, 0, 1, 2],
+  "planted_lsb_agree_prob_ppm": 850000,
+  "curve_selection_rule": "Lexicographically first two (a, b) in {1..p-1}^2 per prime with 4*a^3 + 27*b^2 != 0 (mod p), distinct j-invariant not in {0, 1728}, and prime group order r = #E(F_p) != p; generator G = (x_G, y_G) has smallest x_G >= 1 on E(F_p) and 1 <= y_G <= (p-1)/2."
+}

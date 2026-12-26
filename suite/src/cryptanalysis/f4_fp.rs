@@ -70,6 +70,7 @@ pub struct FieldOpCounts {
     pub field_adds: u64,
     pub field_muls: u64,
     pub field_inversions: u64,
+    pub key_inserts: u64,
 }
 
 static FIELD_OP_COUNTING: AtomicBool = AtomicBool::new(false);
@@ -220,6 +221,7 @@ pub fn normalise(terms: &[(Vec<u32>, u64)], p: u64, ord: Ordering) -> Poly {
         if c == 0 {
             continue;
         }
+        note_key_inserts(1);
         let v = map.entry(e.clone()).or_insert(0);
         *v = addmod(*v, c, p);
     }
@@ -1122,6 +1124,7 @@ pub struct SolveReport {
     pub max_rows: usize,
     pub max_cols: usize,
     pub f4_runs: usize,
+    pub max_basis_terms: usize,
     pub ms: f64,
     pub timed_out: bool,
 }
@@ -1174,6 +1177,7 @@ pub fn solve(input: &[Poly], n_vars: usize, p: u64, opts: &F4Options) -> SolveRe
     let mut max_cols = 0;
     let mut top: Option<(u32, u32)> = None;
     let mut timed_out = false;
+    let mut max_basis_terms = 0;
     let verdict = solve_rec(
         input,
         n_vars,
@@ -1184,6 +1188,8 @@ pub fn solve(input: &[Poly], n_vars: usize, p: u64, opts: &F4Options) -> SolveRe
         &mut max_cols,
         &mut top,
         &mut timed_out,
+        &mut max_basis_terms,
+        0,
     );
     let (solving_degree, degree_reached) = top.unwrap_or((0, 0));
     SolveReport {
@@ -1193,6 +1199,7 @@ pub fn solve(input: &[Poly], n_vars: usize, p: u64, opts: &F4Options) -> SolveRe
         max_rows,
         max_cols,
         f4_runs: runs,
+        max_basis_terms,
         ms: t0.elapsed().as_secs_f64() * 1e3,
         timed_out,
     }
@@ -1209,6 +1216,8 @@ fn solve_rec(
     max_cols: &mut usize,
     top: &mut Option<(u32, u32)>,
     timed_out: &mut bool,
+    max_basis_terms: &mut usize,
+    live_basis_terms: usize,
 ) -> Verdict {
     if n_vars == 0 {
         // constants only: consistent iff all zero
@@ -1220,6 +1229,8 @@ fn solve_rec(
         };
     }
     let r = f4(input, n_vars, p, opts);
+    let parent_terms = r.basis.iter().map(|g| g.len()).sum::<usize>();
+    *max_basis_terms = (*max_basis_terms).max(live_basis_terms + parent_terms);
     *runs += 1;
     *max_rows = (*max_rows).max(r.max_rows);
     *max_cols = (*max_cols).max(r.max_cols);
@@ -1273,6 +1284,8 @@ fn solve_rec(
             .map(|g| normalise(&specialise(g, var, a, p), p, opts.order))
             .filter(|g| !g.is_empty())
             .collect();
+        let child_terms = sub.iter().map(|g| g.len()).sum::<usize>();
+        *max_basis_terms = (*max_basis_terms).max(live_basis_terms + parent_terms + child_terms);
         match solve_rec(
             &sub,
             n_vars - 1,
@@ -1283,6 +1296,8 @@ fn solve_rec(
             max_cols,
             top,
             timed_out,
+            max_basis_terms,
+            live_basis_terms + parent_terms + child_terms,
         ) {
             Verdict::Inconsistent => {}
             Verdict::Undetermined => return Verdict::Undetermined,
@@ -1429,6 +1444,38 @@ mod tests {
         };
         sols.sort();
         assert_eq!(sols, vec![vec![2, 2], vec![5, 5]]);
+    }
+
+    #[test]
+    fn normalise_charges_every_internal_map_entry() {
+        let terms = vec![
+            (vec![0, 0], 1),
+            (vec![0, 0], 2),
+            (vec![1, 0], 3),
+            (vec![0, 0], 4),
+        ];
+        let (_, counts) = with_field_op_counting(|| normalise(&terms, 7, Ordering::Grevlex));
+        assert_eq!(counts.key_inserts, terms.len() as u64);
+    }
+
+    #[test]
+    fn recursive_basis_memory_includes_parent_and_child() {
+        let p = 7;
+        let f = poly(&[(&[2, 0], 1), (&[0, 2], 1), (&[0, 0], 6)]);
+        let g = poly(&[(&[1, 0], 1), (&[0, 1], 6)]);
+        let opts = F4Options::new(Ordering::Grevlex, 8);
+        let parent = f4(&[f.clone(), g.clone()], 2, p, &opts);
+        let parent_terms = parent.basis.iter().map(|g| g.len()).sum::<usize>();
+        let child: Vec<Poly> = parent
+            .basis
+            .iter()
+            .map(|g| normalise(&specialise(g, 0, 2, p), p, opts.order))
+            .filter(|g| !g.is_empty())
+            .collect();
+        let child_terms = child.iter().map(|g| g.len()).sum::<usize>();
+        assert!(child_terms > 0);
+        let report = solve(&[f, g], 2, p, &opts);
+        assert!(report.max_basis_terms >= parent_terms + child_terms);
     }
 
     #[test]

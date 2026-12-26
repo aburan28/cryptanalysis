@@ -1,0 +1,9 @@
+
+running 1 test
+test kernels::cm19_scalar_recovery ... {"best":null,"matched_positive":0,"negative_keys":1,"weight":1}
+{"best":null,"matched_positive":0,"negative_keys":33,"weight":3}
+{"best":[22,[0,10,11],[16,22]],"matched_positive":14,"negative_keys":561,"weight":5}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 180 filtered out; finished in 0.00s
+

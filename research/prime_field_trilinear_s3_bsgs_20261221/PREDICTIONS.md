@@ -1,0 +1,11 @@
+# Pre-Registered Predictions (`TRILINEAR-S3-CUBE-ROOT-BSGS`)
+
+Frozen before any experiment code or measurement on branch `research/prime-trilinear-s3-bsgs-20261221` (PR #3182) `[pcc:unverified]`.
+
+- **P1 (100% coordinate-only discrete-log recovery):** All four arms (`plain_rho_brent`, `batched_bsgs_sqrt`, `cuberoot_s3_subproduct`, `cuberoot_s3_rank3_eval`) recover the exact scalar `d_hat` satisfying `[d_hat]G == Q` on `100%` of instances (`96/96` instances per arm, `384/384` total coordinate-only solves across `k_bits in {10, 12, 14, 16, 18, 20}`) `[pcc:unverified]`.
+- **P2 (`O(r^{1/3})` group operations vs `Theta(r^{2/3})` charged `F_p` field operations):** Both `cuberoot_s3_subproduct` and `cuberoot_s3_rank3_eval` use `O(r^{1/3})` elliptic-curve group operations with fitted `group_ops` OLS exponent in `[0.31, 0.36]` across `k_bits = 10..20` (strictly below `sqrt(r)` in group calls, confirming why uncharged group-op metrics are misleading), while total charged `F_p` field operations are governed by the `deg_w R(w) = 2 |A_x| |C_x| ~ 2 B^2 = 2 r^{2/3}` resultant degree floor, scaling as `Theta(r^{2/3})` up to polylogarithmic factors (raw `total_fp_ops` exponent in `[0.62, 0.75]` for `cuberoot_s3_rank3_eval` and polylog-normalized `total_fp_ops / (log_2 B)^2` exponent in `[0.62, 0.75]` for `cuberoot_s3_subproduct`, with raw finite-size subproduct-tree `total_fp_ops` exponent `>= 0.62`) `[pcc:unverified]`.
+- **P3 (Montgomery-batched `sqrt(r)` BSGS efficiency):** `batched_bsgs_sqrt` achieves `O(sqrt(r))` total charged `F_p` operations (fitted `total_fp_ops` exponent in `[0.46, 0.54]`, using `~6-8 * sqrt(r)` `F_p` multiplications via Montgomery simultaneous batch inversion and `2x-4x` fewer total charged `F_p` operations than unbatched affine `plain_rho_brent` across `k_bits = 12..20`), outperforming both `cuberoot_s3_*` arms in total charged `F_p` field operations by `k_bits >= 16` `[pcc:unverified]`.
+
+## Falsifier
+
+Any `cuberoot_s3_*` algebraic zero-detector achieving a total charged `F_p` field-op OLS exponent `< 0.48` across `k_bits = 12..20` (with `100%` coordinate-only `[d_hat]G == Q` recovery and `0` uncharged field arithmetic) fires the falsifier and must be flagged immediately as a **GENUINE SUB-RHO BREAKTHROUGH** `[pcc:unverified]`.

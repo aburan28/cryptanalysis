@@ -1,0 +1,6 @@
+name = "hardcoreBitGoldreichLevin"
+version = "0.1.0"
+defaultTargets = ["HardcoreBitGoldreichLevin"]
+
+[[lean_lib]]
+name = "HardcoreBitGoldreichLevin"

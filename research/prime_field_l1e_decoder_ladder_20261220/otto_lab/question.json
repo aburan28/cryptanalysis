@@ -1,0 +1,11 @@
+{
+  "type": "question",
+  "title": "L1E: Does any exact m = 3 or m = 4 prime-field ECDLP decoder beat T_bench = r^((m-2)/(2m))/m! or achieve per-attempt exponent c < (m-1)/2?",
+  "decision_target": "Decide whether any of (a) direct enumeration, (b) pair-table MITM, (c) oracle-ceiling NTT cyclic convolution over Z/rZ, or (d) algebraic split-graph m = 3 Semaev S_3 Horner beats T_bench or achieves c < (m-1)/2 on ordinary prime-order curves y^2 = x^3 + 3x + b at p in {1031, 4099, 16411, 65537, 131071}.",
+  "scope": {
+    "study_id": "L1E-20261220",
+    "primes": [1031, 4099, 16411, 65537, 131071],
+    "arities": [3, 4],
+    "standing": "Public toy prime-order curves only; every empirical claim carries [pcc:unverified]."
+  }
+}

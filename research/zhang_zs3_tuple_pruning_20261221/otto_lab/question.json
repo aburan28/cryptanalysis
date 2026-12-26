@@ -1,0 +1,5 @@
+{
+  "type": "question",
+  "title": "Does Fourier magnitude pruning (tuple-pruning) reduce the required 2g-level frequency-tuple count K_eps of Zhang's Section 8.2 damped-congruence and integer-resolving Gaussian periodic indicators from Theta(Y^4) to O(Y^2) or O(Y)?",
+  "decision_target": "Whether sorted multi-level Fourier truncation at eps = 2^-20 across A in {2, 3, 4, 5} (B = A^2 + 1) and g in {1, 2} (2g in {2, 4} levels, Y = B^g) lowers the scaling exponent gamma in K_eps ~ Y^gamma to gamma <= 2.2 (keeping the three-axis c = 2.121 route open) or leaves gamma >= 3.2 (closing tuple-pruning on integer-resolving congruence windows)."
+}

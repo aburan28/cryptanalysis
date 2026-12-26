@@ -1,0 +1,135 @@
+{
+  "branch": "research/prime-grumpy-advice-schedule-ladder-20261225",
+  "closed_utc": "2026-12-25T15:31:58+00:00",
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "run",
+        "--release",
+        "--manifest-path",
+        "research/prime_field_grumpy_advice_schedule_ladder_20261225/native/Cargo.toml",
+        "--",
+        "--out",
+        "research/prime_field_grumpy_advice_schedule_ladder_20261225/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T15:28:26+00:00",
+      "wall_s": 6.19
+    }
+  ],
+  "commit": "152185598fe2572bfb50cc67d51d7b6310281fbb",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T15:28:26+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_grumpy_advice_schedule_ladder_20261225"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1528Z-grumpy-advice-schedule-ladder-20261225",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "panel1_m1_max_discrepancy",
+      "note": "Exact 0 integer discrepancy across 16 exhaustive M1 checks (l in {1031,4099}, 4 schedules x 2 arms); NULL-B composite l=2062 confirmed 686/2062 ambiguous",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1048583,
+      "name": "panel1_best_plain_c_20b",
+      "note": "Exact covered-set plain E[steps]/sqrt(l) at l=1048583 (~2^20) for grumpy_giants_3g_tiered (vs 1.1964 2g, 1.3338 1g, 1.5005 BSGS)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.183286
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1048583,
+      "name": "panel1_best_neg_c_20b",
+      "note": "Exact covered-set negation (+-x mod l) E[steps]/sqrt(l) at l=1048583 (~2^20) for grumpy_giants_3g_tiered (< 1.0611 bsgs.negation; OLS=0.4963, mem=2.462*sqrt(l))",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.901481
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 6,
+      "name": "panel1_min_ols_exponent",
+      "note": "Minimum OLS log-log scaling exponent across all 8 (schedule, arm) tracks on 2^10..2^20 (range 0.4962-0.4988; 98304/98304 MC targets, pooled z=+1.03)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.496186
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 7680,
+      "name": "panel2_exact_solves",
+      "note": "100% verified [x]P == Q across 6 fresh 20b..24b E(F_p) curves x 256 targets x 5 arms (W=16 batched walks) in 2.974s",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 7680.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 512,
+      "name": "panel2_min_tmd_product_active",
+      "note": "Minimum active-table TMD S_active*T_on^2/N across all T_sel in {0.65T,0.75T,1.00T} and 20b..24b (peak TMD >= 14.23; null/std >= 4.33x; amort256 saving 0.9%-10.5%)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 11.059479
+    }
+  ],
+  "problem": "prime-field-ecdlp",
+  "raw": [
+    {
+      "bytes": 37023,
+      "path": "research/prime_field_grumpy_advice_schedule_ladder_20261225/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/56/56ad0e2c100ac1ab26238ff5a366b89e3cda24d1e95082b985025ee9b9d77b06",
+      "sha256": "56ad0e2c100ac1ab26238ff5a366b89e3cda24d1e95082b985025ee9b9d77b06",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_grumpy_advice_schedule_ladder_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_grumpy_advice_schedule_ladder_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "grumpy-advice-schedule-ladder-20261225",
+  "status": "measured",
+  "summary": "GRUMPY-ADVICE-SCHEDULE-LADDER-20261225: Panel 1 M1=0 (16/16), NULL-B=686/2062 ambig, 98304/98304 MC (pooled z=+1.03), 2^20 exact c=1.1833 plain / 0.9015 negation (<1.0611 bsgs.negation), OLS=[0.4962,0.4988], mem=Theta(sqrt(l)); Panel 2 7680/7680 verified 20b..24b E(F_p) solves (T_sel 0.65T/0.75T save 34.6%/24.7% offline and 0.9%-10.5% amort256 ops30 within 0.9995x-1.0843x R3 online, null/std>=4.33x, TMD>=11.06 active / >=14.23 peak); 36 zero-sorry Lean 4 theorems; Otto audit --reverify exit 0; 2.974s [pcc:unverified]",
+  "validation": null
+}

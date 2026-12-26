@@ -1,0 +1,55 @@
+{
+  "study_id": "PRIME-WALSH-HARDCORE-HNP-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T19:00:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612255104,
+  "streams": {
+    "panel1_curve_gen_j0": 202612255111,
+    "panel1_curve_gen_j1728": 202612255112,
+    "panel1_curve_gen_generic": 202612255113,
+    "panel1_boolean_null": 202612255114,
+    "panel1_planted_linear": 202612255115,
+    "panel1_planted_quad": 202612255116,
+    "panel2a_curve_gen": 202612255121,
+    "panel2a_targets": 202612255122,
+    "panel2a_hnp_samples": 202612255123,
+    "panel2a_majority_samples": 202612255124,
+    "panel2a_rho_walks": 202612255125,
+    "panel2b_advice_curves": 202612255131,
+    "panel2b_advice_nulls": 202612255132,
+    "panel2b_dp_curves": 202612255133,
+    "panel2b_dp_walks": 202612255134
+  },
+  "panel1_bit_schedule": {
+    "j0": [10, 10, 12, 12, 14, 14, 16, 16, 18],
+    "j1728": [10, 10, 12, 12, 14, 14, 16, 16, 18],
+    "generic": [10, 10, 10, 10, 12, 12, 12, 12, 14, 14, 14, 14, 16, 16, 16, 16, 18, 18]
+  },
+  "panel1_params": {
+    "inverse_predicates": ["inv_lsb", "inv_msb", "inv_mid", "inv_rudin_shapiro", "inv_hw_mod2"],
+    "forward_predicates": ["fwd_lsb", "fwd_msb", "fwd_mid", "fwd_rudin_shapiro", "fwd_hw_mod2"],
+    "null_replicates": 8,
+    "planted_eps_grid": [0.05, 0.10, 0.15, 0.25],
+    "direct_fwht_crosscheck_masks": 8
+  },
+  "panel2a_params": {
+    "bit_schedule": [16, 18, 20, 22, 24, 26],
+    "beta_grid": [0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35],
+    "trials_per_cell": 4,
+    "hnp_rows": 14,
+    "hnp_bits_per_row": 3,
+    "rho_walk_width": 16,
+    "rho_targets_per_bit": 16,
+    "distinct_preimage_bits": 20,
+    "distinct_preimage_beta": 0.15
+  },
+  "panel2b_params": {
+    "advice_bits": [12, 14, 16, 18],
+    "advice_thetas": [0.3333333333, 0.5],
+    "dp_e2e_bits": [20, 22, 24, 26, 28],
+    "dp_strides": [1, 2, 4, 8, 16],
+    "dp_targets_per_cell": 8,
+    "secp256k1_log2_s_grid": [32, 48, 64, 80, 96]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "candidate_bytes": 94297,
+  "candidate_sha256": "61f36720827626064229bfacf6edb661f880bec1d806a3ee3f751e5dbb168c6d",
+  "frozen_at_utc": "2026-12-22T14:16:35.304084+00:00",
+  "schema": 1,
+  "source_commit": "9d1b57d9a08ba36f2727e403bf0f569cf689755a"
+}

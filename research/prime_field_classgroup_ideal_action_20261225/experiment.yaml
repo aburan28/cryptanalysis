@@ -1,0 +1,187 @@
+schema: crypto.experiment/v1
+id: EXP-PCGIA-001
+version: 1
+title: Imaginary quadratic ideal class group Cl(O) L(1/2) smoothness vs prime-field E(F_p) DLP
+status: draft
+owner: antigravity-wave52a
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - class-group
+  - imaginary-quadratic
+  - velu-isogeny
+  - index-calculus
+  - lean4
+links:
+  protocol: research/prime_field_classgroup_ideal_action_20261225/PROTOCOL.md
+  results: research/prime_field_classgroup_ideal_action_20261225/REPORT.md
+question:
+  summary: >-
+    Test whether subexponential L_Delta(1/2) B-smooth binary quadratic form index
+    calculus in Cl(O) can be transferred to solve prime-order E(F_p) ECDLP via
+    Frobenius endomorphisms (B1), Ell_O(F_p) Kohel-Velu isogeny walks and closed
+    class-group relation loops (B2), or smooth-norm principal-ideal search (B3) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does live Hafner-McCurley B-smooth quadratic-form index calculus in Cl(Delta)
+        across 16 negative fundamental discriminants (16..28b) verify exact group laws,
+        solve 32/32 targets, and scale with exponent < 0.50 beating matched W=16 Cl(Delta)
+        Pollard rho [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Do Frobenius-ideal endomorphisms (B1, 32 curves 12..20b), Ell_O(F_p) Kohel-Velu
+        isogeny walks and closed class-group loops (B2, 24 curves 12..18b), or smooth-norm
+        principal-ideal single-sided/MITM search (B3, 96 targets 12..18b) leak secret-scalar
+        information or beat matched W=16 cycle-free Pollard rho on E(F_p) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Can binary quadratic form SL_2(Z) discriminant invariance, Gauss reduction bound,
+        Frobenius fixed-point scalar collapse, isogeny-loop k-independence, and the blind
+        MITM birthday floor be formally proved with >= 35 theorems in zero-dep Lean 4
+        v4.34.1 with 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        All 16 fundamental discriminants (16..28b) pass 100% of Gauss group-law checks and
+        32/32 Cl(Delta) index-calculus DLP solves with empirical OLS scaling exponent < 0.50,
+        outperforming matched Cl(Delta) Pollard rho at 24..28b [pcc:unverified].
+      confidence: 0.96
+    - id: P2
+      about: [Q2]
+      text: >-
+        In B1, 10,240/10,240 points across 32 curves satisfy pi(P)=P and 40,960/40,960
+        Z[pi] evaluations collapse to [a+b mod N]P with 0 non-scalar deviations, including
+        non-maximal volcano orders v > 1 [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q2]
+      text: >-
+        In B2, 100% of Kohel-Velu l-isogeny steps (l in {3,5,7,11}) preserve Q_a=[k]P_a and
+        dual-isogeny norms; orbit MI stays within |Z| < 3.0 of null; transported 3-point
+        relation yield ratio is identically 1.000000; and 24/24 closed Cl(O) loops yield
+        a k-independent eigenvalue c_loop leaking 0.000000 bits of k [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q2]
+      text: >-
+        In B3 across 96/96 verified 12..18b ECDLP solves, blind single-sided smooth search
+        scales as Omega(N) (slope ~1.00) and smooth-norm MITM hits the Omega(sqrt(N)) floor
+        (slope ~0.50), both losing in ops30 to matched W=16 Pollard rho [pcc:unverified].
+      confidence: 0.97
+    - id: P5
+      about: [Q3]
+      text: >-
+        lean/ClassGroupIdealTransfer.lean builds cleanly in < 5s under leanprover/lean4:v4.34.1
+        with >= 35 theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-classgroup-ideal-action-20261225
+paths:
+  root: research/prime_field_classgroup_ideal_action_20261225
+  out: research/prime_field_classgroup_ideal_action_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_classgroup_ideal_action_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_classgroup_ideal_action_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1 and 2 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_classgroup_ideal_action_20261225/native/target/release/prime_classgroup_action
+      - --seeds
+      - research/prime_field_classgroup_ideal_action_20261225/SEEDS.json
+      - --out
+      - research/prime_field_classgroup_ideal_action_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_classgroup_ideal_action_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        All 16 discriminants pass group-law checks, 32/32 Cl(Delta) index-calculus DLP
+        solves verify, and OLS scaling exponent vs h(Delta) is strictly < 0.50 [pcc:unverified].
+      verdict: >-
+        Positive control confirmed: Cl(Delta) genuinely exhibits subexponential L(1/2)
+        smoothness beating birthday search [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        B1 shows 100% Frobenius scalar collapse (0 non-scalar deviations), B2 shows 100%
+        Velu equivariance, 0 relation/MI excess, and 0.000000 bits leaked on 24/24 closed
+        Cl(O) loops, and B3 shows smooth-norm search obeying Omega(N)/Omega(sqrt(N))
+        behind matched W=16 Pollard rho [pcc:unverified].
+      verdict: >-
+        Closed obstruction confirmed: Cl(O)'s L(1/2) smoothness does not transfer to
+        prime-order E(F_p) ECDLP across B1, B2, or B3 [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly with >= 35 theorems, 0 sorry, standard axioms only [pcc:unverified].
+      verdict: >-
+        Structural algebraic and MITM birthday obstructions formally certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Gauss group-law check, Cl(Delta) relation, or Cl(Delta) DLP verification fails.
+    - Cl(Delta) positive control fails to beat exponent 0.50.
+    - Any Velu isogeny image falls off-curve, breaks homomorphism/dual identity, or fails Q_a=[k]P_a.
+    - Any ECDLP solver fails [k_rec]P == Q verification.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_classgroup_ideal_action_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_classgroup_ideal_action_20261225/REPORT.md
+    - research/prime_field_classgroup_ideal_action_20261225/REPORT.svg
+    - research/prime_field_classgroup_ideal_action_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-classgroup-ideal-action
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

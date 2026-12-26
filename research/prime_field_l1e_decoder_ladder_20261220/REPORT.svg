@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="390" viewBox="0 0 840 390">
+  <rect width="840" height="390" fill="#ffffff"/>
+  <text x="420" y="24" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="bold" fill="#0f172a">Experiment L1E: Decoder Cost Ratio T_D / T_bench vs Prime p (log-log) [pcc:unverified]</text>
+
+  <!-- Panel A: m = 3 -->
+  <g transform="translate(58, 48)">
+    <rect x="0" y="0" width="350" height="260" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="175" y="18" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#123d68">Arity m = 3 (B = round(r^(1/3)), threshold c &gt;= 1.0)</text>
+
+    <!-- Gridlines y: log10(ratio) from 0 to 6 -> y = 245 - (val/6)*210 -->
+    <line x1="0" y1="245" x2="350" y2="245" stroke="#e2e8f0"/>
+    <line x1="0" y1="210" x2="350" y2="210" stroke="#ef4444" stroke-dasharray="4,3" stroke-width="1.3"/>
+    <line x1="0" y1="175" x2="350" y2="175" stroke="#e2e8f0"/>
+    <line x1="0" y1="140" x2="350" y2="140" stroke="#e2e8f0"/>
+    <line x1="0" y1="105" x2="350" y2="105" stroke="#e2e8f0"/>
+    <line x1="0" y1="70" x2="350" y2="70" stroke="#e2e8f0"/>
+    <line x1="0" y1="35" x2="350" y2="35" stroke="#e2e8f0"/>
+
+    <!-- Y labels -->
+    <text x="-6" y="248" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">1x</text>
+    <text x="-6" y="213" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" font-weight="bold" fill="#dc2626">10x</text>
+    <text x="-6" y="178" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">10^2</text>
+    <text x="-6" y="143" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">10^3</text>
+    <text x="-6" y="108" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">10^4</text>
+    <text x="-6" y="73" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">10^5</text>
+    <text x="-6" y="38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">10^6</text>
+
+    <!-- X positions for log10(p): 1031(3.013)->20, 4099(3.613)->107, 16411(4.215)->194, 65537(4.816)->281, 131071(5.118)->325 -->
+    <text x="20" y="274" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">1031</text>
+    <text x="107" y="274" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">4099</text>
+    <text x="194" y="274" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">16411</text>
+    <text x="281" y="274" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">65537</text>
+    <text x="325" y="274" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">131071</text>
+    <text x="175" y="291" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">Prime p</text>
+
+    <!-- ntt_conv (oracle-ceiling): 4339.6(3.637)->117.7, 9875.5(3.995)->105.2, 46370.7(4.666)->81.7, 107765.1(5.032)->68.9, 159090.2(5.202)->62.9 -->
+    <polyline fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6,3" points="20,117.7 107,105.2 194,81.7 281,68.9 325,62.9"/>
+    <circle cx="20" cy="117.7" r="3" fill="#7c3aed"/><circle cx="107" cy="105.2" r="3" fill="#7c3aed"/><circle cx="194" cy="81.7" r="3" fill="#7c3aed"/><circle cx="281" cy="68.9" r="3" fill="#7c3aed"/><circle cx="325" cy="62.9" r="3" fill="#7c3aed"/>
+
+    <!-- split_horner (field): 366.1(2.564)->155.3, 1137.9(3.056)->138.0, 3831.6(3.583)->119.6, 11183.4(4.049)->103.3, 20762.6(4.317)->93.9 -->
+    <polyline fill="none" stroke="#d97706" stroke-width="2" points="20,155.3 107,138.0 194,119.6 281,103.3 325,93.9"/>
+    <circle cx="20" cy="155.3" r="3" fill="#d97706"/><circle cx="107" cy="138.0" r="3" fill="#d97706"/><circle cx="194" cy="119.6" r="3" fill="#d97706"/><circle cx="281" cy="103.3" r="3" fill="#d97706"/><circle cx="325" cy="93.9" r="3" fill="#d97706"/>
+
+    <!-- direct_enum (group): 209.7(2.322)->163.7, 409.2(2.612)->153.6, 833.9(2.921)->142.8, 1547.9(3.190)->133.4, 2231.9(3.349)->127.8 -->
+    <polyline fill="none" stroke="#2563eb" stroke-width="2" points="20,163.7 107,153.6 194,142.8 281,133.4 325,127.8"/>
+    <circle cx="20" cy="163.7" r="3" fill="#2563eb"/><circle cx="107" cy="153.6" r="3" fill="#2563eb"/><circle cx="194" cy="142.8" r="3" fill="#2563eb"/><circle cx="281" cy="133.4" r="3" fill="#2563eb"/><circle cx="325" cy="127.8" r="3" fill="#2563eb"/>
+
+    <!-- pair_mitm (group): 38.1(1.581)->189.7, 48.1(1.682)->186.1, 61.8(1.791)->182.3, 75.5(1.878)->179.3, 85.8(1.934)->177.3 -->
+    <polyline fill="none" stroke="#059669" stroke-width="2.2" points="20,189.7 107,186.1 194,182.3 281,179.3 325,177.3"/>
+    <circle cx="20" cy="189.7" r="3" fill="#059669"/><circle cx="107" cy="186.1" r="3" fill="#059669"/><circle cx="194" cy="182.3" r="3" fill="#059669"/><circle cx="281" cy="179.3" r="3" fill="#059669"/><circle cx="325" cy="177.3" r="3" fill="#059669"/>
+
+    <text x="16" y="205" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#dc2626">P1 floor: 10x T_bench</text>
+  </g>
+
+  <!-- Panel B: m = 4 -->
+  <g transform="translate(465, 48)">
+    <rect x="0" y="0" width="350" height="260" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="175" y="18" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#123d68">Arity m = 4 (B = round(r^(1/4)), threshold c &gt;= 1.5)</text>
+
+    <line x1="0" y1="245" x2="350" y2="245" stroke="#e2e8f0"/>
+    <line x1="0" y1="210" x2="350" y2="210" stroke="#ef4444" stroke-dasharray="4,3" stroke-width="1.3"/>
+    <line x1="0" y1="175" x2="350" y2="175" stroke="#e2e8f0"/>
+    <line x1="0" y1="140" x2="350" y2="140" stroke="#e2e8f0"/>
+    <line x1="0" y1="105" x2="350" y2="105" stroke="#e2e8f0"/>
+    <line x1="0" y1="70" x2="350" y2="70" stroke="#e2e8f0"/>
+    <line x1="0" y1="35" x2="350" y2="35" stroke="#e2e8f0"/>
+
+    <text x="-6" y="248" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">1x</text>
+    <text x="-6" y="213" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" font-weight="bold" fill="#dc2626">10x</text>
+    <text x="-6" y="178" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">10^2</text>
+    <text x="-6" y="143" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">10^3</text>
+    <text x="-6" y="108" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">10^4</text>
+    <text x="-6" y="73" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">10^5</text>
+    <text x="-6" y="38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">10^6</text>
+
+    <text x="20" y="274" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">1031</text>
+    <text x="107" y="274" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">4099</text>
+    <text x="194" y="274" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">16411</text>
+    <text x="281" y="274" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">65537</text>
+    <text x="325" y="274" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">131071</text>
+    <text x="175" y="291" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">Prime p</text>
+
+    <!-- ntt_conv (oracle-ceiling): 13187.5(4.120)->100.8, 31938.5(4.504)->87.3, 157128.9(5.196)->63.1, 344025.7(5.537)->51.2, 514739.4(5.712)->45.1 -->
+    <polyline fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6,3" points="20,100.8 107,87.3 194,63.1 281,51.2 325,45.1"/>
+    <circle cx="20" cy="100.8" r="3" fill="#7c3aed"/><circle cx="107" cy="87.3" r="3" fill="#7c3aed"/><circle cx="194" cy="63.1" r="3" fill="#7c3aed"/><circle cx="281" cy="51.2" r="3" fill="#7c3aed"/><circle cx="325" cy="45.1" r="3" fill="#7c3aed"/>
+
+    <!-- direct_enum (group): 1109.2(3.045)->138.4, 1759.5(3.245)->131.4, 3093.2(3.490)->122.8, 6540.9(3.816)->111.5, 9126.5(3.960)->106.4 -->
+    <polyline fill="none" stroke="#2563eb" stroke-width="2" points="20,138.4 107,131.4 194,122.8 281,111.5 325,106.4"/>
+    <circle cx="20" cy="138.4" r="3" fill="#2563eb"/><circle cx="107" cy="131.4" r="3" fill="#2563eb"/><circle cx="194" cy="122.8" r="3" fill="#2563eb"/><circle cx="281" cy="111.5" r="3" fill="#2563eb"/><circle cx="325" cy="106.4" r="3" fill="#2563eb"/>
+
+    <!-- pair_mitm (group): 180.6(2.257)->166.0, 216.9(2.336)->163.2, 279.1(2.446)->159.4, 407.3(2.610)->153.7, 479.1(2.680)->151.2 -->
+    <polyline fill="none" stroke="#059669" stroke-width="2.2" points="20,166.0 107,163.2 194,159.4 281,153.7 325,151.2"/>
+    <circle cx="20" cy="166.0" r="3" fill="#059669"/><circle cx="107" cy="163.2" r="3" fill="#059669"/><circle cx="194" cy="159.4" r="3" fill="#059669"/><circle cx="281" cy="153.7" r="3" fill="#059669"/><circle cx="325" cy="151.2" r="3" fill="#059669"/>
+
+    <text x="16" y="205" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#dc2626">P1 floor: 10x T_bench</text>
+  </g>
+
+  <!-- Shared Legend -->
+  <g transform="translate(80, 358)">
+    <line x1="0" y1="0" x2="22" y2="0" stroke="#059669" stroke-width="2.2"/>
+    <text x="27" y="4" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#0f172a">pair_mitm (c=1.00 / 1.91)</text>
+
+    <line x1="175" y1="0" x2="197" y2="0" stroke="#2563eb" stroke-width="2"/>
+    <text x="202" y="4" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#0f172a">direct_enum (c=1.95 / 2.89)</text>
+
+    <line x1="365" y1="0" x2="387" y2="0" stroke="#d97706" stroke-width="2"/>
+    <text x="392" y="4" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#0f172a">split_horner m=3 (c=3.00)</text>
+
+    <line x1="540" y1="0" x2="562" y2="0" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6,3"/>
+    <text x="567" y="4" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#0f172a">ntt_conv oracle (c=2.83 / 4.32)</text>
+  </g>
+</svg>

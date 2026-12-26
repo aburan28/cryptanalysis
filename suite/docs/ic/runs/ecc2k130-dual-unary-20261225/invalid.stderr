@@ -1,0 +1,6 @@
+
+thread 'cryptanalysis::cofactor_pullback_six_sat::tests::dual_unary_blocks_invalid_first_and_middle_sources' panicked at src/cryptanalysis/cofactor_pullback_six_sat.rs:876:9:
+assertion `left == right` failed
+  left: 0
+ right: 2
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

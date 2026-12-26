@@ -1,0 +1,121 @@
+{
+  "branch": "research/prime-b4-joint-equidistribution-20261220",
+  "closed_utc": "2026-12-21T06:05:11+00:00",
+  "commands": [
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "4",
+        "research/prime_field_b4_joint_equidistribution_20261220/native/target/release/b4_joint_equidist",
+        "--out",
+        "research/prime_field_b4_joint_equidistribution_20261220/results-summary.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T06:03:01+00:00",
+      "wall_s": 1.977
+    }
+  ],
+  "commit": "231559ac12a97066b61e0877bb56fac004fa4c8f",
+  "commit_dirty": false,
+  "created_utc": "2026-12-21T06:03:01+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_b4_joint_equidistribution_20261220"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261221T0603Z-b4-joint-equidistribution",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "max_norm_s_nondeg",
+      "note": "Max sqrt(r)*|S| over all 5 non-degenerate t=2,3 arms and 6 curves (p=1009,4099,16411)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 3.258498
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "decay_slope_min_nondeg",
+      "note": "Min OLS log-log decay slope over all 5 non-degenerate arms (range 0.4911-0.5084)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.49113
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "max_norm_s_control",
+      "note": "Degenerate positive control sqrt(r)*|S| at r=16603 (|S|=1.000000)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 128.852629
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "max_norm_box_disc_t2",
+      "note": "Max sqrt(r)*D_box over non-degenerate t=2 arms (8x8 grid; diag_frac 0.1227-0.1307)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.484881
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_time",
+      "note": "Full B4-GAP measurement runtime (6 curves, 7 arms, 480 non-degenerate + 192 control tuples)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 1.969897
+    }
+  ],
+  "problem": "research:b4_joint_equidistribution",
+  "raw": [
+    {
+      "bytes": 15765,
+      "path": "research/prime_field_b4_joint_equidistribution_20261220/results-summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/6f/6fdfb2f70a0e37e06e9007aefa17778edfc827b3344b2faa041b945d2d0a4222",
+      "sha256": "6fdfb2f70a0e37e06e9007aefa17778edfc827b3344b2faa041b945d2d0a4222",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_b4_joint_equidistribution_20261220/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_b4_joint_equidistribution_20261220/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "b4-joint-equidistribution",
+  "status": "measured",
+  "summary": "B4-GAP: square-root cancellation holds across all 5 non-degenerate t=2,3 random and adaptive tuple families on p in {1009,4099,16411} (max sqrt(r)|S|=3.258<=6.0, slopes 0.491-0.508, t=2 diag_frac 0.123-0.131); degenerate controls hit |S|=1.0; falsifier did not fire; Otto audit passes.",
+  "validation": null
+}

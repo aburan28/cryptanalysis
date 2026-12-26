@@ -1,0 +1,11 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "L11-SPLIT-JACOBIAN-MI-20261220",
+  "root_seed": 2026122011,
+  "primes": [100003, 131071, 199999],
+  "seeds_per_prime": 10,
+  "seed_ids": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+  "targets_per_seed": 4000,
+  "null_permutations": 200,
+  "curve_selection_rule": "Deterministic scan over triples (s1, s2, s3) with 1 <= s1 < s2 < s3, setting a_i = s_i^2 mod p (all distinct nonzero squares), selecting the first triple where E_1: Y^2 = (X - a_1)(X - a_2)(X - a_3) is nonsingular, j(E_1) not in {0, 1728}, and #E_1(F_p) = 4 * r with r prime and 4 * r != p."
+}

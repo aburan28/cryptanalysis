@@ -1,0 +1,7 @@
+# Negative-results ledger: six-minor Gram moment
+
+2026-12-24 UTC — **dominated mechanism**, toy-only. A Cauchy-Binet second moment computes `M₂(R)=det(A_RA_Rᵀ)=Σ_{|I|=6}det(A_{R,I})²` in `Θ(N)` field work and `O(N)` space for fixed six. It does not give a relation membership predicate or a witness: a zero minor disappears from the sum, and nonzero squares can cancel modulo `p`. Exact counterexamples and all 216 direct-minor audits are in `DEVELOPMENT.md`; the score has true misses, false positives, and positive/negative collisions. Thus the score-only mechanism has **zero certified relation yield** in the measured populations and no finite measured `N·cost_per_trial/p_useful` endpoint. [pcc:unverified]
+
+Exact fallback failure terms for this candidate: an unconditional exhaustive six-minor witness search takes `Θ(N⁶)` tests per arbitrary target, so `N=Θ(r^{1/6})` optimistic rows with constant true relation density cost `Θ(N⁷)=Θ(r^{7/6})`, excluding linear algebra and descent. A cached three-plus-three group meet-in-the-middle search takes `Θ(N³)` space/setup and `Θ(N³)` work per target, hence `Θ(N⁴)=Θ(r^{2/3})` for `N` rows. These are costs of explicit fallback algorithms, not universal lower bounds. The observed zero flag yield is scoped to five particular toy families and bases; there is no growing-size exponent claim. [pcc:unverified]
+
+Do not reopen the second-moment selector by treating its zero as a witness. A new route needs an explicit witness-recovery algorithm with cold full cost and natural held-out solves against rho. [pcc:unverified]

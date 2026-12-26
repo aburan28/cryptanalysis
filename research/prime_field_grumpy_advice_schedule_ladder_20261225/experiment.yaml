@@ -1,0 +1,242 @@
+# Experiment Spec: GRUMPY-ADVICE-SCHEDULE-LADDER-20261225
+# Resolving open_next_step atlas leads LEAD-RHO-grumpy-store-all-schedules (EXP-GRUMPY-eb8675) and LEAD-RHO-advice-table-variants (EV-ECDLP-f6b3f5 T_sel in {0.65 T, 0.75 T})
+# Implementation Commit: 152185598f
+# Otto Audit Status: accept (score 7680, 4 entries, head sha256:d472e264f1d74090818f3de3f2233ce51ac1514491c6468bb3801026baca3f84) [pcc:unverified]
+# Lean 4 Verification: 36 theorems (0 sorry) in research/prime_field_grumpy_advice_schedule_ladder_20261225/lean/GrumpyAdviceScheduleLadder.lean [pcc:unverified]
+# Empirical Verdict: CLOSED_CONSTANT_LADDER_AND_TMD_CONFIRMED (falsifier_triggered=false, Panel 1 M1=0 16/16 NULL-B=686/2062 best_plain_20b=1.1833 best_neg_20b=0.9015 OLS=[0.4962,0.4988] 98304/98304 MC pooled_z=+1.03, Panel 2 7680/7680 exact solves T_sel 0.65T/0.75T save 34.6%/24.7% offline and 0.9%-10.5% amort256 ops30 vs 1.00T within 0.9995x-1.0843x R3 online ops30 null/std>=4.33x min_TMD_active=11.06 min_TMD_peak=14.23, runtime 2.974s) [pcc:unverified]
+schema: crypto.experiment/v1
+id: EXP-GRUMPY-ADVICE-SCHEDULE-LADDER-001
+version: 1
+title: "Certified Exhaustive Grumpy-Giants Store-All Constant Ladder (2^10..2^20, Plain & Negation) and Independent Elliptic-Curve Advice-Table T_sel Replication (LEAD-RHO-grumpy-store-all-schedules, LEAD-RHO-advice-table-variants)"
+status: draft
+owner: antigravity
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - grumpy-giants
+  - store-all-schedules
+  - negation-map
+  - advice-table-reselection
+  - tmd-tradeoff
+  - lead-atlas-closure
+links:
+  protocol: research/prime_field_grumpy_advice_schedule_ladder_20261225/PROTOCOL.md
+  results: research/prime_field_grumpy_advice_schedule_ladder_20261225/REPORT.md
+  predecessors:
+    - LEAD-RHO-grumpy-store-all-schedules
+    - LEAD-RHO-advice-table-variants
+    - EXP-GRUMPY-eb8675
+    - EXP-GRUMPY-cd7b82
+    - EV-ECDLP-f6b3f5
+    - EV-ECDLP-60e266
+    - PR-3351
+question:
+  summary: >-
+    Resolving the remaining open_next_step items of LEAD-RHO-grumpy-store-all-schedules
+    (EXP-GRUMPY-eb8675) and LEAD-RHO-advice-table-variants (EV-ECDLP-f6b3f5) without duplicating
+    PR #3351: (1) on odd primes l near 2^10..2^20, what are the exact zero-variance covered-set
+    average constants E[steps]/sqrt(l) of bsgs_standard, grumpy_giants_1g, grumpy_giants_2g, and
+    grumpy_giants_3g_tiered under BOTH plain Z/lZ and negation-map ±x mod l, verified against an
+    independent per-target simulator (exhaustive M1 at 2^10..2^12, >=2,048 MC targets/cell across
+    2^10..2^20, composite NULL-B, and POS-BSGS/POS-CLASSICAL/BL-PIN anchors); (2) on genuine
+    20b, 22b, 24b prime-order elliptic curves E(F_p) with W=16 Montgomery-batched walks (7,680
+    verified [x]P == Q solves), does batch-reselection at T_sel in {0.65 T, 0.75 T} replicate
+    EV-ECDLP-f6b3f5's constant-level online efficiency vs static bl_standard_advice (1.00 T) and
+    bl_random_null while preserving Corrigan-Gibbs-Kogan S*T^2 = Omega(N) under full P+T and
+    S_peak accounting; and (3) does zero-dependency core Lean 4 formally prove the discrete
+    layer-cake covered-set identity, difference-set capacity & multi-class Omega(sqrt(l)) floors,
+    and S*T^2 / T_sel reselection inequalities?
+  questions:
+    - id: Q1
+      text: "Across l in {1031, 4099, 16411, 65537, 262147, 1048583}, do the independent covered-set counter and per-target simulator agree with 0 integer discrepancy on exhaustive M1 primes, pass NULL-B/POS-BSGS/POS-CLASSICAL/BL-PIN, certify negation store-all constants strictly below bsgs.negation's 1.061/1.10 floor, and keep OLS exponent at 0.500 with Theta(sqrt(l)) memory?"
+    - id: Q2
+      text: "On 6 fresh 20b, 22b, 24b prime-order E(F_p) curves (1,536 targets x 5 arms = 7,680 verified solves, W=16 batched walks), does T_sel in {0.65 T, 0.75 T} batch-reselection replicate EV-ECDLP-f6b3f5's constant-level online performance vs static 1.00 T while strictly beating bl_random_null and obeying S*T^2/N >= c_TMD > 0 across all T_sel?"
+    - id: Q3
+      text: "Does zero-dependency core Lean 4 (leanprover/lean4:v4.34.1) prove the discrete layer-cake covered-set identity, difference-set capacity and multi-class Omega(sqrt(l)) store-all lower bounds (plain and negation), composite ambiguity, and S*T^2 / T_sel reselection overhead inequalities with >= 24 theorems, 0 sorry, and standard axioms only?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "Exact M1 has 0 integer discrepancy across all 16 checks; NULL-B shows composite ambiguity; POS-BSGS (4/3), POS-CLASSICAL (0.5625), and BL-PIN (>=23/32) pass on all 6 primes; negation grumpy_giants_1g/2g/3g_tiered achieve certified constants ~0.943/0.920/0.902 (< 1.061 bsgs.negation); all 8 OLS slopes stay at 0.500 +- 0.005."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "All 7,680/7,680 E(F_p) solves verify [x]P == Q; T_sel in {0.65 T, 0.75 T} saves 25%-35% initial offline precomputation and approaches/matches static 1.00 T online in steady state while strictly beating bl_random_null (>3x) and keeping S*T^2/N strictly bounded away from 0 (>0.5 >> 0.10)."
+      confidence: 0.98
+    - id: P3
+      about: [Q3]
+      text: "lean/GrumpyAdviceScheduleLadder.lean compiles cleanly under leanprover/lean4:v4.34.1 with >= 24 kernel-checked theorems, 0 sorry, zero external dependencies, and standard axioms only."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-grumpy-advice-schedule-ladder-20261225
+  commit: 152185598f
+  frozen:
+    - path: research/prime_field_grumpy_advice_schedule_ladder_20261225/PROTOCOL.md
+      sha256: cda8ccf0506434b41d18d5ff2274440f6d4c57a5ac5d11d08ab38e4432f9638b
+    - path: research/prime_field_grumpy_advice_schedule_ladder_20261225/PREDICTIONS.md
+      sha256: 6af6965a4eb07a85e4aa712bdd9df6b2e600927f147591bb95b22639bb12e89a
+    - path: research/prime_field_grumpy_advice_schedule_ladder_20261225/SEEDS.json
+      sha256: 1e4c908deba76a905f992735061d97bbdd4c6d7c015f938f91044546eeb54a6c
+    - path: research/prime_field_grumpy_advice_schedule_ladder_20261225/native/Cargo.toml
+      sha256: 017f466f6062caec4e53d7a126a46a22d8da4386125d1f8d00890fe3120ac59a
+    - path: research/prime_field_grumpy_advice_schedule_ladder_20261225/lean/GrumpyAdviceScheduleLadder.lean
+      sha256: 9d9ac3e3f3d7520cef1bff59fe2b4fb5aae1f08657c6bb2836720e3b2a59ad91
+paths:
+  root: research/prime_field_grumpy_advice_schedule_ladder_20261225
+  out: research/prime_field_grumpy_advice_schedule_ladder_20261225/results
+matrix:
+  axes:
+    panel1_prime: [1031, 4099, 16411, 65537, 262147, 1048583]
+    panel1_schedule: [bsgs_standard, grumpy_giants_1g, grumpy_giants_2g, grumpy_giants_3g_tiered]
+    panel1_arm: [plain, negation]
+    panel2_rung: [20, 22, 24]
+    panel2_arm:
+      - bl_standard_advice
+      - bl_reselected_065T
+      - bl_reselected_075T
+      - bl_random_null
+      - cyclefree_pollard_rho_w16
+  id_template: "b{{panel2_rung}}-{{panel2_arm}}"
+steps:
+  - id: rust-tests
+    title: "Run zero-dependency Rust unit tests and clippy verification"
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/prime_field_grumpy_advice_schedule_ladder_20261225/native/Cargo.toml]
+    timeout_s: 60
+    on_failure: stop
+  - id: lean-proofs
+    title: "Kernel-check core Lean 4 proofs of layer-cake exactness, store-all capacity floors, and S*T^2 advice bounds"
+    scope: once
+    runs_on: host
+    cwd: research/prime_field_grumpy_advice_schedule_ladder_20261225/lean
+    argv: [lake, build]
+    timeout_s: 60
+    on_failure: stop
+  - id: measure-grumpy-advice-ladder
+    title: "Execute Panel 1 exhaustive 2^10..2^20 Grumpy Giants ladder and Panel 2 20b..24b E(F_p) T_sel advice-table replication"
+    scope: once
+    runs_on: host
+    needs: [rust-tests, lean-proofs]
+    argv:
+      - cargo
+      - run
+      - --release
+      - --manifest-path
+      - research/prime_field_grumpy_advice_schedule_ladder_20261225/native/Cargo.toml
+      - --
+      - --out
+      - research/prime_field_grumpy_advice_schedule_ladder_20261225/results/measurements.json
+    timeout_s: 40
+    outputs:
+      - research/prime_field_grumpy_advice_schedule_ladder_20261225/results/measurements.json
+    gates:
+      after: [evidence-present]
+    evidence: true
+    on_failure: escalate
+gates:
+  - id: evidence-present
+    kind: checks
+    description: "Structured measurements JSON exists on disk after sweep"
+    checks:
+      - kind: file_exists
+        path: research/prime_field_grumpy_advice_schedule_ladder_20261225/results/measurements.json
+    on_fail: escalate
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      paid: false
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.012
+metrics:
+  - id: panel1-m1-max-discrepancy
+    kind: derived
+    unit: count
+    description: "Maximum integer discrepancy across all 16 exhaustive M1 checks between covered-set counter and per-target simulator (required 0)."
+    source:
+      file: research/prime_field_grumpy_advice_schedule_ladder_20261225/results/measurements.json
+      path: panel1_m1_max_discrepancy
+    primary: true
+  - id: panel1-best-plain-c-20b
+    kind: derived
+    unit: ratio
+    description: "Lowest certified plain-arm E[steps]/sqrt(l) constant at l = 1,048,583 (~2^20) across the 4 store-all schedules."
+    source:
+      file: research/prime_field_grumpy_advice_schedule_ladder_20261225/results/measurements.json
+      path: panel1_best_plain_c_20b
+    primary: true
+  - id: panel1-best-neg-c-20b
+    kind: derived
+    unit: ratio
+    description: "Lowest certified negation-arm E[steps]/sqrt(l) constant at l = 1,048,583 (~2^20) across the 4 store-all schedules."
+    source:
+      file: research/prime_field_grumpy_advice_schedule_ladder_20261225/results/measurements.json
+      path: panel1_best_neg_c_20b
+    primary: true
+  - id: panel1-min-ols-exponent
+    kind: derived
+    unit: ratio
+    description: "Minimum OLS log-log scaling exponent of E[steps] vs l across all 8 (schedule, arm) tracks on 2^10..2^20 (required >= 0.48)."
+    source:
+      file: research/prime_field_grumpy_advice_schedule_ladder_20261225/results/measurements.json
+      path: panel1_min_ols_exponent
+    primary: true
+  - id: panel2-exact-recovery-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of 7,680 E(F_p) solves verifying [x]P == Q across 20b, 22b, 24b and all 5 arms (required 1.0)."
+    source:
+      file: research/prime_field_grumpy_advice_schedule_ladder_20261225/results/measurements.json
+      path: panel2_exact_recovery_rate
+    primary: true
+  - id: panel2-min-tmd-product
+    kind: derived
+    unit: ratio
+    description: "Minimum Corrigan-Gibbs-Kogan TMD product S_eff * T_on_steps^2 / N across all advice arms and rungs (required >= 0.10)."
+    source:
+      file: research/prime_field_grumpy_advice_schedule_ladder_20261225/results/measurements.json
+      path: panel2_min_tmd_product
+    primary: true
+outcome:
+  decision_rules:
+    - id: FALSIFIER-SUBSQRT-OR-TMD-BREACH
+      about: [Q1, Q2]
+      when: "Panel 1 OLS exponent < 0.48 OR M1 discrepancy != 0 OR NULL-B fails to show ambiguity OR Panel 2 TMD product < 0.10 OR bl_random_null within 2x of bl_standard_advice OR any [x]P == Q failure"
+      verdict: "falsifier-triggered (sub-sqrt(l) store-all break or S*T^2 TMD breach or control failure)"
+    - id: CLOSED-CONSTANT-LADDER-AND-TMD-CONFIRMED
+      about: [Q1, Q2, Q3]
+      when: "Panel 1 M1=0, all EXP-GRUMPY-eb8675 controls pass, OLS ~ 0.500, Panel 2 achieves 7,680/7,680 verified solves with S*T^2/N >= 0.10 in < 40 s, FALSIFIER-SUBSQRT-OR-TMD-BREACH is NOT triggered, and Lean 4 proves >= 24 theorems with 0 sorry"
+      verdict: "closed_constant_factor_and_tmd_confirmed (certified 2^10..2^20 Grumpy Giants plain/negation constant ladder + independent E(F_p) T_sel replication; constant-level only, no exponent or TMD break)"
+  invalidation:
+    - "Any M1 integer discrepancy != 0 on exhaustive primes or NULL-B failing composite ambiguity."
+    - "Any of the 7,680 Panel 2 E(F_p) solves failing [x]P == Q or working pool cap exceeding 2*S_base."
+    - "Any non-zero sorry or non-standard axiom in lean/GrumpyAdviceScheduleLadder.lean."
+  censoring:
+    - "Full Panel 1 + Panel 2 runtime must remain strictly < 40 s."
+reporting:
+  results_file: research/prime_field_grumpy_advice_schedule_ladder_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_grumpy_advice_schedule_ladder_20261225/results/measurements.json
+    - research/prime_field_grumpy_advice_schedule_ladder_20261225/REPORT.md
+    - research/prime_field_grumpy_advice_schedule_ladder_20261225/REPORT.svg
+    - research/prime_field_grumpy_advice_schedule_ladder_20261225/REPORT.pdf
+    - research/prime_field_grumpy_advice_schedule_ladder_20261225/otto_lab/ledger.jsonl
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+  escalate_on: [gate_failed, step_failed, spec_drift, any_error]

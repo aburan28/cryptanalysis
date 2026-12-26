@@ -1,0 +1,5 @@
+name = "bin-c2pnb-gaudry-n4"
+defaultTargets = ["BinC2pnbGaudryN4"]
+
+[[lean_lib]]
+name = "BinC2pnbGaudryN4"

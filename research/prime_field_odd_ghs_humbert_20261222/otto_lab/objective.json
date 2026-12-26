@@ -1,0 +1,10 @@
+{
+  "type": "objective",
+  "question_id": "sha256:6191628736d097b8c575784f8d41ff6630f857d77510c43a71818bbed45491e6",
+  "statement": "OddGhsFloor.lean builds cleanly under Lean 4 v4.34.1 with zero sorry/admit/axiom and proves RH elliptic formula, Kummer floors (n=3: g>=5, n=5: g>=33), crossover 4*(g-1)<n*g, and Kani-Rosen trace identity.",
+  "verifier": {
+    "kind": "certificate",
+    "checker": "verify_lean.py",
+    "checker_sha256": "24ffc080e732c583ba62adc564fb40c4a30163f15261d8a61b76d1ce588efa66"
+  }
+}

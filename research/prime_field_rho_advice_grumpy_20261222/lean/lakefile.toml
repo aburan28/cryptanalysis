@@ -1,0 +1,5 @@
+name = "tmd_tradeoff"
+defaultTargets = ["TmdTradeoff"]
+
+[[lean_lib]]
+name = "TmdTradeoff"

@@ -1,0 +1,5 @@
+'TagTraceCost.batch_le_tag_iff' depends on axioms: [propext, Quot.sound]
+'TagTraceCost.batch_inv_monotone' does not depend on any axioms
+'TagTraceCost.concrete_W16_batch_lt_tag' depends on axioms: [propext, Quot.sound]
+'TagTraceCost.concrete_W16_inv10_batch_lt_tag' depends on axioms: [propext, Quot.sound]
+'TagTraceCost.concrete_W1_inv30_tag_lt_batch' depends on axioms: [propext, Quot.sound]

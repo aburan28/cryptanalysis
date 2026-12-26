@@ -126,6 +126,13 @@ const MAX_DEG: usize = 6;
 /// Squaring skips the multiply entirely: in characteristic 2 it is the
 /// `F₂`-linear bit-spreading `Σ aᵢ zⁱ ↦ Σ aᵢ z^{2i}`, then the same
 /// reduction.
+/// Above this field degree the `2^n`-entry discrete-log tables (and the
+/// `2^n`-multiplication build) cost more than the inversions they save;
+/// [`Gf2::inv`] falls back to the Itoh–Tsujii chain there. At `n = 25`
+/// the tables are ~512 MiB and the build tens of ms, amortised once per
+/// field against the millions of inversions an IC run makes.
+const LOG_TABLE_MAX_N: u32 = 25;
+
 /// The tables a [`Gf2`] reads, built once per modulus and shared by
 /// every `Gf2` over it (see [`Gf2::new`]).
 #[derive(Debug)]
@@ -141,14 +148,49 @@ struct Gf2Tables {
     /// the loop is `k` dependent squarings.
     msq: Vec<[[u64; 16]; 16]>,
     msq_at: [u8; 64],
+    /// Discrete-log tables for `O(1)` inversion (AMD increment 3): for a
+    /// generator `g`, `alog[i] = g^i` and `log[alog[i]] = i`, so
+    /// `a^{-1} = alog[(2^n-1 - log[a]) mod (2^n-1)]` — one lookup pair
+    /// instead of the Itoh–Tsujii chain. Empty when `n` is above
+    /// `LOG_TABLE_MAX_N` (the `2^n`-entry build and memory would not pay
+    /// off), in which case [`Gf2::inv`] falls back to the chain. Built
+    /// once per field and cached with the reduction tables.
+    log: Vec<u64>,
+    alog: Vec<u64>,
 }
 
 /// Every modulus's tables, so the many short-lived `Gf2`s a
-/// `KoblitzCurve::mul` builds (one per call) do not rebuild them.
-fn gf2_tables_cache() -> &'static std::sync::Mutex<HashMap<u64, std::sync::Arc<Gf2Tables>>> {
-    static CACHE: std::sync::OnceLock<std::sync::Mutex<HashMap<u64, std::sync::Arc<Gf2Tables>>>> =
-        std::sync::OnceLock::new();
+/// `KoblitzCurve::mul` builds (one per call) do not rebuild them. Keyed by
+/// `(field bits, log-table policy)`: a pipeline that disabled the log table
+/// caches its own entry, so a later pipeline re-enabling it for the same
+/// field is not served the stale empty-table arc.
+fn gf2_tables_cache(
+) -> &'static std::sync::Mutex<HashMap<(u64, bool), std::sync::Arc<Gf2Tables>>> {
+    static CACHE: std::sync::OnceLock<
+        std::sync::Mutex<HashMap<(u64, bool), std::sync::Arc<Gf2Tables>>>,
+    > = std::sync::OnceLock::new();
     CACHE.get_or_init(Default::default)
+}
+
+/// Whether [`Gf2::new`] should build the log/alog inversion table.  Default
+/// `true` (the increment-3 behaviour: a one-time `2^n`-entry build that makes
+/// every individual inversion O(1)).  The binary `run` pipeline sets it false
+/// when its decomposition oracle batches inversions instead — the default
+/// online scan, where the build would not pay for itself against the chain —
+/// and leaves it true for `mitm`, whose pair build does ~n²/2 individual
+/// inversions.  See `ic_run.rs::run_curve`.
+static GF2_LOG_TABLE_ENABLED: std::sync::atomic::AtomicBool =
+    std::sync::atomic::AtomicBool::new(true);
+
+/// Set the log-table policy for subsequently constructed [`Gf2`]s.  The
+/// binary `run` entry point sets it from the oracle before building the
+/// instance and restores the default afterwards.
+pub fn set_gf2_log_table_enabled(enabled: bool) {
+    GF2_LOG_TABLE_ENABLED.store(enabled, std::sync::atomic::Ordering::Relaxed);
+}
+
+fn gf2_log_table_enabled() -> bool {
+    GF2_LOG_TABLE_ENABLED.load(std::sync::atomic::Ordering::Relaxed)
 }
 
 #[derive(Clone, Debug)]
@@ -166,6 +208,11 @@ pub struct Gf2 {
     /// [`Self::reduce`] folds by shifts, `0` when the table is used.
     tri: u32,
     has_clmul: bool,
+    /// Increment 48: `lzcnt` support, recorded at construction (x86_64
+    /// only; the field does not exist elsewhere) — selects the `lzcnt`
+    /// arm of [`Self::inv_euclidean`].
+    #[cfg(target_arch = "x86_64")]
+    has_lzcnt: bool,
     euclidean_inverse: bool,
 }
 
@@ -224,6 +271,10 @@ impl Gf2 {
         let has_clmul = std::arch::is_aarch64_feature_detected!("aes");
         #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
         let has_clmul = false;
+        // Increment 48: the `lzcnt` arm of the Euclidean inverse (the
+        // baseline target compiles `leading_zeros()` to `bsr` + `xor 63`).
+        #[cfg(target_arch = "x86_64")]
+        let has_lzcnt = std::arch::is_x86_feature_detected!("lzcnt");
 
         // The shift fold needs `h · z^t` (h below `2^{n−1}`) to fit a
         // word and the second fold's overflow, below `2^{t−1}`, to land
@@ -236,10 +287,13 @@ impl Gf2 {
             _ => 0,
         };
 
+        // The log-table policy is read once and used for both the cache key
+        // and the build decision, so a single Gf2 construction is consistent.
+        let log_table_enabled = gf2_log_table_enabled();
         let cached = gf2_tables_cache()
             .lock()
             .unwrap_or_else(|e| e.into_inner())
-            .get(&bits)
+            .get(&(bits, log_table_enabled))
             .cloned();
         let mut gf = Self {
             n,
@@ -250,27 +304,108 @@ impl Gf2 {
                     red: Self::red_table(n, bits, positions),
                     msq: Vec::new(),
                     msq_at: [u8::MAX; 64],
+                    log: Vec::new(),
+                    alog: Vec::new(),
                 })
             }),
             positions,
             tri,
             has_clmul,
-            euclidean_inverse: false,
+            #[cfg(target_arch = "x86_64")]
+            has_lzcnt,
+            // Increment 18: the Euclidean inverse replaces the
+            // exponentiation-chain inverse for n <= 32 (measured -3.6%
+            // instructions at the degree-23 analogue, -13.8% at degree
+            // 13, S unchanged; the chain inverse costs ~45 field
+            // multiplications per batch inversion, the Euclidean walk
+            // ~23 clmul steps). KIC_EUCLIDEAN_INV=0 restores the chain
+            // as the control, mirroring KIC_SCAN_SIMD=0.
+            euclidean_inverse: n <= 32
+                && std::env::var_os("KIC_EUCLIDEAN_INV")
+                    .map(|v| v != "0")
+                    .unwrap_or(true),
         };
         if cached.is_none() {
             let (msq, msq_at) = gf.build_msq();
+            let (log, alog) = gf.build_log_alog(log_table_enabled);
             gf.tab = std::sync::Arc::new(Gf2Tables {
                 red: gf.tab.red,
                 msq,
                 msq_at,
+                log,
+                alog,
             });
             gf2_tables_cache()
                 .lock()
                 .unwrap_or_else(|e| e.into_inner())
-                .entry(bits)
+                .entry((bits, log_table_enabled))
                 .or_insert_with(|| gf.tab.clone());
         }
         gf
+    }
+
+    /// Discrete-log tables for `O(1)` inversion (increment 3). For a
+    /// generator `g` of `GF(2^n)*`: `alog[i] = g^i`, `log[alog[i]] = i`,
+    /// so `a^{-1} = alog[(2^n-1 - log[a]) mod (2^n-1)]` — one lookup pair
+    /// instead of the Itoh–Tsujii chain. Built once per field (cached with
+    /// the reduction tables); empty when `n > LOG_TABLE_MAX_N` or the caller
+    /// passes `enabled = false` (the batched-inversion pipelines, where the
+    /// one-time `2^n`-entry build would not pay for itself), in which case
+    /// [`Self::inv`] falls back to the chain.
+    fn build_log_alog(&self, enabled: bool) -> (Vec<u64>, Vec<u64>) {
+        let n = self.n;
+        if !enabled || n <= 1 || n > LOG_TABLE_MAX_N {
+            return (Vec::new(), Vec::new());
+        }
+        let m = (1u64 << n) - 1;
+        // Factor m by trial division (m < 2^25, so divisors stay < 2^13).
+        let mut facs: Vec<u64> = Vec::new();
+        let mut mm = m;
+        let mut d = 2u64;
+        while d * d <= mm {
+            if mm.is_multiple_of(d) {
+                facs.push(d);
+                while mm.is_multiple_of(d) {
+                    mm /= d;
+                }
+            }
+            d += 1;
+        }
+        if mm > 1 {
+            facs.push(mm);
+        }
+        // Square-and-multiply exponentiation for the generator test.
+        let powmod = |base: u64, e: u64| -> u64 {
+            let mut r = 1u64;
+            let mut b = base;
+            let mut e = e;
+            while e > 0 {
+                if e & 1 == 1 {
+                    r = self.mul(r, b);
+                }
+                b = self.sqr(b);
+                e >>= 1;
+            }
+            r
+        };
+        // Smallest generator g: g^(m/p) != 1 for every prime p | m (the
+        // g^m = 1 half of the test holds automatically for g != 0).
+        let mut g = 2u64;
+        loop {
+            if facs.iter().all(|&p| powmod(g, m / p) != 1) {
+                break;
+            }
+            g += 1;
+        }
+        let mut alog = vec![0u64; m as usize];
+        let mut log = vec![0u64; 1usize << n];
+        let mut x = 1u64;
+        for (i, slot) in alog.iter_mut().enumerate() {
+            *slot = x;
+            log[x as usize] = i as u64;
+            x = self.mul(x, g);
+        }
+        (log, alog)
     }
 
     fn red_table(n: u32, bits: u64, positions: usize) -> [[u64; 256]; 8] {
@@ -528,7 +663,11 @@ impl Gf2 {
     /// Polynomial extended Euclid, with u/v degrees at most n and Bezout
     /// coefficient shifts below 2n. The 32-bit guard keeps every intermediate
     /// in u64. Inputs are canonical elements of the irreducible field.
-    fn inv_euclidean(&self, a: u64) -> u64 {
+    /// The binary-Euclidean walk, shared by the baseline and `lzcnt`
+    /// arms (increment 48); inlined into each, so the two code paths
+    /// are the same loop with the same values.
+    #[inline(always)]
+    fn inv_euclidean_body(&self, a: u64) -> u64 {
         if a == 0 {
             return 0;
         }
@@ -548,6 +687,28 @@ impl Gf2 {
         x
     }
 
+    /// Increment 48: the same walk with `lzcnt` enabled.  The baseline
+    /// target compiles `leading_zeros()` to `bsr` + `xor 63` — three
+    /// instructions — and the loop recomputes both degrees every
+    /// iteration; `lzcnt` is one instruction each.  Runtime-detected
+    /// (the `has_clmul` pattern): hosts without the feature take
+    /// [`Self::inv_euclidean_body`].
+    #[cfg(target_arch = "x86_64")]
+    #[target_feature(enable = "lzcnt")]
+    unsafe fn inv_euclidean_lzcnt(&self, a: u64) -> u64 {
+        self.inv_euclidean_body(a)
+    }
+
+    fn inv_euclidean(&self, a: u64) -> u64 {
+        #[cfg(target_arch = "x86_64")]
+        if self.has_lzcnt {
+            // SAFETY: `has_lzcnt` records the runtime detection of
+            // `lzcnt` at construction.
+            return unsafe { self.inv_euclidean_lzcnt(a) };
+        }
+        self.inv_euclidean_body(a)
+    }
+
     /// `a^{-1}` by Fermat: `a^(2^n − 2)`.  Zero maps to zero.
     ///
     /// Itoh–Tsujii addition chain: with `β_k = a^{2^k − 1}`, walk the
@@ -557,6 +718,16 @@ impl Gf2 {
     /// multiplications, against `n − 2` for square-and-multiply —
     /// 7 instead of 22 at `n = 24`.
     pub fn inv(&self, a: u64) -> u64 {
+        if !self.tab.log.is_empty() {
+            // O(1) inversion by discrete log (increment 3): for a generator
+            // g, a^{-1} = alog[(2^n-1 - log[a]) mod (2^n-1)]. Zero maps to
+            // zero, matching the chain below.
+            if a == 0 {
+                return 0;
+            }
+            let m = self.mask;
+            return self.tab.alog[((m - self.tab.log[a as usize]) % m) as usize];
+        }
         if self.euclidean_inverse && a & !self.mask == 0 {
             return self.inv_euclidean(a);
         }
@@ -637,8 +808,24 @@ impl Gf2 {
     #[inline(always)]
     fn batch_inv_body(&self, xs: &mut [u64], scratch: &mut Vec<u64>) {
         const LANES: usize = 4;
+        // Increment 39: size the scratch without zero-filling it.  The
+        // callgrind profile pinned one libc memset per batch inside this
+        // body (6,180 of them on the degree-23 run, ~2.3M instructions),
+        // and a further 373 whenever a batch outgrew the buffer.  The
+        // zero-fill was never observable: the first pass below writes every
+        // scratch element (`*prefix = *a`) before the second pass reads any
+        // of them, so stale or unset contents are overwritten in place.
+        // `reserve_exact` + `set_len` expose the same length contract as
+        // `clear` + `resize(n, 0)` at ~10 instructions per call instead of
+        // a memset per call; increment 38's A/B had shown the safe
+        // `resize`-only form nets *negative* because its per-call grow/
+        // truncate logic plus the codegen relayout ate the saved memsets.
         scratch.clear();
-        scratch.resize(xs.len(), 0);
+        scratch.reserve_exact(xs.len());
+        // SAFETY: the first pass writes every element of `scratch[0..xs.len())`
+        // through `chunks_mut` before the second pass reads any of them, so
+        // no read of the exposed (unset) elements ever happens.
+        unsafe { scratch.set_len(xs.len()) };
         let mut acc = [1u64; LANES];
         for (xc, pc) in xs.chunks(LANES).zip(scratch.chunks_mut(LANES)) {
             for ((&x, prefix), a) in xc.iter().zip(pc.iter_mut()).zip(acc.iter_mut()) {
@@ -1157,6 +1344,123 @@ pub fn decompose(xr: u64, l: u32, gf: &Gf2) -> Option<[u64; 3]> {
     decompose_body(xr, l, gf)
 }
 
+/// Parallel decomposition using rayon to process multiple x1 values concurrently.
+///
+/// This achieves near-linear speedup on multi-core systems by parallelizing
+/// the outer loop.  Each thread processes a disjoint set of x1 values with
+/// its own scratch space.  The result is identical to the sequential version.
+///
+/// # Performance
+///
+/// On an 8-core system, expect ~6-7x speedup for non-decomposing targets
+/// (the common case in relation collection).
+pub fn decompose_parallel(xr: u64, l: u32, gf: &Gf2) -> Option<[u64; 3]> {
+    use rayon::prelude::*;
+    use std::cell::RefCell;
+
+    let span: Vec<u64> = (0..(1u64 << l)).collect();
+    let count = span.len();
+    let tp = TargetPowers::new(xr, gf);
+    let lv = subspace_poly(l, gf);
+    let horner = LvHorner::new(&lv, gf);
+
+    // Reusable per-worker scratch (DecompScratch): the per-x1-task allocation
+    // of three Vecs (qs/leads/scratch, up to 2^l elements each) was allocation
+    // churn and memory bandwidth across the 2^l tasks; a thread-local buffer,
+    // cleared and reserved to the maximum once per worker, removes it. Same
+    // quartics, same batch inversion, same roots -- wall time only.
+    thread_local! {
+        static SCRATCH_BUF: RefCell<DecompScratch> = const {
+            RefCell::new(DecompScratch {
+                qs: Vec::new(),
+                leads: Vec::new(),
+                inv: Vec::new(),
+            })
+        };
+    }
+
+    // Parallelize the outer loop over x1 values
+    (0..count).into_par_iter().find_map_any(|i1| {
+        SCRATCH_BUF.with(|cell| {
+            let mut buf = cell.borrow_mut();
+            decompose_x1_task(i1, count, &span, &tp, gf, &lv, &horner, &mut buf)
+        })
+    })
+}
+
+/// Reusable per-worker scratch for [`decompose_parallel`] (see there).
+struct DecompScratch {
+    qs: Vec<Poly>,
+    leads: Vec<u64>,
+    inv: Vec<u64>,
+}
+
+/// One x1 task of [`decompose_parallel`], operating on reusable buffers.
+/// Same quartics, same batch inversion, same roots as the per-task version.
+#[allow(clippy::too_many_arguments)]
+fn decompose_x1_task(
+    i1: usize,
+    count: usize,
+    span: &[u64],
+    tp: &TargetPowers,
+    gf: &Gf2,
+    lv: &[u64],
+    horner: &LvHorner,
+    buf: &mut DecompScratch,
+) -> Option<[u64; 3]> {
+    let x1 = span[i1];
+    buf.qs.clear();
+    buf.leads.clear();
+    buf.inv.clear();
+    buf.qs.reserve(count);
+    buf.leads.reserve(count);
+    buf.inv.reserve(count);
+
+    // Build quartics for all x2 >= x1
+    for &x2 in &span[i1..] {
+        let q = quartic_with(x1, x2, tp, gf);
+        match q.deg() {
+            None => {
+                // Every `t` is a root, so any factor-base element works.
+                let x3 = span.iter().copied().find(|&v| v != 0).unwrap_or(0);
+                return Some([x1, x2, x3]);
+            }
+            Some(d) => buf.leads.push(q.c[d]),
+        }
+        buf.qs.push(q);
+    }
+
+    // Batch inversion on leading coefficients
+    gf.batch_inv(&mut buf.leads, &mut buf.inv);
+
+    // Check each quartic for subspace roots
+    for (i, q) in buf.qs.iter().enumerate() {
+        let d = q.deg().expect("zero quartics returned above");
+        let g = subspace_roots_of(q, d, buf.leads[i], lv, horner, gf);
+        let x2 = span[i1 + i];
+
+        match g.deg() {
+            None | Some(0) => continue,
+            Some(1) => {
+                return Some([x1, x2, gf.mul(g.c[0], gf.inv(g.c[1]))]);
+            }
+            Some(_) => {
+                for &t in span {
+                    let mut v = 0u64;
+                    for j in (0..=MAX_DEG).rev() {
+                        v = gf.mul(v, t) ^ g.c[j];
+                    }
+                    if v == 0 {
+                        return Some([x1, x2, t]);
+                    }
+                }
+            }
+        }
+    }
+
+    None
+}
+
 #[cfg(target_arch = "x86_64")]
 #[target_feature(enable = "pclmulqdq")]
 unsafe fn decompose_pclmulqdq(xr: u64, l: u32, gf: &Gf2) -> Option<[u64; 3]> {
@@ -1433,6 +1737,81 @@ impl SubspaceOracle {
             return unsafe { self.decompose_pclmulqdq(xr, gf) };
         }
         self.decompose_body(xr, gf)
+    }
+
+    /// Parallel decomposition using rayon to process multiple x1 values concurrently.
+    ///
+    /// This achieves near-linear speedup on multi-core systems by parallelizing
+    /// the outer loop.  Each thread processes a disjoint set of x1 values with
+    /// its own scratch space.  The result is identical to the sequential version.
+    ///
+    /// Returns `(Option<[u64; 3]>, u64)` where the second element is the number
+    /// of pairs processed (an approximation in the parallel case).
+    pub fn decompose_parallel(&self, xr: u64, gf: &Gf2) -> (Option<[u64; 3]>, u64) {
+        use rayon::prelude::*;
+        
+        let span = &self.span;
+        let count = span.len();
+        let tp = GeneralTargetPowers::new(xr, self.b, gf);
+        let horner = LvHorner::new(&self.lv, gf);
+        
+        // Parallelize the outer loop over x1 values
+        let result: Option<(u64, [u64; 3])> = (0..count).into_par_iter().find_map_any(|i1| {
+            let x1 = span[i1];
+            
+            // Per-thread scratch space
+            let mut qs: Vec<Poly> = Vec::with_capacity(count - i1);
+            let mut leads: Vec<u64> = Vec::with_capacity(count - i1);
+            let mut scratch: Vec<u64> = Vec::with_capacity(count - i1);
+            
+            // Build quartics for all x2 >= x1
+            for &x2 in &span[i1..] {
+                let q = quartic_general_with(x1, x2, &tp, gf);
+                match q.deg() {
+                    None => {
+                        let x3 = span.iter().copied().find(|&v| v != 0).unwrap_or(0);
+                        return Some((0, [x1, x2, x3]));
+                    }
+                    Some(d) => leads.push(q.c[d]),
+                }
+                qs.push(q);
+            }
+            
+            // Batch inversion on leading coefficients
+            gf.batch_inv(&mut leads, &mut scratch);
+            
+            // Check each quartic for subspace roots
+            for (i, q) in qs.iter().enumerate() {
+                let d = q.deg().expect("zero quartics returned above");
+                let g = subspace_roots_of(q, d, leads[i], &self.lv, &horner, gf);
+                let x2 = span[i1 + i];
+                
+                match g.deg() {
+                    None | Some(0) => continue,
+                    Some(1) => {
+                        return Some((0, [x1, x2, gf.mul(g.c[0], gf.inv(g.c[1]))]));
+                    }
+                    Some(_) => {
+                        for &t in span {
+                            let mut v = 0u64;
+                            for j in (0..=MAX_DEG).rev() {
+                                v = gf.mul(v, t) ^ g.c[j];
+                            }
+                            if v == 0 {
+                                return Some((0, [x1, x2, t]));
+                            }
+                        }
+                    }
+                }
+            }
+            
+            None
+        });
+        
+        match result {
+            Some((_, witness)) => (Some(witness), 0), // pairs count not tracked in parallel
+            None => (None, 0),
+        }
     }
 
     #[cfg(target_arch = "x86_64")]

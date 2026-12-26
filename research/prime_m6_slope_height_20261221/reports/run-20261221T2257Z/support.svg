@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" role="img" aria-label="Exact restricted six-sum support counts for two height cutoffs on four toy curves">
+<rect width="900" height="430" fill="white"/><text x="35" y="37" font-family="sans-serif" font-size="21" font-weight="bold" fill="#172235">Height cutoffs rarely add usable pairs</text>
+<text x="35" y="61" font-family="sans-serif" font-size="13" fill="#4d5f75">Exact number of subgroup points in selected-pair + four-base-point support · 128 natural sources per arm · run 20261221T2257Z</text>
+<g stroke="#d5dee7"><path d="M190 100V380"/><path d="M360 100V380"/><path d="M530 100V380"/><path d="M700 100V380"/><path d="M870 100V380"/></g>
+<g font-family="sans-serif" font-size="12" fill="#596a7a" text-anchor="middle"><text x="190" y="397">0</text><text x="360" y="397">175</text><text x="530" y="397">350</text><text x="700" y="397">525</text><text x="870" y="397">700+</text></g>
+<g font-family="sans-serif" font-size="14" fill="#172235" text-anchor="end"><text x="177" y="121">r=2,621 · H=8</text><text x="177" y="155">H=14</text><text x="177" y="189">r=33,547 · H=14/33</text><text x="177" y="223">r=63,647 · H=16</text><text x="177" y="257">H=40</text><text x="177" y="291">r=999,377 · H=32</text><text x="177" y="325">H=100</text></g>
+<g fill="#3b83b6"><rect x="190" y="108" width="34" height="17"/><rect x="190" y="142" width="58" height="17"/><rect x="190" y="244" width="204" height="17"/><rect x="190" y="278" width="680" height="17"/><rect x="190" y="312" width="680" height="17"/></g>
+<g font-family="sans-serif" font-size="13" fill="#172235"><text x="229" y="122">35</text><text x="253" y="156">60</text><text x="197" y="190">0 / 0</text><text x="197" y="224">0</text><text x="399" y="258">210</text><text x="817" y="291" fill="white">715</text><text x="817" y="325" fill="white">715</text></g>
+<text x="35" y="417" font-family="sans-serif" font-size="12" fill="#596a7a">Exact fractions are support/r in raw.csv; zero arms are finite-panel censored outcomes, not a universal impossibility.</text>
+</svg>

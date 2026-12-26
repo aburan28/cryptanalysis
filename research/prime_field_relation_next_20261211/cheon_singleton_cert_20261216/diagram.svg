@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="880" viewBox="0 0 1200 880">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#365f88"/></marker>
+    <style>
+      .title { font: 700 24px sans-serif; fill: #172033; }
+      .box { fill: #eef4fb; stroke: #54799e; stroke-width: 2; rx: 14; }
+      .control { fill: #f7f1df; stroke: #a47b24; stroke-width: 2; rx: 14; }
+      .gate { fill: #f9e9e7; stroke: #a84a42; stroke-width: 2; rx: 14; }
+      .win { fill: #e9f4e8; stroke: #4d7a4a; stroke-width: 2; rx: 14; }
+      .label { font: 600 16px sans-serif; fill: #172033; text-anchor: middle; }
+      .small { font: 13.5px sans-serif; fill: #34445a; text-anchor: middle; }
+      .arrow { stroke: #365f88; stroke-width: 2.2; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <text x="600" y="40" class="title">Cheon singleton-cert study: does the {1013} dominance survive the full stack?</text>
+
+  <rect x="40" y="75" width="270" height="115" class="box"/>
+  <text x="175" y="106" class="label">Corpus (frozen before outcomes)</text>
+  <text x="175" y="132" class="small">tail-screen panel carried over:</text>
+  <text x="175" y="152" class="small">dev p=31, 43; held-out p=59..109,</text>
+  <text x="175" y="172" class="small">bound 8, cell domain unchanged</text>
+
+  <rect x="350" y="75" width="250" height="115" class="box"/>
+  <text x="475" y="106" class="label">Arms</text>
+  <text x="475" y="132" class="small">A: frozen pair {1009,1013} (control)</text>
+  <text x="475" y="152" class="small">F: {1009}+cert@1009 (cross-study)</text>
+  <text x="475" y="172" class="small">G: {1013}+cert@1009   H: {1013}+cert@1013</text>
+
+  <rect x="640" y="75" width="250" height="115" class="win"/>
+  <text x="765" y="106" class="label">Dependency screen (frozen)</text>
+  <text x="765" y="132" class="small">OR of passes: a cell is rejected</text>
+  <text x="765" y="152" class="small">only when every prime fails; a</text>
+  <text x="765" y="172" class="small">rational relation passes every set</text>
+  <path d="M310 132 L350 132" class="arrow"/><path d="M600 132 L640 132" class="arrow"/>
+
+  <rect x="930" y="75" width="230" height="115" class="gate"/>
+  <text x="1045" y="106" class="label">Certification screen (frozen)</text>
+  <text x="1045" y="132" class="small">Mazur mod-prime test at ell_c;</text>
+  <text x="1045" y="152" class="small">runs after the dependency screen,</text>
+  <text x="1045" y="172" class="small">so it never changes rejections</text>
+  <path d="M890 132 L930 132" class="arrow"/>
+
+  <rect x="250" y="245" width="700" height="105" class="box"/>
+  <text x="600" y="275" class="label">Structural facts (theorem-backed; violations are implementation bugs)</text>
+  <text x="600" y="301" class="small">subset monotonicity: for S ⊆ T, rejections(S) ⊇ rejections(T); losslessness for any set;</text>
+  <text x="600" y="321" class="small">instrument order: the cert screen runs after the dependency screen, so rejections(G) must equal the</text>
+  <text x="600" y="341" class="small">screen-set study's frozen arm-E counts and rejections(F) its arm-D counts — exactly, on every prime.</text>
+  <path d="M1045 190 L1045 217 L600 217 L600 245" class="arrow"/>
+
+  <rect x="100" y="395" width="300" height="110" class="control"/>
+  <text x="250" y="428" class="label">P1 continuity + cross-study</text>
+  <text x="250" y="454" class="small">arm A equals the frozen tail-screen and</text>
+  <text x="250" y="474" class="small">lifting references row-for-row; arm F</text>
+  <text x="250" y="494" class="small">reproduces the frozen screen-set arm F</text>
+  <rect x="450" y="395" width="300" height="110" class="control"/>
+  <text x="600" y="428" class="label">P2 monotonicity + equalities</text>
+  <text x="600" y="454" class="small">every stack arm rejects at least the</text>
+  <text x="600" y="474" class="small">pair's cells; exact cross-study</text>
+  <text x="600" y="494" class="small">rejection equalities vs frozen D/E</text>
+  <rect x="800" y="395" width="300" height="110" class="control"/>
+  <text x="950" y="428" class="label">P3 tail shape + dominance bet</text>
+  <text x="950" y="454" class="small">tail(G), tail(H) ≤ tail(A), strict where</text>
+  <text x="950" y="474" class="small">rejections increase; tail(G) == tail(F)</text>
+  <text x="950" y="494" class="small">at p=31/43/59/83/109, &lt; at 101/103/107</text>
+  <path d="M600 350 L600 370 L250 370 L250 395" class="arrow"/>
+  <path d="M600 350 L600 395" class="arrow"/>
+  <path d="M600 350 L600 370 L950 370 L950 395" class="arrow"/>
+
+  <rect x="250" y="555" width="700" height="105" class="gate"/>
+  <text x="600" y="585" class="label">P4 — the stack vs the frozen pair</text>
+  <text x="600" y="611" class="small">arm G's rational tail is strictly below arm A's on every active prime (a dependency-screen rejection</text>
+  <text x="600" y="631" class="small">by the pair or by {1013}, or a certification-screen firing on G) and equal on primes with neither;</text>
+  <text x="600" y="651" class="small">arm H (dedicated cert prime ell_c=1013) is recorded as a measurement, without a frozen bet</text>
+  <path d="M600 505 L600 555" class="arrow"/>
+
+  <rect x="150" y="705" width="900" height="70" class="box"/>
+  <text x="600" y="733" class="label">P5 targets: identical recovery sets across arms A and G; every returned candidate coordinate-checked</text>
+  <text x="600" y="757" class="small">coordinate-only contract: the solver receives p and the coordinates of G and Q, never the scalar</text>
+
+  <rect x="150" y="795" width="900" height="70" class="box"/>
+  <text x="600" y="823" class="label">Frozen gates: byte replay, validation script vs the frozen tail-screen, lifting and screen-set references, [pcc:unverified] throughout</text>
+  <text x="600" y="847" class="small">charged API ops only; the screen's small-field additions and the cert screen's mod additions stay in their own counter classes; no timing claim</text>
+</svg>

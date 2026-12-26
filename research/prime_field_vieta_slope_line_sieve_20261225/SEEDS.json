@@ -1,0 +1,60 @@
+{
+  "study_id": "PRIME-VIETA-SLOPE-LINE-SIEVE-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T02:05:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612256401,
+  "streams": {
+    "panel1a_curve_gen": 202612256411,
+    "panel1a_m2_targets": 202612256412,
+    "panel1b_safe_prime_gen": 202612256415,
+    "panel1b_dlog_targets": 202612256416,
+    "panel1b_rho_walks": 202612256417,
+    "panel2_curve_gen": 202612256421,
+    "panel2_m2_targets": 202612256422,
+    "panel2_small_mb_null": 202612256423,
+    "panel3_curve_gen": 202612256431,
+    "panel3_ecdlp_targets": 202612256432,
+    "panel3_ic_streams": 202612256433,
+    "panel3_rho_walks": 202612256434
+  },
+  "panel1a_curve_bits": [
+    10, 10, 10, 10, 11, 11, 11, 11, 12, 12, 12, 12,
+    13, 13, 13, 14, 14, 14, 15, 15, 15, 16, 16, 16
+  ],
+  "panel1a_params": {
+    "m2_targets_per_curve": 20,
+    "m2_l_sqrt_factor": 0.80,
+    "m3_max_bits": 12,
+    "m3_max_l": 24,
+    "m3_l_factor": 0.95
+  },
+  "panel1b_safe_prime_bits": [
+    24, 24, 26, 26, 28, 28, 30, 30, 32, 32
+  ],
+  "panel1b_params": {
+    "rho_walk_width": 16
+  },
+  "panel2_curve_bits": [
+    12, 12, 12, 13, 13, 13, 14, 14, 14, 14, 15, 15,
+    15, 15, 16, 16, 16, 16, 17, 17, 17, 18, 18, 18
+  ],
+  "panel2_params": {
+    "m2_targets_per_curve": 50,
+    "m2_l_sqrt_factor": 0.70,
+    "m3_max_l": 18,
+    "m3_l_cbrt_factor": 0.85,
+    "hist_bins": 32,
+    "small_mb_m_max": 12,
+    "small_mb_b_max": 120
+  },
+  "panel3_curve_bits": [
+    12, 12, 13, 13, 14, 14, 15, 15,
+    16, 16, 16, 17, 17, 17, 18, 18
+  ],
+  "panel3_params": {
+    "ic_l_sqrt_factor": 0.80,
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 2
+  }
+}

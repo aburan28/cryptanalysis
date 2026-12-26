@@ -1,0 +1,6 @@
+name = "polynomialMethodCartier"
+version = "0.1.0"
+defaultTargets = ["PolynomialMethodCartier"]
+
+[[lean_lib]]
+name = "PolynomialMethodCartier"

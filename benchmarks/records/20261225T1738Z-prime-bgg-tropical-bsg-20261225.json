@@ -1,0 +1,140 @@
+{
+  "branch": "research/prime-bgg-tropical-bsg-20261225",
+  "closed_utc": "2026-12-25T17:42:04+00:00",
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "run",
+        "--release",
+        "--manifest-path",
+        "research/prime_field_bgg_tropical_bsg_20261225/native/Cargo.toml",
+        "--",
+        "--seeds",
+        "research/prime_field_bgg_tropical_bsg_20261225/SEEDS.json",
+        "--out",
+        "research/prime_field_bgg_tropical_bsg_20261225/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T17:38:41+00:00",
+      "wall_s": 41.218
+    }
+  ],
+  "commit": "e7b3e1caed108cf3ca065ab734c5d8124d50a690",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T17:38:41+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_bgg_tropical_bsg_20261225"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1738Z-prime-bgg-tropical-bsg-20261225",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 6848,
+      "name": "panel1_d2_zero_rate",
+      "note": "6848/6848 exact F_p zero matrices for d_{k+1,j-1} o d_{k,j} across 32 curves; 0/32 regularity drops; 32/32 Betti matches; 32/32 planted split drops",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 32,
+      "name": "panel1_curve_reg_drop_count",
+      "note": "0/32 E(F_p) curves drop Castelnuovo-Mumford regularity below generic_null (j=0, j=1728, generic)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 27,
+      "name": "panel2_s3_mv_bezout_ratio",
+      "note": "Exact BKK MV/Bezout=0.500 (raw S_3) and 0.333 (raw S_4); 27/27 Cayley=Minkowski & msolve parity; 64.0x toric positive-control collapse",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.5
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 48,
+      "name": "panel3_max_coord_abs_z",
+      "note": "Max |Z|=1.704 < 2.5 across 5 coordinate-defined factor bases on 48 prime-order curves (12..20b); planted_group_ap separates 2322x (N^1/3) and 251x (N^1/2)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.703637
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 48,
+      "name": "panel3_rho_mean_s",
+      "note": "Matched W=16 cycle-free Brent Pollard rho across 48 prime-order curves (12..20b), 48/48 verified discrete-log recoveries",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.356643,
+        6.105357
+      ],
+      "unit": "S",
+      "value": 2.06775
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 107,
+      "name": "total_wall_s",
+      "note": "Clean-tree wall time for Panel 1 (32 curves) + Panel 2 (27 cells + msolve) + Panel 3 (48 curves + rho), < 45 s budget",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 41.201
+    }
+  ],
+  "problem": "prime-ecdlp",
+  "raw": [
+    {
+      "bytes": 40397,
+      "path": "research/prime_field_bgg_tropical_bsg_20261225/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/1e/1e9dadba26dc4223ab5b313b0d9db795ab211f7979ee586ccc65e3a15a0aaca6",
+      "sha256": "1e9dadba26dc4223ab5b313b0d9db795ab211f7979ee586ccc65e3a15a0aaca6",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_bgg_tropical_bsg_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_bgg_tropical_bsg_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-bgg-tropical-bsg-20261225",
+  "status": "measured",
+  "summary": "CLOSED_OBSTRUCTED (PRIME-BGG-TROPICAL-BSG-20261225): Panel 1 6848/6848 d^2=0, 0/32 reg drops, 32/32 Betti match & split drops; Panel 2 27/27 Cayley=Minkowski & msolve parity, S3 MV/Bezout=0.500, S4=0.333, 64x toric ctrl; Panel 3 48/48 Velu & rho (mean S=2.0677), max|Z|=1.704, AP sep 2322x/251x; Lean 4 52 theorems (0 sorry); Otto accept; 41.201s [pcc:unverified]",
+  "validation": null
+}

@@ -1,0 +1,4 @@
+{"r":4073,"n":11,"order":4073,"base_scans":20,"radius3_words":381,"radius3_support":374,"rows":1024,"score_hits":21,"control_hits":19,"score_evals":91016,"control_evals":91064}
+{"r":65831,"n":17,"order":65831,"base_scans":36,"radius3_words":4192,"radius3_support":4118,"rows":1024,"score_hits":3,"control_hits":4,"score_evals":202388,"control_evals":202300}
+{"r":131009,"n":19,"order":131009,"base_scans":36,"radius3_words":6969,"radius3_support":6771,"rows":1024,"score_hits":2,"control_hits":3,"score_evals":239363,"control_evals":239168}
+{"r":524497,"n":24,"order":524497,"base_scans":51,"radius3_words":18724,"radius3_support":18163,"rows":1024,"score_hits":0,"control_hits":0,"score_evals":331776,"control_evals":331776}

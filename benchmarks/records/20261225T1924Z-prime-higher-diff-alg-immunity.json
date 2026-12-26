@@ -1,0 +1,169 @@
+{
+  "branch": "research/prime-higher-diff-alg-immunity-20261225",
+  "closed_utc": "2026-12-25T19:28:29+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_higher_diff_alg_immunity_20261225/native/target/release/prime_higher_diff_ai",
+        "--seeds",
+        "research/prime_field_higher_diff_alg_immunity_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-higher-diff-alg-immunity/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T19:24:28+00:00",
+      "wall_s": 24.296
+    }
+  ],
+  "commit": "aca59148d3a1cf2b36297dc8c35bf0050d0ec7a8",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T19:24:28+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-higher-diff-alg-immunity"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1924Z-prime-higher-diff-alg-immunity",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "max_fp_vanish_rate",
+      "note": "Max F_p higher-order differential vanishing rate across 28,672 evals on 32 12..18b curves (d=1..12)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.000244
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "max_fp_chi2_over_df",
+      "note": "Max pooled 16-bin chi^2/df (df=15) across 28,672 F_p differentials (min 0.7229)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.1443
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "max_xor_pooled_bias",
+      "note": "Max pooled F_2 XOR differential bias across 65,536 evals (d=1..8, LSB & balanced MSB, |Z|=1.34 vs null 1.88)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.010498
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "rr_non_zero_sum_exact_pct",
+      "note": "287/287 non-zero-sum natural L(dO) cells exact AI=|B|+1; 96/96 Abel-Jacobi zero-sum controls exact AI=|B|",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "percent",
+      "value": 100.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "bm_fp_lc_ratio",
+      "note": "Exact sub-periodic F_p Berlekamp-Massey L/(T/2) across 60 rows (null 1.0000; 7/7 anomalous Smart lifts L=2)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "stamp_martin_k8_ratio",
+      "note": "Mean exact Stamp-Martin k=8 linear complexity L_8/T across 76 sub-periodic F_2 rows (null 0.9604; noisy-periodic collapses to 16)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.9625
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "pollard_rho_18b_s",
+      "note": "18b W=16 Pollard rho S_rho (128/128 verified, 0 restarts, overall 2.0345) vs full BM window S=sqrt(N)=439.64",
+      "reference": 439.64,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "S",
+      "value": 2.1353
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end Rust zero-dep probe wall time (Panels 1+2A+2B+3)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 24.296
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "boolean_ai_12b",
+      "note": "Exact domain-modulo Courtois-Meier Boolean AI on 12b E(F_p) LSB/MSB dlog (matches null 5.0; planted deg-2 ctrl=2 on 12/12)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 5.0
+    }
+  ],
+  "problem": "ecdlp:prime-higher-diff-alg-immunity",
+  "raw": [
+    {
+      "bytes": 67210,
+      "path": "benchmarks/20261225-prime-higher-diff-alg-immunity/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/93/93aadbac57e762b2f78ada8a9289fc182344597f9e003a3895e5d000acf9961e",
+      "sha256": "93aadbac57e762b2f78ada8a9289fc182344597f9e003a3895e5d000acf9961e",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_higher_diff_alg_immunity_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_higher_diff_alg_immunity_20261225/REPORT.svg",
+      "research/prime_field_higher_diff_alg_immunity_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-higher-diff-alg-immunity",
+  "status": "measured",
+  "summary": "Wave 52D prime-field E(F_p) higher-order differentials (32 curves, 28,672 F_p + 65,536 F_2, 100% deg-D poly/ANF controls), Courtois-Meier Boolean AI (12/12 match null vs deg-2 ctrl=2) & L(dO) annihilators (287/287 AI=|B|+1 vs 96/96 Abel-Jacobi AI=|B|), Berlekamp-Massey & Stamp-Martin k-error (F_p 1.0000, F_2 1.0009, 7/7 anomalous Smart lifts L=2, 128/128 verified W=16 Pollard rho) + 64 Lean 4 theorems",
+  "validation": null
+}

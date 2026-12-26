@@ -1,0 +1,51 @@
+{
+  "study_id": "PRIME-LADDER-POLYLOG-SEA-20261225",
+  "spec_id": "EXP-PLPS-001",
+  "frozen_date": "2026-12-25",
+  "panel1_ladder": {
+    "bit_widths": [3, 4, 5, 6, 7, 8],
+    "curve_bits": [12, 14, 16],
+    "curve_gen_seeds": [2026122501, 2026122502, 2026122503],
+    "instances_per_curve_per_b": 2,
+    "instance_seed_base": 48111100,
+    "known_prefix_bits": [7, 8],
+    "known_prefix_free_bits": 3,
+    "known_prefix_seed_base": 48111900,
+    "msolve_timeout_s": 15,
+    "rho_window_w": 16,
+    "rho_trials_per_b": 24,
+    "rho_seed_base": 48112000
+  },
+  "panel2_polylog": {
+    "curve_bits": [12, 14, 16, 18],
+    "curves_per_bit": 4,
+    "curve_seed_base": 48119000,
+    "reciprocity_pairs_per_curve": 64,
+    "cathelineau_checks_per_curve": 32,
+    "samples_per_curve": 1000,
+    "dilog_max_bits": 14,
+    "permutation_trials": 200,
+    "permutation_seed": 48119999,
+    "fp_star_bits": [12, 14, 16],
+    "fp_star_targets_per_prime": 20,
+    "fp_star_seed": 48119555
+  },
+  "panel3_sea": {
+    "curve_bits": [14, 16, 18, 20],
+    "curves_per_bit": 12,
+    "curve_seed_base": 48300000,
+    "ells": [3, 5, 7, 11],
+    "samples_per_curve": 512,
+    "permutation_trials": 200,
+    "permutation_seed": 48300999,
+    "cofactor_curves_per_ell": 3,
+    "cofactor_bits": 14,
+    "cofactor_samples_per_curve": 512,
+    "cofactor_seed_base": 48305000
+  },
+  "otto_ab": {
+    "seeds_per_arm": 32,
+    "baseline_seed_start": 1,
+    "aa_seed_start": 1001
+  }
+}

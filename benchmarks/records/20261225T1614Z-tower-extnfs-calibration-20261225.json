@@ -1,0 +1,111 @@
+{
+  "branch": "research/prime-tower-extnfs-calibration-20261225",
+  "closed_utc": "2026-12-25T16:17:26+00:00",
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "run",
+        "--release",
+        "--manifest-path",
+        "research/prime_field_tower_extnfs_calibration_20261225/native/Cargo.toml",
+        "--",
+        "--out",
+        "research/prime_field_tower_extnfs_calibration_20261225/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T16:14:38+00:00",
+      "wall_s": 18.392
+    }
+  ],
+  "commit": "1b5499d6fb94ac50f23f756431c3def65d5680b3",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T16:14:37+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_tower_extnfs_calibration_20261225"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1614Z-tower-extnfs-calibration-20261225",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 119,
+      "name": "panel1_f121_verified",
+      "note": "119/119 full F_121^* recovery via degree-1 IC + CRT (s=108=12*9, BSGS exact agreement)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 119.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 12,
+      "name": "panel1_coprime_towers_verified",
+      "note": "12/12 coprime towers (p in {5,7,11}, n in {6,12}) pass iso/Frobenius/norm; 6/6 prime-power nulls reject",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 12.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 6,
+      "name": "panel2_max_retrodiction_err_bits",
+      "note": "Max |Delta_bits| across 6 published DLP anchors (band <= 5.0b; BN254 BD2019 residual +0.99b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "log2_gae",
+      "value": 3.4398
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 64,
+      "name": "panel2_bls12_381_mesh_bits",
+      "note": "BLS12-381 median SexTNFS M1 Mesh (sqrt(M)*T) security bits (RAM=2^28.3 TiB vs M0=121.56b, rho=127.43b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "log2_gae",
+      "value": 152.8284
+    }
+  ],
+  "problem": "pairing:tower_extnfs_calibration_20261225",
+  "raw": [
+    {
+      "bytes": 36530,
+      "path": "research/prime_field_tower_extnfs_calibration_20261225/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/81/81a274737ccbd0da618ff3eda8f07091c58ea543fe54a13da5cd89f0ecc47ca8",
+      "sha256": "81a274737ccbd0da618ff3eda8f07091c58ea543fe54a13da5cd89f0ecc47ca8",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_tower_extnfs_calibration_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_tower_extnfs_calibration_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "tower-extnfs-calibration-20261225",
+  "status": "measured",
+  "summary": "H-PAIR-62e9cc verified ((0,0,2,0,2), 12/12 towers, 119/119 F_121 s=108=12*9), 60/60 toy TNFS cells (240/240 norm checks), 6/6 published anchors retrodicted <=3.44b (BN254 +0.99b), memory-charged recost (BLS12-381 M0=121.56b/M1=152.83b/M2=183.43b; BN254 M0=100.79b/M1=125.38b/M2=148.66b), 40 zero-sorry Lean 4 theorems, Otto audit accept",
+  "validation": null
+}

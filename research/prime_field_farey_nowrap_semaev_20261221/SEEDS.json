@@ -1,0 +1,26 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "FAREY-NOWRAP-INTEGER-SEMAEV-20261221",
+  "root_seed": 2026122101,
+  "primes": [100003, 262147, 1048583, 4194319],
+  "curve_panel": [
+    {"p": 100003, "a": 0, "b": 2, "order": 99667, "family": "y^2 = x^3 + b"},
+    {"p": 100003, "a": 3, "b": 13, "order": 100519, "family": "y^2 = x^3 + 3x + b"},
+    {"p": 262147, "a": 0, "b": 2, "order": 262657, "family": "y^2 = x^3 + b"},
+    {"p": 262147, "a": 3, "b": -15, "order": 261329, "family": "y^2 = x^3 + 3x + b"},
+    {"p": 1048583, "a": 3, "b": 6, "order": 1047667, "family": "y^2 = x^3 + 3x + b"},
+    {"p": 1048583, "a": -3, "b": -3, "order": 1046867, "family": "y^2 = x^3 - 3x + b (p = 2 mod 3)"},
+    {"p": 4194319, "a": -3, "b": -6, "order": 4193171, "family": "y^2 = x^3 - 3x + b (|A|,|B| <= 20)"},
+    {"p": 4194319, "a": 3, "b": 22, "order": 4194599, "family": "y^2 = x^3 + 3x + b (minimal |b| prime order)"}
+  ],
+  "scaled_grid": [
+    {"p": 100003, "h": 7, "m_low": 55, "m_mid": 110, "walk_samples": 40000},
+    {"p": 262147, "h": 8, "m_low": 75, "m_mid": 150, "walk_samples": 50000},
+    {"p": 1048583, "h": 11, "m_low": 120, "m_mid": 250, "walk_samples": 80000},
+    {"p": 4194319, "h": 15, "m_low": 190, "m_mid": 420, "walk_samples": 120000}
+  ],
+  "strict_nowrap_walk_cap": 100000,
+  "walk_seeds_primary": [1, 2],
+  "walk_seeds_aa": [101, 102],
+  "selection_note": "Deterministic minimal-|b| scan for prime-order small-coefficient Weierstrass curves y^2 = x^3 + A*x + B over p in {100003, 262147, 1048583, 4194319}. At p = 1048583 (p = 2 mod 3), every y^2 = x^3 + b is supersingular of even order p + 1 = 1048584; at p = 4194319, all six sextic twist classes of y^2 = x^3 + b have composite order, so both |A| = 3, |B| <= 20 (A = -3, B = -6) and minimal-|b| A = 3 (B = 22) are included."
+}

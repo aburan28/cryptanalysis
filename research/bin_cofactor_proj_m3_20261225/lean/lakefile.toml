@@ -1,0 +1,6 @@
+name = "binCofactorProjectionM3"
+version = "0.1.0"
+defaultTargets = ["BinCofactorProjectionM3"]
+
+[[lean_lib]]
+name = "BinCofactorProjectionM3"

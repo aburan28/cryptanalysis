@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "python3",
+    "/workspace/cryptanalysis-cdclt/research/multipair_cover_20261215/verify_capacity.py"
+  ],
+  "cwd": "/workspace/cryptanalysis-cdclt",
+  "timeout_seconds": 900,
+  "gate_sha256": "8069aadffa27c88c2ad5e15cb6bb7212048acec11dd43fadf038d72ae2d4de67",
+  "LEAN_PATH": null,
+  "github_sha": null,
+  "returncode": 0,
+  "timed_out": false,
+  "files": {
+    "stdout.bin": "8e0cbf3f77805a6ac7b5b165c3046af3b797be56586113069d552a07ca8d0e74",
+    "stderr.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,0 +1,5 @@
+[
+  {"q": 7, "mod_poly_c0": 1, "mod_poly_c1": 3, "j_in_fq": false, "lam_in_fq": false, "c0_in_fq": true, "frob_lam_differs": true, "frob_c0_differs": false, "minimal_field_degree": 3, "obstructed": true},
+  {"q": 13, "mod_poly_c0": 1, "mod_poly_c1": 1, "j_in_fq": false, "lam_in_fq": false, "c0_in_fq": true, "frob_lam_differs": true, "frob_c0_differs": false, "minimal_field_degree": 3, "obstructed": true},
+  {"q": 19, "mod_poly_c0": 1, "mod_poly_c1": 4, "j_in_fq": false, "lam_in_fq": false, "c0_in_fq": true, "frob_lam_differs": true, "frob_c0_differs": false, "minimal_field_degree": 3, "obstructed": true}
+]

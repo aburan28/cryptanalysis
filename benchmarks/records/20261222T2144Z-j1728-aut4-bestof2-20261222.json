@@ -1,0 +1,156 @@
+{
+  "branch": "research/prime-j1728-aut4-bestof2-20261222",
+  "closed_utc": "2026-12-22T21:44:52+00:00",
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "run",
+        "--manifest-path",
+        "research/prime_field_j1728_aut4_bestof2_20261222/native/Cargo.toml",
+        "--release",
+        "--",
+        "--out",
+        "research/prime_field_j1728_aut4_bestof2_20261222/results/measurements.json"
+      ],
+      "exit": 0
+    }
+  ],
+  "commit": "a1bf2f127cea48d8fa881f4916888c3a532af43c",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T21:44:39+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_j1728_aut4_bestof2_20261222"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T2144Z-j1728-aut4-bestof2-20261222",
+  "metrics": [
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 800,
+      "name": "aut4_vs_plain_steps_ratio",
+      "note": "pooled 22-24b [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.5318,
+        0.5832
+      ],
+      "unit": "ratio",
+      "value": 0.5566
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 800,
+      "name": "bestof2_vs_aut4_steps_ratio",
+      "note": "pooled 22-24b [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.838,
+        0.9196
+      ],
+      "unit": "ratio",
+      "value": 0.8777
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 800,
+      "name": "bestof2_vs_aut4_wall_ratio",
+      "note": "pooled 22-24b [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        1.0099,
+        1.0302
+      ],
+      "unit": "ratio",
+      "value": 1.02
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 800,
+      "name": "bestof3_vs_aut4_steps_ratio",
+      "note": "pooled 22-24b [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.7369,
+        0.8078
+      ],
+      "unit": "ratio",
+      "value": 0.7709
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 800,
+      "name": "bestof3_vs_aut4_wall_ratio",
+      "note": "pooled 22-24b [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        1.045,
+        1.0682
+      ],
+      "unit": "ratio",
+      "value": 1.0566
+    }
+  ],
+  "problem": "ecdlp-prime-j1728-aut4-bestof2-toy",
+  "raw": [
+    {
+      "bytes": 10439,
+      "path": "research/prime_field_j1728_aut4_bestof2_20261222/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/f8/f857bd25e3b38a17df62984b144bda794545c7d1d79c8467c79f279dbfce7850",
+      "sha256": "f857bd25e3b38a17df62984b144bda794545c7d1d79c8467c79f279dbfce7850",
+      "uploaded": false
+    },
+    {
+      "bytes": 6061,
+      "path": "research/prime_field_j1728_aut4_bestof2_20261222/PROTOCOL.md",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/16/16b6f626d19bf098551c32ca15668221ae78edcb56897456fcb29775b39686e1",
+      "sha256": "16b6f626d19bf098551c32ca15668221ae78edcb56897456fcb29775b39686e1",
+      "uploaded": false
+    },
+    {
+      "bytes": 1158,
+      "path": "research/prime_field_j1728_aut4_bestof2_20261222/SEEDS.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/50/50798871cdf6f8c2ecf6e64c2c7d70f4b254c56789b43445d0fb93838bf589f5",
+      "sha256": "50798871cdf6f8c2ecf6e64c2c7d70f4b254c56789b43445d0fb93838bf589f5",
+      "uploaded": false
+    },
+    {
+      "bytes": 5739,
+      "path": "research/prime_field_j1728_aut4_bestof2_20261222/lean/J1728Aut4.lean",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/59/59282ed2ad0d35381118236564ae23a1b581b0dee87e2a0f16ceb06e4d1a975a",
+      "sha256": "59282ed2ad0d35381118236564ae23a1b581b0dee87e2a0f16ceb06e4d1a975a",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_j1728_aut4_bestof2_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_j1728_aut4_bestof2_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "j1728-aut4-bestof2-20261222",
+  "status": "measured",
+  "summary": "J1728-AUT4-BESTOF2-20261222: 4800/4800 exact [x_hat]G==Q, falsifier FAIL (steps pass 0.8777x/0.7709x; wall misses 1.0200x/1.0566x on u64 toy curves) [pcc:unverified]",
+  "validation": null
+}

@@ -1,0 +1,347 @@
+{
+  "branch": "codex/prime-m6-split-line-pencil-20261222",
+  "closed_utc": "2026-12-22T20:06:39+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_split_line_pencil_20261222/probe.py",
+        "--phase",
+        "dev"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T19:50:35+00:00",
+      "wall_s": 1.082
+    }
+  ],
+  "commit": "497c0cb81af749ae2dadf20a065d8ae8e0e334b6",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T19:50:24+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_m6_split_line_pencil_20261222"
+  ],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T1950Z-prime-m6-split-line-pencil-dev",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "six_support_structured_p10007",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 406.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "full_hits_structured_p10007",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 47.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "one_row_fp_ops_structured_p10007",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 80336.32830299415
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "p_rel_structured_p10007",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.041214089940107605
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "six_support_random_p10007",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 441.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "full_hits_random_p10007",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 41.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "one_row_fp_ops_random_p10007",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 29363.567258804564
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "p_rel_random_p10007",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.044767028728047914
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "six_support_structured_p40009",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 404.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "full_hits_structured_p40009",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 15.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "one_row_fp_ops_structured_p40009",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 324764.7199199412
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "p_rel_structured_p40009",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.010125059522317736
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "six_support_random_p40009",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 461.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "full_hits_random_p40009",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 13.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "one_row_fp_ops_random_p40009",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 116246.89524089954
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "p_rel_random_p40009",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.011553595147991279
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "six_support_structured_p160001",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 2674.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "full_hits_structured_p160001",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 18.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "one_row_fp_ops_structured_p160001",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1085589.7078445652
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "p_rel_structured_p160001",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.016714902767272794
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "six_support_random_p160001",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 3000.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "full_hits_random_p160001",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 14.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "one_row_fp_ops_random_p160001",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 274310.4198173828
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "p_rel_random_p160001",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.018752695700006875
+    }
+  ],
+  "problem": "prime-m6-split-line-pencil",
+  "raw": [
+    {
+      "bytes": 2649054,
+      "path": "research/prime_m6_split_line_pencil_20261222/candidate-dev.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/ac/ace01c286bd85e45e0b8b46d588b1c107ccebdf6cec51618e9a0e3ca95607782",
+      "sha256": "ace01c286bd85e45e0b8b46d588b1c107ccebdf6cec51618e9a0e3ca95607782",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_split_line_pencil_20261222/cost-comparison.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_split_line_pencil_20261222/cost-comparison.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-split-line-pencil-dev",
+  "status": "measured",
+  "summary": "Three frozen development curves, paired full-point six-sum support and 3072 natural-source probes.",
+  "validation": "research/prime_m6_split_line_pencil_20261222/candidate-dev.json"
+}

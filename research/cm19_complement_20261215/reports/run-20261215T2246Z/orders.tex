@@ -1,0 +1,23 @@
+\input{orders-common}
+\begin{document}
+\heading{ORDER CLASSES / DI--DL}{Why the ranking reverses}
+Each generator of a given subgroup follows the same affine branches. The \evidence{di/tests.stdout}{twelve order classes} reconstruct both panels exactly. The seventeen-shift graph costs more than the earlier fifteen-shift graph only on nonzero rational inputs.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Multiplications per point & 15 shifts & 17 shifts & Direct\\
+\midrule
+Identity & 0 & 0 & 0\\
+Order eleven & 730 & 821 & 467\\
+Other admissions & 786--845 & 761--820 & 524--583\\
+Rejections & 406 & 406 & 583\\
+\bottomrule\end{tabular}
+\end{center}
+On every nonrational admission the seventeen-shift graph saves 25 versus the fifteen-shift graph. The original panel includes ten nonzero rational points. Their extra cost of 910 exceeds the 275 saved on eleven translated admissions.
+\subhead{Return rational inputs directly}
+A \evidence{dk/tests.stdout}{fixed coordinate scan} reduces the original seventeen-shift total to 117,501. On the translated panel it adds 363 infinity tests and 7,260 coefficient comparisons without saving multiplications. Among nonrational inputs the direct method wins above an admission fraction of $59/138$.
+\subhead{Splitting the full group}
+For the separate task of keeping both components, the \evidence{dj/tests.stdout}{two-conjugate search} gives minimum signed weights 1,310 and 5,555. This requires at least eleven and thirteen additions respectively when shifts of sums are unavailable.
+\par
+Using the primary witness $922\pi^3+388\pi^6$, the \evidence{dl/tests.stdout}{joint binary evaluator} lowers the translated scalar total from 855,582 to 459,006. Allowing shifts of sums lowers the measured total further to 306,210. Each count includes both outputs and recomposition. Minimum weight need not give the cheapest evaluation.
+\finishreport
+\end{document}

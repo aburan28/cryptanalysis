@@ -1,0 +1,10 @@
+
+running 1 test
+test eleven::cm19_distinct_minimizers ... separated None Some((K([0, 0]), K([0, 1])))
+separated Some(([6, 0, 6, 3, 0, 1, 1, 2, 6, 3, 6], [1, 0, 5, 6, 6, 1, 6, 5, 6, 3, 6])) Some(([0, 4, 4, 0, 3, 5, 1, 5, 2, 3, 6], [2, 6, 3, 0, 4, 0, 6, 5, 3, 2, 0]))
+separated 0 1
+{"quadratic":[121,11,11,11],"translated_primary":[1331,11,11,11],"two_torsion":[4,4,4,1]}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 47 filtered out; finished in 0.27s
+

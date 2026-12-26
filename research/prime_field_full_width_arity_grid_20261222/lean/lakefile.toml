@@ -1,0 +1,5 @@
+name = "full_width_arity_grid"
+defaultTargets = ["FullWidthArityGrid"]
+
+[[lean_lib]]
+name = "FullWidthArityGrid"

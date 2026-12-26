@@ -2,7 +2,6 @@ name: CT171 original-prime native pricing cohort source guard
 on:
   pull_request:
     paths:
-      - '.github/workflows/ct171-cohort-coverage-source.yml'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/ct171_selected_coverage.py'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/CT171_COHORT_COVERAGE_REPORT.md'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/src/main.rs'
@@ -10,9 +9,16 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+# A newer push to the same pull request cancels this workflow's run for the
+# older commit. Every other event (push, schedule, dispatch) gets a group of
+# its own and is never cancelled, so a run that records results is never lost.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   finite-cohort-source-only:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4

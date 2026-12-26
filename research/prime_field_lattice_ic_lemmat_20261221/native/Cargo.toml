@@ -1,0 +1,8 @@
+[package]
+name = "lattice_ic_lemmat"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "lattice_ic_lemmat"
+path = "src/main.rs"

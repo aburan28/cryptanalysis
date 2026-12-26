@@ -1,0 +1,218 @@
+schema: crypto.experiment/v1
+id: EXP-SAME-FIELD-FP-PRYM-GLUING-001
+experiment_tag: SAME-FIELD-FP-PRYM-GLUING-20261222
+version: 1
+title: "Same-field F_p higher-genus HLP (2,2)-gluing (g=2) and Ciani plane-quartic Diem secant sieve (g=3) vs m=5 IC and Pollard rho"
+status: draft
+owner: antigravity
+created: "2026-12-22"
+tags:
+  - prime-field-ecdlp
+  - same-field-prym
+  - hlp-gluing
+  - ciani-quartic
+  - diem-line-sieve
+links:
+  protocol: research/prime_field_same_field_fp_prym_20261222/PROTOCOL.md
+  results: research/prime_field_same_field_fp_prym_20261222/REPORT.md
+  prs:
+    - isogeny-labs/cryptanalysis#3276
+    - isogeny-labs/cryptanalysis#3347
+    - isogeny-labs/cryptanalysis#3359
+    - isogeny-labs/cryptanalysis#3380
+question:
+  summary: >-
+    Strictly over the prime field F_p itself (n=1, NOT extension fields F_{q^n}), can embedding an
+    ordinary prime-subgroup elliptic curve E/F_p into a same-field genus-2 Howe-Leprevost-Poonen
+    (2,2)-glued Jacobian Jac(C_2/F_p) ~ E x E'_{hlp} (with ultra-smooth #E'_{hlp} and iota_1^*
+    pushforward) or a same-field genus-3 split Ciani plane quartic Jac(Q_3/F_p) ~ E x E' x E''
+    with Diem P^2(F_p) secant-line harvesting and pi_* pushforward ever achieve local scaling
+    exponent < 0.50 or beat cyclefree_pollard_rho (W=16) in cold ops30 and wall-clock ns/solve?
+  questions:
+    - id: Q1
+      text: "Does same-field g=2 HLP (2,2)-gluing or g=3 pi_*-projected Ciani Diem secant sieving achieve local_slope_17_19 < 0.50 and beat cyclefree_pollard_rho at p=524287 (19 bits)?"
+    - id: Q2
+      text: "Does asymmetric non-involutive secant-line harvesting restore 100% full factor-base rank |B_E| under pi_* : Div^0(Q_3) -> E(F_p) while involutive pencils collapse to rank 0 (cf. #3276)?"
+    - id: Q3
+      text: "Do empirical smoothness probabilities and local scaling slopes confirm the same-field quadratic divisor-smoothness obstruction (p_smooth = Theta(k^2/p^2), slope >= 4/3 > 4/5 > 1/2)?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "Falsifier NOT triggered: neither hlp_g2_prym nor ciani_g3_diem reaches slope < 0.50 or beats cyclefree_pollard_rho at p=524287."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "Involutive V_4-stabilized secant lines collapse to rank 0 under pi_*, whereas asymmetric secant lines y = m x + c_0 (m != 0, c_0 != 0) reach full rank |B_E| with 0 E' x E'' columns."
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: "Under Pure-IC k = round(0.40 * sqrt(r)), hlp_g2_prym and ciani_g3_diem exhibit ops30 scaling slopes ~ 1.35-1.60 vs m=5 IC ~ 0.70-0.90 and rho walk ~ 0.50."
+      confidence: 0.97
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-same-field-fp-prym-20261222
+  commit: e6d030ac4070712227c386b7596b1c11bb2b05de
+  frozen:
+    - path: research/prime_field_same_field_fp_prym_20261222/PROTOCOL.md
+      sha256: f5bf7a32f12b87f708dcbb33e542bf6ca27b4262cd6f8eee983f7ac2eb5d1c5c
+    - path: research/prime_field_same_field_fp_prym_20261222/PREDICTIONS.md
+      sha256: 7ab37ba267a179f5ab654a9488827aafc747d9b7b67c4d62ec95606f4350fa30
+    - path: research/prime_field_same_field_fp_prym_20261222/SEEDS.json
+      sha256: 9e2748ed0cdf240b6b61519b650110b6d98167c18b15baaf911b415a5b9b1545
+paths:
+  root: research/prime_field_same_field_fp_prym_20261222
+  out: research/prime_field_same_field_fp_prym_20261222/results
+matrix:
+  axes:
+    curve: [c13, c15, c17, c19]
+    arm: [hlp_g2_prym, ciani_g3_diem, ec_m5_ic, cyclefree_pollard_rho]
+    stream: [A, Ap]
+  id_template: "{{curve}}-{{arm}}-{{stream}}"
+steps:
+  - id: test_and_clippy
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/prime_field_same_field_fp_prym_20261222/native/Cargo.toml]
+    timeout_s: 120
+  - id: lean_proof
+    scope: once
+    runs_on: host
+    argv: [lake, --dir, research/prime_field_same_field_fp_prym_20261222/lean, build]
+    timeout_s: 120
+  - id: measure_all
+    scope: once
+    runs_on: host
+    needs: [test_and_clippy, lean_proof]
+    argv:
+      - research/prime_field_same_field_fp_prym_20261222/native/target/release/same_field_fp_prym
+      - --out
+      - research/prime_field_same_field_fp_prym_20261222/results/measurements.json
+    timeout_s: 90
+    outputs:
+      - research/prime_field_same_field_fp_prym_20261222/results/measurements.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      provides:
+        vcpus: 64
+        memory_gb: 256
+      timing_valid: true
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.05
+metrics:
+  - id: exact-recovery-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of blind solves returning x with [x]G == Q (required 1.000 across all 192 solves)."
+    primary: true
+  - id: mean-ops30
+    kind: counted
+    unit: ops30
+    description: "Mean charged field operations (fp_mul + fr_mul + fp_sqr + 30*(fp_inv + fr_inv)) per cold blind solve."
+    primary: true
+  - id: mean-wall-ns
+    kind: timing
+    unit: ns
+    description: "Mean cold wall-clock nanoseconds per blind solve."
+    primary: true
+  - id: empirical-smooth-prob
+    kind: derived
+    unit: probability
+    description: "Accepted smooth divisor / secant-line relations divided by total candidate trials."
+    primary: false
+  - id: asym-surviving-rank
+    kind: counted
+    unit: columns
+    description: "Mod-r linear rank of pi_*-projected asymmetric Ciani secant relations on B_E (vs sym-surviving-rank on involutive pencils)."
+    primary: false
+  - id: local-slope-17-19
+    kind: derived
+    unit: exponent
+    description: "Local log-log scaling exponent d log(pooled_mean_ops30) / d log(p) from p=131071 (17b) to p=524287 (19b)."
+    primary: true
+outcome:
+  decision_rules:
+    - id: FALSIFIER-SUB-SQRT-SAME-FIELD
+      about: [Q1, Q3]
+      when: "hlp_g2_prym or ciani_g3_diem achieves local_slope_17_19 < 0.50 AND beats cyclefree_pollard_rho in pooled cold ops30 AND wall ns/solve at c19 (p=524287) with exact_recovery_rate == 1.0"
+      verdict: "falsified (same-field F_p higher-genus / Prym achieves sub-sqrt(p) advantage)"
+    - id: OBSTRUCTION-CONFIRMED
+      about: [Q1, Q2, Q3]
+      when: "exact_recovery_rate == 1.0 across all 192 blind solves, asym_surviving_rank == fb_k while sym_surviving_rank == 0, and neither hlp_g2_prym nor ciani_g3_diem triggers FALSIFIER-SUB-SQRT-SAME-FIELD"
+      verdict: "obstruction-confirmed (pi_* eliminates E' x E'' columns and asymmetric pencils restore 100% rank, but same-field quadratic smoothness Theta(k^2/p^2) forces super-linear scaling >> O(sqrt(p)))"
+  invalidation:
+    - "Any blind solve failing [x]G == Q verification."
+    - "Any non-zero sorry or non-standard axiom in lean/SameFieldPrymGluing.lean."
+  censoring:
+    - "Wall-clock timeout > 90 s on Stream A + Stream A' run."
+reporting:
+  results_file: research/prime_field_same_field_fp_prym_20261222/REPORT.md
+  required_artifacts:
+    - research/prime_field_same_field_fp_prym_20261222/results/measurements.json
+    - research/prime_field_same_field_fp_prym_20261222/REPORT.md
+    - research/prime_field_same_field_fp_prym_20261222/REPORT.svg
+    - research/prime_field_same_field_fp_prym_20261222/REPORT.pdf
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+results:
+  status: measured
+  verdict: obstruction-confirmed
+  falsifier_triggered: false
+  total_solves: 192
+  total_verified: 192
+  exact_recovery_rate: 1.0
+  total_wall_s: 26.0275
+  measurements_file: research/prime_field_same_field_fp_prym_20261222/results/measurements.json
+  measurements_sha256: f30d1dc1641d014aea6424f09a67454d707d83a2f2d91fd368daed529eb5da67
+  lean_file: research/prime_field_same_field_fp_prym_20261222/lean/SameFieldPrymGluing.lean
+  lean_sha256: 6fa142fbe21f38f303834097c6301213bd4420405a8d1b7f2726bd88b60e70be
+  lean_theorems: 19
+  lean_sorry_count: 0
+  benchrec_id: 20261222T2311Z-same-field-fp-prym-20261222
+  headline_c19_p524287:
+    hlp_g2_prym:
+      mean_ops30: 88466718.42
+      ops30_ratio_vs_rho: 1016.4684
+      mean_wall_ns: 186393287.00
+      wall_ratio_vs_rho: 1153.0659
+      empirical_smooth_prob: 1.42836442e-6
+      local_slope_17_19: 0.768876
+      ols_slope_13_19: 0.957341
+    ciani_g3_diem:
+      mean_ops30: 192364402.33
+      ops30_ratio_vs_rho: 2210.2361
+      mean_wall_ns: 508550261.00
+      wall_ratio_vs_rho: 3145.9928
+      empirical_smooth_prob: 2.44253865e-6
+      local_slope_17_19: 0.984242
+      ols_slope_13_19: 1.061419
+    ec_m5_ic:
+      mean_ops30: 134839.92
+      ops30_ratio_vs_rho: 1.5493
+      mean_wall_ns: 512107.92
+      wall_ratio_vs_rho: 3.1680
+      local_slope_17_19: 0.481253
+      ols_slope_13_19: 0.447402
+    cyclefree_pollard_rho:
+      mean_ops30: 87033.42
+      mean_wall_ns: 161650.17
+      local_slope_17_19: 0.118370
+      ols_slope_13_19: 0.127314
+  symmetry_collapse_summary:
+    sym_split_lines_total: 954
+    sym_surviving_rank_all_primes: [0, 0, 0, 0]
+    asym_surviving_rank_all_primes: [26, 51, 102, 205]
+    fb_k_all_primes: [26, 51, 102, 205]
+  note: "All empirical figures carry [pcc:unverified]; zero PCC-* IDs minted."

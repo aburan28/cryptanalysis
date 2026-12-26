@@ -1,0 +1,5 @@
+name = "AkshimaBtnCrossover"
+defaultTargets = ["AkshimaBtnCrossover"]
+
+[[lean_lib]]
+name = "AkshimaBtnCrossover"

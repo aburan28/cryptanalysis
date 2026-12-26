@@ -1,0 +1,106 @@
+{
+  "branch": "codex/prime-m6-group-algebra-20261221",
+  "closed_utc": "2026-12-21T22:12:01+00:00",
+  "commands": [
+    {
+      "argv": [
+        "sh",
+        "-c",
+        "python3 experiments/prime-m6-group-algebra-20261221/cold_control.py benchmarks/20261221-prime-m6-group-algebra/raw.json > benchmarks/20261221-prime-m6-group-algebra/cold-control.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T22:09:59+00:00",
+      "wall_s": 16.38
+    }
+  ],
+  "commit": "15095a93ba5ae22409c10f0f73a7fcda7f3161fe",
+  "commit_dirty": true,
+  "created_utc": "2026-12-21T22:09:55+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261221-prime-m6-group-algebra"
+  ],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261221T2209Z-prime-m6-group-algebra-cold",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "r999377_holdout0_index_fp_ops",
+      "note": "Counted M/S/A including inversion expansion once, cold setup and verification; adaptive matched rho, descriptive only",
+      "reference": 926090.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "count",
+      "value": 36977764.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "r999377_holdout1_index_fp_ops",
+      "note": "Same-target cold index vs adaptive negation rho; toy-only descriptive control",
+      "reference": 578055.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "count",
+      "value": 36977571.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 2,
+      "name": "r999377_cold_index_entries",
+      "note": "Rebuilt separately for each held-out target; no multi-target amortization",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 999377.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 8,
+      "name": "matched_cold_logs",
+      "note": "Both coordinate-only arms recovered and independently verified all eight; rho tuning disclosed",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 8.0
+    }
+  ],
+  "problem": "ic:prime-m6-group-algebra-cold",
+  "raw": [
+    {
+      "bytes": 58471,
+      "path": "benchmarks/20261221-prime-m6-group-algebra/cold-control.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/3f/3f54349093dc0bbbcb3747fb7caa5e44310800766c457b47d357d3b24a7f584a",
+      "sha256": "3f54349093dc0bbbcb3747fb7caa5e44310800766c457b47d357d3b24a7f584a",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "benchmarks/20261221-prime-m6-group-algebra/report.pdf",
+    "png": [],
+    "svg": [
+      "benchmarks/20261221-prime-m6-group-algebra/cold-control.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-group-algebra-cold",
+  "status": "measured",
+  "summary": "Eight matched cold logs recovered; explicit index circular and Omega(r); adaptive rho control disclosed",
+  "validation": "benchmarks/20261221-prime-m6-group-algebra/COLD_VALIDATION.json"
+}

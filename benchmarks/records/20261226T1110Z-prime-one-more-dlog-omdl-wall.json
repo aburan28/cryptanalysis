@@ -1,0 +1,156 @@
+{
+  "branch": "research/prime-one-more-dlog-omdl-wall-20261225",
+  "closed_utc": "2026-12-26T11:12:34+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_one_more_dlog_omdl_wall_20261225/native/target/release/prime_omdl_wall",
+        "--seeds",
+        "research/prime_field_one_more_dlog_omdl_wall_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-one-more-dlog-omdl-wall/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T11:10:01+00:00",
+      "wall_s": 1.175
+    }
+  ],
+  "commit": "0fa54e7327af3a56d2e32258031151c27881e69f",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T11:10:01+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-one-more-dlog-omdl-wall"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1110Z-prime-one-more-dlog-omdl-wall",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 24,
+      "name": "p1_composite_crt_verified",
+      "note": "Panel 1A composite CRT 1-query solves (96/96 residues from 1 query)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 24.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 140,
+      "name": "p2_adaptive_rank_null_verified",
+      "note": "Panel 2 exact rank-q + 1D nullspace + full (q+1)-key recoveries",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 140.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28000,
+      "name": "p3a_max_auc_dev",
+      "note": "Panel 3A max |AUC - 0.5| across 4 cross-key predictors (MI_bc <= 0.000115 bits)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.004086
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p3b_q64_over_q0_ratio",
+      "note": "Panel 3B q=64 known-key seeded rho / q=0 cold rho ratio (Welch Z=+0.257)",
+      "reference": 1.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.022061
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_omdl_q16_over_q0_ratio",
+      "note": "Panel 4 OMDL-q16 after elim+rho / q=0 cold rho ratio (Welch Z=-0.884, 1904/1904 keys)",
+      "reference": 1.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.923495
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_q0_rho_norm_cost",
+      "note": "Cold W=16 <-1>-Pollard rho mean ops/sqrt(N) (OLS slope 0.525)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "S",
+      "value": 1.587699
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_omdl_q16_norm_cost",
+      "note": "OMDL-q16 after F_N elim + W=16 <-1>-Pollard rho mean ops/sqrt(N) (OLS slope 0.505)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "S",
+      "value": 1.466232
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_q64_seeded_norm_cost",
+      "note": "Known-64-keys seeded W=16 <-1>-Pollard rho mean ops/sqrt(N) (OLS slope 0.514)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "S",
+      "value": 1.622725
+    }
+  ],
+  "problem": "ecdlp:prime-one-more-dlog-omdl-wall",
+  "raw": [
+    {
+      "bytes": 18173,
+      "path": "benchmarks/20261225-prime-one-more-dlog-omdl-wall/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/39/39bad287fb2a680fd2b9a730118a45db2785739a7f49bfddc0048ecd2f0ae9cd",
+      "sha256": "39bad287fb2a680fd2b9a730118a45db2785739a7f49bfddc0048ecd2f0ae9cd",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_one_more_dlog_omdl_wall_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_one_more_dlog_omdl_wall_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-one-more-dlog-omdl-wall",
+  "status": "measured",
+  "summary": "Wave 88B OMDL rank-nullity rigidity wall: composite CRT 1-query 24/24 (96/96 res) & dep 84/84 vs prime-order 140/140 rank-q+1D-null, 28k trials max|AUC-0.5|=0.0041 (MI<=0.00012b), q64/q0=1.022x (Z=+0.26), OMDL16/q0=0.924x (Z=-0.88, 1904/1904 keys), interp=0/28, 157 Lean 4 theorems (0 sorry)",
+  "validation": null
+}

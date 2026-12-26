@@ -1,0 +1,65 @@
+{
+ "artifacts": [
+  {
+   "bytes": 39598,
+   "path": "experiments/canon-n131-20261014/results/asm_check.json",
+   "sha256": "6b02d252f080215b4743fd567cee3d7c279e49dcfb734b4195171b6e072ff53e"
+  },
+  {
+   "bytes": 1493,
+   "path": "experiments/canon-n131-20261014/results/build_receipt.json",
+   "sha256": "5aeff73c77aa15fe85e33b9c977f88546dab2c0013aaa5ad345c0fe0233ef056"
+  },
+  {
+   "bytes": 4611,
+   "path": "experiments/canon-n131-20261014/results/exactness.json",
+   "sha256": "97f0403d0eed39dc2f13e02aa1cf6bd05691f3c40000cca95687bfbe48e4f519"
+  },
+  {
+   "bytes": 2299,
+   "path": "experiments/canon-n131-20261014/results/instructions.json",
+   "sha256": "8c8156b8e627f899d6b1c766594ae3af02d955515d21e332c74ff1af0c797a13"
+  },
+  {
+   "bytes": 4973,
+   "path": "experiments/canon-n131-20261014/results/metrics_structured.json",
+   "sha256": "26659fd955538552f90b2a9750a062ef410a6e25beb3d9a9a36870772717da32"
+  },
+  {
+   "bytes": 2173,
+   "path": "experiments/canon-n131-20261014/results/metrics_uniform.json",
+   "sha256": "c3a2e43553e20eed6cefcede63a786d5360347fb9b740eced2f5f2bd968d8ead"
+  },
+  {
+   "bytes": 912,
+   "path": "experiments/canon-n131-20261014/results/superseded_run1/README.md",
+   "sha256": "5ce5f41c9c43df7a23efbdbf08d825142c48697060a480761a7a9642ce9d6bc9"
+  },
+  {
+   "bytes": 2300,
+   "path": "experiments/canon-n131-20261014/results/superseded_run1/instructions.json",
+   "sha256": "6f44d0f2bd7e6f1e74f154cd5529faf3f9fb92519ad4e4b893a2db2223c9b6bb"
+  },
+  {
+   "bytes": 1448,
+   "path": "experiments/canon-n131-20261014/results/tests.txt",
+   "sha256": "c39eb8b2e849b7722f79173d2ae4781a7ad5f8f097abecb05f464121359f78d8"
+  },
+  {
+   "bytes": 3198,
+   "path": "experiments/canon-n131-20261014/results/wallclock.json",
+   "sha256": "c7fa2a7ceac1a797f1143a8513b02f4fc8fe2f553d5df369fc1ed21e12a72990"
+  }
+ ],
+ "attestation_id": "d3415554455196c4ed10fb973e7bb9feb28abf10d6c87c63a3f35165ea46691a",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "canon-n131-20261014",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/canon-n131-20261014/spec.yaml",
+  "sha256": "0b59429cd86a0986a1ea97d8ebc3b0b13af32b800ad80aa3d10e491eb5d96f16"
+ },
+ "zk_proof": false
+}

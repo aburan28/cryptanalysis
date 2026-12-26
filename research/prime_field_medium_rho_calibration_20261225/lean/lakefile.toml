@@ -1,0 +1,6 @@
+name = "primeMediumRhoCalibration"
+version = "0.1.0"
+defaultTargets = ["PrimeMediumRhoCalibration"]
+
+[[lean_lib]]
+name = "PrimeMediumRhoCalibration"

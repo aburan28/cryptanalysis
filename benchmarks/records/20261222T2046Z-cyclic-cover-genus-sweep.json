@@ -1,0 +1,122 @@
+{
+  "branch": "research/prime-cyclic-cover-sweep-20261222",
+  "closed_utc": "2026-12-22T20:46:25+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import json; s=json.load(open(\"research/prime_field_cyclic_cover_sweep_20261222/data/summary.json\")); assert s[\"all_covers_pe_div_pc_and_weil_ok\"]; print(json.dumps(s))"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T20:46:24+00:00",
+      "wall_s": 0.022
+    }
+  ],
+  "commit": "ade289d463970096cbb4e68f453b1a83784aedeb",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T20:46:15+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_cyclic_cover_sweep_20261222"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T2046Z-cyclic-cover-genus-sweep",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "covers_pe_div_pc_pass",
+      "note": "9/9 constructed d=3 covers satisfy exact P_E(T)|P_C(T) and Weil bounds [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 9.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "max_d3_n3_exponent_win_frac",
+      "note": "d=3 g=3 minimal cover at n=3 q=19 (mu_3 present); d=4,5 score 0.0 [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "percent",
+      "value": 37.6953
+    },
+    {
+      "baseline": 2214.0,
+      "better": "lower",
+      "n": null,
+      "name": "fpm_q103_cover_scan_vs_rho",
+      "note": "Scan-only lower bound (omits Jac(C) and LA) vs full cyclefree_pollard_rho [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "fmul",
+      "value": 1355.0
+    }
+  ],
+  "problem": "ecdlp-prime-extension-transfer",
+  "raw": [
+    {
+      "bytes": 5966,
+      "path": "research/prime_field_cyclic_cover_sweep_20261222/data/profiles.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/fa/fa40479083be753ef56a005354b8d0748c3ea68e94086d6a626a9e5b2a43b4b7",
+      "sha256": "fa40479083be753ef56a005354b8d0748c3ea68e94086d6a626a9e5b2a43b4b7",
+      "uploaded": false
+    },
+    {
+      "bytes": 27770,
+      "path": "research/prime_field_cyclic_cover_sweep_20261222/data/census.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/f0/f065fa15dce693c031a649c930c3ae4978794d91ca30ec2e6f21db79c32394df",
+      "sha256": "f065fa15dce693c031a649c930c3ae4978794d91ca30ec2e6f21db79c32394df",
+      "uploaded": false
+    },
+    {
+      "bytes": 2995,
+      "path": "research/prime_field_cyclic_cover_sweep_20261222/data/covers.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/44/44a4d2711fb568da52ec91bfa44cef5cd549dbbd0cf04024ac9686162555a635",
+      "sha256": "44a4d2711fb568da52ec91bfa44cef5cd549dbbd0cf04024ac9686162555a635",
+      "uploaded": false
+    },
+    {
+      "bytes": 1934,
+      "path": "research/prime_field_cyclic_cover_sweep_20261222/data/fpm.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e7/e7bc7adc7e7bbccdf11d69ffb0cfe6d3e65bfa7be38bba990536963ec7014eec",
+      "sha256": "e7bc7adc7e7bbccdf11d69ffb0cfe6d3e65bfa7be38bba990536963ec7014eec",
+      "uploaded": false
+    },
+    {
+      "bytes": 620,
+      "path": "research/prime_field_cyclic_cover_sweep_20261222/data/summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/1e/1ec2ab39856d652a60e24ab542d4e1e6dcbdb79f98779fb3c5846d97a862c72e",
+      "sha256": "1ec2ab39856d652a60e24ab542d4e1e6dcbdb79f98779fb3c5846d97a862c72e",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_cyclic_cover_sweep_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_cyclic_cover_sweep_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "cyclic-cover-genus-sweep",
+  "status": "measured",
+  "summary": "CYCLIC-COVER-GENUS-SWEEP-20261222: g_min(2,3,4_cyc,5)=(2,3,4,5), 9/9 P_E|P_C Weil ok, falsifier triggered verbatim (B1 n=3 d=3 37.70%; B2 scan-only caveat) [pcc:unverified]",
+  "validation": null
+}

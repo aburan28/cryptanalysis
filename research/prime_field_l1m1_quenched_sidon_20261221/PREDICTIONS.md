@@ -1,0 +1,11 @@
+# Pre-Registered Predictions (`L1-M1-QUENCHED-SIDON-20261221`)
+
+Frozen before any implementation or measurement on branch `research/prime-l1m1-quenched-sidon-20261221` `[pcc:unverified]`.
+
+- **P1 (Cauchy-Schwarz / Sidon yield ceiling and Poisson adherence of coordinate bases):** Across all `48` cells (`p in {4099, 16411, 65537}`, `2` ordinary prime-order curves per prime, `m in {2, 3}`, all `4` factor-base families), `100%` of bases satisfy `|S_m| <= min(r, C(|V|, m))`, `(sum_Q N_m(Q))^2 <= |S_m| * sum_Q N_m(Q)^2`, and `Y(V) / (1 - exp(-lambda)) <= lambda / (1 - exp(-lambda)) <= e / (e - 1) ~ 1.5820`, while `100%` of coordinate-constructible bases (`x_interval` and `kummer_dickson`, `24/24` cells) lie within `+-4%` of `Y_Poisson(lambda) = 1 - exp(-lambda)` (`Y(V) / Y_Poisson(lambda) in [0.96, 1.04]`) `[pcc:unverified]`.
+- **P2 (Poisson `N_3(Q)` quenched multiplicity law and null coordinate tilt gain `G_hat`):** Across all `6` ordinary prime-order curves, the empirical `N_3(Q)` distribution satisfies `TV(N_3, Poisson(lambda)) <= 0.04` across all tested bases, quenched cumulant ratios `kappa_2 / lambda` on coordinate bases (`x_interval`, `kummer_dickson`) sit in `[0.90, 1.10]`, and the held-out coordinate polynomial/Legendre tilt gain `G_hat(d)` is `< 1.10` (concentrated near `G_hat ~ 1.00`) across all degrees `d in {1, 2, 3}` on every coordinate and random base `[pcc:unverified]`.
+- **P3 (Planted Sidon `B_2` oracle saturation and exact controls):** The discrete-log-oracle Bose-Chowla/greedy Sidon `B_2` set (`sidon_bm`, `m = 2`) achieves `0` non-trivial collisions on `6/6` curves (`max_Q N_2(Q) = 1` and `|S_2| = C(|V|, 2)` exact), saturating `Y(V) / (1 - exp(-lambda)) = lambda / (1 - exp(-lambda)) > 1.10`, while `16/16` cells at `p = 4099` match naive brute-force subset enumeration with `0` target discrepancies `[pcc:unverified]`.
+
+## Falsifier (Breakthrough Escalation Rule)
+
+Any coordinate-defined factor base (`x_interval` or `kummer_dickson`) exceeding `1 - exp(-lambda)` by `>= 20%` (`Y(V) / (1 - exp(-lambda)) >= 1.20`) OR achieving held-out coordinate tilt gain `G_hat(d) >= 1.50` on `>= 2` primes fires the falsifier and must be flagged immediately as a breakthrough lead `[pcc:unverified]`.

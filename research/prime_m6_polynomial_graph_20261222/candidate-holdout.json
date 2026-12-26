@@ -1,0 +1,344 @@
+[
+  {
+    "p": 80021,
+    "a": 1,
+    "b": 16,
+    "r": 80309,
+    "d": 1,
+    "B": 7,
+    "N": 7,
+    "target": [
+      37572,
+      77506
+    ],
+    "generator": [
+      0,
+      4
+    ],
+    "target_rejected": 2,
+    "base_duplicates": 0,
+    "base_infinity": 0,
+    "canonical_multisets": 924,
+    "ordered_tuples": 117649,
+    "six_distinct_multisets": 7,
+    "coefficient_pairs": 37,
+    "point_support": 37,
+    "useful_support": 37,
+    "pair_collisions": 0,
+    "informative_collisions": 0,
+    "first_collision_log": null,
+    "source_hits": 0,
+    "source_tests": 16,
+    "cold_steps": 1485,
+    "candidate_log": 64637,
+    "curve_setup_ops": {
+      "S": 160042,
+      "M": 160042,
+      "A": 160042
+    },
+    "table_setup_ops": {
+      "S": 160248,
+      "M": 160454,
+      "A": 161026,
+      "I": 170
+    },
+    "source_query_ops": {
+      "S": 618,
+      "M": 1236,
+      "A": 1923,
+      "I": 363
+    },
+    "cold_total_ops": {
+      "S": 161814,
+      "M": 163586,
+      "A": 170198,
+      "I": 1704
+    },
+    "peak_rss_bytes": 38748160
+  },
+  {
+    "p": 80021,
+    "a": 1,
+    "b": 16,
+    "r": 80309,
+    "d": 1,
+    "B": 14,
+    "N": 7,
+    "target": [
+      37572,
+      77506
+    ],
+    "generator": [
+      0,
+      4
+    ],
+    "target_rejected": 2,
+    "base_duplicates": 0,
+    "base_infinity": 0,
+    "canonical_multisets": 27132,
+    "ordered_tuples": 7529536,
+    "six_distinct_multisets": 3003,
+    "coefficient_pairs": 79,
+    "point_support": 79,
+    "useful_support": 79,
+    "pair_collisions": 0,
+    "informative_collisions": 0,
+    "first_collision_log": null,
+    "source_hits": 0,
+    "source_tests": 16,
+    "cold_steps": 1861,
+    "candidate_log": 64637,
+    "curve_setup_ops": {
+      "S": 160042,
+      "M": 160042,
+      "A": 160042
+    },
+    "table_setup_ops": {
+      "S": 160511,
+      "M": 160980,
+      "A": 162212,
+      "I": 377
+    },
+    "source_query_ops": {
+      "S": 613,
+      "M": 1226,
+      "A": 1949,
+      "I": 366
+    },
+    "cold_total_ops": {
+      "S": 162450,
+      "M": 164858,
+      "A": 173629,
+      "I": 2285
+    },
+    "peak_rss_bytes": 38813696
+  },
+  {
+    "p": 80021,
+    "a": 1,
+    "b": 16,
+    "r": 80309,
+    "d": 2,
+    "B": 7,
+    "N": 7,
+    "target": [
+      37572,
+      77506
+    ],
+    "generator": [
+      0,
+      4
+    ],
+    "target_rejected": 2,
+    "base_duplicates": 0,
+    "base_infinity": 0,
+    "canonical_multisets": 924,
+    "ordered_tuples": 117649,
+    "six_distinct_multisets": 7,
+    "coefficient_pairs": 474,
+    "point_support": 474,
+    "useful_support": 474,
+    "pair_collisions": 0,
+    "informative_collisions": 0,
+    "first_collision_log": null,
+    "source_hits": 0,
+    "source_tests": 16,
+    "cold_steps": 1021,
+    "candidate_log": 64637,
+    "curve_setup_ops": {
+      "S": 160042,
+      "M": 160042,
+      "A": 160042
+    },
+    "table_setup_ops": {
+      "S": 160964,
+      "M": 161886,
+      "A": 165231,
+      "I": 873
+    },
+    "source_query_ops": {
+      "S": 587,
+      "M": 1174,
+      "A": 1800,
+      "I": 341
+    },
+    "cold_total_ops": {
+      "S": 162069,
+      "M": 164096,
+      "A": 171637,
+      "I": 1946
+    },
+    "peak_rss_bytes": 38944768
+  },
+  {
+    "p": 80021,
+    "a": 1,
+    "b": 16,
+    "r": 80309,
+    "d": 2,
+    "B": 14,
+    "N": 7,
+    "target": [
+      37572,
+      77506
+    ],
+    "generator": [
+      0,
+      4
+    ],
+    "target_rejected": 2,
+    "base_duplicates": 0,
+    "base_infinity": 0,
+    "canonical_multisets": 27132,
+    "ordered_tuples": 7529536,
+    "six_distinct_multisets": 3003,
+    "coefficient_pairs": 4544,
+    "point_support": 4544,
+    "useful_support": 4544,
+    "pair_collisions": 0,
+    "informative_collisions": 0,
+    "first_collision_log": null,
+    "source_hits": 2,
+    "source_tests": 16,
+    "cold_steps": 14,
+    "candidate_log": 64637,
+    "curve_setup_ops": {
+      "S": 160042,
+      "M": 160042,
+      "A": 160042
+    },
+    "table_setup_ops": {
+      "S": 166148,
+      "M": 172254,
+      "A": 195775,
+      "I": 5977
+    },
+    "source_query_ops": {
+      "S": 679,
+      "M": 1358,
+      "A": 2156,
+      "I": 405
+    },
+    "cold_total_ops": {
+      "S": 166242,
+      "M": 172442,
+      "A": 196122,
+      "I": 6040
+    },
+    "peak_rss_bytes": 40583168
+  },
+  {
+    "p": 80021,
+    "a": 1,
+    "b": 16,
+    "r": 80309,
+    "d": 3,
+    "B": 7,
+    "N": 7,
+    "target": [
+      37572,
+      77506
+    ],
+    "generator": [
+      0,
+      4
+    ],
+    "target_rejected": 2,
+    "base_duplicates": 0,
+    "base_infinity": 0,
+    "canonical_multisets": 924,
+    "ordered_tuples": 117649,
+    "six_distinct_multisets": 7,
+    "coefficient_pairs": 805,
+    "point_support": 805,
+    "useful_support": 805,
+    "pair_collisions": 0,
+    "informative_collisions": 0,
+    "first_collision_log": null,
+    "source_hits": 1,
+    "source_tests": 16,
+    "cold_steps": 39,
+    "candidate_log": 64637,
+    "curve_setup_ops": {
+      "S": 160042,
+      "M": 160042,
+      "A": 160042
+    },
+    "table_setup_ops": {
+      "S": 163091,
+      "M": 166140,
+      "A": 177916,
+      "I": 2989
+    },
+    "source_query_ops": {
+      "S": 627,
+      "M": 1254,
+      "A": 1998,
+      "I": 375
+    },
+    "cold_total_ops": {
+      "S": 163213,
+      "M": 166384,
+      "A": 178424,
+      "I": 3079
+    },
+    "peak_rss_bytes": 40583168
+  },
+  {
+    "p": 80021,
+    "a": 1,
+    "b": 16,
+    "r": 80309,
+    "d": 3,
+    "B": 14,
+    "N": 7,
+    "target": [
+      37572,
+      77506
+    ],
+    "generator": [
+      0,
+      4
+    ],
+    "target_rejected": 2,
+    "base_duplicates": 0,
+    "base_infinity": 0,
+    "canonical_multisets": 27132,
+    "ordered_tuples": 7529536,
+    "six_distinct_multisets": 3003,
+    "coefficient_pairs": 16705,
+    "point_support": 16702,
+    "useful_support": 16702,
+    "pair_collisions": 3,
+    "informative_collisions": 3,
+    "first_collision_log": 64637,
+    "source_hits": 3,
+    "source_tests": 16,
+    "cold_steps": 0,
+    "candidate_log": 64637,
+    "curve_setup_ops": {
+      "S": 160042,
+      "M": 160042,
+      "A": 160042
+    },
+    "table_setup_ops": {
+      "S": 193734,
+      "M": 227426,
+      "A": 360927,
+      "I": 33511
+    },
+    "source_query_ops": {
+      "S": 754,
+      "M": 1508,
+      "A": 2417,
+      "I": 453
+    },
+    "cold_total_ops": {
+      "S": 193734,
+      "M": 227426,
+      "A": 360927,
+      "I": 33511
+    },
+    "peak_rss_bytes": 45776896
+  }
+]

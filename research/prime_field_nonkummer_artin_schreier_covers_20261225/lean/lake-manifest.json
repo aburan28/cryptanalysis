@@ -1,0 +1,6 @@
+{"version": "1.2.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "nonkummer_artin_schreier_covers",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

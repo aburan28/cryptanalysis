@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="540" viewBox="0 0 840 540">
+  <rect x="0" y="0" width="840" height="540" fill="#f8fafc"/>
+  <rect x="16" y="14" width="808" height="56" rx="8" fill="#0f172a"/>
+  <text x="32" y="38" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#ffffff">HOMOTOPY-AND-AGSCORE-SEMAEV-20261221 — G33-004 &amp; G33-001 Charged F_p Audit [pcc:unverified]</text>
+  <text x="32" y="57" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#cbd5e1">Falsifier verdict: DID NOT FIRE (falsifier_fired = false) · Both G33-004 and G33-001 residuals closed vs direct MITM point-join [pcc:unverified]</text>
+
+  <!-- Panel A: G33-004 Homotopy Semaev -->
+  <rect x="16" y="82" width="396" height="260" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="30" y="104" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#123d68">Part A (G33-004): Held-Out Ops / Relation (p = 1009..65537)</text>
+  <text x="30" y="120" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">Pooled across 12 held-out cells (|V| in {8, 16, 24, 32}, 192 targets) [pcc:unverified]</text>
+
+  <!-- Bar chart Panel A (log10 scale from 100 to 100000) -->
+  <line x1="65" y1="140" x2="65" y2="278" stroke="#64748b" stroke-width="1"/>
+  <line x1="65" y1="278" x2="392" y2="278" stroke="#64748b" stroke-width="1"/>
+
+  <!-- Direct MITM: 620.85 ops/rel -->
+  <rect x="88" y="232" width="58" height="46" rx="3" fill="#0d9488"/>
+  <text x="117" y="225" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="bold" fill="#0f766e">621 (1.0x)</text>
+  <text x="117" y="294" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#1e293b">A0 Direct</text>
+  <text x="117" y="306" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#64748b">1,228 rels</text>
+
+  <!-- Moving Homotopy M=1: 15408.92 ops/rel (24.82x) -->
+  <rect x="172" y="175" width="58" height="103" rx="3" fill="#d97706"/>
+  <text x="201" y="168" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="bold" fill="#b45309">15,409 (24.8x)</text>
+  <text x="201" y="294" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#1e293b">A2 Move M=1</text>
+  <text x="201" y="306" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#64748b">1,228 rels</text>
+
+  <!-- Moving Homotopy M=4: 58774.94 ops/rel (94.67x) -->
+  <rect x="256" y="148" width="58" height="130" rx="3" fill="#dc2626"/>
+  <text x="285" y="141" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="bold" fill="#b91c1c">58,775 (94.7x)</text>
+  <text x="285" y="294" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#1e293b">A2 Step M=4</text>
+  <text x="285" y="306" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#64748b">370 rels</text>
+
+  <!-- Rational s^2 cover: 0 novel outside span -->
+  <rect x="336" y="144" width="50" height="134" rx="3" fill="#7c3aed"/>
+  <text x="361" y="138" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" font-weight="bold" fill="#6d28d9">0 novel</text>
+  <text x="361" y="294" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#1e293b">A3 t=s^2</text>
+  <text x="361" y="306" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#64748b">30/30 plant</text>
+
+  <text x="30" y="328" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155">• Cusp Newton K=64 valid at t=1: 2 / 2,740 (0.073% &lt; 5%); ODE t^p div-0: 222/222 [pcc:unverified]</text>
+
+  <!-- Panel B: G33-001 Elliptic AG List-Decoder -->
+  <rect x="428" y="82" width="396" height="260" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="442" y="104" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#123d68">Part B (G33-001): Held-Out Charged F_p Ops &amp; Yield (p = 257..4099)</text>
+  <text x="442" y="120" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">Pooled across 12 held-out cells (|V| in {12, 16, 24, 32}, 144 targets) [pcc:unverified]</text>
+
+  <line x1="472" y1="140" x2="472" y2="278" stroke="#64748b" stroke-width="1"/>
+  <line x1="472" y1="278" x2="806" y2="278" stroke="#64748b" stroke-width="1"/>
+
+  <!-- B0 Direct Join: 0.63M ops, 4452 rels (141.5 ops/rel) -->
+  <rect x="490" y="242" width="54" height="36" rx="3" fill="#0d9488"/>
+  <text x="517" y="234" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" font-weight="bold" fill="#0f766e">0.63M ops</text>
+  <text x="517" y="294" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#1e293b">B0 Direct</text>
+  <text x="517" y="306" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#0f766e">4,452 rels</text>
+
+  <!-- B1 Quad-Char: 5.77M ops, 0 rels -->
+  <rect x="568" y="172" width="54" height="106" rx="3" fill="#dc2626"/>
+  <text x="595" y="164" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" font-weight="bold" fill="#b91c1c">5.77M ops</text>
+  <text x="595" y="294" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#1e293b">B1 QuadChar</text>
+  <text x="595" y="306" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#b91c1c">0 rels (∞)</text>
+
+  <!-- B2 Weierstrass: 2.16M ops, 0 rels -->
+  <rect x="646" y="198" width="54" height="80" rx="3" fill="#ea580c"/>
+  <text x="673" y="190" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" font-weight="bold" fill="#c2410c">2.16M ops</text>
+  <text x="673" y="294" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#1e293b">B2 Weierstr</text>
+  <text x="673" y="306" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#b91c1c">0 rels (∞)</text>
+
+  <!-- B3 Uniform GS: 12.10M ops, 0 rels -->
+  <rect x="724" y="148" width="54" height="130" rx="3" fill="#991b1b"/>
+  <text x="751" y="141" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" font-weight="bold" fill="#7f1d1d">12.10M ops</text>
+  <text x="751" y="294" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#1e293b">B3 Unif GS</text>
+  <text x="751" y="306" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#b91c1c">0 rels (36 spur)</text>
+
+  <text x="442" y="328" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155">• B4 Oracle control: 64/64 (100%) · F_101 line calibration: 53 split / 47 nonsplit, 101 roots [pcc:unverified]</text>
+
+  <!-- Bottom Mechanism & Formal Proof Architecture -->
+  <rect x="16" y="356" width="808" height="168" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="30" y="378" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#0f172a">Structural Obstructions Closed &amp; Core Lean 4 Verification (`HomotopyAgScore.lean`, 18 theorems, 0 sorry)</text>
+
+  <rect x="30" y="392" width="380" height="118" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="0.8"/>
+  <text x="42" y="411" font-family="DejaVu Sans, sans-serif" font-size="10.5" font-weight="bold" fill="#123d68">G33-004 Homotopy Semaev Closure</text>
+  <text x="42" y="429" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#1e293b">1. Fixed-base S_3(x_1,x_2,x_3; tA,tB) = 0 across t in {-1,0,1} =&gt; 2 A^2 = 0 (Lean).</text>
+  <text x="42" y="446" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#1e293b">2. Cusp limit (u_1 u_2 u_3)^4 S_3(0,0) = prod(u_1 +- u_2 +- u_3) (Lean);</text>
+  <text x="42" y="461" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#1e293b">   held-out t=0 additive hits survive at t=1 on only 4/1,440 (0.28%) [pcc:unverified].</text>
+  <text x="42" y="478" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#1e293b">3. Rank-2 t=s^2 sections Q_0(s), Q_1(s) specialize 30/30 (100%) at s=1,</text>
+  <text x="42" y="493" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#1e293b">   but yield 0 novel relations outside known subgroup (deg_s Q_1: 2,6,12,22) [pcc:unverified].</text>
+
+  <rect x="430" y="392" width="380" height="118" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="0.8"/>
+  <text x="442" y="411" font-family="DejaVu Sans, sans-serif" font-size="10.5" font-weight="bold" fill="#123d68">G33-001 Public-Score AG List-Decoder Closure</text>
+  <text x="442" y="429" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#1e293b">1. Horner synthetic division: deg_Y Q &lt;= l =&gt; |M_rel| + |M_spurious| &lt;= l (Lean).</text>
+  <text x="442" y="446" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#1e293b">2. Uniform m=3 Johnson bound: N &gt;= 5 &amp; 3 m_R^2 + 3 N mu^2 &lt;= D_w^2 =&gt;</text>
+  <text x="442" y="461" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#1e293b">   m_R + 3 mu &lt;= D_w (Lean); 0 strict passes across all 16 cells [pcc:unverified].</text>
+  <text x="442" y="478" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#1e293b">3. Public top-3 concentration misses all distinct triples (0/144 held-out),</text>
+  <text x="442" y="493" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#1e293b">   while full-pass line interpolants force &gt;= p roots (101..4099) [pcc:unverified].</text>
+</svg>

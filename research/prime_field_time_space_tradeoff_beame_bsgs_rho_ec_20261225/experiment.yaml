@@ -1,0 +1,229 @@
+schema: crypto.experiment/v1
+id: EXP-PBPT-001
+version: 1
+title: Branching-program time-space tradeoffs, variable-space BSGS AM-GM U-curve, DP/Rainbow precomputation, and compact bit-advice vs cold prime-order E(F_p) ECDLP
+status: draft
+owner: antigravity-wave106d
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - time-space-tradeoff
+  - branching-program
+  - variable-space-bsgs
+  - dp-precomputation
+  - corrigan-gibbs-kogan
+  - pohlig-hellman
+  - lean4
+links:
+  protocol: research/prime_field_time_space_tradeoff_beame_bsgs_rho_ec_20261225/PROTOCOL.md
+  results: research/prime_field_time_space_tradeoff_beame_bsgs_rho_ec_20261225/REPORT.md
+question:
+  summary: >-
+    Test rigorously whether memory-intensive data structures, Hellman/Rainbow/DP preprocessing
+    tables, variable-space BSGS, or branching-program advice bits can break the single-target
+    total-work barrier W_tot = P + T_online = Omega(sqrt(N)) or the Corrigan-Gibbs-Kogan /
+    Hellman online time-space tradeoff S * T_online^2 = Omega(N) on coordinate-only prime-order
+    E(F_p) ECDLP [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Across 24 prime-order curves (12..18b) and 5 BSGS schedules S in {N^(1/6), N^(1/4),
+        N^(1/3), N^(1/2), N^(2/3)}, does variable-space BSGS verify 120/120 cells with
+        T_online <= ceil(N/S) (mean T*S/N ~ 0.50) and unique AM-GM U-curve global minimum at
+        S = ceil(sqrt(N)) on 24/24 curves; and across 16 curves (12..15b, K=32 targets), does
+        multi-target DP precomputation (512/512 per S) speed up online time as S grows while
+        keeping single-target P + T_online >= Omega(sqrt(N)) and S * T_online^2 = Omega(N)
+        [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 24 smooth-order cyclic E(F_p) curves (12..20b, q_max <= 37), does Pohlig-Hellman
+        + tiny-table BSGS (S <= 7 entries) recover 24/24 exact solves with sub-rho OLS slope
+        << 0.50, confirming immediate sensitivity to algebraic subgroup compression [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 cold prime-order E(F_p) curves (12..18b, 4 targets/curve = 112 solves/regime),
+        do 0/28 curves achieve sub-rho single-target total work (OLS < 0.45) across all 6 space
+        regimes, with OLS slopes matching theory (~0.75, ~0.67, ~0.50, ~0.67, ~0.67, ~0.50) and
+        O(1)-RAM W=16 negation Pollard rho (720 B) beating N^(1/4), N^(1/3), N^(2/3) BSGS and
+        single-target DP precomputation on 28/28 curves [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Across 28 cold prime-order E(F_p) curves (12..18b, 28,000 held-out targets), does a
+        compact S = ceil(N^(1/3)) coordinate-hash/prefix bit-advice sketch table trained on
+        1,000 disjoint points/curve yield 0/28 leaking curves (mean ROC-AUC ~ 0.50, MI_bc ~ 0,
+        max |Z| < 3.5) and 0/28 CGK violations [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Does lean/BranchingProgramTimeSpaceTradeoffEcWall.lean compile cleanly under
+        leanprover/lean4:v4.34.1 in < 15 s with >= 165 public constructive theorems, 0 sorry,
+        0 custom axioms, 0 native_decide, and [propext, Quot.sound] only [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Panel 1A verifies 120/120 curve-schedule cells (1,920/1,920 solves), T_online <= ceil(N/S),
+        mean T*S/N in [0.46, 0.54], and unique AM-GM minimum at S = ceil(sqrt(N)) on 24/24 curves
+        [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: >-
+        Panel 1B verifies 512/512 targets per S (1,024/1,024 total), genuine online speedup from
+        S = N^(1/4) to N^(1/3), single-target P + T_online >= sqrt(N) on 16/16 curves, and mean
+        S * T_online^2 / N >= 1.0 [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q2]
+      text: >-
+        Panel 2 verifies 24/24 smooth-order solves (q_max <= 37) with S <= 7 table entries and
+        total-work OLS slope < 0.25 [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q3]
+      text: >-
+        Panel 3A & Panel 4 verify 112/112 solves per regime (672/672 total), 0/28 sub-rho curves
+        and 0/6 slopes < 0.45, exact theoretical slopes, and O(1)-RAM W=16 negation Pollard rho
+        (720 B) beating N^(1/4), N^(1/3), N^(2/3) BSGS and single-target DP on 28/28 curves
+        [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q4]
+      text: >-
+        Panel 3B evaluates 28,000 held-out targets across 28 cold curves with 0/28 leaking curves,
+        mean ROC-AUC in [0.490, 0.510], mean MI_bc <= 0.005 bits, max |Z| < 3.5, and 0/28 CGK
+        violations [pcc:unverified].
+      confidence: 0.99
+    - id: P6
+      about: [Q5]
+      text: >-
+        lean/BranchingProgramTimeSpaceTradeoffEcWall.lean compiles under leanprover/lean4:v4.34.1
+        in < 15 s with >= 165 public constructive theorems, 0 sorry, 0 custom axioms, and
+        [propext, Quot.sound] only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-time-space-tradeoff-beame-bsgs-rho-ec-20261225
+paths:
+  root: research/prime_field_time_space_tradeoff_beame_bsgs_rho_ec_20261225
+  out: research/prime_field_time_space_tradeoff_beame_bsgs_rho_ec_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust time-space tradeoff ECDLP crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_time_space_tradeoff_beame_bsgs_rho_ec_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization (>= 165 theorems)
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_time_space_tradeoff_beame_bsgs_rho_ec_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, 3A, 3B, and 4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_time_space_tradeoff_beame_bsgs_rho_ec_20261225/native/target/release/prime_time_space_ec
+      - --seeds
+      - research/prime_field_time_space_tradeoff_beame_bsgs_rho_ec_20261225/SEEDS.json
+      - --out
+      - research/prime_field_time_space_tradeoff_beame_bsgs_rho_ec_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_time_space_tradeoff_beame_bsgs_rho_ec_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        Panel 1A verifies 120/120 cells with 24/24 AM-GM U-curve global minima at S = ceil(sqrt(N)),
+        and Panel 1B verifies 512/512 per S with online speedup yet single-target P + T >= sqrt(N)
+        and S * T^2 = Omega(N) [pcc:unverified].
+      verdict: >-
+        Positive Control A confirmed: AM-GM U-curve and amortized multi-target DP online speedup
+        hold while single-target total work and CGK bounds remain intact [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Panel 2 verifies 24/24 smooth-order solves (q_max <= 37) with S <= 7 entries and OLS
+        slope < 0.25 [pcc:unverified].
+      verdict: >-
+        Positive Control B confirmed: Pohlig-Hellman tiny-table BSGS immediately detects sub-rho
+        compression whenever smooth subgroup structure exists [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Panel 3A & Panel 4 verify 112/112 solves per regime with 0/28 sub-rho curves, theoretical
+        OLS slopes, and O(1)-RAM W=16 negation Pollard rho beating N^(1/4), N^(1/3), N^(2/3) BSGS
+        and single-target DP on 28/28 curves [pcc:unverified].
+      verdict: >-
+        Single-target Omega(sqrt(N)) total-work wall confirmed across all space regimes on cold
+        prime-order E(F_p) [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Panel 3B evaluates 28,000 held-out targets across 28 cold curves with 0/28 leaking curves,
+        mean ROC-AUC ~ 0.50, MI_bc ~ 0, max |Z| < 3.5, and 0/28 CGK violations [pcc:unverified].
+      verdict: >-
+        Compact bit-advice / coordinate-sketch zero-compression wall confirmed on cold prime-order
+        E(F_p) [pcc:unverified].
+    - id: R5
+      about: [Q5]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 165 public constructive theorems, 0 sorry,
+        0 custom axioms, and [propext, Quot.sound] only [pcc:unverified].
+      verdict: >-
+        BSGS AM-GM, CGK weighted AM-GM cubic bound, Shoup pair-counting, multi-target amortization,
+        and concrete secp256k1 bounds certified in pure core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any failed [k_rec]G == Q verification across Panels 1A, 1B, 2, 3A, or 4.
+    - Any Panel 2 curve failing q_max <= 37 or cyclic group-order verification.
+    - Any train/test overlap in Panel 3B.
+    - Any sorry, custom axiom, or native_decide in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_time_space_tradeoff_beame_bsgs_rho_ec_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_time_space_tradeoff_beame_bsgs_rho_ec_20261225/REPORT.md
+    - research/prime_field_time_space_tradeoff_beame_bsgs_rho_ec_20261225/REPORT.svg
+    - research/prime_field_time_space_tradeoff_beame_bsgs_rho_ec_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-time-space-tradeoff-beame-bsgs-rho-ec
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

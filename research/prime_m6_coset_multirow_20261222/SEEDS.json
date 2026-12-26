@@ -1,0 +1,7 @@
+{
+  "schema": "prime-m6-coset-multirow-seeds/v1",
+  "rng": "none",
+  "all_curve_and_factor_base_inputs": "PANEL.json",
+  "planting": "none",
+  "target_scalars": "never generated or used"
+}

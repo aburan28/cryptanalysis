@@ -1,0 +1,6 @@
+name = "PpwGbmDixonIc"
+version = "0.1.0"
+defaultTargets = ["PpwGbmDixonIc"]
+
+[[lean_lib]]
+name = "PpwGbmDixonIc"

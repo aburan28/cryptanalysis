@@ -327,6 +327,7 @@ pub fn collect_dlp_relations(
         walk_ops: shared.group_ops.load(Ordering::Relaxed),
         setup_ops: 0,
         walks: shared.walks.load(Ordering::Relaxed),
+        ..Default::default()
     };
     Ok((shared.found.into_inner().unwrap(), stats))
 }

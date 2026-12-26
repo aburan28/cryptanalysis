@@ -1,0 +1,11 @@
+{
+  "measurements_file": "measurements.json",
+  "measurements_sha256": "f14e000023af9c9a16dbdc5f377b1d9aad3c795cc049b430c87d4fc5bc9bc405",
+  "lean_file": "Ecc2kTorelliCarrier.lean",
+  "lean_sha256": "a0c779a8bd582e18244d2a284d32d4536dd42b3a48fbdb276f76e7e7e846875a",
+  "panel1_hyp7_exhaustive_carriers": 3072,
+  "panel2_faithful_hyper_curves": 8400000,
+  "panel3_faithful_trigonal_curves": 150000,
+  "lean_theorems": 45,
+  "falsifier_triggered": false
+}

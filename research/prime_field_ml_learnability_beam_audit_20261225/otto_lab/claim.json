@@ -1,0 +1,11 @@
+{
+  "measurements_file": "measurements.json",
+  "measurements_sha256": "dde8665ac3fe9694913f76d3c67f6497f1eb0b28cb50900f6e8b4533bb4b961e",
+  "lean_file": "MlLearnabilityBeamAudit.lean",
+  "lean_sha256": "227bece2f1ea860d3e255304238c5bfb50ac5b2a32322eb6462ac1abc9c4984f",
+  "panel1_curves": 24,
+  "panel2_exact_solves": 3840,
+  "panel3_curves": 12,
+  "lean_theorems": 41,
+  "falsifier_triggered": false
+}

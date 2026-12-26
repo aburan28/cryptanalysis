@@ -1,0 +1,156 @@
+{
+  "branch": "research/prime-rho-walk-triple-20261225",
+  "closed_utc": "2026-12-25T19:05:55+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_rho_walk_triple_20261225/native/target/release/prime_rho_walk_triple",
+        "--seeds",
+        "research/prime_field_rho_walk_triple_20261225/SEEDS.json",
+        "--out",
+        "research/prime_field_rho_walk_triple_20261225/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T19:02:26+00:00",
+      "wall_s": 7.289
+    }
+  ],
+  "commit": "1f043cdc3cbf5b47bd9161cd6c0d54bf4c83d744",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T19:02:26+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_rho_walk_triple_20261225"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1902Z-prime-rho-walk-triple",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p1_w16_shared_pm_k2_net_ops30",
+      "note": "Panel 1 W=16 shared_pm_k2 net ops30 ratio vs plain_k1 (strict loss)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.1828
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p1_w64_shared_pm_k2_net_ops30",
+      "note": "Panel 1 W=64 shared_pm_k2 net ops30 ratio vs plain_k1 (strict loss)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.2309
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p2_24b_shared_index_ops30_ratio",
+      "note": "Panel 2 24b shared_index_seq ops30 ratio vs plain_v2_rho (0 same-tick inter-walk, 24,240/24,240 diff inv)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 7.2537
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p2_24b_epoch_rotation_ops30_ratio",
+      "note": "Panel 2 24b epoch_rule_rotation ops30 ratio vs plain_v2_rho (3.04x vs fixed negation)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.0166
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 54000,
+      "name": "p3_escape_full_short_trap_rate",
+      "note": "Panel 3A escape_full fruitless short-cycle trap rate across 54,000 starts (0/54,000, max overhead 1.51%)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 320,
+      "name": "p3_e2e_negation_step_ratio",
+      "note": "Panel 3B negation_esc mean normalized step ratio vs plain_v2 (theory 0.7071, OLS slope 0.4636)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.7239
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 320,
+      "name": "p3_e2e_glv4_step_ratio",
+      "note": "Panel 3B glv4_esc mean normalized step ratio vs plain_v2 (theory 0.5000, OLS slope 0.5395)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.5729
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 320,
+      "name": "p3_e2e_glv6_step_ratio",
+      "note": "Panel 3B glv6_esc mean normalized step ratio vs plain_v2 (theory 0.4083, OLS slope 0.5050)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.4381
+    }
+  ],
+  "problem": "ecdlp:prime_rho_walk_triple",
+  "raw": [
+    {
+      "bytes": 72164,
+      "path": "research/prime_field_rho_walk_triple_20261225/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/1d/1d68093f7c9ec44f1d44e89ba4d48db9ce23ba58674e67be37de7111c32acad2",
+      "sha256": "1d68093f7c9ec44f1d44e89ba4d48db9ce23ba58674e67be37de7111c32acad2",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_rho_walk_triple_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_rho_walk_triple_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-rho-walk-triple",
+  "status": "measured",
+  "summary": "TRIPLE_LEADS_RESOLVED_CONSTANT_FACTORS_ONLY: Panel 1 best-of-k loses at W=16,64 (1.183x-5.012x ops30, 1,176/1,176 solves); Panel 2 shared_index 0 same-tick inter-walk & 24,240/24,240 diff inv (7.25x at 24b), pair/lookahead 1.0000 adds/step, epoch rotation 3.04x vs fixed neg; Panel 3 162,000 trap starts (raw 79-99%, esc_1step up to 28%, esc_full 0/54,000 short traps <=1.51% ovhd) + 1,280/1,280 verified E2E solves (0.724x/0.573x/0.438x steps, OLS 0.464-0.540); Lean 4 58 theorems 0 sorry [pcc:unverified].",
+  "validation": null
+}

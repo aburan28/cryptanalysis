@@ -1,0 +1,5 @@
+name = "extension_descent_slope"
+defaultTargets = ["ExtensionDescentSlope"]
+
+[[lean_lib]]
+name = "ExtensionDescentSlope"

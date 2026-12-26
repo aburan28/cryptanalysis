@@ -1,7 +1,7 @@
 {
   "cardinality_bits_max": 771,
   "cardinality_bits_min": 1,
-  "curve_count": 263,
+  "curve_count": 264,
   "curves": [
     {
       "cardinality_bits": 16,
@@ -5448,6 +5448,27 @@
       ],
       "tier": "open",
       "verification": "trace-recurrence"
+    },
+    {
+      "cardinality_bits": 125,
+      "degree": 1,
+      "degree_kind": "prime-field",
+      "family": "published-challenge",
+      "field_type": "prime",
+      "id": "curve125",
+      "inspect": true,
+      "order_certificate": "hasse-window-plus-annihilation",
+      "subgroup_probable_prime": true,
+      "tags": [
+        "prime-field",
+        "123-bit",
+        "published-challenge",
+        "ecdlp-live",
+        "montgomery-form",
+        "generic"
+      ],
+      "tier": "open",
+      "verification": "scalar-annihilation"
     }
   ],
   "description": "Diverse elliptic-curve challenge corpus for Pollard rho, index calculus, endomorphism folds, Weil descent and isogeny volcanoes.",
@@ -5468,7 +5489,8 @@
     "prime-j1728": 11,
     "prime-random-j": 8,
     "prime-smooth-order": 3,
-    "prime-supersingular": 8
+    "prime-supersingular": 8,
+    "published-challenge": 1
   },
   "schema_version": 1
 }

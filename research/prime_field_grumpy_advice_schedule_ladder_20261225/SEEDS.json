@@ -1,0 +1,71 @@
+{
+  "experiment": "GRUMPY-ADVICE-SCHEDULE-LADDER-20261225",
+  "atlas_leads": [
+    "LEAD-RHO-grumpy-store-all-schedules",
+    "LEAD-RHO-advice-table-variants"
+  ],
+  "experiment_refs": [
+    "EXP-GRUMPY-eb8675",
+    "EV-ECDLP-f6b3f5"
+  ],
+  "complements_pr": 3351,
+  "panel1": {
+    "primes": [1031, 4099, 16411, 65537, 262147, 1048583],
+    "rung_labels": ["2^10", "2^12", "2^14", "2^16", "2^18", "2^20"],
+    "null_b_composite": 2062,
+    "exhaustive_m1_primes": [1031, 4099],
+    "mc_targets_per_cell": 2048,
+    "schedules": [
+      "bsgs_standard",
+      "grumpy_giants_1g",
+      "grumpy_giants_2g",
+      "grumpy_giants_3g_tiered"
+    ],
+    "arms": ["plain", "negation"],
+    "grumpy_2g_plain_alpha": 0.55,
+    "grumpy_2g_plain_delta_num": 5,
+    "grumpy_2g_plain_delta_den": 8,
+    "grumpy_3g_plain_delta2_num": 11,
+    "grumpy_3g_plain_delta3_num": 7,
+    "grumpy_3g_plain_delta_den": 16,
+    "grumpy_2g_neg_alpha": 0.40,
+    "grumpy_2g_neg_delta_num": 11,
+    "grumpy_2g_neg_delta_den": 16,
+    "grumpy_3g_neg_delta2_num": 11,
+    "grumpy_3g_neg_delta3_num": 5,
+    "grumpy_3g_neg_delta_den": 16
+  },
+  "panel2": {
+    "rungs_bits": [20, 22, 24],
+    "curves_per_rung": 2,
+    "targets_per_curve": 256,
+    "rounds_per_curve": 4,
+    "targets_per_round": 64,
+    "s_base_by_rung": [256, 512, 1024],
+    "w_dp_by_rung": [32, 45, 64],
+    "pool_ratio_r": 2,
+    "chain_cap_mult": 8,
+    "working_pool_cap_mult": 2,
+    "batch_width_w": 16,
+    "walk_steps_table": 32,
+    "k_eval_walks": 4,
+    "t_sel_ratios": [1.0, 0.65, 0.75],
+    "inv_weight_ops30": 30,
+    "arms": [
+      "bl_standard_advice",
+      "bl_reselected_065T",
+      "bl_reselected_075T",
+      "bl_random_null",
+      "cyclefree_pollard_rho_w16"
+    ]
+  },
+  "seeds": {
+    "panel1_mc_seed": 2026122531,
+    "panel2_curve_gen_seed": 2026122541,
+    "panel2_walk_table_seed": 2026122542,
+    "panel2_targets_seed": 2026122543,
+    "panel2_precomp_seed": 2026122544,
+    "panel2_online_seed": 2026122545,
+    "panel2_rho_seed": 2026122546
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "prime-m3-static-two-chord-instrument/v1",
+  "source": {
+    "repository": "isogeny-labs/cryptanalysis",
+    "commit": "bdf46cee559d3909365d9356db32736b5e9326b6",
+    "rustc": "1.98.0 (88d9e12ae 2026-08-18)",
+    "msrv_check": "1.78.0"
+  },
+  "protocol_sha256": "2ee2ed2fcfcd5643e2badd78fb2996372c3f63c56609eab8e7665f66234638a6",
+  "input_sha256": "1f987990ea3c074afb6f2e63e12443dfaf1c8eb43493a50c61d1949c8698282f",
+  "binaries": {
+    "m3-static-cnf": "fc852a5e663e2aa897bd961d74b9c4e7f86cb9ddc10d8555570eb1cf8cdd5f08",
+    "m3-cnf-replay": "a80878067c8416fb8613195a1fbb339c6ac479562a6d5ea65644b25c1d773eeb",
+    "cadical-2.1.3": "4acf586001aa286dff6e1a390a273023c3160f0175aba2693e3e6a0065089e70",
+    "drat-trim": "e0be57a73addb80cd2e9321c7c42c17e2d52065fad7ca4c0799e63584101a1a6"
+  },
+  "compact_emitter_sha256": "272ecb8a6e0e76220b7be95210e1ca2c102e11021dee057749f7e69e784913da",
+  "qualification": {
+    "rust_tests": "14/14 pass",
+    "emitter_tests": "4/4 pass",
+    "full_planted_native_replay": "pass",
+    "corrupted_auxiliary_witness": "rejected",
+    "msrv_all_targets": "pass",
+    "clippy": "five pre-existing library findings; none in new replay binary",
+    "solver_outcomes_observed": false,
+    "pre_run": true
+  },
+  "invocations": 2,
+  "solves_per_invocation": 8,
+  "wall_time_comparison": false
+}

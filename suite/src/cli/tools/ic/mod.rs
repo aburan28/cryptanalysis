@@ -353,6 +353,29 @@ fn display_prime(report: &Value) {
         "Expected: {}; recovered: {}; verified: {}",
         report["result"]["expected"], report["result"]["recovered"], report["result"]["verified"]
     );
+    if report["solver"] == "unified" {
+        let ic = &report["index_calculus"];
+        println!(
+            "Unified path ({}): {} trials, {} full rows, {}/{} LP1 partials merged, rank {} over {} columns",
+            ic["mode"].as_str().unwrap_or("?"),
+            ic["trials"],
+            ic["full_relations"],
+            ic["lp1_merged"],
+            ic["lp1_partials"],
+            ic["matrix_rank"],
+            ic["factor_base_columns"],
+        );
+        println!(
+            "Counted work: {} additions, {} doublings, {} scalar multiplications; {} matrix multiplications, {} inversions; {:.4}s",
+            ic["group_ops"]["adds"],
+            ic["group_ops"]["doubles"],
+            ic["group_ops"]["scalar_mults"],
+            ic["matrix_muls"],
+            ic["matrix_inversions"],
+            f(&ic["wall_seconds"]),
+        );
+        return;
+    }
     if report["solver"] == "semaev" {
         let ic = &report["index_calculus"];
         let rho = &report["rho"];

@@ -1,0 +1,5 @@
+# Cold rho control amendment v4 before rerun
+
+The rekeyed eight-start negation rho (`cold_control.py` SHA-256 `b7906cbcc7acd5b9d390a1d6bf76e0d9f711b1614a864e759f7534b1b6114434`) solved the first six held-out targets but failed on `r=999377`, target 0 after eight fruitless cycles. The exact stderr receipt SHA-256 is `1881c16caf029c2f05fb3fe26d4a0f90e75a28e06e5ab10568ac0e5e7cd303f6`. Partial solves are not an admitted eight-target panel. [pcc:unverified]
+
+Before rerun, increase the maximum to 64 independent starts, retaining the same deterministic high-x coordinate-only holdouts, 32 rekeyed jumps per start, 40·ceil(sqrt(r)) step cap per start, canonical negation, Brent same-walk detection and global cross-walk collision table. Use frozen SHA domains with per-target index `(target*64+restart)*32+j` for jumps and `target*64+restart` for starts. Charge all jump construction, failed starts, field/integer operations, collisions and memory. This adaptive change supports correctness and a descriptive cost ledger only, no speed comparison, CI, or exponent claim. If 64 starts fail, record the censoring; do not silently change the result. [pcc:unverified]

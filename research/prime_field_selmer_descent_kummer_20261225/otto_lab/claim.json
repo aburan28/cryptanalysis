@@ -1,0 +1,12 @@
+{
+  "falsifier_triggered": false,
+  "lean_file": "SelmerDescentKummer.lean",
+  "lean_sha256": "421ab3d449201a4a161de4f70fc0020b510c9e4579e09893ada795cec66b0297",
+  "lean_theorems": 53,
+  "measurements_file": "measurements.json",
+  "measurements_sha256": "e2cf3100838534d7e361fcec76ba2b06f87510fed987b2729840f228f4a3c89a",
+  "panel1_eq_passed": 10,
+  "panel1_cover_parity_ok": 64000,
+  "panel2_curves_total": 48,
+  "panel3_e2e_verified": 400
+}

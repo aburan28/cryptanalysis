@@ -247,6 +247,49 @@ fn rho_recovers_the_special_full_width_minus_one_fixture() {
 }
 
 #[test]
+fn precomputed_rho_is_wired_into_the_cli_and_fails_closed_on_a_small_budget() {
+    // A 130-bit log cannot be recovered from a handful of walk steps: the
+    // method must report the exhausted budget with no scalar, never a
+    // candidate. Recovery on planted toy logs is covered by the module's
+    // unit tests. The CLI exits FAILURE for any status other than
+    // complete/checks_passed/dry_run, so success = false here.
+    for curve in ["ECC2-130", "ECCp-130"] {
+        let group = ChallengeGroup::by_name(curve).unwrap();
+        let secret = BigUint::from(12345u32).to_string();
+        let report = run(
+            &[
+                "solve",
+                curve,
+                "--method",
+                "precomputed-rho",
+                "--secret",
+                &secret,
+                "--precompute-dp-bits",
+                "4",
+                "--precompute-steps",
+                "4096",
+                "--max-table-entries",
+                "8",
+                "--max-iterations",
+                "1024",
+                "--max-restarts",
+                "1",
+            ],
+            false,
+        );
+        assert_eq!(report["method"], "precomputed-rho");
+        assert_eq!(report["status"], "budget_exhausted");
+        assert_eq!(report["verified"], false);
+        assert!(report["scalar"].is_null());
+        assert_eq!(report["planted_recovered"], false);
+        assert!(
+            report["reason"].as_str().is_some_and(|r| !r.is_empty()),
+            "an exhausted precomputed-rho budget must carry a reason"
+        );
+    }
+}
+
+#[test]
 fn index_calculus_executes_relation_collection_la_and_descent_on_both_exact_curves() {
     static SERIAL: AtomicU64 = AtomicU64::new(0);
     for curve in ["ECC2-130", "ECCp-130"] {

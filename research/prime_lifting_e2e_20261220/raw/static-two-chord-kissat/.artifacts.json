@@ -1,0 +1,8 @@
+{
+ "schema": "artifacts.manifest/v1",
+ "files": {
+  "planted.drat.gz": {"sha256": "23b52b298dde999a1da95e23aceccd57eaae9588ece8185b7ececa3629087d5e", "bytes": 176011106},
+  "planted.solution": {"sha256": "660953b35b93ec01b5c1fcb16e757dd2e08a24eea28c88bc11597041fc7bac7a", "bytes": 102801},
+  "planted.solver.log": {"sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "bytes": 0}
+ }
+}

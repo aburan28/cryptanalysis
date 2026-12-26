@@ -1,0 +1,5 @@
+name = "LangeWinterhofInterpBound"
+defaultTargets = ["LangeWinterhofInterpBound"]
+
+[[lean_lib]]
+name = "LangeWinterhofInterpBound"

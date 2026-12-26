@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760">
+<style>
+  text { font-family: DejaVu Sans, Arial, Helvetica, sans-serif; fill: #18212b; }
+  .title { font-size: 16.5px; font-weight: 700; }
+  .subtitle { font-size: 9.8px; fill: #4a5568; }
+  .ptitle { font-size: 12px; font-weight: 700; fill: #0f172a; }
+  .axis { stroke: #334155; stroke-width: 1.1; }
+  .grid { stroke: #e2e8f0; stroke-width: 0.8; stroke-dasharray: 3,3; }
+  .tick { font-size: 9.2px; fill: #475569; }
+  .lbl { font-size: 9.8px; font-weight: 600; fill: #334155; }
+  .note { font-size: 8.8px; fill: #334155; }
+  .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+</style>
+<rect x="0" y="0" width="1120" height="760" fill="#f8fafc"/>
+<text x="24" y="27" class="title">Wave 53B: Binary Semaev Merge-Tree Topology, Transfer-Matrix DP, &amp; Memory-Charged vOW Crossover</text>
+<text x="24" y="44" class="subtitle">BIN-SEMAEV-MERGE-TREE-DP-20261225 | 64 live msolve 0.11.0 F4 solves (0/36 lower d_F4, 36/36 GB witness parity), 78/78 symbolic DP parity, 2106/2106 t*=m*, 51 Lean 4 theorems (0 sorry) [pcc:unverified]</text>
+<rect x="20" y="56" width="530" height="330" class="card"/>
+<rect x="570" y="56" width="530" height="330" class="card"/>
+<rect x="20" y="404" width="530" height="336" class="card"/>
+<rect x="570" y="404" width="530" height="336" class="card"/>
+<text x="34" y="78" class="ptitle">A. Live msolve 0.11.0 F4 Peak Macaulay Matrix Cells (log10) by Merge Tree</text>
+<line x1="76" y1="297.5" x2="530" y2="297.5" class="grid"/>
+<text x="68" y="300.5" text-anchor="end" class="tick">10^6</text>
+<line x1="76" y1="236.4" x2="530" y2="236.4" class="grid"/>
+<text x="68" y="239.4" text-anchor="end" class="tick">10^7</text>
+<line x1="76" y1="175.4" x2="530" y2="175.4" class="grid"/>
+<text x="68" y="178.4" text-anchor="end" class="tick">10^8</text>
+<line x1="76" y1="114.3" x2="530" y2="114.3" class="grid"/>
+<text x="68" y="117.3" text-anchor="end" class="tick">10^9</text>
+<line x1="76" y1="96" x2="76" y2="328" class="axis"/>
+<line x1="76" y1="328" x2="530" y2="328" class="axis"/>
+<rect x="97.6" y="288.9" width="15.0" height="39.1" fill="#2563eb" rx="1.5"/>
+<rect x="115.1" y="237.2" width="15.0" height="90.8" fill="#dc2626" rx="1.5"/>
+<text x="113.8" y="342" text-anchor="middle" class="tick">n5 m4 l2</text>
+<rect x="173.2" y="222.3" width="15.0" height="105.7" fill="#2563eb" rx="1.5"/>
+<rect x="190.8" y="187.6" width="15.0" height="140.4" fill="#dc2626" rx="1.5"/>
+<text x="189.5" y="342" text-anchor="middle" class="tick">n7 m4 l2</text>
+<rect x="248.9" y="217.5" width="15.0" height="110.5" fill="#2563eb" rx="1.5"/>
+<rect x="266.4" y="150.7" width="15.0" height="177.3" fill="#dc2626" rx="1.5"/>
+<text x="265.2" y="342" text-anchor="middle" class="tick">n9 m4 l2</text>
+<rect x="324.6" y="200.9" width="15.0" height="127.1" fill="#2563eb" rx="1.5"/>
+<rect x="342.1" y="121.4" width="15.0" height="206.6" fill="#dc2626" rx="1.5"/>
+<text x="340.8" y="342" text-anchor="middle" class="tick">n11 m4 l2</text>
+<rect x="391.5" y="224.8" width="15.0" height="103.2" fill="#2563eb" rx="1.5"/>
+<rect x="409.0" y="197.6" width="15.0" height="130.4" fill="#d97706" rx="1.5"/>
+<rect x="426.5" y="198.0" width="15.0" height="130.0" fill="#dc2626" rx="1.5"/>
+<text x="416.5" y="342" text-anchor="middle" class="tick">n5 m5 l2</text>
+<rect x="467.2" y="163.1" width="15.0" height="164.9" fill="#2563eb" rx="1.5"/>
+<rect x="484.7" y="130.1" width="15.0" height="197.9" fill="#d97706" rx="1.5"/>
+<rect x="502.2" y="144.6" width="15.0" height="183.4" fill="#dc2626" rx="1.5"/>
+<text x="492.2" y="342" text-anchor="middle" class="tick">n7 m5 l2</text>
+<rect x="76" y="356" width="10" height="10" fill="#2563eb" rx="1.5"/>
+<text x="90" y="365" class="note">Caterpillar</text>
+<rect x="221" y="356" width="10" height="10" fill="#dc2626" rx="1.5"/>
+<text x="235" y="365" class="note">Balanced (m4 / m5 2-2-1)</text>
+<rect x="366" y="356" width="10" height="10" fill="#d97706" rx="1.5"/>
+<text x="380" y="365" class="note">Hybrid 2-3 (m5)</text>
+<rect x="82" y="100" width="248" height="28" fill="#ffffff" fill-opacity="0.93" stroke="#cbd5e1" rx="3"/>
+<text x="87" y="111" class="note" style="font-weight:700;fill:#0f172a">0/36 non-caterpillar trees lower d_F4</text>
+<text x="87" y="122" class="note">Caterpillar 2x-20x smaller peak matrix (35/36)</text>
+<text x="36" y="212.0" text-anchor="middle" class="lbl" transform="rotate(-90 36 212.0)">Peak Macaulay cells (rows x cols)</text>
+<text x="584" y="78" class="ptitle">B. Transfer-Matrix DP Obstruction: Symbolic 2^(m-1) &amp; Value-Table 2^n</text>
+<line x1="626" y1="328.0" x2="1080" y2="328.0" class="grid"/>
+<text x="618" y="331.0" text-anchor="end" class="tick">2^0</text>
+<line x1="626" y1="290.9" x2="1080" y2="290.9" class="grid"/>
+<text x="618" y="293.9" text-anchor="end" class="tick">2^2</text>
+<line x1="626" y1="253.8" x2="1080" y2="253.8" class="grid"/>
+<text x="618" y="256.8" text-anchor="end" class="tick">2^4</text>
+<line x1="626" y1="216.6" x2="1080" y2="216.6" class="grid"/>
+<text x="618" y="219.6" text-anchor="end" class="tick">2^6</text>
+<line x1="626" y1="179.5" x2="1080" y2="179.5" class="grid"/>
+<text x="618" y="182.5" text-anchor="end" class="tick">2^8</text>
+<line x1="626" y1="142.4" x2="1080" y2="142.4" class="grid"/>
+<text x="618" y="145.4" text-anchor="end" class="tick">2^10</text>
+<line x1="626" y1="105.3" x2="1080" y2="105.3" class="grid"/>
+<text x="618" y="108.3" text-anchor="end" class="tick">2^12</text>
+<text x="655.6" y="342" text-anchor="middle" class="tick">m=2</text>
+<text x="754.3" y="342" text-anchor="middle" class="tick">m=3</text>
+<text x="853.0" y="342" text-anchor="middle" class="tick">m=4</text>
+<text x="951.7" y="342" text-anchor="middle" class="tick">m=5</text>
+<text x="1050.4" y="342" text-anchor="middle" class="tick">m=6</text>
+<line x1="626" y1="96" x2="626" y2="328" class="axis"/>
+<line x1="626" y1="328" x2="1080" y2="328" class="axis"/>
+<path d="M655.6,309.4 L754.3,290.9 L853.0,272.3 L951.7,253.8 L1050.4,235.2" fill="none" stroke="#2563eb" stroke-width="2.3"/>
+<circle cx="655.6" cy="309.4" r="4.2" fill="#2563eb" stroke="#fff" stroke-width="1"/>
+<text x="655.6" y="301.4" text-anchor="middle" class="note" style="fill:#1d4ed8;font-weight:700">deg 2</text>
+<circle cx="754.3" cy="290.9" r="4.2" fill="#2563eb" stroke="#fff" stroke-width="1"/>
+<text x="754.3" y="282.9" text-anchor="middle" class="note" style="fill:#1d4ed8;font-weight:700">deg 4</text>
+<circle cx="853.0" cy="272.3" r="4.2" fill="#2563eb" stroke="#fff" stroke-width="1"/>
+<text x="853.0" y="264.3" text-anchor="middle" class="note" style="fill:#1d4ed8;font-weight:700">deg 8</text>
+<circle cx="951.7" cy="253.8" r="4.2" fill="#2563eb" stroke="#fff" stroke-width="1"/>
+<text x="951.7" y="245.8" text-anchor="middle" class="note" style="fill:#1d4ed8;font-weight:700">deg 16</text>
+<circle cx="1050.4" cy="235.2" r="4.2" fill="#2563eb" stroke="#fff" stroke-width="1"/>
+<text x="1050.4" y="250.2" text-anchor="middle" class="note" style="fill:#1d4ed8;font-weight:700">deg 32</text>
+<line x1="626" y1="123.8" x2="1080" y2="123.8" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="6,4"/>
+<text x="1076" y="118.8" text-anchor="end" class="note" style="fill:#b91c1c;font-weight:700">Value-table DP full state width at n=11: 2^11 = 2048 (Omega(2^n))</text>
+<line x1="626" y1="225.9" x2="1080" y2="225.9" stroke="#059669" stroke-width="1.8" stroke-dasharray="4,3"/>
+<text x="1076" y="220.9" text-anchor="end" class="note" style="fill:#047857;font-weight:700">Pollard rho baseline at n=11: 2^5.5 = 45.3</text>
+<rect x="636" y="146.1" width="290" height="46" fill="#ffffff" fill-opacity="0.95" stroke="#cbd5e1" rx="4"/>
+<text x="642" y="160.1" class="note" style="font-weight:700">All 13 trees (m=2..6, n=7,11): 78/78 monic parity</text>
+<text x="642" y="172.1" class="note">Exact S_(m+1) degree 2^(m-1): 2 -&gt; 4 -&gt; 8 -&gt; 16 -&gt; 32</text>
+<text x="642" y="184.1" class="note">Value-table DP: 120/120 toy recovery, Omega(2^n) space</text>
+<text x="853.0" y="374" text-anchor="middle" class="lbl">Number of factor-base leaves m</text>
+<text x="586" y="212.0" text-anchor="middle" class="lbl" transform="rotate(-90 586 212.0)">Log2 scale (deg / state count)</text>
+<text x="34" y="426" class="ptitle">C. IDEA-20261016-7a138a Cut-Closure Gate: phi_D(P_u) / phi_D(null)</text>
+<rect x="76" y="506.9" width="454" height="45.7" fill="#dbeafe" fill-opacity="0.7"/>
+<text x="526" y="502.9" text-anchor="end" class="note" style="fill:#1d4ed8;font-weight:700">H_gen band [0.85, 1.15]</text>
+<line x1="76" y1="682.0" x2="530" y2="682.0" class="grid"/>
+<text x="68" y="685.0" text-anchor="end" class="tick">0.0</text>
+<line x1="76" y1="605.9" x2="530" y2="605.9" class="grid"/>
+<text x="68" y="608.9" text-anchor="end" class="tick">0.5</text>
+<line x1="76" y1="529.7" x2="530" y2="529.7" class="grid"/>
+<text x="68" y="532.7" text-anchor="end" class="tick">1.0</text>
+<line x1="76" y1="453.6" x2="530" y2="453.6" class="grid"/>
+<text x="68" y="456.6" text-anchor="end" class="tick">1.5</text>
+<line x1="76" y1="446" x2="76" y2="682" class="axis"/>
+<line x1="76" y1="682" x2="530" y2="682" class="axis"/>
+<rect x="82.5" y="682.0" width="22" height="2.0" fill="#059669" rx="1.5"/>
+<text x="93.5" y="695" text-anchor="middle" class="tick">Leaf V_1</text>
+<text x="93.5" y="706" text-anchor="middle" class="tick">(ctrl)</text>
+<text x="93.5" y="674" text-anchor="middle" class="note" style="fill:#047857;font-weight:700">0.00</text>
+<rect x="117.4" y="504.7" width="22" height="177.3" fill="#2563eb" rx="1.5"/>
+<text x="128.4" y="695" text-anchor="middle" class="tick">n5</text>
+<text x="128.4" y="706" text-anchor="middle" class="tick">l2</text>
+<rect x="152.3" y="526.7" width="22" height="155.3" fill="#2563eb" rx="1.5"/>
+<text x="163.3" y="695" text-anchor="middle" class="tick">n5</text>
+<text x="163.3" y="706" text-anchor="middle" class="tick">l3</text>
+<rect x="187.2" y="481.7" width="22" height="200.3" fill="#2563eb" rx="1.5"/>
+<text x="198.2" y="695" text-anchor="middle" class="tick">n5</text>
+<text x="198.2" y="706" text-anchor="middle" class="tick">l4</text>
+<rect x="222.2" y="499.0" width="22" height="183.0" fill="#2563eb" rx="1.5"/>
+<text x="233.2" y="695" text-anchor="middle" class="tick">n7</text>
+<text x="233.2" y="706" text-anchor="middle" class="tick">l2</text>
+<rect x="257.1" y="516.2" width="22" height="165.8" fill="#2563eb" rx="1.5"/>
+<text x="268.1" y="695" text-anchor="middle" class="tick">n7</text>
+<text x="268.1" y="706" text-anchor="middle" class="tick">l3</text>
+<rect x="292.0" y="528.9" width="22" height="153.1" fill="#2563eb" rx="1.5"/>
+<text x="303.0" y="695" text-anchor="middle" class="tick">n7</text>
+<text x="303.0" y="706" text-anchor="middle" class="tick">l4</text>
+<rect x="326.9" y="531.5" width="22" height="150.5" fill="#2563eb" rx="1.5"/>
+<text x="337.9" y="695" text-anchor="middle" class="tick">n9</text>
+<text x="337.9" y="706" text-anchor="middle" class="tick">l2</text>
+<rect x="361.8" y="529.7" width="22" height="152.3" fill="#2563eb" rx="1.5"/>
+<text x="372.8" y="695" text-anchor="middle" class="tick">n9</text>
+<text x="372.8" y="706" text-anchor="middle" class="tick">l3</text>
+<rect x="396.8" y="529.7" width="22" height="152.3" fill="#2563eb" rx="1.5"/>
+<text x="407.8" y="695" text-anchor="middle" class="tick">n9</text>
+<text x="407.8" y="706" text-anchor="middle" class="tick">l4</text>
+<rect x="431.7" y="519.8" width="22" height="162.2" fill="#2563eb" rx="1.5"/>
+<text x="442.7" y="695" text-anchor="middle" class="tick">n11</text>
+<text x="442.7" y="706" text-anchor="middle" class="tick">l2</text>
+<rect x="466.6" y="542.9" width="22" height="139.1" fill="#2563eb" rx="1.5"/>
+<text x="477.6" y="695" text-anchor="middle" class="tick">n11</text>
+<text x="477.6" y="706" text-anchor="middle" class="tick">l3</text>
+<rect x="501.5" y="531.6" width="22" height="150.4" fill="#2563eb" rx="1.5"/>
+<text x="512.5" y="695" text-anchor="middle" class="tick">n11</text>
+<text x="512.5" y="706" text-anchor="middle" class="tick">l4</text>
+<line x1="76" y1="605.9" x2="530" y2="605.9" stroke="#059669" stroke-width="1.6" stroke-dasharray="5,3"/>
+<rect x="318" y="588.9" width="208" height="14" fill="#ffffff" fill-opacity="0.94" stroke="#86efac" rx="3"/>
+<text x="522" y="598.9" text-anchor="end" class="note" style="fill:#047857;font-weight:700">H_struct threshold (&lt;= 0.50; NOT reached)</text>
+<rect x="82" y="450" width="315" height="28" fill="#ffffff" fill-opacity="0.93" stroke="#cbd5e1" rx="3"/>
+<text x="87" y="461" class="note" style="font-weight:700">Mean internal phi_ratio = 1.038 (254/254 d_zero within +-1 of null)</text>
+<text x="87" y="472" class="note">Affine leaf pos control: 48/48 d_zero=1 | Cut entropy D(571) = 65</text>
+<text x="36" y="564.0" text-anchor="middle" class="lbl" transform="rotate(-90 36 564.0)">Closure-leak ratio phi_D / phi_null</text>
+<text x="584" y="426" class="ptitle">D. Semaev vs Coherent vOW (6nW) Margin (bits; &gt;0 = Semaev wins)</text>
+<line x1="626" y1="658.7" x2="1080" y2="658.7" class="grid"/>
+<text x="618" y="661.7" text-anchor="end" class="tick">-80</text>
+<line x1="626" y1="616.2" x2="1080" y2="616.2" class="grid"/>
+<text x="618" y="619.2" text-anchor="end" class="tick">-40</text>
+<line x1="626" y1="573.6" x2="1080" y2="573.6" class="axis"/>
+<text x="618" y="576.6" text-anchor="end" class="tick">+0</text>
+<line x1="626" y1="531.1" x2="1080" y2="531.1" class="grid"/>
+<text x="618" y="534.1" text-anchor="end" class="tick">+40</text>
+<line x1="626" y1="488.5" x2="1080" y2="488.5" class="grid"/>
+<text x="618" y="491.5" text-anchor="end" class="tick">+80</text>
+<line x1="626" y1="446.0" x2="1080" y2="446.0" class="grid"/>
+<text x="618" y="449.0" text-anchor="end" class="tick">+120</text>
+<text x="632.3" y="694" text-anchor="middle" class="tick">250</text>
+<text x="695.4" y="694" text-anchor="middle" class="tick">300</text>
+<text x="758.4" y="694" text-anchor="middle" class="tick">350</text>
+<text x="821.5" y="694" text-anchor="middle" class="tick">400</text>
+<text x="884.5" y="694" text-anchor="middle" class="tick">450</text>
+<text x="947.6" y="694" text-anchor="middle" class="tick">500</text>
+<text x="1010.6" y="694" text-anchor="middle" class="tick">550</text>
+<text x="1073.7" y="694" text-anchor="middle" class="tick">600</text>
+<line x1="673.9" y1="446" x2="673.9" y2="680" stroke="#94a3b8" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="675.9" y="457" class="note" style="fill:#64748b">B-283</text>
+<line x1="832.8" y1="446" x2="832.8" y2="680" stroke="#94a3b8" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="834.8" y="457" class="note" style="fill:#64748b">B-409</text>
+<line x1="1037.1" y1="446" x2="1037.1" y2="680" stroke="#94a3b8" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="1039.1" y="457" class="note" style="fill:#64748b">B-571</text>
+<line x1="626" y1="446" x2="626" y2="680" class="axis"/>
+<line x1="626" y1="680" x2="1080" y2="680" class="axis"/>
+<path d="M632.3,590.7 L644.9,587.3 L657.5,583.8 L670.1,580.3 L682.8,576.9 L695.4,573.3 L708.0,569.7 L720.6,566.0 L733.2,562.3 L745.8,558.6 L758.4,554.9 L771.0,551.2 L783.6,547.4 L796.2,543.6 L808.9,539.8 L821.5,535.9 L834.1,532.0 L846.7,528.1 L859.3,524.2 L871.9,520.2 L884.5,516.3 L897.1,512.4 L909.8,508.4 L922.4,504.4 L935.0,500.3 L947.6,496.3 L960.2,492.2 L972.8,488.1 L985.4,484.1 L998.0,480.0 L1010.6,475.9 L1023.2,471.8 L1035.9,467.7 L1048.5,463.5 L1061.1,459.3 L1073.7,455.2" fill="none" stroke="#059669" stroke-width="2.1"/>
+<path d="M632.3,645.1 L644.9,642.0 L657.5,638.9 L670.1,635.8 L682.8,632.6 L695.4,629.9 L708.0,626.5 L720.6,623.2 L733.2,619.8 L745.8,616.3 L758.4,612.9 L771.0,609.4 L783.6,605.9 L796.2,602.4 L808.9,599.2 L821.5,595.5 L834.1,591.9 L846.7,588.2 L859.3,584.5 L871.9,580.8 L884.5,577.0 L897.1,573.3 L909.8,569.5 L922.4,566.1 L935.0,562.2 L947.6,558.4 L960.2,554.5 L972.8,550.6 L985.4,546.7 L998.0,542.8 L1010.6,538.8 L1023.2,534.9 L1035.9,531.0 L1048.5,527.4 L1061.1,523.3 L1073.7,519.3" fill="none" stroke="#2563eb" stroke-width="2.1"/>
+<path d="M632.3,664.1 L644.9,661.1 L657.5,658.0 L670.1,655.0 L682.8,651.9 L695.4,650.1 L708.0,646.8 L720.6,643.5 L733.2,640.1 L745.8,636.8 L758.4,633.4 L771.0,629.9 L783.6,626.5 L796.2,623.0 L808.9,620.7 L821.5,617.1 L834.1,613.5 L846.7,609.8 L859.3,606.2 L871.9,602.5 L884.5,598.8 L897.1,595.0 L909.8,591.3 L922.4,588.7 L935.0,584.9 L947.6,581.0 L960.2,577.2 L972.8,573.3 L985.4,569.4 L998.0,565.5 L1010.6,561.6 L1023.2,557.7 L1035.9,553.8 L1048.5,551.0 L1061.1,547.0 L1073.7,543.0" fill="none" stroke="#d97706" stroke-width="2.1"/>
+<path d="M632.3,660.5 L644.9,656.0 L657.5,656.0 L670.1,651.9 L682.8,648.6 L695.4,647.4 L708.0,642.8 L720.6,642.3 L733.2,636.3 L745.8,634.9 L758.4,634.8 L771.0,629.4 L783.6,622.4 L796.2,619.9 L808.9,617.4 L821.5,615.0 L834.1,610.5 L846.7,607.3 L859.3,602.6 L871.9,604.8 L884.5,598.8 L897.1,591.2 L909.8,589.8 L922.4,586.2 L935.0,583.7 L947.6,580.2 L960.2,575.4 L972.8,570.6 L985.4,565.8 L998.0,561.0 L1010.6,563.3 L1023.2,554.8 L1035.9,554.7 L1048.5,548.8 L1061.1,542.9 L1073.7,539.7" fill="none" stroke="#dc2626" stroke-width="2.1"/>
+<rect x="632" y="462" width="248" height="58" fill="#ffffff" fill-opacity="0.95" stroke="#cbd5e1" rx="4"/>
+<line x1="638" y1="474" x2="652" y2="474" stroke="#059669" stroke-width="2.2"/>
+<text x="657" y="477" class="note">M0 time-only (n*=300)</text>
+<line x1="638" y1="487" x2="652" y2="487" stroke="#2563eb" stroke-width="2.2"/>
+<text x="657" y="490" class="note">M2 6nW block sparse (n*=460)</text>
+<line x1="638" y1="500" x2="652" y2="500" stroke="#d97706" stroke-width="2.2"/>
+<text x="657" y="503" class="note">M2 6nW block dense (n*=520)</text>
+<line x1="638" y1="513" x2="652" y2="513" stroke="#dc2626" stroke-width="2.2"/>
+<text x="657" y="516" class="note">M2 6nW mac4 sparse (n*=517; dense 577)</text>
+<text x="853.0" y="728" text-anchor="middle" class="lbl">Binary field degree n (t* = m* at 2106/2106 cells; transfers_to_F_p = false)</text>
+<text x="586" y="563.0" text-anchor="middle" class="lbl" transform="rotate(-90 586 563.0)">vOW minus Semaev margin (bits)</text>
+</svg>

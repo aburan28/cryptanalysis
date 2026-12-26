@@ -1,0 +1,192 @@
+schema: crypto.experiment/v1
+id: EXP-BCPM3-001
+version: 1
+title: Binary [h]P cofactor-projected m=2 and m=3 IC ladder, 2-torsion quotient emptiness, and HOLD-O closure
+status: draft
+owner: antigravity-wave51c
+created: "2026-12-25"
+tags:
+  - binary-ecdlp
+  - index-calculus
+  - cofactor-projection
+  - m3-summation
+  - two-torsion
+  - sylow-coprimality
+  - lean4
+links:
+  protocol: research/bin_cofactor_proj_m3_20261225/PROTOCOL.md
+  results: research/bin_cofactor_proj_m3_20261225/REPORT.md
+question:
+  summary: >-
+    Resolve LEAD-ICB-cofactor-projected-ladder-base (replicating m=2 and executing missing m=3
+    [h]P cofactor-projected factor-base ladders against matched negation Pollard rho and h=1 E(F_p))
+    and LEAD-ICB-cofactor-torsion-quotients (HOLD-O 2-torsion invariant subspace emptiness at prime
+    degrees, Sylow coprimality coset-label capacity, and 2-torsion quotient-chain census) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does [h]P cofactor projection (Arm B) extend its bounded <= h-fold relation yield ceiling
+        and cold S reduction cleanly from m=2 to m=3 across f2m15 (h=2), f2m21 (h=2), f2m27 (h=6),
+        and h in {4, 8} curves while remaining strictly above matched negation Pollard rho and
+        yielding exact 1.0000x on prime-order h=1 E(F_p) [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Are nontrivial 2-torsion translation-invariant F_2-subspaces (V_d = b^{1/4} F_{2^d})
+        completely empty across all 13 prime degrees {13..571} (vs nonempty on composite {12, 16, 20}),
+        and does gcd(h, r) = 1 cap cofactor filter entropy at <= log2(h) <= 2 bits on E and 0 bits
+        on <G> with 0 extra subgroup relations in HOLD-O chains across n in {15, 17, 19, 21, 23} [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Can the exact h-fold (not h^m-fold) yield ceiling for all m >= 2, Sylow coprimality
+        homomorphism collapse, prime-degree subfield emptiness via char-2 Hua identity, and
+        Omega(sqrt(r)) constant-factor barrier be proved in zero-dep Lean 4 v4.34.1 with >= 32
+        theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        m=2 folded-pair class-zero fraction matches 1/h_eff within 10% and pooled yield(B)/yield(A)
+        falls in [0.7*h_eff, 1.3*h_eff] across all 8 binary curves [pcc:unverified].
+      confidence: 0.96
+    - id: P2
+      about: [Q1]
+      text: >-
+        m=3 triple class-zero fraction matches 1/h_eff (not 1/h^3), pooled per-probe yield(B)/yield(A)
+        falls in [0.7*h_eff, 1.3*h_eff], and paired geometric-mean S(A)/S(B) > 1.10 with 95%
+        bootstrap lower bound > 1.0 on f2m21, f2m27, and h in {4, 8} curves [pcc:unverified].
+      confidence: 0.95
+    - id: P3
+      about: [Q1]
+      text: >-
+        Arm B beats Arm C at h in {4, 6, 8}, remains strictly above matched negation Pollard rho
+        (S(B)/S(rho) > 2.0) across all curves and both m=2 and m=3, and prime-order fp24 (h=1)
+        is bit-identical across A, B, C (exact 1.0000x, transfers_to_prime_field_fp: false) [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q2]
+      text: >-
+        All 13 prime degrees {13, 17, 19, 23, 29, 31, 113, 131, 163, 233, 283, 409, 571} have 0
+        nontrivial 2-torsion-invariant subspaces while composite controls {12, 16, 20} yield exact
+        nonempty counts {4, 3, 4} [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q2]
+      text: >-
+        All 11 standardized binary curves satisfy gcd(h, r) = 1 with <= log2(h) <= 2 bits cofactor
+        entropy on E and 0 bits on <G>; all 10 HOLD-O curves across n in {15, 17, 19, 21, 23} add
+        0 subgroup relations beyond [h]P projection [pcc:unverified].
+      confidence: 0.99
+    - id: P6
+      about: [Q3]
+      text: >-
+        Zero-dep Lean 4 v4.34.1 compiles cleanly in < 5 s with >= 32 theorems, 0 sorry, standard
+        axioms only [pcc:unverified].
+      confidence: 0.98
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/bin-cofactor-proj-m3-20261225
+paths:
+  root: research/bin_cofactor_proj_m3_20261225
+  out: research/bin_cofactor_proj_m3_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release unit tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/bin_cofactor_proj_m3_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/bin_cofactor_proj_m3_20261225/lean
+    timeout_s: 120
+  - id: run-audit
+    title: Run Panels 1 and 2 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/bin_cofactor_proj_m3_20261225/native/target/release/bin_cofactor_proj_m3
+      - --seeds
+      - research/bin_cofactor_proj_m3_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-bin-cofactor-proj-m3/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-bin-cofactor-proj-m3/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        All solves verify, fp24 is bit-identical (1.0000x), both m=2 and m=3 yield(B)/yield(A)
+        stay within [0.7*h_eff, 1.3*h_eff], and S(B)/S(rho) > 2.0 on every row [pcc:unverified].
+      verdict: >-
+        Engineering constant-factor confirmation (<= h): [h]P projection lifts both m=2 and m=3
+        binary IC by at most h_eff <= h, never reaches rho, and does not transfer to prime-order E(F_p) [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        All 13 prime degrees have 0 nontrivial 2-torsion-invariant subspaces, composite controls
+        {12, 16, 20} match {4, 3, 4}, all 11 standardized curves have gcd(h,r)=1 and <= 2 bits on E
+        (0 on <G>), and HOLD-O adds 0 subgroup relations on n in {15..23} [pcc:unverified].
+      verdict: >-
+        HOLD-O and LEAD-ICB-cofactor-torsion-quotients closed: 2-torsion translation subspaces are
+        empty at prime degrees and cofactor quotients carry 0 bits inside <G> beyond [h]P [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Lean 4 v4.34.1 compiles cleanly with >= 32 theorems, 0 sorry, standard axioms only [pcc:unverified].
+      verdict: >-
+        Formal structural theorems certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any ECDLP solve fails [k_rec]G == Q verification.
+    - Prime-order h=1 fp24 deviates from exact bit-identical counters across arms A, B, C.
+    - Any composite control fails to exhibit exact nontrivial V_d subspaces or any prime degree exhibits one.
+    - Any Lean theorem contains sorry, axiom, or native_decide.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/bin_cofactor_proj_m3_20261225/REPORT.md
+  required_artifacts:
+    - research/bin_cofactor_proj_m3_20261225/REPORT.md
+    - research/bin_cofactor_proj_m3_20261225/REPORT.svg
+    - research/bin_cofactor_proj_m3_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-bin-cofactor-proj-m3
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

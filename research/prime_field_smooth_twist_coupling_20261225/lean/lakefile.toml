@@ -1,0 +1,6 @@
+name = "smoothTwistCoupling"
+version = "0.1.0"
+defaultTargets = ["SmoothTwistCoupling"]
+
+[[lean_lib]]
+name = "SmoothTwistCoupling"

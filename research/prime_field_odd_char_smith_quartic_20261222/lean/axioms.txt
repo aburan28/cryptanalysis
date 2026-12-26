@@ -1,0 +1,9 @@
+'SmithQuarticDescent.quartic_to_elliptic_ramification' does not depend on any axioms
+'SmithQuarticDescent.quartic_to_elliptic_ramification_unique' depends on axioms: [propext, Quot.sound]
+'SmithQuarticDescent.ciani_quotient_square_identity' depends on axioms: [propext, Quot.sound]
+'SmithQuarticDescent.subfield_trace_matches_res' depends on axioms: [propext]
+'SmithQuarticDescent.split_ciani_zero_trace_ne_weil_res' depends on axioms: [propext, Quot.sound]
+'SmithQuarticDescent.split_ciani_a1_formula' does not depend on any axioms
+'SmithQuarticDescent.v4_involution' does not depend on any axioms
+'SmithQuarticDescent.v4_comm' does not depend on any axioms
+'SmithQuarticDescent.v4_nontrivial_involution_count' does not depend on any axioms

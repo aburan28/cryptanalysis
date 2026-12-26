@@ -1,0 +1,364 @@
+{
+  "branch": "research/prime-m6-slope-height-20261221",
+  "closed_utc": "2026-12-21T23:01:22+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/bin/zsh",
+        "-c",
+        "/usr/bin/time -l .resume/prime_m6_slope_height > research/prime_m6_slope_height_20261221/raw.csv 2> research/prime_m6_slope_height_20261221/raw.stderr"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T22:57:49+00:00",
+      "wall_s": 0.153
+    }
+  ],
+  "commit": "8761490dabdb2db31eb3f6e37d392a8a9d351671",
+  "commit_dirty": false,
+  "created_utc": "2026-12-21T22:57:45+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261221T2257Z-prime-m6-slope-height",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 128,
+      "name": "support_fraction_r2621_h8",
+      "note": "Toy component diagnostic; no cold rho performance claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.013353682
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 128,
+      "name": "setup_fp_r2621_h8",
+      "note": "Toy component diagnostic; no cold rho performance claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 15736.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 128,
+      "name": "hits_r2621_h8",
+      "note": "Toy component diagnostic; no cold rho performance claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 3.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 128,
+      "name": "support_fraction_r2621_h14",
+      "note": "Toy component diagnostic; no cold rho performance claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.022892026
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 128,
+      "name": "setup_fp_r2621_h14",
+      "note": "Toy component diagnostic; no cold rho performance claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 42324.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 128,
+      "name": "hits_r2621_h14",
+      "note": "Toy component diagnostic; no cold rho performance claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 4.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 128,
+      "name": "support_fraction_r33547_h14",
+      "note": "Toy component diagnostic; no cold rho performance claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 128,
+      "name": "setup_fp_r33547_h14",
+      "note": "Toy component diagnostic; no cold rho performance claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 81383.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 128,
+      "name": "hits_r33547_h14",
+      "note": "Toy component diagnostic; no cold rho performance claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 128,
+      "name": "support_fraction_r33547_h33",
+      "note": "Toy component diagnostic; no cold rho performance claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 128,
+      "name": "setup_fp_r33547_h33",
+      "note": "Toy component diagnostic; no cold rho performance claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 416957.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 128,
+      "name": "hits_r33547_h33",
+      "note": "Toy component diagnostic; no cold rho performance claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 128,
+      "name": "support_fraction_r63647_h16",
+      "note": "Toy component diagnostic; no cold rho performance claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 128,
+      "name": "setup_fp_r63647_h16",
+      "note": "Toy component diagnostic; no cold rho performance claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 131549.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 128,
+      "name": "hits_r63647_h16",
+      "note": "Toy component diagnostic; no cold rho performance claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 128,
+      "name": "support_fraction_r63647_h40",
+      "note": "Toy component diagnostic; no cold rho performance claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.003299449
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 128,
+      "name": "setup_fp_r63647_h40",
+      "note": "Toy component diagnostic; no cold rho performance claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 766054.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 128,
+      "name": "hits_r63647_h40",
+      "note": "Toy component diagnostic; no cold rho performance claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 128,
+      "name": "support_fraction_r999377_h32",
+      "note": "Toy component diagnostic; no cold rho performance claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.000715446
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 128,
+      "name": "setup_fp_r999377_h32",
+      "note": "Toy component diagnostic; no cold rho performance claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 753949.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 128,
+      "name": "hits_r999377_h32",
+      "note": "Toy component diagnostic; no cold rho performance claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 128,
+      "name": "support_fraction_r999377_h100",
+      "note": "Toy component diagnostic; no cold rho performance claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.000715446
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 128,
+      "name": "setup_fp_r999377_h100",
+      "note": "Toy component diagnostic; no cold rho performance claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 6910598.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 128,
+      "name": "hits_r999377_h100",
+      "note": "Toy component diagnostic; no cold rho performance claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "peak_rss",
+      "note": "Whole process including exact support diagnostics",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "bytes",
+      "value": 3145728.0
+    }
+  ],
+  "problem": "prime-m6-six-summand-slope",
+  "raw": [
+    {
+      "bytes": 1688,
+      "path": "research/prime_m6_slope_height_20261221/raw.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/5e/5e860c7c07c69cb902c2f8a2f7c2c39c313d13f2167289034664785e1ab5a7ad",
+      "sha256": "5e860c7c07c69cb902c2f8a2f7c2c39c313d13f2167289034664785e1ab5a7ad",
+      "uploaded": false
+    },
+    {
+      "bytes": 2123,
+      "path": "research/prime_m6_slope_height_20261221/raw.stderr",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/af/af39a267dd318557afaf33aa10b79ff7ee0eae43c584c3b621d8916b678b8f72",
+      "sha256": "af39a267dd318557afaf33aa10b79ff7ee0eae43c584c3b621d8916b678b8f72",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_slope_height_20261221/reports/run-20261221T2257Z/report.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_slope_height_20261221/reports/run-20261221T2257Z/mechanism.svg",
+      "research/prime_m6_slope_height_20261221/reports/run-20261221T2257Z/support.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-slope-height",
+  "status": "measured",
+  "summary": "Toy component negative: bounded-height chord-slope pairs plus explicit three-sum lookup retain an Omega(r^(3/5)) optimized cold floor; no ECDLP performance claim",
+  "validation": null
+}

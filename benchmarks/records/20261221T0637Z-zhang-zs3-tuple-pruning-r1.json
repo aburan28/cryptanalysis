@@ -1,0 +1,107 @@
+{
+  "branch": "research/zhang-zs3-tuple-pruning-20261221",
+  "closed_utc": "2026-12-21T06:52:56+00:00",
+  "commands": [
+    {
+      "argv": [
+        "env",
+        "RAYON_NUM_THREADS=1",
+        "OMP_NUM_THREADS=1",
+        "research/zhang_zs3_tuple_pruning_20261221/native/target/release/zs3-tuple-pruning",
+        "--out",
+        "research/zhang_zs3_tuple_pruning_20261221/results-summary.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T06:37:19+00:00",
+      "wall_s": 228.431
+    }
+  ],
+  "commit": "15bbd35d6614054efafffa4462dd4062798c1bf2",
+  "commit_dirty": false,
+  "created_utc": "2026-12-21T06:37:19+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261221T0637Z-zhang-zs3-tuple-pruning-r1",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 8,
+      "name": "gamma_damped_fe_eps20",
+      "note": "Zhang Section 8.2 damped-congruence (P_f=24) fixed-effect scaling exponent K_eps ~ Y^gamma at eps=2^-20 across A in {2,3,4,5}, g in {1,2} (mean of 2 replicates, A/A gap 0.000000; gamma_nf=4.0000) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 3.976933
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 8,
+      "name": "gamma_unit_gaussian_fe_eps20",
+      "note": "Integer-resolving periodized Gaussian (sigma=0.5, Lemma 6.1 residue err 7e-6) fixed-effect scaling exponent at eps=2^-20 (mean of 2 replicates, A/A gap 0.000008) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 3.976026
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 8,
+      "name": "gamma_flat_control_fe_eps20",
+      "note": "Equal-mass flat-spectrum positive calibration control K_eps = ceil((1-eps)N_f) fixed-effect exponent (gamma_nf=4.000000) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 3.976932
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 8,
+      "name": "c_readback_3axis_measured",
+      "note": "PR #2970 constant-map read-back on the 3-axis c=2.1213 candidate after substituting measured gamma=3.976933 (asymptotic crossover 339 bits, tuned 340 bits at D*=1) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 3.154975
+    }
+  ],
+  "problem": "zhang:zs3-tuple-pruning",
+  "raw": [
+    {
+      "bytes": 36747,
+      "path": "research/zhang_zs3_tuple_pruning_20261221/results-summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/01/01fd495ecb7b153e6b401e27bc1e68db391d65aa5ec2043fedb367cb5221dd8f",
+      "sha256": "01fd495ecb7b153e6b401e27bc1e68db391d65aa5ec2043fedb367cb5221dd8f",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/zhang_zs3_tuple_pruning_20261221/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/zhang_zs3_tuple_pruning_20261221/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "zhang-zs3-tuple-pruning-r1",
+  "status": "measured",
+  "summary": "Exact deterministic multi-level Fourier tuple-pruning evaluation (ZS3-TUPLE-PRUNING) across A in {2,3,4,5} (B in {5,10,17,26}), g in {1,2} (N_f up to 2.71e15 tuples), plus core Lean 4 TuplePruning.lean (0 sorry, standard axioms only) and Otto 24-run lab (judged refuted, audit 27 entries intact). Falsifier gamma <= 2.2 did not fire: damped-congruence (P_f=24) reads gamma_fe=3.976933 (99.998-100% of N_f kept at eps=2^-20) and integer-resolving Gaussian (sigma=0.5) reads gamma_fe=3.976026, raising the 3-axis PR #2970 candidate from c=2.1213 (131 bits) back to c=3.1550 (339 bits asym / 340 bits tuned) and leaving zero surviving cells in PR #2970's 72-cell lattice strictly below sqrt(6)=2.4495 [pcc:unverified].",
+  "validation": null
+}
