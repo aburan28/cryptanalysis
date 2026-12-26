@@ -2978,6 +2978,67 @@ dual Frobenius, or Cartier dual. The shared `research-kb`
 CLI remained unavailable. This is no claim of novelty.
 [pcc:unverified]
 
+### Fixed-scheme coordinate algebra is the group algebra
+
+The compact-quotient-trace proposal can be identified
+exactly before attempting an implementation. Since
+`G=ker(1-pi)=J(F_p)` is a constant finite etale group
+scheme, the fixed scheme
+`H=ker(1-phi)` is its Cartier dual. Therefore
+
+`O(H) ~= F_p[G]`
+
+as a Hopf algebra. Under this identification, the
+Poincare fiber character `chi_a` is exactly the group
+basis element `e_a`, and multiplication satisfies
+`chi_a*chi_b=chi_(a+b)`. Thus the compact-coordinate
+quotient expression
+
+`chi_(-T)*[u^m]prod_i(1+u*chi_(a_i)) in O(H)`
+
+is the **same group-algebra element** as the earlier
+coefficient primitive, expressed in the fixed scheme's
+coordinate ring. Passing from an explicit group-basis
+presentation to equations for `ker(1-phi)` changes its
+representation, not the coefficient task. A fast
+coordinate-aware trace algorithm remains possible in
+principle, but a quotient-algebra name alone supplies no
+complexity bound. [pcc:unverified]
+
+The ordinary algebra trace of multiplication by this
+element is `N*f(T)` in `F_p`, by the regular-representation
+identity. When `p` divides `N`, this trace is identically
+zero for **every** input element of `O(H)`, even if
+`f(T)=1`; the dual-Frobenius coherent Lefschetz trace
+above is a different, derived fixed-point invariant and
+still equals `f(T) mod p`. When `p` does not divide `N`,
+dividing the algebra trace by `N` recovers the coefficient,
+but an explicit multiplication matrix has size `N`.
+[pcc:unverified]
+
+In the cyclic prime-to-`p` control `G=Z/n`, choosing a
+generator `Q` identifies `O(H)` with
+`F_p[z]/(z^n-1)` and `chi_(dQ)=z^d`. The aggregate trace
+then asks for the coefficient of `z^(d_T)` in the
+degree-`m` part of `prod_i(1+u*z^(d_i))` modulo
+`z^n-1`. The exponents `d_i,d_T` are discrete logs of
+the supplied group classes relative to that generator;
+assuming them as input would hide the task. Even with
+known exponents, the target coefficient is a modular
+subset-sum count over `M` candidates. This cyclic control
+screens a naive sparse-polynomial implementation, not an
+algorithm using Jacobian coordinates directly.
+[pcc:unverified]
+
+Sources checked for this quotient-algebra lead: the
+preceding group-algebra and dual-Frobenius sections;
+the local `crypto-autoresearcher:knowledge/leads/ecdlp/`
+atlas at `HEAD` had no text match for quotient-algebra
+trace, residue trace, fixed-point trace, or Frobenius
+quotient. The shared `research-kb` executable remained
+unavailable. No priority conclusion follows.
+[pcc:unverified]
+
 The **proper-principal-minor filtration** of this additive
 matrix has no forced early zero at a regular unique witness.
 For its `m x d` evaluation submatrix `E_S`, suppose
