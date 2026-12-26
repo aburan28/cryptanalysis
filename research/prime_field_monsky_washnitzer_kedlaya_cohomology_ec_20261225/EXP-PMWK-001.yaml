@@ -1,0 +1,191 @@
+schema: crypto.experiment/v1
+id: EXP-PMWK-001
+version: 1
+title: Prime-field E(F_p) Monsky-Washnitzer cohomology, Kedlaya Frobenius matrix, & p-adic Coleman integral wall
+status: draft
+owner: antigravity-wave102a
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - monsky-washnitzer
+  - kedlaya-cohomology
+  - hasse-invariant
+  - coleman-integral
+  - smart-anomalous-attack
+  - lean4
+links:
+  protocol: research/prime_field_monsky_washnitzer_kedlaya_cohomology_ec_20261225/PROTOCOL.md
+  results: research/prime_field_monsky_washnitzer_kedlaya_cohomology_ec_20261225/REPORT.md
+question:
+  summary: >-
+    Test and formally prove why Monsky-Washnitzer p-adic rigid cohomology (Kedlaya 2x2
+    Frobenius matrix M_F mod p^2, Deuring Hasse invariant A_p == t mod p, and Z/p^2 Z
+    Coleman / formal elliptic logarithm) recovers #E(F_p) cleanly and breaks anomalous
+    #E(F_p) = p curves in O(log p) yet collapses completely on cold non-anomalous
+    prime-order E(F_p) ECDLP across 5 panels plus >= 150 zero-sorry Core Lean 4 theorems [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do exact O(p) Deuring Hasse invariants A_p on 24 curves (p in [101, 2003]) match
+        exact t mod p (24/24) separating supersingular (A_p = 0) and anomalous (A_p = 1),
+        and does exact Z/p^2 Z Kedlaya Griffiths-Dwork reduction recover Tr(M_F) == t mod p^2
+        and det(M_F) == p mod p^2 on 16/16 curves (p in [11, 59]) [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does the A_p == 1 mod p anomalous classifier + Z/p^2 Z Smart Coleman / formal
+        elliptic logarithm break 64/64 exact ECDLPs across 16 anomalous 12..20b curves in
+        O(log p) (OLS << 0.50, beating W=16 negation Pollard rho by > 10x at 20b) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 cold prime-order 12..18b E(F_p) curves (28,000 targets), do all N-torsion
+        Teichmuller lifts satisfy exact int_O^{Q_Teich} omega_0 == 0 mod p (28,000/28,000),
+        do non-Teichmuller lifts and MW basis 1-form evaluations u_0, u_1, u_2 + Legendre
+        symbols match uniform independence (AUC ~ 0.50, MI_bc ~ 0.000 bits, 0/28 solves),
+        and does W=16 negation Pollard rho verify 112/112 cold solves with O(sqrt(N)) scaling [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can exact coprime-torsion Coleman-integral annihilation (Z/NZ -> Z/p^k Z identically 0
+        for gcd(N,p)=1), 2x2 Cayley-Hamilton for M_F, curve-only invariance, and concrete
+        secp256k1 certification be proved in pure Core Lean 4 v4.34.1 with >= 150 theorems,
+        0 sorry, and standard axioms [propext, Quot.sound] only [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Deuring Hasse invariant achieves 24/24 (100.0%) exact A_p == t mod p with 5/5
+        supersingular and 5/5 anomalous classification, and Kedlaya MW Frobenius matrix
+        achieves 16/16 (100.0%) exact Tr(M_F) == t mod p^2 and det(M_F) == p mod p^2 [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        All 16 anomalous 12..20b curves satisfy A_p == 1 mod p; Smart Z/p^2 Z Coleman log
+        solves 64/64 (100.0%) verified ECDLPs with OLS slope <= 0.15 << 0.50 and beats
+        W=16 negation Pollard rho by > 10x in group operations at 20b [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        All 28 cold prime-order curves have gcd(N,p)=1 and 28,000/28,000 (100.0%) exact
+        Teichmuller Coleman-integral annihilation (0 mod p); non-Teichmuller lifts and MW
+        1-form evaluations yield mean AUC in [0.49, 0.51], MI_bc <= 0.01 bits, max |Z| < 3.8,
+        and 0/28 cold solves; W=16 negation Pollard rho verifies 112/112 cold solves [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q4]
+      text: >-
+        Pure Core Lean 4 v4.34.1 builds cleanly in < 15 s with >= 150 constructive theorems,
+        0 sorry, and standard axioms [propext, Quot.sound] only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-monsky-washnitzer-kedlaya-cohomology-ec-20261225
+paths:
+  root: research/prime_field_monsky_washnitzer_kedlaya_cohomology_ec_20261225
+  out: research/prime_field_monsky_washnitzer_kedlaya_cohomology_ec_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_monsky_washnitzer_kedlaya_cohomology_ec_20261225/native/Cargo.toml
+    timeout_s: 60
+  - id: build-lean
+    title: Verify pure Core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_monsky_washnitzer_kedlaya_cohomology_ec_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_monsky_washnitzer_kedlaya_cohomology_ec_20261225/native/target/release/prime_mw_kedlaya
+      - --seeds
+      - research/prime_field_monsky_washnitzer_kedlaya_cohomology_ec_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-monsky-washnitzer-kedlaya-cohomology-ec/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-monsky-washnitzer-kedlaya-cohomology-ec/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        Panel 1A achieves 24/24 exact A_p == t mod p, Panel 1B achieves 16/16 exact
+        Tr(M_F) == t mod p^2 and det(M_F) == p mod p^2, and Panel 2 achieves 16/16
+        A_p == 1 with 64/64 exact Smart Coleman solves beating W=16 rho by > 10x at 20b [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: Monsky-Washnitzer Frobenius cohomology recovers #E(F_p)
+        cleanly and p-adic Coleman integration breaks anomalous #E(F_p) = p curves in O(log p) [pcc:unverified].
+    - id: R2
+      about: [Q3]
+      when: >-
+        All 28 cold prime-order curves exhibit 28,000/28,000 exact Teichmuller Coleman
+        annihilation, zero lift/1-form leakage (max |Z| < 3.8, 0/28 cold solves), and
+        112/112 verified W=16 negation Pollard rho solves [pcc:unverified].
+      verdict: >-
+        CLOSED_OBSTRUCTED: Monsky-Washnitzer cohomology, Hasse invariants, p-adic Coleman
+        integrals, and rational MW 1-form evaluations provide zero cold-ECDLP advantage
+        over O(sqrt(N)) Pollard rho on non-anomalous prime-order E(F_p) [pcc:unverified].
+    - id: R3
+      about: [Q4]
+      when: >-
+        Core Lean 4 v4.34.1 builds cleanly in < 15 s with >= 150 theorems, 0 sorry,
+        and standard axioms [propext, Quot.sound] only [pcc:unverified].
+      verdict: >-
+        Formal coprime-torsion Coleman annihilation, 2x2 Cayley-Hamilton, curve invariance,
+        and secp256k1 p-adic obstruction theorems certified [pcc:unverified].
+  invalidation:
+    - Any mismatch in Panel 1A A_p == t mod p or Panel 1B Tr(M_F)/det(M_F) mod p^2.
+    - Any failed [k_rec]G == Q verification in Panel 2 Smart/rho or Panel 4 rho solves.
+    - Any nonzero Teichmuller Coleman integral on a gcd(N,p)=1 cold curve in Panel 3A.
+    - Any sorry, custom axiom, or native_decide in Lean 4 formalization.
+  censoring:
+    - Any step exceeding its preregistered timeout is recorded censored and never silently dropped.
+reporting:
+  results_file: research/prime_field_monsky_washnitzer_kedlaya_cohomology_ec_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_monsky_washnitzer_kedlaya_cohomology_ec_20261225/REPORT.md
+    - research/prime_field_monsky_washnitzer_kedlaya_cohomology_ec_20261225/REPORT.svg
+    - research/prime_field_monsky_washnitzer_kedlaya_cohomology_ec_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-monsky-washnitzer-kedlaya-cohomology-ec
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
