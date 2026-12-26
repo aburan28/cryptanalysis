@@ -1,0 +1,39 @@
+{
+  "study_id": "PRIME-POLLARD-STRASSEN-FME-GCD-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T19:56:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612255403,
+  "streams": {
+    "panel1_semiprime_gen": 202612255411,
+    "panel2_curve_gen": 202612255421,
+    "panel2_target_q": 202612255422,
+    "panel2_rho_targets": 202612255423,
+    "panel2_rho_walks": 202612255424,
+    "panel2_s3_factor_base": 202612255425,
+    "panel2_ntt_crosscheck": 202612255426
+  },
+  "panel1_semiprime_bits": [
+    24, 24, 26, 26, 28, 28, 30, 30, 32, 32,
+    34, 34, 36, 36, 38, 38, 39, 39, 40, 40
+  ],
+  "panel1_params": {
+    "min_p_ratio_sqrt_n": 0.72,
+    "max_p_ratio_sqrt_n": 0.98,
+    "timing_repeats": 3,
+    "horner_leaf_threshold": 16
+  },
+  "panel2_curve_bits": [
+    14, 14, 15, 15, 16, 16, 17, 17, 18, 18,
+    19, 19, 20, 20, 21, 21, 21, 22, 22, 22
+  ],
+  "panel2_params": {
+    "min_ntt_two_adicity_small": 10,
+    "min_ntt_two_adicity_large": 13,
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4,
+    "hgcd_base_threshold": 24,
+    "fme_leaf_threshold": 16,
+    "ntt_crosscheck_degree": 64
+  }
+}

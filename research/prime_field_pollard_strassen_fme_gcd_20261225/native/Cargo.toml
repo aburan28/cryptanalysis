@@ -1,0 +1,8 @@
+[package]
+name = "prime_ps_fme_gcd"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "prime_ps_fme_gcd"
+path = "src/main.rs"

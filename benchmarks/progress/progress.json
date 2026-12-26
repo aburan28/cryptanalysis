@@ -37,7 +37,7 @@
   "records": {
     "censored": 17,
     "invalid": 64,
-    "measured": 337,
+    "measured": 341,
     "open": 11
   },
   "repo": "cryptanalysis",
@@ -7013,6 +7013,194 @@
       "unit": "wall_s"
     },
     {
+      "better": "lower",
+      "first": 0.365689,
+      "latest": 0.365689,
+      "latest_derived": {},
+      "metric": "p1_bcj_slope",
+      "points": [
+        {
+          "commit": "21a26dcdbe7a",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1954Z-prime-hgj-bcj-representation",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 53D HGJ & BCJ representation splitting: Z/2^b Z pos control 64/64 verified (HGJ 0.3802, BCJ 0.3657 vs MITM 0.5140); smooth-cofactor 32768/32768 (100.0%) vs 24 prime-order curves 1/R cancellation (R*p=0.9990, max|Z|=1.74); 96/96 E2E ECDLP non-hom HGJ 0.5126 & BCJ 0.6183 lose to W=16 rho 0.5117; 67 Lean 4 theorems (0 sorry)",
+          "value": 0.365689
+        }
+      ],
+      "problem": "ecdlp:prime-hgj-bcj-representation",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.38021,
+      "latest": 0.38021,
+      "latest_derived": {},
+      "metric": "p1_hgj_slope",
+      "points": [
+        {
+          "commit": "21a26dcdbe7a",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1954Z-prime-hgj-bcj-representation",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 53D HGJ & BCJ representation splitting: Z/2^b Z pos control 64/64 verified (HGJ 0.3802, BCJ 0.3657 vs MITM 0.5140); smooth-cofactor 32768/32768 (100.0%) vs 24 prime-order curves 1/R cancellation (R*p=0.9990, max|Z|=1.74); 96/96 E2E ECDLP non-hom HGJ 0.5126 & BCJ 0.6183 lose to W=16 rho 0.5117; 67 Lean 4 theorems (0 sorry)",
+          "value": 0.38021
+        }
+      ],
+      "problem": "ecdlp:prime-hgj-bcj-representation",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.514042,
+      "latest": 0.514042,
+      "latest_derived": {},
+      "metric": "p1_mitm_slope",
+      "points": [
+        {
+          "commit": "21a26dcdbe7a",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1954Z-prime-hgj-bcj-representation",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 53D HGJ & BCJ representation splitting: Z/2^b Z pos control 64/64 verified (HGJ 0.3802, BCJ 0.3657 vs MITM 0.5140); smooth-cofactor 32768/32768 (100.0%) vs 24 prime-order curves 1/R cancellation (R*p=0.9990, max|Z|=1.74); 96/96 E2E ECDLP non-hom HGJ 0.5126 & BCJ 0.6183 lose to W=16 rho 0.5117; 67 Lean 4 theorems (0 sorry)",
+          "value": 0.514042
+        }
+      ],
+      "problem": "ecdlp:prime-hgj-bcj-representation",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.739283,
+      "latest": 1.739283,
+      "latest_derived": {},
+      "metric": "p2_prime_max_abs_z_curve",
+      "points": [
+        {
+          "commit": "21a26dcdbe7a",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 24,
+          "record": "20261225T1954Z-prime-hgj-bcj-representation",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 53D HGJ & BCJ representation splitting: Z/2^b Z pos control 64/64 verified (HGJ 0.3802, BCJ 0.3657 vs MITM 0.5140); smooth-cofactor 32768/32768 (100.0%) vs 24 prime-order curves 1/R cancellation (R*p=0.9990, max|Z|=1.74); 96/96 E2E ECDLP non-hom HGJ 0.5126 & BCJ 0.6183 lose to W=16 rho 0.5117; 67 Lean 4 theorems (0 sorry)",
+          "value": 1.739283
+        }
+      ],
+      "problem": "ecdlp:prime-hgj-bcj-representation",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.998991,
+      "latest": 0.998991,
+      "latest_derived": {},
+      "metric": "p2_prime_r_times_survival",
+      "points": [
+        {
+          "commit": "21a26dcdbe7a",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1954Z-prime-hgj-bcj-representation",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 53D HGJ & BCJ representation splitting: Z/2^b Z pos control 64/64 verified (HGJ 0.3802, BCJ 0.3657 vs MITM 0.5140); smooth-cofactor 32768/32768 (100.0%) vs 24 prime-order curves 1/R cancellation (R*p=0.9990, max|Z|=1.74); 96/96 E2E ECDLP non-hom HGJ 0.5126 & BCJ 0.6183 lose to W=16 rho 0.5117; 67 Lean 4 theorems (0 sorry)",
+          "value": 0.998991
+        }
+      ],
+      "problem": "ecdlp:prime-hgj-bcj-representation",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.8767,
+      "latest": 1.8767,
+      "latest_derived": {
+        "value_over_reference": 0.140059
+      },
+      "metric": "p2_rho_22b_s",
+      "points": [
+        {
+          "commit": "21a26dcdbe7a",
+          "date": "2026-12-25",
+          "derived": {
+            "value_over_reference": 0.140059
+          },
+          "n": 8,
+          "record": "20261225T1954Z-prime-hgj-bcj-representation",
+          "reference": 13.3994,
+          "reference_kind": "baseline",
+          "spread": null,
+          "summary": "Wave 53D HGJ & BCJ representation splitting: Z/2^b Z pos control 64/64 verified (HGJ 0.3802, BCJ 0.3657 vs MITM 0.5140); smooth-cofactor 32768/32768 (100.0%) vs 24 prime-order curves 1/R cancellation (R*p=0.9990, max|Z|=1.74); 96/96 E2E ECDLP non-hom HGJ 0.5126 & BCJ 0.6183 lose to W=16 rho 0.5117; 67 Lean 4 theorems (0 sorry)",
+          "value": 1.8767
+        }
+      ],
+      "problem": "ecdlp:prime-hgj-bcj-representation",
+      "unit": "S"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "p2_smooth_survival",
+      "points": [
+        {
+          "commit": "21a26dcdbe7a",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 32768,
+          "record": "20261225T1954Z-prime-hgj-bcj-representation",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 53D HGJ & BCJ representation splitting: Z/2^b Z pos control 64/64 verified (HGJ 0.3802, BCJ 0.3657 vs MITM 0.5140); smooth-cofactor 32768/32768 (100.0%) vs 24 prime-order curves 1/R cancellation (R*p=0.9990, max|Z|=1.74); 96/96 E2E ECDLP non-hom HGJ 0.5126 & BCJ 0.6183 lose to W=16 rho 0.5117; 67 Lean 4 theorems (0 sorry)",
+          "value": 1.0
+        }
+      ],
+      "problem": "ecdlp:prime-hgj-bcj-representation",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 9.977,
+      "latest": 9.977,
+      "latest_derived": {},
+      "metric": "wall_s",
+      "points": [
+        {
+          "commit": "21a26dcdbe7a",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1954Z-prime-hgj-bcj-representation",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 53D HGJ & BCJ representation splitting: Z/2^b Z pos control 64/64 verified (HGJ 0.3802, BCJ 0.3657 vs MITM 0.5140); smooth-cofactor 32768/32768 (100.0%) vs 24 prime-order curves 1/R cancellation (R*p=0.9990, max|Z|=1.74); 96/96 E2E ECDLP non-hom HGJ 0.5126 & BCJ 0.6183 lose to W=16 rho 0.5117; 67 Lean 4 theorems (0 sorry)",
+          "value": 9.977
+        }
+      ],
+      "problem": "ecdlp:prime-hgj-bcj-representation",
+      "unit": "wall_s"
+    },
+    {
       "better": "higher",
       "first": 1.0,
       "latest": 1.0,
@@ -9164,6 +9352,260 @@
       "unit": "count"
     },
     {
+      "better": "higher",
+      "first": 1.3603,
+      "latest": 1.3603,
+      "latest_derived": {},
+      "metric": "p1_40b_ops_speedup",
+      "points": [
+        {
+          "commit": "76cd2d981f74",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 2,
+          "record": "20261225T2018Z-prime-pollard-strassen-fme-gcd",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 54C Pollard-Strassen FME & Half-GCD obstruction: P1 20/20 balanced 24..40b semiprimes PS ops slope 0.3308 vs TD 0.5086 (1.36x ops win at 40b); P2 20/20 NTT-friendly 14..22b prime-order E(F_p) curves (120/120 matched + 80/80 rho verified, 33758 S_3=0 roots) fme_bsgs 0.6239 (17.2x), fme_gcd 0.6810 (36.5x), s3_fme_m2 0.6169 (31.2x), sub_sqrt B=N^(1/4) 0.9648 (223.8x) all lose strictly to hash_bsgs (0.5231) and O(1)-RAM W=16 Pollard rho (0.5420, 608 B); P3 78 Lean 4 theorems (0 sorry)",
+          "value": 1.3603
+        }
+      ],
+      "problem": "ecdlp:prime-pollard-strassen-fme-gcd",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.3308,
+      "latest": 0.3308,
+      "latest_derived": {},
+      "metric": "p1_ps_ops_slope",
+      "points": [
+        {
+          "commit": "76cd2d981f74",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 20,
+          "record": "20261225T2018Z-prime-pollard-strassen-fme-gcd",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.3128,
+            0.3489
+          ],
+          "summary": "Wave 54C Pollard-Strassen FME & Half-GCD obstruction: P1 20/20 balanced 24..40b semiprimes PS ops slope 0.3308 vs TD 0.5086 (1.36x ops win at 40b); P2 20/20 NTT-friendly 14..22b prime-order E(F_p) curves (120/120 matched + 80/80 rho verified, 33758 S_3=0 roots) fme_bsgs 0.6239 (17.2x), fme_gcd 0.6810 (36.5x), s3_fme_m2 0.6169 (31.2x), sub_sqrt B=N^(1/4) 0.9648 (223.8x) all lose strictly to hash_bsgs (0.5231) and O(1)-RAM W=16 Pollard rho (0.5420, 608 B); P3 78 Lean 4 theorems (0 sorry)",
+          "value": 0.3308
+        }
+      ],
+      "problem": "ecdlp:prime-pollard-strassen-fme-gcd",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.5086,
+      "latest": 0.5086,
+      "latest_derived": {},
+      "metric": "p1_td_ops_slope",
+      "points": [
+        {
+          "commit": "76cd2d981f74",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 20,
+          "record": "20261225T2018Z-prime-pollard-strassen-fme-gcd",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.4973,
+            0.52
+          ],
+          "summary": "Wave 54C Pollard-Strassen FME & Half-GCD obstruction: P1 20/20 balanced 24..40b semiprimes PS ops slope 0.3308 vs TD 0.5086 (1.36x ops win at 40b); P2 20/20 NTT-friendly 14..22b prime-order E(F_p) curves (120/120 matched + 80/80 rho verified, 33758 S_3=0 roots) fme_bsgs 0.6239 (17.2x), fme_gcd 0.6810 (36.5x), s3_fme_m2 0.6169 (31.2x), sub_sqrt B=N^(1/4) 0.9648 (223.8x) all lose strictly to hash_bsgs (0.5231) and O(1)-RAM W=16 Pollard rho (0.5420, 608 B); P3 78 Lean 4 theorems (0 sorry)",
+          "value": 0.5086
+        }
+      ],
+      "problem": "ecdlp:prime-pollard-strassen-fme-gcd",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.6239,
+      "latest": 0.6239,
+      "latest_derived": {},
+      "metric": "p2_fme_bsgs_ops30_slope",
+      "points": [
+        {
+          "commit": "76cd2d981f74",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 20,
+          "record": "20261225T2018Z-prime-pollard-strassen-fme-gcd",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.5966,
+            0.6511
+          ],
+          "summary": "Wave 54C Pollard-Strassen FME & Half-GCD obstruction: P1 20/20 balanced 24..40b semiprimes PS ops slope 0.3308 vs TD 0.5086 (1.36x ops win at 40b); P2 20/20 NTT-friendly 14..22b prime-order E(F_p) curves (120/120 matched + 80/80 rho verified, 33758 S_3=0 roots) fme_bsgs 0.6239 (17.2x), fme_gcd 0.6810 (36.5x), s3_fme_m2 0.6169 (31.2x), sub_sqrt B=N^(1/4) 0.9648 (223.8x) all lose strictly to hash_bsgs (0.5231) and O(1)-RAM W=16 Pollard rho (0.5420, 608 B); P3 78 Lean 4 theorems (0 sorry)",
+          "value": 0.6239
+        }
+      ],
+      "problem": "ecdlp:prime-pollard-strassen-fme-gcd",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.681,
+      "latest": 0.681,
+      "latest_derived": {},
+      "metric": "p2_fme_gcd_ops30_slope",
+      "points": [
+        {
+          "commit": "76cd2d981f74",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 20,
+          "record": "20261225T2018Z-prime-pollard-strassen-fme-gcd",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.6596,
+            0.7024
+          ],
+          "summary": "Wave 54C Pollard-Strassen FME & Half-GCD obstruction: P1 20/20 balanced 24..40b semiprimes PS ops slope 0.3308 vs TD 0.5086 (1.36x ops win at 40b); P2 20/20 NTT-friendly 14..22b prime-order E(F_p) curves (120/120 matched + 80/80 rho verified, 33758 S_3=0 roots) fme_bsgs 0.6239 (17.2x), fme_gcd 0.6810 (36.5x), s3_fme_m2 0.6169 (31.2x), sub_sqrt B=N^(1/4) 0.9648 (223.8x) all lose strictly to hash_bsgs (0.5231) and O(1)-RAM W=16 Pollard rho (0.5420, 608 B); P3 78 Lean 4 theorems (0 sorry)",
+          "value": 0.681
+        }
+      ],
+      "problem": "ecdlp:prime-pollard-strassen-fme-gcd",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.5231,
+      "latest": 0.5231,
+      "latest_derived": {},
+      "metric": "p2_hash_bsgs_ops30_slope",
+      "points": [
+        {
+          "commit": "76cd2d981f74",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 20,
+          "record": "20261225T2018Z-prime-pollard-strassen-fme-gcd",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.4744,
+            0.5718
+          ],
+          "summary": "Wave 54C Pollard-Strassen FME & Half-GCD obstruction: P1 20/20 balanced 24..40b semiprimes PS ops slope 0.3308 vs TD 0.5086 (1.36x ops win at 40b); P2 20/20 NTT-friendly 14..22b prime-order E(F_p) curves (120/120 matched + 80/80 rho verified, 33758 S_3=0 roots) fme_bsgs 0.6239 (17.2x), fme_gcd 0.6810 (36.5x), s3_fme_m2 0.6169 (31.2x), sub_sqrt B=N^(1/4) 0.9648 (223.8x) all lose strictly to hash_bsgs (0.5231) and O(1)-RAM W=16 Pollard rho (0.5420, 608 B); P3 78 Lean 4 theorems (0 sorry)",
+          "value": 0.5231
+        }
+      ],
+      "problem": "ecdlp:prime-pollard-strassen-fme-gcd",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.542,
+      "latest": 0.542,
+      "latest_derived": {},
+      "metric": "p2_rho_w16_ops30_slope",
+      "points": [
+        {
+          "commit": "76cd2d981f74",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 80,
+          "record": "20261225T2018Z-prime-pollard-strassen-fme-gcd",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.461,
+            0.623
+          ],
+          "summary": "Wave 54C Pollard-Strassen FME & Half-GCD obstruction: P1 20/20 balanced 24..40b semiprimes PS ops slope 0.3308 vs TD 0.5086 (1.36x ops win at 40b); P2 20/20 NTT-friendly 14..22b prime-order E(F_p) curves (120/120 matched + 80/80 rho verified, 33758 S_3=0 roots) fme_bsgs 0.6239 (17.2x), fme_gcd 0.6810 (36.5x), s3_fme_m2 0.6169 (31.2x), sub_sqrt B=N^(1/4) 0.9648 (223.8x) all lose strictly to hash_bsgs (0.5231) and O(1)-RAM W=16 Pollard rho (0.5420, 608 B); P3 78 Lean 4 theorems (0 sorry)",
+          "value": 0.542
+        }
+      ],
+      "problem": "ecdlp:prime-pollard-strassen-fme-gcd",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.6169,
+      "latest": 0.6169,
+      "latest_derived": {},
+      "metric": "p2_s3_m2_ops30_slope",
+      "points": [
+        {
+          "commit": "76cd2d981f74",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 20,
+          "record": "20261225T2018Z-prime-pollard-strassen-fme-gcd",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.4872,
+            0.7466
+          ],
+          "summary": "Wave 54C Pollard-Strassen FME & Half-GCD obstruction: P1 20/20 balanced 24..40b semiprimes PS ops slope 0.3308 vs TD 0.5086 (1.36x ops win at 40b); P2 20/20 NTT-friendly 14..22b prime-order E(F_p) curves (120/120 matched + 80/80 rho verified, 33758 S_3=0 roots) fme_bsgs 0.6239 (17.2x), fme_gcd 0.6810 (36.5x), s3_fme_m2 0.6169 (31.2x), sub_sqrt B=N^(1/4) 0.9648 (223.8x) all lose strictly to hash_bsgs (0.5231) and O(1)-RAM W=16 Pollard rho (0.5420, 608 B); P3 78 Lean 4 theorems (0 sorry)",
+          "value": 0.6169
+        }
+      ],
+      "problem": "ecdlp:prime-pollard-strassen-fme-gcd",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.9648,
+      "latest": 0.9648,
+      "latest_derived": {},
+      "metric": "p2_sub_sqrt_ops30_slope",
+      "points": [
+        {
+          "commit": "76cd2d981f74",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 20,
+          "record": "20261225T2018Z-prime-pollard-strassen-fme-gcd",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.9206,
+            1.009
+          ],
+          "summary": "Wave 54C Pollard-Strassen FME & Half-GCD obstruction: P1 20/20 balanced 24..40b semiprimes PS ops slope 0.3308 vs TD 0.5086 (1.36x ops win at 40b); P2 20/20 NTT-friendly 14..22b prime-order E(F_p) curves (120/120 matched + 80/80 rho verified, 33758 S_3=0 roots) fme_bsgs 0.6239 (17.2x), fme_gcd 0.6810 (36.5x), s3_fme_m2 0.6169 (31.2x), sub_sqrt B=N^(1/4) 0.9648 (223.8x) all lose strictly to hash_bsgs (0.5231) and O(1)-RAM W=16 Pollard rho (0.5420, 608 B); P3 78 Lean 4 theorems (0 sorry)",
+          "value": 0.9648
+        }
+      ],
+      "problem": "ecdlp:prime-pollard-strassen-fme-gcd",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.952,
+      "latest": 1.952,
+      "latest_derived": {},
+      "metric": "wall_s",
+      "points": [
+        {
+          "commit": "76cd2d981f74",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T2018Z-prime-pollard-strassen-fme-gcd",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 54C Pollard-Strassen FME & Half-GCD obstruction: P1 20/20 balanced 24..40b semiprimes PS ops slope 0.3308 vs TD 0.5086 (1.36x ops win at 40b); P2 20/20 NTT-friendly 14..22b prime-order E(F_p) curves (120/120 matched + 80/80 rho verified, 33758 S_3=0 roots) fme_bsgs 0.6239 (17.2x), fme_gcd 0.6810 (36.5x), s3_fme_m2 0.6169 (31.2x), sub_sqrt B=N^(1/4) 0.9648 (223.8x) all lose strictly to hash_bsgs (0.5231) and O(1)-RAM W=16 Pollard rho (0.5420, 608 B); P3 78 Lean 4 theorems (0 sorry)",
+          "value": 1.952
+        }
+      ],
+      "problem": "ecdlp:prime-pollard-strassen-fme-gcd",
+      "unit": "wall_s"
+    },
+    {
       "better": "lower",
       "first": 1.7999,
       "latest": 1.7999,
@@ -9498,6 +9940,355 @@
       ],
       "problem": "ecdlp:prime-selmer-descent-kummer",
       "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 32.0,
+      "latest": 32.0,
+      "latest_derived": {},
+      "metric": "active_oracle_2a_recovered",
+      "points": [
+        {
+          "commit": "3537b616857c",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1956Z-prime-smooth-twist-coupling",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 54A smooth quadratic-twist E^d(F_p) coupling audit (32 101-smooth twist curves 14..22b): 100% shared-x invariance (S_3, L_2, psi_ell) & Frobenius split, 32/32 active oracle (<0.06 ms) vs 0/102,400 cold S_3 roots, 0.000000b exact MI, 1.000x msolve F4 parity (64 runs), 128/128 verified W=16 Pollard rho parity (Z=+1.05) + 76 Lean 4 theorems (0 sorry)",
+          "value": 32.0
+        }
+      ],
+      "problem": "ecdlp:prime-smooth-twist-coupling",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "cold_s3_mixed_fp_roots",
+      "points": [
+        {
+          "commit": "3537b616857c",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1956Z-prime-smooth-twist-coupling",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 54A smooth quadratic-twist E^d(F_p) coupling audit (32 101-smooth twist curves 14..22b): 100% shared-x invariance (S_3, L_2, psi_ell) & Frobenius split, 32/32 active oracle (<0.06 ms) vs 0/102,400 cold S_3 roots, 0.000000b exact MI, 1.000x msolve F4 parity (64 runs), 128/128 verified W=16 Pollard rho parity (Z=+1.05) + 76 Lean 4 theorems (0 sorry)",
+          "value": 0.0
+        }
+      ],
+      "problem": "ecdlp:prime-smooth-twist-coupling",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "exact_fp2_grid_mi_bits",
+      "points": [
+        {
+          "commit": "3537b616857c",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1956Z-prime-smooth-twist-coupling",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 54A smooth quadratic-twist E^d(F_p) coupling audit (32 101-smooth twist curves 14..22b): 100% shared-x invariance (S_3, L_2, psi_ell) & Frobenius split, 32/32 active oracle (<0.06 ms) vs 0/102,400 cold S_3 roots, 0.000000b exact MI, 1.000x msolve F4 parity (64 runs), 128/128 verified W=16 Pollard rho parity (Z=+1.05) + 76 Lean 4 theorems (0 sorry)",
+          "value": 0.0
+        }
+      ],
+      "problem": "ecdlp:prime-smooth-twist-coupling",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "msolve_s3_df4_ratio",
+      "points": [
+        {
+          "commit": "3537b616857c",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1956Z-prime-smooth-twist-coupling",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 54A smooth quadratic-twist E^d(F_p) coupling audit (32 101-smooth twist curves 14..22b): 100% shared-x invariance (S_3, L_2, psi_ell) & Frobenius split, 32/32 active oracle (<0.06 ms) vs 0/102,400 cold S_3 roots, 0.000000b exact MI, 1.000x msolve F4 parity (64 runs), 128/128 verified W=16 Pollard rho parity (Z=+1.05) + 76 Lean 4 theorems (0 sorry)",
+          "value": 1.0
+        }
+      ],
+      "problem": "ecdlp:prime-smooth-twist-coupling",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 32.0,
+      "latest": 32.0,
+      "latest_derived": {},
+      "metric": "panel1_smooth_curves",
+      "points": [
+        {
+          "commit": "3537b616857c",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1956Z-prime-smooth-twist-coupling",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 54A smooth quadratic-twist E^d(F_p) coupling audit (32 101-smooth twist curves 14..22b): 100% shared-x invariance (S_3, L_2, psi_ell) & Frobenius split, 32/32 active oracle (<0.06 ms) vs 0/102,400 cold S_3 roots, 0.000000b exact MI, 1.000x msolve F4 parity (64 runs), 128/128 verified W=16 Pollard rho parity (Z=+1.05) + 76 Lean 4 theorems (0 sorry)",
+          "value": 32.0
+        }
+      ],
+      "problem": "ecdlp:prime-smooth-twist-coupling",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 2.3603,
+      "latest": 2.3603,
+      "latest_derived": {
+        "value_over_reference": 1.112719
+      },
+      "metric": "pollard_rho_smooth_s",
+      "points": [
+        {
+          "commit": "3537b616857c",
+          "date": "2026-12-25",
+          "derived": {
+            "value_over_reference": 1.112719
+          },
+          "n": 64,
+          "record": "20261225T1956Z-prime-smooth-twist-coupling",
+          "reference": 2.1212,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Wave 54A smooth quadratic-twist E^d(F_p) coupling audit (32 101-smooth twist curves 14..22b): 100% shared-x invariance (S_3, L_2, psi_ell) & Frobenius split, 32/32 active oracle (<0.06 ms) vs 0/102,400 cold S_3 roots, 0.000000b exact MI, 1.000x msolve F4 parity (64 runs), 128/128 verified W=16 Pollard rho parity (Z=+1.05) + 76 Lean 4 theorems (0 sorry)",
+          "value": 2.3603
+        }
+      ],
+      "problem": "ecdlp:prime-smooth-twist-coupling",
+      "unit": "S"
+    },
+    {
+      "better": "lower",
+      "first": 8.959,
+      "latest": 8.959,
+      "latest_derived": {},
+      "metric": "wall_s",
+      "points": [
+        {
+          "commit": "3537b616857c",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1956Z-prime-smooth-twist-coupling",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 54A smooth quadratic-twist E^d(F_p) coupling audit (32 101-smooth twist curves 14..22b): 100% shared-x invariance (S_3, L_2, psi_ell) & Frobenius split, 32/32 active oracle (<0.06 ms) vs 0/102,400 cold S_3 roots, 0.000000b exact MI, 1.000x msolve F4 parity (64 runs), 128/128 verified W=16 Pollard rho parity (Z=+1.05) + 76 Lean 4 theorems (0 sorry)",
+          "value": 8.959
+        }
+      ],
+      "problem": "ecdlp:prime-smooth-twist-coupling",
+      "unit": "wall_s"
+    },
+    {
+      "better": "neutral",
+      "first": 1.000194,
+      "latest": 1.000194,
+      "latest_derived": {},
+      "metric": "continuous_strict_minima_ratio",
+      "points": [
+        {
+          "commit": "e34f7cc1dbfc",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T2027Z-prime-sos-qubo-landscape",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 54B prime-field E(F_p) Lasserre/SoS (Deg-2/Deg-4, 32 curves 6..12b, 12b Z=0.00/+1.41 vs controls 99.6..100%), QUBO/Ising landscape audit (32 curves 10..16b, max|rho1|=0.0034, M_loc/null=1.0002 vs anom/QUBO M_loc=1), live SD/SA/8-rep PT (slopes 0.874..1.149) vs W=16 Pollard rho (48/48, slope 0.569, 254x faster at 18b) + 74 Lean 4 theorems",
+          "value": 1.000194
+        }
+      ],
+      "problem": "ecdlp:prime-sos-qubo-landscape",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.841369,
+      "latest": 0.841369,
+      "latest_derived": {},
+      "metric": "ctrl_anom_mean_rho1",
+      "points": [
+        {
+          "commit": "e34f7cc1dbfc",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T2027Z-prime-sos-qubo-landscape",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 54B prime-field E(F_p) Lasserre/SoS (Deg-2/Deg-4, 32 curves 6..12b, 12b Z=0.00/+1.41 vs controls 99.6..100%), QUBO/Ising landscape audit (32 curves 10..16b, max|rho1|=0.0034, M_loc/null=1.0002 vs anom/QUBO M_loc=1), live SD/SA/8-rep PT (slopes 0.874..1.149) vs W=16 Pollard rho (48/48, slope 0.569, 254x faster at 18b) + 74 Lean 4 theorems",
+          "value": 0.841369
+        }
+      ],
+      "problem": "ecdlp:prime-sos-qubo-landscape",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.003407,
+      "latest": 0.003407,
+      "latest_derived": {},
+      "metric": "max_abs_mean_rho1_ec",
+      "points": [
+        {
+          "commit": "e34f7cc1dbfc",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T2027Z-prime-sos-qubo-landscape",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 54B prime-field E(F_p) Lasserre/SoS (Deg-2/Deg-4, 32 curves 6..12b, 12b Z=0.00/+1.41 vs controls 99.6..100%), QUBO/Ising landscape audit (32 curves 10..16b, max|rho1|=0.0034, M_loc/null=1.0002 vs anom/QUBO M_loc=1), live SD/SA/8-rep PT (slopes 0.874..1.149) vs W=16 Pollard rho (48/48, slope 0.569, 254x faster at 18b) + 74 Lean 4 theorems",
+          "value": 0.003407
+        }
+      ],
+      "problem": "ecdlp:prime-sos-qubo-landscape",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.568834,
+      "latest": 0.568834,
+      "latest_derived": {},
+      "metric": "ols_slope_pollard_rho",
+      "points": [
+        {
+          "commit": "e34f7cc1dbfc",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 48,
+          "record": "20261225T2027Z-prime-sos-qubo-landscape",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 54B prime-field E(F_p) Lasserre/SoS (Deg-2/Deg-4, 32 curves 6..12b, 12b Z=0.00/+1.41 vs controls 99.6..100%), QUBO/Ising landscape audit (32 curves 10..16b, max|rho1|=0.0034, M_loc/null=1.0002 vs anom/QUBO M_loc=1), live SD/SA/8-rep PT (slopes 0.874..1.149) vs W=16 Pollard rho (48/48, slope 0.569, 254x faster at 18b) + 74 Lean 4 theorems",
+          "value": 0.568834
+        }
+      ],
+      "problem": "ecdlp:prime-sos-qubo-landscape",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.079327,
+      "latest": 1.079327,
+      "latest_derived": {},
+      "metric": "ols_slope_sa_l1",
+      "points": [
+        {
+          "commit": "e34f7cc1dbfc",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T2027Z-prime-sos-qubo-landscape",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 54B prime-field E(F_p) Lasserre/SoS (Deg-2/Deg-4, 32 curves 6..12b, 12b Z=0.00/+1.41 vs controls 99.6..100%), QUBO/Ising landscape audit (32 curves 10..16b, max|rho1|=0.0034, M_loc/null=1.0002 vs anom/QUBO M_loc=1), live SD/SA/8-rep PT (slopes 0.874..1.149) vs W=16 Pollard rho (48/48, slope 0.569, 254x faster at 18b) + 74 Lean 4 theorems",
+          "value": 1.079327
+        }
+      ],
+      "problem": "ecdlp:prime-sos-qubo-landscape",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "p2_12b_deg2_gw_z",
+      "points": [
+        {
+          "commit": "e34f7cc1dbfc",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T2027Z-prime-sos-qubo-landscape",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 54B prime-field E(F_p) Lasserre/SoS (Deg-2/Deg-4, 32 curves 6..12b, 12b Z=0.00/+1.41 vs controls 99.6..100%), QUBO/Ising landscape audit (32 curves 10..16b, max|rho1|=0.0034, M_loc/null=1.0002 vs anom/QUBO M_loc=1), live SD/SA/8-rep PT (slopes 0.874..1.149) vs W=16 Pollard rho (48/48, slope 0.569, 254x faster at 18b) + 74 Lean 4 theorems",
+          "value": 0.0
+        }
+      ],
+      "problem": "ecdlp:prime-sos-qubo-landscape",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.996094,
+      "latest": 0.996094,
+      "latest_derived": {},
+      "metric": "p2_ctrl_min_gw_rate",
+      "points": [
+        {
+          "commit": "e34f7cc1dbfc",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T2027Z-prime-sos-qubo-landscape",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 54B prime-field E(F_p) Lasserre/SoS (Deg-2/Deg-4, 32 curves 6..12b, 12b Z=0.00/+1.41 vs controls 99.6..100%), QUBO/Ising landscape audit (32 curves 10..16b, max|rho1|=0.0034, M_loc/null=1.0002 vs anom/QUBO M_loc=1), live SD/SA/8-rep PT (slopes 0.874..1.149) vs W=16 Pollard rho (48/48, slope 0.569, 254x faster at 18b) + 74 Lean 4 theorems",
+          "value": 0.996094
+        }
+      ],
+      "problem": "ecdlp:prime-sos-qubo-landscape",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 11.058,
+      "latest": 11.058,
+      "latest_derived": {},
+      "metric": "wall_s",
+      "points": [
+        {
+          "commit": "e34f7cc1dbfc",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T2027Z-prime-sos-qubo-landscape",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 54B prime-field E(F_p) Lasserre/SoS (Deg-2/Deg-4, 32 curves 6..12b, 12b Z=0.00/+1.41 vs controls 99.6..100%), QUBO/Ising landscape audit (32 curves 10..16b, max|rho1|=0.0034, M_loc/null=1.0002 vs anom/QUBO M_loc=1), live SD/SA/8-rep PT (slopes 0.874..1.149) vs W=16 Pollard rho (48/48, slope 0.569, 254x faster at 18b) + 74 Lean 4 theorems",
+          "value": 11.058
+        }
+      ],
+      "problem": "ecdlp:prime-sos-qubo-landscape",
+      "unit": "wall_s"
     },
     {
       "better": "higher",
