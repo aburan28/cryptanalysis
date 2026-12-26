@@ -1,0 +1,6 @@
+name = "algebraicTorusT2T6XtrRationality"
+version = "0.1.0"
+defaultTargets = ["AlgebraicTorusT2T6XtrRationality"]
+
+[[lean_lib]]
+name = "AlgebraicTorusT2T6XtrRationality"

@@ -1,0 +1,191 @@
+schema: crypto.experiment/v1
+id: EXP-PHPR-001
+version: 1
+title: Higher power-residue characters, Eisenstein/Gauss reciprocity, and Tate-Lichtenbaum r-descent character-vanishing on prime-order E(F_p)
+status: draft
+owner: antigravity-wave93d
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - higher-reciprocity
+  - power-residue-characters
+  - tate-lichtenbaum-descent
+  - character-vanishing
+  - lean4
+links:
+  protocol: research/prime_field_higher_reciprocity_r_descent_20261225/PROTOCOL.md
+  results: research/prime_field_higher_reciprocity_r_descent_20261225/REPORT.md
+question:
+  summary: >-
+    Test whether any higher power-residue character chi_r (r in {2,3,4,5,7}),
+    Eisenstein cubic or Gauss quartic reciprocity projection, or Tate-Lichtenbaum
+    r-descent tangent/Miller line can extract k mod r on cold prime-order E(F_p)
+    (with 60 | (p - 1)), contrasted against O(log p) F_p^* CRT mod-420 and
+    cofactor-divisible E(F_p) 2-/3-/5-descent positive controls [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Across 20 primes (14..22b, 420 | (p - 1), 2,000 targets), do chi_2..chi_7
+        recover 100.0% of k mod r and CRT k mod 420 (8.714 bits in O(log p)), and
+        do Gauss quartic (Z[i]) and Eisenstein cubic (Z[omega]) reciprocity hold
+        on 100.0% of 300 primary-prime pairs each [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across cofactor-divisible E(F_p) curves (12b..20b), do Tate-Lichtenbaum
+        2-descent (x(Q)-x_0), 3-descent (tangent L_T(Q)), and 5-descent (Miller
+        f_{5,T}(Q)) recover 100.0% (1,200/1,200 each) of k mod r in O(log p) with
+        MI_bc matching log_2(r) (1.000, 1.585, 2.322 bits) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 cold prime-order curves (12..18b, 60 | (p - 1), gcd(N, p-1) = 1,
+        28,000 targets), does E(F_p)/rE(F_p) = {0} hold on 100.0% of targets with
+        0/140 rational r-torsion points and 0/28 curves leaking k mod r across
+        chi_2..chi_5 of x(Q), y(Q), x(Q)-x(G), L_G(Q), while W=16 Pollard rho
+        solves 112/112 targets in O(sqrt(N)) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can power-residue homomorphisms, Z[i]/Z[omega] norm multiplicativity,
+        E(F_p)/rE(F_p) = {0}, Hom(E(F_p), F_p^*) = {1}, Miller divisor degrees,
+        generic sqrt(N) wall, and secp256k1 arithmetic coprimality be proved in
+        zero-dep Lean 4 v4.34.1 (>= 120 theorems, 0 sorry) [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        2,000/2,000 exact k mod r (r in {2,3,4,5,7}) and CRT k mod 420 recovery in
+        O(log p) (OLS < 0.15, 8.714 bits theoretical) plus 300/300 Gauss quartic
+        and 300/300 Eisenstein cubic reciprocity identities [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        1,200/1,200 exact k mod 2 (MI_bc ~ 1.000), 1,200/1,200 exact k mod 3 via
+        tangent L_T(Q) (MI_bc ~ 1.585), and 1,200/1,200 exact k mod 5 via Miller
+        f_{5,T}(Q) (MI_bc ~ 2.322) in O(log p) [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        0/140 rational r-torsion pairs, 28,000/28,000 (100.0%) exact r-divisibility
+        Q == [r]([r^{-1} mod N]Q) for r in {2,3,4,5,7}, 0/28 cold curves exceeding
+        |Z_test| >= 4.0 across 448 channels (mean MI_bc < 0.005 bits), and 112/112
+        verified W=16 Pollard rho solves (OLS in [0.40, 0.60]) [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: >-
+        Zero-dep Lean 4 v4.34.1 formalization compiles in < 15 s with >= 120 public
+        theorems, 0 sorry, and standard axioms [propext, Quot.sound] only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-higher-reciprocity-r-descent-20261225
+paths:
+  root: research/prime_field_higher_reciprocity_r_descent_20261225
+  out: research/prime_field_higher_reciprocity_r_descent_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_higher_reciprocity_r_descent_20261225/native/Cargo.toml
+    timeout_s: 15
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization (>= 120 theorems)
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_higher_reciprocity_r_descent_20261225/lean
+    timeout_s: 30
+  - id: run-probe
+    title: Run Panels 1-4 live probes and benchmarks under benchrec
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_higher_reciprocity_r_descent_20261225/native/target/release/prime_higher_reciprocity_r_descent
+      - --seeds
+      - research/prime_field_higher_reciprocity_r_descent_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-higher-reciprocity-r-descent/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-higher-reciprocity-r-descent/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        Panel 1 achieves 2,000/2,000 CRT mod-420 recovery and 300/300 Gauss +
+        300/300 Eisenstein reciprocity; Panel 2 achieves 1,200/1,200 each for
+        2-, 3-, and 5-descent with MI_bc matching log_2(r) [pcc:unverified].
+      verdict: >-
+        Positive controls A (F_p^* characters & reciprocity) and B (Tate-Lichtenbaum
+        r-descent on cofactor-divisible curves) verified [pcc:unverified].
+    - id: R2
+      about: [Q3]
+      when: >-
+        Panel 3 confirms 0/140 rational r-torsion pairs, 28,000/28,000 exact
+        r-divisibility, 0/28 cold curves leaking k mod r across 448 character
+        channels (mean MI_bc < 0.005 bits), and 112/112 verified W=16 Pollard rho
+        solves in O(sqrt(N)) [pcc:unverified].
+      verdict: >-
+        Scoped negative result: prime order forces E(F_p)/rE(F_p) = {0} and
+        Hom(E(F_p), F_p^*) = {1} identically, blocking higher reciprocity and
+        r-descent leakage on cold prime-order E(F_p) [pcc:unverified].
+    - id: R3
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 compiles in < 15 s with >= 120 public theorems, 0 sorry,
+        and standard axioms [propext, Quot.sound] only [pcc:unverified].
+      verdict: >-
+        Higher reciprocity, prime-order r-divisibility, character-vanishing, and
+        secp256k1 coprimality obstructions certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any positive control failure in Panel 1 (< 2,000/2,000 CRT or < 300/300 reciprocity) or Panel 2 (< 1,200/1,200 descent).
+    - Any Pollard rho solve failing [k_rec]G == Q verification.
+    - Any sorry, axiom, or native_decide in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_higher_reciprocity_r_descent_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_higher_reciprocity_r_descent_20261225/REPORT.md
+    - research/prime_field_higher_reciprocity_r_descent_20261225/REPORT.svg
+    - research/prime_field_higher_reciprocity_r_descent_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-higher-reciprocity-r-descent
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

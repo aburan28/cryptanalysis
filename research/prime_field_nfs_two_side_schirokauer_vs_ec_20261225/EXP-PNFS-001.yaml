@@ -1,0 +1,200 @@
+schema: crypto.experiment/v1
+id: EXP-PNFS-001
+version: 1
+title: Two-side quadratic NFS with exact Schirokauer maps for F_p^* DLP vs prime-field E(F_p) lift and homomorphism obstruction
+status: draft
+owner: antigravity-wave78a
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - nfs
+  - schirokauer
+  - rational-reconstruction
+  - index-calculus
+  - lean4
+links:
+  protocol: research/prime_field_nfs_two_side_schirokauer_vs_ec_20261225/PROTOCOL.md
+  results: research/prime_field_nfs_two_side_schirokauer_vs_ec_20261225/REPORT.md
+question:
+  summary: >-
+    Contrast a live sub-rho degree-2 two-side Number Field Sieve (base-m polynomial
+    selection, simultaneous rational/algebraic smoothness, exact Schirokauer maps)
+    for F_p^* DLP (16b..30b) against prime-order E(F_p) (12b..20b, 32 curves),
+    auditing rational-reconstruction norm shrinkage vs zero homomorphism yield,
+    Hom(E(F_p), F_p^+) = {0} vs Smart anomalous lifts, and E(F_p) m=2 S_3 IC vs
+    W=16 <-1>-Pollard rho [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does live zero-dep degree-2 two-side NFS with exact Schirokauer maps achieve
+        100% verified F_p^* DLP recovery across 32 safe primes (16b..30b) with
+        sub-rho OLS scaling alpha_NFS < 0.35 << 0.50 = alpha_rho, beating matched
+        F_p^* W=16 Pollard rho in both operations and wall-clock time at 28b..30b
+        [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 32 cold prime-order E(F_p) curves (12b..20b, 48,000 points), does
+        Euclidean rational reconstruction achieve ~0.50*log2(p) norm compression and
+        ~1.00x Dickman smoothness parity with F_p^* while yielding 0.0% (0/48,000)
+        group relations and null S_3 2-split enrichment, alongside 32/32 gcd(N,p)=1
+        (vs 8/8 anomalous Smart controls) and E(F_p) m=2 S_3 IC (alpha >= 0.65)
+        losing 100% to E(F_p) W=16 <-1>-Pollard rho [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Can two-side quadratic NFS ring homomorphism, exact quadratic norm
+        multiplicativity, 1D/2D Schirokauer additivity & unit-norm trace identity,
+        Hom(Z/NZ, Z/pZ)={0} for distinct primes N!=p, rational-reconstruction
+        non-homomorphism witness, and m=2 Omega(N^{2/3}) vs O(sqrt(N)) separation
+        be proved in zero-dep Lean 4 v4.34.1 with >= 80 theorems and 0 sorry
+        [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        All 32/32 F_p^* DLP instances verify across NFS, single-side IC, and W=16
+        Pollard rho; 2,048/2,048 Schirokauer pairs are exactly additive; alpha_NFS
+        < 0.35 << alpha_rho ~ 0.50; NFS beats F_p^* rho in both ops and wall time
+        at 28b and 30b [pcc:unverified].
+      confidence: 0.96
+    - id: P2
+      about: [Q2]
+      text: >-
+        Across 48,000 cold E(F_p) points on 32 curves, rational reconstruction hits
+        ~0.44..0.50*log2(p) compression and ~1.00x smoothness parity (|Z|<2.5), yet
+        yields 0/48,000 group relations and null S_3 2-split enrichment (pooled
+        |Z|<2.0) [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q2]
+      text: >-
+        All 32/32 ordinary curves satisfy gcd(N,p)=1 with 0/3,200 formal-group lift
+        hits, while 8/8 anomalous #E(F_p)=p controls achieve 512/512 exact Smart
+        additivity and 16/16 verified 1-query solves [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q2]
+      text: >-
+        All 64/64 E(F_p) E2E solves verify; E(F_p) W=16 <-1>-rho scales ~0.50 while
+        E(F_p) m=2 S_3 IC scales >= 0.65 and loses 100% to E(F_p) rho in ops and
+        wall time [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q3]
+      text: >-
+        Zero-dep Lean 4 v4.34.1 formalization builds in < 15 s with >= 80 theorems,
+        0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.98
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-nfs-two-side-schirokauer-vs-ec-20261225
+paths:
+  root: research/prime_field_nfs_two_side_schirokauer_vs_ec_20261225
+  out: research/prime_field_nfs_two_side_schirokauer_vs_ec_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_nfs_two_side_schirokauer_vs_ec_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_nfs_two_side_schirokauer_vs_ec_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1 and 2 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_nfs_two_side_schirokauer_vs_ec_20261225/native/target/release/prime_nfs_vs_ec
+      - --seeds
+      - research/prime_field_nfs_two_side_schirokauer_vs_ec_20261225/SEEDS.json
+      - --out
+      - research/prime_field_nfs_two_side_schirokauer_vs_ec_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_nfs_two_side_schirokauer_vs_ec_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        All 32/32 F_p^* DLP instances verify, 2,048/2,048 Schirokauer pairs match,
+        alpha_NFS < 0.35 << alpha_rho ~ 0.50, and NFS beats F_p^* rho in both ops
+        and wall time at 28b and 30b [pcc:unverified].
+      verdict: >-
+        Positive Control A confirmed: two-side degree-2 NFS with exact Schirokauer
+        maps achieves genuine sub-rho F_p^* DLP scaling beating Pollard rho
+        [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        48,000 E(F_p) rational reconstructions match 2x norm shrinkage & smoothness
+        parity yet yield 0/48,000 group relations and null S_3 enrichment, 32/32
+        curves satisfy gcd(N,p)=1 vs 8/8 anomalous controls, and 64/64 E2E solves
+        show E(F_p) m=2 S_3 IC (alpha >= 0.65) losing 100% to E(F_p) W=16 <-1>-rho
+        [pcc:unverified].
+      verdict: >-
+        Negative ECDLP result confirmed: two-side NFS norm shrinkage and
+        Schirokauer maps do not transfer to ordinary prime-order E(F_p)
+        [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 80 theorems, 0 sorry,
+        and standard axioms only [pcc:unverified].
+      verdict: >-
+        Algebraic two-side NFS vs E(F_p) obstruction formally certified in
+        zero-dependency Lean 4 [pcc:unverified].
+  invalidation:
+    - Any F_p^* DLP solve or Schirokauer additivity test fails verification.
+    - Any rational reconstruction congruence, anomalous control, or E(F_p) E2E solve fails verification.
+    - Lean build fails or contains sorry/axiom/native_decide or < 80 theorems.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_nfs_two_side_schirokauer_vs_ec_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_nfs_two_side_schirokauer_vs_ec_20261225/REPORT.md
+    - research/prime_field_nfs_two_side_schirokauer_vs_ec_20261225/REPORT.svg
+    - research/prime_field_nfs_two_side_schirokauer_vs_ec_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-nfs-two-side-schirokauer-vs-ec
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

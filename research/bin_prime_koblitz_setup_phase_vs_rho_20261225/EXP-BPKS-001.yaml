@@ -1,0 +1,225 @@
+schema: crypto.experiment/v1
+id: EXP-BPKS-001
+version: 1
+title: "Binary Koblitz Setup-Phase Cost vs 2n-Frobenius Pollard Rho and Prime-Field E(F_p) Zero-Compression Audit (LEAD-ICB-koblitz-setup-phase-cost)"
+status: draft
+owner: antigravity-wave73d
+created: "2026-12-25"
+tags:
+  - ecdlp
+  - koblitz-curves
+  - binary-curves
+  - prime-field-curves
+  - index-calculus
+  - setup-phase
+  - frobenius-orbit
+  - sparse-wiedemann
+  - pollard-rho
+  - lean4
+links:
+  protocol: research/bin_prime_koblitz_setup_phase_vs_rho_20261225/PROTOCOL.md
+  results: research/bin_prime_koblitz_setup_phase_vs_rho_20261225/REPORT.md
+  predecessors:
+    - LEAD-ICB-koblitz-setup-phase-cost
+    - KR-RHO-cb1c58
+question:
+  summary: >-
+    Directly auditing LEAD-ICB-koblitz-setup-phase-cost and contrasting against prime-field E(F_p)
+    (n=1): in a one-target binary Koblitz E_a(F_{2^n}) index-calculus pipeline, can 2n-Frobenius
+    orbit compression, 1LP orbit-merged cycle harvesting, 2-core leaf-peeling, exact sparse
+    Wiedemann mod r, and optimal factor-base K sizing cut the reusable setup phase below matched
+    2n-Frobenius-quotiented W=16 Pollard rho (O(sqrt(r/(2n))), O(1) RAM), what is the exact
+    multi-target amortization break-even L* at ECC2K-130/K-163/K-233, and how does prime-field
+    E(F_p) (n=1, |Aut|=2, zero Frobenius compression) compare? [pcc:unverified]
+  questions:
+    - id: Q1
+      text: >-
+        Does Panel 1 certify 100.0% exact Koblitz Frobenius law, eigenvalue lambda_tau mod r,
+        exact 2n-orbit factor-base compression (26x..46x) across n in {13,17,19,23}, and a >>10x..100x
+        setup speedup of engineered_koblitz_setup over naive_koblitz_setup with 100% verified
+        [k_rec]G == Q? [pcc:unverified]
+    - id: Q2
+      text: >-
+        In Panel 2, does reusable setup still dominate one-target cold Koblitz IC (>90% of cost)
+        and scale strictly super-0.50 (alpha_setup > 0.50), losing strictly to matched 2n-Frobenius
+        W=16 Pollard rho (alpha_rho ~ 0.50, O(1) RAM) across all 6 curves and all K-retune
+        multipliers, with calibrated multi-target break-even L* >> 10^5 at ECC2K-130/K-163/K-233? [pcc:unverified]
+    - id: Q3
+      text: >-
+        In Panel 3 across 8 matched 13..23b prime-order E(F_p) curves (64/64 verified cold solves),
+        does n=1 Frobenius triviality collapse symmetry from 2n to 2 (zero Frobenius compression),
+        inflating setup cost at matched order r and leaving prime-field IC strictly dominated by
+        matched negation Pollard rho? [pcc:unverified]
+    - id: Q4
+      text: >-
+        Does lean/KoblitzSetupPhaseVsRho.lean constructively prove >= 65 zero-sorry Lean 4 v4.34.1
+        theorems covering Frobenius algebra, 2n-orbit log transport, 2-core/Wiedemann soundness,
+        one-target super-0.50 setup dominance, L* divergence, and n=1 Frobenius triviality? [pcc:unverified]
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        100.0% exact Frobenius law and 2n-orbit compression across all 6 Koblitz curves; engineered
+        setup beats naive setup by >100x in counted ops (>20x harvest, >10x wall) with 100%
+        verified [k_rec]G == Q. [pcc:unverified]
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Setup accounts for >90% of one-target cold IC cost at n>=17 while descent beats rho online;
+        alpha_setup > 0.50 vs alpha_rho ~ 0.50; one-target cold IC loses to 2n-Frobenius rho on
+        6/6 curves across all K-retune multipliers; L* > 10^5 (ECC2K-130), > 10^7 (K-163), > 10^10 (K-233). [pcc:unverified]
+      confidence: 0.97
+    - id: P3
+      about: [Q3]
+      text: >-
+        All 8 prime-order E(F_p) curves (64/64 verified cold solves) exhibit 100.0% trivial Frobenius
+        (compression 2.00x only), alpha_setup_fp > 0.55, and cold IC / rho > 3.0x on 8/8 curves
+        (transfers_to_prime_field_fp: false). [pcc:unverified]
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: >-
+        lean/KoblitzSetupPhaseVsRho.lean builds in <15 s with >= 65 proved theorems, 0 sorry,
+        and standard axioms only; clean-tree benchrec wall_s < 20 s. [pcc:unverified]
+      confidence: 0.98
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/bin-prime-koblitz-setup-phase-vs-rho-20261225
+paths:
+  root: research/bin_prime_koblitz_setup_phase_vs_rho_20261225
+  out: research/bin_prime_koblitz_setup_phase_vs_rho_20261225/results
+matrix:
+  axes:
+    curve_family: [koblitz-f2n, prime-fp]
+    pipeline: [naive-setup, engineered-ic, matched-pollard-rho]
+  id_template: "{{curve_family}}-{{pipeline}}"
+steps:
+  - id: rust-tests
+    title: "Run zero-dependency Rust unit tests and release build"
+    scope: once
+    runs_on: host
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/bin_prime_koblitz_setup_phase_vs_rho_20261225/native/Cargo.toml
+    timeout_s: 60
+    on_failure: stop
+  - id: lean-proofs
+    title: "Kernel-check core Lean 4 formalization"
+    scope: once
+    runs_on: host
+    cwd: research/bin_prime_koblitz_setup_phase_vs_rho_20261225/lean
+    argv: [lake, build]
+    timeout_s: 60
+    on_failure: stop
+  - id: measure-koblitz-setup-vs-rho
+    title: "Execute Panels 1, 2, and 3 (Koblitz setup vs 2n-Frobenius rho and E(F_p) comparison)"
+    scope: once
+    runs_on: host
+    needs: [rust-tests, lean-proofs]
+    argv:
+      - research/bin_prime_koblitz_setup_phase_vs_rho_20261225/native/target/release/koblitz_setup_vs_rho
+      - --seeds
+      - research/bin_prime_koblitz_setup_phase_vs_rho_20261225/SEEDS.json
+      - --out
+      - research/bin_prime_koblitz_setup_phase_vs_rho_20261225/results/measurements.json
+    timeout_s: 30
+    outputs:
+      - research/bin_prime_koblitz_setup_phase_vs_rho_20261225/results/measurements.json
+    gates:
+      after: [evidence-present]
+    evidence: true
+    on_failure: escalate
+gates:
+  - id: evidence-present
+    kind: checks
+    description: "Structured measurements JSON exists on disk after run"
+    checks:
+      - kind: file_exists
+        path: research/bin_prime_koblitz_setup_phase_vs_rho_20261225/results/measurements.json
+    on_fail: escalate
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      paid: false
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.01
+metrics:
+  - id: panel1-min-ops-speedup
+    kind: derived
+    unit: ratio
+    description: "Minimum engineered vs naive Koblitz setup total-ops speedup across n in {13,17,19,23}"
+    source:
+      file: research/bin_prime_koblitz_setup_phase_vs_rho_20261225/results/measurements.json
+      path: panel1_min_total_ops_speedup
+    primary: true
+  - id: panel2-alpha-setup
+    kind: derived
+    unit: ratio
+    description: "OLS log-log scaling exponent of engineered Koblitz setup GAE vs N_orb = (r-1)/(2n)"
+    source:
+      file: research/bin_prime_koblitz_setup_phase_vs_rho_20261225/results/measurements.json
+      path: panel2_alpha_setup
+    primary: true
+  - id: panel2-alpha-rho
+    kind: derived
+    unit: ratio
+    description: "OLS log-log scaling exponent of matched 2n-Frobenius W=16 Pollard rho vs N_orb"
+    source:
+      file: research/bin_prime_koblitz_setup_phase_vs_rho_20261225/results/measurements.json
+      path: panel2_alpha_rho
+    primary: true
+  - id: panel3-fp-verified-solves
+    kind: derived
+    unit: count
+    description: "Verified cold E(F_p) solves across 8 matched 13..23b prime-order curves (required 64)"
+    source:
+      file: research/bin_prime_koblitz_setup_phase_vs_rho_20261225/results/measurements.json
+      path: panel3_fp_verified_solves
+    primary: true
+outcome:
+  decision_rules:
+    - id: FALSIFIER-INSTRUMENT-FAILURE
+      about: [Q1, Q2, Q3, Q4]
+      when: "falsifier_triggered == true OR panel1_frobenius_exact_pct < 100.0 OR panel2_koblitz_verified_solves < 48 OR panel3_fp_verified_solves < 64"
+      verdict: "falsifier-triggered"
+    - id: CLOSED-ONE-TARGET-SETUP-DOMINATED
+      about: [Q1, Q2, Q3, Q4]
+      when: "panel1_min_total_ops_speedup > 10.0 AND panel2_alpha_setup > 0.50 AND panel2_min_cold_over_rho > 1.0 AND panel3_min_cold_over_rho > 1.0 AND transfers_to_prime_field_fp == false"
+      verdict: "one_target_koblitz_and_fp_setup_strictly_dominated_by_matched_rho"
+  invalidation:
+    - "Any failed [k_rec]G == Q verification across Panels 1, 2, or 3."
+    - "Any Frobenius endomorphism or 2n-orbit compression discrepancy."
+    - "Any sorry or non-standard axiom in lean/KoblitzSetupPhaseVsRho.lean."
+  censoring:
+    - "Clean-tree benchrec runtime must remain strictly < 20 s."
+reporting:
+  results_file: research/bin_prime_koblitz_setup_phase_vs_rho_20261225/REPORT.md
+  required_artifacts:
+    - research/bin_prime_koblitz_setup_phase_vs_rho_20261225/results/measurements.json
+    - research/bin_prime_koblitz_setup_phase_vs_rho_20261225/REPORT.md
+    - research/bin_prime_koblitz_setup_phase_vs_rho_20261225/REPORT.svg
+    - research/bin_prime_koblitz_setup_phase_vs_rho_20261225/REPORT.pdf
+    - research/bin_prime_koblitz_setup_phase_vs_rho_20261225/otto_lab/ledger.jsonl
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+  escalate_on: [gate_failed, step_failed, spec_drift, any_error]

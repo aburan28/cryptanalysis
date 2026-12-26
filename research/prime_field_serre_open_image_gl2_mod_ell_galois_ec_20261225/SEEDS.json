@@ -1,0 +1,81 @@
+{
+  "study_id": "PRIME-SERRE-OPEN-IMAGE-GL2-MOD-ELL-GALOIS-REP-EC-WALL-20261225",
+  "experiment_id": "EXP-PGAL-001",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T15:10:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 2026122510302,
+  "streams": {
+    "panel1a_schoof_curves": 2026122510311,
+    "panel1b_smooth_curves": 2026122510312,
+    "panel1b_smooth_targets": 2026122510313,
+    "panel2_k2_curves": 2026122510321,
+    "panel2_k2_points": 2026122510322,
+    "panel2_k2_targets": 2026122510323,
+    "panel3_cold_curves": 2026122510331,
+    "panel3b_cold_targets": 2026122510332,
+    "panel4_cold_rho_targets": 2026122510341,
+    "panel4_cold_rho_walks": 2026122510342
+  },
+  "panel1a_bit_schedule": [
+    12, 12, 12,
+    13, 13, 13,
+    14, 14, 14,
+    15, 15, 15,
+    16, 16, 16, 16,
+    17, 17, 17, 17,
+    18, 18, 18, 18
+  ],
+  "panel1b_bit_schedule": [
+    14, 14,
+    15, 15,
+    16, 16,
+    17, 17,
+    18, 18,
+    19, 19,
+    20, 20,
+    22, 22
+  ],
+  "panel2_bit_schedule": [
+    12, 12,
+    13, 13,
+    14, 14,
+    15, 15,
+    16, 16,
+    17, 17,
+    18, 18,
+    20, 20
+  ],
+  "panel3_cold_bit_schedule": [
+    12, 12, 12, 12,
+    13, 13, 13, 13,
+    14, 14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16,
+    17, 17, 17, 17,
+    18, 18, 18, 18
+  ],
+  "panel1_params": {
+    "schoof_curves": 24,
+    "schoof_primes": [2, 3, 5, 7, 11, 13, 17],
+    "smooth_curves": 16,
+    "smooth_bound": 19,
+    "smooth_check_primes": [2, 3, 5, 7, 11, 13, 17, 19],
+    "smooth_targets_per_curve": 50
+  },
+  "panel2_params": {
+    "k2_curves": 16,
+    "eigenspace_checks_per_curve": 100
+  },
+  "panel3_params": {
+    "cold_curves": 28,
+    "gl2_primes": [2, 3, 5, 7, 11, 13, 17],
+    "div_poly_primes": [3, 5, 7],
+    "targets_per_curve": 1000
+  },
+  "panel4_params": {
+    "cold_curves": 28,
+    "targets_per_curve": 4,
+    "rho_walk_width": 16
+  }
+}

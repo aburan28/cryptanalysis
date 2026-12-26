@@ -1,0 +1,71 @@
+{
+  "study_id": "PRIME-BULLETPROOFS-IPA-RECURSIVE-FOLDING-MULTI-SCALAR-BINDING-EC-WALL-20261225",
+  "experiment_id": "EXP-PBUL-001",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T17:12:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612251074,
+  "streams": {
+    "panel1_curves": 20261225107411,
+    "panel1_ipa_trials": 20261225107412,
+    "panel2_trapdoor_trials": 20261225107421,
+    "panel2_forking_challenges": 20261225107422,
+    "panel3a_cold_curves": 20261225107431,
+    "panel3a_nums_basis": 20261225107432,
+    "panel3a_box_probes": 20261225107433,
+    "panel3a_transcript_probes": 20261225107434,
+    "panel3a_trapdoor_leak_control": 20261225107435,
+    "panel3b_small_curves": 20261225107436,
+    "panel3b_embeddings": 20261225107437,
+    "panel4_rho_targets": 20261225107441,
+    "panel4_rho_walks": 20261225107442,
+    "panel4_mitm_search": 20261225107443
+  },
+  "panel1_curve_bit_schedule": [
+    12, 12, 12,
+    13, 13, 13,
+    14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16,
+    17, 17, 17, 17,
+    18, 18, 18
+  ],
+  "cold_curve_bit_schedule": [
+    12, 12, 12, 12,
+    13, 13, 13, 13,
+    14, 14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16,
+    17, 17, 17, 17,
+    18, 18, 18, 18
+  ],
+  "panel1_params": {
+    "num_curves": 24,
+    "vector_lengths": [4, 8, 16, 32]
+  },
+  "panel2_params": {
+    "num_curves": 24,
+    "trials_per_curve": 10,
+    "vector_length": 4
+  },
+  "panel3a_params": {
+    "num_curves": 28,
+    "vector_length": 8,
+    "probes_per_curve": 1000,
+    "mi_bins": 8,
+    "small_box_bound": 3
+  },
+  "panel3b_params": {
+    "num_curves": 16,
+    "p_min": 101,
+    "p_max": 443,
+    "trials_per_curve": 10,
+    "vector_length": 4
+  },
+  "panel4_params": {
+    "num_curves": 28,
+    "rho_targets_per_curve": 4,
+    "rho_walk_width": 16,
+    "mitm_vector_length": 4
+  }
+}

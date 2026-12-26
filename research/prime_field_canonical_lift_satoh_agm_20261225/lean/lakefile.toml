@@ -1,0 +1,5 @@
+name = "canonical_lift_satoh_agm_teichmuller_wall"
+defaultTargets = ["CanonicalLiftSatohAgmTeichmullerWall"]
+
+[[lean_lib]]
+name = "CanonicalLiftSatohAgmTeichmullerWall"

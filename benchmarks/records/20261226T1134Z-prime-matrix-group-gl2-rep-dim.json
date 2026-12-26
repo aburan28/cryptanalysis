@@ -1,0 +1,222 @@
+{
+  "branch": "research/prime-matrix-group-gl2-rep-dim-20261225",
+  "closed_utc": "2026-12-26T11:37:45+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_matrix_group_gl2_rep_dim_20261225/native/target/release/prime_gl2_rep_dim",
+        "--seeds",
+        "research/prime_field_matrix_group_gl2_rep_dim_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-matrix-group-gl2-rep-dim/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T11:34:53+00:00",
+      "wall_s": 0.179
+    }
+  ],
+  "commit": "223826a69afc03760b72a98821160b9e075d8ced",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T11:34:53+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-matrix-group-gl2-rep-dim"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1134Z-prime-matrix-group-gl2-rep-dim",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p1_unipotent_ops30_slope",
+      "note": "Panel 1 unipotent U_2(F_p) O(1) Menezes-Wu OLS ops30 slope across 24 primes 12b..22b (24/24 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.0,
+        0.0
+      ],
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p1_split_mw_ic_ops30_slope",
+      "note": "Panel 1 split GL_2(F_p) Menezes-Wu F_p^* IC OLS ops30 slope across 24 primes (24/24 verified, 2.94x faster than rho at 22b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.2342,
+        0.3518
+      ],
+      "unit": "ratio",
+      "value": 0.293
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p1_split_rho_ops30_slope",
+      "note": "Panel 1 matched GL_2(F_p) W=16 Pollard rho OLS ops30 slope across 24 primes (24/24 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4034,
+        0.601
+      ],
+      "unit": "ratio",
+      "value": 0.5022
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p1_nonsplit_mw_ic_ops30_slope",
+      "note": "Panel 1 nonsplit SL_2(F_p) Menezes-Wu Z[i] T_2(F_p) IC OLS ops30 slope across 24 primes (24/24 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.1451,
+        0.3565
+      ],
+      "unit": "ratio",
+      "value": 0.2508
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p1_nonsplit_rho_ops30_slope",
+      "note": "Panel 1 matched SL_2(F_p) W=16 Pollard rho OLS ops30 slope across 24 primes (24/24 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.3232,
+        0.5694
+      ],
+      "unit": "ratio",
+      "value": 0.4463
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "p2_k2_embed_mw_ic_ops30_slope",
+      "note": "Panel 2 k=2 supersingular E(F_p)->SL_2(F_p) Tate embedding + MW Z[i] IC OLS ops30 slope (1600/1600 hom, 16/16 solves, 1.25x faster than rho at 22b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.1155,
+        0.3766
+      ],
+      "unit": "ratio",
+      "value": 0.246
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "p2_k2_rho_ops30_slope",
+      "note": "Panel 2 matched k=2 supersingular E(F_p) W=16 Pollard rho OLS ops30 slope (16/16 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4015,
+        0.6146
+      ],
+      "unit": "ratio",
+      "value": 0.5081
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 32,
+      "name": "p3a_d_min_fp_slope",
+      "note": "Panel 3A cold prime-order E(F_p) d_min(F_p)=ord_N(p) OLS slope across 32 curves 12b..20b (32/32 > 32, median d_min/N=0.4999, 0/160 aux chars <= 32)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.6155,
+        1.1166
+      ],
+      "unit": "ratio",
+      "value": 0.866
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_cold_rho_ops30_slope",
+      "note": "Panel 4 cold prime-order E(F_p) W=16 Pollard rho OLS ops30 slope across 28 curves x 4 seeds = 112 verified solves (608 B O(1) RAM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4646,
+        0.5921
+      ],
+      "unit": "ratio",
+      "value": 0.5284
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 32,
+      "name": "p4_matvec_floor_slope",
+      "note": "Panel 4 cold single d_min x d_min matvec floor OLS slope across 32 curves (69,661x slower than rho at 18b, worse on 28/28 live & 32/32 vs sqrt(N))",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        1.2309,
+        2.2333
+      ],
+      "unit": "ratio",
+      "value": 1.7321
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1-4)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.178
+    }
+  ],
+  "problem": "ecdlp:prime-matrix-group-gl2-rep-dim",
+  "raw": [
+    {
+      "bytes": 36183,
+      "path": "benchmarks/20261225-prime-matrix-group-gl2-rep-dim/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/49/491106fd4fc8654cddb22ff848c6c9844a839750f8c1ba281b8a40ac99c9db94",
+      "sha256": "491106fd4fc8654cddb22ff848c6c9844a839750f8c1ba281b8a40ac99c9db94",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_matrix_group_gl2_rep_dim_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_matrix_group_gl2_rep_dim_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-matrix-group-gl2-rep-dim",
+  "status": "measured",
+  "summary": "Wave 89C GL_2/SL_2 Menezes-Wu collapse vs prime-order E(F_p) faithful rep-dim wall: P1 24/24 all 3 classes (unip O(1) 0.0000, split F_p^* IC 0.2930 vs rho 0.5022, nonsplit Z[i] IC 0.2508 vs rho 0.4463); P2 16/16 k=2 supersingular E(F_p)->SL_2(F_p) (1600/1600 hom & det=1, MW+IC 0.2460 vs rho 0.5081); P3 32/32 cold d_min=ord_N(p)>32 (slope 0.8660, med d_min/N=0.4999, 0/160 aux<=32) & 0/28,000 lift hom (AUC [0.4922,0.5060], max MI_bc 0.000237b); P4 112/112 cold W=16 rho (0.5284, 608 B) vs d_min^2 matvec floor (1.7321, 69,661x at 18b); P5 116 Lean 4 theorems (0 sorry)",
+  "validation": null
+}

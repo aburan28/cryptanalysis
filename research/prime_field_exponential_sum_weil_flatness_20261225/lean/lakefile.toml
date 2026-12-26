@@ -1,0 +1,6 @@
+name = "exponentialSumWeilFlatness"
+version = "0.1.0"
+defaultTargets = ["ExponentialSumWeilFlatness"]
+
+[[lean_lib]]
+name = "ExponentialSumWeilFlatness"

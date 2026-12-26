@@ -1,0 +1,54 @@
+{
+  "study_id": "PRIME-RANDOM-SELF-REDUCIBILITY-SCHNORR-HVZK-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T04:50:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612257103,
+  "streams": {
+    "panel1_curve_gen": 202612257311,
+    "panel1_targets": 202612257312,
+    "panel1_blinding": 202612257313,
+    "panel1_subrho_targets": 202612257314,
+    "panel1_subrho_blinding": 202612257315,
+    "panel2_curve_gen": 202612257321,
+    "panel2_targets": 202612257322,
+    "panel2_rho_walks": 202612257323,
+    "panel3_curve_gen": 202612257331,
+    "panel3a_targets": 202612257332,
+    "panel3a_forking": 202612257333,
+    "panel3a_rho_walks": 202612257334,
+    "panel3b_real_transcripts": 202612257335,
+    "panel3b_sim_transcripts": 202612257336
+  },
+  "panel1_params": {
+    "curve_bits": [16, 18, 20, 22, 24, 25, 26, 28],
+    "deltas": [0.25, 0.125, 0.0625, 0.03125],
+    "oracle_types": ["scalar_interval", "coord_x_prefix"],
+    "target_classes": ["k_eq_1", "k_eq_N_minus_1", "k_eq_half_N", "random_cold"],
+    "subrho_targets_per_curve": 16
+  },
+  "panel2_params": {
+    "curve_bits": [14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 19, 19, 19, 20, 20, 20],
+    "target_classes": [
+      "small_x",
+      "small_y",
+      "smooth_x",
+      "low_hw_x",
+      "square_x",
+      "s3_near_G",
+      "small_slope",
+      "uniform_cold"
+    ],
+    "targets_per_class_per_curve": 4,
+    "rho_walk_width": 16,
+    "semaev_b_sqrt_mult": 5.0,
+    "smooth_bound": 11
+  },
+  "panel3_params": {
+    "curve_bits": [16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 21, 22, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32],
+    "panel3a_targets_per_curve": 10,
+    "panel3a_rho_targets_per_curve": 4,
+    "panel3b_transcripts_per_curve": 2000,
+    "rho_walk_width": 16
+  }
+}

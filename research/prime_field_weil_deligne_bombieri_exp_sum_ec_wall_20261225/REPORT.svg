@@ -1,0 +1,400 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760">
+<style>
+  text { font-family: DejaVu Sans, Arial, Helvetica, sans-serif; fill: #18212b; }
+  .title { font-size: 16px; font-weight: 700; }
+  .subtitle { font-size: 9.6px; fill: #475569; }
+  .ptitle { font-size: 12px; font-weight: 700; fill: #0f172a; }
+  .axis { stroke: #334155; stroke-width: 1.1; }
+  .grid { stroke: #e2e8f0; stroke-width: 0.8; stroke-dasharray: 3,3; }
+  .tick { font-size: 9.0px; fill: #475569; }
+  .lbl { font-size: 9.6px; font-weight: 600; fill: #334155; }
+  .note { font-size: 8.6px; fill: #334155; }
+  .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+</style>
+<rect x="0" y="0" width="1120" height="760" fill="#f8fafc"/>
+<text x="24" y="27" class="title">Wave 104D: Weil-Deligne &amp; Bombieri-Weil Exponential-Sum Cancellation Wall on Prime-Order E(F_p)</text>
+<text x="24" y="44" class="subtitle">PRIME-WEIL-DELIGNE-BOMBIERI-EXPONENTIAL-SUM-CANCELLATION-EC-20261225 | P1: 24/24 F_p^+ resonance | P2: 12,378 Kloosterman (0 viol) | P3A: 16 curves (0 viol, Im(S_y)=0) | P3B/4: 28 curves, 112/112 rho | P5: 225 Lean 4 thms (0 sorry) [pcc:unverified]</text>
+<rect x="20" y="58" width="530" height="328" class="card"/>
+<rect x="570" y="58" width="530" height="328" class="card"/>
+<rect x="20" y="404" width="530" height="336" class="card"/>
+<rect x="570" y="404" width="530" height="336" class="card"/>
+<text x="34" y="80" class="ptitle">A. Coherent F_p^+ Peak vs Bombieri-Weil Square-Root Cancellation</text>
+<line x1="76" y1="338.0" x2="528" y2="338.0" class="grid"/>
+<text x="69" y="341.0" text-anchor="end" class="tick">0</text>
+<line x1="76" y1="288.0" x2="528" y2="288.0" class="grid"/>
+<text x="69" y="291.0" text-anchor="end" class="tick">10</text>
+<line x1="76" y1="238.0" x2="528" y2="238.0" class="grid"/>
+<text x="69" y="241.0" text-anchor="end" class="tick">20</text>
+<line x1="76" y1="188.0" x2="528" y2="188.0" class="grid"/>
+<text x="69" y="191.0" text-anchor="end" class="tick">30</text>
+<line x1="76" y1="138.0" x2="528" y2="138.0" class="grid"/>
+<text x="69" y="141.0" text-anchor="end" class="tick">40</text>
+<line x1="90.9" y1="98" x2="90.9" y2="338" class="grid"/>
+<text x="90.9" y="352" text-anchor="middle" class="tick">100</text>
+<line x1="188.9" y1="98" x2="188.9" y2="338" class="grid"/>
+<text x="188.9" y="352" text-anchor="middle" class="tick">200</text>
+<line x1="318.5" y1="98" x2="318.5" y2="338" class="grid"/>
+<text x="318.5" y="352" text-anchor="middle" class="tick">500</text>
+<line x1="416.5" y1="98" x2="416.5" y2="338" class="grid"/>
+<text x="416.5" y="352" text-anchor="middle" class="tick">1000</text>
+<line x1="514.5" y1="98" x2="514.5" y2="338" class="grid"/>
+<text x="514.5" y="352" text-anchor="middle" class="tick">2000</text>
+<line x1="76" y1="98" x2="76" y2="338" class="axis"/>
+<line x1="76" y1="338" x2="528" y2="338" class="axis"/>
+<line x1="76" y1="318.0" x2="528" y2="318.0" stroke="#94a3b8" stroke-width="1.0" stroke-dasharray="4,3"/>
+<text x="524" y="314.0" text-anchor="end" class="note">Bombieri-Weil ceiling 4*sqrt(p)</text>
+<path d="M92.3,287.8 L129.1,280.8 L160.0,274.2 L186.8,267.8 L210.5,261.7 L235.0,254.8 L254.0,249.0 L274.8,242.2 L293.5,235.7 L312.4,228.6 L329.6,221.7 L345.9,214.8 L361.3,207.9 L376.0,201.0 L390.0,194.0 L403.3,187.1 L416.1,180.1 L428.8,172.8 L441.5,165.3 L453.7,157.7 L466.4,149.4 L479.3,140.6 L492.3,131.3 L514.7,114.2" fill="none" stroke="#dc2626" stroke-width="2.1"/>
+<circle cx="92.3" cy="287.8" r="2.7" fill="#dc2626"/>
+<circle cx="129.1" cy="280.8" r="2.7" fill="#dc2626"/>
+<circle cx="160.0" cy="274.2" r="2.7" fill="#dc2626"/>
+<circle cx="186.8" cy="267.8" r="2.7" fill="#dc2626"/>
+<circle cx="210.5" cy="261.7" r="2.7" fill="#dc2626"/>
+<circle cx="235.0" cy="254.8" r="2.7" fill="#dc2626"/>
+<circle cx="254.0" cy="249.0" r="2.7" fill="#dc2626"/>
+<circle cx="274.8" cy="242.2" r="2.7" fill="#dc2626"/>
+<circle cx="293.5" cy="235.7" r="2.7" fill="#dc2626"/>
+<circle cx="312.4" cy="228.6" r="2.7" fill="#dc2626"/>
+<circle cx="329.6" cy="221.7" r="2.7" fill="#dc2626"/>
+<circle cx="345.9" cy="214.8" r="2.7" fill="#dc2626"/>
+<circle cx="361.3" cy="207.9" r="2.7" fill="#dc2626"/>
+<circle cx="376.0" cy="201.0" r="2.7" fill="#dc2626"/>
+<circle cx="390.0" cy="194.0" r="2.7" fill="#dc2626"/>
+<circle cx="403.3" cy="187.1" r="2.7" fill="#dc2626"/>
+<circle cx="416.1" cy="180.1" r="2.7" fill="#dc2626"/>
+<circle cx="428.8" cy="172.8" r="2.7" fill="#dc2626"/>
+<circle cx="441.5" cy="165.3" r="2.7" fill="#dc2626"/>
+<circle cx="453.7" cy="157.7" r="2.7" fill="#dc2626"/>
+<circle cx="466.4" cy="149.4" r="2.7" fill="#dc2626"/>
+<circle cx="479.3" cy="140.6" r="2.7" fill="#dc2626"/>
+<circle cx="492.3" cy="131.3" r="2.7" fill="#dc2626"/>
+<circle cx="514.7" cy="114.2" r="2.7" fill="#dc2626"/>
+<path d="M92.3,328.4 L124.7,328.3 L149.2,328.4 L173.2,328.2 L196.5,328.0 L215.3,328.2 L231.9,328.1 L249.5,328.1 L266.8,328.3 L283.0,328.1 L297.5,328.2 L308.8,328.1 L321.0,328.2 L333.8,328.0 L344.5,328.0 L354.9,328.1 L364.2,328.1 L373.7,328.1 L382.6,328.0 L391.7,328.3 L399.5,328.0 L407.3,328.1 L413.2,328.3 L417.8,328.1" fill="none" stroke="#0284c7" stroke-width="1.7"/>
+<path d="M92.3,327.6 L124.7,328.2 L149.2,325.8 L173.2,327.4 L196.5,326.9 L214.1,326.2 L230.8,327.4 L242.9,325.8 L254.0,327.3 L267.6,327.1 L279.3,325.4 L290.1,324.9 L300.1,326.4 L307.6,325.6 L314.8,325.8 L321.0,326.0" fill="none" stroke="#16a34a" stroke-width="1.8"/>
+<path d="M92.3,323.7 L124.7,326.7 L149.2,324.4 L173.2,326.3 L196.5,324.5 L214.1,325.8 L230.8,328.1 L242.9,325.7 L254.0,326.1 L267.6,328.5 L279.3,325.6 L290.1,325.1 L300.1,325.8 L307.6,324.9 L314.8,327.2 L321.0,325.3" fill="none" stroke="#7c3aed" stroke-width="1.7" stroke-dasharray="4,2"/>
+<line x1="86" y1="109" x2="100" y2="109" stroke="#dc2626" stroke-width="2.2"/>
+<text x="105" y="112" class="note">F_p^+ linear |S(c)|/sqrt(p) = sqrt(p) (24/24)</text>
+<line x1="86" y1="123" x2="100" y2="123" stroke="#7c3aed" stroke-width="2.2"/>
+<text x="105" y="126" class="note">E(F_p) max |S_xy|/sqrt(p) &lt;= 4 (4,096 sums)</text>
+<line x1="86" y1="137" x2="100" y2="137" stroke="#16a34a" stroke-width="2.2"/>
+<text x="105" y="140" class="note">E(F_p) max |S_x|/sqrt(p) &lt;= 3 (4,906 sums)</text>
+<line x1="86" y1="151" x2="100" y2="151" stroke="#0284c7" stroke-width="2.2"/>
+<text x="105" y="154" class="note">Kloosterman max |K|/sqrt(p) &lt;= 2 (12,378 sums)</text>
+<text x="302.0" y="374" text-anchor="middle" class="lbl">Prime field modulus p (log scale)</text>
+<text x="36" y="218.0" text-anchor="middle" class="lbl" transform="rotate(-90,36,218.0)">Peak |S| / sqrt(p)</text>
+<text x="584" y="80" class="ptitle">B. E(F_p) Full-Curve &amp; Half-Orbit Character Sums (16 Curves, 101..509)</text>
+<line x1="626" y1="338.0" x2="1078" y2="338.0" class="grid"/>
+<text x="619" y="341.0" text-anchor="end" class="tick">0</text>
+<line x1="626" y1="283.5" x2="1078" y2="283.5" class="grid"/>
+<text x="619" y="286.5" text-anchor="end" class="tick">1</text>
+<line x1="626" y1="228.9" x2="1078" y2="228.9" class="grid"/>
+<text x="619" y="231.9" text-anchor="end" class="tick">2</text>
+<line x1="626" y1="174.4" x2="1078" y2="174.4" class="grid"/>
+<text x="619" y="177.4" text-anchor="end" class="tick">3</text>
+<line x1="626" y1="119.8" x2="1078" y2="119.8" class="grid"/>
+<text x="619" y="122.8" text-anchor="end" class="tick">4</text>
+<line x1="636.3" y1="98" x2="636.3" y2="338" class="grid"/>
+<text x="636.3" y="352" text-anchor="middle" class="tick">100</text>
+<line x1="739.0" y1="98" x2="739.0" y2="338" class="grid"/>
+<text x="739.0" y="352" text-anchor="middle" class="tick">200</text>
+<line x1="841.7" y1="98" x2="841.7" y2="338" class="grid"/>
+<text x="841.7" y="352" text-anchor="middle" class="tick">300</text>
+<line x1="944.5" y1="98" x2="944.5" y2="338" class="grid"/>
+<text x="944.5" y="352" text-anchor="middle" class="tick">400</text>
+<line x1="1047.2" y1="98" x2="1047.2" y2="338" class="grid"/>
+<text x="1047.2" y="352" text-anchor="middle" class="tick">500</text>
+<line x1="626" y1="98" x2="626" y2="338" class="axis"/>
+<line x1="626" y1="338" x2="1078" y2="338" class="axis"/>
+<line x1="626" y1="119.8" x2="1078" y2="119.8" stroke="#7c3aed" stroke-width="1.0" stroke-dasharray="4,3"/>
+<text x="1074" y="115.8" text-anchor="end" class="note">4*sqrt(p) (S_y, S_xy)</text>
+<line x1="626" y1="174.4" x2="1078" y2="174.4" stroke="#16a34a" stroke-width="1.0" stroke-dasharray="4,3"/>
+<text x="1074" y="170.4" text-anchor="end" class="note">3*sqrt(p) (S_x)</text>
+<path d="M637.3,197.3 L664.0,187.2 L688.7,223.2 L717.4,185.5 L750.3,210.1 L779.1,174.8 L809.9,168.7 L834.5,183.6 L859.2,155.7 L892.1,200.9 L922.9,176.8 L953.7,178.1 L984.5,193.3 L1009.2,156.4 L1033.8,193.8 L1056.4,183.3" fill="none" stroke="#db2777" stroke-width="1.7"/>
+<circle cx="637.3" cy="197.3" r="2.4" fill="#db2777"/>
+<circle cx="664.0" cy="187.2" r="2.4" fill="#db2777"/>
+<circle cx="688.7" cy="223.2" r="2.4" fill="#db2777"/>
+<circle cx="717.4" cy="185.5" r="2.4" fill="#db2777"/>
+<circle cx="750.3" cy="210.1" r="2.4" fill="#db2777"/>
+<circle cx="779.1" cy="174.8" r="2.4" fill="#db2777"/>
+<circle cx="809.9" cy="168.7" r="2.4" fill="#db2777"/>
+<circle cx="834.5" cy="183.6" r="2.4" fill="#db2777"/>
+<circle cx="859.2" cy="155.7" r="2.4" fill="#db2777"/>
+<circle cx="892.1" cy="200.9" r="2.4" fill="#db2777"/>
+<circle cx="922.9" cy="176.8" r="2.4" fill="#db2777"/>
+<circle cx="953.7" cy="178.1" r="2.4" fill="#db2777"/>
+<circle cx="984.5" cy="193.3" r="2.4" fill="#db2777"/>
+<circle cx="1009.2" cy="156.4" r="2.4" fill="#db2777"/>
+<circle cx="1033.8" cy="193.8" r="2.4" fill="#db2777"/>
+<circle cx="1056.4" cy="183.3" r="2.4" fill="#db2777"/>
+<path d="M637.3,181.6 L664.0,214.5 L688.7,190.1 L717.4,210.7 L750.3,190.3 L779.1,204.8 L809.9,230.2 L834.5,203.9 L859.2,208.1 L892.1,233.9 L922.9,203.0 L953.7,197.3 L984.5,204.6 L1009.2,195.6 L1033.8,220.0 L1056.4,198.9" fill="none" stroke="#7c3aed" stroke-width="1.7"/>
+<circle cx="637.3" cy="181.6" r="2.4" fill="#7c3aed"/>
+<circle cx="664.0" cy="214.5" r="2.4" fill="#7c3aed"/>
+<circle cx="688.7" cy="190.1" r="2.4" fill="#7c3aed"/>
+<circle cx="717.4" cy="210.7" r="2.4" fill="#7c3aed"/>
+<circle cx="750.3" cy="190.3" r="2.4" fill="#7c3aed"/>
+<circle cx="779.1" cy="204.8" r="2.4" fill="#7c3aed"/>
+<circle cx="809.9" cy="230.2" r="2.4" fill="#7c3aed"/>
+<circle cx="834.5" cy="203.9" r="2.4" fill="#7c3aed"/>
+<circle cx="859.2" cy="208.1" r="2.4" fill="#7c3aed"/>
+<circle cx="892.1" cy="233.9" r="2.4" fill="#7c3aed"/>
+<circle cx="922.9" cy="203.0" r="2.4" fill="#7c3aed"/>
+<circle cx="953.7" cy="197.3" r="2.4" fill="#7c3aed"/>
+<circle cx="984.5" cy="204.6" r="2.4" fill="#7c3aed"/>
+<circle cx="1009.2" cy="195.6" r="2.4" fill="#7c3aed"/>
+<circle cx="1033.8" cy="220.0" r="2.4" fill="#7c3aed"/>
+<circle cx="1056.4" cy="198.9" r="2.4" fill="#7c3aed"/>
+<path d="M637.3,224.4 L664.0,231.3 L688.7,205.3 L717.4,222.8 L750.3,217.2 L779.1,209.5 L809.9,222.9 L834.5,205.0 L859.2,221.0 L892.1,218.9 L922.9,200.3 L953.7,194.6 L984.5,211.8 L1009.2,202.2 L1033.8,204.6 L1056.4,207.4" fill="none" stroke="#16a34a" stroke-width="1.7"/>
+<circle cx="637.3" cy="224.4" r="2.4" fill="#16a34a"/>
+<circle cx="664.0" cy="231.3" r="2.4" fill="#16a34a"/>
+<circle cx="688.7" cy="205.3" r="2.4" fill="#16a34a"/>
+<circle cx="717.4" cy="222.8" r="2.4" fill="#16a34a"/>
+<circle cx="750.3" cy="217.2" r="2.4" fill="#16a34a"/>
+<circle cx="779.1" cy="209.5" r="2.4" fill="#16a34a"/>
+<circle cx="809.9" cy="222.9" r="2.4" fill="#16a34a"/>
+<circle cx="834.5" cy="205.0" r="2.4" fill="#16a34a"/>
+<circle cx="859.2" cy="221.0" r="2.4" fill="#16a34a"/>
+<circle cx="892.1" cy="218.9" r="2.4" fill="#16a34a"/>
+<circle cx="922.9" cy="200.3" r="2.4" fill="#16a34a"/>
+<circle cx="953.7" cy="194.6" r="2.4" fill="#16a34a"/>
+<circle cx="984.5" cy="211.8" r="2.4" fill="#16a34a"/>
+<circle cx="1009.2" cy="202.2" r="2.4" fill="#16a34a"/>
+<circle cx="1033.8" cy="204.6" r="2.4" fill="#16a34a"/>
+<circle cx="1056.4" cy="207.4" r="2.4" fill="#16a34a"/>
+<path d="M637.3,281.2 L664.0,284.6 L688.7,271.6 L717.4,280.4 L750.3,277.6 L779.1,273.8 L809.9,280.4 L834.5,271.5 L859.2,279.5 L892.1,278.4 L922.9,269.1 L953.7,266.3 L984.5,274.9 L1009.2,270.1 L1033.8,271.3 L1056.4,272.7" fill="none" stroke="#ea580c" stroke-width="1.7"/>
+<circle cx="637.3" cy="281.2" r="2.4" fill="#ea580c"/>
+<circle cx="664.0" cy="284.6" r="2.4" fill="#ea580c"/>
+<circle cx="688.7" cy="271.6" r="2.4" fill="#ea580c"/>
+<circle cx="717.4" cy="280.4" r="2.4" fill="#ea580c"/>
+<circle cx="750.3" cy="277.6" r="2.4" fill="#ea580c"/>
+<circle cx="779.1" cy="273.8" r="2.4" fill="#ea580c"/>
+<circle cx="809.9" cy="280.4" r="2.4" fill="#ea580c"/>
+<circle cx="834.5" cy="271.5" r="2.4" fill="#ea580c"/>
+<circle cx="859.2" cy="279.5" r="2.4" fill="#ea580c"/>
+<circle cx="892.1" cy="278.4" r="2.4" fill="#ea580c"/>
+<circle cx="922.9" cy="269.1" r="2.4" fill="#ea580c"/>
+<circle cx="953.7" cy="266.3" r="2.4" fill="#ea580c"/>
+<circle cx="984.5" cy="274.9" r="2.4" fill="#ea580c"/>
+<circle cx="1009.2" cy="270.1" r="2.4" fill="#ea580c"/>
+<circle cx="1033.8" cy="271.3" r="2.4" fill="#ea580c"/>
+<circle cx="1056.4" cy="272.7" r="2.4" fill="#ea580c"/>
+<path d="M637.3,290.6 L664.0,288.3 L688.7,289.5 L717.4,288.7 L750.3,289.2 L779.1,289.8 L809.9,289.1 L834.5,289.3 L859.2,289.4 L892.1,289.4 L922.9,289.5 L953.7,290.0 L984.5,287.9 L1009.2,289.4 L1033.8,290.2 L1056.4,289.5" fill="none" stroke="#0284c7" stroke-width="1.7"/>
+<circle cx="637.3" cy="290.6" r="2.4" fill="#0284c7"/>
+<circle cx="664.0" cy="288.3" r="2.4" fill="#0284c7"/>
+<circle cx="688.7" cy="289.5" r="2.4" fill="#0284c7"/>
+<circle cx="717.4" cy="288.7" r="2.4" fill="#0284c7"/>
+<circle cx="750.3" cy="289.2" r="2.4" fill="#0284c7"/>
+<circle cx="779.1" cy="289.8" r="2.4" fill="#0284c7"/>
+<circle cx="809.9" cy="289.1" r="2.4" fill="#0284c7"/>
+<circle cx="834.5" cy="289.3" r="2.4" fill="#0284c7"/>
+<circle cx="859.2" cy="289.4" r="2.4" fill="#0284c7"/>
+<circle cx="892.1" cy="289.4" r="2.4" fill="#0284c7"/>
+<circle cx="922.9" cy="289.5" r="2.4" fill="#0284c7"/>
+<circle cx="953.7" cy="290.0" r="2.4" fill="#0284c7"/>
+<circle cx="984.5" cy="287.9" r="2.4" fill="#0284c7"/>
+<circle cx="1009.2" cy="289.4" r="2.4" fill="#0284c7"/>
+<circle cx="1033.8" cy="290.2" r="2.4" fill="#0284c7"/>
+<circle cx="1056.4" cy="289.5" r="2.4" fill="#0284c7"/>
+<line x1="634" y1="230" x2="646" y2="230" stroke="#db2777" stroke-width="2.0"/>
+<text x="651" y="233" class="note">max |S_y|/sqrt(p) (Im=0)</text>
+<line x1="634" y1="243" x2="646" y2="243" stroke="#7c3aed" stroke-width="2.0"/>
+<text x="651" y="246" class="note">max |S_xy|/sqrt(p)</text>
+<line x1="634" y1="256" x2="646" y2="256" stroke="#16a34a" stroke-width="2.0"/>
+<text x="651" y="259" class="note">max |S_x|/sqrt(p)</text>
+<line x1="634" y1="269" x2="646" y2="269" stroke="#ea580c" stroke-width="2.0"/>
+<text x="651" y="272" class="note">max |S_{N/2}|/sqrt(p)</text>
+<line x1="634" y1="282" x2="646" y2="282" stroke="#0284c7" stroke-width="2.0"/>
+<text x="651" y="285" class="note">mean |S_x|/sqrt(p) ~ 0.89</text>
+<text x="852.0" y="374" text-anchor="middle" class="lbl">Prime field modulus p (16 prime-order curves)</text>
+<text x="586" y="218.0" text-anchor="middle" class="lbl" transform="rotate(-90,586,218.0)">|S| / sqrt(p)</text>
+<text x="34" y="426" class="ptitle">C. Cold E(F_p) Consecutive-Step Phase Independence (28 Curves, 28k Targets)</text>
+<line x1="76" y1="692.0" x2="528" y2="692.0" class="grid"/>
+<text x="69" y="695.0" text-anchor="end" class="tick">0</text>
+<line x1="76" y1="644.3" x2="528" y2="644.3" class="grid"/>
+<text x="69" y="647.3" text-anchor="end" class="tick">1</text>
+<line x1="76" y1="596.6" x2="528" y2="596.6" class="grid"/>
+<text x="69" y="599.6" text-anchor="end" class="tick">2</text>
+<line x1="76" y1="548.9" x2="528" y2="548.9" class="grid"/>
+<text x="69" y="551.9" text-anchor="end" class="tick">3</text>
+<line x1="76" y1="501.2" x2="528" y2="501.2" class="grid"/>
+<text x="69" y="504.2" text-anchor="end" class="tick">4</text>
+<line x1="76" y1="453.5" x2="528" y2="453.5" class="grid"/>
+<text x="69" y="456.5" text-anchor="end" class="tick">5</text>
+<line x1="113.7" y1="444" x2="113.7" y2="692" class="grid"/>
+<text x="113.7" y="706" text-anchor="middle" class="tick">12b</text>
+<line x1="176.4" y1="444" x2="176.4" y2="692" class="grid"/>
+<text x="176.4" y="706" text-anchor="middle" class="tick">13b</text>
+<line x1="239.2" y1="444" x2="239.2" y2="692" class="grid"/>
+<text x="239.2" y="706" text-anchor="middle" class="tick">14b</text>
+<line x1="302.0" y1="444" x2="302.0" y2="692" class="grid"/>
+<text x="302.0" y="706" text-anchor="middle" class="tick">15b</text>
+<line x1="364.8" y1="444" x2="364.8" y2="692" class="grid"/>
+<text x="364.8" y="706" text-anchor="middle" class="tick">16b</text>
+<line x1="427.6" y1="444" x2="427.6" y2="692" class="grid"/>
+<text x="427.6" y="706" text-anchor="middle" class="tick">17b</text>
+<line x1="490.3" y1="444" x2="490.3" y2="692" class="grid"/>
+<text x="490.3" y="706" text-anchor="middle" class="tick">18b</text>
+<line x1="76" y1="444" x2="76" y2="692" class="axis"/>
+<line x1="76" y1="692" x2="528" y2="692" class="axis"/>
+<line x1="76" y1="510.8" x2="528" y2="510.8" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="5,3"/>
+<text x="524" y="506.8" text-anchor="end" class="note" style="fill:#dc2626">Bonferroni |Z| = 3.80 (336 tests)</text>
+<circle cx="103.3" cy="592.6" r="4.0" fill="#0284c7" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="110.2" cy="517.6" r="4.0" fill="#0284c7" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="117.1" cy="611.1" r="4.0" fill="#0284c7" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="124.0" cy="472.9" r="4.0" fill="#dc2626" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="166.1" cy="604.4" r="4.0" fill="#0284c7" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="173.0" cy="598.8" r="4.0" fill="#0284c7" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="179.9" cy="588.4" r="4.0" fill="#0284c7" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="186.8" cy="621.4" r="4.0" fill="#0284c7" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="228.9" cy="633.6" r="4.0" fill="#0284c7" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="235.8" cy="601.0" r="4.0" fill="#0284c7" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="242.7" cy="595.2" r="4.0" fill="#0284c7" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="249.6" cy="556.3" r="4.0" fill="#0284c7" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="291.6" cy="589.9" r="4.0" fill="#0284c7" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="298.5" cy="588.2" r="4.0" fill="#0284c7" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="305.5" cy="623.8" r="4.0" fill="#0284c7" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="312.4" cy="625.5" r="4.0" fill="#0284c7" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="354.4" cy="615.9" r="4.0" fill="#0284c7" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="361.3" cy="603.0" r="4.0" fill="#0284c7" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="368.2" cy="634.4" r="4.0" fill="#0284c7" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="375.1" cy="600.4" r="4.0" fill="#0284c7" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="417.2" cy="610.8" r="4.0" fill="#0284c7" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="424.1" cy="601.8" r="4.0" fill="#0284c7" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="431.0" cy="623.0" r="4.0" fill="#0284c7" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="437.9" cy="618.9" r="4.0" fill="#0284c7" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="480.0" cy="603.9" r="4.0" fill="#0284c7" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="486.9" cy="605.5" r="4.0" fill="#0284c7" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="493.8" cy="612.3" r="4.0" fill="#0284c7" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="500.7" cy="606.6" r="4.0" fill="#0284c7" fill-opacity="0.82" stroke="#ffffff" stroke-width="0.8"/>
+<text x="90" y="462" class="note">Grand mean AUC = 0.50013 | mean MI_bc = 0.00133 b | 0/28 cold solves</text>
+<text x="90" y="476" class="note">LSB max |Z| = 2.652 (0/28) | 13..18b max |Z| = 2.846 (0/24)</text>
+<text x="90" y="490" class="note">Single 12b MSB outlier (dx_step, N=3257): O(1/sqrt(N)) antithetic half-orbit variance</text>
+<text x="302.0" y="728" text-anchor="middle" class="lbl">Curve bit-length b (4 curves/bit, 1,000 cold targets/curve)</text>
+<text x="36" y="568.0" text-anchor="middle" class="lbl" transform="rotate(-90,36,568.0)">Curve max |Z| across 12 tests</text>
+<text x="584" y="426" class="ptitle">D. Head-to-Head Scaling: W=16 Negation Rho vs Bombieri-Weil DFT (12..18b)</text>
+<line x1="628" y1="692.0" x2="1078" y2="692.0" class="grid"/>
+<text x="621" y="695.0" text-anchor="end" class="tick">2^10</text>
+<line x1="628" y1="656.6" x2="1078" y2="656.6" class="grid"/>
+<text x="621" y="659.6" text-anchor="end" class="tick">2^12</text>
+<line x1="628" y1="621.1" x2="1078" y2="621.1" class="grid"/>
+<text x="621" y="624.1" text-anchor="end" class="tick">2^14</text>
+<line x1="628" y1="585.7" x2="1078" y2="585.7" class="grid"/>
+<text x="621" y="588.7" text-anchor="end" class="tick">2^16</text>
+<line x1="628" y1="550.3" x2="1078" y2="550.3" class="grid"/>
+<text x="621" y="553.3" text-anchor="end" class="tick">2^18</text>
+<line x1="628" y1="514.9" x2="1078" y2="514.9" class="grid"/>
+<text x="621" y="517.9" text-anchor="end" class="tick">2^20</text>
+<line x1="628" y1="479.4" x2="1078" y2="479.4" class="grid"/>
+<text x="621" y="482.4" text-anchor="end" class="tick">2^22</text>
+<line x1="628" y1="444.0" x2="1078" y2="444.0" class="grid"/>
+<text x="621" y="447.0" text-anchor="end" class="tick">2^24</text>
+<line x1="678.0" y1="444" x2="678.0" y2="692" class="grid"/>
+<text x="678.0" y="706" text-anchor="middle" class="tick">2^12</text>
+<line x1="740.5" y1="444" x2="740.5" y2="692" class="grid"/>
+<text x="740.5" y="706" text-anchor="middle" class="tick">2^13</text>
+<line x1="803.0" y1="444" x2="803.0" y2="692" class="grid"/>
+<text x="803.0" y="706" text-anchor="middle" class="tick">2^14</text>
+<line x1="865.5" y1="444" x2="865.5" y2="692" class="grid"/>
+<text x="865.5" y="706" text-anchor="middle" class="tick">2^15</text>
+<line x1="928.0" y1="444" x2="928.0" y2="692" class="grid"/>
+<text x="928.0" y="706" text-anchor="middle" class="tick">2^16</text>
+<line x1="990.5" y1="444" x2="990.5" y2="692" class="grid"/>
+<text x="990.5" y="706" text-anchor="middle" class="tick">2^17</text>
+<line x1="1053.0" y1="444" x2="1053.0" y2="692" class="grid"/>
+<text x="1053.0" y="706" text-anchor="middle" class="tick">2^18</text>
+<line x1="628" y1="444" x2="628" y2="692" class="axis"/>
+<line x1="628" y1="692" x2="1078" y2="692" class="axis"/>
+<path d="M640.5,577.9 L1059.3,459.2" fill="none" stroke="#dc2626" stroke-width="2.1"/>
+<path d="M640.5,611.3 L1059.3,498.3" fill="none" stroke="#ea580c" stroke-width="2.1" stroke-dasharray="5,3"/>
+<path d="M640.5,672.3 L1059.3,607.2" fill="none" stroke="#16a34a" stroke-width="2.1"/>
+<circle cx="675.9" cy="567.8" r="2.7" fill="#dc2626" fill-opacity="0.80"/>
+<circle cx="675.9" cy="595.2" r="2.7" fill="#ea580c" fill-opacity="0.80"/>
+<circle cx="675.9" cy="658.4" r="2.7" fill="#16a34a" fill-opacity="0.80"/>
+<circle cx="642.0" cy="577.4" r="2.7" fill="#dc2626" fill-opacity="0.80"/>
+<circle cx="642.0" cy="595.5" r="2.7" fill="#ea580c" fill-opacity="0.80"/>
+<circle cx="642.0" cy="680.7" r="2.7" fill="#16a34a" fill-opacity="0.80"/>
+<circle cx="660.9" cy="572.1" r="2.7" fill="#dc2626" fill-opacity="0.80"/>
+<circle cx="660.9" cy="651.7" r="2.7" fill="#ea580c" fill-opacity="0.80"/>
+<circle cx="660.9" cy="667.6" r="2.7" fill="#16a34a" fill-opacity="0.80"/>
+<circle cx="657.3" cy="573.1" r="2.7" fill="#dc2626" fill-opacity="0.80"/>
+<circle cx="657.3" cy="613.4" r="2.7" fill="#ea580c" fill-opacity="0.80"/>
+<circle cx="657.3" cy="671.7" r="2.7" fill="#16a34a" fill-opacity="0.80"/>
+<circle cx="695.1" cy="562.4" r="2.7" fill="#dc2626" fill-opacity="0.80"/>
+<circle cx="695.1" cy="596.1" r="2.7" fill="#ea580c" fill-opacity="0.80"/>
+<circle cx="695.1" cy="668.4" r="2.7" fill="#16a34a" fill-opacity="0.80"/>
+<circle cx="716.6" cy="556.3" r="2.7" fill="#dc2626" fill-opacity="0.80"/>
+<circle cx="716.6" cy="574.0" r="2.7" fill="#ea580c" fill-opacity="0.80"/>
+<circle cx="716.6" cy="664.6" r="2.7" fill="#16a34a" fill-opacity="0.80"/>
+<circle cx="726.7" cy="553.4" r="2.7" fill="#dc2626" fill-opacity="0.80"/>
+<circle cx="726.7" cy="571.4" r="2.7" fill="#ea580c" fill-opacity="0.80"/>
+<circle cx="726.7" cy="652.9" r="2.7" fill="#16a34a" fill-opacity="0.80"/>
+<circle cx="728.9" cy="552.8" r="2.7" fill="#dc2626" fill-opacity="0.80"/>
+<circle cx="728.9" cy="576.2" r="2.7" fill="#ea580c" fill-opacity="0.80"/>
+<circle cx="728.9" cy="669.2" r="2.7" fill="#16a34a" fill-opacity="0.80"/>
+<circle cx="778.0" cy="538.9" r="2.7" fill="#dc2626" fill-opacity="0.80"/>
+<circle cx="778.0" cy="591.7" r="2.7" fill="#ea580c" fill-opacity="0.80"/>
+<circle cx="778.0" cy="645.8" r="2.7" fill="#16a34a" fill-opacity="0.80"/>
+<circle cx="784.9" cy="536.9" r="2.7" fill="#dc2626" fill-opacity="0.80"/>
+<circle cx="784.9" cy="581.4" r="2.7" fill="#ea580c" fill-opacity="0.80"/>
+<circle cx="784.9" cy="646.6" r="2.7" fill="#16a34a" fill-opacity="0.80"/>
+<circle cx="801.9" cy="532.1" r="2.7" fill="#dc2626" fill-opacity="0.80"/>
+<circle cx="801.9" cy="552.6" r="2.7" fill="#ea580c" fill-opacity="0.80"/>
+<circle cx="801.9" cy="647.8" r="2.7" fill="#16a34a" fill-opacity="0.80"/>
+<circle cx="755.7" cy="545.2" r="2.7" fill="#dc2626" fill-opacity="0.80"/>
+<circle cx="755.7" cy="563.0" r="2.7" fill="#ea580c" fill-opacity="0.80"/>
+<circle cx="755.7" cy="652.3" r="2.7" fill="#16a34a" fill-opacity="0.80"/>
+<circle cx="864.7" cy="514.3" r="2.7" fill="#dc2626" fill-opacity="0.80"/>
+<circle cx="864.7" cy="532.0" r="2.7" fill="#ea580c" fill-opacity="0.80"/>
+<circle cx="864.7" cy="642.2" r="2.7" fill="#16a34a" fill-opacity="0.80"/>
+<circle cx="834.4" cy="522.9" r="2.7" fill="#dc2626" fill-opacity="0.80"/>
+<circle cx="834.4" cy="552.6" r="2.7" fill="#ea580c" fill-opacity="0.80"/>
+<circle cx="834.4" cy="643.7" r="2.7" fill="#16a34a" fill-opacity="0.80"/>
+<circle cx="824.6" cy="525.7" r="2.7" fill="#dc2626" fill-opacity="0.80"/>
+<circle cx="824.6" cy="597.4" r="2.7" fill="#ea580c" fill-opacity="0.80"/>
+<circle cx="824.6" cy="651.4" r="2.7" fill="#16a34a" fill-opacity="0.80"/>
+<circle cx="821.8" cy="526.5" r="2.7" fill="#dc2626" fill-opacity="0.80"/>
+<circle cx="821.8" cy="577.8" r="2.7" fill="#ea580c" fill-opacity="0.80"/>
+<circle cx="821.8" cy="634.9" r="2.7" fill="#16a34a" fill-opacity="0.80"/>
+<circle cx="917.2" cy="499.4" r="2.7" fill="#dc2626" fill-opacity="0.80"/>
+<circle cx="917.2" cy="561.0" r="2.7" fill="#ea580c" fill-opacity="0.80"/>
+<circle cx="917.2" cy="623.5" r="2.7" fill="#16a34a" fill-opacity="0.80"/>
+<circle cx="870.1" cy="512.8" r="2.7" fill="#dc2626" fill-opacity="0.80"/>
+<circle cx="870.1" cy="534.7" r="2.7" fill="#ea580c" fill-opacity="0.80"/>
+<circle cx="870.1" cy="637.0" r="2.7" fill="#16a34a" fill-opacity="0.80"/>
+<circle cx="900.6" cy="504.1" r="2.7" fill="#dc2626" fill-opacity="0.80"/>
+<circle cx="900.6" cy="537.1" r="2.7" fill="#ea580c" fill-opacity="0.80"/>
+<circle cx="900.6" cy="622.1" r="2.7" fill="#16a34a" fill-opacity="0.80"/>
+<circle cx="874.7" cy="511.5" r="2.7" fill="#dc2626" fill-opacity="0.80"/>
+<circle cx="874.7" cy="536.3" r="2.7" fill="#ea580c" fill-opacity="0.80"/>
+<circle cx="874.7" cy="625.0" r="2.7" fill="#16a34a" fill-opacity="0.80"/>
+<circle cx="951.2" cy="489.8" r="2.7" fill="#dc2626" fill-opacity="0.80"/>
+<circle cx="951.2" cy="523.9" r="2.7" fill="#ea580c" fill-opacity="0.80"/>
+<circle cx="951.2" cy="633.8" r="2.7" fill="#16a34a" fill-opacity="0.80"/>
+<circle cx="962.9" cy="486.5" r="2.7" fill="#dc2626" fill-opacity="0.80"/>
+<circle cx="962.9" cy="506.5" r="2.7" fill="#ea580c" fill-opacity="0.80"/>
+<circle cx="962.9" cy="621.9" r="2.7" fill="#16a34a" fill-opacity="0.80"/>
+<circle cx="962.9" cy="486.5" r="2.7" fill="#dc2626" fill-opacity="0.80"/>
+<circle cx="962.9" cy="526.4" r="2.7" fill="#ea580c" fill-opacity="0.80"/>
+<circle cx="962.9" cy="618.7" r="2.7" fill="#16a34a" fill-opacity="0.80"/>
+<circle cx="979.3" cy="481.8" r="2.7" fill="#dc2626" fill-opacity="0.80"/>
+<circle cx="979.3" cy="527.1" r="2.7" fill="#ea580c" fill-opacity="0.80"/>
+<circle cx="979.3" cy="613.8" r="2.7" fill="#16a34a" fill-opacity="0.80"/>
+<circle cx="1012.0" cy="472.6" r="2.7" fill="#dc2626" fill-opacity="0.80"/>
+<circle cx="1012.0" cy="538.8" r="2.7" fill="#ea580c" fill-opacity="0.80"/>
+<circle cx="1012.0" cy="612.2" r="2.7" fill="#16a34a" fill-opacity="0.80"/>
+<circle cx="1018.9" cy="470.6" r="2.7" fill="#dc2626" fill-opacity="0.80"/>
+<circle cx="1018.9" cy="495.8" r="2.7" fill="#ea580c" fill-opacity="0.80"/>
+<circle cx="1018.9" cy="623.7" r="2.7" fill="#16a34a" fill-opacity="0.80"/>
+<circle cx="1014.8" cy="471.7" r="2.7" fill="#dc2626" fill-opacity="0.80"/>
+<circle cx="1014.8" cy="529.9" r="2.7" fill="#ea580c" fill-opacity="0.80"/>
+<circle cx="1014.8" cy="621.5" r="2.7" fill="#16a34a" fill-opacity="0.80"/>
+<circle cx="1051.7" cy="461.3" r="2.7" fill="#dc2626" fill-opacity="0.80"/>
+<circle cx="1051.7" cy="479.6" r="2.7" fill="#ea580c" fill-opacity="0.80"/>
+<circle cx="1051.7" cy="609.0" r="2.7" fill="#16a34a" fill-opacity="0.80"/>
+<line x1="638" y1="457" x2="652" y2="457" stroke="#dc2626" stroke-width="2.2"/>
+<text x="657" y="460" class="note">BW DFT S_x(1): slope 1.0001 (0/28 solves, 318.0x @18b)</text>
+<line x1="638" y1="471" x2="652" y2="471" stroke="#ea580c" stroke-width="2.2"/>
+<text x="657" y="474" class="note">BW Orbit Char Scan: slope 0.9520 (28/28, 91.5x @18b)</text>
+<line x1="638" y1="485" x2="652" y2="485" stroke="#16a34a" stroke-width="2.2"/>
+<text x="657" y="488" class="note">W=16 Neg Rho: slope 0.5484 (112/112, 720 B RAM)</text>
+<text x="853.0" y="728" text-anchor="middle" class="lbl">Prime group order N (log2 scale)</text>
+<text x="586" y="568.0" text-anchor="middle" class="lbl" transform="rotate(-90,586,568.0)">Field cost ops30 (log2 scale)</text>
+</svg>

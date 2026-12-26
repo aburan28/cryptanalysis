@@ -1,0 +1,190 @@
+schema: crypto.experiment/v1
+id: EXP-PRWM-001
+version: 1
+title: Prime-field Pollard-rho Markov-chain mixing, Cayley expander spectral wall, and cycle-finder hierarchy
+status: draft
+owner: antigravity-wave87c
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - pollard-rho
+  - cayley-graph
+  - spectral-gap
+  - alon-boppana
+  - cycle-finding
+  - negation-map
+  - lean4
+links:
+  protocol: research/prime_field_rho_mixing_expander_spectral_20261225/PROTOCOL.md
+  results: research/prime_field_rho_mixing_expander_spectral_20261225/REPORT.md
+question:
+  summary: >-
+    Quantify exact constant-factor speedups from Pollard-rho walk mixing (classic 3-branch
+    to Teske r=20) and cycle detection (Floyd -> Brent -> Nivasch -> DP + <-1> negation),
+    verify exact Cayley-graph Parseval/Welch-Alon-Boppana spectral bounds and rapid mixing,
+    and prove why r=64/256, Ramanujan-optimal multipliers, and non-backtracking walks
+    saturate rigidly at the sqrt(pi/4)*sqrt(N) birthday floor on prime-field E(F_p)
+    [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do exact Cayley eigenvalues across 16 prime orders (9b..12b) and r in {3,4,8,16,20,32,64}
+        satisfy 100% Parseval conservation, 0 Welch/Alon-Boppana violations, and >= 10x TV
+        mixing-time collapse from r=3 to r=20 [pcc:unverified]?
+    - id: Q2
+      text: >-
+        How much constant-factor speedup is gained across the 6-rung live hierarchy
+        (classic_3branch_floyd -> teske_r20_{floyd,brent,nivasch,dp,neg_dp}) on 24 prime-order
+        curves (12b..16b, 288 solves/algo) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Do r=64, r=256, Ramanujan-optimal r=16 multipliers, and non-backtracking walks saturate
+        rigidly at C_walk ~ 0.8862 (sqrt(pi/4)) with |Welch Z| < 2.0 and OLS slope ~ 0.50 on
+        28 cold prime-order curves (12b..18b) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Across 28 cold curves (12b..18b, 1,344 verified E2E solves), do all 6 algorithms lock
+        onto exponent 0.50 while teske_r20_neg_dp achieves the Pareto optimum [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can the Birthday unordered-pair bound, Cycle-finder 1.0x lower bound & hierarchy,
+        Parseval/Welch-Alon-Boppana spectral floor, and <-1> quotient sqrt(2) cap be proved
+        in zero-dep core Lean 4 v4.34.1 with >= 105 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        112/112 cells satisfy Parseval error < 1e-9 and Welch/Alon-Boppana bound with 0
+        violations; spectral gap climbs steeply from r=3 to r=64 and t_mix(1/4) drops by
+        >= 10x from r=3 to r=20 with t_mix << sqrt(N) once r >= 16 [pcc:unverified].
+      confidence: 0.98
+    - id: P2
+      about: [Q2]
+      text: >-
+        All 1,728/1,728 Panel 2 solves verify [k_rec]G == Q; C_total descends strictly from
+        classic_3branch_floyd (~3.8..4.5) down to teske_r20_neg_dp (~0.92..1.08), yielding a
+        3.5x..5.0x constant-factor speedup [pcc:unverified].
+      confidence: 0.94
+    - id: P3
+      about: [Q3]
+      text: >-
+        All 1,120/1,120 Panel 3 solves verify; all 5 walk configs saturate in C_walk [0.82, 0.96]
+        with |Welch Z| < 2.0 vs teske_r20_neg_dp and OLS slopes in [0.45, 0.55] [pcc:unverified].
+      confidence: 0.95
+    - id: P4
+      about: [Q4]
+      text: >-
+        All 1,344/1,344 Panel 4 solves verify and 32/32 A/A replays match bit-identically; all
+        6 algorithms lock onto OLS slope ~ 0.50 and teske_r20_neg_dp is Pareto optimal
+        [pcc:unverified].
+      confidence: 0.95
+    - id: P5
+      about: [Q5]
+      text: >-
+        Zero-dep core Lean 4 v4.34.1 builds in < 15 s with >= 105 public theorems, 0 sorry,
+        and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-rho-mixing-expander-spectral-20261225
+paths:
+  root: research/prime_field_rho_mixing_expander_spectral_20261225
+  out: research/prime_field_rho_mixing_expander_spectral_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release unit tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_rho_mixing_expander_spectral_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_rho_mixing_expander_spectral_20261225/lean
+    timeout_s: 120
+  - id: run-sweep
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_rho_mixing_expander_spectral_20261225/native/target/release/prime_rho_mixing_spectral
+      - --seeds
+      - research/prime_field_rho_mixing_expander_spectral_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-rho-mixing-expander-spectral/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-rho-mixing-expander-spectral/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2, Q3, Q4, Q5]
+      when: >-
+        Panel 1 has 100% Parseval/Welch compliance and >= 10x TV collapse, Panel 2 shows
+        strict 6-rung hierarchy speedup >= 3.5x, Panel 3 shows 100% birthday saturation in
+        C_walk [0.82, 0.96] with |Welch Z| < 2.0, Panel 4 locks onto slope ~ 0.50 across
+        all 6 algorithms, and Lean 4 proves >= 105 theorems with 0 sorry [pcc:unverified].
+      verdict: >-
+        CLOSED_OBSTRUCTED for sub-sqrt(N) mixing escapes (exact sqrt(pi/4)*sqrt(N) birthday
+        saturation wall confirmed; 3.5x..5.0x real constant-factor engineering hierarchy
+        verified and Pareto-optimal at teske_r20_neg_dp) [pcc:unverified].
+    - id: R2
+      about: [Q3, Q4]
+      when: >-
+        Any cold walk variant achieves verified C_walk < 0.80 with Welch Z < -3.0 against
+        teske_r20_neg_dp and OLS slope < 0.45 across 12b..18b [pcc:unverified].
+      verdict: >-
+        ANOMALY_REOPEN: statistically significant sub-birthday escape detected; escalate
+        to independent 24b..36b verification [pcc:unverified].
+  invalidation:
+    - Any curve fails startup primality, Hasse, ordinary j-invariant, or [N]G == O checks.
+    - Any live ECDLP solve fails [k_rec]G == Q or triggers the safety step cap.
+    - Any Panel 1 cell has Parseval error >= 1e-9 or violates Welch/Alon-Boppana lower bound.
+    - Any A/A replay fails bit-exact parity.
+  censoring:
+    - Any solve exceeding the hard loop cap is explicitly marked censored and never dropped.
+reporting:
+  results_file: research/prime_field_rho_mixing_expander_spectral_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_rho_mixing_expander_spectral_20261225/REPORT.md
+    - research/prime_field_rho_mixing_expander_spectral_20261225/REPORT.svg
+    - research/prime_field_rho_mixing_expander_spectral_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-rho-mixing-expander-spectral
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

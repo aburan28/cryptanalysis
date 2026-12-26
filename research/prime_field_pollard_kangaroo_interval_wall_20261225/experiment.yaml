@@ -1,0 +1,210 @@
+schema: crypto.experiment/v1
+id: EXP-PPKG-001
+version: 1
+title: Pollard Kangaroo, Gaudry-Schost 4-Kangaroo, GPR <-1>-Kangaroo, split-interval sqrt(M) penalty, and <-1>-Pollard rho dominance on prime-field E(F_p)
+status: draft
+owner: antigravity-wave85a
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - pollard-kangaroo
+  - gaudry-schost
+  - galbraith-pollard-ruprai
+  - pollard-rho
+  - interval-wall
+  - lean4
+links:
+  protocol: research/prime_field_pollard_kangaroo_interval_wall_20261225/PROTOCOL.md
+  results: research/prime_field_pollard_kangaroo_interval_wall_20261225/REPORT.md
+question:
+  summary: >-
+    Quantify and formally prove why Pollard's Kangaroo, Gaudry-Schost 4-Kangaroo,
+    and Galbraith-Pollard-Ruprai <-1>-Equivalence Kangaroo achieve dramatic live
+    sub-rho O(sqrt(W)) recovery whenever side-information narrows k to [a, a + W],
+    yet strictly lose to <-1>-Pollard rho on cold full-range [0, N) targets and
+    suffer exact sqrt(M) work inflation under M-bucket interval splitting on
+    prime-field E(F_p) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do DP Standard 2-Kangaroo, Gaudry-Schost 4-Kangaroo, and GPR <-1>-Equivalence
+        Kangaroo achieve 100.0% verified [k_rec]G == Q recovery with live sub-rho
+        OLS slopes ~0.25 (W = N^{1/2}) and ~0.375 (W = N^{3/4}) across 24 prime-order
+        E(F_p) curves (12b..22b), beating matched cold W = 16 <-1>-Pollard rho by
+        10x..100x+ at 20b..22b [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 24 prime-order E(F_p) curves (12b..16b, 192 solves per algorithm),
+        does the full-range W = N constant C = E[group_ops] / sqrt(N) obey the strict
+        hierarchy pollard_rho_w16_neg (~0.89..1.05) < gpr_neg_kangaroo (~1.35..1.55)
+        < gaudry_schost_4_kangaroo (~1.65..1.85) < standard_2_kangaroo (~2.00..2.20)
+        [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Does partitioning cold full-range [0, N) into M in {1, 4, 16, 64} disjoint
+        sub-intervals inflate total Kangaroo work by exact sqrt(M) (OLS slope ~+0.50,
+        M = 64 ~6x..8x worse than M = 1), and do coordinate-only observables leak
+        zero interval localization across 28,000 cold targets (AUC in [0.493, 0.507],
+        MI_bc <= 0.0002 bits) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        In head-to-head E2E benchmarks across 28 cold prime-order E(F_p) curves
+        (12b..18b), does W = 16 <-1>-Pollard rho strictly dominate all cold full-range
+        Kangaroo variants and split-16-bucket Kangaroo while planted W = N^{1/2} GPR
+        Kangaroo achieves OLS ~0.25 << 0.50 [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can exact Kangaroo & <-1>-negation scalar recovery, optimal jump-size AM-GM
+        floor (W + 4m^2)^2 >= 16 W m^2, arbitrary-partition Cauchy-Schwarz sqrt(M)
+        inflation, exact rational Kangaroo-vs-Rho constant ordering, and cold
+        zero-leakage conservation be certified in zero-dep Lean 4 v4.34.1 with
+        >= 105 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        All 672/672 Panel 1 solves verify [k_rec]G == Q with OLS slopes in [0.20, 0.30]
+        at W = N^{1/2}, [0.33, 0.42] at W = N^{3/4}, and [0.45, 0.55] for cold rho,
+        with W = N^{1/2} GPR Kangaroo beating cold rho by >= 10x at 20b..22b [pcc:unverified].
+      confidence: 0.98
+    - id: P2
+      about: [Q2]
+      text: >-
+        All 768/768 Panel 2 solves verify [k_rec]G == Q with strict constant ordering
+        C(rho) in [0.85, 1.08] < C(gpr) in [1.30, 1.60] < C(gs4) in [1.60, 1.90]
+        < C(2k) in [1.95, 2.25] [pcc:unverified].
+      confidence: 0.97
+    - id: P3
+      about: [Q3]
+      text: >-
+        All 320/320 Panel 3A bucket-sweep solves verify [k_rec]G == Q with log2(M)
+        OLS slope in [0.42, 0.58] and M = 64 >= 5.5x worse than M = 1; across 28,000
+        Panel 3B targets all 4 coordinate observables stay within AUC in [0.493, 0.507]
+        and MI_bc <= 0.0002 bits [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q4]
+      text: >-
+        All 504/504 Panel 4 solves verify [k_rec]G == Q; pollard_rho_w16_neg wins
+        cold full-range E2E work against all four cold Kangaroo arms while
+        split_16bucket_kangaroo loses ~4x vs 1-bucket Kangaroo and ~8x vs <-1>-rho
+        [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q5]
+      text: >-
+        lean/PollardKangarooIntervalWall.lean compiles cleanly under Lean 4 v4.34.1
+        in < 15 s with >= 105 public theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-pollard-kangaroo-interval-wall-20261225
+paths:
+  root: research/prime_field_pollard_kangaroo_interval_wall_20261225
+  out: benchmarks/20261225-prime-pollard-kangaroo-interval-wall
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_pollard_kangaroo_interval_wall_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_pollard_kangaroo_interval_wall_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1 through 4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_pollard_kangaroo_interval_wall_20261225/native/target/release/prime_pollard_kangaroo
+      - --seeds
+      - research/prime_field_pollard_kangaroo_interval_wall_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-pollard-kangaroo-interval-wall/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-pollard-kangaroo-interval-wall/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2, Q4]
+      when: >-
+        100% verified recovery across Panels 1, 2, and 4; short-interval W = N^{1/2}
+        Kangaroo achieves OLS ~0.25 and >= 10x speedup at 20b..22b; full-range W = N
+        constants strictly obey C(rho) < C(gpr) < C(gs4) < C(2k) [pcc:unverified].
+      verdict: >-
+        Confirmed short-interval sub-rho regime and cold full-range dominance of
+        <-1>-Pollard rho over all single-interval Kangaroo variants [pcc:unverified].
+    - id: R2
+      about: [Q3]
+      when: >-
+        M-bucket split penalty obeys OLS slope in [0.42, 0.58] with M = 64 >= 5.5x
+        worse than M = 1, and all 28,000 cold localization audits hold AUC in
+        [0.493, 0.507] and MI_bc <= 0.0002 bits [pcc:unverified].
+      verdict: >-
+        Closed cold interval-splitting obstruction: prime-field E(F_p) coordinates
+        provide zero interval localization and blind M-way splitting strictly inflates
+        total Kangaroo work by sqrt(M) [pcc:unverified].
+    - id: R3
+      about: [Q5]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 105 public theorems, 0 sorry,
+        and standard axioms only [pcc:unverified].
+      verdict: >-
+        Formal Kangaroo scalar recovery, AM-GM jump-size floor, arbitrary-partition
+        Cauchy-Schwarz sqrt(M) obstruction, and constant ordering certified [pcc:unverified].
+  invalidation:
+    - Any failed [k_rec]G == Q verification across Panels 1, 2, 3A, or 4.
+    - Any curve failing prime-order or generator-order verification.
+    - Panel 1 short-interval positive control failing OLS in [0.20, 0.30] or < 10x speedup at 20b..22b.
+    - Any sorry, custom axiom, or native_decide in lean/PollardKangarooIntervalWall.lean.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_pollard_kangaroo_interval_wall_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_pollard_kangaroo_interval_wall_20261225/REPORT.md
+    - research/prime_field_pollard_kangaroo_interval_wall_20261225/REPORT.svg
+    - research/prime_field_pollard_kangaroo_interval_wall_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-pollard-kangaroo-interval-wall
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

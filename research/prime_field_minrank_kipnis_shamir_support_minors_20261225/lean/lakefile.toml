@@ -1,0 +1,6 @@
+name = "minRankKipnisShamirSupportMinorsEcWall"
+version = "0.1.0"
+defaultTargets = ["MinRankKipnisShamirSupportMinorsEcWall"]
+
+[[lean_lib]]
+name = "MinRankKipnisShamirSupportMinorsEcWall"

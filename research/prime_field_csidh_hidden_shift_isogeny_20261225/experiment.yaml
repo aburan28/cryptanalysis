@@ -1,0 +1,213 @@
+schema: crypto.experiment/v1
+id: EXP-PCSH-001
+version: 1
+title: Commutative Class-Group Isogeny Actions (CSIDH/CRS), Dihedral Hidden-Shift, and Why Prime-Order Ordinary E(F_p) Preserves Omega(sqrt(N))
+status: draft
+owner: antigravity-wave90d
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - csidh
+  - isogeny-action
+  - hidden-shift
+  - class-group
+  - lean4
+links:
+  protocol: research/prime_field_csidh_hidden_shift_isogeny_20261225/PROTOCOL.md
+  results: research/prime_field_csidh_hidden_shift_isogeny_20261225/REPORT.md
+question:
+  summary: >-
+    Test rigorously whether the commutative class-group isogeny action (CSIDH/CRS,
+    Cl(O) * Ell_p(O)) — which supports smooth-prime Velu steps, dihedral hidden-shift
+    (E_A -> E_{-A}), and L_p[1/2] smooth-norm relation finding — transfers any sub-rho
+    (< O(sqrt(N))) shortcut to coordinate-only prime-order ordinary E(F_p) ECDLP [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Across 14 genuine CSIDH primes (10b..20b), do exact Montgomery x-only Velu
+        isogenies verify 100% commutativity, twist inversion, and dihedral hidden-shift,
+        while live MITM claw (slope < 0.32) and Cl(-4p) smooth-norm relation solving
+        (slope < 0.38) verify 14/14 sub-sqrt(p) recoveries [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 12 small-discriminant ordinary CM curves (12b..18b, h(D) in [3, 15]),
+        do live Weierstrass Velu 3-isogeny walks close in tiny orbits <= h(D) << sqrt(p)
+        and recover 12/12 secret paths via MITM claw in <= 6 steps [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 cold prime-order E(F_p) curves (12b..18b, 28,000 targets), do 0/28
+        curves (0/168 curve-ell pairs) exhibit nontrivial F_p-rational ell-torsion for
+        ell in {2,3,5,7,11,13}, do explicit isogenies satisfy phi([k]G) == [k]phi(G)
+        with 0 bit reduction while |Delta_pi|/p = Theta(1), and do coordinate/twist/smoothness
+        projections show AUC in [0.490, 0.510] and MI_bc <= 0.0005 bits [pcc:unverified]?
+    - id: Q4
+      text: >-
+        In end-to-end benchmarks across 28 cold prime-order E(F_p) curves (112 solves),
+        does W=16 negation Pollard rho verify 112/112 solves at ~0.50 OLS slope while
+        cold CSIDH Velu and isogeny k-transfer probes achieve 0/28 recoveries [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can commutative torsor actions, Montgomery twist dihedral hidden-shift, CSIDH
+        vs prime-order zero ell-torsion rigidity, inductive isogeny k-invariance, and
+        Hasse/generic sqrt(N) bounds be formally certified in zero-dep core Lean 4
+        v4.34.1 with >= 115 constructive theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        All 14 CSIDH primes (10b..20b) verify 100% commutativity, twist inversion,
+        dihedral hidden-shift, and 14/14 verified MITM claw (OLS slope < 0.32) and
+        Cl(-4p) smooth-norm relation solves (OLS slope < 0.38 << 0.50) [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        All 12 CRS ordinary small-discriminant curves (12b..18b, h(D) in [3, 15])
+        close in orbits <= h(D) << sqrt(p) with 12/12 exact round-trip duality and
+        12/12 MITM claw recoveries in <= 6 steps (> 30x speedup vs sqrt(p)) [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        On 28 cold prime-order E(F_p) curves (12b..18b), 0/168 (curve, ell) pairs
+        have nontrivial F_p-rational ell-torsion, |Delta_pi|/p mean sits in [3.2, 4.0],
+        100% of explicit isogeny checks satisfy phi([k]G) == [k]phi(G) with 0 bits
+        reduced, and 28,000 cold targets yield AUC in [0.490, 0.510] and MI_bc <= 0.0005
+        bits [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: >-
+        On 112/112 cold E(F_p) solves, cold_ec_pollard_rho_w16_neg verifies 100% at
+        OLS slope in [0.45, 0.55] with O(1) RAM, while cold_ec_csidh_velu_probe and
+        cold_ec_isogeny_k_transfer_probe each achieve 0/28 cold solves [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q5]
+      text: >-
+        lean/CsidhHiddenShiftIsogenyWall.lean builds in < 15 s under leanprover/lean4:v4.34.1
+        with >= 115 public theorems, 0 sorry, and standard axioms [propext, Quot.sound]
+        only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-csidh-hidden-shift-isogeny-20261225
+paths:
+  root: research/prime_field_csidh_hidden_shift_isogeny_20261225
+  out: research/prime_field_csidh_hidden_shift_isogeny_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust CSIDH/CRS/ECDLP probe crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_csidh_hidden_shift_isogeny_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_csidh_hidden_shift_isogeny_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_csidh_hidden_shift_isogeny_20261225/native/target/release/prime_csidh_hidden_shift
+      - --seeds
+      - research/prime_field_csidh_hidden_shift_isogeny_20261225/SEEDS.json
+      - --out
+      - research/prime_field_csidh_hidden_shift_isogeny_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_csidh_hidden_shift_isogeny_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        14/14 CSIDH primes verify 100% commutativity, twist inversion, dihedral hidden-shift,
+        MITM claw (slope < 0.32), and smooth-norm Cl(-4p) solves (slope < 0.38) [pcc:unverified].
+      verdict: >-
+        Positive Control A confirmed: commutative F_p-supersingular CSIDH class-group
+        isogeny action supports sub-sqrt(p) MITM and smooth-norm relation solving [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        12/12 CRS small-discriminant ordinary CM curves close in orbits <= h(D) << sqrt(p)
+        with 12/12 duality checks and 12/12 MITM claw recoveries in <= 6 steps [pcc:unverified].
+      verdict: >-
+        Positive Control B confirmed: small-discriminant ordinary CRS curves genuinely
+        collapse isogeny vectorization to O(sqrt(h(D))) << sqrt(p) [pcc:unverified].
+    - id: R3
+      about: [Q3, Q4]
+      when: >-
+        0/168 rational ell-torsion hits on 28 cold prime-order E(F_p) curves, |Delta_pi|/p
+        mean in [3.2, 4.0], 100% exact phi([k]G) == [k]phi(G) k-invariance, 28,000 cold
+        targets with AUC in [0.490, 0.510] and MI_bc <= 0.0005 bits, 112/112 verified W=16
+        Pollard rho solves at ~0.50 slope, and 0/28 cold CSIDH/isogeny-transfer probe solves [pcc:unverified].
+      verdict: >-
+        Closed obstruction confirmed: zero rational ell-torsion, huge Theta(p) discriminant,
+        and exact isogeny k-invariance prevent CSIDH/CRS commutative isogeny actions and
+        dihedral hidden-shift structure from breaking Omega(sqrt(N)) on cold E(F_p) ECDLP [pcc:unverified].
+    - id: R4
+      about: [Q5]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 115 public theorems, 0 sorry,
+        and standard axioms [propext, Quot.sound] only [pcc:unverified].
+      verdict: >-
+        Commutative torsor actions, Montgomery dihedral hidden-shift, prime-order zero
+        ell-torsion rigidity, inductive isogeny k-invariance, and generic Omega(sqrt(N))
+        bounds formally certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1 CSIDH prime fails commutativity, twist inversion, dihedral hidden-shift, or recovery verification.
+    - Any Panel 2 CRS curve fails orbit closure, round-trip duality, or MITM recovery verification.
+    - Any Panel 3B explicit isogeny check violates phi([k]G) == [k]phi(G).
+    - Any Panel 4 Pollard rho solve fails [k_rec]G == Q verification.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_csidh_hidden_shift_isogeny_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_csidh_hidden_shift_isogeny_20261225/REPORT.md
+    - research/prime_field_csidh_hidden_shift_isogeny_20261225/REPORT.svg
+    - research/prime_field_csidh_hidden_shift_isogeny_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-csidh-hidden-shift-isogeny
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

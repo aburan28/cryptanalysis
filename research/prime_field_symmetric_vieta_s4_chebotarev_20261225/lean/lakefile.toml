@@ -1,0 +1,7 @@
+name = "symmetricVietaS4"
+version = "0.1.0"
+defaultTargets = ["SymmetricVietaS4"]
+
+# Core Lean 4 only (lean-toolchain pins leanprover/lean4:v4.34.1); zero external deps.
+[[lean_lib]]
+name = "SymmetricVietaS4"

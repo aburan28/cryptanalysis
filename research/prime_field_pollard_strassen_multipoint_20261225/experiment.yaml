@@ -1,0 +1,187 @@
+schema: crypto.experiment/v1
+id: EXP-PSMZ-001
+version: 1
+title: Pollard-Strassen O(M^(1/4) log^2 M) subproduct-tree multipoint evaluation and zero-divisor batching vs prime-field E(F_p) ECDLP
+status: draft
+owner: antigravity-wave78b
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - pollard-strassen
+  - subproduct-tree
+  - fast-multipoint-evaluation
+  - karatsuba
+  - zero-divisors
+  - integral-domain
+  - lean4
+links:
+  protocol: research/prime_field_pollard_strassen_multipoint_20261225/PROTOCOL.md
+  results: research/prime_field_pollard_strassen_multipoint_20261225/REPORT.md
+question:
+  summary: >-
+    Audit why Pollard-Strassen subproduct-tree fast multipoint evaluation achieves
+    O(M^(1/4) log^2 M) sub-square-root factoring via zero-divisor batching in Z/pqZ yet
+    fails to break the Omega(sqrt(N)) barrier on prime-order E(F_p) ECDLP due to
+    integral-domain gcd rigidity and AM-GM + polylog subproduct-tree overhead [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does zero-dep Karatsuba/NTT subproduct-tree FME match direct Horner evaluation
+        100% over F_p (M in {16..1024}) with >= 5x..25x speedup at M=256..1024 and power
+        live Pollard-Strassen factoring across 24+ balanced semiprimes (16b..32b plus
+        36b..48b crossover) with alpha_PS < 0.35 << 0.50 = alpha_trial [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Do 64,000 batched products over 32 cold prime-order E(F_p) curves exhibit 100.0%
+        binary {1, p} gcd rigidity (0 partial leaks) vs 100.0% nontrivial factor extraction
+        in Z/pqZ, and does multipoint_subproduct_bsgs strictly lose to both hash_bsgs and
+        rho_neg_w16 on 32/32 curves (12b..18b) despite beating horner_poly_bsgs [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Can the integral-domain vs composite-ring dichotomy, Pollard-Strassen M^(1/4) vs
+        E(F_p) N^(1/2) covering theorems, and subproduct-tree polynomial properties be
+        formally verified in zero-dep core Lean 4 v4.34.1 with >= 80 0-sorry theorems [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Subproduct-tree FME achieves 100% exact parity with Horner across M in {16..1024}
+        with >= 5x speedup by M=512 and >= 10x..25x by M=1024 [pcc:unverified].
+      confidence: 0.98
+    - id: P2
+      about: [Q1]
+      text: >-
+        Live Pollard-Strassen factoring recovers 32/32 exact semiprime factors (24 in
+        16b..32b plus 8 in 36b..48b) with alpha_PS < 0.35 vs alpha_trial in [0.47, 0.53]
+        and overtakes odd trial division in both ops and wall time at the crossover [pcc:unverified].
+      confidence: 0.96
+    - id: P3
+      about: [Q2]
+      text: >-
+        64,000/64,000 (100.0%) E(F_p) batched products satisfy gcd(P_batch, p) in {1, p}
+        with 0 partial leaks vs 64,000/64,000 (100.0%) nontrivial p extraction in Z/pqZ [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q2]
+      text: >-
+        Across 32 cold prime-order E(F_p) curves (12b..18b, 256/256 verified solves),
+        multipoint_subproduct_bsgs beats horner_poly_bsgs yet loses strictly to both
+        hash_bsgs and rho_neg_w16 on 32/32 curves with alpha >= 0.55 and >= 10x RAM [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q3]
+      text: >-
+        lean/PollardStrassenMultipoint.lean builds under leanprover/lean4:v4.34.1 in < 15 s
+        with >= 80 constructive 0-sorry theorems and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-pollard-strassen-multipoint-20261225
+paths:
+  root: research/prime_field_pollard_strassen_multipoint_20261225
+  out: research/prime_field_pollard_strassen_multipoint_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust Karatsuba/NTT FME & ECDLP crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_pollard_strassen_multipoint_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization (>= 80 theorems, 0 sorry)
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_pollard_strassen_multipoint_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1 and 2 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_pollard_strassen_multipoint_20261225/native/target/release/prime_ps_multipoint
+      - --seeds
+      - research/prime_field_pollard_strassen_multipoint_20261225/SEEDS.json
+      - --out
+      - research/prime_field_pollard_strassen_multipoint_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_pollard_strassen_multipoint_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        100% FME vs Horner parity on M in {16..1024} with >= 5x speedup by M=512, 32/32
+        exact semiprime factorizations, and alpha_PS < 0.35 << 0.50 = alpha_trial [pcc:unverified].
+      verdict: >-
+        Positive control confirmed: subproduct-tree FME achieves genuine O(M log^2 M)
+        multipoint speedup and O(M^(1/4) log^2 M) sub-square-root factoring in Z/pqZ [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        64,000/64,000 binary {1, p} gcd rigidity in E(F_p) vs 64,000/64,000 nontrivial
+        extraction in Z/pqZ, 256/256 verified ECDLP solves, and multipoint_subproduct_bsgs
+        loses strictly to both hash_bsgs and rho_neg_w16 on 32/32 curves [pcc:unverified].
+      verdict: >-
+        Negative ECDLP obstruction confirmed: integral-domain rigidity and AM-GM + polylog
+        tree overhead eliminate all sub-sqrt(N) leverage on prime-order E(F_p) [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Lean 4 v4.34.1 compiles in < 15 s with >= 80 constructive 0-sorry theorems and
+        standard axioms only [pcc:unverified].
+      verdict: >-
+        Integral-domain vs composite-ring dichotomy and M^(1/4) vs N^(1/2) covering
+        obstruction formally certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any FME vs Horner mismatch or Karatsuba vs schoolbook mismatch.
+    - Any Panel 1B semiprime fails exact factor recovery p*q==M.
+    - Any Panel 2A partial leak in F_p or missed extraction in valid Z/pqZ batch.
+    - Any Panel 2B ECDLP solve fails [k_rec]G==Q verification.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_pollard_strassen_multipoint_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_pollard_strassen_multipoint_20261225/REPORT.md
+    - research/prime_field_pollard_strassen_multipoint_20261225/REPORT.svg
+    - research/prime_field_pollard_strassen_multipoint_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-pollard-strassen-multipoint
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

@@ -1,0 +1,6 @@
+name = "abelianHspShorQftDecoherence"
+version = "0.1.0"
+defaultTargets = ["AbelianHspShorQftDecoherence"]
+
+[[lean_lib]]
+name = "AbelianHspShorQftDecoherence"

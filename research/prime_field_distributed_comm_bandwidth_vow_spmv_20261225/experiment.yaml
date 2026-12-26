@@ -1,0 +1,195 @@
+schema: crypto.experiment/v1
+id: EXP-PDCB-001
+version: 1
+title: Distributed prime-field E(F_p) communication bandwidth, RAM, and M*T audit of vOW vs sharded BSGS vs m=2 index calculus SpMV
+status: draft
+owner: antigravity-wave72c
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - distributed-vow
+  - distinguished-points
+  - sharded-bsgs
+  - sparse-wiedemann-spmv
+  - communication-bandwidth
+  - bernstein-wiener-mt
+  - lean4
+links:
+  protocol: research/prime_field_distributed_comm_bandwidth_vow_spmv_20261225/PROTOCOL.md
+  results: research/prime_field_distributed_comm_bandwidth_vow_spmv_20261225/REPORT.md
+question:
+  summary: >-
+    Quantify via an exact zero-dep P-node distributed simulator (P in {1,4,16,64}, 12..20b live
+    verified cold prime-order E(F_p) solves) how distributed vOW, sharded BSGS, and distributed
+    m=2 prime-field index calculus with P-shard sparse Wiedemann SpMV compare across latency
+    T(P), total work P*T(P), aggregate RAM M_agg, network bytes B_net, and M*T cost, plus
+    64..256b P=2^20 extrapolation vs F_p* L_p[1/2] and >=65 Lean 4 theorems [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Across P in {1,4,16,64}, do dist_vow_dp (14..20b), dist_bsgs (14..20b), and
+        dist_ic_m2_spmv (12..18b) achieve 100% verified [k_rec]G==Q recovery with near-linear
+        vOW latency speedup (slope ~ -1.00 in log2 P), strict work conservation P*T(P) >=
+        Omega(sqrt(N)), and exact (P-1)/P remote-shard lookup/halo fractions [pcc:unverified]?
+    - id: Q2
+      text: >-
+        At P in {16,64} across 12..20b (12..18b for IC+SpMV), does dist_vow_dp dominate
+        dist_bsgs by >>10x in both M_agg and B_net (with O(sqrt(N)) vs O(N) M*T) and dominate
+        dist_ic_m2_spmv by >>50x..10,000x across all four axes simultaneously as SpMV B_net
+        explodes as Omega(|B|^2) = Omega(N^(2/3)) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        At 64..256b with P=2^20 nodes, why does F_p* L_p[1/2] SpMV stay below sqrt(p) while
+        E(F_p) 2D-mesh SpMV blows past vOW by >2^40..2^80x, and can >=65 theorems be proved in
+        zero-dep core Lean 4 v4.34.1 with 0 sorry and 0 custom axioms [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        All Panel 1 solves (128/128 dist_vow_dp, 32/32 dist_bsgs, 32/32 dist_ic_m2_spmv)
+        verify [k_rec]G==Q with 0 failures; vOW achieves OLS log2 T(P) vs log2 P slope in
+        [-1.08, -0.82] at 18..20b with strict work conservation; BSGS and SpMV remote fractions
+        match (P-1)/P within 0.03 [pcc:unverified].
+      confidence: 0.98
+    - id: P2
+      about: [Q2]
+      text: >-
+        At P=16 across 12..20b, dist_vow_dp matches O(sqrt(N)) work (slope [0.44, 0.56]) with
+        O(P) RAM and B_net (slopes < 0.15) and O(sqrt(N)) M*T (slope [0.42, 0.62]) vs O(N) M*T
+        for dist_bsgs (slope [0.92, 1.08]), beating dist_bsgs by >=15x RAM and >=25x B_net at
+        20b [pcc:unverified].
+      confidence: 0.97
+    - id: P3
+      about: [Q2]
+      text: >-
+        Across 12..18b at P in {16,64}, dist_ic_m2_spmv exhibits B_net slope in [0.60, 0.78]
+        (Omega(|B|^2)=Omega(N^(2/3))) and M*T slope in [1.15, 1.50] (Omega(N^(4/3))), losing to
+        dist_vow_dp at 18b P=16 by >=50x Work, >=40x RAM, >=2000x B_net, and >=5000x M*T
+        [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q3]
+      text: >-
+        At 256b with P=2^20 nodes, F_p* L_p[1/2] SpMV bandwidth stays strictly below sqrt(p)
+        while E(F_p) 2D-mesh SpMV exceeds vOW by >2^80x (optimal theta) and >2^40x (fixed
+        theta=2^-30) [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q3]
+      text: >-
+        lean/DistributedCommBandwidthVowSpmv.lean compiles under leanprover/lean4:v4.34.1 in
+        <15 s with >=65 constructive proved theorems, 0 sorry, and 0 custom axioms
+        [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-distributed-comm-bandwidth-vow-spmv-20261225
+paths:
+  root: research/prime_field_distributed_comm_bandwidth_vow_spmv_20261225
+  out: research/prime_field_distributed_comm_bandwidth_vow_spmv_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust P-node distributed simulator crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_distributed_comm_bandwidth_vow_spmv_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_distributed_comm_bandwidth_vow_spmv_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_distributed_comm_bandwidth_vow_spmv_20261225/native/target/release/prime_dist_vow_spmv
+      - --seeds
+      - research/prime_field_distributed_comm_bandwidth_vow_spmv_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-distributed-comm-bandwidth-vow-spmv/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-distributed-comm-bandwidth-vow-spmv/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        100% verified [k_rec]G==Q across all Panel 1 solves (128 vOW + 32 BSGS + 32 IC+SpMV),
+        vOW P-scaling slope in [-1.08, -0.82], work conservation holds everywhere, and remote
+        shard fractions match (P-1)/P within 0.03 [pcc:unverified].
+      verdict: >-
+        Exact P-node distributed simulator calibrated cleanly across P in {1,4,16,64}
+        [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        dist_vow_dp dominates dist_bsgs by >=15x RAM and >=25x B_net at 20b P=16 with O(sqrt(N))
+        vs O(N) M*T, and dominates dist_ic_m2_spmv across all 4 axes (>=50x Work, >=40x RAM,
+        >=2000x B_net, >=5000x M*T) at 18b P=16 with IC B_net slope in [0.60, 0.78]
+        [pcc:unverified].
+      verdict: >-
+        Simultaneous 4-axis resource dominance of distributed vOW over sharded BSGS and m=2
+        prime-field IC SpMV empirically certified [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        256b P=2^20 extrapolation confirms F_p* L_p[1/2] SpMV < sqrt(p) while E(F_p) 2D-mesh
+        SpMV > vOW by >2^40..2^80x, and Lean 4 builds cleanly with >=65 theorems, 0 sorry, 0
+        custom axioms [pcc:unverified].
+      verdict: >-
+        Cryptographic-scale bandwidth separation and machine-checked Lean 4 theorems certified
+        [pcc:unverified].
+  invalidation:
+    - "Any failed [k_rec]G == Q verification or Wiedemann residual failure A^T u != c (mod N)."
+    - "Any violation of exact parallel work conservation P * T_par(P) >= sum_p w_p."
+    - "Any sorry, custom axiom, or native_decide in lean/DistributedCommBandwidthVowSpmv.lean."
+  censoring:
+    - "Clean-tree benchrec wall time must remain strictly < 20 s."
+reporting:
+  results_file: research/prime_field_distributed_comm_bandwidth_vow_spmv_20261225/REPORT.md
+  required_artifacts:
+    - benchmarks/20261225-prime-distributed-comm-bandwidth-vow-spmv/results.json
+    - research/prime_field_distributed_comm_bandwidth_vow_spmv_20261225/REPORT.md
+    - research/prime_field_distributed_comm_bandwidth_vow_spmv_20261225/REPORT.svg
+    - research/prime_field_distributed_comm_bandwidth_vow_spmv_20261225/REPORT.pdf
+    - research/prime_field_distributed_comm_bandwidth_vow_spmv_20261225/otto_lab/ledger.jsonl
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+  escalate_on: [gate_failed, step_failed, spec_drift, any_error]

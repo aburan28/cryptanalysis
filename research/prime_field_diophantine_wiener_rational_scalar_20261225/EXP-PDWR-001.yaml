@@ -1,0 +1,196 @@
+schema: crypto.experiment/v1
+id: EXP-PDWR-001
+version: 1
+title: Diophantine approximation, Wiener continued fractions, and rational-scalar ECDLP obstruction audit on prime-order E(F_p)
+status: draft
+owner: antigravity-wave70d
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - diophantine-approximation
+  - wiener-attack
+  - continued-fractions
+  - rational-scalar
+  - dirichlet-pigeonhole
+  - lean4
+links:
+  protocol: research/prime_field_diophantine_wiener_rational_scalar_20261225/PROTOCOL.md
+  results: research/prime_field_diophantine_wiener_rational_scalar_20261225/REPORT.md
+question:
+  summary: >-
+    Test whether continued-fraction / Diophantine approximation of observable affine
+    ratios (x(Q)/p, y(Q)/p, (y(Q)/x(Q))/p) or lattice-reduced rational-scalar search
+    [b]Q == [a]G can break Omega(sqrt(N)) on cold prime-order E(F_p), contrasted
+    against live Wiener continued-fraction and O(N^{1/4}) planted rational-scalar
+    positive controls [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do live positive controls recover 120/120 (100.0%) Legendre & small-d RSA
+        Wiener continued-fraction targets (20..48b) in < 40 steps and 72/72 (100.0%)
+        planted |a|, b <= N^{1/4} rational-scalar E(F_p) targets (16..32b) with OLS
+        gops slope ~ 0.25 beating W=16 Pollard rho by > 30x at 28..32b [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 24 prime-order curves (16..28b), do 24,000 cold scalars obey Dirichlet
+        M(k) <= sqrt(N) and the exact counting ceiling (2B+1)^2/N with vanishing cold
+        Wiener-zone density, while 12,000 cold targets yield zero excess observable CF
+        convergent hits (max |Z| < 2.0) across x(Q)/p, y(Q)/p, and (y/x)/p [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On 72 cold prime-order targets (14..22b, 216/216 verified solves), does
+        rational_bsgs_cold (B = ceil(sqrt(N))) lock at ~ 0.50 gops & RAM slopes losing
+        to O(1)-RAM W=16 Pollard rho by > 50x in RAM at 22b, while >= 65 zero-dep
+        core Lean 4 v4.34.1 theorems certify CF determinant, Legendre uniqueness,
+        Dirichlet pigeonhole, MITM recovery, and the small-box Omega(sqrt(N)) bound [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Exact continued-fraction convergents recover 120/120 (100.0%) Legendre and
+        small-d RSA Wiener targets (20..48b) in < 40 hitting steps [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: >-
+        Rational-scalar MITM recovers 72/72 (100.0%) planted |a|, b <= N^{1/4} E(F_p)
+        targets (16..32b) with OLS gops slope in [0.22, 0.28], beating matched W=16
+        Pollard rho by > 30x at 28..32b [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q2]
+      text: >-
+        24,000/24,000 cold scalars (16..28b) satisfy M(k) <= floor(sqrt(N)) and
+        Pr[M(k) <= c*sqrt(N)] <= (2*floor(c*sqrt(N))+1)^2/N with median M(k)/sqrt(N)
+        in [0.55, 0.68] and vanishing Wiener-zone count at 24..28b [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q2]
+      text: >-
+        Observable CF convergents of x(Q)/p, y(Q)/p, and (y(Q)*x(Q)^{-1} mod p)/p
+        across 12,000 cold targets yield zero excess hits above random null (max |Z| < 2.0) [pcc:unverified].
+      confidence: 0.95
+    - id: P5
+      about: [Q3]
+      text: >-
+        On 72 cold 14..22b targets (216/216 verified solves), rational_bsgs_cold has
+        gops slope in [0.46, 0.54] and RAM slope in [0.48, 0.52], losing > 50x in RAM
+        to O(1)-RAM W=16 Pollard rho at 22b, while Wiener-box ablation fails > 90% [pcc:unverified].
+      confidence: 0.99
+    - id: P6
+      about: [Q3]
+      text: >-
+        Zero-dep core Lean 4 v4.34.1 formalization compiles in < 15 s with >= 65
+        theorems, 0 sorry, 0 custom axioms, and 0 native_decide [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-diophantine-wiener-rational-scalar-20261225
+paths:
+  root: research/prime_field_diophantine_wiener_rational_scalar_20261225
+  out: research/prime_field_diophantine_wiener_rational_scalar_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_diophantine_wiener_rational_scalar_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_diophantine_wiener_rational_scalar_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under clean-tree benchrec
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_diophantine_wiener_rational_scalar_20261225/native/target/release/prime_diophantine_wiener
+      - --seeds
+      - research/prime_field_diophantine_wiener_rational_scalar_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-diophantine-wiener-rational-scalar/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-diophantine-wiener-rational-scalar/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        Panel 1A recovers 120/120 (< 40 steps) and Panel 1B recovers 72/72 planted
+        targets with rational MITM gops slope in [0.22, 0.28] beating W=16 Pollard
+        rho by > 30x at 28..32b [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: Wiener CF recovery and O(N^{1/4}) small-ratio
+        rational-scalar ECDLP work as predicted when small approximants exist [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        24,000/24,000 cold scalars satisfy M(k) <= sqrt(N) and counting ceiling
+        (2B+1)^2/N, while 12,000 cold targets yield max |Z| < 2.0 across x(Q)/p,
+        y(Q)/p, and (y/x)/p continued-fraction convergents [pcc:unverified].
+      verdict: >-
+        Dirichlet minimal-box concentration at Theta(sqrt(N)) and observable CF
+        zero-correlation obstruction confirmed [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        216/216 cold solves verified with rational_bsgs_cold gops & RAM slopes ~ 0.50,
+        losing > 50x in RAM to O(1)-RAM W=16 Pollard rho at 22b, and Lean 4 builds in
+        < 15 s with >= 65 theorems and 0 sorry [pcc:unverified].
+      verdict: >-
+        Scoped negative result: cold rational-scalar search is locked at B = Omega(sqrt(N))
+        with zero sub-rho advantage over BSGS or Pollard rho [pcc:unverified].
+  invalidation:
+    - Any ECDLP solve fails independent [k_rec]G == Q verification.
+    - Any Panel 1A Wiener/Legendre control fails exact recovery or exceeds 40 hitting steps.
+    - Any cold scalar in Panel 2A violates Dirichlet's bound M(k) <= floor(sqrt(N)).
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_diophantine_wiener_rational_scalar_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_diophantine_wiener_rational_scalar_20261225/REPORT.md
+    - research/prime_field_diophantine_wiener_rational_scalar_20261225/REPORT.svg
+    - research/prime_field_diophantine_wiener_rational_scalar_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-diophantine-wiener-rational-scalar
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
