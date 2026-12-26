@@ -1,0 +1,20 @@
+# Pre-Registered Predictions (`PRIME-PREPROCESSING-CGK-RAINBOW-TRADEOFF-20261225`)
+
+All thresholds and expected bands below are frozen in Commit 1 prior to implementation and measurement (`[pcc:unverified]`).
+
+- **P1 (Control 1A — Non-Generic $\mathbb{F}_p^*$ Factor-Base Preprocessing Breaks `S * T^2 = Omega(N)`):** Across all `12` safe primes (`24..32b`), `100%` of factor-base discrete logs verify $g^{\log_g(q_i)} \equiv q_i \pmod p$ and `192/192` (`100%`) cold online targets verify $g^{k_{\text{rec}}} \equiv h \pmod p$. The exact generic-group product $S \cdot T_{\text{online,grp}}^2 / r$ falls strictly below `0.01` at `32b` (predicted `< 0.002`) and decays strictly with $\log_2 r$ (negative OLS log-log slope `< -0.35`), confirming that non-generic index-calculus groups genuinely break the Corrigan-Gibbs–Kogan barrier `[pcc:unverified]`.
+  - *Instrument failure threshold:* Any failed discrete-log verification, `32b` mean $S \cdot T_{\text{online,grp}}^2 / r \ge 0.01$, or non-negative OLS slope vs $\log_2 r$ `[pcc:unverified]`.
+
+- **P2 (Control 1B — Prime-Order `E(F_p)` Bernstein–Lange DP Table Hits Tight `S * T^2 = Theta(N)` Frontier):** Across all `16` prime-order curves (`14..20b`) and `S in {4, 16, 64, 256}` (`2,048/2,048` verified `[k_rec]G == Q`), `bl_dp` achieves genuine online sub-$\sqrt{N}$ speedup with OLS slope of $\log_2(T_{\text{online}} / \sqrt{N})$ vs $\log_2 S$ in `[-0.56, -0.44]` (matching exact `-0.50`, yielding `~8x–16x` online speedup at `S = 256` vs `S = 1` $\rho$), while keeping $S \cdot T_{\text{online}}^2 / N$ flat across both $N$ and $S$ in `[1.0, 4.5]` (zero cells `< 0.50`) and single-target cold total work $(P_{\text{build}} + T_{\text{online}}) / \sqrt{N} \ge 1.2$ across `100%` of cells `[pcc:unverified]`.
+  - *Falsification of CGK barrier / positive lead:* If any prime-order $E(\mathbb{F}_p)$ curve achieved $S \cdot T_{\text{online}}^2 / N < 0.25$ with a strictly negative OLS slope in $\log_2 N$ `< -0.15` `[pcc:unverified]`.
+
+- **P3 (Panel 2 — Preprocessing Architecture Shootout & Efficiency Ranking):** Across all `16` prime-order curves (`14..20b`) and `S in {4, 16, 64, 256}` (`8,192/8,192` total verified `[k_rec]G == Q` solves across all 4 architectures):
+  - `0` architectures violate $S \cdot T_{\text{online}}^2 / N \ge c > 0$ (all mean cell products strictly `>= 1.0`).
+  - `bl_dp` achieves the tightest `S * T_online^2 / N` constant (`~1.5..3.5`, flat in $N$), strictly beating `oechslin_rainbow_k4` (constant `~10..45` in $N$, reflecting $O(K^2)$ backward-column + replay overhead) on `16/16` curves in both EC steps and `ops30`.
+  - `oechslin_rainbow_k4` strictly beats `small_x_lookup` and `oechslin_rainbow_full` at `18..20b`, where BOTH `small_x_lookup` and `oechslin_rainbow_full` obey $T_{\text{online}} \sim N_{\text{eff}} / S$ ($S \cdot T_{\text{online}} \approx N/2 \implies S \cdot T_{\text{online}}^2 / N \approx N / (4S) \gg 1$, growing with OLS slope $\approx +1.0$ in $\log_2 N$ and exceeding `100` at `20b, S = 4..64`) `[pcc:unverified]`.
+
+- **P4 (Panel 3 — Multi-Target Amortization & Kuhn–Struik Conservation):** Across all `10` curves (`14..18b`), `S in {4, 16, 64, 256}`, and `L in {1, 4, 16, 64}` (`6,800/6,800` verified preprocessing solves + `1,700/1,700` live Kuhn–Struik multi-target $\rho$ solves):
+  - `100%` of cells strictly obey cold total-work conservation $(P_{\text{build}}(S) + L \cdot T_{\text{online}}(S)) / \sqrt{L N} \ge 1.2$ (`0` sub-Kuhn–Struik shortcuts).
+  - Empirical optimal memory $S^*(L)$ increases monotonically with $L$ (`S*(1) <= S*(4) <= S*(16) <= S*(64)` with `S*(64) > S*(1)`), and optimal-`S*` cold work scales with OLS slope in `[0.44, 0.56]` in $\log_2(L N)$, matching live Kuhn–Struik multi-target DP Pollard $\rho$ within a constant factor `[pcc:unverified]`.
+
+- **P5 (Panel 4 — Zero-Dependency Core Lean 4 Formalization):** `lean/PreprocessingCgkRainbowTradeoff.lean` compiles cleanly under `leanprover/lean4:v4.34.1` in `< 15 s` with `>= 55` constructive theorems, `0 sorry`, and standard axioms only (`propext`, `Classical.choice`, `Quot.sound` at most; zero `native_decide`) `[pcc:unverified]`.
