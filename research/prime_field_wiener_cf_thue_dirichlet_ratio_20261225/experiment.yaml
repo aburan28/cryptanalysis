@@ -1,0 +1,215 @@
+schema: crypto.experiment/v1
+id: EXP-PCON-001
+version: 1
+title: Wiener Continued-Fraction Convergents, Thue-Dirichlet Rational-Ratio Search, and the Omega(sqrt(N)) Farey-Volume Wall on Cold Prime-Field E(F_p)
+status: draft
+owner: antigravity-wave93b
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - wiener-attack
+  - continued-fractions
+  - thue-dirichlet
+  - farey-density
+  - lean4
+links:
+  protocol: research/prime_field_wiener_cf_thue_dirichlet_ratio_20261225/PROTOCOL.md
+  results: research/prime_field_wiener_cf_thue_dirichlet_ratio_20261225/REPORT.md
+question:
+  summary: >-
+    Test rigorously whether Legendre continued-fraction convergents (which break small-d
+    RSA in O(log M) via Wiener's attack) or Thue-Dirichlet rational-ratio search
+    [b]Q == +/- [a]G (which breaks faulty small-rational EC keys in O(N^{1/4})) can beat
+    Theta(sqrt(N)) on cold prime-order E(F_p), or whether exact Farey-box volume counting
+    locks cold E(F_p) to Omega(sqrt(N)) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Across 24 balanced RSA moduli M = p * q (24b..60b), does zero-dep integer Euclidean
+        CF expansion of e / M recover 24/24 small-d (< (1/3) M^{1/4}) keys in O(log M)
+        steps (OLS slope < 0.10 << 0.50, > 100,000x faster than odd trial factoring at 60b),
+        while recovering 0/24 on the cliff control d > M^{0.35} [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 24 prime-order E(F_p) curves (12b..22b, 96 faulty rational targets with
+        1 <= |a|, b <= floor(N^{1/4})), does live coordinate-only rational-ratio BSGS
+        ([b]Q == +/- [a]G) recover 96/96 exact keys at OLS slope < 0.30 << 0.50 (~0.25),
+        beating matched W=16 negation Pollard rho by > 15x at 22b [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 cold prime-order E(F_p) curves (12b..18b, 28,000 cold keys), do CF
+        convergents of x(Q)/p, y(Q)/p, x(Q)/x(G) yield 0/28 primary cold recoveries and
+        zero partial-quotient leakage (AUC in [0.490, 0.510], MI_bc <= 0.0005 bits), while
+        exact 2D Gauss reduction verifies 28,000/28,000 Thue bounds |a^*|*b^* <= N and
+        max(|a^*|, b^*) <= floor(sqrt(N)), with median radius B_50 >= 0.5*sqrt(N) (OLS ~0.50)
+        and N^{1/4}-box hit fraction collapsing as O(N^{-1/2}) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        In end-to-end live benchmarks across all five arms, do Wiener RSA (24/24), small-rational
+        EC BSGS (96/96), and cold W=16 negation Pollard rho (112/112, O(sqrt(N)), O(1) RAM)
+        all verify 100.0%, while cold CF and N^{1/4} rational-BSGS probes collapse to 0/28
+        and <= 1/28 (~0/28) cold curves solved [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can CF convergent recurrences & coprimality, Wiener RSA key & Vieta quadratic recovery,
+        rational-ratio group-law equivalence, the Thue-Dirichlet Farey-box counting wall
+        (B >= sqrt(N)/2), and concrete secp256k1 2^{256} Farey-density bounds be certified in
+        zero-dep core Lean 4 v4.34.1 with >= 120 public theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Wiener CF recovers 24/24 small-d RSA keys (24b..60b) with OLS slope < 0.10 << 0.50
+        and > 100,000x speedup over trial factoring at 60b, and 0/24 on d > M^{0.35} [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Coordinate-only rational-ratio BSGS verifies 96/96 faulty rational-key targets
+        (12b..22b) with OLS slope < 0.30 << 0.50 (~0.25) and > 15x speedup over matched
+        W=16 negation Pollard rho at 22b [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        On 28 cold prime-order E(F_p) curves (12b..18b, 28,000 cold keys), CF convergents
+        yield 0/28 primary recoveries with AUC in [0.490, 0.510] and MI_bc <= 0.0005 bits;
+        28,000/28,000 satisfy Thue bounds; mean max(|a^*|, b^*)/sqrt(N) lies in [0.58, 0.75];
+        B_50 >= 0.50*sqrt(N) with OLS slope in [0.47, 0.53]; and N^{1/4}-box hits collapse
+        as O(N^{-1/2}) [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: >-
+        Cold W=16 negation Pollard rho verifies 112/112 solves (OLS slope in [0.45, 0.55],
+        O(1) RAM) while cold_ec_cf_x_over_p_probe solves 0/28 and cold_ec_rational_bsgs_n14_probe
+        solves <= 1/28 (~0/28) cold curves [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q5]
+      text: >-
+        lean/WienerCfThueDirichletRatioEcWall.lean builds in < 15 s under leanprover/lean4:v4.34.1
+        with >= 120 public theorems, 0 sorry, and standard axioms [propext, Quot.sound] only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-wiener-cf-thue-dirichlet-ratio-20261225
+paths:
+  root: research/prime_field_wiener_cf_thue_dirichlet_ratio_20261225
+  out: research/prime_field_wiener_cf_thue_dirichlet_ratio_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust Wiener/CF/Thue-Dirichlet probe crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_wiener_cf_thue_dirichlet_ratio_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_wiener_cf_thue_dirichlet_ratio_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_wiener_cf_thue_dirichlet_ratio_20261225/native/target/release/prime_wiener_cf_thue_dirichlet
+      - --seeds
+      - research/prime_field_wiener_cf_thue_dirichlet_ratio_20261225/SEEDS.json
+      - --out
+      - research/prime_field_wiener_cf_thue_dirichlet_ratio_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_wiener_cf_thue_dirichlet_ratio_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        24/24 small-d RSA moduli recover (d, p, q) with OLS slope < 0.10 << 0.50 and
+        > 100,000x speedup at 60b, while 0/24 cliff controls (d > M^{0.35}) recover [pcc:unverified].
+      verdict: >-
+        Positive Control A confirmed: Legendre CF convergents break small-d RSA in O(log M)
+        and hit an exact recovery cliff above M^{1/4} [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        96/96 faulty small-rational EC keys verify [k_rec]G == Q with coordinate-only
+        rational-ratio BSGS at OLS slope < 0.30 << 0.50 and > 15x speedup over matched
+        W=16 negation Pollard rho at 22b [pcc:unverified].
+      verdict: >-
+        Positive Control B confirmed: coordinate-only [b]Q == +/- [a]G search genuinely
+        achieves O(N^{1/4}) whenever keys lie in the tiny N^{1/4} Farey box [pcc:unverified].
+    - id: R3
+      about: [Q3, Q4]
+      when: >-
+        0/28 primary cold CF recoveries, AUC in [0.490, 0.510], MI_bc <= 0.0005 bits,
+        28,000/28,000 Thue bounds verified, median B_50 >= 0.50*sqrt(N) with OLS slope
+        in [0.47, 0.53], N^{1/4} hit fraction O(N^{-1/2}), 112/112 cold Pollard rho solves,
+        and <= 1/28 cold N^{1/4} rational-BSGS recoveries [pcc:unverified].
+      verdict: >-
+        Closed obstruction confirmed: CF coordinate statistics leak zero bits of k and
+        exact Thue-Dirichlet Farey-box volume locks cold prime-order E(F_p) rational-ratio
+        search to Omega(sqrt(N)) [pcc:unverified].
+    - id: R4
+      about: [Q5]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 120 public theorems, 0 sorry,
+        and standard axioms [propext, Quot.sound] only [pcc:unverified].
+      verdict: >-
+        CF convergent recurrences, Wiener RSA algebra, rational-ratio BSGS equivalence,
+        Thue-Dirichlet Farey-box wall, and secp256k1 2^{256} bounds certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1 small-d RSA target fails (d, p, q) recovery or any cliff control recovers.
+    - Any Panel 2 small-rational target fails [k_rec]G == Q verification.
+    - Any Panel 3B cold key fails Thue's bound |a^*|*b^* <= N or max(|a^*|, b^*) <= floor(sqrt(N)).
+    - Any Panel 4 cold Pollard rho solve fails [k_rec]G == Q verification.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_wiener_cf_thue_dirichlet_ratio_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_wiener_cf_thue_dirichlet_ratio_20261225/REPORT.md
+    - research/prime_field_wiener_cf_thue_dirichlet_ratio_20261225/REPORT.svg
+    - research/prime_field_wiener_cf_thue_dirichlet_ratio_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-wiener-cf-thue-dirichlet-ratio
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

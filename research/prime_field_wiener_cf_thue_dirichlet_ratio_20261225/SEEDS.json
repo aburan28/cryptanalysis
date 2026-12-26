@@ -1,0 +1,56 @@
+{
+  "study_id": "PRIME-WIENER-CONTINUED-FRACTION-THUE-DIRICHLET-RATIO-EC-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T12:20:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612259302,
+  "streams": {
+    "panel1_rsa_moduli": 202612259311,
+    "panel1_rsa_keys": 202612259312,
+    "panel2_small_rat_curves": 202612259321,
+    "panel2_small_rat_targets": 202612259322,
+    "panel2_rho_walks": 202612259323,
+    "panel3_cold_fp_curves": 202612259331,
+    "panel3_cold_fp_keys": 202612259332,
+    "panel4_cold_targets": 202612259341,
+    "panel4_rho_walks": 202612259342
+  },
+  "panel1_rsa_bits": [
+    24, 24, 28, 28, 32, 32, 36, 36, 40, 40, 44, 44,
+    48, 48, 52, 52, 54, 54, 56, 56, 58, 58, 60, 60
+  ],
+  "panel1_params": {
+    "wiener_d_divisor": 3,
+    "cliff_min_exp": 0.37,
+    "cliff_max_exp": 0.45,
+    "live_trial_div_max_bits": 40
+  },
+  "panel2_curve_bits": [
+    12, 12, 12, 12,
+    14, 14, 14, 14,
+    16, 16, 16, 16,
+    18, 18, 18, 18,
+    20, 20, 20, 20,
+    22, 22, 22, 22
+  ],
+  "panel2_params": {
+    "targets_per_curve": 4,
+    "rho_walk_width": 16
+  },
+  "panel3_curve_bits": [
+    12, 12, 12, 12,
+    13, 13, 13, 13,
+    14, 14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16,
+    17, 17, 17, 17,
+    18, 18, 18, 18
+  ],
+  "panel3_params": {
+    "cold_keys_per_curve": 1000
+  },
+  "panel4_params": {
+    "rho_walk_width": 16,
+    "seeds_per_curve": 4
+  }
+}
