@@ -4,7 +4,7 @@ import argparse,hashlib,json,math
 from collections import defaultdict
 from pathlib import Path
 CAP=100_000_000
-BASELINE_SHA256='bbb198e299ac7d9e8038c87c256044bcd20b82feef08561642bc3aaeedc7bd4e'
+BASELINE_SHA256='94ed01d414b04c9a00f2bf3b65dcaa18db9c27c4b64c798a7ede8acb337bcdad'
 ARMS=['d0br','p8br','d0bt','p8bt']
 PAIRS=[('d0bt','d0br'),('p8bt','p8br')]
 def process_clean(raw):
