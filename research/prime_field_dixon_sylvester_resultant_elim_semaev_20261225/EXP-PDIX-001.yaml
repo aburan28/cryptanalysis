@@ -1,0 +1,222 @@
+schema: crypto.experiment/v1
+id: EXP-PDIX-001
+version: 1
+title: Prime-field E(F_p) Sylvester, Bezout, and Dixon multivariate resultant elimination on Semaev summation polynomials
+status: draft
+owner: antigravity-wave99a
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - sylvester-resultant
+  - bezout-resultant
+  - dixon-resultant
+  - semaev-polynomials
+  - index-calculus
+  - lean4
+links:
+  protocol: research/prime_field_dixon_sylvester_resultant_elim_semaev_20261225/PROTOCOL.md
+  results: research/prime_field_dixon_sylvester_resultant_elim_semaev_20261225/REPORT.md
+question:
+  summary: >-
+    Test whether exact Sylvester, Bezout, and Dixon multivariate resultant elimination of
+    auxiliary variables from Semaev summation polynomials S_3, S_4, ..., S_m against
+    prime-field factor-base defining polynomials Phi_B(x) = prod_{b in F_B}(x - b) yields
+    any sub-rho (< O(sqrt(N))) relation-finding or ECDLP algorithm over E(F_p) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do exact zero-dep Rust Sylvester and Bezout resultant engines recover 48/48 (100.0%)
+        common roots of (2,2)/(3,3)/(4,4) bivariate systems across 16 primes (12..18b) with
+        100% Sylvester-Bezout parity and OLS ~ 0.00 << 0.50, plus 100% exact x-coordinate
+        recovery on [2]P = Q and [3]P = Q S_3 systems across 24 curves [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does exact 2-variable Dixon resultant elimination recover 24/24 (100.0%) planted
+        parameter roots in O(1) (OLS ~ 0.00 << 0.50), and does exact 4x4 Sylvester S_4 =
+        Res_t(S_3, S_3) vanish on 1,600/1,600 (100.0%) true 4-tuples across 16 prime-order
+        curves (12..18b) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Does prime-field factor-base defining-polynomial minimality (deg(Phi_B) = B) force
+        exact S_3 resultant degree 2*B and S_4 two-step degree 4*B^2 (0 drops across 16
+        small curves p in [101, 509]), random-oracle Poisson yields (obs/exp ~ 1.00) on 28
+        cold curves (12..18b), and universal m >= 3 resultant degree >= 2^(m-2) * N^((m-1)/m)
+        >> N^(1/2) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Does cycle-free W = 16 negation Pollard rho (112/112 exact cold solves, OLS ~ 0.50,
+        O(1) RAM) beat Sylvester/Bezout/Dixon S_3 and S_4 relation engines (OLS >= 0.67..1.00+)
+        on 28/28 cold prime-order E(F_p) curves (12..18b) [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can >= 140 constructive theorems in pure Core Lean 4 v4.34.1 (0 sorry, [propext,
+        Quot.sound] only, lake build < 15 s) certify all resultant dimensions, Semaev
+        recurrences, Phi_B minimality, universal m >= 2 wall, full-ECDLP Omega(N)
+        cancellation, and secp256k1 bounds [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Sylvester and Bezout resultant elimination recover 48/48 bivariate common roots with
+        100% scalar-parity agreement and OLS ~ 0.00, and 48/48 exact [2]P/[3]P S_3 roots
+        across 24 curves [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Exact 2-variable Dixon resultant recovers 24/24 parameter roots (OLS ~ 0.00), and
+        exact 4x4 Sylvester S_4 vanishes on 1,600/1,600 true 4-tuples across 16 curves
+        [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        All 16 small prime curves exhibit full Vandermonde rank B, exact Sylvester dim 2+B,
+        Bezout dim B, exact S_3 eliminant deg 2*B, and exact S_4 two-step deg 4*B^2 with 0
+        degree drops; universal m >= 3 degree >= 2^(m-2)*N^((m-1)/m) >> N^(1/2) [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q3]
+      text: >-
+        All 28 cold prime-order curves (12..18b) match random-oracle Poisson S_3/S_4 yields
+        (pooled obs/exp in [0.90, 1.10], 0/28 anomalies) with resultant work scaling as
+        Omega(N^(2/3)) to Omega(N) (OLS >> 0.50) [pcc:unverified].
+      confidence: 0.97
+    - id: P5
+      about: [Q4]
+      text: >-
+        W = 16 negation Pollard rho verifies 112/112 cold solves (OLS ~ 0.50, O(1) RAM) and
+        strictly beats Sylvester/Bezout/Dixon S_3 and S_4 engines (OLS >= 0.67..1.00+) on
+        28/28 cold curves [pcc:unverified].
+      confidence: 0.98
+    - id: P6
+      about: [Q5]
+      text: >-
+        Core Lean 4 v4.34.1 builds in < 15 s with >= 140 public constructive theorems,
+        0 sorry, and [propext, Quot.sound] axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-dixon-sylvester-resultant-semaev-20261225
+paths:
+  root: research/prime_field_dixon_sylvester_resultant_elim_semaev_20261225
+  out: benchmarks/20261225-prime-dixon-sylvester-resultant-semaev
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate and run release unit tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_dixon_sylvester_resultant_elim_semaev_20261225/native/Cargo.toml
+    timeout_s: 60
+  - id: build-lean
+    title: Verify zero-dep Core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_dixon_sylvester_resultant_elim_semaev_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, 3A, 3B, 4 under benchrec
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_dixon_sylvester_resultant_elim_semaev_20261225/native/target/release/prime_dixon_sylvester_semaev
+      - --seeds
+      - research/prime_field_dixon_sylvester_resultant_elim_semaev_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-dixon-sylvester-resultant-semaev/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-dixon-sylvester-resultant-semaev/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        48/48 bivariate roots recovered with 100% Sylvester-Bezout parity and OLS ~ 0.00,
+        and 48/48 exact [2]P/[3]P S_3 roots recovered across 24 curves [pcc:unverified].
+      verdict: >-
+        Positive Control A calibrated: Sylvester and Bezout resultant elimination exact [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        24/24 Dixon parameter roots recovered (OLS ~ 0.00) and 1,600/1,600 true 4-tuples
+        vanish identically under exact 4x4 Sylvester S_4 [pcc:unverified].
+      verdict: >-
+        Positive Control B calibrated: Dixon resultant and Semaev S_4 construction exact [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        16/16 small prime curves show exact deg(Phi_B)=B, S_3 deg 2*B, S_4 deg 4*B^2 (0 drops),
+        and 28/28 cold curves match Poisson null (obs/exp ~ 1.00) with OLS >> 0.50 [pcc:unverified].
+      verdict: >-
+        Negative algebraic-elimination result: prime-field Phi_B degree B enforces super-rho
+        resultant blowup (>= 2^(m-2)*N^((m-1)/m) for m >= 3) and Omega(N) full-ECDLP work [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        W = 16 negation Pollard rho verifies 112/112 cold solves (OLS ~ 0.50) and beats S_3/S_4
+        resultant engines on 28/28 cold curves [pcc:unverified].
+      verdict: >-
+        End-to-end head-to-end closure: multivariate resultant elimination does not beat
+        Pollard rho on prime-order E(F_p) [pcc:unverified].
+    - id: R5
+      about: [Q5]
+      when: >-
+        Core Lean 4 v4.34.1 builds in < 15 s with >= 140 public constructive theorems,
+        0 sorry, and [propext, Quot.sound] axioms only [pcc:unverified].
+      verdict: >-
+        Formal Sylvester/Bezout/Dixon Semaev resultant degree wall certified in Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1A bivariate recovery failure (< 48/48) or Sylvester-Bezout disagreement.
+    - Any Panel 1B [2]P/[3]P S_3 recovery failure (< 48/48).
+    - Any Panel 2A Dixon recovery failure (< 24/24).
+    - Any Panel 2B true 4-tuple non-vanishing (< 1,600/1,600) or Sylvester-vs-formula mismatch.
+    - Any Panel 3A Vandermonde rank drop or S_3/S_4 resultant degree drop on generic targets.
+    - Any Panel 4 Pollard rho (< 112/112) or S_3 E2E (< 28/28) solve failing [k_rec]P == Q.
+    - Any Lean 4 sorry, custom axiom, or native_decide.
+  censoring:
+    - No runs are censored; every curve and target is executed and recorded.
+reporting:
+  results_file: research/prime_field_dixon_sylvester_resultant_elim_semaev_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_dixon_sylvester_resultant_elim_semaev_20261225/REPORT.md
+    - research/prime_field_dixon_sylvester_resultant_elim_semaev_20261225/REPORT.svg
+    - research/prime_field_dixon_sylvester_resultant_elim_semaev_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-dixon-sylvester-resultant-semaev
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
