@@ -474,6 +474,48 @@ combined rows may still occupy a proper subspace;
 full relation rank and a scale anchor remain open.
 [pcc:unverified]
 
+There is a **restricted cyclic-prime rank case**.
+Assume `J(F_p)=<G>` has prime order `ell=N>H`,
+and that a digit oracle can certify exactly which
+target instances have a unique `a` (rather than
+only return one witness on positive instances).
+Fix a digit base with unique-target fraction
+`rho>=c>0` and any fixed shared shift pool. Draw
+`r` uniformly from `F_ell`, draw `b` uniformly from
+the shift digit box, and ask for the unique `a`
+satisfying
+
+`sum_i a_i Q_i+sum_j b_j R_j=r*G`.
+
+Because `r*G` is uniform on all of `J`, conditional
+on a unique hit the pair `(a,b)` is distributed
+as independent uniforms on `A_unique x {1,...,H}^C`,
+where `A_unique` contains exactly `rho*N` digit
+vectors and has density `rho*N/M=Theta(1)` in
+`{1,...,H}^B`. Any proper subspace of
+`F_ell^(B+C)` lies in a nonzero hyperplane. If its
+linear equation has a nonzero shift coefficient,
+at most `1/H` of the product set lies in it; if
+it uses only original-digit coefficients, at most
+`M/(rho*N*H)=O(1/H)` lies in it. Thus after
+`B+C` accepted unique rows, the full coefficient
+matrix has rank `B+C` with probability
+`1-O((B+C)/H)=1-o(1)`. The known right sides `r`
+then determine all factor-base logs by linear
+algebra. A further unique target representation
+would determine a requested DLP. [pcc:unverified]
+
+This is only a conditional rank theorem for the
+full-group prime cyclic case. An `F_p` coefficient
+oracle alone can return a witness without certifying
+uniqueness on a multiple-hit instance; an exact
+unique-hit filter or a suitable modular noncancellation
+proof would be needed to sample the distribution above.
+Generic Jacobians need not be cyclic or prime order,
+and the coefficient evaluator is still missing.
+No end-to-end `p^o(1)` algorithm follows.
+[pcc:unverified]
+
 The exact missing digit oracle has a short expression.
 In the group algebra over `F_p`, write `e_Q` for the
 group basis element of `Q`, and for each digit interval
