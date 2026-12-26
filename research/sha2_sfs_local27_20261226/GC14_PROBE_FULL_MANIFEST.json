@@ -1,0 +1,23 @@
+{
+  "schema": "sha2-sfs-gc14-full-root-literal-probe/v1",
+  "status": "source-and-binary-frozen-before-search",
+  "study_base_commit": "b1de2d6d3b8c82b835af6dd78cef1a0d6bc2246d",
+  "protocol_and_source_commit": "f91cf362c1271d103aea95fee4e29675bed0f2c0",
+  "hashes_sha256": {
+    "driver_source_and_copied_source": "0c990764ba8742c3fd0155e2714caff1c9912967a64ae4490e0e50a73aaf47cb",
+    "characteristic_search_source_and_copied_source": "2248d9b4c3c565df9595a5ae598866924dd57e87213613fba21447d9167088b5",
+    "binary": "479cf69ae42dbb6c54aacd088b1dc730a438d587764de82540a41cffaca00c41"
+  },
+  "cargo_locked": true,
+  "cargo_profile": "release",
+  "master_seed_u64_hex": "0x0000000000000001",
+  "seed_use": "9-step positive control only",
+  "prng": "StdRng, rand 0.8.8, rand_chacha 0.3.1 (suite/Cargo.lock)",
+  "deltas": [1, 2],
+  "target_words": ["W4", "W12", "W13", "A4", "A5", "E4", "E9"],
+  "target_bits": "0..31",
+  "internal_cap_seconds_per_delta": 60,
+  "external_wall_cap_seconds": 150,
+  "workers": 1,
+  "run_command": "timeout 150 /workspace/cryptanalysis_study/suite/target/release/examples/sha2_sfs_gc14_probe_full > research/sha2_sfs_local27_20261226/runs/gc14_probe_full/stdout.jsonl 2> research/sha2_sfs_local27_20261226/runs/gc14_probe_full/stderr.log"
+}
