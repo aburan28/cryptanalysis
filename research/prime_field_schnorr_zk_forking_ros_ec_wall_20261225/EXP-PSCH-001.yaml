@@ -1,0 +1,224 @@
+schema: crypto.experiment/v1
+id: EXP-PSCH-001
+version: 1
+title: Schnorr / BIP-340 ZK special soundness, concurrent ROS forgery, biased-nonce HNP LLL, perfect HVZK wall, and Core Lean 4 formalization
+status: draft
+owner: antigravity-wave101d
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - schnorr-zk
+  - bip340
+  - forking-lemma
+  - ros-attack
+  - hnp-lll
+  - hvzk
+  - lean4
+links:
+  protocol: research/prime_field_schnorr_zk_forking_ros_ec_wall_20261225/PROTOCOL.md
+  results: research/prime_field_schnorr_zk_forking_ros_ec_wall_20261225/REPORT.md
+question:
+  summary: >-
+    Test and formally certify why neither passive unbiased Schnorr transcripts,
+    k-free Honest-Verifier Zero Knowledge (HVZK) self-simulation, nor
+    oracle-free ROS linear combinations leak any bits of secret scalar k or
+    yield any sub-rho (< O(sqrt(N))) ECDLP shortcut on cold prime-order E(F_p),
+    calibrated against live O(1) Pointcheval-Stern forking, O(b) interactive
+    ROS forgery, and biased-nonce Kannan-LLL HNP positive controls plus a
+    >= 150-theorem zero-dep Core Lean 4 formalization [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Across 24 prime-order curves (12..22b), do exact O(1) Pointcheval-Stern
+        nonce-reuse and affine-nonce extractors achieve 2,400/2,400 (100.0%)
+        key recovery (OLS = 0.0000 << 0.50), and does a live interactive ROS
+        concurrent-session solver forge 24/24 (100.0%) valid (ell+1)-th
+        signatures for fresh target challenges c* in O(log2 N) ops (OLS ~ 0.08
+        << 0.50) [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 24 prime-order curves (14..22b), when d = 12 Schnorr signatures
+        leak t = 4 nonce MSBs (r_i < N / 16), does exact Kannan-embedding LLL
+        recover 24/24 (100.0%) exact keys with OLS << 0.50, beating matched
+        W = 16 negation Pollard rho by > 10x at 22b [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 cold prime-order curves (12..18b), do 28,000 real unbiased
+        Schnorr transcripts and 28,000 k-free HVZK-simulated transcripts verify
+        100.0%, exhibit exact distributional indistinguishability across
+        (x(R), y(R), c, s) (mean AUC ~ 0.50, 0/28 curves at |Z| > 3.5), and
+        exhibit zero mutual information with k (MI_bc ~ 0.000 bits, AUC ~ 0.50,
+        0/28 leaking curves) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        On the same 28 cold curves (12..18b), do unbiased-nonce LLL, passive
+        non-repeating transcript algebra, and HVZK-self-simulated ROS linear
+        combinations achieve 0/28 cold key recoveries while W = 16 negation
+        Pollard rho solves 112/112 cold targets at O(sqrt(N)) (OLS ~ 0.50) in
+        O(1) memory [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can exact Pointcheval-Stern special soundness, affine-nonce extraction,
+        the exact mutual-inverse HVZK bijection onto all N^2 valid transcripts,
+        the distinct-nonce extractor impossibility, the ROS binary-basis
+        forgery identity, the HNP short-vector identity, and concrete
+        secp256k1 / BIP-340 certification be proved in pure Core Lean 4 v4.34.1
+        with >= 150 public constructive theorems, 0 sorry, and [propext,
+        Quot.sound] only [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        2,400/2,400 nonce-reuse and 2,400/2,400 affine-nonce extractions
+        succeed with OLS <= 0.05; 24/24 live interactive ROS forgeries verify
+        with fresh c* and ops OLS in [0.04, 0.16] [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        24/24 biased-nonce (t = 4, d = 12) Kannan-LLL HNP recoveries succeed
+        with OLS < 0.25 and beat matched W = 16 Pollard rho by > 10x at 22b
+        [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q3]
+      text: >-
+        28,000/28,000 real and 28,000/28,000 HVZK transcripts verify; mean
+        AUC(real vs sim) in [0.49, 0.51] with 0/28 curves at |Z| > 3.5;
+        transcript-vs-k mean MI_bc <= 0.005 bits and mean AUC in [0.49, 0.51]
+        with 0/28 curves at |Z| > 4.0 [pcc:unverified].
+      confidence: 0.96
+    - id: P4
+      about: [Q4]
+      text: >-
+        Unbiased LLL, passive non-repeating algebra, and HVZK-simulated ROS
+        all recover 0/28 cold keys; W = 16 negation Pollard rho solves 112/112
+        cold targets with OLS in [0.44, 0.56] and O(1) walk memory
+        [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q5]
+      text: >-
+        lean/SchnorrZeroKnowledgeForkingRosEcWall.lean builds under v4.34.1 in
+        < 15 s with >= 150 public constructive theorems, 0 sorry, no axiom, no
+        native_decide, and [propext, Quot.sound] only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-schnorr-zk-forking-ros-ec-20261225
+paths:
+  root: research/prime_field_schnorr_zk_forking_ros_ec_wall_20261225
+  out: research/prime_field_schnorr_zk_forking_ros_ec_wall_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_schnorr_zk_forking_ros_ec_wall_20261225/native/Cargo.toml
+    timeout_s: 30
+  - id: build-lean
+    title: Verify zero-dep Core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_schnorr_zk_forking_ros_ec_wall_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_schnorr_zk_forking_ros_ec_wall_20261225/native/target/release/prime_schnorr_zk_wall
+      - --seeds
+      - research/prime_field_schnorr_zk_forking_ros_ec_wall_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-schnorr-zk-forking-ros-ec-wall/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-schnorr-zk-forking-ros-ec-wall/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        Panel 1 verifies 2,400/2,400 nonce-reuse and 2,400/2,400 affine-nonce
+        extractions (OLS <= 0.05) plus 24/24 live interactive ROS forgeries
+        (OLS in [0.04, 0.16]); Panel 2 verifies 24/24 biased-nonce LLL HNP
+        recoveries beating matched W = 16 Pollard rho by > 10x at 22b
+        [pcc:unverified].
+      verdict: >-
+        All three Schnorr side-condition attack positive controls are
+        empirically calibrated and verified [pcc:unverified].
+    - id: R2
+      about: [Q3, Q4]
+      when: >-
+        28,000/28,000 real and 28,000/28,000 HVZK transcripts verify with 0/28
+        curves distinguished (|Z| > 3.5) and 0/28 curves leaking k (MI_bc <=
+        0.005 bits, |Z| <= 4.0); unbiased LLL, passive non-repeating algebra,
+        and HVZK-simulated ROS recover 0/28 cold keys while W = 16 Pollard rho
+        solves 112/112 cold targets at OLS in [0.44, 0.56] [pcc:unverified].
+      verdict: >-
+        Negative cold-transcript / HVZK / oracle-free ROS attack result:
+        unbiased Schnorr transcripts and HVZK simulation confer zero
+        information or sub-rho shortcut on cold prime-order E(F_p)
+        [pcc:unverified].
+    - id: R3
+      about: [Q5]
+      when: >-
+        lean/SchnorrZeroKnowledgeForkingRosEcWall.lean builds cleanly under
+        v4.34.1 with >= 150 public constructive theorems, 0 sorry, and
+        [propext, Quot.sound] only [pcc:unverified].
+      verdict: >-
+        Formal Schnorr special soundness, exact HVZK bijection, ROS forgery
+        identity, HNP short-vector identity, and secp256k1 / BIP-340 security
+        wall certified [pcc:unverified].
+  invalidation:
+    - Any generated or forged Schnorr transcript failing [s]G == R + [c]Q.
+    - Any claimed key recovery failing [k_rec]G == Q.
+    - Panel 1 forking < 2,400/2,400 or ROS < 24/24 or Panel 2 biased HNP < 24/24.
+    - Any Lean sorry, custom axiom, or native_decide usage.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not dropped.
+reporting:
+  results_file: research/prime_field_schnorr_zk_forking_ros_ec_wall_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_schnorr_zk_forking_ros_ec_wall_20261225/REPORT.md
+    - research/prime_field_schnorr_zk_forking_ros_ec_wall_20261225/REPORT.svg
+    - research/prime_field_schnorr_zk_forking_ros_ec_wall_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-schnorr-zk-forking-ros-ec-wall
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
