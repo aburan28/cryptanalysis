@@ -1,0 +1,134 @@
+{
+  "branch": "research/prime-lwe-kannan-hnp-vs-cold-ec-20261225",
+  "closed_utc": "2026-12-26T12:41:43+00:00",
+  "commands": [
+    {
+      "argv": [
+        "timeout",
+        "30",
+        "research/prime_field_lwe_kannan_hnp_vs_cold_ec_20261225/native/target/release/prime_lwe_kannan_hnp",
+        "--seeds",
+        "research/prime_field_lwe_kannan_hnp_vs_cold_ec_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-lwe-kannan-hnp-vs-cold-ec/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T12:39:37+00:00",
+      "wall_s": 0.515
+    }
+  ],
+  "commit": "f519f9d9c39e39101c768a47306d64c7095f06c7",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T12:39:37+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-lwe-kannan-hnp-vs-cold-ec"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1239Z-prime-lwe-kannan-hnp-vs-cold-ec",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "lwe_low_noise_ols",
+      "note": "Panel 1 LWE Kannan-LLL 12..22b OLS slope (24/24 verified) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.087001
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "biased_hnp_ols",
+      "note": "Panel 2 biased-nonce ECDSA HNP 14..22b OLS slope (24/24 verified) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.072305
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "biased_hnp_22b_speedup_ec_ops",
+      "note": "Panel 2 biased HNP vs matched W=16 Pollard rho EC-op speedup at 22b [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 125.1524
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "cold_ec_enc1_r_unif",
+      "note": "Panel 3A cold E(F_p) linear-x residual ratio to uniform noise floor (28,000 targets) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.982858
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "cold_ec_pollard_rho_s",
+      "note": "Panel 4 cold E(F_p) W=16 Pollard rho mean S (112/112 verified, OLS=0.4595) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "S",
+      "value": 3.932358
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "cold_ec_coord_lwe_solves",
+      "note": "Panel 3B cold E(F_p) coordinate Kannan-LLL/Babai solves out of 280 trials [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    }
+  ],
+  "problem": "ecdlp:prime-lwe-kannan-hnp-vs-cold-ec",
+  "raw": [
+    {
+      "bytes": 46224,
+      "path": "benchmarks/20261225-prime-lwe-kannan-hnp-vs-cold-ec/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/1a/1ae4f67af1e94e5298cc926485ac6647e5ba0bea38ef5f5f2f915b6881c4256f",
+      "sha256": "1ae4f67af1e94e5298cc926485ac6647e5ba0bea38ef5f5f2f915b6881c4256f",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_lwe_kannan_hnp_vs_cold_ec_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_lwe_kannan_hnp_vs_cold_ec_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-lwe-kannan-hnp-vs-cold-ec",
+  "status": "measured",
+  "summary": "Wave 93C: LWE 24/24 (OLS 0.0870, 240-trial GH cliff 100%->0%), Biased ECDSA HNP 24/24 (OLS 0.0723, 125.2x EC ops vs rho at 22b, Unbiased 0/24), Cold E(F_p) 28k targets on uniform noise ceiling (R_unif 0.979..0.983, 99.996% > GH, 0/280 live solves), Cold W=16 Rho 112/112 (OLS 0.4595, S=3.932), 158 Lean 4 theorems (0 sorry)",
+  "validation": null
+}
