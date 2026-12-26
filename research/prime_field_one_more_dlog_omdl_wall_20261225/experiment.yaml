@@ -1,0 +1,201 @@
+schema: crypto.experiment/v1
+id: EXP-POMD-001
+version: 1
+title: Prime-field E(F_p) One-More Discrete Logarithm (OMDL) rank-nullity rigidity wall, composite CRT packing collapse, and known-key invariance audit
+status: draft
+owner: antigravity-wave88b
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - omdl
+  - one-more-dlog
+  - rank-nullity
+  - crt-packing
+  - known-key-invariance
+  - lean4
+links:
+  protocol: research/prime_field_one_more_dlog_omdl_wall_20261225/PROTOCOL.md
+  results: research/prime_field_one_more_dlog_omdl_wall_20261225/REPORT.md
+question:
+  summary: >-
+    Contrast 1-query composite-order CRT OMDL packing collapse and linearly-dependent
+    q -> q+1 collapse against exact rank-nullity rigidity and zero known-key leverage
+    on prime-order E(F_p) across 5 panels in zero-dep Rust and zero-dep Lean 4 v4.34.1 [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does 1-query CRT subgroup packing on 24 composite-order curves (14b..22b,
+        #E = r_1*r_2*r_3*r_4) simultaneously recover all 4 target residues (24/24), and
+        do q oracle queries recover q+1 linearly dependent targets in O(1) on 28 prime-order
+        E(F_p) curves (84/84) [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 140 adaptive (curve, q) instances (28 prime-order curves 12b..18b,
+        q in {1,2,4,8,16}), does exact F_N Gauss-Jordan elimination on q full-rank linear
+        DLOG oracle queries always leave rank q and an exact 1-dimensional nullspace
+        reducing (q+1)-OMDL to a single uniform full-order challenge Q_eff [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On 28 cold prime-order E(F_p) curves, do 16 solved keys leak any bit of a fresh
+        17th target across 28,000 trials (nearest-neighbor, linear/quadratic regression,
+        difference ratios), and does seeding W=16 negation Pollard rho with 64 solved keys
+        provide any speedup over q=0 rho [pcc:unverified]?
+    - id: Q4
+      text: >-
+        In head-to-head live E2E benchmarks across 5 arms (composite 1-query CRT, q=0 rho,
+        q=16 OMDL after elimination + rho, 64-known-key seeded rho, and 16-point
+        x-interpolation probe), do all prime-order post-oracle arms stay locked at ~1.00x
+        work and ~0.50 OLS scaling [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can kernel-translation underdetermination and coordinate bijection, known-key
+        generator collapse, composite CRT 1-query packing vs prime indivisibility, and
+        OMDL residual entropy bounds be proved in zero-dep Lean 4 v4.34.1 with >= 105
+        public theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Composite CRT packing recovers 24/24 (100.0%, 96/96 residues) from 1 oracle query
+        in O(1), and dependent-target collapse recovers 84/84 instances (476/476 keys) in
+        O(q) scalar ops [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        All 140/140 adaptive linear-oracle instances have exact rank q, exact 1D nullspace
+        A*v = 0 (v != 0), and 140/140 verified full (q+1)-key recoveries from solving the
+        single reduced challenge Q_eff [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        Across 28,000 cold cross-key trials, all 4 predictors achieve AUC in [0.493, 0.507]
+        and MI_bc <= 0.0002 bits (vs affine control AUC >= 0.99, MI_bc >= 0.90); q=64
+        seeded rho matches q=0 rho with ratio in [0.88, 1.12] and |Welch Z| < 2.0 [pcc:unverified].
+      confidence: 0.96
+    - id: P4
+      about: [Q4]
+      text: >-
+        cold_rho_w16_q0, cold_omdl_q16_after_elim_rho, and known_64keys_seeded_rho all hit
+        112/112 verified solves with OLS slope in [0.44, 0.56] and ~1.00x group-op parity,
+        while known_key_interp_probe achieves 0/28 cold recoveries [pcc:unverified].
+      confidence: 0.97
+    - id: P5
+      about: [Q5]
+      text: >-
+        lean/OneMoreDlogRankRigidityWall.lean compiles under leanprover/lean4:v4.34.1 in
+        < 15 s with >= 105 public theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-one-more-dlog-omdl-wall-20261225
+paths:
+  root: research/prime_field_one_more_dlog_omdl_wall_20261225
+  out: research/prime_field_one_more_dlog_omdl_wall_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_one_more_dlog_omdl_wall_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_one_more_dlog_omdl_wall_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_one_more_dlog_omdl_wall_20261225/native/target/release/prime_omdl_wall
+      - --seeds
+      - research/prime_field_one_more_dlog_omdl_wall_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-one-more-dlog-omdl-wall/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-one-more-dlog-omdl-wall/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        Composite CRT packing breaks 4-target OMDL in 1 query on 24/24 curves, dependent
+        targets collapse on 84/84 prime-order instances, and all 140/140 adaptive q-query
+        prime-order instances leave exact rank q and a 1D nullspace reducing (q+1)-OMDL to
+        1 full-order challenge Q_eff [pcc:unverified].
+      verdict: >-
+        Positive controls and exact algebraic rank-nullity reduction confirmed [pcc:unverified].
+    - id: R2
+      about: [Q3, Q4]
+      when: >-
+        All 4 cross-key predictors stay in AUC [0.493, 0.507] and MI_bc <= 0.0002 bits across
+        28,000 trials (affine control >= 0.99 AUC), known_64keys_seeded_rho and
+        cold_omdl_q16_after_elim_rho match cold_rho_w16_q0 (~1.00x, |Welch Z| < 2.0, slope ~0.50),
+        and known_key_interp_probe recovers 0/28 [pcc:unverified].
+      verdict: >-
+        Negative prime-field OMDL wall confirmed: arbitrary adaptive q-query DLOG oracles and
+        known-key pools provide zero speedup beyond rank-nullity elimination on prime-order E(F_p) [pcc:unverified].
+    - id: R3
+      about: [Q5]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 105 public theorems, 0 sorry, and
+        standard axioms only [pcc:unverified].
+      verdict: >-
+        Formal OMDL rank-nullity rigidity, generator collapse, and CRT vs prime indivisibility
+        dichotomy machine-certified [pcc:unverified].
+  invalidation:
+    - Any failed [k_rec]G == Q verification in Panels 1-4.
+    - Any composite CRT control failure (< 24/24) or dependent-target failure (< 84/84).
+    - Any Panel 2 rank != q or nonzero A*v residual across 140 instances.
+    - Failure of Panel 3A affine positive control (AUC < 0.99).
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_one_more_dlog_omdl_wall_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_one_more_dlog_omdl_wall_20261225/REPORT.md
+    - research/prime_field_one_more_dlog_omdl_wall_20261225/REPORT.svg
+    - research/prime_field_one_more_dlog_omdl_wall_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-one-more-dlog-omdl-wall
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
