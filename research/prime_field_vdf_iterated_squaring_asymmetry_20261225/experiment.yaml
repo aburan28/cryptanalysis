@@ -1,0 +1,216 @@
+schema: crypto.experiment/v1
+id: EXP-PVDF-001
+version: 1
+title: Prime-field E(F_p) Verifiable Delay Function (Wesolowski & Pietrzak) iterated-squaring collapse vs cold ECDLP asymmetry wall
+status: draft
+owner: antigravity-wave91c
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - verifiable-delay-function
+  - wesolowski-vdf
+  - pietrzak-vdf
+  - iterated-squaring
+  - doubling-orbit
+  - lean4
+links:
+  protocol: research/prime_field_vdf_iterated_squaring_asymmetry_20261225/PROTOCOL.md
+  results: research/prime_field_vdf_iterated_squaring_asymmetry_20261225/REPORT.md
+question:
+  summary: >-
+    Test rigorously why known prime group order N = #E(F_p) completely collapses
+    forward iterated doubling [2^T]G and Wesolowski/Pietrzak VDF proofs from O(T)
+    to O(log N) on prime-order E(F_p) — in stark contrast to unknown-order RSA groups
+    where order knowledge breaks factoring — yet yields zero sub-rho advantage for
+    inverting [k]G = Q on cold prime-order E(F_p) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        On 20 balanced 24..48b unknown-order RSA moduli M = p*q at T = 2^14, do exact
+        Wesolowski and 14-round Pietrzak VDFs achieve 100% verification, does knowing
+        phi(M) collapse evaluation by > 400x to O(log M), and does Miller's reduction
+        factor 20/20 moduli in O(1) trials [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 24 known-order prime E(F_p) curves (12..22b), does N = #E(F_p) collapse
+        [2^T]G and Wesolowski/Pietrzak proofs to O(log N) (> 500x speedup, 100% forgery),
+        while a promised short doubling exponent e < sqrt(N) across 16 curves (12..26b)
+        admits 100% live O(N^(1/4)) doubling-orbit BSGS recovery [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 cold prime-order E(F_p) curves (12..18b, 28,000 cold targets), do
+        doubling-orbit order ord_N(2) scaling (OLS ~ 1.0), exact 100% bijective
+        invertibility of [2^T mod N]Q with zero coordinate leakage (AUC ~ 0.50,
+        MI_bc ~ 0.000 bits), and 100% trivial k-cancellation in Wesolowski/Pietrzak
+        transcripts block all sub-rho ECDLP advantage, including VDF-augmented Pollard rho
+        and quotient probes [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can Wesolowski soundness, Pietrzak halving recursion, known-order [2^T]G collapse,
+        odd-order 2-invertibility and Forward-vs-Inverse bijection (black-box O(log N)
+        simulability), 100% k-cancellation, generic Omega(sqrt(N)) walls, and concrete
+        secp256k1 2^256 certification be proved in zero-dep core Lean 4 v4.34.1 with
+        >= 120 public theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        20/20 balanced 24..48b RSA moduli accept exact Wesolowski and 14-round Pietrzak
+        proofs at T = 2^14, achieve > 400x trapdoor O(log M) speedup with 20/20 exact
+        parity, and factor 20/20 via Miller's O(1)-trial order reduction [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        24/24 prime-order E(F_p) curves (12..22b) verify [2^T]G == [2^T mod N]G with
+        > 500x EC-op speedup and 24/24 O(log N) Wesolowski and Pietrzak forgeries;
+        64/64 short-doubling targets (16 curves, 12..26b) recover in O(N^(1/4)) with
+        action-step OLS slope in [0.20, 0.30] [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q3]
+      text: >-
+        Across 28 cold curves (12..18b, 28,000 targets), ord_N(2) scales linearly
+        (OLS in [0.80, 1.20], 0/28 tiny orbits), 112,000/112,000 fast-forward maps
+        invert exactly with AUC in [0.485, 0.515] and MI_bc < 0.005 bits, and
+        28,000/28,000 Wesolowski/Pietrzak transcripts suffer 100% trivial k-cancellation
+        [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q3]
+      text: >-
+        Live bare W=16 negation-map Pollard rho and VDF-augmented Pollard rho both
+        verify 112/112 cold solves across 28 curves (12..18b) with OLS slopes in
+        [0.42, 0.58], walk-step ratio in [0.85, 1.15], charged-op ratio >= 1.00x, and
+        0/28 cold solves for Wesolowski quotient probes [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q4]
+      text: >-
+        lean/VerifiableDelayVdfAsymmetryEcWall.lean compiles under leanprover/lean4:v4.34.1
+        in < 15 s with >= 120 public theorems, 0 sorry, and standard axioms only
+        [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-vdf-iterated-squaring-asymmetry-20261225
+paths:
+  root: research/prime_field_vdf_iterated_squaring_asymmetry_20261225
+  out: research/prime_field_vdf_iterated_squaring_asymmetry_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust VDF/EC asymmetry crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_vdf_iterated_squaring_asymmetry_20261225/native/Cargo.toml
+    timeout_s: 15
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization (>= 120 theorems)
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_vdf_iterated_squaring_asymmetry_20261225/lean
+    timeout_s: 30
+  - id: run-probe
+    title: Run Panels 1..4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_vdf_iterated_squaring_asymmetry_20261225/native/target/release/prime_vdf_asymmetry
+      - --seeds
+      - research/prime_field_vdf_iterated_squaring_asymmetry_20261225/SEEDS.json
+      - --out
+      - research/prime_field_vdf_iterated_squaring_asymmetry_20261225/out/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - research/prime_field_vdf_iterated_squaring_asymmetry_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        20/20 RSA moduli pass Wesolowski and 14-round Pietrzak verification, > 400x
+        trapdoor speedup, and 20/20 Miller factoring [pcc:unverified].
+      verdict: >-
+        Positive Control A confirmed: unknown-order RSA VDFs collapse to O(log M)
+        and factor in O(1) trials once phi(M) is known [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        24/24 prime-order E(F_p) curves collapse [2^T]G by > 500x with 24/24 Wesolowski
+        and Pietrzak forgeries, and 64/64 short-doubling targets recover in O(N^(1/4))
+        [pcc:unverified].
+      verdict: >-
+        Positive Control B confirmed: known order N destroys forward VDF delay on E(F_p)
+        and restricted short-doubling targets fall in O(N^(1/4)) [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        28 cold curves (28,000 targets) confirm linear ord_N(2) scaling with 0/28 tiny
+        orbits, 112,000/112,000 exact fast-forward inversions with AUC ~ 0.50 and
+        MI_bc < 0.005 bits, 28,000/28,000 trivial k-cancellations, 112/112 matched rho
+        and VDF-rho parity (~1.00x walk steps, >= 1.00x charged ops), and 0/28 quotient
+        probe solves [pcc:unverified].
+      verdict: >-
+        Forward-vs-Inverse Asymmetry Wall confirmed: known-order O(log N) VDF collapse
+        on prime-order E(F_p) is a bijective O(log N)-simulatable re-indexing of Q that
+        yields zero sub-rho advantage for cold ECDLP [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 compiles cleanly in < 15 s with >= 120 public theorems, 0 sorry,
+        and standard axioms only [pcc:unverified].
+      verdict: >-
+        Algebraic soundness, known-order collapse, Forward-vs-Inverse bijection,
+        trivial k-cancellation, Omega(sqrt(N)) generic wall, and secp256k1 2^256
+        bounds formally certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any RSA VDF verification, trapdoor parity, or Miller factoring failure.
+    - Any E(F_p) known-order fast-forward, forgery, or short-doubling recovery failure.
+    - Any cold bijection inversion failure or Pollard rho verification mismatch [k_rec]G != Q.
+    - Any sorry, custom axiom, or native_decide in Lean 4 formalization.
+  censoring:
+    - Any step exceeding its timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_vdf_iterated_squaring_asymmetry_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_vdf_iterated_squaring_asymmetry_20261225/REPORT.md
+    - research/prime_field_vdf_iterated_squaring_asymmetry_20261225/REPORT.svg
+    - research/prime_field_vdf_iterated_squaring_asymmetry_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-vdf-iterated-squaring-asymmetry
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never
