@@ -366,9 +366,11 @@ fn run_binary_analogue(
     progress: &mut ProgressReporter,
 ) -> Result<(Vec<RunReport>, Option<RhoRef>, String), String> {
     let mut calib = calibrate_binary_instance(inst);
-    // calibrate_binary_instance already ran calibrate_row_ops (inside
-    // calibrate_binary) and set ns_per_row_op; the second call recomputed
-    // the same deterministic measurement, so it is dropped.
+    // Increment 40: `calibrate_binary_instance` already calibrates the
+    // row-op rate internally (`calibrate_binary` calls `calibrate_row_ops`);
+    // the second call here only overwrote an equivalent measurement and
+    // cost a full 2048-column window per run — a larger share of the
+    // degree-13 run than of degree 23.
     let _ = calib.pin(family_regime(family), &inst.name);
 
     let g = BinaryGroup(&inst.fast);
