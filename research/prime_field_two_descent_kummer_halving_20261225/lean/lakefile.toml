@@ -1,0 +1,6 @@
+name = "primeTwoDescentKummerHalving"
+version = "0.1.0"
+defaultTargets = ["PrimeTwoDescentKummerHalving"]
+
+[[lean_lib]]
+name = "PrimeTwoDescentKummerHalving"
