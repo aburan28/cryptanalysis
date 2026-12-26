@@ -346,8 +346,7 @@ fn calibration_for<G: CountedGroup>(
 /// its base build is priced at the measured Artin–Schreier factor
 /// rather than left at zero.
 fn calibration_for_binary(inst: &BinaryInstance, regime: &str) -> (Calibration, PinOutcome) {
-    let mut calib = calibrate_binary_instance(inst);
-    calibrate_row_ops(inst.r, &mut calib);
+    let mut calib = calibrate_binary_instance(inst, regime);
     let pins = calib.pin(regime, &inst.name);
     (calib, pins)
 }

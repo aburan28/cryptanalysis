@@ -365,7 +365,7 @@ fn run_binary_analogue(
     cfg: &RunConfig,
     progress: &mut ProgressReporter,
 ) -> Result<(Vec<RunReport>, Option<RhoRef>, String), String> {
-    let mut calib = calibrate_binary_instance(inst);
+    let mut calib = calibrate_binary_instance(inst, family_regime(family));
     // Increment 40: `calibrate_binary_instance` already calibrates the
     // row-op rate internally (`calibrate_binary` calls `calibrate_row_ops`);
     // the second call here only overwrote an equivalent measurement and
