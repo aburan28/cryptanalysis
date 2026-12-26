@@ -1,0 +1,6 @@
+name = "koblitzSubfieldFrobeniusTauOrbitEcWall"
+version = "0.1.0"
+defaultTargets = ["KoblitzSubfieldFrobeniusTauOrbitEcWall"]
+
+[[lean_lib]]
+name = "KoblitzSubfieldFrobeniusTauOrbitEcWall"
