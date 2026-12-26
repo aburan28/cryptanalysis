@@ -7,7 +7,7 @@ use cryptanalysis_suite::cryptanalysis::dense_2lp_relations::{
 };
 use cryptanalysis_suite::cryptanalysis::quasilinear_relations::{
     batch_invert, build_disjoint_pool, generate_instance, s3_coefficients, verify_relation,
-    FactorBase, OperationCounts, PublicInstance, Relation, Work,
+    CountedCurve, FactorBase, OperationCounts, PublicInstance, Relation, Work,
 };
 use cryptanalysis_suite::cryptanalysis::residual_walk;
 use serde::{Deserialize, Serialize};
@@ -30,6 +30,8 @@ enum DenseArm {
     P8,
     D0c,
     P8c,
+    D0j,
+    P8j,
 }
 
 #[derive(Clone, Debug, Default, Serialize)]
@@ -682,6 +684,7 @@ enum ReplayMode {
     #[default]
     Full,
     ClosedRelations,
+    JacobianClosedRelations,
 }
 
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
@@ -714,6 +717,143 @@ fn replay_point(point: residual_walk::Pt) -> ReplayPoint {
         y: point.y,
         inf: point.inf,
     }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct JacobianPoint {
+    x: u64,
+    y: u64,
+    z: u64,
+}
+
+fn jacobian_from_affine(point: residual_walk::Pt) -> JacobianPoint {
+    JacobianPoint {
+        x: point.x,
+        y: point.y,
+        z: if point.inf { 0 } else { 1 },
+    }
+}
+
+fn jacobian_neg(point: JacobianPoint, p: u64) -> JacobianPoint {
+    JacobianPoint {
+        x: point.x,
+        y: if point.z == 0 || point.y == 0 {
+            point.y
+        } else {
+            p - point.y
+        },
+        z: point.z,
+    }
+}
+
+fn jacobian_double(curve: &CountedCurve, point: JacobianPoint) -> JacobianPoint {
+    curve.work.filter();
+    if point.z == 0 || point.y == 0 {
+        return jacobian_from_affine(residual_walk::Pt::INFINITY);
+    }
+    let a = curve.sqr_f(point.x);
+    let b = curve.sqr_f(point.y);
+    let c = curve.sqr_f(b);
+    let x_plus_b = curve.add_f(point.x, b);
+    let d = curve.mul_f(2, curve.sub_f(curve.sub_f(curve.sqr_f(x_plus_b), a), c));
+    let z_squared = curve.sqr_f(point.z);
+    let e = curve.add_f(
+        curve.mul_f(3, a),
+        curve.mul_f(curve.a, curve.sqr_f(z_squared)),
+    );
+    let f = curve.sqr_f(e);
+    let x = curve.sub_f(f, curve.mul_f(2, d));
+    let y = curve.sub_f(curve.mul_f(e, curve.sub_f(d, x)), curve.mul_f(8, c));
+    let z = curve.mul_f(2, curve.mul_f(point.y, point.z));
+    JacobianPoint { x, y, z }
+}
+
+fn jacobian_add(curve: &CountedCurve, left: JacobianPoint, right: JacobianPoint) -> JacobianPoint {
+    curve.work.filter();
+    if left.z == 0 {
+        return right;
+    }
+    if right.z == 0 {
+        return left;
+    }
+    let z1z1 = curve.sqr_f(left.z);
+    let z2z2 = curve.sqr_f(right.z);
+    let u1 = curve.mul_f(left.x, z2z2);
+    let u2 = curve.mul_f(right.x, z1z1);
+    let s1 = curve.mul_f(left.y, curve.mul_f(right.z, z2z2));
+    let s2 = curve.mul_f(right.y, curve.mul_f(left.z, z1z1));
+    curve.work.filter();
+    if u1 == u2 {
+        return if s1 == s2 {
+            jacobian_double(curve, left)
+        } else {
+            jacobian_from_affine(residual_walk::Pt::INFINITY)
+        };
+    }
+    let h = curve.sub_f(u2, u1);
+    let i = curve.sqr_f(curve.add_f(h, h));
+    let j = curve.mul_f(h, i);
+    let r = curve.mul_f(2, curve.sub_f(s2, s1));
+    let v = curve.mul_f(u1, i);
+    let x = curve.sub_f(curve.sub_f(curve.sqr_f(r), j), curve.mul_f(2, v));
+    let y = curve.sub_f(
+        curve.mul_f(r, curve.sub_f(v, x)),
+        curve.mul_f(2, curve.mul_f(s1, j)),
+    );
+    let z = curve.mul_f(
+        curve.sub_f(
+            curve.sub_f(curve.sqr_f(curve.add_f(left.z, right.z)), z1z1),
+            z2z2,
+        ),
+        h,
+    );
+    JacobianPoint { x, y, z }
+}
+
+fn jacobian_mul(curve: &CountedCurve, point: residual_walk::Pt, scalar: u64) -> JacobianPoint {
+    let mut acc = jacobian_from_affine(residual_walk::Pt::INFINITY);
+    if scalar == 0 || point.inf {
+        return acc;
+    }
+    let point = jacobian_from_affine(point);
+    let top = 63 - scalar.leading_zeros();
+    for i in (0..=top).rev() {
+        acc = jacobian_double(curve, acc);
+        if (scalar >> i) & 1 == 1 {
+            acc = jacobian_add(curve, acc, point);
+        }
+    }
+    acc
+}
+
+fn verify_relation_jacobian(
+    instance: &PublicInstance,
+    base: &FactorBase,
+    relation: &Relation,
+) -> bool {
+    instance.curve.work.replay();
+    if !instance.curve.is_on_curve(&instance.q) {
+        return false;
+    }
+    let a = jacobian_mul(&instance.curve, instance.curve.g, relation.da);
+    let b = jacobian_mul(&instance.curve, instance.q, relation.db);
+    let mut acc = jacobian_add(&instance.curve, a, b);
+    for &(index, coefficient) in &relation.coeffs {
+        let Some(point) = base.points.get(index) else {
+            return false;
+        };
+        let signed = if coefficient >= 0 {
+            jacobian_mul(&instance.curve, *point, coefficient as u64)
+        } else {
+            jacobian_mul(
+                &instance.curve,
+                instance.curve.neg(point),
+                coefficient.unsigned_abs(),
+            )
+        };
+        acc = jacobian_add(&instance.curve, acc, jacobian_neg(signed, instance.curve.p));
+    }
+    acc.z == 0
 }
 
 impl ReplayDocument {
@@ -752,7 +892,12 @@ impl ReplayDocument {
                 db: relation.db,
                 coeffs: relation.coeffs.clone(),
             };
-            if verify_relation(&public, &base, &relation) {
+            let valid = if mode == ReplayMode::JacobianClosedRelations {
+                verify_relation_jacobian(&public, &base, &relation)
+            } else {
+                verify_relation(&public, &base, &relation)
+            };
+            if valid {
                 outcome.replayed += 1;
             } else {
                 outcome.failed += 1;
@@ -772,7 +917,15 @@ impl ReplayDocument {
         }
         outcome.target_replayed = self
             .recovered
-            .map(|d| public.curve.mul_point(&public.curve.g, d) == public.q)
+            .map(|d| {
+                if mode == ReplayMode::JacobianClosedRelations {
+                    let left = jacobian_mul(&public.curve, public.curve.g, d);
+                    let right = jacobian_neg(jacobian_from_affine(public.q), public.curve.p);
+                    jacobian_add(&public.curve, left, right).z == 0
+                } else {
+                    public.curve.mul_point(&public.curve.g, d) == public.q
+                }
+            })
             .unwrap_or(false);
         outcome.independent_work = public.curve.work.snapshot();
         outcome
@@ -883,7 +1036,9 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
         | DenseArm::P4
         | DenseArm::P8
         | DenseArm::D0c
-        | DenseArm::P8c => {
+        | DenseArm::P8c
+        | DenseArm::D0j
+        | DenseArm::P8j => {
             base_period = match arm {
                 DenseArm::M2 | DenseArm::B4 | DenseArm::B8 => 2,
                 DenseArm::M4 => 4,
@@ -891,7 +1046,7 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
             };
             base_budget = match arm {
                 DenseArm::B4 | DenseArm::P4 => 4,
-                DenseArm::B8 | DenseArm::P8 | DenseArm::P8c => 8,
+                DenseArm::B8 | DenseArm::P8 | DenseArm::P8c | DenseArm::P8j => 8,
                 DenseArm::M2 | DenseArm::M4 | DenseArm::Dense2lp => usize::MAX,
                 _ => 0,
             };
@@ -905,7 +1060,7 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
                 base_budget,
                 match arm {
                     DenseArm::P4 => 4,
-                    DenseArm::P8 | DenseArm::P8c => 8,
+                    DenseArm::P8 | DenseArm::P8c | DenseArm::P8j => 8,
                     _ => 0,
                 },
             );
@@ -935,11 +1090,14 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
         }
     };
     let replay = replay_document(&collector, pool.as_ref(), &partials);
-    let closure_only = matches!(arm, DenseArm::D0c | DenseArm::P8c);
-    let replay_outcome = replay.verify_with_mode(if closure_only {
-        ReplayMode::ClosedRelations
-    } else {
-        ReplayMode::Full
+    let closure_only = matches!(
+        arm,
+        DenseArm::D0c | DenseArm::P8c | DenseArm::D0j | DenseArm::P8j
+    );
+    let replay_outcome = replay.verify_with_mode(match arm {
+        DenseArm::D0j | DenseArm::P8j => ReplayMode::JacobianClosedRelations,
+        DenseArm::D0c | DenseArm::P8c => ReplayMode::ClosedRelations,
+        _ => ReplayMode::Full,
     });
     let correct = collector.recovered.map(|d| d == instance.d);
     let producer_work = collector.public.curve.work.snapshot();
@@ -965,7 +1123,9 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
         && replay_outcome.target_replayed;
     let unique_edges = graph.as_ref().map(|summary| summary.edges).unwrap_or(0);
     let report = Report {
-        schema: if matches!(arm, DenseArm::D0c | DenseArm::P8c) {
+        schema: if matches!(arm, DenseArm::D0j | DenseArm::P8j) {
+            "projective-replay-row/v1"
+        } else if matches!(arm, DenseArm::D0c | DenseArm::P8c) {
             "closure-only-replay-row/v1"
         } else if matches!(arm, DenseArm::D0 | DenseArm::P4 | DenseArm::P8) {
             "replay-accounting-row/v1"
@@ -1035,6 +1195,8 @@ fn parse_arm(value: &str) -> DenseArm {
         "p8" => DenseArm::P8,
         "d0c" => DenseArm::D0c,
         "p8c" => DenseArm::P8c,
+        "d0j" => DenseArm::D0j,
+        "p8j" => DenseArm::P8j,
         _ => panic!("unknown arm"),
     }
 }
@@ -1059,14 +1221,17 @@ fn main() {
                 None => replay.verify(),
                 Some("full") => replay.verify_with_mode(ReplayMode::Full),
                 Some("closure") => replay.verify_with_mode(ReplayMode::ClosedRelations),
-                _ => panic!("replay mode must be full or closure when present"),
+                Some("jacobian") => replay.verify_with_mode(ReplayMode::JacobianClosedRelations),
+                _ => panic!("replay mode must be full, closure, or jacobian when present"),
             };
             println!("{}", serde_json::to_string(&outcome).unwrap());
         }
         Some("controls") => {
             println!("{{\"controls\":\"use focused Rust library tests\"}}");
         }
-        _ => panic!("usage: cell BITS SEED ARM [REPLAY_JSON] | replay FILE [closure] | controls"),
+        _ => panic!(
+            "usage: cell BITS SEED ARM [REPLAY_JSON] | replay FILE [closure|jacobian] | controls"
+        ),
     }
 }
 
@@ -1279,6 +1444,64 @@ mod multibase_tests {
                 assert_tracked_point(&public, &base, &primed);
             }
         }
+    }
+
+    fn affine_from_jacobian(curve: &CountedCurve, point: JacobianPoint) -> residual_walk::Pt {
+        if point.z == 0 {
+            return residual_walk::Pt::INFINITY;
+        }
+        let inverse = curve.inv_f(point.z).unwrap();
+        let z_squared = curve.mul_f(inverse, inverse);
+        let z_cubed = curve.mul_f(z_squared, inverse);
+        residual_walk::Pt::affine(
+            curve.mul_f(point.x, z_squared),
+            curve.mul_f(point.y, z_cubed),
+        )
+    }
+
+    #[test]
+    fn jacobian_matches_affine_for_subgroup_and_exceptions() {
+        let raw = generate_instance(12, 11);
+        let public = PublicInstance::from_raw(&raw);
+        for scalar in 0..public.curve.r {
+            let expected = public.curve.mul_point(&public.curve.g, scalar);
+            let actual = jacobian_mul(&public.curve, public.curve.g, scalar);
+            assert_eq!(affine_from_jacobian(&public.curve, actual), expected);
+        }
+        let point = jacobian_from_affine(public.curve.g);
+        let inverse = jacobian_neg(point, public.curve.p);
+        assert_eq!(jacobian_add(&public.curve, point, inverse).z, 0);
+        let doubled = jacobian_double(&public.curve, point);
+        assert_eq!(
+            affine_from_jacobian(&public.curve, doubled),
+            public.curve.mul_point(&public.curve.g, 2)
+        );
+    }
+
+    #[test]
+    fn jacobian_replay_matches_affine_verdicts_without_inversions() {
+        let (affine, affine_document) = run_cell(12, 11, DenseArm::P8c);
+        let (projective, projective_document) = run_cell(12, 11, DenseArm::P8j);
+        assert!(affine.complete && projective.complete);
+        assert_eq!(affine.producer_work, projective.producer_work);
+        assert_eq!(
+            serde_json::to_vec(&affine_document).unwrap(),
+            serde_json::to_vec(&projective_document).unwrap()
+        );
+        let outcome = projective_document.verify_with_mode(ReplayMode::JacobianClosedRelations);
+        assert_eq!(outcome.replayed, outcome.relations);
+        assert_eq!(outcome.failed, 0);
+        assert!(outcome.target_replayed);
+        assert_eq!(outcome.independent_work.fp_inv, 0);
+        assert!(projective.complete_work < affine.complete_work);
+        let mut mutated = projective_document;
+        mutated.relations[0].da += 1;
+        assert!(
+            mutated
+                .verify_with_mode(ReplayMode::JacobianClosedRelations)
+                .failed
+                > 0
+        );
     }
 
     #[test]
