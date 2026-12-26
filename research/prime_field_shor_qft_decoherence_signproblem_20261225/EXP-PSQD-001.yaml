@@ -1,0 +1,210 @@
+schema: crypto.experiment/v1
+id: EXP-PSQD-001
+version: 1
+title: Shor 2D QFT statevector ECDLP, phase-decoherence cliff, classical sign-problem L1-norm explosion, and 3-way quantum-classical hierarchy on prime-order E(F_p)
+status: draft
+owner: antigravity-wave71a
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - shor-qft
+  - quantum-decoherence
+  - sign-problem
+  - grover-search
+  - pollard-rho
+  - lean4
+links:
+  protocol: research/prime_field_shor_qft_decoherence_signproblem_20261225/PROTOCOL.md
+  results: research/prime_field_shor_qft_decoherence_signproblem_20261225/REPORT.md
+question:
+  summary: >-
+    Quantify live exact statevector Shor 2D QFT ECDLP recovery on prime-order E(F_p),
+    the exact global depolarizing and per-qubit exponential decoherence cliffs plus
+    classical Monte-Carlo sign-problem L1-norm explosion, and the exact 3-way
+    Shor O(1) vs Grover (pi/4)sqrt(N) vs classical W=16 Pollard rho O(sqrt(N))
+    hierarchy [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does exact complex-amplitude statevector simulation of Shor 2D QFT_N x QFT_N
+        and radix-2 FFT QFT_{2^m} x QFT_{2^m} recover 12/12 prime-order E(F_p) targets
+        (N in [13, 199]) in O(1) coherent oracle queries with 1.000000 dual-line mass
+        (exact QFT_N) and >= 80% near-ridge mass (power-of-2 QFT_{2^m}) [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Under global coset depolarizing gamma in [0, 1] and per-qubit Z-dephasing p_z
+        across m qubits, does dual-line visibility decay linearly as (1 - gamma) (hitting
+        0 mutual information at gamma = 1) and exponentially as (1 - 2 p_z)^m, while
+        classical Monte-Carlo simulation hits ||U_QFT||_1 / ||U_QFT||_2 = sqrt(N) and
+        requires Theta(N) single-bin samples and Omega(sqrt(N)) even with birthday-assisted
+        post-processing [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 12 small prime-order curves and a 14-curve 8..20b ladder, do live exact
+        statevector Grover (t* = floor((pi/4)sqrt(N))) and W=16 Pollard rho (304/304
+        verified solves) share the exact same 0.50 exponent while Shor scales as 0.00 [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can all structural theorems (2D dual-line orthogonality, exact k recovery, L1/L2
+        norm explosion, linear & exponential decoherence, gamma=1 zero MI, and 3-way
+        Shor/Grover/Rho separation) be proved constructively in zero-dep core Lean 4
+        v4.34.1 with >= 65 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Exact QFT_N achieves 1.000000 dual-line mass (< 1e-20 off-ridge) and 12/12 exact
+        [k_rec]G==Q recovery in O(1) queries; radix-2 QFT_{2^m} achieves >= 4/pi^2 rounded
+        ridge mass, >= 80% near-ridge mass, and 12/12 verified recovery in O(1) shots [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Global depolarizing visibility equals 1 - gamma to < 1e-10 across all 8 gamma
+        points and 12 curves, collapsing to 1/N uniform with 0.000000 bits MI at gamma = 1 [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q2]
+      text: >-
+        Per-qubit Z-dephasing parity coherence equals (1 - 2 p_z)^m identically, live 2D
+        coset visibility decays exponentially in m, and p_z = 0.50 collapses identically to 1/N [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q2]
+      text: >-
+        Unitary ||U_QFT_N||_1 / ||U_QFT_N||_2 = sqrt(N) (slope 0.5000; 1.0000 in 2D),
+        single-bin classical MC S_req scales with OLS slope in [0.85, 1.15], and birthday-assisted
+        marginal U-statistic S_req scales with OLS slope in [0.42, 0.58] (no sub-rho speedup) [pcc:unverified].
+      confidence: 0.97
+    - id: P5
+      about: [Q3]
+      text: >-
+        Statevector Grover matches sin^2((2t*+1)theta) to < 1e-10 with OLS slope in [0.48, 0.52],
+        W=16 Pollard rho verifies 304/304 solves with OLS slope in [0.46, 0.54] (flat O(1)
+        Rho/Grover ratio), and Shor scales at slope in [-0.05, 0.02] [pcc:unverified].
+      confidence: 0.98
+    - id: P6
+      about: [Q4]
+      text: >-
+        lean/ShorQftDecoherenceSignProblem.lean builds cleanly under leanprover/lean4:v4.34.1
+        in < 15 s with >= 65 constructive theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-shor-qft-decoherence-signproblem-20261225
+paths:
+  root: research/prime_field_shor_qft_decoherence_signproblem_20261225
+  out: research/prime_field_shor_qft_decoherence_signproblem_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust statevector Shor/Grover/decoherence/MC/rho crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_shor_qft_decoherence_signproblem_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_shor_qft_decoherence_signproblem_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_shor_qft_decoherence_signproblem_20261225/native/target/release/prime_shor_qft_decoherence
+      - --seeds
+      - research/prime_field_shor_qft_decoherence_signproblem_20261225/SEEDS.json
+      - --out
+      - research/prime_field_shor_qft_decoherence_signproblem_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_shor_qft_decoherence_signproblem_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        12/12 exact QFT_N recoveries verify [k_rec]G==Q with 1.000000 dual-line mass,
+        and 12/12 radix-2 QFT_{2^m} recoveries verify [k_rec]G==Q with >= 80% near-ridge
+        mass in O(1) coherent oracle queries [pcc:unverified].
+      verdict: >-
+        Positive control confirmed: Shor 2D QFT achieves exact constructive interference
+        and O(1)-query prime-order E(F_p) ECDLP recovery [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Global depolarizing matches 1 - gamma (0 bits MI at gamma = 1), per-qubit dephasing
+        decays exponentially in m (collapsing at p_z = 0.5), ||U_QFT||_1 / ||U_QFT||_2 = sqrt(N),
+        and classical MC S_req scales as Theta(N) single-bin and Omega(sqrt(N)) birthday-assisted [pcc:unverified].
+      verdict: >-
+        Decoherence cliff and classical sign-problem obstruction confirmed: destroying
+        global phase interference immediately forfeits Shor's exponential speedup [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Statevector Grover matches sin^2((2t*+1)theta) with slope ~0.50, W=16 Pollard rho
+        verifies 304/304 solves with slope ~0.50 (flat Rho/Grover ratio), and Shor scales ~0.00 [pcc:unverified].
+      verdict: >-
+        3-way hierarchy confirmed: unstructured quantum search (Grover) gives zero asymptotic
+        exponent gain over classical Pollard rho on prime-order E(F_p) [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 65 theorems, 0 sorry, and standard
+        axioms only [pcc:unverified].
+      verdict: >-
+        Shor 2D orthogonality, L1-norm explosion, decoherence cliffs, and 3-way separation
+        certified in zero-dep core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1 QFT_N or QFT_{2^m} solve fails [k_rec]G==Q verification.
+    - Any Panel 2 depolarizing visibility deviates > 1e-9 from 1 - gamma or gamma=1 MI > 1e-9.
+    - Any Panel 3 Grover statevector hit probability deviates > 1e-9 from sin^2((2t*+1)theta) or any Pollard rho solve fails [k_rec]G==Q.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_shor_qft_decoherence_signproblem_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_shor_qft_decoherence_signproblem_20261225/REPORT.md
+    - research/prime_field_shor_qft_decoherence_signproblem_20261225/REPORT.svg
+    - research/prime_field_shor_qft_decoherence_signproblem_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-shor-qft-decoherence-signproblem
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never
