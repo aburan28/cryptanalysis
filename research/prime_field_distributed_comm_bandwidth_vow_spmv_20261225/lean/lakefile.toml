@@ -1,0 +1,6 @@
+name = "distributedCommBandwidthVowSpmv"
+version = "0.1.0"
+defaultTargets = ["DistributedCommBandwidthVowSpmv"]
+
+[[lean_lib]]
+name = "DistributedCommBandwidthVowSpmv"
