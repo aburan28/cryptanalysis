@@ -23,3 +23,13 @@ baseline-arm case; available baseline reports must reproduce exactly, while miss
 remain censored without suppressing unrelated admitted comparisons. First-invocation timeout tests now
 cover both candidate and baseline arms. The corrected analyzer passes all seven analysis tests and
 reproduces the smoke analysis byte-for-byte; the recorded smoke result is unchanged.
+
+## Outer-task timeout and guarded resume
+
+The first full-panel outer task timed out after five minutes with 90 complete cells and 180 complete
+invocations. No per-cell timeout or mathematical failure occurred. Six cells remained unstarted. A guarded
+`--resume` mode now verifies the identical binary, protocol, seeds, and repeat policy; skips only rows with
+two clean reports; refuses incomplete cells; retains the original manifest and git head; and records the
+resume git head and count. A copied-smoke control skipped all four complete cells with byte-identical rows.
+The original 90 cells are retained and only the six missing cells will run. This is orchestration recovery,
+not a change to arithmetic, admission, inputs, or outcomes.

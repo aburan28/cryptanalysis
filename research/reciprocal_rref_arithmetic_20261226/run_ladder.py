@@ -22,12 +22,27 @@ def hardware():
    if line.startswith('MemTotal:'):memory=int(line.split()[1]);break
  cgroup=Path('/sys/fs/cgroup/memory.max');return {'python':sys.version,'platform':platform.platform(),'machine':platform.machine(),'processor':platform.processor(),'cpu_model':model,'cpu_count':os.cpu_count(),'allowed_cpus':sorted(os.sched_getaffinity(0)) if hasattr(os,'sched_getaffinity') else None,'memory_kib':memory,'memory_technology':'unknown','cgroup_memory_max':cgroup.read_text().strip() if cgroup.exists() else 'unknown','isolation_tier':'algorithmic diagnostic; no isolated timing claim'}
 def main():
- p=argparse.ArgumentParser();p.add_argument('--binary',type=Path,default=ROOT/'suite/target/release/examples/dense_2lp_relations');p.add_argument('--out',type=Path,required=True);p.add_argument('--bits',type=int,nargs='+',default=BITS);p.add_argument('--arms',nargs='+',default=ARMS);p.add_argument('--seed',type=int,action='append');p.add_argument('--repeat',action='store_true');p.add_argument('--timeout',type=int,default=120);a=p.parse_args()
- if a.out.exists() and any(a.out.iterdir()):raise SystemExit('output directory must be empty; every rerun gets a new path')
- subprocess.run(['scripts/checkpoint.sh','gate'],cwd=ROOT,check=True);a.out.mkdir(parents=True,exist_ok=True);rows_path=a.out/'rows.jsonl';manifest={'schema':'reciprocal-rref-arithmetic-run/v1','study':'RECIPROCAL-RREF-ARITHMETIC-20261226','git_head':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),'binary':str(a.binary),'binary_sha256':sha256(a.binary),'protocol_sha256':sha256(STUDY/'PROTOCOL.md'),'seeds_sha256':sha256(STUDY/'SEEDS.json'),'repeatability':bool(a.repeat),**hardware(),'started_unix':time.time()};(a.out/'manifest.json').write_text(json.dumps(manifest,indent=2,sort_keys=True))
+ p=argparse.ArgumentParser();p.add_argument('--binary',type=Path,default=ROOT/'suite/target/release/examples/dense_2lp_relations');p.add_argument('--out',type=Path,required=True);p.add_argument('--bits',type=int,nargs='+',default=BITS);p.add_argument('--arms',nargs='+',default=ARMS);p.add_argument('--seed',type=int,action='append');p.add_argument('--repeat',action='store_true');p.add_argument('--resume',action='store_true');p.add_argument('--timeout',type=int,default=120);a=p.parse_args()
+ completed=set();previous=None
+ if a.resume:
+  previous=json.loads((a.out/'manifest.json').read_text())
+  if previous['binary_sha256']!=sha256(a.binary) or previous['protocol_sha256']!=sha256(STUDY/'PROTOCOL.md') or previous['seeds_sha256']!=sha256(STUDY/'SEEDS.json') or previous['repeatability']!=bool(a.repeat):raise SystemExit('resume requires the same binary, protocol, seeds, and repeat policy')
+  with (a.out/'rows.jsonl').open() as h:
+   for line in h:
+    row=json.loads(line);runs=row['runs'];key=(row['cell']['bits'],row['cell']['seed'],row['cell']['arm'])
+    if len(runs)!=2 or any(r['report'] is None or r['exit_code']!=0 or r['timed_out'] for r in runs):raise SystemExit(f'incomplete cell requires a fresh output path: {key}')
+    completed.add(key)
+ elif a.out.exists() and any(a.out.iterdir()):raise SystemExit('output directory must be empty; every rerun gets a new path')
+ subprocess.run(['scripts/checkpoint.sh','gate'],cwd=ROOT,check=True);a.out.mkdir(parents=True,exist_ok=True);rows_path=a.out/'rows.jsonl'
+ if previous:
+  manifest=previous;manifest['resume_count']=previous.get('resume_count',0)+1;manifest['last_resume_git_head']=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip();manifest['resumed_from_incomplete']=True
+ else:
+  manifest={'schema':'reciprocal-rref-arithmetic-run/v1','study':'RECIPROCAL-RREF-ARITHMETIC-20261226','git_head':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),'binary':str(a.binary),'binary_sha256':sha256(a.binary),'protocol_sha256':sha256(STUDY/'PROTOCOL.md'),'seeds_sha256':sha256(STUDY/'SEEDS.json'),'repeatability':bool(a.repeat),**hardware(),'started_unix':time.time()}
+ (a.out/'manifest.json').write_text(json.dumps(manifest,indent=2,sort_keys=True))
  for bits in a.bits:
   for seed in a.seed or SEEDS:
    for arm in a.arms:
+    if (bits,seed,arm) in completed:continue
     tag=f'b{bits}-s{seed}-{arm}';replay=a.out/f'{tag}.replay.json';command=[str(a.binary),'cell',str(bits),str(seed),arm,str(replay)];outcome=invoke(command,a.timeout,a.out/f'{tag}.log')
     if sha256(a.binary)!=manifest['binary_sha256']:raise SystemExit('binary changed during run; preserve as mixed and do not fit')
     reports=[outcome]
