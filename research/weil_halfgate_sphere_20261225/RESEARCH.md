@@ -102,6 +102,38 @@ Logged to the negative-results ledger: *"global smooth-norm sieve over
 the Z[ζ₃] sphere — sieve is fast (polylog amortized) but relations are
 class-number-1 tautologies; zero DLP information; exponent irrelevant."*
 
+## Update 2026-12-25 (2): d>2 rep-method probe — also falsified (`d_dim_probe.py`, `ddim_results.txt`)
+
+Tested the last escape hatch: d-half decompositions
+x = Σ xᵢλᵢ (mod r), 0 ≤ xᵢ < r^{1/d}, with d-list matching.
+
+- **Barrier A (structural).** Ordinary prime-field curves have
+  End(E) of rank ≤ 2, so d > 2 endomorphism decompositions do not
+  exist; d > 2 requires supersingular curves or F_{pⁿ} — both excluded
+  regimes. The probe therefore grants the strongest premise: random λᵢ
+  (lattice decompositions exist for any d).
+- **Barrier B (algorithmic, measured).** Multi-dimensional BSGS group-op
+  counts at n = 16…28, d ∈ {2,4,8}: fitted exponent slopes 0.46–0.53 —
+  **stuck at 1/2 at every d** (time = r^{max(k,d−k)/d} ≥ 2√r at the
+  balanced split k = d/2). No d-list matching improves on this
+  group-side, because Wagner-style k-tree pruning requires reading
+  *scalar* bit patterns of partial sums, and group elements expose no
+  scalar bits — reading them is the DLP itself (oracle gap).
+- **Bonus negative.** At slack = 1 the decomposition map is Poisson(1):
+  ~e^{−1} ≈ 37% of random targets have **no** representation at all
+  (observed: BSGS `found=False` cases; Monte-Carlo rep counts ≈ 0–1),
+  so slack c > 1 is forced, growing the space to c^d·r — which makes the
+  Wagner bound (c^d r)^{1/(1+lg d)} *worse*, not better, and it still
+  needs the scalar oracle.
+
+Ledger: *"d>2 rep-method decomposition — exponent stuck at 1/2
+group-side (measured d=2,4,8); k-tree speedup needs scalar-leakage
+oracle; slack=1 leaves 37% of targets unrepresented; d>2 endomorphisms
+don't exist on ordinary prime-field curves anyway."*
+
+All three variants of the lead are now closed. The only un-falsified
+core is the (cheap, well-known) Cornacchia split itself.
+
 ## Reproduce
 
     python3 sphere_isolation_toy.py     # prints results.txt content
