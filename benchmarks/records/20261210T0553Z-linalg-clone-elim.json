@@ -1,0 +1,82 @@
+{
+  "branch": "main",
+  "closed_utc": "2026-12-10T05:53:40+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "benchmarks/20261209-linalg-clone-elim/la_ab.py",
+        "/tmp/claude-1000/s/745487920143/scratchpad/ca-icx.baseline",
+        "/tmp/claude-1000/s/745487920143/scratchpad/ca-icx.linalg",
+        "8"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-10T05:53:32+00:00",
+      "wall_s": 1.853
+    }
+  ],
+  "commit": "92f6346cbdc30156aaccc68524de4a2a2a68bd6c",
+  "commit_dirty": false,
+  "created_utc": "2026-12-10T05:53:32+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261209-linalg-clone-elim"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261210T0553Z-linalg-clone-elim",
+  "metrics": [
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": null,
+      "name": "la_wall_ratio_mitm256",
+      "note": "LA-phase wall tuned over baseline median; neutral within noise; row_ops identical",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.996
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": null,
+      "name": "la_wall_ratio_size512",
+      "note": "size512 median; min ratio 0.999; row_ops 18556 identical both arms",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.013
+    }
+  ],
+  "problem": "ic-linalg-incremental-gauss-add-row",
+  "raw": [
+    {
+      "bytes": 474,
+      "path": "benchmarks/20261209-linalg-clone-elim/data/la_ab.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/b9/b9a20c55c0a4c361124d6542d29e2e573f11fe7b6e6c03d5fdacb6884f2c2d7c",
+      "sha256": "b9a20c55c0a4c361124d6542d29e2e573f11fe7b6e6c03d5fdacb6884f2c2d7c",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "benchmarks/20261209-linalg-clone-elim/report.pdf",
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "linalg-clone-elim",
+  "status": "measured",
+  "summary": "Eliminate two per-row clones in incremental-Gauss add_row (pivot reduction to direct borrow; back-substitution to mem::take). Strictly fewer allocations; row_ops/nonzeros/rank byte-identical, verified true, linalg tests 6/6. LA-phase wall neutral at toy scales (0.996-1.013, within noise); large-matrix regime beyond 20-bit analogues. Allocation reduction, not a measured speed win. Raw S3 upload deferred (no AWS creds).",
+  "validation": null
+}
