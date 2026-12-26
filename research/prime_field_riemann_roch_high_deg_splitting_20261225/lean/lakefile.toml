@@ -1,0 +1,6 @@
+name = "riemannRochHighDegSplittingEcWall"
+version = "0.1.0"
+defaultTargets = ["RiemannRochHighDegSplittingEcWall"]
+
+[[lean_lib]]
+name = "RiemannRochHighDegSplittingEcWall"
