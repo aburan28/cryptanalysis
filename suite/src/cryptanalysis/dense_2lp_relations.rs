@@ -466,6 +466,7 @@ pub struct BaseCollector {
     pub failed_replay: usize,
     sparse_normalization: bool,
     reduced_arithmetic: bool,
+    signed_arithmetic: bool,
 }
 
 impl BaseCollector {
@@ -483,7 +484,14 @@ impl BaseCollector {
             failed_replay: 0,
             sparse_normalization: false,
             reduced_arithmetic: false,
+            signed_arithmetic: false,
         }
+    }
+
+    pub fn new_signed(public: PublicInstance, base: FactorBase) -> Self {
+        let mut collector = Self::new(public, base);
+        collector.signed_arithmetic = true;
+        collector
     }
 
     pub fn new_reduced(public: PublicInstance, base: FactorBase) -> Self {
@@ -514,7 +522,9 @@ impl BaseCollector {
             self.base.len() + 1,
         );
         self.relations.push(relation);
-        let independent = if self.reduced_arithmetic {
+        let independent = if self.signed_arithmetic {
+            self.rank.insert_signed(&self.public.curve.work, row, rhs)
+        } else if self.reduced_arithmetic {
             self.rank.insert_reduced(&self.public.curve.work, row, rhs)
         } else if self.sparse_normalization {
             self.rank
@@ -558,6 +568,17 @@ impl Dense2lpCollector {
         let graph = SignedLpGraph::new(&public.curve.work, public.curve.r, pool.len());
         Self {
             base: BaseCollector::new(public, base),
+            pool,
+            graph,
+            partials: Vec::new(),
+            failed_partial_replay: 0,
+        }
+    }
+
+    pub fn new_signed(public: PublicInstance, base: FactorBase, pool: FactorBase) -> Self {
+        let graph = SignedLpGraph::new(&public.curve.work, public.curve.r, pool.len());
+        Self {
+            base: BaseCollector::new_signed(public, base),
             pool,
             graph,
             partials: Vec::new(),
