@@ -1,0 +1,17 @@
+{
+  "schema": "m6-hashed-btn-candidate-freeze/v1",
+  "frozen_utc": "2026-12-22T16:52:56Z",
+  "candidate_source_commit": "0c5f0290d7",
+  "files": {
+    "suite/src/cryptanalysis/m6_hashed_btn.rs": "1fcdc13285412f18e879c2dcf4b37ae116f8f94ce264b7603646c8ca323c3596",
+    "research/prime_m6_hashed_btn_20261222/PROTOCOL.md": "952995bc7e1e8ae47226f832e3a5ae345f616945c3a0abf43814bc08dd82383f",
+    "research/prime_m6_hashed_btn_20261222/SEED_MANIFEST_v2.txt": "94502f31dde22f3c6458e3df115ea4b06c8108f1c871ef89c61245667ca5d68f",
+    "research/prime_m6_hashed_btn_20261222/dev-2027.tsv": "8be214101064421cffdb89b4420e3ca2832834a6728f5d9b6a038f2ff3e47e77",
+    "research/prime_m6_hashed_btn_20261222/dev-2027.time": "b9485b031e2c947a57dc4b601f827abe6d1f39437fd1ad1bd51c5972a30e25d9",
+    "research/prime_m6_hashed_btn_20261222/dev-8087.tsv": "13504913d93542894182dc599452d27aa1eef9fbf9d43821ffc7196e445b6e35",
+    "research/prime_m6_hashed_btn_20261222/dev-8087.time": "9ee26c1d145be7a5992e76daf349fdcb09247971bb82e24a134a8831889746dd",
+    "research/prime_m6_hashed_btn_20261222/dev-32003.tsv": "0d0c109e8a537e56b94e8701e01bfffbb53435f243a7b478295389d9e510e3e9",
+    "research/prime_m6_hashed_btn_20261222/dev-32003.time": "9e3db1dc0507fda08461dd3e3ab933bddd5d01c6112ba2f0b485e86478500fb2"
+  },
+  "scope": "development p=2027,8087,32003 only; no exact-support audit or rho reveal yet"
+}

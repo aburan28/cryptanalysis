@@ -1,0 +1,146 @@
+{
+  "branch": "codex/prime-m6-hashed-btn-20261222",
+  "closed_utc": "2026-12-22T17:04:24+00:00",
+  "commands": [
+    {
+      "argv": [
+        "sh",
+        "-c",
+        "set -e; m=research/prime_m6_hashed_btn_20261222/SEED_MANIFEST_v2.txt; /usr/bin/time -l /tmp/m6-hashed-btn audit 2027 1086 64 2069 4057 \"$m\" research/prime_m6_hashed_btn_20261222/dev-2027.tsv > research/prime_m6_hashed_btn_20261222/audit-v3-2027.tsv 2> research/prime_m6_hashed_btn_20261222/audit-v3-2027.time; /usr/bin/time -l /tmp/m6-hashed-btn audit 8087 2899 29 7951 16183 \"$m\" research/prime_m6_hashed_btn_20261222/dev-8087.tsv > research/prime_m6_hashed_btn_20261222/audit-v3-8087.tsv 2> research/prime_m6_hashed_btn_20261222/audit-v3-8087.time; /usr/bin/time -l /tmp/m6-hashed-btn audit 32003 27725 27885 31907 64007 \"$m\" research/prime_m6_hashed_btn_20261222/dev-32003.tsv > research/prime_m6_hashed_btn_20261222/audit-v3-32003.tsv 2> research/prime_m6_hashed_btn_20261222/audit-v3-32003.time"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T17:00:16+00:00",
+      "wall_s": 0.227
+    }
+  ],
+  "commit": "211a4163a39502af8999c2734e2f2ab41659d240",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T16:59:50+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T1659Z-m6-hashed-development-audit-signed",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "rho_recovered_logs",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 3.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "best_cold_over_rho_p2027",
+      "note": "Favorable minimum over eight fixed seeds; direct component projection only.",
+      "reference": 1.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.78074687203812
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "best_cold_over_rho_p8087",
+      "note": "Favorable minimum over eight fixed seeds; direct component projection only.",
+      "reference": 1.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 6.110347947884579
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "best_cold_over_rho_p32003",
+      "note": "Favorable minimum over eight fixed seeds; direct component projection only.",
+      "reference": 1.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 5.083892125564987
+    }
+  ],
+  "problem": "prime-m6-hashed-btn-support-rho",
+  "raw": [
+    {
+      "bytes": 301,
+      "path": "research/prime_m6_hashed_btn_20261222/audit-v3-2027.tsv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/3e/3e5d17bba4994a9edffbd11bad2d6cfa6d590850fe2e84c24d3df8f70b6f2684",
+      "sha256": "3e5d17bba4994a9edffbd11bad2d6cfa6d590850fe2e84c24d3df8f70b6f2684",
+      "uploaded": false
+    },
+    {
+      "bytes": 777,
+      "path": "research/prime_m6_hashed_btn_20261222/audit-v3-2027.time",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/a0/a01859042e229a4a8374842d4af79e0558aaf696de198d8e92799f6ea1f3b4d1",
+      "sha256": "a01859042e229a4a8374842d4af79e0558aaf696de198d8e92799f6ea1f3b4d1",
+      "uploaded": false
+    },
+    {
+      "bytes": 321,
+      "path": "research/prime_m6_hashed_btn_20261222/audit-v3-8087.tsv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/39/3924efe4b23f1064bc52fa9ab9c9ed9abe70a3134c2a02c75e17160fc7fee29f",
+      "sha256": "3924efe4b23f1064bc52fa9ab9c9ed9abe70a3134c2a02c75e17160fc7fee29f",
+      "uploaded": false
+    },
+    {
+      "bytes": 777,
+      "path": "research/prime_m6_hashed_btn_20261222/audit-v3-8087.time",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/6f/6fa4f5b2a4e3364d0b966f0071e261d8421b42e8fd33b4011d3b21e7e19548f0",
+      "sha256": "6fa4f5b2a4e3364d0b966f0071e261d8421b42e8fd33b4011d3b21e7e19548f0",
+      "uploaded": false
+    },
+    {
+      "bytes": 355,
+      "path": "research/prime_m6_hashed_btn_20261222/audit-v3-32003.tsv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/d9/d9912789316e66f4b50bf9664a3e179949ccbe917243f447f1ac5a8c92dad1bc",
+      "sha256": "d9912789316e66f4b50bf9664a3e179949ccbe917243f447f1ac5a8c92dad1bc",
+      "uploaded": false
+    },
+    {
+      "bytes": 777,
+      "path": "research/prime_m6_hashed_btn_20261222/audit-v3-32003.time",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/03/038e5faddfdc5be58543b7faa4605881c60470610cf5483862ffe76b70b474ec",
+      "sha256": "038e5faddfdc5be58543b7faa4605881c60470610cf5483862ffe76b70b474ec",
+      "uploaded": false
+    },
+    {
+      "bytes": 24009,
+      "path": "research/prime_m6_hashed_btn_20261222/metrics-development.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/ac/aca0d30f6665339e460c8be587ce43f787c8eab48259e69a1551e4ae72a56ae5",
+      "sha256": "aca0d30f6665339e460c8be587ce43f787c8eab48259e69a1551e4ae72a56ae5",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_hashed_btn_20261222/DEV_REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_hashed_btn_20261222/DEV_REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "m6-hashed-development-audit-signed",
+  "status": "measured",
+  "summary": "Independent exact support audited all development sources; signed-point negation-aware rho recovered three same-Q logs, with all direct projections above rho.",
+  "validation": null
+}

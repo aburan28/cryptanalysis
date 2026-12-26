@@ -1,0 +1,60 @@
+{
+  "branch": "codex/prime-m6-hashed-btn-20261222",
+  "closed_utc": "2026-12-22T16:59:50+00:00",
+  "commands": [
+    {
+      "argv": [
+        "sh",
+        "-c",
+        "set -e; m=research/prime_m6_hashed_btn_20261222/SEED_MANIFEST_v2.txt; /usr/bin/time -l /tmp/m6-hashed-btn audit 2027 1086 64 2069 4057 \"$m\" research/prime_m6_hashed_btn_20261222/dev-2027.tsv > research/prime_m6_hashed_btn_20261222/audit-v2-2027.tsv 2> research/prime_m6_hashed_btn_20261222/audit-v2-2027.time; /usr/bin/time -l /tmp/m6-hashed-btn audit 8087 2899 29 7951 16183 \"$m\" research/prime_m6_hashed_btn_20261222/dev-8087.tsv > research/prime_m6_hashed_btn_20261222/audit-v2-8087.tsv 2> research/prime_m6_hashed_btn_20261222/audit-v2-8087.time; /usr/bin/time -l /tmp/m6-hashed-btn audit 32003 27725 27885 31907 64007 \"$m\" research/prime_m6_hashed_btn_20261222/dev-32003.tsv > research/prime_m6_hashed_btn_20261222/audit-v2-32003.tsv 2> research/prime_m6_hashed_btn_20261222/audit-v2-32003.time"
+      ],
+      "cwd": ".",
+      "exit": 101,
+      "started_utc": "2026-12-22T16:57:20+00:00",
+      "wall_s": 0.112
+    }
+  ],
+  "commit": "be6f95a63a6d05bcc4e89eef2c3c3f04e6c456a7",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T16:56:28+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T1656Z-m6-hashed-development-audit-retry",
+  "metrics": [],
+  "problem": "prime-m6-hashed-btn-support-rho",
+  "raw": [
+    {
+      "bytes": 0,
+      "path": "research/prime_m6_hashed_btn_20261222/audit-v2-2027.tsv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e3/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uploaded": false
+    },
+    {
+      "bytes": 1001,
+      "path": "research/prime_m6_hashed_btn_20261222/audit-v2-2027.time",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/07/07755a5611fa89dd3a025277c824c83fa10f3296be28a6205099b4a0232e7c8f",
+      "sha256": "07755a5611fa89dd3a025277c824c83fa10f3296be28a6205099b4a0232e7c8f",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": null,
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "m6-hashed-development-audit-retry",
+  "status": "invalid",
+  "summary": "Stepwise negation canonicalization produced fruitless two-cycles, exhausting the frozen rho restart budget at p=2027.",
+  "validation": null
+}

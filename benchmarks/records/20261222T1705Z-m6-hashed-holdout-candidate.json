@@ -1,0 +1,82 @@
+{
+  "branch": "codex/prime-m6-hashed-btn-20261222",
+  "closed_utc": "2026-12-22T17:12:52+00:00",
+  "commands": [
+    {
+      "argv": [
+        "sh",
+        "-c",
+        "set -e; /usr/bin/time -l /tmp/m6-hashed-btn screen 131111 94923 2148 131267 262231 research/prime_m6_hashed_btn_20261222/SEED_MANIFEST_v2.txt > research/prime_m6_hashed_btn_20261222/holdout-candidate.tsv 2> research/prime_m6_hashed_btn_20261222/holdout-candidate.time"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T17:05:35+00:00",
+      "wall_s": 0.016
+    }
+  ],
+  "commit": "07bd84e4ea19684ed54e76131315064fad2bb56d",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T17:05:25+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T1705Z-m6-hashed-holdout-candidate",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "candidate_sources",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 64.0
+    }
+  ],
+  "problem": "prime-m6-hashed-btn-direct-screen",
+  "raw": [
+    {
+      "bytes": 7675,
+      "path": "research/prime_m6_hashed_btn_20261222/holdout-candidate.tsv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/0c/0caf9f11fafe2014c1d1dfb28adc4fa17290e2984b410d445f470d21fce7979a",
+      "sha256": "0caf9f11fafe2014c1d1dfb28adc4fa17290e2984b410d445f470d21fce7979a",
+      "uploaded": false
+    },
+    {
+      "bytes": 777,
+      "path": "research/prime_m6_hashed_btn_20261222/holdout-candidate.time",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/94/94f4e88e2fd6794621a9d8b906a28aad35e0a4123f6b23ae494c81977444100f",
+      "sha256": "94f4e88e2fd6794621a9d8b906a28aad35e0a4123f6b23ae494c81977444100f",
+      "uploaded": false
+    },
+    {
+      "bytes": 911,
+      "path": "research/prime_m6_hashed_btn_20261222/holdout-output-freeze.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/9a/9a94560910cbd4ef9bb908129e99779816190d606d10fd45648779c2c9fd244f",
+      "sha256": "9a94560910cbd4ef9bb908129e99779816190d606d10fd45648779c2c9fd244f",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_hashed_btn_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_hashed_btn_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "m6-hashed-holdout-candidate",
+  "status": "measured",
+  "summary": "Untouched p=131111 candidate run frozen before audit; 64 coordinate-only direct-screen sources across eight fixed seeds.",
+  "validation": null
+}

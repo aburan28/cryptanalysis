@@ -284,6 +284,7 @@ pub mod lattice_fplll;
 pub mod lead_priority;
 pub mod legacy_curve_attacks;
 pub mod m31_p256_resultant_multiradix_ic;
+pub mod m6_hashed_btn;
 pub mod matrix_f5_f2;
 pub mod lie_coleman_gauge;
 pub mod torsion_miller_gauge;
