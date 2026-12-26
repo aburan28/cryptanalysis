@@ -1,0 +1,213 @@
+schema: crypto.experiment/v1
+id: EXP-PEDC-001
+version: 1
+title: Prime-field E(F_p) explicit ell-division polynomial F_ell(X; x(Q)), Kummer ell-descent, and Frobenius/Chebotarev splitting rigidity
+status: draft
+owner: antigravity-wave59c
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - division-polynomials
+  - kummer-descent
+  - frobenius-splitting
+  - chebotarev
+  - distinct-degree-factorization
+  - lean4
+links:
+  protocol: research/prime_field_ell_division_chebotarev_descent_20261225/PROTOCOL.md
+  results: research/prime_field_ell_division_chebotarev_descent_20261225/REPORT.md
+question:
+  summary: >-
+    Test rigorously whether factoring the exact ell-division fiber polynomial
+    F_ell(X; x(Q)) = phi_ell(X) - x(Q) * psi_ell(X)^2 (deg = ell^2, ell in {2,3,5,7})
+    over F_p[X], inspecting residual factor coefficients/discriminants, or using
+    ell-division walks and pullback factor bases leaks discrete-log information or
+    beats W=16 Pollard rho on prime-order E(F_p) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do Control 1A (24 non-prime-order curves with ell | #E(F_p), 1,440 targets) and
+        Control 1B (32 prime-order curves, 1,280 blind [1/ell]Q recoveries) achieve 100.0%
+        exact Kummer ell-descent k mod ell classification and 100.0% N-blind [1/ell]Q
+        recovery purely via univariate gcd(X^p - X, F_ell(X; x(Q))) [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 32 prime-order E(F_p) curves (12..20b) and ell in {2,3,5,7} (8,192 full DDF
+        factorizations), is the irreducible degree partition of G_ell(X; x(Q)) 100.0000%
+        invariant across all Q matching the unsign-quotiented GL_2(F_ell) Frobenius orbit
+        lengths (0.000000 bits MI), and do residual factor traces, discriminants, and
+        Legendre symbols leak zero bits across 4,096 points per ell [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Do blind [1/ell]Q steps incur 10x..1,500x ops30 overhead over affine EC addition,
+        does ord_N(ell) remain Theta(N) across all 32 curves, do ell-pullback and G_ell
+        small-trace factor bases match random/x-interval m=2,3 relation rates (|Z|<2.0),
+        and do ell-division walks and pullback solvers lose strictly to W=16 Pollard rho
+        across 64/64 verified cold solves (12..18b) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can Q_0-translation Frobenius equivariance, negation-collision avoidance under
+        gcd(2*ell, N)=1, Kummer ell-descent soundness vs prime-order index-1 collapse,
+        and ell-division factor-base bijection conservation be proved in zero-dep core
+        Lean 4 v4.34.1 with >= 55 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Control 1A recovers k==0 mod ell with 100.0% precision and 100.0% recall and full
+        k mod ell on 1,440/1,440 targets across 24 curves (ell in {2,3,5,7}); Control 1B
+        recovers x([1/ell]Q) via linear gcd(X^p - X, F_ell) on 1,280/1,280 targets
+        without knowing N [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Panel 2A exhibits 0 within-curve degree-partition variance (0.000000 bits MI) and
+        8,192/8,192 (100.0000%) exact match to the curve-only unsign-quotiented GL_2(F_ell)
+        Frobenius orbit partition [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q2]
+      text: >-
+        Panel 2B confirms 100.0% Stickelberger constancy of disc_legendre and permutation-null
+        parity (pooled |Z| < 2.0 on Pearson r, MI, and Walsh peak) for trace_min, disc_mod_p,
+        and trace_legendre across 4,096 points per ell [pcc:unverified].
+      confidence: 0.97
+    - id: P4
+      about: [Q3]
+      text: >-
+        Blind [1/ell]Q incurs >= 10x ops30 overhead vs EC add, ord_N(ell) = Theta(N) on
+        all 32 curves, m=2 and m=3 pullback/trace factor bases have |Z| < 2.0 parity vs
+        random/x-interval, and W=16 Pollard rho strictly beats ell_div_walk_rho and
+        ell_pullback_m2 in fmul and ops30 across 64/64 verified solves [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q4]
+      text: >-
+        lean/PrimeEllDivisionChebotarevDescent.lean compiles cleanly under
+        leanprover/lean4:v4.34.1 in < 15 s with >= 55 theorems, 0 sorry, and standard
+        axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-ell-division-chebotarev-descent-20261225
+paths:
+  root: research/prime_field_ell_division_chebotarev_descent_20261225
+  out: research/prime_field_ell_division_chebotarev_descent_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep ell-division DDF/descent crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_ell_division_chebotarev_descent_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_ell_division_chebotarev_descent_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_ell_division_chebotarev_descent_20261225/native/target/release/prime_ell_div_chebotarev
+      - --seeds
+      - research/prime_field_ell_division_chebotarev_descent_20261225/SEEDS.json
+      - --out
+      - research/prime_field_ell_division_chebotarev_descent_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_ell_division_chebotarev_descent_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        Control 1A achieves 1,440/1,440 (100.0%) exact Kummer ell-descent classification
+        and full k mod ell recovery, and Control 1B achieves 1,280/1,280 (100.0%) N-blind
+        [1/ell]Q recovery via linear gcd(X^p - X, F_ell) [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: exact univariate ell-division polynomials recover
+        k mod ell whenever ell | #E(F_p) and invert [ell] blindly when gcd(ell, N)=1
+        [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Panel 2A achieves 8,192/8,192 (100.0000%) degree-partition invariance and exact
+        GL_2(F_ell) Frobenius orbit parity (0.000000 bits MI), and Panel 2B confirms
+        Stickelberger constancy plus permutation-null parity (|Z| < 2.0) across 4,096
+        points per ell [pcc:unverified].
+      verdict: >-
+        Splitting rigidity and pseudorandomness confirmed: F_ell(X; x(Q)) factoring
+        reveals zero discrete-log information on prime-order E(F_p) [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Blind [1/ell]Q incurs >= 10x ops30 overhead, ord_N(ell) = Theta(N) on 32/32 curves,
+        m=2,3 pullback/trace bases match random/x-interval (|Z| < 2.0), and W=16 Pollard
+        rho strictly beats ell_div_walk_rho and ell_pullback_m2 across 64/64 verified
+        cold solves [pcc:unverified].
+      verdict: >-
+        Walk and factor-base obstruction confirmed: ell-division walks and pullback
+        bases offer zero relation lift and strictly lose to W=16 Pollard rho [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 55 theorems, 0 sorry, and
+        standard axioms only [pcc:unverified].
+      verdict: >-
+        Translation equivariance, negation-collision avoidance, Kummer descent soundness,
+        and automorphism relation conservation certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Control 1A or Control 1B mismatch.
+    - Any Frobenius-matrix DDF vs direct binary-powering DDF discrepancy.
+    - Any cold ECDLP solve failing [k_rec]G == Q verification.
+    - Any sorry, custom axiom, or native_decide in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_ell_division_chebotarev_descent_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_ell_division_chebotarev_descent_20261225/REPORT.md
+    - research/prime_field_ell_division_chebotarev_descent_20261225/REPORT.svg
+    - research/prime_field_ell_division_chebotarev_descent_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-ell-division-chebotarev-descent
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never
