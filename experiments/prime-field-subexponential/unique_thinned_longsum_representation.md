@@ -2294,6 +2294,129 @@ whose point-class sum is `T-[P-P_0]`, then
 Repeated residual points change the count, not this equivalence.
 This is a reformulation, not an evaluator. [pcc:unverified]
 
+### A one-bit parity-coefficient reduction
+
+There is a weaker scalar primitive than the integer count in
+lead 3. For any indexed subbase `H` and target `T`, let
+
+`C_m(H,T)=[u^m e_T] prod_(i in H)(1+u e_[P_i-P_0])`
+
+in the group algebra `F_2[J(F_p)]`. This is one bit: the parity
+of size-`m` representations of `T` in `H`. An explicit group
+algebra array has `N=p^(g+o(1))` positions, so the product's
+short factor list does not by itself compute this coefficient
+in `p^o(1)` work. Assume, conditionally, an oracle that does
+compute this one coefficient for every supplied `H,T` with
+`p^o(1)` total work, including all preprocessing. No such
+oracle is known. [pcc:unverified]
+
+For fixed base `B` of `K` indexed points define the weighted
+polynomial over `F_2`
+
+`Q_(B,T)(x)=sum_(S subset B, |S|=m, sum S=T) prod_(i in S)x_i`.
+
+Its monomials are distinct, so `Q_(B,T)` is nonzero exactly
+when a representation exists. Setting `x_i=1` on `H` and
+zero elsewhere gives `C_m(H,T)`. The finite Boolean cube
+support lemma, whose recursive polynomial version is checked
+by `CryptoLean.BooleanCubeSupport.support_bound` in draft
+crypto-lean PR #58, gives
+
+`Pr_mask(C_m(B intersect mask,T)=1)>=2^(-m)`
+
+for every positive `B,T`. The bound is tight for a unique
+witness: its monomial is seen only when all its `m` indices
+are retained. This statement uses Boolean **subset masking**;
+it does not reduce the prime-field signed determinant modulo
+two. There is no field homomorphism `F_p -> F_2` for odd `p`.
+[pcc:unverified]
+
+On targets with exactly one witness, masking is unnecessary:
+`C_m(B,T)=1`, and parity on every deletion subbase equals
+exact membership because no second witness can appear. The
+promise-preserving deletion argument above recovers that
+witness with `K+1` parity calls. The random-base moment bound
+gives a fixed thinned base with a constant fraction of unique
+targets, enough for a conditional relation oracle that may
+skip other targets. Parity zero on the full base is not an
+empty certificate when an even number of witnesses exists.
+[pcc:unverified]
+
+Choose `t=ceil(2^m*(K*log 2+log N+c*log p))`
+independent uniform masks on the full `K` indices. For any
+particular positive pair `(H,T)`, the chance that all masks
+give `C_m(H intersect mask,T)=0` is at most
+`exp(-t/2^m)`. A union bound over at most `2^K*N`
+subbase/target pairs shows that, with probability at least
+`1-p^(-c)`, the **same** panel family detects every positive
+pair and never reports positive on an empty pair. Replacing
+`log N` by a fixed-genus Weil upper bound avoids a Jacobian
+order computation. Since `m=O_g(log p/loglog p)` and
+`K=O((log p)^2)`, both `t` and `t*K` are `p^o(1)`.
+The family need not be certified by enumerating all targets;
+the guarantee is over its random construction. [pcc:unverified]
+
+Conditional on that good family and the coefficient oracle,
+test `B,T` by OR-ing its `t` parity replies. For a positive
+base, process each index `i`: delete it whenever the same
+test on the current base without `i` remains positive.
+Positivity is monotone under adding indices, so any index
+that could not be removed when tested remains essential
+after later deletions. The final positive base is therefore
+a single size-`m` witness; verify its sum in `J(F_p)`.
+This uses at most `(K+1)*t=p^o(1)` coefficient queries and
+gives simultaneous positive/empty correctness except for
+the `p^(-c)` preprocessing failure event. Empty answers have
+no independently checkable certificate on that event.
+Thus this is a conditional randomized reduction, **not** a
+proved positive/empty inverter or a DLP algorithm.
+[pcc:unverified]
+
+A generic deterministic replacement for these masks cannot
+follow merely from the degree bound. The vector space of
+homogeneous multilinear degree-`m` polynomials in `K` variables
+over `F_2` has dimension `binom(K,m)=p^(g+o(1))`.
+Evaluation on fewer than that many fixed Boolean masks has a
+nonzero kernel polynomial. The simultaneous random-family
+argument works because it only needs to hit the at most
+`2^K*N` **curve-derived** polynomials for one base; it does
+not hit every polynomial in that vector space. This is a
+linear-algebra screen on generic deterministic hitting sets,
+not on structured curve-specific ones. [pcc:unverified]
+
+The direct **sparse group-algebra DP** already fails before
+the full base is processed. Keep the random independent-point
+base schedule above, and let `s` be the first prefix length
+with `b=binom(s,m)>=p`. Since `binom(K,m)=p^(g+o(1))`
+and `g>=2`, such an `s<=K` exists. The inequality
+`binom(s,m)<=(e*s/m)^m` and `m=o(log p)` imply
+`s/m->infinity`; minimality then gives
+
+`p<=b<p*s/(s-m)=(1+o(1))*p`.
+
+For the `b` size-`m` subsets of this prefix, the expected
+number of ordered distinct pairs with the same Jacobian sum,
+divided by `b`, is
+
+`sum_(k=1)^m binom(m,k) binom(s-m,k) c_k`.
+
+The terms `k<=g` are `p^(-1+o(1))`, since their binomial
+factors are `p^o(1)` and `c_k=O_g(1/p)`. For `k>=g+1`,
+the curve-character collision bound gives
+`c_k<=(1+o(1))/N`. Vandermonde's identity makes the sum
+of the remaining binomial factors at most `b`, so their
+contribution is at most `b/N=p^(1-g+o(1))=o(1)`.
+Thus the collision count is `o_p(b)`. A class with `r`
+subset representations contributes `r mod 2` to the
+degree-`m` coefficient of the prefix product in `F_2[J]`,
+and `r-(r mod 2)<=r*(r-1)`. Therefore that coefficient
+has at least `b-o_p(b)=p^(1+o_p(1))` nonzero group-algebra
+positions. Explicitly materializing the sparse dictionary
+already costs `p^(1-o(1))` work. The calculation applies to
+the predetermined prefix (or a point-independent ordering);
+it does not lower-bound a target-specific circuit that
+avoids enumerating its support. [pcc:unverified]
+
 The **proper-principal-minor filtration** of this additive
 matrix has no forced early zero at a regular unique witness.
 For its `m x d` evaluation submatrix `E_S`, suppose
