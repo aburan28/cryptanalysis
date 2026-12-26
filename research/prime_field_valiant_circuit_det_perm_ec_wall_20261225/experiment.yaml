@@ -1,0 +1,196 @@
+schema: crypto.experiment/v1
+id: EXP-PVAL-001
+version: 1
+title: "Wave 99D: Valiant Algebraic Circuit (VP vs VNP), Det vs Perm, and Forward-to-Inverse Prime-Field E(F_p) Wall"
+status: draft
+owner: antigravity-wave99d
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - valiant-vp-vnp
+  - determinant-permanent
+  - straight-line-program
+  - baur-strassen
+  - division-polynomials
+  - hankel-rank
+  - lean4
+links:
+  protocol: research/prime_field_valiant_circuit_det_perm_ec_wall_20261225/PROTOCOL.md
+  results: research/prime_field_valiant_circuit_det_perm_ec_wall_20261225/REPORT.md
+question:
+  summary: >-
+    Test whether Valiant algebraic-circuit compression, Baur-Strassen Jacobian linearization,
+    low-width matrix branching programs / determinant embeddings, or small-degree SLP inversion
+    can invert the O(log N) forward E(F_p) scalar-multiplication circuit in sub-rho (< O(sqrt(N)))
+    time on cold prime-order curves [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does Panel 1 confirm exact VP vs VNP algebraic separation over F_p (O(n^3) Gaussian Det vs
+        O(n 2^n) Gray-code Ryser Perm, 100% F_2/J_n/diag identities, exponential slope ~ 1.0 in n,
+        > 1,000x separation by n=18 and direct Ryser at n=14) [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does Panel 2 confirm 2,400/2,400 exact O(log N) forward E(F_p) double-and-add / Montgomery-ladder
+        SLP parity (OLS ~ 0.08..0.10) alongside 24/24 (100%) O(1) Mobius/Baur-Strassen and F_p^+
+        circuit inversion controls (OLS = 0.00) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Does Panel 3A confirm exact division-polynomial degree deg([k]P) = k^2 (256/256 pairs on 16
+        small prime-order curves p in [101,509], d doublings -> 4^d), full inverse interpolation
+        degree >= M-2 (OLS ~ 1.00, R^2 > 0.999), and full-rank Hankel matrices (0/16 low-rank
+        compressions vs rank <= 2 control) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Do Panel 3B and Panel 4 confirm 0/112 cold E(F_p) recoveries (0/28 curves across 12..18b,
+        28,000 cold targets, mean AUC ~ 0.50, MI_bc ~ 0.000 bits, max |Z| < 3.5) for finite-diff
+        Jacobians, deg-d SLPs, and 2x2/3x3 determinant-trace probes vs 112/112 verified W=16
+        negation Pollard rho solves (OLS ~ 0.50, O(1) RAM) [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Does pure Core Lean 4 (leanprover/lean4:v4.34.1, zero Mathlib) prove >= 140 public
+        constructive theorems with 0 sorry and standard axioms [propext, Quot.sound] only
+        in < 15 s, including concrete secp256k1 certification [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Gaussian Det and Gray-code Ryser Perm verify 100% F_2/J_n/diag identities across
+        n in {2,4,6,8,10,12,14,16,18}, with Det polynomial O(n^3) and Perm exponential
+        (log2(fmul) slope in [1.00, 1.35], > 2,000x at n=18) [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Forward E(F_p) double-and-add and Montgomery-ladder SLPs agree 2,400/2,400 across 24
+        curves (12..22b) with OLS in [0.06, 0.12], while Mobius/linear controls invert 24/24
+        (2,400/2,400 each) with OLS = 0.0000 [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        All 256/256 division-polynomial pairs verify deg(phi_k) == k^2, gcd == 1, and exact eval;
+        16/16 curves saturate inverse degree >= M-2 (OLS in [0.97, 1.03], R^2 > 0.999) and
+        0/16 curves admit low-rank Hankel compression [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q4]
+      text: >-
+        Cold Jacobian, deg-d SLP, and 2x2/3x3 det-trace probes recover 0/112 cold targets across
+        28 curves (12..18b) with mean AUC in [0.49, 0.51], MI_bc < 0.005 bits, and max |Z| < 3.5,
+        while W=16 Pollard rho verifies 112/112 solves (OLS in [0.44, 0.56], < 2 KiB RAM) [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q5]
+      text: >-
+        lean/ValiantCircuitDetPermEcWall.lean builds in < 15 s under leanprover/lean4:v4.34.1
+        with >= 140 theorems, 0 sorry, and [propext, Quot.sound] only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-valiant-circuit-det-perm-ec-20261225
+paths:
+  root: research/prime_field_valiant_circuit_det_perm_ec_wall_20261225
+  out: research/prime_field_valiant_circuit_det_perm_ec_wall_20261225/results
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust Valiant/SLP/EC crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_valiant_circuit_det_perm_ec_wall_20261225/native/Cargo.toml
+    timeout_s: 15
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_valiant_circuit_det_perm_ec_wall_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON measurements
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_valiant_circuit_det_perm_ec_wall_20261225/native/target/release/prime_valiant_ec_wall
+      - --seeds
+      - research/prime_field_valiant_circuit_det_perm_ec_wall_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261226-prime-valiant-circuit-det-perm-ec/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - benchmarks/20261226-prime-valiant-circuit-det-perm-ec/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: FALSIFIER-SUB-RHO-VALIANT-SHORTCUT
+      about: [Q3, Q4]
+      when: >-
+        Any cold prime-order E(F_p) curve shows inverse degree < 0.8*M, Hankel rank < 0.8*floor(M/2),
+        >= 1/112 cold algebraic predictor solves, or |Z| >= 3.5 across >= 3/28 curves [pcc:unverified].
+      verdict: >-
+        falsifier-triggered (genuine algebraic-circuit, Jacobian, or determinant-trace shortcut on
+        prime-order E(F_p) detected) [pcc:unverified].
+    - id: CLOSED-OBSTRUCTED-VALIANT-CIRCUIT-WALL
+      about: [Q1, Q2, Q3, Q4, Q5]
+      when: >-
+        Panel 1 confirms 100% Det/Perm identities and exponential VP/VNP separation; Panel 2 confirms
+        2,400/2,400 forward SLP parity (OLS ~ 0.08..0.10) and 24/24 O(1) Mobius/linear controls;
+        Panel 3A confirms 256/256 deg=k^2 division polynomials, 16/16 full-degree inverse interpolation,
+        and 0/16 low-rank Hankel compressions; Panels 3B & 4 confirm 0/112 cold algebraic solves
+        (AUC ~ 0.50, MI_bc ~ 0.000, max |Z| < 3.5) vs 112/112 verified W=16 Pollard rho (OLS ~ 0.50);
+        and Lean 4 proves >= 140 zero-sorry theorems in < 15 s [pcc:unverified].
+      verdict: >-
+        closed_obstructed (forward O(log N) E(F_p) SLP exhibits exponential symbolic degree 4^d and
+        full-rank inverse complexity with no sub-rho algebraic-circuit, Jacobian, or determinant
+        inversion shortcut) [pcc:unverified].
+  invalidation:
+    - Any Panel 1 F_2/J_n/diag identity mismatch.
+    - Any Panel 2 forward SLP or Mobius/linear inversion mismatch.
+    - Any Panel 3A division-polynomial degree, gcd, evaluation, or interpolation mismatch.
+    - Any Panel 4 Pollard rho solve failing [k_rec]G == Q verification.
+    - Any Rust clippy warning, Lean sorry or non-standard axiom, or benchrec wall_s >= 20 s.
+  censoring:
+    - Full 4-panel native benchmark must finish in < 3 s (< 20 s benchrec wall time) with 0 censored cells.
+reporting:
+  results_file: research/prime_field_valiant_circuit_det_perm_ec_wall_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_valiant_circuit_det_perm_ec_wall_20261225/REPORT.md
+    - research/prime_field_valiant_circuit_det_perm_ec_wall_20261225/REPORT.svg
+    - research/prime_field_valiant_circuit_det_perm_ec_wall_20261225/REPORT.pdf
+    - research/prime_field_valiant_circuit_det_perm_ec_wall_20261225/otto_lab/ledger.jsonl
+  visuals: true
+  benchmarks_dir: benchmarks/20261226-prime-valiant-circuit-det-perm-ec
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
