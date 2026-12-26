@@ -6635,6 +6635,40 @@ uniform known-coefficient masks; relation collection, exact linear
 algebra, and final group verification then remain `p^o(1)`. No such
 Hasse-circuit solver is established. [pcc:unverified]
 
+The conditional solver need not certify empty calls. Fix a known cap
+`W=p^o(1)` that includes each trial's setup and verification, and
+interrupt a trial at that cap. Suppose a coordinate-input algorithm,
+given only the solver base and target class for each call,
+conditioned on a unique-witness random base/target pair, returns a
+verified witness within the cap with probability at least
+`delta=p^(-o(1))`. The unique-event bound gives average capped success
+`q_0 >= (1/4-o(1))*delta=p^(-o(1))` over a fresh base and uniform
+target. False outputs and nontermination outside the cap count as
+failed trials. This is a sufficient interface, not an algorithm for
+the capped search. [pcc:unverified]
+
+It also respects the **fixed-base** relation requirement. Let `q_B`
+be the capped success probability on a uniform target for a fixed
+sampled base, including solver randomness. Since `E_B q_B>=q_0`,
+at least `q_0/2` of bases have `q_B>=q_0/2`: otherwise the bound
+`E_B q_B<=q_0/2+Pr_B(q_B>=q_0/2)` would contradict the mean.
+Use a separate indexed mask base whose target law, conditional on
+setup, is within `epsilon=o(q_0)` of uniform. On each good solver
+base, the success probability per independent relation trial is at
+least `q_0/3` for large `p`. If `D=p^o(1)` is the total indexed
+factor-base size, cap one base attempt after
+`ceil(6*(D+1)/q_0)` trials. Its expected accepted-row count is at
+least `2*(D+1)`; a binomial lower-tail bound gives constant
+probability of at least `D+1` rows. Restart the entire attempt on a
+new solver base if it times out or the final group check fails.
+The expected number of bases is `O(1/q_0)`. If base setup, exact
+linear algebra, and final verification each cost `S=p^o(1)` per
+attempt, the total bound is `O(D*W/q_0^2+S/q_0)=p^o(1)`.
+This reduction
+assumes independent capped trials and the order-free relation
+framework's hidden-coefficient argument; it supplies no positive-
+instance solver or new discrete-logarithm bound. [pcc:unverified]
+
 ### Single-map paired-fiber output and trace target
 
 This paired base has constant-probability representation supply under
