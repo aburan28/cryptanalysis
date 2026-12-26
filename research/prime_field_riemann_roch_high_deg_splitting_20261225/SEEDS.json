@@ -1,0 +1,57 @@
+{
+  "study_id": "PRIME-RIEMANN-ROCH-HIGH-DEGREE-SPLITTING-DIVISOR-EC-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T21:00:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612259604,
+  "streams": {
+    "ec_curve_gen": 202612259611,
+    "panel1_calibration": 202612259612,
+    "panel2_hyp3_gen": 202612259621,
+    "panel2_hyp3_targets": 202612259622,
+    "panel2_hyp3_walks": 202612259623,
+    "panel3a_uniformity": 202612259631,
+    "panel3b_s2_subspace": 202612259632,
+    "panel4_rho_targets": 202612259641,
+    "panel4_rho_walks": 202612259642,
+    "panel4_harvest_m3": 202612259643,
+    "panel4_harvest_m6": 202612259644,
+    "panel4_harvest_s2": 202612259645
+  },
+  "ec_curve_bits": [
+    12, 12, 12, 12,
+    13, 13, 13, 13,
+    14, 14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16,
+    17, 17, 17, 17,
+    18, 18, 18, 18
+  ],
+  "panel1_curve_indices": [
+    0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14,
+    16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27
+  ],
+  "panel1_params": {
+    "trials_per_pattern": 10,
+    "qshifted_trials_per_degree": 5,
+    "degrees": [3, 4, 5, 6, 8]
+  },
+  "panel2_hyp3_primes": [
+    29, 31, 41, 47, 53, 61, 73, 89, 107, 131, 163, 199
+  ],
+  "panel2_params": {
+    "walk_width": 16,
+    "excess_relations": 8
+  },
+  "panel3_params": {
+    "p3a_trials_per_pattern": 200,
+    "p3b_lambda_trials_per_degree": 24000,
+    "p3b_degrees": [4, 6],
+    "mi_bins": 8
+  },
+  "panel4_params": {
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4,
+    "s2_live_relations_per_curve": 32
+  }
+}
