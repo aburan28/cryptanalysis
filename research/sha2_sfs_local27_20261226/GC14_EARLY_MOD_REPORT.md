@@ -4,7 +4,7 @@ Status: exploratory, `[pcc:unverified]`. The [protocol](GC14_EARLY_MOD_PROTOCOL.
 
 The 9-step positive control returned a direct and IR-verified `Pair` in 0.490 seconds. The 14-step `{4,12,13}` target stopped `Budget` with `exhausted=false` after 120.002 seconds, 137,519 decisions, 67,842 contradictions and 12 restarts, reaching phase 2. Its terminal primary-bit census was 24 open, 1 unsigned difference, 1,366 equal and 209 fixed. An exact carry-state checker finds W4, W12, W13, A4, E4, A5 and E9 individually compatible with the required modular differences. This does not establish a pair. The prior seed-1 StepOrder run without explicit A4/E4 conditions also reached `Budget`; different search paths prevent a speed or feasibility conclusion from the decision counts.
 
-The first-round conditions are necessary by SHA-256's round equations. A root-propagation comparison is needed to tell whether adding them narrows the characteristic before branching; this outcome alone does not show that it does.
+The first-round conditions are necessary by SHA-256's round equations. The separately frozen [root comparison](GC14_ROOT_COMPARE_REPORT.md) found zero changed primary bit masks after adding them, so they did not narrow the root before branching. That does not rule out later cross-bit pruning.
 
 | Retained artifact | SHA-256 |
 | --- | --- |

@@ -125,3 +125,10 @@ verified through the IR, the crate `u32` reference and a standalone SHA-256.
   so no target no-good was learned or hit before its own 120-second budget.
   This probe is uncalibrated for finding a pair and does not settle the path.
   See `research/sha2_sfs_local27_20261226/GC14_LEARN_PHASE1_REPORT.md`.
+- 2026-12-26: explicitly imposing the necessary first-perturbation
+  differences `dA4=dE4=delta` in the 14-step carry-aware search still reached
+  its 120-second budget without a pair; the 9-step control passed. A frozen
+  root comparison found zero changed primary bit masks from these two added
+  constraints, so they offered no observed pre-branch pruning. The full
+  template remains open. See `GC14_EARLY_MOD_REPORT.md` and
+  `GC14_ROOT_COMPARE_REPORT.md` in `research/sha2_sfs_local27_20261226/`.
