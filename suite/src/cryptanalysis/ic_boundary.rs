@@ -5806,19 +5806,6 @@ fn draw_pool_offset<G: CountedGroup>(
     drawn[0]
 }
 
-/// A key for the column part of a row: the same for two relations with
-/// the same summand columns and coefficients, whatever their target.
-/// The non-zero `(column, value)` entries of a relation row, in
-/// increasing column order, hashed the way the dense column scan used
-/// to hash them: the same mix sequence, without materialising the row.
-fn column_part_key_sparse(entries: &[(usize, u64)]) -> u64 {
-    let mut acc = 0x9E37_79B9_7F4A_7C15u64;
-    for &(c, v) in entries {
-        acc = mix(acc ^ mix((c as u64) << 32 ^ v));
-    }
-    acc
-}
-
 /// Draw the targets (`[a]G + [b]Q` per trial, or a walk), ask the
 /// oracle, turn a decomposition into a row, and stop the moment the
 /// elimination pins the logarithm.
@@ -6118,32 +6105,42 @@ pub fn collect_and_solve_with<G: CountedGroup, L: RelationSolver + ?Sized>(
         };
         found += 1;
         let la_start = Instant::now();
-        // The relation's non-zero entries, merged per column. A sum of
-        // two points of one signed orbit is a single-column row, and two
-        // of those on one column pin the logarithm by themselves. The
-        // solver's sparse path takes the entries directly, skipping the
-        // dense conversion scan over the untouched columns.
-        let mut entries: Vec<(usize, u64)> = Vec::with_capacity(summands.len() + 1);
+        let mut row = vec![0u64; cols];
+        // Increment 23: track the columns the row writes.  Factor-base
+        // summand columns are all below `d_col`, and the row starts
+        // zeroed, so the touched set with a non-zero value is exactly
+        // the row's support — the column-part key and the support come
+        // from the few written columns instead of rescanning the dense
+        // row twice (a pair relation writes two).
+        let mut touched: Vec<usize> = Vec::with_capacity(summands.len());
         for &i in &summands {
             let c = fb.col_of[i];
-            match entries.iter_mut().find(|e| e.0 == c) {
-                Some((_, ev)) => *ev = addmod(*ev, fb.coef_of[i], r),
-                None => entries.push((c, fb.coef_of[i])),
+            row[c] = addmod(row[c], fb.coef_of[i], r);
+            if !touched.contains(&c) {
+                touched.push(c);
             }
         }
-        entries.sort_unstable_by_key(|&(c, _)| c);
-        // A column whose summands cancel is a zero entry: drop it, the
-        // dense form never held it.
-        entries.retain(|&(_, v)| v != 0);
-        let support = entries.len();
+        // How many columns the row touches: with orbit columns a sum of
+        // two points of one signed orbit is a single-column row, and two
+        // of those on one column pin the logarithm by themselves.  The
+        // key mixes the non-zero columns in ascending order — the same
+        // sequence the dense scan produced, so the dedup is unchanged.
+        let mut acc = 0x9E37_79B9_7F4A_7C15u64;
+        let mut support = 0usize;
+        touched.sort_unstable();
+        for &c in &touched {
+            let v = row[c];
+            if v != 0 {
+                support += 1;
+                acc = mix(acc ^ mix((c as u64) << 32 ^ v));
+            }
+        }
         match support {
             1 => single_column_rows += 1,
             2 => two_column_rows += 1,
             _ => {}
         }
-        let repeated = column_parts
-            .insert(column_part_key_sparse(&entries), ())
-            .is_some();
+        let repeated = column_parts.insert(acc, ()).is_some();
         if repeated {
             repeated_column_rows += 1;
         }
@@ -6679,14 +6676,15 @@ impl<'c, E: Copy + PartialEq, L: RelationSolver + ?Sized> Commit<'c, E, L> {
         };
         self.found += 1;
         let la_start = Instant::now();
-        // The relation's non-zero entries, merged per column — see the
-        // matching site in `collect_and_solve_with` for the rationale.
-        let mut entries: Vec<(usize, u64)> = Vec::with_capacity(summands.len() + 1);
+        let mut row = vec![0u64; self.cols];
+        // Increment 23: the touched-column key/support (as in
+        // `collect_and_solve_with`) — the dense row is not rescanned.
+        let mut touched: Vec<usize> = Vec::with_capacity(summands.len());
         for &i in &summands {
             let c = self.fb.col_of[i];
-            match entries.iter_mut().find(|e| e.0 == c) {
-                Some((_, ev)) => *ev = addmod(*ev, self.fb.coef_of[i], r),
-                None => entries.push((c, self.fb.coef_of[i])),
+            row[c] = addmod(row[c], self.fb.coef_of[i], r);
+            if !touched.contains(&c) {
+                touched.push(c);
             }
         }
         entries.sort_unstable_by_key(|&(c, _)| c);
@@ -6695,16 +6693,22 @@ impl<'c, E: Copy + PartialEq, L: RelationSolver + ?Sized> Commit<'c, E, L> {
         // two points of one signed orbit is a single-column row, and two
         // of those on one column pin the logarithm by themselves.
         let d_col = self.d_col;
-        let support = entries.len();
+        let mut acc = 0x9E37_79B9_7F4A_7C15u64;
+        let mut support = 0usize;
+        touched.sort_unstable();
+        for &c in &touched {
+            let v = row[c];
+            if v != 0 {
+                support += 1;
+                acc = mix(acc ^ mix((c as u64) << 32 ^ v));
+            }
+        }
         match support {
             1 => self.single_column_rows += 1,
             2 => self.two_column_rows += 1,
             _ => {}
         }
-        let repeated = self
-            .column_parts
-            .insert(column_part_key_sparse(&entries), ())
-            .is_some();
+        let repeated = self.column_parts.insert(acc, ()).is_some();
         if repeated {
             self.repeated_column_rows += 1;
         }
