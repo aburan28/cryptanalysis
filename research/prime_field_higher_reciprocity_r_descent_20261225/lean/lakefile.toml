@@ -1,0 +1,6 @@
+name = "higherReciprocityRDescentEcWall"
+version = "0.1.0"
+defaultTargets = ["HigherReciprocityRDescentEcWall"]
+
+[[lean_lib]]
+name = "HigherReciprocityRDescentEcWall"
