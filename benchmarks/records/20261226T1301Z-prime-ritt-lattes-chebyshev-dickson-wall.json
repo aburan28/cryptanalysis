@@ -1,0 +1,144 @@
+{
+  "branch": "research/prime-ritt-lattes-chebyshev-dickson-20261225",
+  "closed_utc": "2026-12-26T13:03:04+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_ritt_lattes_chebyshev_dickson_20261225/native/target/release/prime_ritt_lattes_chebyshev_dickson_wall",
+        "--seeds",
+        "research/prime_field_ritt_lattes_chebyshev_dickson_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-ritt-lattes-chebyshev-dickson-wall/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T13:01:00+00:00",
+      "wall_s": 0.08
+    }
+  ],
+  "commit": "be047f23a1e0dc09a3b410500793188e3e4e00c2",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T13:01:00+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-ritt-lattes-chebyshev-dickson-wall"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1301Z-prime-ritt-lattes-chebyshev-dickson-wall",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 20,
+      "name": "p1_t2_ic_ols_trials",
+      "note": "Panel 1 Chebyshev/Dickson T_2(F_p) Z[i] IC trials OLS slope (20/20, 2000/2000 comm+cov)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.2986
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 20,
+      "name": "p1_t2_ic_ols_total_ops",
+      "note": "Panel 1 Chebyshev/Dickson T_2(F_p) Z[i] IC total charged ops OLS slope vs T_2 rho 0.4653",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.2922
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 20,
+      "name": "p2_fp_ic_ols_trials",
+      "note": "Panel 2 F_p^* rational-reconstruction IC trials OLS slope (20/20, 4.419x speedup at 20b) vs rho 0.4781",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.3016
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 112,
+      "name": "p3a_lattes_coprime_rate",
+      "note": "Panel 3A cold E(F_p) Lattes gcd(phi_k, psi_k^2)==1 and deg(psi_k^2)==k^2-1 across 112 pairs (280/280 comm)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28000,
+      "name": "p3b_cold_lift_max_mi",
+      "note": "Panel 3B max Miller-Madow MI_bc (bits) across 28,000 cold E(F_p) Bergamo lift targets (0/28 curves, max |Z|=1.53)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.000202
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_cold_ec_rho_ols",
+      "note": "Panel 4 cold E(F_p) W=16 <-1>-Pollard rho OLS slope (112/112, mean S=1.6913, O(1) RAM, 0/28 cold probes)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.5552
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1-4)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.0788
+    }
+  ],
+  "problem": "ecdlp:prime-ritt-lattes-chebyshev-dickson-wall",
+  "raw": [
+    {
+      "bytes": 6481,
+      "path": "benchmarks/20261225-prime-ritt-lattes-chebyshev-dickson-wall/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/9f/9fc957dc7d00c5cb462589c0aff919d9ae3a6598452d7d8735951b99b6d5ec9a",
+      "sha256": "9fc957dc7d00c5cb462589c0aff919d9ae3a6598452d7d8735951b99b6d5ec9a",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_ritt_lattes_chebyshev_dickson_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_ritt_lattes_chebyshev_dickson_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-ritt-lattes-chebyshev-dickson-wall",
+  "status": "measured",
+  "summary": "Wave 94D CLOSED_OBSTRUCTED_RITT_LATTES_GENUS1_WALL: 20/20 T_2 Z[i] IC (OLS 0.2986/0.2922) & 20/20 F_p^* IC (OLS 0.3016) + 20/20 Kozen-Landau vs 28 cold E(F_p) curves (280/280 comm, 112/112 gcd=1 & deg k^2-1, 28/28 Bezout/g=1, 0/28 lifts, 112/112 rho OLS 0.5552) + 153 Lean 4 theorems",
+  "validation": null
+}

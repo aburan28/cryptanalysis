@@ -1,0 +1,101 @@
+{
+  "study_id": "PRIME-RITT-LATTES-CHEBYSHEV-DICKSON-COMMUTING-EC-WALL-20261225",
+  "experiment_id": "EXP-PCHD-001",
+  "wall_s": 0.0788,
+  "panel1_summary": {
+    "total_primes": 20,
+    "commutation_passed": 2000,
+    "commutation_total": 2000,
+    "covering_passed": 2000,
+    "covering_total": 2000,
+    "t2_ic_verified": 20,
+    "t2_rho_verified": 20,
+    "ols_slope_ic_trials": 0.2986,
+    "ols_slope_ic_total_ops": 0.2922,
+    "ols_slope_t2_rho_ops": 0.4653,
+    "speedup_22b_trials": 1.582,
+    "speedup_22b_total_ops": 0.738
+  },
+  "panel1_by_bits": [
+    {"bits": 12, "count": 3, "mean_fb_size": 10.00, "mean_ic_trials": 80.33, "mean_ic_total_ops": 184.33, "mean_rho_ops": 58.33, "speedup_trials": 0.726, "speedup_total": 0.316},
+    {"bits": 14, "count": 3, "mean_fb_size": 13.67, "mean_ic_trials": 164.00, "mean_ic_total_ops": 324.67, "mean_rho_ops": 77.83, "speedup_trials": 0.475, "speedup_total": 0.240},
+    {"bits": 16, "count": 4, "mean_fb_size": 15.00, "mean_ic_trials": 276.75, "mean_ic_total_ops": 486.50, "mean_rho_ops": 171.06, "speedup_trials": 0.618, "speedup_total": 0.352},
+    {"bits": 18, "count": 4, "mean_fb_size": 17.75, "mean_ic_trials": 372.00, "mean_ic_total_ops": 645.50, "mean_rho_ops": 358.62, "speedup_trials": 0.964, "speedup_total": 0.556},
+    {"bits": 20, "count": 3, "mean_fb_size": 21.00, "mean_ic_trials": 462.33, "mean_ic_total_ops": 920.00, "mean_rho_ops": 678.83, "speedup_trials": 1.468, "speedup_total": 0.738},
+    {"bits": 22, "count": 3, "mean_fb_size": 24.00, "mean_ic_trials": 727.00, "mean_ic_total_ops": 1558.67, "mean_rho_ops": 1150.42, "speedup_trials": 1.582, "speedup_total": 0.738}
+  ],
+  "panel2_summary": {
+    "total_primes": 20,
+    "fp_ic_verified": 20,
+    "fp_rho_verified": 20,
+    "kozen_landau_d6_verified": 20,
+    "kozen_landau_x6_verified": 20,
+    "ols_slope_ic_trials": 0.3016,
+    "ols_slope_ic_total_ops": 0.3315,
+    "ols_slope_fp_rho_ops": 0.4781,
+    "speedup_20b_trials": 4.419,
+    "speedup_20b_total_ops": 0.805
+  },
+  "panel2_by_bits": [
+    {"bits": 12, "count": 4, "mean_fb_size": 10.00, "mean_ic_trials": 33.25, "mean_ic_total_ops": 212.00, "mean_rho_ops": 87.25, "mean_kl_ops": 10.00, "speedup_trials": 2.624, "speedup_total": 0.412},
+    {"bits": 14, "count": 4, "mean_fb_size": 11.00, "mean_ic_trials": 56.75, "mean_ic_total_ops": 227.25, "mean_rho_ops": 208.06, "mean_kl_ops": 10.00, "speedup_trials": 3.666, "speedup_total": 0.916},
+    {"bits": 16, "count": 4, "mean_fb_size": 13.50, "mean_ic_trials": 83.75, "mean_ic_total_ops": 339.00, "mean_rho_ops": 334.19, "mean_kl_ops": 10.00, "speedup_trials": 3.990, "speedup_total": 0.986},
+    {"bits": 18, "count": 4, "mean_fb_size": 15.25, "mean_ic_trials": 95.25, "mean_ic_total_ops": 599.50, "mean_rho_ops": 774.62, "mean_kl_ops": 10.00, "speedup_trials": 8.133, "speedup_total": 1.292},
+    {"bits": 20, "count": 4, "mean_fb_size": 17.50, "mean_ic_trials": 253.75, "mean_ic_total_ops": 1392.75, "mean_rho_ops": 1121.25, "mean_kl_ops": 10.00, "speedup_trials": 4.419, "speedup_total": 0.805}
+  ],
+  "panel3_summary": {
+    "cold_curves": 28,
+    "lattes_commutation_passed": 280,
+    "lattes_commutation_total": 280,
+    "lattes_coprime_passed": 112,
+    "lattes_coprime_total": 112,
+    "lattes_degree_passed": 112,
+    "lattes_degree_total": 112,
+    "denom_degrees_k2_to_5": [3, 8, 15, 24],
+    "lift_total_targets": 28000,
+    "curves_satisfying_chebyshev": 0,
+    "accidental_target_matches": 1,
+    "expected_random_matches": 2.5585,
+    "lift_max_abs_auc_z": 1.5341,
+    "lift_max_mi_bc_bits": 0.000202,
+    "disc_nonzero_passed": 28,
+    "squarefree_4branch_passed": 28,
+    "bezout_l2_passed": 28
+  },
+  "panel3b_lift_metrics": [
+    {"feature": "leg_disc_Q", "label": "MSB(k)", "auc": 0.498561, "auc_z": -0.4171, "mi_bc_bits": 0.000056},
+    {"feature": "leg_disc_Q", "label": "LSB(k)", "auc": 0.497927, "auc_z": -0.6008, "mi_bc_bits": 0.000000},
+    {"feature": "leg_disc_Q", "label": "k_mod_3", "auc": 0.496341, "auc_z": -0.9979, "mi_bc_bits": 0.000000},
+    {"feature": "trace_v_Q", "label": "MSB(k)", "auc": 0.499579, "auc_z": -0.1221, "mi_bc_bits": 0.000202},
+    {"feature": "trace_v_Q", "label": "LSB(k)", "auc": 0.499328, "auc_z": -0.1949, "mi_bc_bits": 0.000000},
+    {"feature": "trace_v_Q", "label": "k_mod_3", "auc": 0.505624, "auc_z": 1.5341, "mi_bc_bits": 0.000000},
+    {"feature": "sqrt_comp_Q", "label": "MSB(k)", "auc": 0.503264, "auc_z": 0.9461, "mi_bc_bits": 0.000072},
+    {"feature": "sqrt_comp_Q", "label": "LSB(k)", "auc": 0.497297, "auc_z": -0.7835, "mi_bc_bits": 0.000000},
+    {"feature": "sqrt_comp_Q", "label": "k_mod_3", "auc": 0.495156, "auc_z": -1.3212, "mi_bc_bits": 0.000000},
+    {"feature": "dickson_d2_diff", "label": "MSB(k)", "auc": 0.500281, "auc_z": 0.0816, "mi_bc_bits": 0.000188},
+    {"feature": "dickson_d2_diff", "label": "LSB(k)", "auc": 0.500155, "auc_z": 0.0448, "mi_bc_bits": 0.000000},
+    {"feature": "dickson_d2_diff", "label": "k_mod_3", "auc": 0.497622, "auc_z": -0.6486, "mi_bc_bits": 0.000105},
+    {"feature": "lift_ratio_mix", "label": "MSB(k)", "auc": 0.499424, "auc_z": -0.1668, "mi_bc_bits": 0.000026},
+    {"feature": "lift_ratio_mix", "label": "LSB(k)", "auc": 0.497213, "auc_z": -0.8077, "mi_bc_bits": 0.000000},
+    {"feature": "lift_ratio_mix", "label": "k_mod_3", "auc": 0.501143, "auc_z": 0.3118, "mi_bc_bits": 0.000000}
+  ],
+  "panel4_summary": {
+    "cold_rho_verified": 112,
+    "cold_rho_total": 112,
+    "cold_rho_ols_slope": 0.5552,
+    "cold_rho_mean_s": 1.6913,
+    "cold_chebyshev_lift_probe_solves": 0,
+    "cold_chebyshev_lift_probe_attempted": 28,
+    "cold_ritt_poly_decomp_probe_solves": 0,
+    "cold_ritt_poly_decomp_probe_blocked": 28
+  },
+  "panel4_by_bits": [
+    {"bits": 12, "curves": 4, "targets": 16, "mean_rho_ops": 89.12, "mean_rho_s": 1.4990, "max_restarts": 1},
+    {"bits": 13, "curves": 4, "targets": 16, "mean_rho_ops": 133.44, "mean_rho_s": 1.6734, "max_restarts": 1},
+    {"bits": 14, "curves": 4, "targets": 16, "mean_rho_ops": 158.81, "mean_rho_s": 1.4848, "max_restarts": 1},
+    {"bits": 15, "curves": 4, "targets": 16, "mean_rho_ops": 250.56, "mean_rho_s": 1.8163, "max_restarts": 1},
+    {"bits": 16, "curves": 4, "targets": 16, "mean_rho_ops": 340.19, "mean_rho_s": 1.5423, "max_restarts": 2},
+    {"bits": 17, "curves": 4, "targets": 16, "mean_rho_ops": 420.50, "mean_rho_s": 1.3697, "max_restarts": 1},
+    {"bits": 18, "curves": 4, "targets": 16, "mean_rho_ops": 993.88, "mean_rho_s": 2.4538, "max_restarts": 4}
+  ]
+}
