@@ -82,98 +82,24 @@
         "selected_height_ratio_lower_bound"
       ]
     },
-    "research/prime_field_m3_pencil_ratchet_20261213/lean/PrimeM3PencilRatchet.lean": {
-      "sha256": "14cf2a0b8e3edbc062cc1f3fd54ff851b590f9d402273dc2ab27d4e2b82775fb",
+    "suite/research/s4_grid_peel_20261212/GridPeel.lean": {
+      "sha256": "df34f7e0cc27b81442689b38b1d6f8ddb5654905c701a670788f7117d3f9d355",
       "project_inputs": {
-        "research/prime_field_m3_pencil_ratchet_20261213/lean/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
-        "research/prime_field_m3_pencil_ratchet_20261213/lean/lakefile.toml": "6d5d519bca5218cc1e0d96f191bdddb9a6d723336e33786b2de8a0011244e80b"
+        "suite/research/s4_grid_peel_20261212/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/s4_grid_peel_20261212/lakefile.toml": "49f1cf9b5bfed89f783c79b242d6291a09ce75b7e45c980b70278b062dc8f339"
       },
       "requested": [
-        "mixed_sign_e2_nonzero",
-        "cubic_mixed_sign_division_identity",
-        "cubic_mixed_sign_remainder_zero_iff",
-        "cubic_mixed_sign_vieta_third_root",
-        "cubic_mixed_sign_m2_third_root_iff",
-        "mixed_sign_m1_leading_coeff_identity",
-        "mixed_sign_sign_square_split_norm",
-        "pencil_horner_shift_invariance",
-        "pencil_same_sign_sum_diff_iff",
-        "pencil_same_sign_univariate_necessity",
-        "pencil_opposite_sign_shift_iff",
-        "pencil_one_bit_quartic_projection_iff",
-        "gray_flip_single_node_update",
-        "nodal_quotient_evaluates_norm"
+        "prefixDecision",
+        "uniqueLift",
+        "recover",
+        "budget"
       ],
       "role": "mathlib-proof",
       "native_names": [
-        "PrimeM3PencilRatchet.mixed_sign_e2_nonzero",
-        "PrimeM3PencilRatchet.cubic_mixed_sign_division_identity",
-        "PrimeM3PencilRatchet.cubic_mixed_sign_remainder_zero_iff",
-        "PrimeM3PencilRatchet.cubic_mixed_sign_vieta_third_root",
-        "PrimeM3PencilRatchet.cubic_mixed_sign_m2_third_root_iff",
-        "PrimeM3PencilRatchet.mixed_sign_m1_leading_coeff_identity",
-        "PrimeM3PencilRatchet.mixed_sign_sign_square_split_norm",
-        "PrimeM3PencilRatchet.pencil_horner_shift_invariance",
-        "PrimeM3PencilRatchet.pencil_same_sign_sum_diff_iff",
-        "PrimeM3PencilRatchet.pencil_same_sign_univariate_necessity",
-        "PrimeM3PencilRatchet.pencil_opposite_sign_shift_iff",
-        "PrimeM3PencilRatchet.pencil_one_bit_quartic_projection_iff",
-        "PrimeM3PencilRatchet.gray_flip_single_node_update",
-        "PrimeM3PencilRatchet.nodal_quotient_evaluates_norm"
-      ]
-    },
-    "research/prime_field_qq_prym_relations_20261212/lean/PrimeQqPrymRelations.lean": {
-      "sha256": "d8183dd04804147ded3c450bf92180b93252be9ae5cd7b3850564c216ad5e08e",
-      "project_inputs": {
-        "research/prime_field_qq_prym_relations_20261212/lean/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
-        "research/prime_field_qq_prym_relations_20261212/lean/lakefile.toml": "8c9438222d2584501bccf96d587a1c91fc989a43fd802401ffc0a81ddea5e6a4"
-      },
-      "requested": [
-        "quadratic_quotient_roots",
-        "qq_horner_remainder_eval",
-        "qq_horner_step_identity",
-        "same_sign_distinct_iff",
-        "same_sign_tangent_iff",
-        "discriminant_delta_iff",
-        "opposite_sign_linear_iff",
-        "opposite_sign_gcd_necessity",
-        "opposite_sign_recover_m_nonzero",
-        "opposite_sign_recover_m_zero_ah_nonzero",
-        "opposite_sign_swap_symmetry",
-        "pseudo_div_common_root_iff",
-        "cubic_parabola_target_quotient_identity",
-        "cubic_quotient_horner_step_identity",
-        "three_distinct_roots_quadratic_zero_iff",
-        "cubic_d3_linear_w_elimination",
-        "bielliptic_g2_deck_norm_identity",
-        "twisted_bielliptic_g2_deck_norm_identity",
-        "bielliptic_g3_line_pushforward_identity",
-        "dual_projection_kernel_invariance",
-        "prym_gluing_parasitic_constraint_iff"
-      ],
-      "role": "mathlib-proof",
-      "native_names": [
-        "PrimeQqPrymRelations.quadratic_quotient_roots",
-        "PrimeQqPrymRelations.qq_horner_remainder_eval",
-        "PrimeQqPrymRelations.qq_horner_step_identity",
-        "PrimeQqPrymRelations.same_sign_distinct_iff",
-        "PrimeQqPrymRelations.same_sign_tangent_iff",
-        "PrimeQqPrymRelations.discriminant_delta_iff",
-        "PrimeQqPrymRelations.opposite_sign_linear_iff",
-        "PrimeQqPrymRelations.opposite_sign_gcd_necessity",
-        "PrimeQqPrymRelations.opposite_sign_recover_m_nonzero",
-        "PrimeQqPrymRelations.opposite_sign_recover_m_zero_ah_nonzero",
-        "PrimeQqPrymRelations.opposite_sign_swap_symmetry",
-        "PrimeQqPrymRelations.pseudo_div_common_root_iff",
-        "PrimeQqPrymRelations.cubic_parabola_target_quotient_identity",
-        "PrimeQqPrymRelations.cubic_quotient_horner_step_identity",
-        "PrimeQqPrymRelations.three_distinct_roots_quadratic_zero_iff",
-        "PrimeQqPrymRelations.cubic_d3_linear_w_elimination",
-        "PrimeQqPrymRelations.bielliptic_g2_deck_norm_identity",
-        "PrimeQqPrymRelations.twisted_bielliptic_g2_deck_norm_identity",
-        "PrimeQqPrymRelations.bielliptic_g3_line_pushforward_identity",
-        "PrimeQqPrymRelations.dual_projection_kernel_invariance",
-        "PrimeQqPrymRelations.prym_gluing_parasitic_constraint_iff"
+        "GridPeel.prefixDecision",
+        "GridPeel.uniqueLift",
+        "GridPeel.recover",
+        "GridPeel.budget"
       ]
     },
     "suite/research/s4_grid_gap_20261212/GridGap.lean": {
