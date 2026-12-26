@@ -1,0 +1,51 @@
+{
+  "study_id": "PRIME-ELLIPTIC-CURVE-SPECTRAL-KANGAROO-TAME-WILD-MIXING-WALL-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T15:30:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612251013,
+  "streams": {
+    "panel1_curve_gen": 202612251101,
+    "panel1_targets": 202612251102,
+    "panel2_curve_gen": 202612251201,
+    "panel2_targets": 202612251202,
+    "panel3_curve_gen": 202612251301,
+    "panel3_targets": 202612251302,
+    "kangaroo_jumps": 202612251401,
+    "rho_walks": 202612251501
+  },
+  "panel1_curve_bits": [
+    14, 14, 14, 15, 15, 16, 16, 16, 17, 17, 18, 18,
+    18, 19, 19, 20, 20, 20, 21, 21, 21, 22, 22, 22
+  ],
+  "panel1_params": {
+    "targets_per_curve": 4,
+    "interval_mode": "floor_sqrt_n",
+    "jump_table_size": 32,
+    "rho_walk_width": 16
+  },
+  "panel2_curve_bits": [
+    14, 14, 14, 15, 15, 15, 16, 16, 16, 16, 17, 17, 17, 18, 18, 18
+  ],
+  "panel2_params": {
+    "targets_per_curve": 4,
+    "c_grid": [0.15, 0.25, 0.375, 0.50, 0.75, 1.00],
+    "swarm_sizes": [2, 4, 8],
+    "jump_table_size": 32
+  },
+  "panel3_curve_bits": [
+    12, 12, 12, 12,
+    13, 13, 13, 13,
+    14, 14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16,
+    17, 17, 17, 17,
+    18, 18, 18, 18
+  ],
+  "panel3_params": {
+    "targets_per_curve": 4,
+    "jump_table_size": 32,
+    "neg_jump_table_size": 64,
+    "rho_walk_width": 16
+  }
+}
