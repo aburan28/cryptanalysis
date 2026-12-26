@@ -1,0 +1,6 @@
+name = "groebnerF4F5MacaulayDregSemaevEcWall"
+version = "0.1.0"
+defaultTargets = ["GroebnerF4F5MacaulayDregSemaevEcWall"]
+
+[[lean_lib]]
+name = "GroebnerF4F5MacaulayDregSemaevEcWall"

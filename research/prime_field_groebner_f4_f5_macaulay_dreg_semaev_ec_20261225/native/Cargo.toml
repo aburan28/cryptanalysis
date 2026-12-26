@@ -1,0 +1,12 @@
+[package]
+name = "prime_groebner_macaulay_ec"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "prime_groebner_macaulay_ec"
+path = "src/lib.rs"
+
+[[bin]]
+name = "prime_groebner_macaulay_ec"
+path = "src/main.rs"
