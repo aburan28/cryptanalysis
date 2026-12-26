@@ -1,0 +1,60 @@
+{
+  "study_id": "PRIME-GALOIS-COHOMOLOGY-WEIL-CHATELET-TWIST-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T09:16:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612258304,
+  "streams": {
+    "panel1_twist_law_primes": 202612258311,
+    "panel1_smooth_curves": 202612258312,
+    "panel1_targets": 202612258313,
+    "panel1_rho_walks": 202612258314,
+    "panel2_psi_pairs": 202612258321,
+    "panel2_lang_curves": 202612258322,
+    "panel3_cohort_s_gen": 202612258331,
+    "panel3_cohort_h_gen": 202612258332,
+    "panel3_cold_targets": 202612258333,
+    "panel4_bench_targets": 202612258341,
+    "panel4_rho_walks": 202612258342
+  },
+  "panel1_twist_law_prime_count": 36,
+  "panel1_active_curve_bits": [
+    12, 12, 12, 12,
+    14, 14, 14, 14,
+    16, 16, 16, 16,
+    18, 18, 18, 18,
+    20, 20, 20, 20,
+    22, 22, 22, 22
+  ],
+  "panel1_params": {
+    "max_twist_lpf": 73,
+    "max_cyclic_index": 4,
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4
+  },
+  "panel2_params": {
+    "psi_pairs_per_curve": 120,
+    "lang_small_curve_count": 12
+  },
+  "panel3_cohort_bits": [
+    12, 12, 12, 12,
+    13, 13, 13, 13,
+    14, 14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16,
+    17, 17, 17, 17,
+    18, 18, 18, 18
+  ],
+  "panel3_params": {
+    "cohort_s_max_twist_lpf": 73,
+    "cohort_s_max_cyclic_index": 4,
+    "cohort_h_min_lpf_divisor": 8,
+    "cold_targets_per_curve": 500,
+    "mi_quantile_bins": 8,
+    "s3_factor_base_coeff": 0.5
+  },
+  "panel4_params": {
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4
+  }
+}
