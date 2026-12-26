@@ -1,0 +1,63 @@
+{
+  "study_id": "PRIME-MCMC-ANNEALING-LANDSCAPE-RUGGEDNESS-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T04:12:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612257001,
+  "streams": {
+    "panel1a_smooth_gen": 202612257011,
+    "panel1a_opt_rng": 202612257012,
+    "panel1b_smart_gen": 202612257021,
+    "panel1b_opt_rng": 202612257022,
+    "panel2_curve_gen": 202612257031,
+    "panel2_target_q": 202612257032,
+    "panel2_walk_rng": 202612257033,
+    "panel2_perm_null": 202612257034,
+    "panel3_targets": 202612257041,
+    "panel3_opt_rng": 202612257042,
+    "panel3_rho_rng": 202612257043,
+    "panel3_budget_rng": 202612257044
+  },
+  "panel1a_bits": [
+    16, 16, 18, 18, 20, 20, 22, 22, 24, 24,
+    26, 26, 28, 28, 30, 30, 32, 32
+  ],
+  "panel1b_smart_bits": [
+    16, 16, 18, 18, 20, 20, 22, 22, 24, 24
+  ],
+  "panel1_params": {
+    "autocorr_samples": 10000,
+    "fdc_samples": 10000,
+    "smart_descent_probes": 1000,
+    "pt_replicas": 8,
+    "ga_pop_size": 32
+  },
+  "panel2_curve_bits": [
+    10, 10, 10,
+    11, 11, 11,
+    12, 12, 12,
+    13, 13, 13,
+    14, 14, 14,
+    15, 15, 15,
+    16, 16,
+    17, 17,
+    18, 18
+  ],
+  "panel2_params": {
+    "exhaustive_max_bits": 13,
+    "perm_null_trials": 32,
+    "sample_walk_steps": 8192,
+    "sample_fdc_points": 8192,
+    "min_order_ratio_pow2": 0.93
+  },
+  "panel3_params": {
+    "exact_max_bits": 15,
+    "exact_targets_per_curve": 2,
+    "budget_min_bits": 16,
+    "budget_targets_per_curve": 4,
+    "budget_rho_multiplier": 10.0,
+    "rho_walk_width": 16,
+    "pt_replicas": 8,
+    "ga_pop_size": 32
+  }
+}
