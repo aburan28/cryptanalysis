@@ -1,11 +1,11 @@
-# Diagonal gcd mechanism for the unequal-degree `N=8` fractions
+# Diagonal gcd mechanism and even-`N` replacement rule
 
-- **Date:** 2026-12-22; local valuation argument added 2026-12-23; replacement derivation added 2026-12-24; endpoint-residue collision added 2026-12-25
-- **Status:** generic exponent template and the `N=8` replacement factors, including the `a=1` zero-root enlargement, have local derivations
+- **Date:** 2026-12-22; local valuation argument added 2026-12-23; replacement derivation added 2026-12-24; endpoint-residue collision added 2026-12-25; general-even-`N` rule added 2026-12-26
+- **Status:** generic exponent template, the `N=8` replacement factors, and the general even-`N` replacement-degree rule have local derivations
 - **Scope:** determinant/top-cofactor gcd of toy Chebyshev quotients; no PCC, deployed-curve, or cube-root claim
 - **Source:** `suite/examples/aux_torus_diagonal_gcd_replay.rs`
-- **Source SHA-256:** `15a02fc3ceb84cd718896628fb37178eafc4d8731a4723c9c9f1ced5e59d9a84`
-- **Replay-output SHA-256:** `2d42eca59adab1888d12dba666507925f8537270eee8929dca96289c600cbd40`
+- **Source SHA-256:** `abafd6f3500d5f3e8d53410e7797ccc1a022224670701c0724dfad3b4ba381a7`
+- **Replay-output SHA-256:** `45db349cad2d547519540416d9babe74967274347053acaf73d41bb2fcfaaa60`
 
 ## Setup
 
@@ -213,6 +213,47 @@ D_8 = {0, r, -r},   2*r^2 = 1,
 up to a nonzero scalar.  This is the local inverse-coefficient derivation of
 the replayed replacement polynomials.
 
+### General even-`N` replacement rule
+
+The preceding coefficient argument is independent of `N`; only the double-root
+count changes.  In odd characteristic not dividing `N`, the roots `±1` of
+`H_N=T_N-1` are simple, while every distinct interior root is double.  Hence
+the double-root set
+
+```text
+D_N = {v : H_N(v)=0, v != ±1}
+```
+
+has cardinality `N/2-1`.
+
+Assume the generic single-line case: `Q(u)=0`, no second diagonal root line
+holds, `B(u)!=0`, the split factors are pairwise coprime, and no secondary
+residue collision occurs.  Then the same pole calculations give
+
+```text
+R_u(x) = prod_{v in D_N, v != u} ell_uv(x),
+```
+
+up to a nonzero scalar.  In particular,
+
+```text
+deg R_u = N/2-1    if u=±1 is an endpoint,
+deg R_u = N/2-2    if u is an interior double root.
+```
+
+For `N=4`, `D_4={0}`: endpoint lines should gain one linear replacement
+factor, while the zero double root gains none.  The updated Rust replay checks
+the endpoint prediction over `p=191`:
+
+```text
+N=4 generic:   det=26 cofactor=26 gcd=11 reduced=15/15
+N=4 endpoint:  det=25 cofactor=25 gcd=12 reduced=13/13
+```
+
+For `N=8`, `|D_8|=3`, recovering endpoint degree 3 and interior/zero degree 2.
+Full determinant replay at `N>=16` remains open; the general rule is proved at
+the local coefficient/valuation level, not by a large-instance replay.
+
 ### Endpoint roots `u=±1`
 
 Let `epsilon=u=±1`, so `b=-epsilon*(a+1)`.  The three contributing split
@@ -347,13 +388,15 @@ cargo +1.88.0 check --example aux_torus_diagonal_gcd_replay
 ```
 
 The replay checks the generic template and all stable replacement cases over
-`p=191`; it rechecks the interior and endpoint replacements over `p=239`.
-The discriminant, derivative-vanishing, endpoint-product, interior-product,
-and zero-root-product identities added on 2026-12-24 were rechecked
-symbolically.  The endpoint normalizers and residue cancellation added on
-2026-12-25 were also rechecked symbolically.  Known small-modulus extra
-cancellations, such as the previously noted off-line degree drops, are excluded
-rather than promoted to a stable family.
+`p=191`; it rechecks the interior and endpoint replacements over `p=239`.  The
+2026-12-26 replay schema `aux-torus-diagonal-gcd-replay/v2` adds the `N=4`
+generic and endpoint controls for the general even-`N` degree rule.  The
+discriminant, derivative-vanishing, endpoint-product, interior-product, and
+zero-root-product identities added on 2026-12-24 were rechecked symbolically.
+The endpoint normalizers and residue cancellation added on 2026-12-25 were also
+rechecked symbolically.  Known small-modulus extra cancellations, such as the
+previously noted off-line degree drops, are excluded rather than promoted to a
+stable family.
 
 ## Consequence
 
@@ -368,10 +411,11 @@ The unequal `52/50` degrees are explained by the determinant dropping four
 degrees, the cofactor dropping two, and the gcd gaining one degree on interior
 double-root lines.  The endpoint, interior, nonspecial zero-root, and special
 `a=1` zero-root replacements now have local derivations matching the Rust
-replay.
+replay.  The double-root count also gives a general even-`N` replacement-degree
+rule, with the `N=4` endpoint control replayed in Rust.
 
-This still does not prove the replacement factors for general `N`, an
+This still does not establish full determinant/gcd templates for `N>=16`, an
 `O(r^(1/3))` single-target algorithm, or an auxiliary-torus impossibility
-result.  The next discriminating proof obligations are a general-`N`
-replacement theorem and repository-native rank-profile generator replay;
+result.  The next discriminating test is a determinant replay at `N=16` on a
+split modulus, followed by repository-native rank-profile generator replay;
 overlapping-line cases remain separate.
