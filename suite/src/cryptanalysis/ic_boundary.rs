@@ -4016,8 +4016,24 @@ fn load_cached_factor_base(
         fb.affine_subspace = Some((basis.to_vec(), offset));
     }
     fb.x_index = fast_map(fb.points.len());
-    for (i, p) in fb.points.iter().enumerate() {
-        fb.x_index.entry(p.x).or_default().push(i);
+    // Increment 55: the cached points arrive in column order — sorted
+    // by abscissa, one run per column.  Verify that cheaply and build
+    // the index as linear runs: no hashing, one exactly-sized Vec per
+    // run.  Any other order falls back to the hash build, and the
+    // indices stay ascending per abscissa either way, so the map's
+    // contents — and everything downstream of it — are identical.
+    if fb.points.windows(2).all(|w| w[0].x <= w[1].x) {
+        let mut run = 0usize;
+        for i in 1..=fb.points.len() {
+            if i == fb.points.len() || fb.points[i].x != fb.points[run].x {
+                fb.x_index.insert(fb.points[run].x, (run..i).collect());
+                run = i;
+            }
+        }
+    } else {
+        for (i, p) in fb.points.iter().enumerate() {
+            fb.x_index.entry(p.x).or_default().push(i);
+        }
     }
     fb.point_index = fast_map(fb.points.len());
     for (i, p) in fb.points.iter().enumerate() {
