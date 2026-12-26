@@ -1623,6 +1623,103 @@ mod invert8_tests {
     }
 }
 
+/// One Montgomery tree over eight values and a single inversion
+/// (increment 45), with the same zero semantics as [`Gf2::batch_inv`]:
+/// zero factors are skipped — so every product is non-zero — and zero
+/// lanes map to zero.  For eight values the four-lane batch spends 42
+/// multiplications and two inversions (two chunks); this tree spends
+/// 24 and one.  The SIMD batch-add kernel's eight lane products are
+/// all non-zero by construction (the padding denominator is 1), so the
+/// skips never fire on that path; they are kept for parity with
+/// `batch_inv`.
+///
+/// `#[inline]`: the callers are feature-carrying kernels, where the
+/// inlined `Gf2::mul` chain (pclmulqdq / PMULL) folds into them; a
+/// stand-alone symbol would turn each multiplication into a call.
+#[inline]
+fn invert8(field: &Gf2, xs: &mut [u64; 8]) {
+    // p[i] = product of the non-zero xs[0..i] (batch_inv's prefixes).
+    let mut p = [1u64; 8];
+    for i in 0..7 {
+        p[i + 1] = if xs[i] != 0 {
+            field.mul(p[i], xs[i])
+        } else {
+            p[i]
+        };
+    }
+    // The product of every non-zero element; its inverse seeds the
+    // backward walk, which recovers each lane's inverse as
+    // `inv_acc · p[i]` and re-arms `inv_acc` for the next lane.
+    let full = if xs[7] != 0 {
+        field.mul(p[7], xs[7])
+    } else {
+        p[7]
+    };
+    let mut inv_acc = field.inv(full);
+    for i in (0..8).rev() {
+        if xs[i] != 0 {
+            let xi = xs[i];
+            xs[i] = field.mul(inv_acc, p[i]);
+            inv_acc = field.mul(inv_acc, xi);
+        }
+    }
+}
+
+#[cfg(test)]
+mod invert8_tests {
+    use super::*;
+    use crate::binary_ecc::IrreduciblePoly;
+
+    /// `invert8` must match `batch_inv` element for element, on the
+    /// patterns where the skip semantics matter (increment 45's
+    /// control): all-zero, all-one, random, and every zero/non-zero
+    /// placement.
+    #[test]
+    fn invert8_matches_batch_inv() {
+        let field = Gf2::new(&IrreduciblePoly {
+            degree: 23,
+            low_terms: vec![0, 5],
+        });
+        let mut s = 0xDEAD_BEEF_1234_5678u64;
+        let mut word = || {
+            s ^= s << 13;
+            s ^= s >> 7;
+            s ^= s << 17;
+            s & field.mask
+        };
+        let mut patterns: Vec<[u64; 8]> = vec![[0u64; 8], [1u64; 8]];
+        for _ in 0..64 {
+            patterns.push([
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+            ]);
+        }
+        for k in 0u32..32 {
+            let mut xs = [0u64; 8];
+            for (i, x) in xs.iter_mut().enumerate() {
+                if (k >> i) & 1 == 1 {
+                    *x = word();
+                }
+            }
+            patterns.push(xs);
+        }
+        for xs in patterns {
+            let mut mine = xs;
+            invert8(&field, &mut mine);
+            let mut theirs = xs;
+            let mut scratch = Vec::new();
+            field.batch_inv(&mut theirs, &mut scratch);
+            assert_eq!(mine, theirs, "xs = {xs:x?}");
+        }
+    }
+}
+
 /// Four-lane cached pair arithmetic for AVX2/PCLMUL hosts; VPCLMUL where available.
 /// Reuses the same two-fold sparse-tail reduction as the existing AVX-512
 /// kernel, without requiring AVX-512. Runtime dispatch keeps other hosts safe.
@@ -2525,39 +2622,47 @@ mod simd512 {
             }
             let n = mx.len();
             let padded = n.div_ceil(8) * 8;
-            let BatchScratch { dens, acc, qx, qy, tmp } = scratch;
-            dens.clear();
+            let BatchScratch { qx, qy, .. } = scratch;
             qx.clear();
             qy.clear();
-            // Size the scratch to whole vectors first: the extraction below
-            // writes through raw pointers (no capacity growth).  Increment
-            // 44: only the denominators need a fill — the kernel's forward
-            // pass writes every `acc` word before anything reads it, and
-            // the `qx`/`qy` padding lanes are discarded lane-wise (the mask
-            // pass below forces their bits and only `acc[..n]` is read),
-            // so the three zero-resizes — a libc memset each, every block —
-            // become the inc39 `reserve_exact` + `set_len` sizing.  The
-            // exposed padding bytes are plain `u64`s the kernel reads and
-            // throws away.
-            dens.resize(padded, 1);
+            // Increment 46: the kernel's outputs land directly in the
+            // caller's vectors.  `out` (the sum abscissae) is the kernel's
+            // prefix-product buffer — the forward pass stores every word of
+            // it before any read, and the backward pass overwrites each
+            // with the lane's x3 — and `lambdas` (the slopes) is the
+            // denominator buffer: the extraction writes `px ^ mx` there
+            // and the kernel overwrites the slopes in place, lane for
+            // lane.  The two per-block copies the old code made
+            // (`extend_from_slice` of ~3 KB each) disappear; the oracle's
+            // clear-then-read contract is preserved by trimming both
+            // vectors to `n` after the mask pass.  Increment 44 stays:
+            // `qx`/`qy` are sized without zero-fill (the padding lanes are
+            // discarded lane-wise), and only the denominator padding needs
+            // its harmless 1 — written here to the tail, ≤ 7 words.
+            out.reserve_exact(padded);
+            lambdas.reserve_exact(padded);
             qx.reserve_exact(padded);
             qy.reserve_exact(padded);
-            acc.reserve_exact(padded);
-            // SAFETY: every element the kernel reads is written by the
-            // extraction (qx/qy/dens[0..n]), filled here (dens[n..padded]),
-            // written by the kernel before any read (acc), or a discarded
-            // padding lane (qx/qy[n..padded]).
+            // SAFETY: every element read is written before the read — the
+            // extraction writes qx/qy/lambdas[0..n] and the kernel writes
+            // every word of out and lambdas (prefix products first, then
+            // x3/slopes); the denominator tail [n..padded) is filled with
+            // 1 below; qx/qy padding is discarded lane-wise (the mask pass
+            // forces their bits and only out[..n]/lambdas[..n] are read).
             unsafe {
+                out.set_len(padded);
+                lambdas.set_len(padded);
                 qx.set_len(padded);
                 qy.set_len(padded);
-                acc.set_len(padded);
             }
+            lambdas[n..].fill(1);
             // Increment 11: eight-lane copy + denominator formation
             // replaces the per-point push loop.  Degenerate lanes are
-            // flagged before any kernel work, so the scratch writes of a
-            // rejected block are harmless (the fallback path rebuilds
-            // `dens` from scratch).
-            if !unsafe { self.extract_soa(p.x, mx, my, qx, qy, dens) } {
+            // flagged before any kernel work, so the writes of a rejected
+            // block are harmless: both caller vectors go back to length 0.
+            if !unsafe { self.extract_soa(p.x, mx, my, qx, qy, lambdas) } {
+                out.set_len(0);
+                lambdas.set_len(0);
                 return false;
             }
             // Pin every `dens` lane past the current block to 1: they may
@@ -2565,8 +2670,8 @@ mod simd512 {
             dens[n..].fill(1);
             // SAFETY: a `Simd512` is only built after detecting avx512f
             // and vpclmulqdq; every slice holds `padded` words.
-            unsafe { self.kernel(curve, p, dens, acc, qx, qy, tmp) };
-            // `acc` now holds the abscissae and `dens` the slopes.
+            unsafe { self.kernel(curve, p, lambdas, out, qx, qy) };
+            // `out` now holds the abscissae and `lambdas` the slopes.
             // Increment 33: the out-of-bound mask — one vector compare per
             // eight lanes over the abscissae the kernel just produced; the
             // padding lanes' bits are forced set so the caller's bulk scan
@@ -2575,11 +2680,11 @@ mod simd512 {
             let words = padded.div_ceil(64);
             mask_out.resize(words, 0);
             // SAFETY: as above — `Simd512` is only built after detecting
-            // avx512f/vpclmulqdq; `acc` holds `padded` words.
+            // avx512f/vpclmulqdq; `out` holds `padded` words.
             unsafe {
                 let boundv = _mm512_set1_epi64(bound as i64);
                 for g in (0..padded).step_by(8) {
-                    let x3 = _mm512_loadu_si512(acc.as_ptr().add(g) as *const _);
+                    let x3 = _mm512_loadu_si512(out.as_ptr().add(g) as *const _);
                     let m = _mm512_cmpge_epu64_mask(x3, boundv) as u64;
                     let wi = g >> 6;
                     mask_out[wi] |= m << (g & 63);
@@ -2588,16 +2693,14 @@ mod simd512 {
             if n & 63 != 0 {
                 mask_out[n >> 6] |= !0u64 << (n & 63);
             }
-            out.reserve(n);
-            lambdas.reserve(n);
             // Increment 36: the vectorised path's sums are abscissae — the
             // caller's scan reads only the x of each lane (the degenerate
             // sums that carry an infinity flag fell back to the point-array
-            // path).  Emitting the contiguous word array instead of
-            // wrapping every lane in a `FastPoint` cuts the per-block write
-            // from 24 bytes/lane to 8 and makes it a straight copy.
-            out.extend_from_slice(&acc[..n]);
-            lambdas.extend_from_slice(&dens[..n]);
+            // path).  Increment 46: the kernel already wrote them as a
+            // contiguous word array into the caller's own vectors; trimming
+            // to `n` is the whole emission.
+            out.set_len(n);
+            lambdas.set_len(n);
             true
         }
 
