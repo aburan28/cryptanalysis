@@ -1,0 +1,179 @@
+schema: crypto.experiment/v1
+id: EXP-PHGJ-001
+version: 1
+title: Howgrave-Graham-Joux and Becker-Coron-Joux representation splitting on prime-order E(F_p) vs homomorphic controls
+status: draft
+owner: antigravity-wave53d
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - hgj
+  - bcj
+  - representation-technique
+  - subset-sum
+  - lean4
+links:
+  protocol: research/prime_field_hgj_bcj_representation_20261225/PROTOCOL.md
+  results: research/prime_field_hgj_bcj_representation_20261225/REPORT.md
+question:
+  summary: >-
+    Test whether HGJ ({0,1}) and BCJ ({-1,0,+1}) representation splitting can beat
+    O(sqrt(N)) Pollard rho on prime-order E(F_p), calibrated against live sub-0.50
+    HGJ/BCJ solvers on Z/2^b Z Subset-Sum and exact smooth-cofactor homomorphic
+    quotients M | #E(F_p) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do live HGJ ({0,1}) and BCJ ({-1,0,+1}) representation solvers on Z/2^b Z
+        Subset-Sum (b in {16,20,24,28}, 64 instances) achieve 100% verified solutions
+        with OLS scaling exponent < 0.42 vs plain MITM ~0.50 [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does smooth-cofactor projection M | #E(F_p) (M in {16,32,64,128}) yield exact
+        100% conditional complement survival while 4 non-homomorphic coordinate filters
+        on 24 prime-order E(F_p) curves (14..22b) yield exact 1/R cancellation and
+        fail to beat O(sqrt(N)) BSGS and W=16 Pollard rho [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Can homomorphic projection compatibility, Z/2^b Z and smooth-cofactor quotients,
+        prime-order simple-group homomorphism triviality, and AM-GM Omega(sqrt(N))
+        representation cancellation be proved in zero-dep Lean 4 v4.34.1 with >= 35
+        theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        All 64/64 Subset-Sum instances verify; MITM scales at ~0.50 while HGJ and BCJ
+        both achieve OLS scaling exponent < 0.42 and beat MITM at b=24 and b=28 [pcc:unverified].
+      confidence: 0.96
+    - id: P2
+      about: [Q2]
+      text: >-
+        All 8 smooth-cofactor curves (M in {16,32,64,128}) achieve exact 100.0%
+        conditional complement survival under phi(X) = [N_0]X with M-fold reduction [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q2]
+      text: >-
+        All 4 non-homomorphic filters on 24 prime-order E(F_p) curves across R in
+        {4,8,16,32,64} match 1/R independence within |Z| < 2.5 (R * p_hat ~ 1.00) [pcc:unverified].
+      confidence: 0.95
+    - id: P4
+      about: [Q2]
+      text: >-
+        All 96/96 E2E ECDLP solves verify across all 4 solvers; non-homomorphic HGJ/BCJ
+        scale >= 0.49 and lose to W=16 Pollard rho in ops, ops30, and memory [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q3]
+      text: >-
+        Zero-dep Lean 4 v4.34.1 formalization builds cleanly in < 5 s with >= 35
+        theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.98
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-hgj-bcj-representation-20261225
+paths:
+  root: research/prime_field_hgj_bcj_representation_20261225
+  out: research/prime_field_hgj_bcj_representation_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_hgj_bcj_representation_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_hgj_bcj_representation_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1 and 2 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_hgj_bcj_representation_20261225/native/target/release/prime_hgj_bcj
+      - --seeds
+      - research/prime_field_hgj_bcj_representation_20261225/SEEDS.json
+      - --out
+      - research/prime_field_hgj_bcj_representation_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_hgj_bcj_representation_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        All 64/64 Subset-Sum solves verify, MITM scales ~0.50, and both HGJ and BCJ
+        achieve OLS exponent < 0.42 beating MITM at b=24, 28 [pcc:unverified].
+      verdict: >-
+        Positive Control 1 confirmed: HGJ and BCJ representation splitting genuinely
+        beats O(2^{0.50 b}) MITM when a homomorphic modulus projection exists [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Smooth-cofactor control achieves 100.0% survival while all 4 non-homomorphic
+        filters on 24 prime-order curves match 1/R independence within |Z| < 2.5 and
+        E2E non-homomorphic HGJ/BCJ loses to W=16 Pollard rho with scaling >= 0.50 [pcc:unverified].
+      verdict: >-
+        Negative ECDLP result: prime-order E(F_p) exhibits exact R*(1/R)=1
+        representation cancellation and preserves the Omega(sqrt(N)) barrier [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly with >= 35 theorems, 0 sorry, standard axioms only [pcc:unverified].
+      verdict: >-
+        Algebraic obstruction formally certified in zero-dependency Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Subset-Sum solve fails verification or fails to terminate within 512 trials.
+    - Any smooth-cofactor positive control curve has conditional survival < 1.0.
+    - Any E2E ECDLP solve fails [k_rec]P == Q verification.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_hgj_bcj_representation_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_hgj_bcj_representation_20261225/REPORT.md
+    - research/prime_field_hgj_bcj_representation_20261225/REPORT.svg
+    - research/prime_field_hgj_bcj_representation_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-hgj-bcj-representation
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
