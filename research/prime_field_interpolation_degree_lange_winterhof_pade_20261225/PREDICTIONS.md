@@ -1,0 +1,23 @@
+# Pre-Registered Predictions (`PRIME-INTERPOLATION-DEGREE-LANGE-WINTERHOF-PADE-20261225`)
+
+All thresholds and expected ranges below are frozen before implementation and measurement (`[pcc:unverified]`).
+
+- **P1 (Positive Control A — Exact Low-Degree, Rational, & Sparse Recovery):** Across all `12` prime fields (`12b..18b`), (i) additive $\mathbb{F}_p$ DLP recovery achieves `12/12` (`100%`) exact $\deg(f) = 1$, $|\mathrm{supp}(f)| = 1$, and `100%` holdout accuracy in $1$ `fmul`; (ii) planted rational maps ($\deg P, \deg Q \le 4$) achieve `12/12` (`100%`) exact EEA Padé reconstruction on $M = 12$ samples with `100%` holdout accuracy (`768/768` points) in $O(1)$ per-target ops, beating `18b` $\langle -1 \rangle$-rho by `>= 100x` per target (and `>= 1,000x..10,000x` at `24b..28b`); (iii) planted $4$-term sparse polynomials achieve `12/12` (`100%`) exact $|\mathrm{supp}(f)| = 4$ out of $M = 128$ (`3.125%` density) and `100%` holdout accuracy (`384/384` points) (`[pcc:unverified]`).
+  - *Instrument failure threshold:* Any recovery accuracy `< 100%` or any Padé total-degree mismatch `[pcc:unverified]`.
+
+- **P2 (Positive Control B — Classical $\mathbb{F}_p^*$ Index Polynomial vs Full-Curve `E(F_p)`):** Across all `12` primes $p \in [101, 521]$, the closed-form $\mathbb{F}_p^*$ index polynomial matches exact Lagrange interpolation on `12/12` (`100%`) primes with exact $\deg = p - 2$ and `100.0%` nonzero density on terms $1 \dots p-2$. Across all `16` full canonical half-curve $E(\mathbb{F}_p)$ instances (`7b..11b`, $M = (N-1)/2$), exact interpolation exhibits $\deg(f) \ge M - 2$ on `>= 15/16` curves (`> 93%`), $|\mathrm{supp}(f)|/M \approx 1 - 1/p$ (`> 98%`), and Padé total degree $\ge M - 2$ on `16/16` (`100%`) curves (`[pcc:unverified]`).
+
+- **P3 (Cold `E(F_p)` Subset Lagrange Degree & Sparsity — Zero Collapse):** Across `35` cold prime-order $E(\mathbb{F}_p)$ curves (`12b..18b`) and $M \in \{32, 64, 128, 256, 512\}$ (`175` curve-size pairs per target), `k_contig`, `k_random`, `lsb_k`, and `msb_k` all achieve $\deg(f) \ge M - 2$ on `> 99.5%` of instances and nonzero monomial density $|\mathrm{supp}(f)|/M \approx 1 - 1/p$ with two-sample $|Z| < 2.0$ relative to matched uniform-random permutations (`[pcc:unverified]`).
+  - *Falsification of obstruction / positive lead:* If any `E(F_p)` target exhibited mean $\deg(f)/(M-1) < 0.90$, mean $|\mathrm{supp}(f)|/M < 0.90$, or $|Z| > 4.0$ in the low-degree/sparse direction `[pcc:unverified]`.
+
+- **P4 (Cold `E(F_p)` Padé Rational Complexity — Zero Low-Degree Formula):** Across `35` cold prime-order $E(\mathbb{F}_p)$ curves and $M \in \{32, 64, 128, 256\}$ (`140` instances each for `k_contig` and `k_random`, plus `70` Boolean instances at $M = 64$), exact EEA Padé rational reconstruction satisfies $\min(\deg P + \deg Q) \ge M - 2$ on `100%` of cold `E(F_p)` instances, matching the uniform-random permutation null with $|Z| < 2.0$ (`[pcc:unverified]`).
+  - *Falsification of obstruction / positive lead:* Any cold `E(F_p)` instance yielding a valid rational interpolant with $\deg P + \deg Q < M - 3$ (`[pcc:unverified]`).
+
+- **P5 (Exact Algebraic Immunity of `LSB(k)` & `MSB(k)` — Maximal Linear Immunity):** Across `35` cold prime-order $E(\mathbb{F}_p)$ curves and $M \in \{64, 128, 256\}$ (`210` total instances across `LSB(k)` and `MSB(k)`), exact Vandermonde rank certification confirms zero nonzero annihilators of degree $< \min(|S_0|, |S_1|)$ and exact $\mathrm{AI} = \min(|S_0|, |S_1|) \approx M/2$ on `210/210` (`100%`) instances, with mean $\mathrm{AI}/M \in [0.44, 0.50]$ (`[pcc:unverified]`).
+
+- **P6 (End-to-End Live Solver Separation on `12b..18b`):** Across `21` cold prime-order $E(\mathbb{F}_p)$ curves (`84` verified $\langle -1 \rangle$-rho solves + `21` `lagrange_interp_solver` + `21` `pade_rational_solver` + `21` `planted_rational_control`, `100%` verified):
+  - `planted_rational_control` scales at OLS `fmul` exponent $\hat{\alpha} \in [-0.05, 0.05]$ ($O(1)$), beating `rho_neg_w16` on per-target evaluation by `>= 100x` at `18b` (`[pcc:unverified]`),
+  - `rho_neg_w16` scales at OLS `fmul` & `ops30` exponent $\hat{\alpha} \in [0.44, 0.56]$ ($O(N^{1/2})$) with $O(1)$ memory (`< 2 KiB`) (`[pcc:unverified]`),
+  - both `lagrange_interp_solver` and `pade_rational_solver` fail `100%` of sub-linear probes ($M \le 256$) on cold `E(F_p)` and scale at OLS `fmul` & `ops30` exponent $\hat{\alpha} \in [0.85, 1.15]$ ($\Omega(N)$), losing strictly to `rho_neg_w16` at `16b..18b` (`[pcc:unverified]`).
+
+- **P7 (Zero-Dependency Core Lean 4 Formalization):** `lean/LangeWinterhofPade.lean` compiles cleanly under `leanprover/lean4:v4.34.1` in `< 15 s` with `>= 80` constructive theorems, `0 sorry`, and standard axioms only (`[pcc:unverified]`).

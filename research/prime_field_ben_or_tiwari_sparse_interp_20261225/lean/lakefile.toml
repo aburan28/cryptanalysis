@@ -1,0 +1,6 @@
+name = "benOrTiwariSparseInterpEcWall"
+version = "0.1.0"
+defaultTargets = ["BenOrTiwariSparseInterpEcWall"]
+
+[[lean_lib]]
+name = "BenOrTiwariSparseInterpEcWall"

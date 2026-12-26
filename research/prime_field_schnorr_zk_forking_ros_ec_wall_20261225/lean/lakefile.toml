@@ -1,0 +1,6 @@
+name = "schnorrZeroKnowledgeForkingRosEcWall"
+version = "0.1.0"
+defaultTargets = ["SchnorrZeroKnowledgeForkingRosEcWall"]
+
+[[lean_lib]]
+name = "SchnorrZeroKnowledgeForkingRosEcWall"

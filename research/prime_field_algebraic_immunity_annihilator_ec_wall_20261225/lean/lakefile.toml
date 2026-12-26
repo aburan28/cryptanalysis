@@ -1,0 +1,6 @@
+name = "algebraicImmunityAnnihilatorEcWall"
+version = "0.1.0"
+defaultTargets = ["AlgebraicImmunityAnnihilatorEcWall"]
+
+[[lean_lib]]
+name = "AlgebraicImmunityAnnihilatorEcWall"

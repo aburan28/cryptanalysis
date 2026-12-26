@@ -1,0 +1,6 @@
+name = "silvermanXedniHeightRankWall"
+version = "0.1.0"
+defaultTargets = ["SilvermanXedniHeightRankWall"]
+
+[[lean_lib]]
+name = "SilvermanXedniHeightRankWall"

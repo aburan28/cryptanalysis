@@ -1,0 +1,188 @@
+{
+  "branch": "research/prime-ecvrf-ddh-pairing-unpredictability-ec-20261225",
+  "closed_utc": "2026-12-26T17:19:40+00:00",
+  "commands": [
+    {
+      "argv": [
+        "timeout",
+        "30",
+        "research/prime_field_ecvrf_ddh_pairing_unpredictability_ec_20261225/native/target/release/prime_ecvrf_ddh_wall",
+        "--seeds",
+        "research/prime_field_ecvrf_ddh_pairing_unpredictability_ec_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-ecvrf-ddh-pairing-unpredictability-ec/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T17:17:23+00:00",
+      "wall_s": 1.444
+    }
+  ],
+  "commit": "2ae52102bc59289fadace40f8c6dfd74db2d1d1d",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T17:17:22+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-ecvrf-ddh-pairing-unpredictability-ec"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1717Z-prime-ecvrf-ddh-pairing-unpredictability-ec",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 240,
+      "name": "p1a_ecvrf_pass_rate",
+      "note": "Panel 1A RFC-9381 ECVRF completeness, uniqueness, and tampered-Gamma rejection (240/240 across 24 curves)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 320,
+      "name": "p1b_k2_pairing_auc",
+      "note": "Panel 1B supersingular k=2 modified Tate pairing DDH ROC-AUC (16/16 curves broken, 160/160 real, 160/160 rand, MI_bc=1.0000 bits)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "p1b_k2_pairing_fmul_slope",
+      "note": "Panel 1B k=2 modified Tate pairing distinguishing fmul OLS slope vs log2(N) (O(log p), mean 431.1 fmuls)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.071376,
+        0.105471
+      ],
+      "unit": "ratio",
+      "value": 0.088423
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 240,
+      "name": "p2_nonce_reuse_recovery_rate",
+      "note": "Panel 2 Chaum-Pedersen DLEQ nonce-reuse O(1) secret-key recovery rate (240/240 across 24 curves)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28000,
+      "name": "p3a_cold_ddh_mean_auc",
+      "note": "Panel 3A cold prime-order E(F_p) DDH mean ROC-AUC across 28 curves (0/28 dist, max|Z|=2.815<3.5, pooled MI_bc=0.000214 bits)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.497661
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28000,
+      "name": "p3b_cold_hvzk_mean_auc",
+      "note": "Panel 3B cold E(F_p) Chaum-Pedersen HVZK mean ROC-AUC across 28 curves (14000/14000 sim verified, 0/28 dist, max|Z|=2.660<3.5)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.498661
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_rho_gops_slope",
+      "note": "Panel 4 live W=16 negation Pollard rho gops OLS slope across 28 cold curves (112/112 verified, S=1.487, 720 B RAM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.372774,
+        0.555536
+      ],
+      "unit": "ratio",
+      "value": 0.464155
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_rho_s_ratio",
+      "note": "Panel 4 mean W=16 negation Pollard rho cost S = gops/sqrt(N) across 28 cold curves (112/112 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "S",
+      "value": 1.487199
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p4_rho_ram_bytes",
+      "note": "Panel 4 O(1) RAM footprint of W=16 negation Pollard rho (< 1 KiB)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "bytes",
+      "value": 720.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1-4)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 1.439021
+    }
+  ],
+  "problem": "ecdlp:prime-ecvrf-ddh-pairing-unpredictability-ec",
+  "raw": [
+    {
+      "bytes": 32888,
+      "path": "benchmarks/20261225-prime-ecvrf-ddh-pairing-unpredictability-ec/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e4/e46ae15ad7b345461b8808f66ce3d3f30addb5fda3e555031d3b0eeaedf4eebe",
+      "sha256": "e46ae15ad7b345461b8808f66ce3d3f30addb5fda3e555031d3b0eeaedf4eebe",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_ecvrf_ddh_pairing_unpredictability_ec_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_ecvrf_ddh_pairing_unpredictability_ec_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-ecvrf-ddh-pairing-unpredictability-ec",
+  "status": "measured",
+  "summary": "Wave 107C prime-field ECVRF DDH/HVZK/k=2 pairing wall: P1A 240/240 ECVRF complete/unique/tamper-rej; P1B 16/16 k=2 pairing broken (160/160 real, 160/160 rand, AUC=1.0000, MI_bc=1.0000b, O(log p) slope 0.0884); P2 240/240 O(1) nonce-reuse recovery; P3A 28/28 coprime d<=12 & 0/28 dist (28k tuples, AUC=0.4977, max|Z|=2.815); P3B 14000/14000 sim verified & 0/28 dist (AUC=0.4987, max|Z|=2.660); P4 112/112 W=16 neg-rho (slope 0.4642, 720 B RAM) vs 0/28 cold solves; 265 Lean 4 theorems (0 sorry)",
+  "validation": null
+}

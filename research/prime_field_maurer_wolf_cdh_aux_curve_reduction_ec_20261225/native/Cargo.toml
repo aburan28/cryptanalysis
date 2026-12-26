@@ -1,0 +1,12 @@
+[package]
+name = "prime_maurer_wolf_cdh_aux_curve_ec"
+version = "0.1.0"
+edition = "2021"
+description = "Wave 108A zero-dep prime-field E(F_p) Maurer-Wolf CDH/SQDH-to-ECDLP smooth auxiliary-curve reduction vs cold oracle-circularity wall"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

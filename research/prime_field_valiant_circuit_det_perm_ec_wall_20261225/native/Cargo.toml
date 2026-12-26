@@ -1,0 +1,12 @@
+[package]
+name = "prime_valiant_ec_wall"
+version = "0.1.0"
+edition = "2021"
+description = "Wave 99D: Valiant algebraic circuit (VP vs VNP), Det vs Perm, and forward-to-inverse prime-field E(F_p) wall"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

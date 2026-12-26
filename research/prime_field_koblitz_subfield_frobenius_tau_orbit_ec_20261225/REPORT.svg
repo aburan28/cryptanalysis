@@ -1,0 +1,273 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760">
+<style>
+  text { font-family: DejaVu Sans, Arial, Helvetica, sans-serif; fill: #18212b; }
+  .title { font-size: 16.0px; font-weight: 700; }
+  .subtitle { font-size: 9.6px; fill: #475569; }
+  .ptitle { font-size: 12.0px; font-weight: 700; fill: #0f172a; }
+  .axis { stroke: #334155; stroke-width: 1.1; }
+  .grid { stroke: #e2e8f0; stroke-width: 0.8; stroke-dasharray: 3,3; }
+  .tick { font-size: 9.2px; fill: #475569; }
+  .lbl { font-size: 9.6px; font-weight: 600; fill: #334155; }
+  .note { font-size: 8.7px; fill: #334155; }
+  .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+</style>
+<rect x="0" y="0" width="1120" height="760" fill="#f8fafc"/>
+<text x="24" y="27" class="title">Wave 105C: Koblitz Subfield Frobenius tau-Orbit Rho Speedup vs Prime-Field E(F_p) m=1 Wall</text>
+<text x="24" y="44" class="subtitle">EXP-PKOB-001 | P1: 64/64 Koblitz solves (m=11..19, 5.4..6.2x plain) | P2: 640/640 TNAF (0 dbl) | P3A: 28000/28000 Fp fixed, 1600/1600 Fp3 base=1 vs ext=3 | P5: 212 Lean 4 thms [pcc:unverified]</text>
+<rect x="20" y="56" width="530" height="330" class="card"/>
+<rect x="570" y="56" width="530" height="330" class="card"/>
+<rect x="20" y="404" width="530" height="336" class="card"/>
+<rect x="570" y="404" width="530" height="336" class="card"/>
+<text x="34" y="78" class="ptitle">A. Positive Control: Koblitz E_a(F_{2^m}) &lt;-1, tau&gt; Speedup (m=11..19)</text>
+<line x1="76" y1="303.7" x2="528" y2="303.7" class="grid"/>
+<text x="69" y="306.7" text-anchor="end" class="tick">1x</text>
+<line x1="76" y1="269.4" x2="528" y2="269.4" class="grid"/>
+<text x="69" y="272.4" text-anchor="end" class="tick">2x</text>
+<line x1="76" y1="235.1" x2="528" y2="235.1" class="grid"/>
+<text x="69" y="238.1" text-anchor="end" class="tick">3x</text>
+<line x1="76" y1="200.9" x2="528" y2="200.9" class="grid"/>
+<text x="69" y="203.9" text-anchor="end" class="tick">4x</text>
+<line x1="76" y1="166.6" x2="528" y2="166.6" class="grid"/>
+<text x="69" y="169.6" text-anchor="end" class="tick">5x</text>
+<line x1="76" y1="132.3" x2="528" y2="132.3" class="grid"/>
+<text x="69" y="135.3" text-anchor="end" class="tick">6x</text>
+<line x1="76" y1="98.0" x2="528" y2="98.0" class="grid"/>
+<text x="69" y="101.0" text-anchor="end" class="tick">7x</text>
+<line x1="76" y1="98" x2="76" y2="338" class="axis"/>
+<line x1="76" y1="338" x2="528" y2="338" class="axis"/>
+<rect x="104.5" y="183.9" width="26.0" height="154.1" fill="#2563eb" fill-opacity="0.86" rx="2"/>
+<text x="117.5" y="179.9" text-anchor="middle" class="note" style="font-weight:700;fill:#1d4ed8">4.49x</text>
+<rect x="134.5" y="134.2" width="26.0" height="203.8" fill="#059669" fill-opacity="0.88" rx="2"/>
+<text x="147.5" y="130.2" text-anchor="middle" class="note" style="font-weight:700;fill:#047857">5.94x</text>
+<text x="132.5" y="352" text-anchor="middle" class="tick">m=11 (2m=22)</text>
+<rect x="217.5" y="191.5" width="26.0" height="146.5" fill="#2563eb" fill-opacity="0.86" rx="2"/>
+<text x="230.5" y="187.5" text-anchor="middle" class="note" style="font-weight:700;fill:#1d4ed8">4.27x</text>
+<rect x="247.5" y="126.0" width="26.0" height="212.0" fill="#059669" fill-opacity="0.88" rx="2"/>
+<text x="260.5" y="122.0" text-anchor="middle" class="note" style="font-weight:700;fill:#047857">6.18x</text>
+<text x="245.5" y="352" text-anchor="middle" class="tick">m=13 (2m=26)</text>
+<rect x="330.5" y="203.9" width="26.0" height="134.1" fill="#2563eb" fill-opacity="0.86" rx="2"/>
+<text x="343.5" y="199.9" text-anchor="middle" class="note" style="font-weight:700;fill:#1d4ed8">3.91x</text>
+<rect x="360.5" y="145.6" width="26.0" height="192.4" fill="#059669" fill-opacity="0.88" rx="2"/>
+<text x="373.5" y="141.6" text-anchor="middle" class="note" style="font-weight:700;fill:#047857">5.61x</text>
+<text x="358.5" y="352" text-anchor="middle" class="tick">m=17 (2m=34)</text>
+<rect x="443.5" y="160.0" width="26.0" height="178.0" fill="#2563eb" fill-opacity="0.86" rx="2"/>
+<text x="456.5" y="156.0" text-anchor="middle" class="note" style="font-weight:700;fill:#1d4ed8">5.19x</text>
+<rect x="473.5" y="153.6" width="26.0" height="184.4" fill="#059669" fill-opacity="0.88" rx="2"/>
+<text x="486.5" y="149.6" text-anchor="middle" class="note" style="font-weight:700;fill:#047857">5.38x</text>
+<text x="471.5" y="352" text-anchor="middle" class="tick">m=19 (2m=38)</text>
+<path d="M132.5,224.3 L245.5,214.4 L358.5,196.6 L471.5,188.6" fill="none" stroke="#1e3a8a" stroke-width="1.7" stroke-dasharray="4,3"/>
+<path d="M132.5,177.2 L245.5,163.2 L358.5,138.1 L471.5,126.6" fill="none" stroke="#065f46" stroke-width="1.7" stroke-dasharray="4,3"/>
+<circle cx="132.5" cy="224.3" r="3.2" fill="#1e3a8a"/>
+<circle cx="245.5" cy="214.4" r="3.2" fill="#1e3a8a"/>
+<circle cx="358.5" cy="196.6" r="3.2" fill="#1e3a8a"/>
+<circle cx="471.5" cy="188.6" r="3.2" fill="#1e3a8a"/>
+<circle cx="132.5" cy="177.2" r="3.2" fill="#065f46"/>
+<circle cx="245.5" cy="163.2" r="3.2" fill="#065f46"/>
+<circle cx="358.5" cy="138.1" r="3.2" fill="#065f46"/>
+<circle cx="471.5" cy="126.6" r="3.2" fill="#065f46"/>
+<rect x="82" y="100" width="256" height="44" fill="#ffffff" fill-opacity="0.92" stroke="#e2e8f0" rx="4"/>
+<rect x="88" y="108" width="10" height="10" fill="#2563eb"/>
+<text x="102" y="116" class="note">Emp. neg / &lt;-1,tau&gt; (dashed: theory sqrt(m))</text>
+<rect x="88" y="124" width="10" height="10" fill="#059669"/>
+<text x="102" y="132" class="note">Emp. plain / &lt;-1,tau&gt; (dashed: sqrt(2m))</text>
+<text x="302.0" y="374" text-anchor="middle" class="lbl">Koblitz extension degree m (64/64 exact solves, 400/400 orbits=2m)</text>
+<text x="35" y="218.0" text-anchor="middle" class="lbl" transform="rotate(-90 35 218.0)">Rho step speedup factor</text>
+<text x="584" y="78" class="ptitle">B. Cold E(F_p) Quotient-Rho Steps (28 Curves, 112 Targets, 12..18b)</text>
+<line x1="628" y1="338.0" x2="1078" y2="338.0" class="grid"/>
+<text x="621" y="341.0" text-anchor="end" class="tick">2^5</text>
+<line x1="628" y1="298.0" x2="1078" y2="298.0" class="grid"/>
+<text x="621" y="301.0" text-anchor="end" class="tick">2^6</text>
+<line x1="628" y1="258.0" x2="1078" y2="258.0" class="grid"/>
+<text x="621" y="261.0" text-anchor="end" class="tick">2^7</text>
+<line x1="628" y1="218.0" x2="1078" y2="218.0" class="grid"/>
+<text x="621" y="221.0" text-anchor="end" class="tick">2^8</text>
+<line x1="628" y1="178.0" x2="1078" y2="178.0" class="grid"/>
+<text x="621" y="181.0" text-anchor="end" class="tick">2^9</text>
+<line x1="628" y1="138.0" x2="1078" y2="138.0" class="grid"/>
+<text x="621" y="141.0" text-anchor="end" class="tick">2^10</text>
+<line x1="628" y1="98.0" x2="1078" y2="98.0" class="grid"/>
+<text x="621" y="101.0" text-anchor="end" class="tick">2^11</text>
+<line x1="666.0" y1="98" x2="666.0" y2="338" class="grid"/>
+<text x="666.0" y="352" text-anchor="middle" class="tick">12b</text>
+<line x1="729.4" y1="98" x2="729.4" y2="338" class="grid"/>
+<text x="729.4" y="352" text-anchor="middle" class="tick">13b</text>
+<line x1="792.8" y1="98" x2="792.8" y2="338" class="grid"/>
+<text x="792.8" y="352" text-anchor="middle" class="tick">14b</text>
+<line x1="856.2" y1="98" x2="856.2" y2="338" class="grid"/>
+<text x="856.2" y="352" text-anchor="middle" class="tick">15b</text>
+<line x1="919.5" y1="98" x2="919.5" y2="338" class="grid"/>
+<text x="919.5" y="352" text-anchor="middle" class="tick">16b</text>
+<line x1="982.9" y1="98" x2="982.9" y2="338" class="grid"/>
+<text x="982.9" y="352" text-anchor="middle" class="tick">17b</text>
+<line x1="1046.3" y1="98" x2="1046.3" y2="338" class="grid"/>
+<text x="1046.3" y="352" text-anchor="middle" class="tick">18b</text>
+<line x1="628" y1="98" x2="628" y2="338" class="axis"/>
+<line x1="628" y1="338" x2="1078" y2="338" class="axis"/>
+<path d="M647.0,263.7 L1059.0,137.3" fill="none" stroke="#64748b" stroke-width="1.9"/>
+<path d="M647.0,283.4 L1059.0,165.3" fill="none" stroke="#059669" stroke-width="2.2"/>
+<path d="M647.0,283.4 L1059.0,165.3" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5,4"/>
+<circle cx="613.1" cy="276.3" r="2.7" fill="#64748b" fill-opacity="0.78"/>
+<circle cx="613.1" cy="293.2" r="3.2" fill="#059669" fill-opacity="0.80"/>
+<circle cx="613.1" cy="293.2" r="1.4" fill="#dc2626"/>
+<circle cx="636.7" cy="262.2" r="2.7" fill="#64748b" fill-opacity="0.78"/>
+<circle cx="636.7" cy="274.6" r="3.2" fill="#059669" fill-opacity="0.80"/>
+<circle cx="636.7" cy="274.6" r="1.4" fill="#dc2626"/>
+<circle cx="629.6" cy="267.9" r="2.7" fill="#64748b" fill-opacity="0.78"/>
+<circle cx="629.6" cy="296.2" r="3.2" fill="#059669" fill-opacity="0.80"/>
+<circle cx="629.6" cy="296.2" r="1.4" fill="#dc2626"/>
+<circle cx="630.2" cy="274.6" r="2.7" fill="#64748b" fill-opacity="0.78"/>
+<circle cx="630.2" cy="282.5" r="3.2" fill="#059669" fill-opacity="0.80"/>
+<circle cx="630.2" cy="282.5" r="1.4" fill="#dc2626"/>
+<circle cx="723.9" cy="246.1" r="2.7" fill="#64748b" fill-opacity="0.78"/>
+<circle cx="723.9" cy="240.0" r="3.2" fill="#059669" fill-opacity="0.80"/>
+<circle cx="723.9" cy="240.0" r="1.4" fill="#dc2626"/>
+<circle cx="682.2" cy="258.3" r="2.7" fill="#64748b" fill-opacity="0.78"/>
+<circle cx="682.2" cy="294.9" r="3.2" fill="#059669" fill-opacity="0.80"/>
+<circle cx="682.2" cy="294.9" r="1.4" fill="#dc2626"/>
+<circle cx="692.6" cy="241.9" r="2.7" fill="#64748b" fill-opacity="0.78"/>
+<circle cx="692.6" cy="277.7" r="3.2" fill="#059669" fill-opacity="0.80"/>
+<circle cx="692.6" cy="277.7" r="1.4" fill="#dc2626"/>
+<circle cx="722.6" cy="245.4" r="2.7" fill="#64748b" fill-opacity="0.78"/>
+<circle cx="722.6" cy="243.7" r="3.2" fill="#059669" fill-opacity="0.80"/>
+<circle cx="722.6" cy="243.7" r="1.4" fill="#dc2626"/>
+<circle cx="771.7" cy="230.9" r="2.7" fill="#64748b" fill-opacity="0.78"/>
+<circle cx="771.7" cy="257.6" r="3.2" fill="#059669" fill-opacity="0.80"/>
+<circle cx="771.7" cy="257.6" r="1.4" fill="#dc2626"/>
+<circle cx="790.2" cy="187.6" r="2.7" fill="#64748b" fill-opacity="0.78"/>
+<circle cx="790.2" cy="259.5" r="3.2" fill="#059669" fill-opacity="0.80"/>
+<circle cx="790.2" cy="259.5" r="1.4" fill="#dc2626"/>
+<circle cx="768.1" cy="238.3" r="2.7" fill="#64748b" fill-opacity="0.78"/>
+<circle cx="768.1" cy="239.9" r="3.2" fill="#059669" fill-opacity="0.80"/>
+<circle cx="768.1" cy="239.9" r="1.4" fill="#dc2626"/>
+<circle cx="731.5" cy="229.0" r="2.7" fill="#64748b" fill-opacity="0.78"/>
+<circle cx="731.5" cy="256.3" r="3.2" fill="#059669" fill-opacity="0.80"/>
+<circle cx="731.5" cy="256.3" r="1.4" fill="#dc2626"/>
+<circle cx="809.0" cy="208.7" r="2.7" fill="#64748b" fill-opacity="0.78"/>
+<circle cx="809.0" cy="254.1" r="3.2" fill="#059669" fill-opacity="0.80"/>
+<circle cx="809.0" cy="254.1" r="1.4" fill="#dc2626"/>
+<circle cx="821.0" cy="206.7" r="2.7" fill="#64748b" fill-opacity="0.78"/>
+<circle cx="821.0" cy="196.7" r="3.2" fill="#059669" fill-opacity="0.80"/>
+<circle cx="821.0" cy="196.7" r="1.4" fill="#dc2626"/>
+<circle cx="829.0" cy="257.9" r="2.7" fill="#64748b" fill-opacity="0.78"/>
+<circle cx="829.0" cy="230.8" r="3.2" fill="#059669" fill-opacity="0.80"/>
+<circle cx="829.0" cy="230.8" r="1.4" fill="#dc2626"/>
+<circle cx="845.1" cy="182.4" r="2.7" fill="#64748b" fill-opacity="0.78"/>
+<circle cx="845.1" cy="296.4" r="3.2" fill="#059669" fill-opacity="0.80"/>
+<circle cx="845.1" cy="296.4" r="1.4" fill="#dc2626"/>
+<circle cx="919.4" cy="183.2" r="2.7" fill="#64748b" fill-opacity="0.78"/>
+<circle cx="919.4" cy="195.9" r="3.2" fill="#059669" fill-opacity="0.80"/>
+<circle cx="919.4" cy="195.9" r="1.4" fill="#dc2626"/>
+<circle cx="892.6" cy="176.8" r="2.7" fill="#64748b" fill-opacity="0.78"/>
+<circle cx="892.6" cy="181.6" r="3.2" fill="#059669" fill-opacity="0.80"/>
+<circle cx="892.6" cy="181.6" r="1.4" fill="#dc2626"/>
+<circle cx="885.9" cy="190.0" r="2.7" fill="#64748b" fill-opacity="0.78"/>
+<circle cx="885.9" cy="208.8" r="3.2" fill="#059669" fill-opacity="0.80"/>
+<circle cx="885.9" cy="208.8" r="1.4" fill="#dc2626"/>
+<circle cx="882.3" cy="198.4" r="2.7" fill="#64748b" fill-opacity="0.78"/>
+<circle cx="882.3" cy="222.1" r="3.2" fill="#059669" fill-opacity="0.80"/>
+<circle cx="882.3" cy="222.1" r="1.4" fill="#dc2626"/>
+<circle cx="964.4" cy="180.4" r="2.7" fill="#64748b" fill-opacity="0.78"/>
+<circle cx="964.4" cy="207.9" r="3.2" fill="#059669" fill-opacity="0.80"/>
+<circle cx="964.4" cy="207.9" r="1.4" fill="#dc2626"/>
+<circle cx="946.0" cy="153.7" r="2.7" fill="#64748b" fill-opacity="0.78"/>
+<circle cx="946.0" cy="197.6" r="3.2" fill="#059669" fill-opacity="0.80"/>
+<circle cx="946.0" cy="197.6" r="1.4" fill="#dc2626"/>
+<circle cx="975.9" cy="181.7" r="2.7" fill="#64748b" fill-opacity="0.78"/>
+<circle cx="975.9" cy="190.1" r="3.2" fill="#059669" fill-opacity="0.80"/>
+<circle cx="975.9" cy="190.1" r="1.4" fill="#dc2626"/>
+<circle cx="955.5" cy="151.2" r="2.7" fill="#64748b" fill-opacity="0.78"/>
+<circle cx="955.5" cy="169.4" r="3.2" fill="#059669" fill-opacity="0.80"/>
+<circle cx="955.5" cy="169.4" r="1.4" fill="#dc2626"/>
+<circle cx="1040.6" cy="150.7" r="2.7" fill="#64748b" fill-opacity="0.78"/>
+<circle cx="1040.6" cy="179.8" r="3.2" fill="#059669" fill-opacity="0.80"/>
+<circle cx="1040.6" cy="179.8" r="1.4" fill="#dc2626"/>
+<circle cx="986.1" cy="161.6" r="2.7" fill="#64748b" fill-opacity="0.78"/>
+<circle cx="986.1" cy="197.6" r="3.2" fill="#059669" fill-opacity="0.80"/>
+<circle cx="986.1" cy="197.6" r="1.4" fill="#dc2626"/>
+<circle cx="983.4" cy="144.1" r="2.7" fill="#64748b" fill-opacity="0.78"/>
+<circle cx="983.4" cy="175.4" r="3.2" fill="#059669" fill-opacity="0.80"/>
+<circle cx="983.4" cy="175.4" r="1.4" fill="#dc2626"/>
+<circle cx="1011.4" cy="156.9" r="2.7" fill="#64748b" fill-opacity="0.78"/>
+<circle cx="1011.4" cy="175.8" r="3.2" fill="#059669" fill-opacity="0.80"/>
+<circle cx="1011.4" cy="175.8" r="1.4" fill="#dc2626"/>
+<rect x="636" y="102" width="290" height="60" fill="#ffffff" fill-opacity="0.93" stroke="#e2e8f0" rx="4"/>
+<line x1="642" y1="114" x2="656" y2="114" stroke="#64748b" stroke-width="2.0"/>
+<text x="661" y="117" class="note">Plain rho (|Orb|=1): slope 0.486</text>
+<line x1="642" y1="130" x2="656" y2="130" stroke="#059669" stroke-width="2.2"/>
+<text x="661" y="133" class="note">&lt;-1&gt; neg rho (|Orb|=2): slope 0.454 (1.46x plain)</text>
+<line x1="642" y1="146" x2="656" y2="146" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3"/>
+<text x="661" y="149" class="note">&lt;-1, pi&gt; rho: 1.000x neg (Z=0.000, 18.0x fmul!)</text>
+<text x="853.0" y="374" text-anchor="middle" class="lbl">Cold prime curve order log2(N)</text>
+<text x="585" y="218.0" text-anchor="middle" class="lbl" transform="rotate(-90 585 218.0)">Mean Pollard rho steps (log2)</text>
+<text x="34" y="426" class="ptitle">C. Frobenius Orbit Size Audit: Koblitz vs E(F_p) vs E(F_{p^3}) Base-Change</text>
+<line x1="188.0" y1="448" x2="188.0" y2="696" class="grid"/>
+<text x="188.0" y="710" text-anchor="middle" class="tick">0</text>
+<line x1="264.2" y1="448" x2="264.2" y2="696" class="grid"/>
+<text x="264.2" y="710" text-anchor="middle" class="tick">10</text>
+<line x1="340.4" y1="448" x2="340.4" y2="696" class="grid"/>
+<text x="340.4" y="710" text-anchor="middle" class="tick">20</text>
+<line x1="416.6" y1="448" x2="416.6" y2="696" class="grid"/>
+<text x="416.6" y="710" text-anchor="middle" class="tick">30</text>
+<line x1="492.8" y1="448" x2="492.8" y2="696" class="grid"/>
+<text x="492.8" y="710" text-anchor="middle" class="tick">40</text>
+<line x1="188" y1="448" x2="188" y2="696" class="axis"/>
+<line x1="188" y1="696" x2="508" y2="696" class="axis"/>
+<text x="180" y="468.7" text-anchor="end" class="note">Koblitz m=19 &lt;-1,tau&gt;</text>
+<rect x="188" y="455.7" width="289.5" height="20.0" fill="#059669" fill-opacity="0.88" rx="3"/>
+<text x="483.5" y="468.7" class="note" style="font-weight:600">38 (100/100 pts)</text>
+<text x="180" y="504.1" text-anchor="end" class="note">Koblitz m=17 &lt;-1,tau&gt;</text>
+<rect x="188" y="491.1" width="259.0" height="20.0" fill="#10b981" fill-opacity="0.88" rx="3"/>
+<text x="453.0" y="504.1" class="note" style="font-weight:600">34 (100/100 pts)</text>
+<text x="180" y="539.6" text-anchor="end" class="note">Koblitz m=13 &lt;-1,tau&gt;</text>
+<rect x="188" y="526.6" width="198.1" height="20.0" fill="#2563eb" fill-opacity="0.88" rx="3"/>
+<text x="392.1" y="539.6" class="note" style="font-weight:600">26 (100/100 pts)</text>
+<text x="180" y="575.0" text-anchor="end" class="note">Koblitz m=11 &lt;-1,tau&gt;</text>
+<rect x="188" y="562.0" width="167.6" height="20.0" fill="#3b82f6" fill-opacity="0.88" rx="3"/>
+<text x="361.6" y="575.0" class="note" style="font-weight:600">22 (100/100 pts)</text>
+<text x="180" y="610.4" text-anchor="end" class="note">E(F_{p^3})\E(F_p) ext</text>
+<rect x="188" y="597.4" width="22.9" height="20.0" fill="#d97706" fill-opacity="0.88" rx="3"/>
+<text x="216.9" y="610.4" class="note" style="font-weight:600">3 (1600/1600 pts)</text>
+<text x="180" y="645.9" text-anchor="end" class="note">E(F_p) base -&gt; E(F_{p^3})</text>
+<rect x="188" y="632.9" width="7.6" height="20.0" fill="#dc2626" fill-opacity="0.88" rx="3"/>
+<text x="201.6" y="645.9" class="note" style="font-weight:600">1 (1600/1600 FIXED!)</text>
+<text x="180" y="681.3" text-anchor="end" class="note">Cold E(F_p) pi(P)=P</text>
+<rect x="188" y="668.3" width="7.6" height="20.0" fill="#991b1b" fill-opacity="0.88" rx="3"/>
+<text x="201.6" y="681.3" class="note" style="font-weight:600">1 (28000/28000 FIXED!)</text>
+<text x="348.0" y="728" text-anchor="middle" class="lbl">Verified Frobenius / quotient orbit cardinality |Orb|</text>
+<text x="584" y="426" class="ptitle">D. Lean 4 Certified Security Bits Saved (212 Thms, 0 sorry): Log Ceiling vs m=1 Wall</text>
+<line x1="718.0" y1="448" x2="718.0" y2="696" class="grid"/>
+<text x="718.0" y="710" text-anchor="middle" class="tick">0 b</text>
+<line x1="771.7" y1="448" x2="771.7" y2="696" class="grid"/>
+<text x="771.7" y="710" text-anchor="middle" class="tick">1 b</text>
+<line x1="825.3" y1="448" x2="825.3" y2="696" class="grid"/>
+<text x="825.3" y="710" text-anchor="middle" class="tick">2 b</text>
+<line x1="879.0" y1="448" x2="879.0" y2="696" class="grid"/>
+<text x="879.0" y="710" text-anchor="middle" class="tick">3 b</text>
+<line x1="932.7" y1="448" x2="932.7" y2="696" class="grid"/>
+<text x="932.7" y="710" text-anchor="middle" class="tick">4 b</text>
+<line x1="986.3" y1="448" x2="986.3" y2="696" class="grid"/>
+<text x="986.3" y="710" text-anchor="middle" class="tick">5 b</text>
+<line x1="1040.0" y1="448" x2="1040.0" y2="696" class="grid"/>
+<text x="1040.0" y="710" text-anchor="middle" class="tick">6 b</text>
+<line x1="718" y1="448" x2="718" y2="696" class="axis"/>
+<line x1="718" y1="696" x2="1040" y2="696" class="axis"/>
+<text x="710" y="471.7" text-anchor="end" class="note">NIST K-571 (2m=1142)</text>
+<rect x="718" y="457.7" width="272.6" height="22.0" fill="#059669" fill-opacity="0.88" rx="3"/>
+<text x="996.6" y="471.7" class="note" style="font-weight:600">5.08 b (&lt;=5.08b, &gt;=279b left)</text>
+<text x="710" y="513.0" text-anchor="end" class="note">NIST K-409 (2m=818)</text>
+<rect x="718" y="499.0" width="259.6" height="22.0" fill="#10b981" fill-opacity="0.88" rx="3"/>
+<text x="983.6" y="513.0" class="note" style="font-weight:600">4.84 b (&lt;=4.84b, &gt;=198b left)</text>
+<text x="710" y="554.3" text-anchor="end" class="note">NIST K-283 (2m=566)</text>
+<rect x="718" y="540.3" width="245.4" height="22.0" fill="#2563eb" fill-opacity="0.88" rx="3"/>
+<text x="969.4" y="554.3" class="note" style="font-weight:600">4.57 b (&lt;=4.58b, &gt;=135b left)</text>
+<text x="710" y="595.7" text-anchor="end" class="note">secp256k1 (|Aut|=6, m=1)</text>
+<rect x="718" y="581.7" width="69.4" height="22.0" fill="#d97706" fill-opacity="0.88" rx="3"/>
+<text x="793.4" y="595.7" class="note" style="font-weight:600">1.29 b (0.00b from pi!)</text>
+<text x="710" y="637.0" text-anchor="end" class="note">NIST P-256 (|Aut|=2, m=1)</text>
+<rect x="718" y="623.0" width="26.8" height="22.0" fill="#dc2626" fill-opacity="0.88" rx="3"/>
+<text x="750.8" y="637.0" class="note" style="font-weight:600">0.50 b (0.00b from pi!)</text>
+<text x="710" y="678.3" text-anchor="end" class="note">E(F_p) Frobenius pi alone</text>
+<rect x="718" y="664.3" width="3.5" height="22.0" fill="#991b1b" fill-opacity="0.88" rx="3"/>
+<text x="727.5" y="678.3" class="note" style="font-weight:600">0.000 b (|Orb_pi|=1 wall)</text>
+<text x="879.0" y="728" text-anchor="middle" class="lbl">Certified Pollard rho bits saved: log2(sqrt(|Equiv|)) (still O(N^0.5))</text>
+</svg>

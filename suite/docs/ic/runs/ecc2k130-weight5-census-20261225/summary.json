@@ -1,0 +1,17 @@
+{
+  "candidate_x_orbits": 2364078,
+  "rational_x_orbits": 1181808,
+  "projected_input_orbits": 1181807,
+  "identity_input_orbits": 1,
+  "signed_orbit_columns": 1181807,
+  "signed_points_if_full_length": 309633434,
+  "shard_bytes": 133689610,
+  "shard_digest_sha256": "7975d50972b7f8b5fc3e41004a2286d98dbc86baa508ef9a0fbebc01b959eb1d",
+  "batch_wall_s": 546.9103643040071,
+  "batch_user_s": 541.936677,
+  "batch_sys_s": 1.8280049999999999,
+  "batch_peak_child_rss_kb": 11648,
+  "reused_shards": 0,
+  "merge_wall_s": 2.460877909001283,
+  "merge_peak_rss_kb": 126124
+}

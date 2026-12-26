@@ -1,0 +1,34 @@
+{
+  "study_id": "EXP-PGHS-001",
+  "campaign_slug": "PRIME-WEIL-DESCENT-GHS-COVER-GENUS-GROWTH-EC-WALL-20261225",
+  "frozen_date": "2026-12-25",
+  "panel1_bielliptic_pullback": {
+    "rungs_bits": [12, 14, 16, 18],
+    "curves_per_rung": 6,
+    "pairs_per_curve": 100,
+    "assoc_triples_per_curve": 100,
+    "curve_gen_seed": 202612251001,
+    "pair_test_seed": 202612251002,
+    "assoc_test_seed": 202612251003
+  },
+  "panel2_small_q_genus3_gt": {
+    "primes_q": [13, 17, 19, 23, 29, 31, 37, 41, 43, 53, 59, 67],
+    "curve_gen_seed": 202612252001,
+    "target_scalar_seed": 202612252002,
+    "gt_walk_seed": 202612252003,
+    "rho_walk_seed": 202612252004
+  },
+  "panel3_and_4_cold_prime_ec": {
+    "rungs_bits": [12, 14, 16, 18],
+    "curves_per_rung": 7,
+    "rho_targets_per_curve": 4,
+    "smoothness_probes_per_curve": 1000,
+    "generic_jac_probes_per_curve": 1000,
+    "curve_gen_seed": 202612253001,
+    "target_scalar_seed": 202612253002,
+    "smoothness_probe_seed": 202612253003,
+    "same_field_ic_seed": 202612253004,
+    "native_rho_seed": 202612253005,
+    "pullback_rho_seed": 202612253006
+  }
+}

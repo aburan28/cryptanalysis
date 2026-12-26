@@ -1,0 +1,6 @@
+{"version": "1.2.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "monsky_washnitzer_kedlaya_cohomology_ec_wall",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

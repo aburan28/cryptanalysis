@@ -1,0 +1,10 @@
+id=blind-0 setup_s=3.968228 vars=214464 clauses=608528 xors=11836
+id=blind-0 lowered_xors=4142 added_clauses=18230 conversion_s=0.075939
+sat_telemetry elapsed_s=0.004 phase=cnf phase_s=0.000 progress=0/20 decisions=0 conflicts=0 clause_visits=0 xor_passes=0 xor_row_ops=0 xor_row_scans=0 cnf_ns=0 xor_ns=0
+sat_telemetry elapsed_s=1.009 phase=xor-pivot phase_s=0.287 progress=3803452/140090896 decisions=0 conflicts=0 clause_visits=0 xor_passes=1 xor_row_ops=29952 xor_row_scans=0 cnf_ns=5749 xor_ns=0
+sat_telemetry elapsed_s=2.009 phase=xor-pivot phase_s=1.287 progress=40368952/140090896 decisions=0 conflicts=0 clause_visits=0 xor_passes=1 xor_row_ops=99224 xor_row_scans=0 cnf_ns=5749 xor_ns=0
+sat_telemetry elapsed_s=3.009 phase=xor-pivot phase_s=2.287 progress=72480020/140090896 decisions=0 conflicts=0 clause_visits=0 xor_passes=1 xor_row_ops=190181 xor_row_scans=0 cnf_ns=5749 xor_ns=0
+sat_telemetry elapsed_s=4.010 phase=xor-pivot phase_s=3.288 progress=116336044/140090896 decisions=0 conflicts=0 clause_visits=0 xor_passes=1 xor_row_ops=254483 xor_row_scans=0 cnf_ns=5749 xor_ns=0
+lazy_target_root activation=1 roots=2 guard=5 clauses=181
+sat_telemetry elapsed_s=5.010 phase=xor-pivot phase_s=0.059 progress=105364072/140090896 decisions=32 conflicts=0 clause_visits=32155 xor_passes=3 xor_row_ops=328295 xor_row_scans=23672 cnf_ns=7290516 xor_ns=4938147099
+id=blind-0 solver_stats=SolverStats { decisions: 3328, conflicts: 100, restarts: 0, propagations: 52487, xor_passes: 108, xor_propagations: 1096, xor_conflicts: 100, xor_repivots: 128936, learnt_clauses: 99, xor_row_ops: 329040, xor_row_scans: 88751, xor_reason_lits: 114259, clause_visits: 73169, clause_lit_visits: 32742, analyze_lit_visits: 765, learnt_lits_raw: 764, learnt_lits_kept: 764, ns_propagate_clauses: 24300716, ns_propagate_xors: 5824776366, ns_analyze: 2558204, ns_minimize: 1814702, ns_reduce_db: 0, conflict_level_sum: 22786, max_level: 229 }

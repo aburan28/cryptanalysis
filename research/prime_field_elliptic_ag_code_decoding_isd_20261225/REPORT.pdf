@@ -1,0 +1,118 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 792 612] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 5311 >>
+stream
+q
+0.98 0.99 1.0 rg 24 24 744 564 re f
+0.12 0.16 0.22 RG 1 w 24 24 744 564 re S
+0.07 0.10 0.15 rg
+BT /F2 13 Tf 44 556 Td (Wave 81A Report: Elliptic-Curve AG Goppa Codes, Decoding-Radius Wall & ISD vs Pollard Rho) Tj ET
+0.25 0.30 0.38 rg
+BT /F1 9.5 Tf 44 538 Td (Study EXP-PEAG-001 | Verdict: CLOSED_OBSTRUCTED [pcc:unverified] | Clean Benchrec: 0.479s | Lean 4: 118 Thms, 0 Sorry) Tj ET
+0.05 0.45 0.30 rg
+BT /F2 10.5 Tf 44 510 Td (1. Positive Control A: Exact AG Code C_L(B, k*O) & Polynomial-Time Berlekamp-Welch Decoding) Tj ET
+0.10 0.12 0.16 rg
+BT /F1 9 Tf 54 494 Td (- Parity Orthogonality H*G^T == 0 mod p: 32/32 [100.0%] | Exhaustive Near-MDS d in {n-k, n-k+1}: 32/32 [8 exact d=n-k, 24 MDS]) Tj ET
+BT /F1 9 Tf 54 480 Td (- Berlekamp-Welch / Skorobogatov-Vladut Decoding [t <= floor((n-k-1)/2)]: 1,000/1,000 [100.0%] in 31 ms, OLS O(n^2.749), R^2=0.9997) Tj ET
+0.05 0.45 0.30 rg
+BT /F2 10.5 Tf 44 456 Td (2. Positive Control B: Exact Abel-Jacobi Relation-Codeword Bijection across 28 Curves [12..18b]) Tj ET
+0.10 0.12 0.16 rg
+BT /F1 9 Tf 54 440 Td (- w = 2 [C_L(B u {-Q}, 3*O), weight n-2=22, dual wt 3]: 5,600/5,600 [100.0% primal + 100.0% dual zero-syndrome]) Tj ET
+BT /F1 9 Tf 54 426 Td (- w = 3 [C_L(B u {-Q}, 4*O), weight n-3=21, dual wt 4]: 5,600/5,600 [100.0% primal + 100.0% dual zero-syndrome]) Tj ET
+0.72 0.12 0.12 rg
+BT /F2 10.5 Tf 44 402 Td (3. Core Cold Prime-Field E(F_p) Audit: Decoding-Radius Wall & Prange/Stern ISD vs Cold Pollard Rho) Tj ET
+0.10 0.12 0.16 rg
+BT /F1 9 Tf 54 386 Td (- Decoding-Radius Wall: 252/252 [100.0%] satisfy w+1 > t_J > t_uniq & w > t_J^(B) > t_uniq^(B); BW at r=0: 0/84; target r=e_-Q: 0/84) Tj ET
+BT /F1 9 Tf 54 372 Td (- Live Verified ECDLP [140/140, [k_rec]G == Q]: Cold W=16 Pollard Rho beats Prange ISD, Stern ISD, and Direct S3 on 28/28 [100.0%] curves) Tj ET
+BT /F1 9 Tf 54 358 Td (- 18b Mean ops30: Rho 3,118 [0.20ms] vs Direct S3 1.15M [370x] vs Stern ISD 2.53M [811x] vs Prange ISD 8.32M [2,667x]; BW ctrl 560/560) Tj ET
+1 1 1 rg 78.0 74.0 636.0 248.0 re f 0.7 0.75 0.8 RG 0.8 w 78.0 74.0 636.0 248.0 re S
+0.88 0.90 0.92 RG 0.5 w 78.0 88.2 m 714.0 88.2 l S
+0.3 0.35 0.4 rg BT /F1 8.5 Tf 50.0 85.2 Td (2^8) Tj ET
+0.88 0.90 0.92 RG 0.5 w 78.0 144.9 m 714.0 144.9 l S
+0.3 0.35 0.4 rg BT /F1 8.5 Tf 50.0 141.9 Td (2^12) Tj ET
+0.88 0.90 0.92 RG 0.5 w 78.0 201.5 m 714.0 201.5 l S
+0.3 0.35 0.4 rg BT /F1 8.5 Tf 50.0 198.5 Td (2^16) Tj ET
+0.88 0.90 0.92 RG 0.5 w 78.0 258.2 m 714.0 258.2 l S
+0.3 0.35 0.4 rg BT /F1 8.5 Tf 50.0 255.2 Td (2^20) Tj ET
+0.88 0.90 0.92 RG 0.5 w 78.0 314.9 m 714.0 314.9 l S
+0.3 0.35 0.4 rg BT /F1 8.5 Tf 50.0 311.9 Td (2^24) Tj ET
+0.3 0.35 0.4 rg BT /F1 8.5 Tf 107.4 60.0 Td (12b) Tj ET
+0.3 0.35 0.4 rg BT /F1 8.5 Tf 200.9 60.0 Td (13b) Tj ET
+0.3 0.35 0.4 rg BT /F1 8.5 Tf 294.5 60.0 Td (14b) Tj ET
+0.3 0.35 0.4 rg BT /F1 8.5 Tf 388.0 60.0 Td (15b) Tj ET
+0.3 0.35 0.4 rg BT /F1 8.5 Tf 481.5 60.0 Td (16b) Tj ET
+0.3 0.35 0.4 rg BT /F1 8.5 Tf 575.1 60.0 Td (17b) Tj ET
+0.3 0.35 0.4 rg BT /F1 8.5 Tf 668.6 60.0 Td (18b) Tj ET
+0.86 0.15 0.15 RG 1.8 w 115.4 224.8 m 208.9 228.6 l 302.5 243.7 l 396.0 262.2 l 489.5 274.9 l 583.1 286.5 l 676.6 300.6 l S
+0.86 0.15 0.15 rg 112.9 222.3 5 5 re f
+0.86 0.15 0.15 rg 206.4 226.1 5 5 re f
+0.86 0.15 0.15 rg 300.0 241.2 5 5 re f
+0.86 0.15 0.15 rg 393.5 259.7 5 5 re f
+0.86 0.15 0.15 rg 487.0 272.4 5 5 re f
+0.86 0.15 0.15 rg 580.6 284.0 5 5 re f
+0.86 0.15 0.15 rg 674.1 298.1 5 5 re f
+0.86 0.15 0.15 RG 2 w 92.0 307.0 m 114.0 307.0 l S
+0.12 0.15 0.20 rg BT /F1 9 Tf 120.0 304.0 Td (Prange ISD (slope=0.901, 2667x at 18b)) Tj ET
+0.85 0.47 0.02 RG 1.8 w 115.4 203.0 m 208.9 211.3 l 302.5 221.3 l 396.0 238.4 l 489.5 252.1 l 583.1 261.0 l 676.6 276.2 l S
+0.85 0.47 0.02 rg 112.9 200.5 5 5 re f
+0.85 0.47 0.02 rg 206.4 208.8 5 5 re f
+0.85 0.47 0.02 rg 300.0 218.8 5 5 re f
+0.85 0.47 0.02 rg 393.5 235.9 5 5 re f
+0.85 0.47 0.02 rg 487.0 249.6 5 5 re f
+0.85 0.47 0.02 rg 580.6 258.5 5 5 re f
+0.85 0.47 0.02 rg 674.1 273.7 5 5 re f
+0.85 0.47 0.02 RG 2 w 92.0 293.0 m 114.0 293.0 l S
+0.12 0.15 0.20 rg BT /F1 9 Tf 120.0 290.0 Td (Stern ISD (slope=0.853, 811x at 18b)) Tj ET
+0.49 0.23 0.93 RG 1.8 w 115.4 182.8 m 208.9 198.8 l 302.5 205.0 l 396.0 223.3 l 489.5 233.9 l 583.1 244.8 l 676.6 260.2 l S
+0.49 0.23 0.93 rg 112.9 180.3 5 5 re f
+0.49 0.23 0.93 rg 206.4 196.3 5 5 re f
+0.49 0.23 0.93 rg 300.0 202.5 5 5 re f
+0.49 0.23 0.93 rg 393.5 220.8 5 5 re f
+0.49 0.23 0.93 rg 487.0 231.4 5 5 re f
+0.49 0.23 0.93 rg 580.6 242.3 5 5 re f
+0.49 0.23 0.93 rg 674.1 257.7 5 5 re f
+0.49 0.23 0.93 RG 2 w 92.0 279.0 m 114.0 279.0 l S
+0.12 0.15 0.20 rg BT /F1 9 Tf 120.0 276.0 Td (Direct S3 IC (slope=0.861, 370x at 18b)) Tj ET
+0.02 0.59 0.41 RG 1.8 w 115.4 89.8 m 208.9 106.6 l 302.5 97.3 l 396.0 118.1 l 489.5 116.3 l 583.1 129.3 l 676.6 139.3 l S
+0.02 0.59 0.41 rg 112.9 87.3 5 5 re f
+0.02 0.59 0.41 rg 206.4 104.1 5 5 re f
+0.02 0.59 0.41 rg 300.0 94.8 5 5 re f
+0.02 0.59 0.41 rg 393.5 115.6 5 5 re f
+0.02 0.59 0.41 rg 487.0 113.8 5 5 re f
+0.02 0.59 0.41 rg 580.6 126.8 5 5 re f
+0.02 0.59 0.41 rg 674.1 136.8 5 5 re f
+0.02 0.59 0.41 RG 2 w 92.0 265.0 m 114.0 265.0 l S
+0.12 0.15 0.20 rg BT /F1 9 Tf 120.0 262.0 Td (Cold Pollard Rho W=16 (slope=0.553)) Tj ET
+0.25 0.30 0.38 rg BT /F1 8.5 Tf 240 42 Td (Prime-Order Curve Bits [12..18b] | Canonical ops30 = muls + sqrs + 30*invs | All numbers [pcc:unverified]) Tj ET
+Q
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+5759
+%%EOF

@@ -1,0 +1,48 @@
+{
+  "study_id": "PRIME-GLV-SECP256K1-MU6-MU4-ORBIT-IC-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T22:10:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612257502,
+  "streams": {
+    "curve_gen_j0": 202612257511,
+    "curve_gen_j1728": 202612257512,
+    "curve_gen_generic": 202612257513,
+    "curve_gen_ext_j0": 202612257514,
+    "curve_gen_ext_j1728": 202612257515,
+    "panel1_algebra": 202612257521,
+    "panel1_rho_targets": 202612257522,
+    "panel1_rho_walks": 202612257523,
+    "panel2_gauss_scalars": 202612257531,
+    "panel2_short_targets": 202612257532,
+    "panel2_cold_targets": 202612257533,
+    "panel2_rho_walks": 202612257534,
+    "panel3_s3_triples": 202612257541,
+    "panel3_ic_targets": 202612257542,
+    "panel3_ic_relations": 202612257543,
+    "panel3_wiedemann": 202612257544
+  },
+  "panel1_params": {
+    "bit_rungs": [12, 14, 16, 18, 20],
+    "curves_per_rung_per_family": 4,
+    "algebra_points_per_curve": 64,
+    "rho_targets_per_curve": 16,
+    "rho_walk_width": 16
+  },
+  "panel2_params": {
+    "base_bit_rungs": [12, 14, 16, 18, 20],
+    "extended_bit_rungs": [24, 28, 32],
+    "extended_curves_per_rung_per_family": 2,
+    "gauss_scalars_per_curve": 256,
+    "short_targets_per_base_curve": 4,
+    "short_targets_per_ext_curve": 4,
+    "cold_bsgs_targets_per_base_curve": 4
+  },
+  "panel3_params": {
+    "s3_triples_per_curve": 500,
+    "ic_bit_rungs": [12, 14, 16, 18],
+    "ic_curves_per_rung_per_family": 4,
+    "ic_targets_per_curve": 4,
+    "ic_rho_walk_width": 16
+  }
+}

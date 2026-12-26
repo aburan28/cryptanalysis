@@ -1,0 +1,181 @@
+schema: crypto.experiment/v1
+id: EXP-PRRH-001
+version: 1
+title: "Prime-field E(F_p) High-Degree Riemann-Roch L(d*O) Divisor-Splitting & Non-Semaev Relation Obstruction Audit"
+status: draft
+owner: antigravity-wave69b
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - riemann-roch
+  - divisor-splitting
+  - index-calculus
+  - linear-series
+  - lean4
+links:
+  protocol: research/prime_field_riemann_roch_highdeg_divisor_split_20261225/PROTOCOL.md
+  results: research/prime_field_riemann_roch_highdeg_divisor_split_20261225/REPORT.md
+question:
+  summary: >-
+    Determine whether non-Semaev relation discovery via explicit high-degree Riemann-Roch
+    spaces L(d*O) (d in {3, 4, 5, 6, 8, 12}) on prime-order E(F_p) — imposing d-r vanishing
+    or osculating-tangency conditions via O(d^3) linear algebra over F_p and testing
+    residual degree-r splitting (r in {1, 2, 3, 4}) — yields any smoothness enrichment,
+    independent relation rank, or sub-rho (< O(sqrt(N))) ECDLP solver, or stays locked at
+    exact random splitting (|B|/N)^r / r! and Omega(N^{2/3}) best-case cost [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does the exact zero-dep L(d*O) monomial-basis + osculating-jet + Cantor-Zassenhaus
+        engine achieve 100.0% Abel-Jacobi conservation across d in {3,4,5,6,8,12} and
+        immediately detect 100.0% structured splitting (>16x, Z>50 sigma) on planted
+        elliptic-subgroup and genus-0 conic positive controls [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 16 cold prime-order E(F_p) curves (10..16b), do all (d, r) linear series
+        (r=1 across d in {3,4,5,6,8,12}; r in {2,3,4} across d in {4,6,8,12} under random
+        pencil, osculating jet, and special coefficient-zero sampling) stay locked at exact
+        random splitting (|B|/N)^r / r! with zero extra mod-N matrix rank over d=3 [pcc:unverified]?
+    - id: Q3
+      text: >-
+        In live 100%-verified end-to-end ECDLP solves across 24 cold prime-order curves
+        (10..15b), does d=3 (r=1) strictly beat d=4 < d=6 < d=8 and d=6,r=2 in both ops30
+        and wall time while all Riemann-Roch solvers scale >= Omega(N^{2/3}) and lose
+        monotonically to cold W=16 Pollard rho [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can genus-1 Riemann-Roch dimension dim L(d*O) = d, telescopic Abel-Jacobi
+        decomposition into d-2 3-term relations, r=1 uniqueness, r>=2 smoothness degradation,
+        the Omega(N^{2/3}) AM-GM cost floor across all (d,r), and strict monotone d-penalty
+        be proved in zero-dep Lean 4 v4.34.1 with >= 65 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        100.0% Abel-Jacobi conservation across >= 7,000 divisors (d in {3,4,5,6,8,12}) and
+        100.0% closure (>16x random, Z > 50 sigma) on planted elliptic-subgroup and conic
+        positive controls [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        All r=1 and r in {2,3,4} cells across 16 cold prime-order curves match exact random
+        splitting (ratio ~ 1.00x, max |Z| < 3.0, zero enrichment under osculating/special
+        sampling) with 0 extra F_N rank over d=3 on 8/8 rank-audit curves [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q3]
+      text: >-
+        168/168 verified live solves (10..15b): strict ordering pollard_rho_w16 < rr_d3_r1
+        < rr_d4_r1 < rr_d6_r1 < rr_d8_r1 < rr_d6_r2 at 15b, with rho slope ~ 0.50, rr_d*_r1
+        slopes >= 0.62, and rr_d6_r2 slope >= 1.05 [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q4]
+      text: >-
+        lean/RiemannRochHighdegDivisorSplit.lean compiles cleanly under v4.34.1 in < 15 s
+        with >= 65 constructive proved theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-riemann-roch-highdeg-divisor-split-20261225
+paths:
+  root: research/prime_field_riemann_roch_highdeg_divisor_split_20261225
+  out: research/prime_field_riemann_roch_highdeg_divisor_split_20261225/results
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release unit tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_riemann_roch_highdeg_divisor_split_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Kernel-check zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    cwd: research/prime_field_riemann_roch_highdeg_divisor_split_20261225/lean
+    argv:
+      - lake
+      - build
+    timeout_s: 60
+  - id: run-probe
+    title: Execute Panels 1, 2, and 3 under benchrec and emit measurements.json
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native, build-lean]
+    argv:
+      - research/prime_field_riemann_roch_highdeg_divisor_split_20261225/native/target/release/prime_rr_highdeg_split
+      - --seeds
+      - research/prime_field_riemann_roch_highdeg_divisor_split_20261225/SEEDS.json
+      - --out
+      - research/prime_field_riemann_roch_highdeg_divisor_split_20261225/results/measurements.json
+    timeout_s: 40
+    evidence: true
+    outputs:
+      - research/prime_field_riemann_roch_highdeg_divisor_split_20261225/results/measurements.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.02
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2, Q3]
+      when: >-
+        Panel 1 achieves 100.0% Abel-Jacobi conservation and >16x (Z>50 sigma) planted
+        subgroup separation; Panel 2 confirms exact random splitting across all (d,r) cells
+        and 0 extra F_N rank over d=3; Panel 3 verifies 168/168 live solves with strict
+        rho < d=3 < d=4 < d=6 < d=8 < (d=6,r=2) ordering and Omega(N^{2/3}) scaling [pcc:unverified].
+      verdict: >-
+        CLOSED_OBSTRUCTED: High-degree Riemann-Roch L(d*O) linear series yield zero
+        smoothness enrichment, zero independent relation rank over d=3, and strictly
+        worsening Omega(N^{2/3}) cost in both d and r [pcc:unverified].
+    - id: R2
+      about: [Q4]
+      when: >-
+        Zero-dep Lean 4 v4.34.1 builds cleanly with >= 65 theorems, 0 sorry, standard axioms only [pcc:unverified].
+      verdict: >-
+        Formal Riemann-Roch dimension, telescopic decomposition, smoothness degradation,
+        and Omega(N^{2/3}) AM-GM cost-floor theorems certified [pcc:unverified].
+  invalidation:
+    - Any Abel-Jacobi conservation mismatch in Panel 1.
+    - Either planted subgroup control failing >10x enrichment or Z > 50 sigma.
+    - Any live ECDLP solve failing [k_rec]G == Q verification in Panel 3.
+    - Any sorry or custom axiom in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_riemann_roch_highdeg_divisor_split_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_riemann_roch_highdeg_divisor_split_20261225/REPORT.md
+    - research/prime_field_riemann_roch_highdeg_divisor_split_20261225/REPORT.svg
+    - research/prime_field_riemann_roch_highdeg_divisor_split_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-rr-highdeg-divisor-split
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

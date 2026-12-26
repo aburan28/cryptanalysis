@@ -1,0 +1,6 @@
+name = "pairingBnBls12ExtnfsCliff"
+version = "0.1.0"
+defaultTargets = ["PairingBnBls12ExtnfsCliff"]
+
+[[lean_lib]]
+name = "PairingBnBls12ExtnfsCliff"

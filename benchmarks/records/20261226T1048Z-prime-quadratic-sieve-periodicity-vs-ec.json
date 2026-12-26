@@ -1,0 +1,204 @@
+{
+  "branch": "research/prime-quadratic-sieve-periodicity-vs-ec-20261225",
+  "closed_utc": "2026-12-26T10:50:52+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_quadratic_sieve_periodicity_vs_ec_20261225/native/target/release/prime_qs_periodicity_vs_ec",
+        "--seeds",
+        "research/prime_field_quadratic_sieve_periodicity_vs_ec_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-quadratic-sieve-periodicity-vs-ec/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T10:48:33+00:00",
+      "wall_s": 0.202
+    }
+  ],
+  "commit": "83b1b42a6b20703eaf7b31e2b60c805bda071429",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T10:48:32+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-quadratic-sieve-periodicity-vs-ec"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1048Z-prime-quadratic-sieve-periodicity-vs-ec",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p1_qs_ops_slope",
+      "note": "Panel 1 live QS OLS ops slope across 24 balanced 24..48b semiprimes",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.158814,
+        0.233753
+      ],
+      "unit": "ratio",
+      "value": 0.196284
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p1_td_ops_slope",
+      "note": "Panel 1 odd trial division OLS ops slope across 24 balanced 24..48b semiprimes",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.496351,
+        0.504641
+      ],
+      "unit": "ratio",
+      "value": 0.500496
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 4,
+      "name": "p1_48b_ops_speedup",
+      "note": "Panel 1 mean 48b trial-division/QS ops speedup (24/24 verified, 0 q-stride misses)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 69.623
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 4,
+      "name": "p2_b512_op_reduction",
+      "note": "Panel 2 mean B=512 q-stride sieve op reduction at 100.0% smooth-set recall",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 27.0305
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 280,
+      "name": "p3a_pooled_weighted_ratio",
+      "note": "Panel 3A hit-weighted E(F_p) q-stride persistence ratio obs/(1/q) across 280 pairs",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.003866
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 280,
+      "name": "p3a_qs_vs_ec_sep_sigma",
+      "note": "Panel 3A QS (1.000) vs E(F_p) q-stride persistence separation in sigma",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 505.52
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p3c_ec_kernel_relations",
+      "note": "Panel 3C curves yielding EC group relations from 294 exact F_2 smooth-x square kernels",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_rho_ops30_slope",
+      "note": "Panel 4 cold W=16 negation Pollard rho ops30 slope across 28 curves (112/112 verified, 576 B RAM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.403722,
+        0.516163
+      ],
+      "unit": "ratio",
+      "value": 0.459943
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p4_s3_ic_ops30_slope",
+      "note": "Panel 4 unsievable m=2 S_3 IC ops30 slope across 28 curves (28/28 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.758365,
+        0.895747
+      ],
+      "unit": "ratio",
+      "value": 0.827056
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 4,
+      "name": "p4_18b_s3_over_rho_ops30",
+      "note": "Panel 4 18b mean unsievable S_3 IC / negation Pollard rho ops30 ratio",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 38.7979
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1-4)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.2003
+    }
+  ],
+  "problem": "ecdlp:prime-quadratic-sieve-periodicity-vs-ec",
+  "raw": [
+    {
+      "bytes": 45194,
+      "path": "benchmarks/20261225-prime-quadratic-sieve-periodicity-vs-ec/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/f2/f2548a3a76a09d888c050800b09bc48433ab36648d57358fa97e1e6d4990cb81",
+      "sha256": "f2548a3a76a09d888c050800b09bc48433ab36648d57358fa97e1e6d4990cb81",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_quadratic_sieve_periodicity_vs_ec_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_quadratic_sieve_periodicity_vs_ec_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-quadratic-sieve-periodicity-vs-ec",
+  "status": "measured",
+  "summary": "Wave 87A Quadratic Sieve periodicity vs prime-order E(F_p): P1 24/24 balanced 24..48b semiprimes QS slope 0.1963 vs TD 0.5005 (69.62x ops / 13.83x wall at 48b, 590064/590064 0-miss q-stride persistence); P2 16/16 exact smooth-set recall 100.0% (5.58x..29.88x op reduction); P3 28 cold 12..18b E(F_p) curves 280 pairs weighted persistence ratio 1.0039 (max pooled |Z|=2.31, 505.5 sigma below QS), lag 1..32 |r|<=0.0110 AUC [0.495, 0.506] MI_bc<=0.000193, 294/294 exact F_2 square kernels 0/28 EC relations; P4 112/112 W=16 <-1>-rho (slope 0.4599, 576 B RAM) beats 28/28 unsievable m=2 S_3 IC (slope 0.8271) on 28/28 curves (38.80x at 18b), 0/28 F_2 probe; P5 134 Lean 4 theorems (0 sorry)",
+  "validation": null
+}

@@ -1,0 +1,6 @@
+name = "ellipticDivisibilityNetsWardWall"
+version = "0.1.0"
+defaultTargets = ["EllipticDivisibilityNetsWardWall"]
+
+[[lean_lib]]
+name = "EllipticDivisibilityNetsWardWall"

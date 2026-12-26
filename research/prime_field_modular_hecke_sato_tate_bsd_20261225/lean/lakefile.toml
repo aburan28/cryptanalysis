@@ -1,0 +1,6 @@
+name = "modularHeckeSatoTateBsd"
+version = "0.1.0"
+defaultTargets = ["ModularHeckeSatoTateBsd"]
+
+[[lean_lib]]
+name = "ModularHeckeSatoTateBsd"

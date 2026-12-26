@@ -1,0 +1,144 @@
+{
+  "branch": "research/prime-toric-newton-polytope-bkk-semaev-20261225",
+  "closed_utc": "2026-12-26T06:45:45+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_toric_newton_polytope_bkk_semaev_20261225/native/target/release/prime_toric_bkk_semaev",
+        "--seeds",
+        "research/prime_field_toric_newton_polytope_bkk_semaev_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-toric-newton-polytope-bkk-semaev/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T06:42:52+00:00",
+      "wall_s": 18.464
+    }
+  ],
+  "commit": "c34c6f37436a6e04753dd61ca498561c04f88a54",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T06:42:52+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-toric-newton-polytope-bkk-semaev"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0642Z-prime-toric-newton-polytope-bkk-semaev",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 56,
+      "name": "pos_ctrl_a_max_bkk_compression",
+      "note": "Exact BKK/Bezout compression on 3d_sparse_corner_2_1_1 (56/56 PosCtrl-A roots, 0 >MV)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 16.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 8,
+      "name": "pos_ctrl_a_max_fmul_speedup",
+      "note": "Exact sparse toric vs dense Macaulay F_p-mul speedup on 3d_trilinear_1_1_1 (12.22x cells)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 15.9888
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "fp3_weil_subrho_calls_slope",
+      "note": "16/16 verified F_{p^3} Weil-descent solves (O(1) MV=24,28 < 64) vs log2(order)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.3608
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 9600,
+      "name": "cold_bkk_sharpness_rate",
+      "note": "9582/9600 exact alg-closure BKK sharpness across 20 cold 12..20b curves (0 >MV)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.998125
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 14,
+      "name": "toric_vs_dense_18b_fmul_speedup",
+      "note": "Sparse toric S_3 resultant vs dense Bezout resultant at 18b (14/14 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 38.1259
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 14,
+      "name": "toric_vs_rho_18b_fmul_ratio",
+      "note": "18b toric_bkk_s3_fp_ic (19.38M fmuls) vs cold_neg1_rho_w16 (2,464 fmuls, 28/28 verified)",
+      "reference": 1.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 7864.8052
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "Clean-tree Rust zero-dep probe wall time (Panels 1+2+3)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 18.464
+    }
+  ],
+  "problem": "ecdlp:prime-toric-newton-polytope-bkk-semaev",
+  "raw": [
+    {
+      "bytes": 16876,
+      "path": "benchmarks/20261225-prime-toric-newton-polytope-bkk-semaev/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/f2/f2404e1157d74b134cccc67707344c8048f9f0c4029ee42310e3d04a8a51af5f",
+      "sha256": "f2404e1157d74b134cccc67707344c8048f9f0c4029ee42310e3d04a8a51af5f",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_toric_newton_polytope_bkk_semaev_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_toric_newton_polytope_bkk_semaev_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-toric-newton-polytope-bkk-semaev",
+  "status": "measured",
+  "summary": "Wave 76A BKK mixed volume, exact Newt(S_3)/Newt(S_4), and sparse toric resultants: 56/56 PosCtrl-A roots (2x..16x BKK, 15.99x fmul), 12/12 O(1) F_{p^3} Weil MV=24,28 + 16/16 sub-rho solves (slope 0.3608), Newt(S_3) V_3=(28,27,16)<48<64 & 24/24 FB MV=(2|B|,2|B|^2,4|B|^2), 9,600-instance 99.81% sharpness, 72/72 verified ECDLP solves (toric 38.13x<dense yet 7,865x>rho at 18b), 110 Lean 4 theorems (0 sorry)",
+  "validation": null
+}

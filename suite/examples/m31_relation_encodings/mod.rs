@@ -1,5 +1,4 @@
 //! Prime-field encoding comparison. Producer experiments, no speedup claim.
-#![allow(dead_code, unused_imports)]
 mod poly;
 mod solver;
 #[cfg(test)]

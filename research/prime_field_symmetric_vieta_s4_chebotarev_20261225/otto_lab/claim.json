@@ -1,0 +1,11 @@
+{
+  "study_id": "PRIME-SYMMETRIC-VIETA-S4-CHEBOTAREV-BOX-WRAP-20261225",
+  "falsifier_triggered": false,
+  "measurements_file": "measurements.json",
+  "measurements_sha256": "fc8d5bb8c0b8a87cfb4e8f59c26e05fc7406a24baeb0d611d22f27cdfcaa3d0e",
+  "lean_file": "SymmetricVietaS4.lean",
+  "lean_sha256": "ba803eaea767e1ceeb48f9f4eb4108cd749e90f45a0748108d0e0a499a5d93f2",
+  "lean_theorems": 113,
+  "panel1_s4_identity_passed": 24000,
+  "panel3_all_verified": 24
+}

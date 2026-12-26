@@ -1,0 +1,78 @@
+{
+  "candidate_sha256": "732f1079b86e45958d238a9e0db2d810c1ad914d72330042ba4fb5efa116e3bc",
+  "exceptional_controls": [
+    {
+      "branch": "infinity",
+      "gram_det": 2,
+      "mask": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9
+      ],
+      "minor_det": 0,
+      "p": 101
+    },
+    {
+      "branch": "two_torsion_coincident",
+      "gram_det": 100,
+      "mask": [
+        0,
+        1,
+        3,
+        5,
+        6,
+        9
+      ],
+      "minor_det": 0,
+      "p": 101
+    }
+  ],
+  "rho_verified": 4,
+  "rows": [
+    {
+      "control_nonzero_gram": 15,
+      "curve_order_verified": true,
+      "natural_fn": 23,
+      "natural_fp": 0,
+      "natural_tn": 233,
+      "natural_tp": 0,
+      "r": 4073,
+      "support": 452
+    },
+    {
+      "control_nonzero_gram": 16,
+      "curve_order_verified": true,
+      "natural_fn": 40,
+      "natural_fp": 0,
+      "natural_tn": 216,
+      "natural_tp": 0,
+      "r": 65831,
+      "support": 11510
+    },
+    {
+      "control_nonzero_gram": 16,
+      "curve_order_verified": true,
+      "natural_fn": 31,
+      "natural_fp": 0,
+      "natural_tn": 225,
+      "natural_tp": 0,
+      "r": 131009,
+      "support": 24483
+    },
+    {
+      "control_nonzero_gram": 16,
+      "curve_order_verified": true,
+      "natural_fn": 64,
+      "natural_fp": 0,
+      "natural_tn": 192,
+      "natural_tp": 0,
+      "r": 524497,
+      "support": 117202
+    }
+  ],
+  "schema": "prime-m6-gram-audit/1",
+  "two_torsion_verified": true
+}

@@ -18,7 +18,7 @@ pub enum Arm {
     SemaevSlice,
 }
 
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct OperationCounts {
     pub fp_mul: u64,
     pub fp_sqr: u64,
@@ -70,6 +70,25 @@ impl OperationCounts {
             + self.cycle_path_ops
             + self.replay_ops
             + self.sge_la_ops
+    }
+
+    pub fn checked_add(self, other: Self) -> Option<Self> {
+        Some(Self {
+            fp_mul: self.fp_mul.checked_add(other.fp_mul)?,
+            fp_sqr: self.fp_sqr.checked_add(other.fp_sqr)?,
+            fp_add: self.fp_add.checked_add(other.fp_add)?,
+            fp_inv: self.fp_inv.checked_add(other.fp_inv)?,
+            scalar_ops: self.scalar_ops.checked_add(other.scalar_ops)?,
+            hash_ops: self.hash_ops.checked_add(other.hash_ops)?,
+            bucket_probes: self.bucket_probes.checked_add(other.bucket_probes)?,
+            filter_ops: self.filter_ops.checked_add(other.filter_ops)?,
+            poly_ops: self.poly_ops.checked_add(other.poly_ops)?,
+            graph_ops: self.graph_ops.checked_add(other.graph_ops)?,
+            dsu_ops: self.dsu_ops.checked_add(other.dsu_ops)?,
+            cycle_path_ops: self.cycle_path_ops.checked_add(other.cycle_path_ops)?,
+            replay_ops: self.replay_ops.checked_add(other.replay_ops)?,
+            sge_la_ops: self.sge_la_ops.checked_add(other.sge_la_ops)?,
+        })
     }
 
     pub fn saturating_sub(self, earlier: Self) -> Self {
@@ -445,6 +464,59 @@ impl CountedCurve {
         self.add_point(u, &self.neg(v))
     }
 
+    pub fn sub_points_batch(&self, u: &Pt, points: &[Pt]) -> Vec<Pt> {
+        let mut output = Vec::with_capacity(points.len());
+        let mut denominators = Vec::new();
+        let mut batched_indices = Vec::new();
+        for (index, point) in points.iter().enumerate() {
+            if u.inf || point.inf || u.x == point.x {
+                output.push((index, self.sub_point(u, point)));
+                continue;
+            }
+            self.work.filter();
+            self.work.filter();
+            denominators.push(self.sub_f(u.x, point.x));
+            batched_indices.push((index, point));
+        }
+        let inverses =
+            batch_invert(self, &denominators).expect("distinct abscissas are invertible");
+        for ((index, point), inverse) in batched_indices.into_iter().zip(inverses) {
+            let lambda = self.mul_f(self.add_f(u.y, point.y), inverse);
+            let x = self.sub_f(self.sub_f(self.sqr_f(lambda), u.x), point.x);
+            let y = self.sub_f(self.mul_f(lambda, self.sub_f(u.x, x)), u.y);
+            output.push((index, Pt::affine(x, y)));
+        }
+        output.sort_unstable_by_key(|(index, _)| *index);
+        output.into_iter().map(|(_, point)| point).collect()
+    }
+
+    pub fn add_points_batch(&self, pairs: &[(Pt, Pt)]) -> Vec<Pt> {
+        let mut output = Vec::with_capacity(pairs.len());
+        let mut denominators = Vec::new();
+        let mut batched_indices = Vec::new();
+        for (index, (u, v)) in pairs.iter().enumerate() {
+            if u.inf || v.inf || u.x == v.x {
+                output.push((index, self.add_point(u, v)));
+                continue;
+            }
+            self.work.filter();
+            let dx = self.sub_f(v.x, u.x);
+            let dy = self.sub_f(v.y, u.y);
+            denominators.push(dx);
+            batched_indices.push((index, u, v, dy));
+        }
+        let inverses =
+            batch_invert(self, &denominators).expect("distinct abscissas are invertible");
+        for ((index, u, v, dy), inverse) in batched_indices.into_iter().zip(inverses) {
+            let lambda = self.mul_f(dy, inverse);
+            let x = self.sub_f(self.sub_f(self.sqr_f(lambda), u.x), v.x);
+            let y = self.sub_f(self.mul_f(lambda, self.sub_f(u.x, x)), u.y);
+            output.push((index, Pt::affine(x, y)));
+        }
+        output.sort_unstable_by_key(|(index, _)| *index);
+        output.into_iter().map(|(_, point)| point).collect()
+    }
+
     pub fn mul_point(&self, point: &Pt, scalar: u64) -> Pt {
         let mut acc = Pt::INFINITY;
         if scalar == 0 || point.inf {
@@ -558,6 +630,79 @@ impl FactorBase {
             }
         }
         Some(Self { points, by_x })
+    }
+
+    pub fn build_root_linked(
+        curve: &CountedCurve,
+        size: usize,
+        candidate_size: usize,
+    ) -> Option<Self> {
+        let candidates = Self::build(curve, candidate_size)?;
+        let mut scores = vec![0u64; candidates.len()];
+        let mut square_pairs = Vec::new();
+        let mut denominators = Vec::new();
+        for (left, first) in candidates.points.iter().enumerate() {
+            for (right, second) in candidates.points.iter().enumerate().skip(left + 1) {
+                let (a, b, c) = s3_coefficients(curve, first.x, second.x);
+                let discriminant = curve.sub_f(curve.sqr_f(b), curve.mul_f(4, curve.mul_f(a, c)));
+                let Some(root) = curve.sqrt_f(discriminant) else {
+                    continue;
+                };
+                square_pairs.push((left, right, b, root));
+                denominators.push(curve.mul_f(2, a));
+            }
+        }
+        let inverses =
+            batch_invert(curve, &denominators).expect("distinct abscissas are invertible");
+        for ((left, right, b, root), inverse) in square_pairs.into_iter().zip(inverses) {
+            let minus_b = curve.neg_f(b);
+            let mut roots = vec![curve.mul_f(curve.sub_f(minus_b, root), inverse)];
+            if root != 0 {
+                roots.push(curve.mul_f(curve.add_f(minus_b, root), inverse));
+            }
+            for x in roots {
+                let Some(root_index) = candidates.lookup_x(curve, x) else {
+                    continue;
+                };
+                curve.work.filter();
+                scores[left] += 1;
+                curve.work.filter();
+                scores[right] += 1;
+                curve.work.filter();
+                scores[root_index] += 1;
+            }
+        }
+        let mut selected: Vec<(u64, Pt)> = candidates
+            .points
+            .iter()
+            .copied()
+            .zip(scores)
+            .map(|(point, score)| (score, point))
+            .collect();
+        selected.sort_unstable_by(|(left_score, left), (right_score, right)| {
+            curve.work.filter();
+            right_score.cmp(left_score).then_with(|| {
+                curve.work.filter();
+                left.x.cmp(&right.x)
+            })
+        });
+        for _ in size..selected.len() {
+            curve.work.filter();
+        }
+        selected.truncate(size);
+        selected.sort_unstable_by(|(_, left), (_, right)| {
+            curve.work.filter();
+            left.x.cmp(&right.x)
+        });
+        let mut points = Vec::with_capacity(size);
+        let mut by_x = HashMap::with_capacity(size);
+        for (_, point) in selected {
+            curve.work.hash();
+            curve.work.probe();
+            by_x.insert(point.x, points.len());
+            points.push(point);
+        }
+        (points.len() == size).then_some(Self { points, by_x })
     }
 
     pub fn lookup(&self, curve: &CountedCurve, point: &Pt) -> Option<(usize, i64)> {
@@ -770,7 +915,72 @@ impl RankSystem {
         Some(solution)
     }
 
-    pub fn insert(&mut self, work: &Work, mut row: Vec<u64>, mut rhs: u64) -> bool {
+    pub fn insert(&mut self, work: &Work, row: Vec<u64>, rhs: u64) -> bool {
+        self.insert_impl(work, row, rhs, false, false, false, false, false)
+    }
+
+    pub fn insert_sparse_normalized(&mut self, work: &Work, row: Vec<u64>, rhs: u64) -> bool {
+        self.insert_impl(work, row, rhs, true, false, false, false, false)
+    }
+
+    pub fn insert_reduced(&mut self, work: &Work, row: Vec<u64>, rhs: u64) -> bool {
+        self.insert_impl(work, row, rhs, true, true, false, false, false)
+    }
+
+    pub fn insert_signed(&mut self, work: &Work, row: Vec<u64>, rhs: u64) -> bool {
+        self.insert_impl(work, row, rhs, true, true, true, false, false)
+    }
+
+    pub fn insert_cancelling(&mut self, work: &Work, row: Vec<u64>, rhs: u64) -> bool {
+        self.insert_impl(work, row, rhs, true, true, true, true, false)
+    }
+
+    pub fn insert_reciprocal(&mut self, work: &Work, row: Vec<u64>, rhs: u64) -> bool {
+        self.insert_impl(work, row, rhs, true, true, true, true, true)
+    }
+
+    fn mul_reduced(&self, work: &Work, a: u64, b: u64, reduced: bool, signed: bool) -> u64 {
+        if signed && a == self.r - 1 {
+            return (self.r - b) % self.r;
+        }
+        if signed && b == self.r - 1 {
+            return (self.r - a) % self.r;
+        }
+        if reduced {
+            if a == 0 || b == 0 {
+                return 0;
+            }
+            if a == 1 {
+                return b;
+            }
+            if b == 1 {
+                return a;
+            }
+        }
+        self.mul(work, a, b)
+    }
+
+    fn sub_reduced(&self, work: &Work, a: u64, b: u64, reduced: bool, cancel: bool) -> u64 {
+        if cancel && a == b {
+            return 0;
+        }
+        if reduced && b == 0 {
+            return a;
+        }
+        self.sub(work, a, b)
+    }
+
+    fn insert_impl(
+        &mut self,
+        work: &Work,
+        mut row: Vec<u64>,
+        mut rhs: u64,
+        sparse: bool,
+        reduced: bool,
+        signed: bool,
+        cancel: bool,
+        reciprocal: bool,
+    ) -> bool {
         work.sge_la();
         assert_eq!(row.len(), self.columns);
         for (column, pivot, pivot_rhs) in &self.pivots {
@@ -778,20 +988,26 @@ impl RankSystem {
             if factor != 0 {
                 for (value, &pivot_value) in row.iter_mut().zip(pivot.iter()) {
                     if pivot_value != 0 {
-                        *value = self.sub(work, *value, self.mul(work, factor, pivot_value));
+                        let product = self.mul_reduced(work, factor, pivot_value, reduced, signed);
+                        *value = self.sub_reduced(work, *value, product, reduced, cancel);
                     }
                 }
-                rhs = self.sub(work, rhs, self.mul(work, factor, *pivot_rhs));
+                let product = self.mul_reduced(work, factor, *pivot_rhs, reduced, signed);
+                rhs = self.sub_reduced(work, rhs, product, reduced, cancel);
             }
         }
         let Some(column) = row.iter().position(|&value| value != 0) else {
             return false;
         };
         let inverse = self.inv(work, row[column]).expect("prime modulus pivot");
-        for value in &mut row {
-            *value = self.mul(work, inverse, *value);
+        for (index, value) in row.iter_mut().enumerate() {
+            if reciprocal && index == column {
+                *value = 1;
+            } else if !sparse || *value != 0 {
+                *value = self.mul_reduced(work, inverse, *value, reduced, signed);
+            }
         }
-        rhs = self.mul(work, inverse, rhs);
+        rhs = self.mul_reduced(work, inverse, rhs, reduced, signed);
         let support: Vec<(usize, u64)> = row
             .iter()
             .enumerate()
@@ -803,10 +1019,12 @@ impl RankSystem {
             let factor = pivot[column];
             if factor != 0 {
                 for &(index, value) in &support {
+                    let product = scalar_mul_reduced(work, r, factor, value, reduced, signed);
                     pivot[index] =
-                        scalar_sub(work, r, pivot[index], scalar_mul(work, r, factor, value));
+                        scalar_sub_reduced(work, r, pivot[index], product, reduced, cancel);
                 }
-                *pivot_rhs = scalar_sub(work, r, *pivot_rhs, scalar_mul(work, r, factor, rhs));
+                let product = scalar_mul_reduced(work, r, factor, rhs, reduced, signed);
+                *pivot_rhs = scalar_sub_reduced(work, r, *pivot_rhs, product, reduced, cancel);
             }
         }
         self.pivots.push((column, row, rhs));
@@ -919,6 +1137,37 @@ pub struct LinearAlgebraStats {
 fn scalar_mul(work: &Work, r: u64, a: u64, b: u64) -> u64 {
     work.scalar();
     mul_raw(a, b, r)
+}
+
+fn scalar_mul_reduced(work: &Work, r: u64, a: u64, b: u64, reduced: bool, signed: bool) -> u64 {
+    if signed && a == r - 1 {
+        return (r - b) % r;
+    }
+    if signed && b == r - 1 {
+        return (r - a) % r;
+    }
+    if reduced {
+        if a == 0 || b == 0 {
+            return 0;
+        }
+        if a == 1 {
+            return b;
+        }
+        if b == 1 {
+            return a;
+        }
+    }
+    scalar_mul(work, r, a, b)
+}
+
+fn scalar_sub_reduced(work: &Work, r: u64, a: u64, b: u64, reduced: bool, cancel: bool) -> u64 {
+    if cancel && a == b {
+        return 0;
+    }
+    if reduced && b == 0 {
+        return a;
+    }
+    scalar_sub(work, r, a, b)
 }
 
 fn scalar_add(work: &Work, r: u64, a: u64, b: u64) -> u64 {
@@ -1399,6 +1648,261 @@ mod tests {
             assert_eq!(mul_raw(value, inverse, curve.p), 1);
             assert_eq!(inverse, curve.inv_f(value).unwrap());
         }
+    }
+
+    #[test]
+    fn batched_additions_match_individual_and_share_one_inverse() {
+        let raw = generate_instance(12, 11);
+        let curve = CountedCurve::from_raw(&raw.curve);
+        let points: Vec<_> = (0..=24)
+            .map(|scalar| curve.mul_point(&curve.g, scalar))
+            .collect();
+        let mut pairs = Vec::new();
+        for (index, point) in points.iter().enumerate() {
+            pairs.push((*point, *point));
+            pairs.push((Pt::INFINITY, *point));
+            for other in &points[index + 1..] {
+                pairs.push((*point, *other));
+            }
+        }
+        let before = curve.work.snapshot();
+        let expected: Vec<_> = pairs.iter().map(|(u, v)| curve.add_point(u, v)).collect();
+        let sequential = curve.work.snapshot();
+        let actual = curve.add_points_batch(&pairs);
+        let after = curve.work.snapshot();
+        assert_eq!(actual, expected);
+        assert!(after.fp_inv - sequential.fp_inv < sequential.fp_inv - before.fp_inv);
+        for (u, v) in [
+            (points[1], curve.neg(&points[1])),
+            (Pt::INFINITY, points[1]),
+            (points[1], Pt::INFINITY),
+            (points[1], points[2]),
+        ] {
+            let expected = curve.add_point(&u, &v);
+            assert_eq!(curve.add_points_batch(&[(u, v)]), vec![expected]);
+        }
+        let empty_before = curve.work.snapshot();
+        assert!(curve.add_points_batch(&[]).is_empty());
+        assert_eq!(curve.work.snapshot().fp_inv, empty_before.fp_inv);
+    }
+
+    #[test]
+    fn root_linked_factor_base_is_deterministic_and_on_curve() {
+        let raw = generate_instance(12, 11);
+        let curve = CountedCurve::from_raw(&raw.curve);
+        let before = curve.work.snapshot();
+        let selected = FactorBase::build_root_linked(&curve, 4, 8).unwrap();
+        let after = curve.work.snapshot();
+        assert!(after.hash_ops > before.hash_ops);
+        assert!(after.bucket_probes > before.bucket_probes);
+        assert!(after.filter_ops > before.filter_ops);
+        let repeated = FactorBase::build_root_linked(&curve, 4, 8).unwrap();
+        assert_eq!(selected.len(), 4);
+        assert_eq!(selected.by_x.len(), 4);
+        assert_eq!(selected.points, repeated.points);
+        assert!(selected.points.iter().all(|point| {
+            !point.inf && point.y != 0 && point.x <= 8 && curve.is_on_curve(point)
+        }));
+        assert!(selected.points.windows(2).all(|pair| pair[0].x < pair[1].x));
+    }
+
+    #[test]
+    fn batched_residuals_match_individual_and_share_one_inverse() {
+        let raw = generate_instance(12, 11);
+        let curve = CountedCurve::from_raw(&raw.curve);
+        let points: Vec<_> = (0..=16)
+            .map(|scalar| curve.mul_point(&curve.g, scalar))
+            .collect();
+        for scalar in 0..curve.r {
+            let point = curve.mul_point(&curve.g, scalar);
+            let expected: Vec<_> = points
+                .iter()
+                .map(|other| curve.sub_point(&point, other))
+                .collect();
+            let doubling_exceptions = points
+                .iter()
+                .filter(|other| {
+                    !point.inf && !other.inf && point.x == other.x && point.y != other.y
+                })
+                .count() as u64;
+            let before = curve.work.snapshot();
+            let actual = curve.sub_points_batch(&point, &points);
+            let after = curve.work.snapshot();
+            assert_eq!(actual, expected);
+            assert!(
+                after.fp_inv - before.fp_inv <= 1 + doubling_exceptions,
+                "scalar={scalar}, inverses={}, doubling_exceptions={doubling_exceptions}",
+                after.fp_inv - before.fp_inv
+            );
+        }
+    }
+
+    #[test]
+    fn reduced_scalar_identities_skip_only_noops() {
+        let work = Work::default();
+        let system = RankSystem::new(101, 1);
+        let before = work.snapshot();
+        assert_eq!(system.mul_reduced(&work, 0, 37, true, false), 0);
+        assert_eq!(system.mul_reduced(&work, 37, 0, true, false), 0);
+        assert_eq!(system.mul_reduced(&work, 1, 37, true, false), 37);
+        assert_eq!(system.mul_reduced(&work, 37, 1, true, false), 37);
+        assert_eq!(system.sub_reduced(&work, 37, 0, true, false), 37);
+        assert_eq!(work.snapshot().scalar_ops, before.scalar_ops);
+        assert_eq!(system.mul_reduced(&work, 7, 8, true, false), 56);
+        assert_eq!(system.sub_reduced(&work, 7, 8, true, false), 100);
+        assert_eq!(work.snapshot().scalar_ops, before.scalar_ops + 2);
+    }
+
+    #[test]
+    fn signed_multiplication_is_exact_modular_negation() {
+        let work = Work::default();
+        let system = RankSystem::new(101, 1);
+        let before = work.snapshot();
+        assert_eq!(system.mul_reduced(&work, 100, 0, true, true), 0);
+        assert_eq!(system.mul_reduced(&work, 0, 100, true, true), 0);
+        assert_eq!(system.mul_reduced(&work, 100, 37, true, true), 64);
+        assert_eq!(system.mul_reduced(&work, 37, 100, true, true), 64);
+        assert_eq!(system.mul_reduced(&work, 100, 100, true, true), 1);
+        assert_eq!(work.snapshot().scalar_ops, before.scalar_ops);
+        assert_eq!(system.mul_reduced(&work, 7, 8, true, true), 56);
+        assert_eq!(work.snapshot().scalar_ops, before.scalar_ops + 1);
+    }
+
+    #[test]
+    fn cancelling_subtraction_is_exact_zero_without_work() {
+        let work = Work::default();
+        let system = RankSystem::new(101, 1);
+        let before = work.snapshot();
+        assert_eq!(system.sub_reduced(&work, 0, 0, true, true), 0);
+        assert_eq!(system.sub_reduced(&work, 1, 1, true, true), 0);
+        assert_eq!(system.sub_reduced(&work, 100, 100, true, true), 0);
+        assert_eq!(system.sub_reduced(&work, 37, 37, true, true), 0);
+        assert_eq!(work.snapshot().scalar_ops, before.scalar_ops);
+        assert_eq!(system.sub_reduced(&work, 7, 8, true, true), 100);
+        assert_eq!(work.snapshot().scalar_ops, before.scalar_ops + 1);
+    }
+
+    #[test]
+    fn reciprocal_pivot_assignment_skips_only_generic_self_products() {
+        let work = Work::default();
+        for (pivot, expected_saving) in [(1, 0), (100, 0), (2, 1), (37, 1)] {
+            let mut baseline = RankSystem::new(101, 1);
+            let mut reciprocal = RankSystem::new(101, 1);
+            let before = work.snapshot();
+            assert!(baseline.insert_cancelling(&work, vec![pivot], 0));
+            let after_baseline = work.snapshot();
+            assert!(reciprocal.insert_reciprocal(&work, vec![pivot], 0));
+            let after_reciprocal = work.snapshot();
+            assert_eq!(baseline.pivots, reciprocal.pivots);
+            let baseline_cost = after_baseline.scalar_ops - before.scalar_ops;
+            let reciprocal_cost = after_reciprocal.scalar_ops - after_baseline.scalar_ops;
+            assert_eq!(baseline_cost - reciprocal_cost, expected_saving);
+            let before_dependent = work.snapshot();
+            assert!(!baseline.insert_cancelling(&work, vec![0], 0));
+            assert!(!reciprocal.insert_reciprocal(&work, vec![0], 0));
+            assert_eq!(work.snapshot().scalar_ops, before_dependent.scalar_ops);
+        }
+    }
+
+    #[test]
+    fn arithmetic_paths_preserve_rref_and_charge_only_real_work() {
+        let work = Work::default();
+        let mut baseline = RankSystem::new(101, 6);
+        let mut sparse = RankSystem::new(101, 6);
+        let mut reduced = RankSystem::new(101, 6);
+        let mut signed = RankSystem::new(101, 6);
+        let mut cancelling = RankSystem::new(101, 6);
+        let mut reciprocal = RankSystem::new(101, 6);
+        let mut saved = 0u64;
+        let mut reduced_saved = 0u64;
+        let mut signed_saved = 0u64;
+        let mut cancelling_saved = 0u64;
+        let mut reciprocal_saved = 0u64;
+        for row_index in 0..16 {
+            let mut row = Vec::new();
+            let mut state = (row_index + 1) as u64;
+            for column in 0..6 {
+                state = state
+                    .wrapping_mul(6_364_136_226_846_795_805)
+                    .wrapping_add(column + 1);
+                row.push(if state % 5 < 2 { 0 } else { state % 101 });
+            }
+            if row_index % 3 == 0 {
+                row[row_index % 6] = 0;
+            }
+            if row_index % 4 == 0 {
+                row[(row_index + 1) % 6] = 100;
+            }
+            if row_index > 0 && row_index % 5 == 0 {
+                row = baseline.pivots[0].1.clone();
+            }
+            let rhs = if row_index % 4 == 0 {
+                0
+            } else {
+                (row_index + 7) as u64
+            };
+            let before_baseline = work.snapshot();
+            let baseline_independent = baseline.insert(&work, row.clone(), rhs);
+            let after_baseline = work.snapshot();
+            let before_sparse = work.snapshot();
+            let sparse_independent = sparse.insert_sparse_normalized(&work, row.clone(), rhs);
+            let after_sparse = work.snapshot();
+            let before_reduced = work.snapshot();
+            let reduced_independent = reduced.insert_reduced(&work, row.clone(), rhs);
+            let after_reduced = work.snapshot();
+            let before_signed = work.snapshot();
+            let signed_independent = signed.insert_signed(&work, row.clone(), rhs);
+            let after_signed = work.snapshot();
+            let before_cancelling = work.snapshot();
+            let cancelling_independent = cancelling.insert_cancelling(&work, row.clone(), rhs);
+            let after_cancelling = work.snapshot();
+            let before_reciprocal = work.snapshot();
+            let reciprocal_independent = reciprocal.insert_reciprocal(&work, row, rhs);
+            let after_reciprocal = work.snapshot();
+            assert_eq!(baseline_independent, sparse_independent);
+            assert_eq!(baseline_independent, reduced_independent);
+            assert_eq!(baseline_independent, signed_independent);
+            assert_eq!(baseline_independent, cancelling_independent);
+            assert_eq!(baseline_independent, reciprocal_independent);
+            assert_eq!(baseline.pivots, sparse.pivots);
+            assert_eq!(baseline.pivots, reduced.pivots);
+            assert_eq!(baseline.pivots, signed.pivots);
+            assert_eq!(baseline.pivots, cancelling.pivots);
+            assert_eq!(baseline.pivots, reciprocal.pivots);
+            assert_eq!(baseline.solution(), sparse.solution());
+            assert_eq!(baseline.solution(), reduced.solution());
+            assert_eq!(baseline.solution(), signed.solution());
+            assert_eq!(baseline.solution(), cancelling.solution());
+            assert_eq!(baseline.solution(), reciprocal.solution());
+            let baseline_cost = after_baseline.scalar_ops - before_baseline.scalar_ops;
+            let sparse_cost = after_sparse.scalar_ops - before_sparse.scalar_ops;
+            let reduced_cost = after_reduced.scalar_ops - before_reduced.scalar_ops;
+            let signed_cost = after_signed.scalar_ops - before_signed.scalar_ops;
+            let cancelling_cost = after_cancelling.scalar_ops - before_cancelling.scalar_ops;
+            let reciprocal_cost = after_reciprocal.scalar_ops - before_reciprocal.scalar_ops;
+            assert!(sparse_cost <= baseline_cost);
+            assert!(reduced_cost <= sparse_cost);
+            assert!(signed_cost <= reduced_cost);
+            assert!(cancelling_cost <= signed_cost);
+            let reciprocal_saving = cancelling_cost - reciprocal_cost;
+            assert!(reciprocal_saving <= u64::from(reciprocal_independent));
+            reciprocal_saved += reciprocal_saving;
+            saved += baseline_cost - sparse_cost;
+            reduced_saved += sparse_cost - reduced_cost;
+            signed_saved += reduced_cost - signed_cost;
+            cancelling_saved += signed_cost - cancelling_cost;
+        }
+        assert!(saved > 0);
+        assert!(reduced_saved > 0);
+        assert!(signed_saved > 0);
+        assert!(cancelling_saved > 0);
+        assert!(reciprocal_saved > 0);
+        assert_eq!(baseline.rank(), 6);
+        assert_eq!(baseline.solution(), sparse.solution());
+        assert_eq!(baseline.solution(), reduced.solution());
+        assert_eq!(baseline.solution(), signed.solution());
+        assert_eq!(baseline.solution(), cancelling.solution());
+        assert_eq!(baseline.solution(), reciprocal.solution());
     }
 
     #[test]

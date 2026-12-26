@@ -1,0 +1,873 @@
+{
+  "study_id": "PRIME-P-ADIC-COHOMOLOGY-MONSKY-WASHNITZER-KEDLAYA-EC-WALL-20261225",
+  "experiment_id": "EXP-PMWK-001",
+  "wave": "102A",
+  "created": "2026-12-25",
+  "prng": "splitmix64",
+  "master_seed": 2026122510201,
+  "panel1a_hasse_invariant": {
+    "description": "24 prime curves p in [101, 2003] (14 ordinary non-anomalous, 5 supersingular t=0, 5 anomalous t=1) verifying exact Deuring Hasse invariant A_p == t mod p",
+    "seed": 2026122510211,
+    "curves": [
+      {
+        "label": "hasse-ord-1",
+        "kind": "ordinary",
+        "p": 101,
+        "a": 1,
+        "b": 1,
+        "order": 105,
+        "trace": -3
+      },
+      {
+        "label": "hasse-ord-2",
+        "kind": "ordinary",
+        "p": 137,
+        "a": 1,
+        "b": 1,
+        "order": 126,
+        "trace": 12
+      },
+      {
+        "label": "hasse-ord-3",
+        "kind": "ordinary",
+        "p": 193,
+        "a": 1,
+        "b": 1,
+        "order": 201,
+        "trace": -7
+      },
+      {
+        "label": "hasse-ord-4",
+        "kind": "ordinary",
+        "p": 257,
+        "a": 1,
+        "b": 1,
+        "order": 249,
+        "trace": 9
+      },
+      {
+        "label": "hasse-ord-5",
+        "kind": "ordinary",
+        "p": 353,
+        "a": 1,
+        "b": 1,
+        "order": 358,
+        "trace": -4
+      },
+      {
+        "label": "hasse-ord-6",
+        "kind": "ordinary",
+        "p": 449,
+        "a": 1,
+        "b": 1,
+        "order": 468,
+        "trace": -18
+      },
+      {
+        "label": "hasse-ord-7",
+        "kind": "ordinary",
+        "p": 577,
+        "a": 1,
+        "b": 1,
+        "order": 612,
+        "trace": -34
+      },
+      {
+        "label": "hasse-ord-8",
+        "kind": "ordinary",
+        "p": 709,
+        "a": 1,
+        "b": 1,
+        "order": 726,
+        "trace": -16
+      },
+      {
+        "label": "hasse-ord-9",
+        "kind": "ordinary",
+        "p": 853,
+        "a": 1,
+        "b": 1,
+        "order": 876,
+        "trace": -22
+      },
+      {
+        "label": "hasse-ord-10",
+        "kind": "ordinary",
+        "p": 1009,
+        "a": 1,
+        "b": 1,
+        "order": 1034,
+        "trace": -24
+      },
+      {
+        "label": "hasse-ord-11",
+        "kind": "ordinary",
+        "p": 1217,
+        "a": 1,
+        "b": 1,
+        "order": 1227,
+        "trace": -9
+      },
+      {
+        "label": "hasse-ord-12",
+        "kind": "ordinary",
+        "p": 1453,
+        "a": 1,
+        "b": 1,
+        "order": 1422,
+        "trace": 32
+      },
+      {
+        "label": "hasse-ord-13",
+        "kind": "ordinary",
+        "p": 1721,
+        "a": 1,
+        "b": 1,
+        "order": 1776,
+        "trace": -54
+      },
+      {
+        "label": "hasse-ord-14",
+        "kind": "ordinary",
+        "p": 2003,
+        "a": 1,
+        "b": 1,
+        "order": 2008,
+        "trace": -4
+      },
+      {
+        "label": "hasse-ss-1",
+        "kind": "supersingular",
+        "p": 107,
+        "a": 1,
+        "b": 0,
+        "order": 108,
+        "trace": 0
+      },
+      {
+        "label": "hasse-ss-2",
+        "kind": "supersingular",
+        "p": 311,
+        "a": 1,
+        "b": 0,
+        "order": 312,
+        "trace": 0
+      },
+      {
+        "label": "hasse-ss-3",
+        "kind": "supersingular",
+        "p": 619,
+        "a": 1,
+        "b": 0,
+        "order": 620,
+        "trace": 0
+      },
+      {
+        "label": "hasse-ss-4",
+        "kind": "supersingular",
+        "p": 1019,
+        "a": 1,
+        "b": 0,
+        "order": 1020,
+        "trace": 0
+      },
+      {
+        "label": "hasse-ss-5",
+        "kind": "supersingular",
+        "p": 1999,
+        "a": 1,
+        "b": 0,
+        "order": 2000,
+        "trace": 0
+      },
+      {
+        "label": "hasse-anom-1",
+        "kind": "anomalous",
+        "p": 223,
+        "a": 77,
+        "b": 200,
+        "order": 223,
+        "trace": 1
+      },
+      {
+        "label": "hasse-anom-2",
+        "kind": "anomalous",
+        "p": 619,
+        "a": 143,
+        "b": 508,
+        "order": 619,
+        "trace": 1
+      },
+      {
+        "label": "hasse-anom-3",
+        "kind": "anomalous",
+        "p": 1213,
+        "a": 711,
+        "b": 948,
+        "order": 1213,
+        "trace": 1
+      },
+      {
+        "label": "hasse-anom-4",
+        "kind": "anomalous",
+        "p": 233,
+        "a": 121,
+        "b": 3,
+        "order": 233,
+        "trace": 1
+      },
+      {
+        "label": "hasse-anom-5",
+        "kind": "anomalous",
+        "p": 1069,
+        "a": 957,
+        "b": 207,
+        "order": 1069,
+        "trace": 1
+      }
+    ]
+  },
+  "panel1b_kedlaya_mw_matrix": {
+    "description": "16 small prime curves p in [11, 59] verifying exact Z/p^2 Z Monsky-Washnitzer 2x2 Frobenius matrix M_F (Tr(M_F) == t mod p^2 and det(M_F) == p mod p^2)",
+    "seed": 2026122510212,
+    "precision_digits": 2,
+    "working_precision_M": 6,
+    "series_k_max": 3,
+    "curves": [
+      {
+        "label": "mw-01-p11",
+        "p": 11,
+        "a": 1,
+        "b": 1,
+        "order": 14,
+        "trace": -2
+      },
+      {
+        "label": "mw-02-p13",
+        "p": 13,
+        "a": 1,
+        "b": 1,
+        "order": 18,
+        "trace": -4
+      },
+      {
+        "label": "mw-03-p17",
+        "p": 17,
+        "a": 1,
+        "b": 1,
+        "order": 18,
+        "trace": 0
+      },
+      {
+        "label": "mw-04-p19",
+        "p": 19,
+        "a": 1,
+        "b": 1,
+        "order": 21,
+        "trace": -1
+      },
+      {
+        "label": "mw-05-p23",
+        "p": 23,
+        "a": 1,
+        "b": 1,
+        "order": 28,
+        "trace": -4
+      },
+      {
+        "label": "mw-06-p23",
+        "p": 23,
+        "a": 1,
+        "b": 2,
+        "order": 24,
+        "trace": 0
+      },
+      {
+        "label": "mw-07-p29",
+        "p": 29,
+        "a": 1,
+        "b": 1,
+        "order": 36,
+        "trace": -6
+      },
+      {
+        "label": "mw-08-p31",
+        "p": 31,
+        "a": 1,
+        "b": 2,
+        "order": 24,
+        "trace": 8
+      },
+      {
+        "label": "mw-09-p37",
+        "p": 37,
+        "a": 1,
+        "b": 1,
+        "order": 48,
+        "trace": -10
+      },
+      {
+        "label": "mw-10-p37",
+        "p": 37,
+        "a": 1,
+        "b": 2,
+        "order": 40,
+        "trace": -2
+      },
+      {
+        "label": "mw-11-p41",
+        "p": 41,
+        "a": 1,
+        "b": 1,
+        "order": 35,
+        "trace": 7
+      },
+      {
+        "label": "mw-12-p43",
+        "p": 43,
+        "a": 1,
+        "b": 1,
+        "order": 34,
+        "trace": 10
+      },
+      {
+        "label": "mw-13-p47",
+        "p": 47,
+        "a": 1,
+        "b": 1,
+        "order": 60,
+        "trace": -12
+      },
+      {
+        "label": "mw-14-p53",
+        "p": 53,
+        "a": 1,
+        "b": 1,
+        "order": 58,
+        "trace": -4
+      },
+      {
+        "label": "mw-15-p53",
+        "p": 53,
+        "a": 1,
+        "b": 2,
+        "order": 48,
+        "trace": 6
+      },
+      {
+        "label": "mw-16-p59",
+        "p": 59,
+        "a": 1,
+        "b": 1,
+        "order": 63,
+        "trace": -3
+      }
+    ]
+  },
+  "panel2_anomalous_smart_coleman": {
+    "description": "16 anomalous prime curves (#E(F_p) = p, 12..20b, 4 targets/curve = 64 ECDLPs) verifying A_p == 1 mod p classifier and O(log p) Smart Z/p^2 Z Coleman/formal-log break vs W=16 negation Pollard rho",
+    "seed": 2026122510220,
+    "targets_per_curve": 4,
+    "rho_walks_W": 16,
+    "curves": [
+      {
+        "label": "anom-12b-1",
+        "bits": 12,
+        "p": 2969,
+        "a": 1577,
+        "b": 2041,
+        "order": 2969,
+        "trace": 1,
+        "gx": 3,
+        "gy": 1685
+      },
+      {
+        "label": "anom-12b-2",
+        "bits": 12,
+        "p": 3463,
+        "a": 3379,
+        "b": 3407,
+        "order": 3463,
+        "trace": 1,
+        "gx": 1,
+        "gy": 3169
+      },
+      {
+        "label": "anom-12b-3",
+        "bits": 12,
+        "p": 3881,
+        "a": 37,
+        "b": 2612,
+        "order": 3881,
+        "trace": 1,
+        "gx": 3,
+        "gy": 2239
+      },
+      {
+        "label": "anom-12b-4",
+        "bits": 12,
+        "p": 3769,
+        "a": 1108,
+        "b": 2658,
+        "order": 3769,
+        "trace": 1,
+        "gx": 1,
+        "gy": 319
+      },
+      {
+        "label": "anom-14b-1",
+        "bits": 14,
+        "p": 13093,
+        "a": 6823,
+        "b": 8913,
+        "order": 13093,
+        "trace": 1,
+        "gx": 1,
+        "gy": 9806
+      },
+      {
+        "label": "anom-14b-2",
+        "bits": 14,
+        "p": 8783,
+        "a": 2596,
+        "b": 2798,
+        "order": 8783,
+        "trace": 1,
+        "gx": 2,
+        "gy": 7010
+      },
+      {
+        "label": "anom-14b-3",
+        "bits": 14,
+        "p": 9619,
+        "a": 9391,
+        "b": 9467,
+        "order": 9619,
+        "trace": 1,
+        "gx": 1,
+        "gy": 5769
+      },
+      {
+        "label": "anom-16b-1",
+        "bits": 16,
+        "p": 45763,
+        "a": 21639,
+        "b": 28852,
+        "order": 45763,
+        "trace": 1,
+        "gx": 1,
+        "gy": 2965
+      },
+      {
+        "label": "anom-16b-2",
+        "bits": 16,
+        "p": 50119,
+        "a": 32263,
+        "b": 38215,
+        "order": 50119,
+        "trace": 1,
+        "gx": 1,
+        "gy": 26707
+      },
+      {
+        "label": "anom-16b-3",
+        "bits": 16,
+        "p": 54673,
+        "a": 44121,
+        "b": 29414,
+        "order": 54673,
+        "trace": 1,
+        "gx": 2,
+        "gy": 13283
+      },
+      {
+        "label": "anom-18b-1",
+        "bits": 18,
+        "p": 131893,
+        "a": 66066,
+        "b": 44044,
+        "order": 131893,
+        "trace": 1,
+        "gx": 1,
+        "gy": 47589
+      },
+      {
+        "label": "anom-18b-2",
+        "bits": 18,
+        "p": 146743,
+        "a": 86550,
+        "b": 26357,
+        "order": 146743,
+        "trace": 1,
+        "gx": 2,
+        "gy": 3281
+      },
+      {
+        "label": "anom-18b-3",
+        "bits": 18,
+        "p": 170503,
+        "a": 90129,
+        "b": 9755,
+        "order": 170503,
+        "trace": 1,
+        "gx": 3,
+        "gy": 118348
+      },
+      {
+        "label": "anom-20b-1",
+        "bits": 20,
+        "p": 610063,
+        "a": 44139,
+        "b": 29426,
+        "order": 610063,
+        "trace": 1,
+        "gx": 2,
+        "gy": 603854
+      },
+      {
+        "label": "anom-20b-2",
+        "bits": 20,
+        "p": 657583,
+        "a": 624640,
+        "b": 635621,
+        "order": 657583,
+        "trace": 1,
+        "gx": 2,
+        "gy": 378856
+      },
+      {
+        "label": "anom-20b-3",
+        "bits": 20,
+        "p": 775393,
+        "a": 71926,
+        "b": 306415,
+        "order": 775393,
+        "trace": 1,
+        "gx": 1,
+        "gy": 206162
+      }
+    ]
+  },
+  "panel3_cold_prime_order_wall": {
+    "description": "28 cold prime-order E(F_p) curves (12..18b, 7/bit-size, 1,000 cold targets/curve = 28,000 targets) testing curve-only H^1_MW invariance, exact N-torsion Teichmuller Coleman annihilation (int_O^{Q_Teich} omega_0 == 0 mod p), arbitrary/zero lift one-time pad, and MW basis 1-form evaluations u_0, u_1, u_2 + Legendre symbols",
+    "seed": 2026122510230,
+    "targets_per_curve": 1000,
+    "mi_bins": 16,
+    "curves": [
+      {
+        "label": "cold-12b-1",
+        "bits": 12,
+        "p": 3079,
+        "a": 1,
+        "b": 6,
+        "order": 3037,
+        "trace": 43,
+        "gx": 1,
+        "gy": 1694
+      },
+      {
+        "label": "cold-12b-2",
+        "bits": 12,
+        "p": 3083,
+        "a": 1,
+        "b": 9,
+        "order": 3079,
+        "trace": 5,
+        "gx": 7,
+        "gy": 606
+      },
+      {
+        "label": "cold-12b-3",
+        "bits": 12,
+        "p": 3089,
+        "a": 1,
+        "b": 14,
+        "order": 3037,
+        "trace": 53,
+        "gx": 1,
+        "gy": 3085
+      },
+      {
+        "label": "cold-12b-4",
+        "bits": 12,
+        "p": 3109,
+        "a": 1,
+        "b": 3,
+        "order": 3217,
+        "trace": -107,
+        "gx": 1,
+        "gy": 746
+      },
+      {
+        "label": "cold-12b-5",
+        "bits": 12,
+        "p": 3119,
+        "a": 1,
+        "b": 4,
+        "order": 3229,
+        "trace": -109,
+        "gx": 1,
+        "gy": 684
+      },
+      {
+        "label": "cold-12b-6",
+        "bits": 12,
+        "p": 3137,
+        "a": 1,
+        "b": 37,
+        "order": 3181,
+        "trace": -43,
+        "gx": 3,
+        "gy": 2021
+      },
+      {
+        "label": "cold-12b-7",
+        "bits": 12,
+        "p": 3163,
+        "a": 1,
+        "b": 45,
+        "order": 3079,
+        "trace": 85,
+        "gx": 4,
+        "gy": 2742
+      },
+      {
+        "label": "cold-14b-1",
+        "bits": 14,
+        "p": 12289,
+        "a": 1,
+        "b": 22,
+        "order": 12421,
+        "trace": -131,
+        "gx": 1,
+        "gy": 6563
+      },
+      {
+        "label": "cold-14b-2",
+        "bits": 14,
+        "p": 12301,
+        "a": 1,
+        "b": 4,
+        "order": 12197,
+        "trace": 105,
+        "gx": 3,
+        "gy": 2534
+      },
+      {
+        "label": "cold-14b-3",
+        "bits": 14,
+        "p": 12323,
+        "a": 1,
+        "b": 11,
+        "order": 12197,
+        "trace": 127,
+        "gx": 1,
+        "gy": 9098
+      },
+      {
+        "label": "cold-14b-4",
+        "bits": 14,
+        "p": 12329,
+        "a": 1,
+        "b": 18,
+        "order": 12377,
+        "trace": -47,
+        "gx": 1,
+        "gy": 968
+      },
+      {
+        "label": "cold-14b-5",
+        "bits": 14,
+        "p": 12343,
+        "a": 1,
+        "b": 8,
+        "order": 12433,
+        "trace": -89,
+        "gx": 2,
+        "gy": 3543
+      },
+      {
+        "label": "cold-14b-6",
+        "bits": 14,
+        "p": 12347,
+        "a": 1,
+        "b": 5,
+        "order": 12457,
+        "trace": -109,
+        "gx": 1,
+        "gy": 12053
+      },
+      {
+        "label": "cold-14b-7",
+        "bits": 14,
+        "p": 12373,
+        "a": 1,
+        "b": 14,
+        "order": 12253,
+        "trace": 121,
+        "gx": 1,
+        "gy": 12369
+      },
+      {
+        "label": "cold-16b-1",
+        "bits": 16,
+        "p": 49157,
+        "a": 1,
+        "b": 12,
+        "order": 48871,
+        "trace": 287,
+        "gx": 1,
+        "gy": 46224
+      },
+      {
+        "label": "cold-16b-2",
+        "bits": 16,
+        "p": 49169,
+        "a": 1,
+        "b": 33,
+        "order": 49037,
+        "trace": 133,
+        "gx": 1,
+        "gy": 36821
+      },
+      {
+        "label": "cold-16b-3",
+        "bits": 16,
+        "p": 49171,
+        "a": 1,
+        "b": 9,
+        "order": 49559,
+        "trace": -387,
+        "gx": 2,
+        "gy": 26356
+      },
+      {
+        "label": "cold-16b-4",
+        "bits": 16,
+        "p": 49177,
+        "a": 1,
+        "b": 5,
+        "order": 49033,
+        "trace": 145,
+        "gx": 1,
+        "gy": 8421
+      },
+      {
+        "label": "cold-16b-5",
+        "bits": 16,
+        "p": 49193,
+        "a": 1,
+        "b": 19,
+        "order": 49117,
+        "trace": 77,
+        "gx": 2,
+        "gy": 41077
+      },
+      {
+        "label": "cold-16b-6",
+        "bits": 16,
+        "p": 49199,
+        "a": 1,
+        "b": 75,
+        "order": 49157,
+        "trace": 43,
+        "gx": 1,
+        "gy": 25083
+      },
+      {
+        "label": "cold-16b-7",
+        "bits": 16,
+        "p": 49201,
+        "a": 1,
+        "b": 40,
+        "order": 49613,
+        "trace": -411,
+        "gx": 2,
+        "gy": 21541
+      },
+      {
+        "label": "cold-18b-1",
+        "bits": 18,
+        "p": 196613,
+        "a": 1,
+        "b": 3,
+        "order": 196919,
+        "trace": -305,
+        "gx": 2,
+        "gy": 123083
+      },
+      {
+        "label": "cold-18b-2",
+        "bits": 18,
+        "p": 196643,
+        "a": 1,
+        "b": 21,
+        "order": 197101,
+        "trace": -457,
+        "gx": 3,
+        "gy": 106126
+      },
+      {
+        "label": "cold-18b-3",
+        "bits": 18,
+        "p": 196657,
+        "a": 1,
+        "b": 4,
+        "order": 197311,
+        "trace": -653,
+        "gx": 1,
+        "gy": 194724
+      },
+      {
+        "label": "cold-18b-4",
+        "bits": 18,
+        "p": 196661,
+        "a": 1,
+        "b": 3,
+        "order": 197123,
+        "trace": -461,
+        "gx": 1,
+        "gy": 78487
+      },
+      {
+        "label": "cold-18b-5",
+        "bits": 18,
+        "p": 196663,
+        "a": 1,
+        "b": 11,
+        "order": 197341,
+        "trace": -677,
+        "gx": 1,
+        "gy": 130813
+      },
+      {
+        "label": "cold-18b-6",
+        "bits": 18,
+        "p": 196681,
+        "a": 1,
+        "b": 11,
+        "order": 196837,
+        "trace": -155,
+        "gx": 1,
+        "gy": 60399
+      },
+      {
+        "label": "cold-18b-7",
+        "bits": 18,
+        "p": 196687,
+        "a": 1,
+        "b": 12,
+        "order": 196717,
+        "trace": -29,
+        "gx": 2,
+        "gy": 89588
+      }
+    ]
+  },
+  "panel4_head_to_head_rho": {
+    "description": "E2E head-to-head benchmark on the 28 cold prime-order E(F_p) curves (12..18b, 4 cold targets/curve = 112 exact solves): W=16 negation Pollard rho vs MW Frobenius M_F / Hasse A_p, anomalous Smart Coleman log, and MW 1-form probes",
+    "seed": 2026122510240,
+    "targets_per_curve": 4,
+    "rho_walks_W": 16
+  }
+}

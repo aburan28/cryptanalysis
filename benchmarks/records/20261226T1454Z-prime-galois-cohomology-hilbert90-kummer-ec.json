@@ -1,0 +1,146 @@
+{
+  "branch": "research/prime-galois-cohomology-hilbert90-kummer-ec-20261225",
+  "closed_utc": "2026-12-26T14:57:14+00:00",
+  "commands": [
+    {
+      "argv": [
+        "timeout",
+        "30",
+        "research/prime_field_galois_cohomology_hilbert90_kummer_ec_20261225/native/target/release/prime_galois_kummer_ec_wall",
+        "--seeds",
+        "research/prime_field_galois_cohomology_hilbert90_kummer_ec_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-galois-cohomology-hilbert90-kummer-ec/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T14:54:31+00:00",
+      "wall_s": 1.818
+    }
+  ],
+  "commit": "73d431167e58a78bf91c9b5e9f8e665d7cd2c29e",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T14:54:31+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-galois-cohomology-hilbert90-kummer-ec"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1454Z-prime-galois-cohomology-hilbert90-kummer-ec",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 24000,
+      "name": "panel1a_hilbert90_exact",
+      "note": "O(1) Hilbert-90 norm-1 factorizations over F_{p^2}^* across 24 primes (12..20b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 24000.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "panel4_cold_rho_mean_s",
+      "note": "Cold W=16 negation Pollard rho (112/112 verified, OLS=0.4868, 720 B O(1) RAM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "S",
+      "value": 1.8816
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust clean-tree probe wall time",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 1.818
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 2400,
+      "name": "panel1b_kummer2_exact",
+      "note": "Kummer 2-descent k mod 2 on 24 full 2-torsion curves (MI_bc=1.0000b, AUC=1.0000, call OLS=0.0000)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 2400.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 2400,
+      "name": "panel1c_kummer3_exact",
+      "note": "Kummer 3-descent k mod 3 on 24 rational 3-torsion curves (MI_bc=1.5850b, fmul OLS=0.1061)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 2400.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 1600,
+      "name": "panel2_crt6_exact",
+      "note": "Combined 2+3 Kummer CRT k mod 6 on 16 curves (MI_bc=2.5850b, fmul OLS=0.0855)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1600.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 28000,
+      "name": "panel3b_fp3_cold_minus1",
+      "note": "Killer F_{p^3} splitting-field 2-descent on cold E(F_p): 28/28 non-triv on E(F_{p^3}) yet 28,000/28,000 identically +1 (0 -1s, H=0.000000b, MI_bc=0.000000b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    }
+  ],
+  "problem": "ecdlp:prime-galois-cohomology-hilbert90-kummer-ec",
+  "raw": [
+    {
+      "bytes": 27846,
+      "path": "benchmarks/20261225-prime-galois-cohomology-hilbert90-kummer-ec/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/8e/8e6e159cf8923e293d7acc0f7502a3b77c934b55dfa1cace05bb018986e50dc3",
+      "sha256": "8e6e159cf8923e293d7acc0f7502a3b77c934b55dfa1cace05bb018986e50dc3",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_galois_cohomology_hilbert90_kummer_ec_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_galois_cohomology_hilbert90_kummer_ec_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-galois-cohomology-hilbert90-kummer-ec",
+  "status": "measured",
+  "summary": "Wave 101B Galois cohomology, Hilbert-90, Kummer m-descent & F_{p^3} wall (EXP-PKUM-001): P1 H90 24k/24k, K2 2.4k/2.4k (1.000b, AUC=1.0), K3 2.4k/2.4k (1.585b), P2 CRT6 1.6k/1.6k (2.585b) vs P3A 140/140 gcd=1 & 140k/140k div, P3B F_{p^3} 28/28 non-triv on E(F_{p^3}) yet 28k/28k cold +1 (0.000000b MI), P4 112/112 W=16 rho (OLS=0.4868, 720 B), and 243 zero-sorry Lean 4 theorems",
+  "validation": null
+}

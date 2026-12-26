@@ -1,0 +1,6 @@
+name = "generalMArityMitmSemaev"
+version = "0.1.0"
+defaultTargets = ["GeneralMArityMitmSemaev"]
+
+[[lean_lib]]
+name = "GeneralMArityMitmSemaev"

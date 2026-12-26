@@ -1,0 +1,203 @@
+schema: crypto.experiment/v1
+id: EXP-PTCTV-001
+version: 1
+title: "Wave 78D: Singular Cubic Isomorphisms, ell-Adic Tate Curve Uniformization, and Prime-Field E(F_p) Tropical Valuation Collapse"
+status: draft
+owner: antigravity-wave78d
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - singular-cubic
+  - tate-curve
+  - tropical-valuation
+  - neron-component-group
+  - crt-decoupling
+  - semaev-s3
+  - lean4
+links:
+  protocol: research/prime_field_tate_curve_tropical_valuation_20261225/PROTOCOL.md
+  results: research/prime_field_tate_curve_tropical_valuation_20261225/REPORT.md
+question:
+  summary: >-
+    Contrast exact singular cubic isomorphisms (E_cusp = F_p^+ O(1) and E_node = F_p^*
+    sub-rho L[1/2]) and ell-adic Tate curve multiplicative uniformization (E_q(Q_ell) =
+    Q_ell^* / q^Z with exact O(1) tropical valuation homomorphism v_ell: E_q -> Z / n Z)
+    against good-reduction prime-order E(F_p) (tropical cycle collapse n = 0, bad-prime
+    ell | Delta(E_tilde) CRT decoupling, and trop(S_3) multi-minimum triviality) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do live singular cubic positive controls achieve 100% exact homomorphisms and
+        sub-rho/O(1) DLP recovery: phi(x,y) = x/y on E_cusp(F_p) (12b..24b) solving in
+        O(1) (>= 100x..1,000x faster than E_cusp rho) and psi(x,y) = (y+sx)/(y-sx) on
+        E_node(F_p) (16b..30b) solving via F_p^* index calculus with alpha_node_ic < 0.35
+        beating E_node W=16 rho in both ops and wall time [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does exact ell-adic Tate curve uniformization E_q(Z/ell^k Z) (ell in {5,7,11,13},
+        n in {2,3,4,5}, k = 2n+4) satisfy 100% curve equation, 100% Phi(u_1*u_2) =
+        Phi(u_1)+Phi(u_2), and 100% O(1) tropical valuation extraction of k mod n from
+        the Neron component group Z / n Z [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On 32 cold prime-order E(F_p) curves (12b..20b), does good reduction collapse the
+        tropical cycle to n = 0 (32/32 v_p(Delta)=0), do split-multiplicative bad-prime
+        lifts ell | Delta(E_tilde) decouple completely across 10,240 targets (MI_bc = 0.0000,
+        AUC in [0.49, 0.51], max |Z| < 2), does trop(S_3) prune 0.00% of good-reduction
+        triples, and does tropical_filtered_s3_fp_ic (alpha >= 0.65) lose 100% to cold
+        W=16 <-1>-rho [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Does zero-dependency core Lean 4 (v4.34.1) formally prove >= 80 constructive
+        0-sorry theorems covering both singular cubic chord-and-tangent homomorphisms,
+        Tate valuation homomorphism and component extraction, good-reduction collapse,
+        CRT orthogonality, and trop(S_3) multi-minimum triviality in < 15 s [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        E_cusp achieves 4,200/4,200 exact phi homomorphisms and 84/84 O(1) DLP solves
+        (>= 1,000x over E_cusp rho at 24b); E_node achieves 3,200/3,200 exact psi
+        homomorphisms and 48/48 sub-rho F_p^* IC solves with alpha_node_ic < 0.35
+        beating E_node W=16 rho in ops and wall time at 26b..30b [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        All 16 Tate curves satisfy exact discriminant, 320/320 curve equation checks,
+        480/480 multiplication-to-addition checks, and 320/320 exact O(1) k mod n
+        extractions via comp(X, Y) in Z / n Z [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        32/32 cold E(F_p) curves have v_p(Delta) = 0 (n = 0); 10,240 bad-prime CRT lift
+        targets give pooled MI_bc = 0.0000 bits, AUC in [0.49, 0.51], max |Z| < 2.0;
+        100% of integral triples sit trivially at (0,0,0) on trop(S_3) (0.00% pruning);
+        and tropical_filtered_s3_fp_ic (alpha >= 0.65) loses 28/28 to cold <-1>-rho [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: >-
+        lean/TateCurveTropicalValuation.lean compiles under leanprover/lean4:v4.34.1 in
+        < 15 s with >= 80 constructive theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-tate-curve-tropical-valuation-20261225
+paths:
+  root: research/prime_field_tate_curve_tropical_valuation_20261225
+  out: benchmarks/20261225-prime-tate-curve-tropical-valuation
+steps:
+  - id: rust-tests
+    title: Build zero-dep Rust crate and run release unit tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_tate_curve_tropical_valuation_20261225/native/Cargo.toml
+    timeout_s: 60
+  - id: lean-proofs
+    title: Build zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    cwd: research/prime_field_tate_curve_tropical_valuation_20261225/lean
+    argv:
+      - lake
+      - build
+    timeout_s: 60
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [rust-tests]
+    argv:
+      - research/prime_field_tate_curve_tropical_valuation_20261225/native/target/release/prime_tate_tropical
+      - --seeds
+      - research/prime_field_tate_curve_tropical_valuation_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-tate-curve-tropical-valuation/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-tate-curve-tropical-valuation/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.05
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        4,200/4,200 E_cusp and 3,200/3,200 E_node homomorphisms exact, 84/84 E_cusp O(1)
+        solves >= 1,000x faster than rho at 24b, and 48/48 E_node F_p^* IC solves achieve
+        alpha_node_ic < 0.35 beating E_node rho in ops and wall time at 26b..30b [pcc:unverified].
+      verdict: >-
+        Positive Control A confirmed: singular cubic reductions collapse ECDLP to O(1)
+        additive or L_p[1/2] multiplicative sub-rho arithmetic [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        16/16 Tate discriminants, 320/320 curve equations, 480/480 Tate homomorphisms,
+        and 320/320 O(1) tropical k mod n extractions exact [pcc:unverified].
+      verdict: >-
+        Positive Control B confirmed: ell-adic multiplicative uniformization exposes an
+        exact O(1) tropical component homomorphism v_ell: E_q -> Z / n Z [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        32/32 cold E(F_p) curves have v_p(Delta)=0 (n=0), 10,240 bad-prime CRT targets
+        yield MI_bc < 0.001, AUC in [0.49, 0.51], max |Z| < 2.0, trop(S_3) prunes 0.00%,
+        and tropical_filtered_s3_fp_ic (alpha >= 0.65) loses 28/28 to cold <-1>-rho [pcc:unverified].
+      verdict: >-
+        CLOSED_OBSTRUCTED: good-reduction prime-order E(F_p) collapses the tropical cycle
+        to n=0, decouples from bad primes by CRT, and gains zero trop(S_3) pruning [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds in < 15 s with >= 80 constructive theorems, 0 sorry, and
+        standard axioms only [pcc:unverified].
+      verdict: >-
+        All singular isomorphisms, Tate valuation properties, good-reduction collapse,
+        CRT orthogonality, and trop(S_3) triviality kernel-certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any singular cubic homomorphism mismatch or unverified DLP recovery.
+    - Any ell-adic Tate curve equation, homomorphism, or k mod n recovery mismatch.
+    - Any unverified cold E(F_p) DLP recovery or non-deterministic seed divergence.
+    - Any sorry, custom axiom, or native_decide in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_tate_curve_tropical_valuation_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_tate_curve_tropical_valuation_20261225/REPORT.md
+    - research/prime_field_tate_curve_tropical_valuation_20261225/REPORT.svg
+    - research/prime_field_tate_curve_tropical_valuation_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-tate-curve-tropical-valuation
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never
