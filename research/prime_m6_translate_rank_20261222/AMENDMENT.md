@@ -1,0 +1,7 @@
+# 2026-12-22T05:19:16Z cost-unit correction
+
+The [frozen protocol](PROTOCOL.md) described `2*N*rank*N/p_rel` as Fp "multiply/add units." That wording undercounts a plain dense rank-d contraction: the two N-by-d / d-by-N matrix-vector passes require about `2Nd` **multiplications and another `2Nd` additions**, plus row-sum edges, target preparation, setup and downstream work. The unchanged registered number is retained as a generous **multiplication-only diagnostic**. The corrected M+A total is approximately twice it. Both exceed the proposed `r^(1/2)` component threshold on all frozen rows; no input, source law, rank, raw count or decision is changed. This amendment was recorded after the outcomes and must be read with the protocol. [pcc:unverified]
+
+## 2026-12-22T05:27:26Z scale correction
+
+The frozen protocol also misstates the fixed six-summand factor-base scale as `N=Theta(r^(1/3))`. The [workspace PR #354 gate](https://github.com/isogeny-labs/workspace/pull/354) uses `N=Theta(r^(1/6))` for `m=6`, `q=1`, and sparse linear-algebra exponent `a=2`. Thus the full-rank dense contraction for N rows costs `Theta(N³)=Theta(r^(1/2))`, above the required `r^(1/3+o(1))` cold target, but the materialized `N²` matrix uses `Theta(r^(1/3))` field elements and does **not** exceed the cube-root memory exponent. The protocol remains frozen; the report, ledger, session log, and PDF carry this post-run correction. Raw observations and the scoped negative decision are unchanged. [pcc:unverified]

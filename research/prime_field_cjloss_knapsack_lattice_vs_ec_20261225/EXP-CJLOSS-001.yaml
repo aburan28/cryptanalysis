@@ -1,0 +1,200 @@
+schema: crypto.experiment/v1
+id: EXP-CJLOSS-001
+version: 1
+title: Low-density CJLOSS (1991) centered LLL knapsack lattice attacks and restricted-basis Group-MITM vs cold prime-order E(F_p) ECDLP
+status: draft
+owner: antigravity-wave80d
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - cjloss
+  - knapsack
+  - subset-sum
+  - lll-lattice
+  - group-mitm
+  - lean4
+links:
+  protocol: research/prime_field_cjloss_knapsack_lattice_vs_ec_20261225/PROTOCOL.md
+  results: research/prime_field_cjloss_knapsack_lattice_vs_ec_20261225/REPORT.md
+question:
+  summary: >-
+    Contrast live CJLOSS (1991) centered LLL lattice knapsack attacks (d < 0.9408)
+    and restricted-basis Group-MITM (n < log_2 N) against the double wall protecting
+    cold prime-order E(F_p) ECDLP: x-coordinate non-additivity and the information-theoretic
+    density floor d >= 1.00 with 2^(n/2) >= sqrt(N) MITM floor [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does zero-dep Rust CJLOSS (1991) centered LLL (delta=0.99) recover 95%..100%
+        of low-density (d <= 0.65) Z and Z/NZ knapsacks across 416 instances (n=12..24),
+        beat O(2^(n/2)) integer MITM at n=20..28, and collapse past d >= 1.00 [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does restricted-basis Gray-code Group-MITM recover 16/16 planted sub-log_2(N)
+        E(F_p) keys (n=8..14 on 18..24b curves) cleanly, beating cold W=16 <-1>-rho
+        by >= 5x..100x [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On 32 prime-order E(F_p) curves (12..20b), does coordinate-only x(P) CJLOSS
+        collapse to 0/240 (0.0%) even at d=0.35..0.65 with uniform x-additivity residuals
+        while full binary coverage enforces d >= 1.00 and O(sqrt(N)) MITM scaling on
+        24 cold 12..18b curves [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can the CJLOSS centered-lattice norm reduction, Pigeonhole density floor
+        (d >= 1 > 0.9408), Group-MITM AM-GM Omega(sqrt(N)) lower bound, and E(F_p)
+        coordinate non-additivity be proved in zero-dep core Lean 4 v4.34.1 with >= 80
+        constructive 0-sorry theorems [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        CJLOSS centered LLL (delta=0.99) achieves 95%..100% recovery for d <= 0.65,
+        exhibits the phase-transition cliff across d in [0.85, 0.94] collapsing toward
+        0% for d >= 1.05, and beats O(2^(n/2)) MITM cleanly at n=24..28 [pcc:unverified].
+      confidence: 0.97
+    - id: P2
+      about: [Q2]
+      text: >-
+        Restricted-basis Group-MITM verifies 16/16 planted E(F_p) keys (n=8..14, b=18..24)
+        and beats cold W=16 <-1>-rho on 16/16 curves by >= 5x..100x [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        On 240 planted low-density E(F_p) keys (d in {0.35, 0.50, 0.65}), observable
+        x-coordinate CJLOSS yields 0/240 (0.0%) EC recoveries vs >= 98% (target 100%)
+        for scalar CJLOSS mod N, with uniform x-additivity residuals (max |Z| < 2.5)
+        across 2,560 samples on 32 curves [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q3]
+      text: >-
+        On 24 cold prime-order curves (12..18b), binary coverage forces d >= 1.00 on 24/24,
+        x_coord_cjloss_probe yields 0/24, rho_neg_w16 (96/96, O(1) RAM) and
+        cold_binary_basis_mitm (24/24, Theta(sqrt(N)) RAM) both scale ~0.50, while
+        planted_restricted_basis_mitm (24/24, n=floor(b/2)) scales ~0.25 [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q4]
+      text: >-
+        lean/CjlossKnapsackLatticeVsEc.lean compiles under leanprover/lean4:v4.34.1 in
+        < 15 s with >= 80 constructive theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-cjloss-knapsack-lattice-vs-ec-20261225
+paths:
+  root: research/prime_field_cjloss_knapsack_lattice_vs_ec_20261225
+  out: research/prime_field_cjloss_knapsack_lattice_vs_ec_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust CJLOSS/LLL/EC-MITM crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_cjloss_knapsack_lattice_vs_ec_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_cjloss_knapsack_lattice_vs_ec_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_cjloss_knapsack_lattice_vs_ec_20261225/native/target/release/prime_cjloss_knapsack
+      - --seeds
+      - research/prime_field_cjloss_knapsack_lattice_vs_ec_20261225/SEEDS.json
+      - --out
+      - research/prime_field_cjloss_knapsack_lattice_vs_ec_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_cjloss_knapsack_lattice_vs_ec_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        CJLOSS achieves >= 95% recovery for d <= 0.65 across Z and Z/NZ instances,
+        collapses past d >= 1.05, and beats O(2^(n/2)) integer MITM at n=24..28 [pcc:unverified].
+      verdict: >-
+        Positive Control A confirmed: CJLOSS centered LLL genuinely breaks low-density
+        knapsacks in polynomial time and hits the exact density phase-transition cliff [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Restricted-basis Group-MITM verifies 16/16 planted sub-log_2(N) E(F_p) keys and
+        beats cold W=16 <-1>-rho on 16/16 curves by >= 5x..100x [pcc:unverified].
+      verdict: >-
+        Positive Control B confirmed: Group-MITM breaks sub-log_2(N) planted subset-sum
+        keys in O(2^(n/2)) << O(sqrt(N)) [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        x-coordinate CJLOSS recovers 0/240 (0.0%) planted keys with uniform residuals
+        (max |Z| < 2.5) while cold 24-curve E2E benchmarks verify d >= 1.00, 0/24 x-CJLOSS,
+        ~0.50 scaling for rho_neg_w16 and cold_binary_basis_mitm, and ~0.25 for planted MITM [pcc:unverified].
+      verdict: >-
+        Double-Wall ECDLP obstruction confirmed: coordinate non-additivity kills CJLOSS
+        at every density while Pigeonhole + AM-GM enforce d >= 1.00 and Omega(sqrt(N)) MITM [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 80 constructive theorems, 0 sorry,
+        and standard axioms only [pcc:unverified].
+      verdict: >-
+        CJLOSS norm reduction, Pigeonhole density floor, AM-GM MITM bound, and E(F_p)
+        non-additivity formally certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any CJLOSS decoded vector fails exact subset-sum verification.
+    - Any MITM or rho_neg_w16 solve fails [k_rec]G==Q verification.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_cjloss_knapsack_lattice_vs_ec_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_cjloss_knapsack_lattice_vs_ec_20261225/REPORT.md
+    - research/prime_field_cjloss_knapsack_lattice_vs_ec_20261225/REPORT.svg
+    - research/prime_field_cjloss_knapsack_lattice_vs_ec_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-cjloss-knapsack-lattice-vs-ec
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

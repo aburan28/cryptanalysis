@@ -1,0 +1,6 @@
+name = "neronTateHeightMazurTorsionLift"
+version = "0.1.0"
+defaultTargets = ["NeronTateHeightMazurTorsionLift"]
+
+[[lean_lib]]
+name = "NeronTateHeightMazurTorsionLift"

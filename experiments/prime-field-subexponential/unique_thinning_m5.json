@@ -1,0 +1,108 @@
+{
+  "algorithm_claimed": false,
+  "basis_linear_rank": 3,
+  "candidate_subsets": 462,
+  "length": 5,
+  "negative_target": [
+    [
+      17,
+      8,
+      1
+    ],
+    [
+      6,
+      25
+    ]
+  ],
+  "planted_coordinates": [
+    13,
+    17,
+    22
+  ],
+  "planted_indices": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "points": [
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      6
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      6,
+      5
+    ],
+    [
+      7,
+      12
+    ],
+    [
+      9,
+      12
+    ],
+    [
+      11,
+      7
+    ],
+    [
+      13,
+      15
+    ],
+    [
+      14,
+      6
+    ],
+    [
+      16,
+      7
+    ],
+    [
+      19,
+      3
+    ]
+  ],
+  "pool_polynomial": [
+    0,
+    6,
+    7,
+    10,
+    2,
+    15,
+    7,
+    27,
+    12,
+    11,
+    26,
+    1
+  ],
+  "pool_size": 11,
+  "prime": 31,
+  "protocol": "unique_thinning_m5_protocol.md",
+  "signed": {
+    "basis": [
+      "b - 13",
+      "c0 + 14",
+      "c1 + 9"
+    ],
+    "basis_total_terms": 6,
+    "input_equations": 16,
+    "input_max_total_degree": 14,
+    "input_total_terms": 2632,
+    "max_raw_s_degree": 175,
+    "max_raw_s_terms": 251,
+    "s_pairs": 334
+  },
+  "single_geometric_chart_point_certified": true,
+  "unique_signed_targets": 301
+}

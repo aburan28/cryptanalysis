@@ -1,0 +1,29 @@
+{
+  "baseline": {
+    "added_clauses": 26586,
+    "clauses": 888561,
+    "lowered_xors": 6181,
+    "vars": 311248,
+    "xors": 16415
+  },
+  "baseline_setup_s": 10.778929968,
+  "candidate": {
+    "added_clauses": 23506,
+    "clauses": 819151,
+    "lowered_xors": 5456,
+    "vars": 285908,
+    "xors": 13910
+  },
+  "candidate_setup_s": 3.727962129,
+  "mask": [
+    false,
+    true,
+    false,
+    true,
+    false
+  ],
+  "panel_sha256": "1b3fa05ba1d71702c1ff939efa11a84fdb708f3a9125002cc585db63a21cd27a",
+  "schema": "ecc2k130.correlated_census/v1",
+  "target_id": "blind-0",
+  "total_s": 14.626098583
+}

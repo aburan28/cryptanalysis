@@ -1,0 +1,6 @@
+name = "swuHashToCurveObliviousDlogWall"
+version = "0.1.0"
+defaultTargets = ["SwuHashToCurveObliviousDlogWall"]
+
+[[lean_lib]]
+name = "SwuHashToCurveObliviousDlogWall"

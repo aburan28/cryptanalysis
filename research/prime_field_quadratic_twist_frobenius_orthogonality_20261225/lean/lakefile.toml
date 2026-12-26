@@ -1,0 +1,6 @@
+name = "prime_quadratic_twist_frobenius"
+version = "0.1.0"
+defaultTargets = ["QuadraticTwistFrobeniusOrthogonality"]
+
+[[lean_lib]]
+name = "QuadraticTwistFrobeniusOrthogonality"

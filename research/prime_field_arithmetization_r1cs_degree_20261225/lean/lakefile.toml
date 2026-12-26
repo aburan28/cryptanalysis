@@ -1,0 +1,6 @@
+name = "primeArithmetizationR1CS"
+version = "0.1.0"
+defaultTargets = ["PrimeArithmetizationR1CS"]
+
+[[lean_lib]]
+name = "PrimeArithmetizationR1CS"

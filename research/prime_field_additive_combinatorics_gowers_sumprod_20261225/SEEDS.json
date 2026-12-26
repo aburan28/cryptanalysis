@@ -1,0 +1,63 @@
+{
+  "study_id": "PRIME-ADDITIVE-COMBINATORICS-GOWERS-SUMPROD-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T01:08:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612256102,
+  "streams": {
+    "panel1_ctrl1a_primes": 202612256111,
+    "panel1_ctrl1a_nulls": 202612256112,
+    "panel1_ctrl1b_primes": 202612256113,
+    "panel1_ctrl1b_quad_params": 202612256114,
+    "panel1_ctrl1b_nulls": 202612256115,
+    "panel1_ctrl1c_primes": 202612256116,
+    "panel1_ctrl1c_nulls": 202612256117,
+    "panel2_curve_gen": 202612256121,
+    "panel2_ap_params": 202612256122,
+    "panel2_null_perms": 202612256123,
+    "panel3_curve_gen": 202612256131,
+    "panel3_ap_params": 202612256132,
+    "panel3_null_subsets": 202612256133
+  },
+  "panel1_ctrl1a_bits": [8, 8, 9, 9, 10, 10, 11, 11],
+  "panel1_ctrl1b_bits": [
+    8, 8, 8, 8, 9, 9, 9, 9,
+    10, 10, 10, 10, 11, 11, 11, 11
+  ],
+  "panel1_ctrl1c_bits": [
+    12, 12, 12, 13, 13, 13, 14, 14, 14,
+    15, 15, 15, 16, 16, 16
+  ],
+  "panel1_params": {
+    "ctrl1a_interval_frac": 0.25,
+    "ctrl1a_null_draws": 20,
+    "ctrl1b_interval_frac": 0.5,
+    "ctrl1b_null_draws": 20,
+    "ctrl1c_base_sqrt_factor": 0.5,
+    "ctrl1c_null_draws": 10
+  },
+  "panel2_curve_bits": [
+    8, 8, 8, 8, 8, 8,
+    9, 9, 9, 9, 9, 9,
+    10, 10, 10, 10, 10, 10,
+    11, 11, 11, 11, 11, 11
+  ],
+  "panel2_params": {
+    "null_draws": 24,
+    "min_subgroup_sqrt_ratio": 0.5,
+    "max_subgroup_sqrt_ratio": 2.2
+  },
+  "panel3_curve_bits": [
+    12, 12, 12, 12, 12,
+    13, 13, 13, 13, 13,
+    14, 14, 14, 14, 14,
+    15, 15, 15, 15, 15,
+    16, 16, 16, 16
+  ],
+  "panel3_params": {
+    "base_sqrt_factor": 0.5,
+    "min_subgroup_sqrt_ratio": 0.35,
+    "max_subgroup_sqrt_ratio": 0.75,
+    "null_draws": 20
+  }
+}

@@ -1,0 +1,6 @@
+name = "hafnerMcCurleyImagClassGroupEcWall"
+version = "0.1.0"
+defaultTargets = ["HafnerMcCurleyImagClassGroupEcWall"]
+
+[[lean_lib]]
+name = "HafnerMcCurleyImagClassGroupEcWall"

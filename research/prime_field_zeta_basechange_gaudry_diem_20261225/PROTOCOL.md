@@ -1,0 +1,50 @@
+# Preregistered Protocol: Weil Zeta-Function Extension Towers, Native `E(F_{p^3})` Gaudry–Diem Sub-Rho Control, and Prime-Field Base-Change Subfield Collapse & Exponent Inversion (`PRIME-ZETA-BASECHANGE-GAUDRY-DIEM-SUBFIELD-COLLAPSE-20261225`)
+
+- **Study ID:** `PRIME-ZETA-BASECHANGE-GAUDRY-DIEM-SUBFIELD-COLLAPSE-20261225` (`EXP-PZBG-001`, Wave 81D)
+- **Branch:** `research/prime-zeta-basechange-gaudry-diem-20261225`
+- **Seed Manifest:** `SEEDS.json` (`master_seed = 202612258104`, immutable after Commit 1)
+- **Evidence Hygiene:** Every empirical quantity, ratio, exponent, or finding is tagged `[pcc:unverified]`. Zero `PCC-*` claims are minted.
+
+## 1. Research Question & Motivation
+
+Can an attacker accelerate the prime-order prime-field elliptic curve discrete logarithm problem (ECDLP) on $E(\mathbb{F}_p)$ ($p$ large prime, $N = \#E(\mathbb{F}_p)$ prime) by **base-changing** $E/\mathbb{F}_p \hookrightarrow E(\mathbb{F}_{p^n})$ into an extension field $\mathbb{F}_{p^n}$ ($n \ge 2$) and applying Gaudry–Diem Weil-descent index calculus using the $\mathbb{F}_p$-abscissa factor base $\mathcal{B}_{\text{sub}} = \{P \in E(\mathbb{F}_{p^n}) : x(P) \in \mathbb{F}_p\}$?
+
+We audit this mechanism with two live positive controls, two cold prime-field base-change tests, and a zero-dependency core Lean 4 formalization proving **two independent, reinforcing obstructions**:
+
+1. **Algebraic/Geometric Obstruction (Subfield Factor-Base Degeneration):** On a base-changed curve $E/\mathbb{F}_p$ ($A, B, j(E) \in \mathbb{F}_p$), the Frobenius endomorphism $\text{Frob}_p(x, y) = (x^p, y^p)$ preserves $E$ and forces every point with $x \in \mathbb{F}_p$ to satisfy $(y^p)^2 = y^2 \implies y^p \in \{+y, -y\}$. Consequently:
+   - For every **odd** degree $n \in \{3, 5, \dots\}$, no non-2-torsion point has $y^p = -y$ in $\mathbb{F}_{p^n}$, so $\{P \in E(\mathbb{F}_{p^n}) : x(P) \in \mathbb{F}_p\} = E(\mathbb{F}_p)$ identically: $|\mathcal{B}_{\text{sub}}| = N$, yielding **zero** factor-base compression and **zero** points outside $E(\mathbb{F}_p)$.
+   - For every **even** degree $n \in \{2, 4, \dots\}$, $\{P \in E(\mathbb{F}_{p^n}) : x(P) \in \mathbb{F}_p\} = E(\mathbb{F}_p) \sqcup (E'(\mathbb{F}_p) \setminus \{\mathcal{O}\})$, where $E'(\mathbb{F}_p) = \ker(\text{Frob}_p + 1)$ is the orthogonal quadratic twist ($\text{Tr}_{\mathbb{F}_{p^2}/\mathbb{F}_p}(P) = P + \text{Frob}_p(P) = \mathcal{O}$), yielding **zero** cross-relations with $E(\mathbb{F}_p)$.
+2. **Asymptotic/Complexity Obstruction (Base-Change Exponent Inversion):** On a *native* non-subfield curve $E/\mathbb{F}_{p^n}$ ($j(E) \notin \mathbb{F}_p$) of group order $q \approx p^n$, Gaudry–Diem 2-LP index calculus costs $\tilde{O}(p^{2 - 2/n}) = \tilde{O}(q^{(2 - 2/n)/n})$, which beats $O(q^{1/2})$ Pollard $\rho$ for every $n \ge 3$ (e.g., $q^{4/9} \approx q^{0.444} < q^{0.500}$ at $n = 3$). When $E/\mathbb{F}_p$ is base-changed into $\mathbb{F}_{p^n}$, the target discrete-log security parameter remains $\log_2(p)$ (not $n \log_2(p)$), so the effective exponent in $\log_2(p)$ inverts to $2 - 2/n \ge 1 > 1/2$ for **all** $n \ge 2$ — strictly climbing $1.00 \to 1.33 \to 1.50 \to 1.60 \to 1.67 \to 1.71 \to 1.75$ for $n = 2..8$, imposing a $+128\text{b}..+320\text{b}$ deficit above $128\text{b}$ prime-field Pollard $\rho$ at $256\text{b}$ even before subfield collapse kills relation generation outright.
+
+## 2. Experimental Design (Zero-Dep Rust Harness)
+
+All arithmetic, extension-field towers ($\mathbb{F}_{p^2}, \mathbb{F}_{p^3}, \mathbb{F}_{p^4}$), Macaulay degree-10 Groebner/multiplication-matrix solving, Cantor–Zassenhaus univariate root finding, sparse linear algebra mod $N$, and $W = 16$ $\langle -1 \rangle$-Pollard $\rho$ are implemented in a zero-dependency `#![forbid(unsafe_code)]` Rust crate (`native/`).
+
+### Panel 1 — Live Positive Control A: Weil Zeta-Function Tower Counts & Cofactor Blowup
+- **Panel 1A (Exhaustive Verification, `24` prime-order curves, $p \in [11, 251]$):** For each prime in `SEEDS.json`, deterministically generate a prime-order ordinary curve $E/\mathbb{F}_p$ ($N = \#E(\mathbb{F}_p)$ prime, $t_E = p + 1 - N \ne 0$). Construct verified irreducible $\mathbb{F}_{p^2}$ and $\mathbb{F}_{p^3}$ extensions. Exhaustively count every point of $E(\mathbb{F}_{p^2})$ and $E(\mathbb{F}_{p^3})$ and compare against exact Weil Zeta-function Lucas recurrence $t_0 = 2, t_1 = t_E, t_n = t_E t_{n-1} - p t_{n-2}$, $M_n = p^n + 1 - t_n$.
+- **Panel 1B (Cold `12b..20b` Lucas Towers & Explicit Extension Scalar Multiplication, `32` prime-order curves):** Generate `32` cold prime-order curves spanning `12..20` bits (`SEEDS.json`). Compute exact `i128` Weil tower orders $M_n$ ($n = 1..6$), verify $N \mid M_n$ (`192/192`), compute cofactor $C_n = M_n / N$, measure $\log_2(C_n)/\log_2(p)$ scaling toward $n - 1$, test $\gcd(N, C_n)$ across all `32 * 5 = 160` pairs ($n = 2..6$), and sample explicit non-basefield points $P \in E(\mathbb{F}_{p^n}) \setminus E(\mathbb{F}_p)$ for $n \in \{2, 3, 4\}$ (`4` points/curve/degree = `384` extension points) verifying $[M_n]P = \mathcal{O}$ and $[N]P \ne \mathcal{O}$.
+
+### Panel 2 — Live Positive Control B: Native Non-Subfield `E(F_{p^3})` ($j(E) \notin \mathbb{F}_p$) Gaudry–Diem `S_4` Sub-Rho Win vs `E(F_{p^3})` Pollard $\rho$ (`10b..18b`)
+- Across `12` primes $p \in \{11, 13, 17, 19, 23, 29, 31, 37, 43, 53, 61, 67\}$ ($q = p^3 \in [10.4\text{b}, 18.2\text{b}]$), construct a verified irreducible cubic $\mathbb{F}_{p^3}$ and a **native non-subfield** prime-order curve $E/\mathbb{F}_{p^3}$ with $A, B \in \mathbb{F}_{p^3} \setminus \mathbb{F}_p$ and $j(E) \notin \mathbb{F}_p$.
+- Enumerate the $\mathbb{F}_p$-abscissa factor base $\mathcal{B}_{\text{sub}} = \{P \in E(\mathbb{F}_{p^3}) : x(P) \in \mathbb{F}_p\}/\pm$ ($|\mathcal{B}_{\text{sub}}| \approx p/2 \ll p^3$), verify full group generation and `0.0%` Frobenius-fixed points.
+- Run a genuine live **Gaudry–Diem `S_4` Weil-descent solver** on each curve: for random $R = aG + bQ$, expand the Weil restriction of $S_4(e_1, e_2, e_3; x_R) = 0$ into three degree-4 polynomials $F_0, F_1, F_2 \in \mathbb{F}_p[e_1, e_2, e_3]$, solve the fixed-size degree-10 Macaulay matrix (`252 x 286`, quotient dim `64`), build the $64 \times 64$ multiplication matrix $M_{e_3}$, extract $\mathbb{F}_p$-roots via characteristic polynomial + Cantor–Zassenhaus + eigenspace evaluation, split $t^3 - e_1 t^2 + e_2 t - e_3$ over $\mathbb{F}_p$, verify $\pm P_1 \pm P_2 \pm P_3 = R$, solve the linear system mod $N$, and verify `[k_rec]G == Q` (`100%`).
+- Compare OLS scaling exponent $\alpha$ (vs $\log_2(p^3)$) of Gaudry–Diem `S_4` (`trials`, `fp_muls`, `wall_us`) against matched `E(F_{p^3})` $W = 16$ $\langle -1 \rangle$-Pollard $\rho$ (`4` targets/curve = `48` verified solves).
+
+### Panel 3 — Core Cold Prime-Field `E/F_p \hookrightarrow E(F_{p^n})` Base-Change Audit (`32` Cold Curves, `12b..20b`)
+- **Test 1 (Exact `F_p`-Abscissa Degeneration, `n = 2, 3, 4`):** Across all `32` cold curves, exhaustively classify every $x \in \mathbb{F}_p$ into QR ($E(\mathbb{F}_p)$) vs QNR ($E'(\mathbb{F}_p)$), verifying $2|\text{QR}| + 1 = N$ and $2|\text{QNR}| + 1 = N' = p + 1 + t_E$. Explicitly lift `64` QR and `64` QNR abscissas per curve into $E(\mathbb{F}_{p^2})$, $E(\mathbb{F}_{p^3})$, and $E(\mathbb{F}_{p^4})$: verify `100.0%` $\text{Frob}_p(P) = +P$ for QR lifts, `0` QNR lifts in $E(\mathbb{F}_{p^3})$ (`0` points outside $E(\mathbb{F}_p)$), and `100.0%` $\text{Frob}_p(P) = -P$ + $\text{Tr}(P) = P + \text{Frob}_p(P) = \mathcal{O}$ + $[N']P = \mathcal{O}$ + $[N]P \ne \mathcal{O}$ for QNR lifts in $E(\mathbb{F}_{p^2})$ and $E(\mathbb{F}_{p^4})$.
+- **Test 2 (Base-Change Exponent Inversion & Live E2E Benchmarks, `12b..18b`):** Across all `26` cold curves with $b \in [12, 18]$:
+  - Run `W = 16` $\langle -1 \rangle$-Pollard $\rho$ (`4` targets/curve = `104` solves each) natively in $E(\mathbb{F}_p)$, base-changed in $E(\mathbb{F}_{p^2})$, and base-changed in $E(\mathbb{F}_{p^3})$, comparing exact `group_ops` (parity `1.0000x`), exact `fp_muls` (extension-field penalty `3x..9x`), `wall_us`, and OLS slope $\alpha$.
+  - Run live native $E(\mathbb{F}_p)$ $m = 2$ `S_3` index calculus (`1` target/curve = `26` verified solves, $B = \lceil N^{1/3} \rceil$, verifying $S_3(x_1, x_2, x_R) \equiv 0 \pmod p$ on every relation).
+  - Emit the exact base-change exponent inversion table for $n = 2..8$ ($2 - 2/n$ vs $0.50$, plus $256\text{b}$ deficit $+128\text{b}..+320\text{b}$).
+
+### Panel 4 — Zero-Dependency Core Lean 4 Formalization (`v4.34.1`)
+- Constructively prove `>= 80` theorems (`0 sorry`, zero external deps, standard axioms only) covering: Weil Zeta Lucas trace recurrence & universal divisibility $(p + 1 - t) \mid (p^n + 1 - t_n)$ for all $n \ge 1$, twist orthogonality & coprimality, abstract Frobenius $\mathbb{F}_p$-abscissa splitting ($y^p = \pm y$) & odd-degree twist exclusion & native non-subfield converse, base-change exponent inversion ($2 - 2/n \ge 1 > 1/2$ and strict monotonicity vs native sub-rho improvement for $n \ge 3$), extension-field multiplication penalty, and Gaudry–Diem 2-LP / Macaulay degree-10 invariants.
+
+## 3. Falsification & Integrity Gates
+
+Any of the following invalidates the study:
+1. Any mismatch between Weil Zeta prediction $p^n + 1 - t_n$ and exhaustive $E(\mathbb{F}_{p^2})$ or $E(\mathbb{F}_{p^3})$ point counts, or any failure of $N \mid M_n$ or $[M_n]P = \mathcal{O}$.
+2. Any unverified discrete-log recovery ($[k_{\text{rec}}]G \ne Q$) in any solver.
+3. Failure of live native $E(\mathbb{F}_{p^3})$ Gaudry–Diem `S_4` to achieve sub-rho OLS slope $\alpha < 0.42 < 0.50$ vs $\log_2(p^3)$.
+4. Any base-changed $E/\mathbb{F}_p \hookrightarrow E(\mathbb{F}_{p^n})$ point with $x \in \mathbb{F}_p$ violating $\text{Frob}_p(P) \in \{+P, -P\}$, or any odd-degree $E(\mathbb{F}_{p^3})$ point with $x \in \mathbb{F}_p$ outside $E(\mathbb{F}_p)$.
+5. Any `sorry`, non-standard axiom, or `< 80` theorems in `lean/ZetaBasechangeGaudryDiem.lean`, or runtime exceeding `20 s` (`benchrec`), `2 s` (`cargo test --release`), or `15 s` (`lake build`).

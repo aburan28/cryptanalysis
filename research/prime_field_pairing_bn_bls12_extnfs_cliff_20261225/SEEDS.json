@@ -1,0 +1,42 @@
+{
+  "study_id": "PRIME-PAIRING-BN-BLS12-EXTNFS-CLIFF-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T21:45:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612257401,
+  "streams": {
+    "panel1_k2_curves": 202612257411,
+    "panel1_k3_curves": 202612257412,
+    "panel1_k4_curves": 202612257413,
+    "panel1_k6_curves": 202612257414,
+    "panel1_bilinearity": 202612257415,
+    "panel1_mov_targets": 202612257416,
+    "panel1_k2_ic": 202612257417,
+    "panel2_bn_curves": 202612257421,
+    "panel2_bls12_curves": 202612257422,
+    "panel3_cold_curves": 202612257431,
+    "panel3_rho_targets": 202612257432,
+    "panel3_rho_solver": 202612257433
+  },
+  "panel1_params": {
+    "k2_bit_schedule": [14, 16, 18, 20],
+    "k3_bit_schedule": [10, 12, 14, 16],
+    "k4_bit_schedule": [10, 12, 14, 16],
+    "k6_bit_schedule": [10, 12, 14, 16],
+    "bilinearity_pairs_per_curve": 200,
+    "mov_targets_per_curve": 4
+  },
+  "panel2_params": {
+    "bn_bit_schedule": [20, 24, 28, 32, 36, 40, 44, 48, 52, 54, 56, 60],
+    "bls12_bit_schedule": [20, 24, 28, 32, 36, 40, 44, 48, 52, 54, 56, 60],
+    "cliff_log2p_grid": [64, 128, 192, 256, 384, 512],
+    "cliff_k_grid": [1, 2, 3, 4, 6, 12, 16, 24, 48]
+  },
+  "panel3_params": {
+    "bit_schedule": [14, 16, 18, 19, 20, 21, 22, 24],
+    "curves_per_bit": 32,
+    "rho_targets_per_bit": 8,
+    "rho_walk_width": 16,
+    "rho_table_size": 32
+  }
+}

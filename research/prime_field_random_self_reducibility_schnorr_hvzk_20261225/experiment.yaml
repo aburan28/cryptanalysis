@@ -1,0 +1,207 @@
+schema: crypto.experiment/v1
+id: EXP-PRSR-001
+version: 1
+title: Random self-reducibility amplification, 8-subset coordinate uniformity, and Schnorr special-soundness vs HVZK on prime-order E(F_p)
+status: draft
+owner: antigravity-wave71c
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - random-self-reducibility
+  - coordinate-uniformity
+  - semaev-s3
+  - schnorr-hvzk
+  - special-soundness
+  - pollard-rho
+  - lean4
+links:
+  protocol: research/prime_field_random_self_reducibility_schnorr_hvzk_20261225/PROTOCOL.md
+  results: research/prime_field_random_self_reducibility_schnorr_hvzk_20261225/REPORT.md
+question:
+  summary: >-
+    Quantify live Blum-Micali/Maurer random self-reducibility amplification of planted
+    delta-subset oracles on prime-order E(F_p), exact worst-to-average hardness uniformity
+    across 8 candidate easy coordinate subsets under W=16 <-1>-quotient Pollard rho and
+    m=2 Semaev S_3 relations, and live 2-transcript Schnorr O(1) special-soundness
+    extraction vs 0-leakage HVZK transcript indistinguishability [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does randomized blinding Q_t = [a_t]Q + [b_t]G amplify both scalar-interval and
+        coordinate-prefix delta-oracles (delta in {0.25, 0.125, 0.0625, 0.03125}) to
+        256/256 (100.0%) worst-case exact recovery with E[T] = 1/delta (slope ~ -1.00)
+        and amplify an O(1) delta = N^{-0.25} oracle to a verified O(N^{0.25}) sub-rho
+        worst-case solver across 16..28b [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 16 cold prime-order E(F_p) curves (14..20b) and 8 candidate easy coordinate
+        subsets (small_x, small_y, smooth_x, low_hw_x, square_x, s3_near_G, small_slope,
+        uniform_cold), do W=16 <-1>-quotient Pollard rho (512/512 verified solves) and
+        m=2 Semaev S_3 relation hit-rates confirm 100% hardness uniformity [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 24 prime-order curves (16..32b), does 2-transcript Schnorr special-soundness
+        extraction recover 240/240 (100.0%) secrets in O(1) (> 10,000x faster than cold
+        W=16 Pollard rho at 32b), while 48,000 real vs 48,000 zero-knowledge simulated
+        transcripts verify 100.0% and show 0 statistical separation across 7 distinguisher
+        statistics (AUC ~ 0.500) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can random self-reducibility bijectivity & uniformity, unblinding recovery, the
+        Omega(delta * sqrt(N)) subset floor contrapositive, Schnorr 2-transcript extraction,
+        and exact HVZK zero-TVD bijection be proved constructively in zero-dep core Lean 4
+        v4.34.1 with >= 65 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Random self-reducibility achieves 256/256 (100.0%) verified worst-case recovery
+        with geometric trial slope in [-1.12, -0.88] (~ -1.00) and max |Z| < 2.5, and
+        128/128 verified O(N^{0.25}) sub-rho amplification with slope in [0.19, 0.31] [pcc:unverified].
+      confidence: 0.98
+    - id: P2
+      about: [Q2]
+      text: >-
+        All 512/512 W=16 <-1>-quotient Pollard rho solves verify [k_rec]G==Q with uniform
+        class ratios in [0.85, 1.15] (max |Z| < 2.5), and m=2 Semaev S_3 hit-rate ratios
+        lie in [0.90, 1.10] (max |Z| < 2.5) across all 8 coordinate subsets [pcc:unverified].
+      confidence: 0.96
+    - id: P3
+      about: [Q3]
+      text: >-
+        2-transcript Schnorr extraction verifies 240/240 (100.0%) in O(1) (> 10,000x faster
+        than live verified W=16 Pollard rho at 32b across 96/96 solves) [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q3]
+      text: >-
+        48,000 real and 48,000 simulated transcripts (without knowing k) verify 100.0%
+        [z]G == R + [c]Q, with all 7 distinguisher statistics showing AUC in [0.490, 0.510]
+        and max |Z| < 2.5 [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q4]
+      text: >-
+        lean/RandomSelfReducibilitySchnorrHvzk.lean builds cleanly under leanprover/lean4:v4.34.1
+        in < 15 s with >= 65 constructive theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-random-self-reducibility-schnorr-hvzk-20261225
+paths:
+  root: research/prime_field_random_self_reducibility_schnorr_hvzk_20261225
+  out: research/prime_field_random_self_reducibility_schnorr_hvzk_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust random-self-reducibility/uniformity/Schnorr-HVZK crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_random_self_reducibility_schnorr_hvzk_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_random_self_reducibility_schnorr_hvzk_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_random_self_reducibility_schnorr_hvzk_20261225/native/target/release/prime_random_self_reducibility_schnorr_hvzk
+      - --seeds
+      - research/prime_field_random_self_reducibility_schnorr_hvzk_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-random-self-reducibility-schnorr-hvzk/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-random-self-reducibility-schnorr-hvzk/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        256/256 fixed-delta and 128/128 delta=N^{-0.25} worst-case recoveries verify
+        [k_rec]G==Q, geometric trial slope lies in [-1.12, -0.88] with max |Z| < 2.5,
+        and sub-rho amplification slope lies in [0.19, 0.31] [pcc:unverified].
+      verdict: >-
+        Positive control confirmed: random self-reducibility amplifies any fast delta-subset
+        oracle into a worst-case solver with exact 1/delta overhead [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        512/512 W=16 <-1>-quotient Pollard rho solves verify [k_rec]G==Q with uniform
+        class ratios in [0.85, 1.15] and max |Z| < 2.5, and all 8 classes match exact
+        m=2 Semaev S_3 null in [0.90, 1.10] with max |Z| < 2.5 [pcc:unverified].
+      verdict: >-
+        Worst-to-average hardness uniformity confirmed across all 8 candidate easy
+        coordinate subsets of cold prime-order E(F_p) [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        240/240 2-transcript Schnorr extractions verify [k_rec]G==Q in O(1) (> 10,000x
+        faster than 96/96 live verified W=16 Pollard rho at 32b), and 48,000 real vs
+        48,000 simulated transcripts verify 100.0% with AUC in [0.490, 0.510] and max |Z| < 2.5 [pcc:unverified].
+      verdict: >-
+        Exact Schnorr knowledge/zero-knowledge dichotomy confirmed: 2 forked transcripts
+        break ECDLP in O(1) while single transcripts leak 0.000 bits [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 65 theorems, 0 sorry, and standard
+        axioms only [pcc:unverified].
+      verdict: >-
+        Random self-reducibility, Omega(delta*sqrt(N)) subset floor, Schnorr extraction,
+        and exact zero-TVD HVZK bijection certified in zero-dep core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1 fixed-delta or sub-rho recovery fails [k_rec]G==Q verification.
+    - Any Panel 2 Pollard rho solve fails [k_rec]G==Q or any Semaev hit fails S_3 == 0 mod p.
+    - Any Panel 3A extraction or Pollard rho solve fails [k_rec]G==Q or any Panel 3B transcript fails [z]G == R + [c]Q.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_random_self_reducibility_schnorr_hvzk_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_random_self_reducibility_schnorr_hvzk_20261225/REPORT.md
+    - research/prime_field_random_self_reducibility_schnorr_hvzk_20261225/REPORT.svg
+    - research/prime_field_random_self_reducibility_schnorr_hvzk_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-random-self-reducibility-schnorr-hvzk
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

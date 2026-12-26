@@ -1,0 +1,6 @@
+name = "isogenyVolcanoSmallDiscriminant"
+version = "0.1.0"
+defaultTargets = ["IsogenyVolcanoSmallDiscriminant"]
+
+[[lean_lib]]
+name = "IsogenyVolcanoSmallDiscriminant"

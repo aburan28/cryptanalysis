@@ -1,0 +1,39 @@
+{
+  "study_id": "BIN-PRIME-COMPOSITE-C2PNB-WEIL-DESCENT-VS-FP-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T05:25:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612257303,
+  "streams": {
+    "panel1_n3_curve_gen": 202612257311,
+    "panel1_n3_targets": 202612257312,
+    "panel1_n3_relations": 202612257313,
+    "panel1_n3_rho": 202612257314,
+    "panel1_n4_curve_gen": 202612257321,
+    "panel1_n4_targets": 202612257322,
+    "panel1_n4_relations": 202612257323,
+    "panel1_n4_rho": 202612257324,
+    "panel3_fp_curve_gen": 202612257331,
+    "panel3_fp_rho": 202612257332,
+    "panel3_fp_m2_ic": 202612257333,
+    "panel3_f2q_curve_gen": 202612257341,
+    "panel3_f2q_rho": 202612257342
+  },
+  "panel1_n3_k_values": [4, 4, 4, 5, 5, 5, 6, 6, 6],
+  "panel1_n4_k_values": [3, 3, 4, 4, 5, 5],
+  "panel1_params": {
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4,
+    "extra_relations_margin": 8,
+    "s3_n2_layer_samples": 16
+  },
+  "panel2_c2pnb_degrees": [176, 208, 272, 304, 368],
+  "panel2_ghs_genera": [4, 5, 6, 8],
+  "panel3_fp_bits": [12, 12, 14, 14, 16, 16, 18, 18, 20, 20],
+  "panel3_fp_m2_count": 8,
+  "panel3_f2q_degrees": [13, 13, 17, 17, 19, 19],
+  "panel3_params": {
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4
+  }
+}

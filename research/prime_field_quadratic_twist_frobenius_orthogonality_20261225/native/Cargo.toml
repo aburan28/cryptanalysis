@@ -1,0 +1,12 @@
+[package]
+name = "prime_quadratic_twist_frobenius"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "prime_quadratic_twist_frobenius"
+path = "src/lib.rs"
+
+[[bin]]
+name = "prime_quadratic_twist_frobenius"
+path = "src/main.rs"

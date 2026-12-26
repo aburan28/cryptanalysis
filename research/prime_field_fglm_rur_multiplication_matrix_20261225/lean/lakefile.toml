@@ -1,0 +1,6 @@
+name = "fglmRurMultiplicationMatrix"
+version = "0.1.0"
+defaultTargets = ["FglmRurMultiplicationMatrix"]
+
+[[lean_lib]]
+name = "FglmRurMultiplicationMatrix"

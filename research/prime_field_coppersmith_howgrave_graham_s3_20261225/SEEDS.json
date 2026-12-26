@@ -1,0 +1,55 @@
+{
+  "study_id": "PRIME-COPPERSMITH-HOWGRAVE-GRAHAM-BIVAR-S3-WALL-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T11:08:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612258804,
+  "streams": {
+    "panel1_semiprime_gen": 202612258811,
+    "panel1_rsa_e3_instances": 202612258812,
+    "panel1_partial_p_instances": 202612258813,
+    "panel2_planted_curve_gen": 202612258821,
+    "panel2_planted_pairs": 202612258822,
+    "panel3_cold_curve_gen": 202612258831,
+    "panel3_cold_targets": 202612258832,
+    "panel4_rho_targets": 202612258841,
+    "panel4_rho_walks": 202612258842,
+    "panel4_ic_shifts": 202612258843
+  },
+  "panel1_semiprime_bits": [
+    24, 24, 26, 26, 28, 28, 30, 30, 32, 32, 34, 34,
+    36, 36, 38, 38, 40, 40, 42, 42, 44, 44, 48, 48
+  ],
+  "panel1_params": {
+    "a1_m": 3,
+    "a1_t": 2,
+    "a1_beta_x0": 0.22,
+    "a2_m": 6,
+    "a2_t": 6,
+    "a2_beta_x0": 0.20,
+    "lll_max_swaps": 20000,
+    "lll_delta": 0.99
+  },
+  "panel2_planted_curve_bits": [
+    28, 28, 28, 28, 30, 30, 30, 30, 32, 32, 32, 32, 34, 34,
+    34, 34, 36, 36, 36, 36, 38, 38, 38, 38, 40, 40, 40, 40
+  ],
+  "panel2_params": {
+    "s3_sym_m": 2,
+    "planted_beta": 0.10,
+    "beta_sweep_large": [0.08, 0.10, 0.12, 0.15, 0.20, 0.25, 0.35, 0.50]
+  },
+  "panel3_cold_curve_bits": [
+    12, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14, 15, 15,
+    15, 15, 16, 16, 16, 16, 17, 17, 17, 17, 18, 18, 18, 18
+  ],
+  "panel3_params": {
+    "beta_sweep_cold": [0.15, 0.20, 0.25, 0.35, 0.50],
+    "density_betas": [0.16666666666666666, 0.20, 0.25, 0.50],
+    "cold_targets_per_curve": 1000,
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4,
+    "ic_tinybox_beta": 0.20,
+    "ic_relation_margin": 3
+  }
+}

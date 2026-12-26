@@ -1,0 +1,6 @@
+name = "sparseFftShiftCollision"
+version = "0.1.0"
+defaultTargets = ["SparseFftShiftCollision"]
+
+[[lean_lib]]
+name = "SparseFftShiftCollision"

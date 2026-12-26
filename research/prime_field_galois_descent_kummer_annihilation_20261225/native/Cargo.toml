@@ -1,0 +1,12 @@
+[package]
+name = "prime_galois_descent_kummer"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "prime_galois_descent_kummer"
+path = "src/lib.rs"
+
+[[bin]]
+name = "prime_galois_descent_kummer"
+path = "src/main.rs"

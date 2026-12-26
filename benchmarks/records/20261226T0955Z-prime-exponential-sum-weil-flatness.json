@@ -1,0 +1,168 @@
+{
+  "branch": "research/prime-exponential-sum-weil-flatness-20261225",
+  "closed_utc": "2026-12-26T09:57:31+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_exponential_sum_weil_flatness_20261225/native/target/release/prime_expsum_weil_flatness",
+        "--seeds",
+        "research/prime_field_exponential_sum_weil_flatness_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-exponential-sum-weil-flatness/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T09:55:17+00:00",
+      "wall_s": 0.856
+    }
+  ],
+  "commit": "311390a8a158f493e50e483b58e24d2852b59964",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T09:55:16+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-exponential-sum-weil-flatness"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0955Z-prime-exponential-sum-weil-flatness",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 2400,
+      "name": "p1_kloosterman_sato_tate_var",
+      "note": "Panel 1 Kloosterman Kl/(2*sqrt(p)) Sato-Tate variance across 2400 triples (theory 0.2500, 0 Weil violations)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.252403
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 3200,
+      "name": "p2_composite_min_auc",
+      "note": "Panel 2 composite-order d|#E harmonic coset discrimination AUC across 16 curves (3200 targets)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "p3a_max_s_over_n_slope",
+      "note": "Panel 3A cold E(F_p) Kohel-Shparlinski max|S|/N OLS slope (R^2=0.9967, 64/64 exact Parseval)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        -0.498293,
+        -0.466298
+      ],
+      "unit": "ratio",
+      "value": -0.482295
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p3b_mc_snr_slope",
+      "note": "Panel 3B M=128 sub-sampled Fourier estimator SNR decay slope across 28 cold curves (28000 targets, max MI_bc=0.000106 b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        -0.999117,
+        -0.98068
+      ],
+      "unit": "ratio",
+      "value": -0.989898
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_rho_ops30_slope",
+      "note": "Panel 4 W=16 <-1> Pollard rho ops30 slope across 112 verified solves (800 B O(1) RAM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.438425,
+        0.615333
+      ],
+      "unit": "ratio",
+      "value": 0.526879
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_char_rho_fmul_overhead",
+      "note": "Panel 4 character_partition_rho_w16 mean fmul overhead vs standard W=16 rho (112/112 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 12.3032
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p4_scan_ops30_slope",
+      "note": "Panel 4 spectral_correlator_scan ops30 slope across 28 cold curves (120.2x slower than rho at 18b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        1.000153,
+        1.000248
+      ],
+      "unit": "ratio",
+      "value": 1.000201
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1..4)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.856
+    }
+  ],
+  "problem": "ecdlp:prime-exponential-sum-weil-flatness",
+  "raw": [
+    {
+      "bytes": 40417,
+      "path": "benchmarks/20261225-prime-exponential-sum-weil-flatness/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/6e/6e27350a93888185aeaff170e1bc0f514c7f52e77ba61f2c6dd91063811daefb",
+      "sha256": "6e27350a93888185aeaff170e1bc0f514c7f52e77ba61f2c6dd91063811daefb",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_exponential_sum_weil_flatness_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_exponential_sum_weil_flatness_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-exponential-sum-weil-flatness",
+  "status": "measured",
+  "summary": "Wave 84C character-sum & Weil spectral flatness obstruction: P1 24/24 Gauss + 2400/2400 Kloosterman Weil (0 viol, Sato-Tate var 0.2524) + 20/20 Fp+ Dirac; P2 16/16 composite harmonics (AUC=1.0000); P3A 64/64 Parseval max|S|/sqrtN in [2.51,2.76] slope -0.4823; P3B 28000 targets AUC in [0.4944,0.5048] MI<=0.000106b SNR slope -0.9899; P4 112/112 rho (0.5269, 800 B) beats 112/112 char_rho (12.30x fmul) and 28/28 scan (1.0002, 120.2x at 18b); P5 152 Lean 4 theorems (0 sorry)",
+  "validation": null
+}

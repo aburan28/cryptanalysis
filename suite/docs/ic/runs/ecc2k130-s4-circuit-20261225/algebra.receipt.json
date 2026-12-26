@@ -1,0 +1,22 @@
+{
+  "schema": "ecc2k130.s4_circuit_stage/v1",
+  "stage": "algebra",
+  "command": [
+    "timeout",
+    "120s",
+    "/workspace/scratch/cryptanalysis/.resume/s4-cold-target/release/deps/cryptanalysis_suite-cf2329839714d407",
+    "--exact",
+    "cryptanalysis::full_width_s4_sat::tests::exact_s4_deterministic_algebraic_tuple",
+    "--nocapture"
+  ],
+  "returncode": 0,
+  "wall_cap_s": 120,
+  "address_space_cap_bytes": 4294967296,
+  "wall_s": 2.991676774006919,
+  "child_user_s": 1.875225,
+  "child_sys_s": 1.095983,
+  "peak_child_rss_kb": 384972,
+  "stdout_sha256": "fe7716fe9385ec10dd69e9879d9e51c5c1dec3f4f75c8ab80238e07c5c973ebb",
+  "stderr_sha256": "294c4efae46f4e11349f7810e4e613c92ac2f4772eaec44522618cfeedd5dddb",
+  "binary_sha256": "edb06ccf19ebdc13148742fb7f8a764bc59be31abac4c3a17a987b297d7bef8d"
+}

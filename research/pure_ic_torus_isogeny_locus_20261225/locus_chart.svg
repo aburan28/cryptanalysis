@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 490" font-family="system-ui, -apple-system, sans-serif">
+  <rect width="860" height="490" fill="#0f172a" rx="10"/>
+  <text x="430" y="34" fill="#f8fafc" font-size="16" font-weight="700" text-anchor="middle">Structured Algebraic Loci vs Interval Locus (10-Rep Paired Medians, Ratio to Interval = 1.00x)</text>
+  <text x="430" y="54" fill="#94a3b8" font-size="12" text-anchor="middle">Multiplicative Subgroup (x^d = 1) &amp; Vélu 2-Isogeny Pullback — Probes (Combinatorial) vs Total Algebraic F_p-Muls</text>
+  <rect x="80" y="85" width="730" height="315" fill="#1e293b" stroke="#334155"/>
+  <line x1="80" y1="327.5" x2="810" y2="327.5" stroke="#94a3b8" stroke-dasharray="5,4" stroke-width="1.5"/>
+  <text x="72" y="327.5" fill="#cbd5e1" font-size="11" text-anchor="end">1.0x</text>
+  <rect x="120.0" y="348.7" width="24" height="51.3" fill="#38bdf8" rx="2"/>
+  <text x="132.0" y="343.7" fill="#e2e8f0" font-size="9.5" text-anchor="middle">0.71x</text>
+  <rect x="150.0" y="341.4" width="24" height="58.6" fill="#a855f7" rx="2"/>
+  <text x="162.0" y="336.4" fill="#e2e8f0" font-size="9.5" text-anchor="middle">0.81x</text>
+  <rect x="190.0" y="253.5" width="24" height="146.5" fill="#f97316" rx="2"/>
+  <text x="202.0" y="248.5" fill="#e2e8f0" font-size="9.5" text-anchor="middle">2.02x</text>
+  <rect x="220.0" y="301.3" width="24" height="98.7" fill="#22c55e" rx="2"/>
+  <text x="232.0" y="296.3" fill="#e2e8f0" font-size="9.5" text-anchor="middle">1.36x</text>
+  <text x="182.0" y="422" fill="#cbd5e1" font-size="11" text-anchor="middle">ord2iso_L14</text>
+  <rect x="300.0" y="328.8" width="24" height="71.2" fill="#38bdf8" rx="2"/>
+  <text x="312.0" y="323.8" fill="#e2e8f0" font-size="9.5" text-anchor="middle">0.98x</text>
+  <rect x="330.0" y="322.1" width="24" height="77.9" fill="#a855f7" rx="2"/>
+  <text x="342.0" y="317.1" fill="#e2e8f0" font-size="9.5" text-anchor="middle">1.07x</text>
+  <rect x="370.0" y="190.8" width="24" height="209.2" fill="#f97316" rx="2"/>
+  <text x="382.0" y="185.8" fill="#e2e8f0" font-size="9.5" text-anchor="middle">2.89x</text>
+  <rect x="400.0" y="267.2" width="24" height="132.8" fill="#22c55e" rx="2"/>
+  <text x="412.0" y="262.2" fill="#e2e8f0" font-size="9.5" text-anchor="middle">1.83x</text>
+  <text x="362.0" y="422" fill="#cbd5e1" font-size="11" text-anchor="middle">ord2iso_L16</text>
+  <rect x="480.0" y="316.5" width="24" height="83.5" fill="#38bdf8" rx="2"/>
+  <text x="492.0" y="311.5" fill="#e2e8f0" font-size="9.5" text-anchor="middle">1.15x</text>
+  <rect x="510.0" y="316.2" width="24" height="83.8" fill="#a855f7" rx="2"/>
+  <text x="522.0" y="311.2" fill="#e2e8f0" font-size="9.5" text-anchor="middle">1.16x</text>
+  <rect x="550.0" y="152.3" width="24" height="247.7" fill="#f97316" rx="2"/>
+  <text x="562.0" y="147.3" fill="#e2e8f0" font-size="9.5" text-anchor="middle">3.42x</text>
+  <rect x="580.0" y="256.2" width="24" height="143.8" fill="#22c55e" rx="2"/>
+  <text x="592.0" y="251.2" fill="#e2e8f0" font-size="9.5" text-anchor="middle">1.98x</text>
+  <text x="542.0" y="422" fill="#cbd5e1" font-size="11" text-anchor="middle">ord2iso_L18</text>
+  <rect x="660.0" y="323.6" width="24" height="76.4" fill="#38bdf8" rx="2"/>
+  <text x="672.0" y="318.6" fill="#e2e8f0" font-size="9.5" text-anchor="middle">1.05x</text>
+  <rect x="690.0" y="330.2" width="24" height="69.8" fill="#a855f7" rx="2"/>
+  <text x="702.0" y="325.2" fill="#e2e8f0" font-size="9.5" text-anchor="middle">0.96x</text>
+  <rect x="730.0" y="132.9" width="24" height="267.1" fill="#f97316" rx="2"/>
+  <text x="742.0" y="127.9" fill="#e2e8f0" font-size="9.5" text-anchor="middle">3.68x</text>
+  <rect x="760.0" y="280.4" width="24" height="119.6" fill="#22c55e" rx="2"/>
+  <text x="772.0" y="275.4" fill="#e2e8f0" font-size="9.5" text-anchor="middle">1.65x</text>
+  <text x="722.0" y="422" fill="#cbd5e1" font-size="11" text-anchor="middle">ord2iso_L20</text>
+
+  <g transform="translate(105, 442)">
+    <rect x="0" y="0" width="12" height="12" fill="#38bdf8"/><text x="18" y="10" fill="#f8fafc" font-size="11">Subgroup Probes</text>
+    <rect x="150" y="0" width="12" height="12" fill="#a855f7"/><text x="168" y="10" fill="#f8fafc" font-size="11">Vélu 2-Iso Probes</text>
+    <rect x="310" y="0" width="12" height="12" fill="#f97316"/><text x="328" y="10" fill="#f8fafc" font-size="11">Subgroup Total Muls</text>
+    <rect x="485" y="0" width="12" height="12" fill="#22c55e"/><text x="503" y="10" fill="#f8fafc" font-size="11">Vélu 2-Iso Total Muls</text>
+  </g>
+</svg>

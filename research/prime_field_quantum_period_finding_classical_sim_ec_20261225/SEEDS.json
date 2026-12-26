@@ -1,0 +1,53 @@
+{
+  "study_id": "PRIME-QUANTUM-PERIOD-FINDING-SHOR-SIMON-CLASSICAL-SIM-EC-20261225",
+  "experiment_id": "EXP-PQPF-001",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T14:25:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612251003,
+  "streams": {
+    "panel1a_simon_instances": 202612251011,
+    "panel1a_simon_quantum_measure": 202612251012,
+    "panel1a_simon_classical_birthday": 202612251013,
+    "panel1b_small_ec_curves": 202612251021,
+    "panel1b_shor_targets": 202612251022,
+    "panel1b_shor_measure": 202612251023,
+    "panel2_linear_phase_primes": 202612251031,
+    "panel2_linear_phase_secrets": 202612251032,
+    "panel3a_cold_curves": 202612251041,
+    "panel3a_cold_targets": 202612251042,
+    "panel3a_subbirthday_samples": 202612251043,
+    "panel3a_frequency_probes": 202612251044,
+    "panel3b_entanglement_controls": 202612251051,
+    "panel4_rho_targets": 202612251061,
+    "panel4_rho_walks": 202612251062
+  },
+  "panel1a_simon_params": {
+    "n_schedule": [4, 6, 8, 10],
+    "instances_per_n": 8,
+    "max_queries_per_instance": 64
+  },
+  "panel1b_small_ec_params": {
+    "prime_schedule": [11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 67],
+    "max_order": 73
+  },
+  "panel2_linear_phase_params": {
+    "bit_schedule": [12, 12, 12, 12, 12, 14, 14, 14, 14, 14, 16, 16, 16, 16, 16, 18, 18, 18, 18, 18, 20, 20, 20, 20]
+  },
+  "panel3a_cold_params": {
+    "bit_schedule": [12, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14, 15, 15, 15, 15, 16, 16, 16, 16, 17, 17, 17, 17, 18, 18, 18, 18],
+    "sub_birthday_exponent": 0.35,
+    "ridge_probe_count": 128,
+    "offridge_probe_count": 128,
+    "search_candidate_count": 2048,
+    "mi_bins": 8
+  },
+  "panel3b_mps_params": {
+    "bond_fractions": [0.125, 0.25, 0.5, 0.75, 0.99, 1.0],
+    "low_rank_control_image_size": 4
+  },
+  "panel4_rho_params": {
+    "walk_width": 16,
+    "targets_per_curve": 4
+  }
+}

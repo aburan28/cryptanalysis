@@ -1,0 +1,138 @@
+{
+  "branch": "research/prime-gauss-sieve-lsh-noncontraction-ec-20261225",
+  "closed_utc": "2026-12-26T16:38:48+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_gauss_sieve_lsh_noncontraction_ec_20261225/native/target/release/prime_gauss_sieve_ec_wall",
+        "--seeds",
+        "research/prime_field_gauss_sieve_lsh_noncontraction_ec_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-gauss-sieve-lsh-noncontraction-ec/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T16:35:45+00:00",
+      "wall_s": 0.34
+    }
+  ],
+  "commit": "67fffe0429ed41b7ea19e96895e980fe89d19d44",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T16:35:44+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-gauss-sieve-lsh-noncontraction-ec"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1635Z-prime-gauss-sieve-lsh-noncontraction-ec",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 24,
+      "name": "p1_lsh_comparison_speedup",
+      "note": "Panel 1 Z^d GaussSieve angular LSH comparison reduction across 24 lattices (24/24 exact lambda_1 SVP, 4.96x at d=14)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 4.7296
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p2_fp_add_ops_slope",
+      "note": "Panel 2 F_p^+ K=16 interval-bucket GaussSieve OLS ops slope (24/24 solves, 100.0% contraction)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.0995,
+        0.1975
+      ],
+      "unit": "ratio",
+      "value": 0.1485
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28000,
+      "name": "p3a_tight_x_norm_mean",
+      "note": "Panel 3A cold E(F_p) pooled x(P_i-P_j)/p across 28,000 tight-bucket pairs (Welch Z=-1.48, 0/28 contract, 0/28 EC sieve solves)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.4975
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28000,
+      "name": "p3b_mean_mi_bc_bits",
+      "note": "Panel 3B cold E(F_p) near-collision MI_bc in bits (0/28 leak, AUC=0.4951, max|Z|=2.17 vs F_p^+ 1.9823 bits / 37.5 sigma)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0018
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_rho_w16_ops_slope",
+      "note": "Panel 4 W=16 negation Pollard rho OLS ops slope across 112/112 verified solves (720 B O(1) RAM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.3455,
+        0.5562
+      ],
+      "unit": "ratio",
+      "value": 0.4509
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1-4)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.34
+    }
+  ],
+  "problem": "ecdlp:prime-gauss-sieve-lsh-noncontraction-ec",
+  "raw": [
+    {
+      "bytes": 46211,
+      "path": "benchmarks/20261225-prime-gauss-sieve-lsh-noncontraction-ec/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/8b/8b5195fb7fdafb8d58cc210b2c55cb80ef53e8eec0a72d970b06aaf1a88e05e1",
+      "sha256": "8b5195fb7fdafb8d58cc210b2c55cb80ef53e8eec0a72d970b06aaf1a88e05e1",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_gauss_sieve_lsh_noncontraction_ec_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_gauss_sieve_lsh_noncontraction_ec_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-gauss-sieve-lsh-noncontraction-ec",
+  "status": "measured",
+  "summary": "Wave 105B GaussSieve & LSH triangle non-contraction wall: P1 24/24 Z^d exact lambda_1 SVP (4.73x LSH speedup, 24/24 pairwise Gauss-reduced); P2 24/24 F_p^+ K=16 bucket solves (100.0% contraction, OLS slope 0.1485, near-collision pos ctrl 37.5 sigma / 1.98 bits); P3A 28,000/28,000 E(F_p) chord-pole congruences (0/28 contract, mean_u=0.4975, Welch Z=-1.48, obs/exp=1.0245x, 0/28 cold EC sieve solves); P3B 0/28 leak (AUC=0.4951, MI_bc=0.00180 bits, max|Z|=2.17); P4 112/112 W=16 Pollard rho (slope 0.4509, 720 B RAM); P5 160 Core Lean 4 theorems (0 sorry, [propext, Quot.sound] only)",
+  "validation": null
+}

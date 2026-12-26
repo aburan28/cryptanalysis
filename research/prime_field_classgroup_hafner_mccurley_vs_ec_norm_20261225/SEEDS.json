@@ -1,0 +1,62 @@
+{
+  "study_id": "PRIME-CLASSGROUP-HAFNER-MCCURLEY-VS-EC-NORM-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T06:40:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612257701,
+  "streams": {
+    "panel1_disc_gen": 202612257711,
+    "panel1_group_law": 202612257712,
+    "panel1_smooth_census": 202612257713,
+    "panel1_dlp_targets": 202612257714,
+    "panel1_hm_walks": 202612257715,
+    "panel1_rho_walks": 202612257716,
+    "panel2_cm_curve_gen": 202612257721,
+    "panel2_cm_checks": 202612257722,
+    "panel3_curve_gen": 202612257731,
+    "panel3_smooth_audit": 202612257732,
+    "panel3_s3_enrichment": 202612257733,
+    "panel3_dlp_targets": 202612257734,
+    "panel3_rho_walks": 202612257735,
+    "panel3_s3_ic_walks": 202612257736
+  },
+  "panel1_disc_bits": [
+    16, 18, 20, 22, 24, 26, 28, 28,
+    30, 30, 32, 32, 34, 34, 36, 36
+  ],
+  "panel1_params": {
+    "group_law_triples_per_disc": 200,
+    "smooth_forms_per_disc": 3200,
+    "dlp_targets_per_disc": 4,
+    "rho_walk_width": 16,
+    "hm_fb_scale_c": 1.15,
+    "hm_fb_min_bound": 17,
+    "hm_extra_relations": 6
+  },
+  "panel2_cm_discriminants": [-3, -4, -11, -19],
+  "panel2_cm_bits": [14, 16, 18, 20],
+  "panel2_params": {
+    "targets_per_curve": 10,
+    "ideals_per_target": 8
+  },
+  "panel3_curve_bits": [
+    12, 12, 12, 12,
+    14, 14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16,
+    17, 17, 17, 17,
+    18, 18, 18, 18,
+    19, 19, 19, 19,
+    20, 20, 20, 20
+  ],
+  "panel3_params": {
+    "smooth_points_per_curve": 1600,
+    "dickman_uniform_samples_per_curve": 8000,
+    "s3_enrich_probes_per_group": 1600,
+    "s3_enrich_fb_sqrt_factor": 0.55,
+    "rho_targets_per_curve": 4,
+    "rho_walk_width": 16,
+    "s3_ic_targets_per_curve": 1,
+    "s3_ic_extra_relations": 4
+  }
+}

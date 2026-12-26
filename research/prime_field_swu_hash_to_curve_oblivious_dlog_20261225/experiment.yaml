@@ -1,0 +1,215 @@
+schema: crypto.experiment/v1
+id: EXP-PHRO-001
+version: 1
+title: RFC-9380 Simplified-SWU hash-to-curve oblivious sampling, algebraic inverse independence, Pedersen binding rigidity, and Core Lean 4 formalization
+status: draft
+owner: antigravity-wave99c
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - hash-to-curve
+  - simplified-swu
+  - rfc9380
+  - pedersen-commitment
+  - brier-coron
+  - lean4
+links:
+  protocol: research/prime_field_swu_hash_to_curve_oblivious_dlog_20261225/PROTOCOL.md
+  results: research/prime_field_swu_hash_to_curve_oblivious_dlog_20261225/REPORT.md
+question:
+  summary: >-
+    Test whether RFC-9380 Simplified-SWU hash-to-curve (an explicit O(log p)
+    algebraic map F_p -> E(F_p) with exact O(log p) inverse SWU^{-1} of fiber
+    cardinality <= 4) reveals any discrete-log relation dlog_G(SWU(u)), Pedersen
+    commitment opening shortcut, or sub-rho (< O(sqrt(N))) algorithm on cold
+    prime-order E(F_p) curves, alongside a >= 140-theorem zero-dep Core Lean 4
+    formalization [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does exact RFC-9380 Simplified-SWU and its O(log p) algebraic inverse
+        SWU^{-1} achieve 100.0% on-curve landing (24,000/24,000), 100.0%
+        forward-inverse round-trip soundness, and strict fiber cap <= 4 in
+        O(log p) ops (OLS << 0.50) across 24 prime-order curves (12..20b)
+        [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does a non-oblivious scalar-derived trapdoor map H_trap(u) = [c*u + d]G
+        collapse to 24/24 O(1) discrete-log recovery and 240/240 exact Pedersen
+        commitment equivocations on the same 24 curves [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 cold prime-order curves (12..18b, 28,000 cold targets Q=[k]G),
+        do any of 6 exact SWU^{-1} algebraic invariants leak k (AUC, MI_bc,
+        Pearson |r|, |Z|), or do algebraic SWU^{-1} probes break dlog_G(SWU(u))
+        or cold Pedersen binding [pcc:unverified]?
+    - id: Q4
+      text: >-
+        On 16 small prime-order curves (p in [151, 509]), does exhaustive SWU
+        enumeration confirm <= 4 fibers, ~3/8 image coverage, two-call
+        Brier-Coron uniformity, and ~1/N non-homomorphism, and does W=16
+        negation Pollard rho solve 112/112 cold SWU targets at O(sqrt(N))
+        (OLS ~ 0.50) while trapdoor and SWU^{-1} probes solve 0/28
+        [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can the Simplified-SWU polynomial identity g(x_2) = (Z*u^2)^3 * g(x_1),
+        <= 4-to-1 reciprocal-quadratic fiber bound, Pedersen binding <-> ECDLP
+        equivalence, non-homomorphism obstruction, and NIST P-256 / secp256k1
+        certifications be proved in pure Core Lean 4 v4.34.1 with >= 140
+        theorems, 0 sorry, and standard axioms [propext, Quot.sound] only
+        [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        24,000/24,000 SWU(u) outputs land on E(F_p), 24,000/24,000 round-trip
+        through SWU^{-1} with 0 fibers > 4, and both forward/inverse ops scale
+        as O(log p) (OLS < 0.20 << 0.50) [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        H_trap(u) = [c*u + d]G achieves 24/24 O(1) dlog recovery (OLS <= 0.05)
+        and 240/240 verified Pedersen equivocations and dlog extractions
+        [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        0/28 cold curves breach |Z| > 4.2 across all 6 SWU^{-1} invariants
+        (mean AUC in [0.49, 0.51], mean MI_bc <= 0.005 bits, max |Z| < 3.8),
+        and 0/28 cold curves yield a dlog_G(SWU(u)) or Pedersen opening break
+        [pcc:unverified].
+      confidence: 0.96
+    - id: P4
+      about: [Q4]
+      text: >-
+        16/16 small curves exhibit 0 fibers > 4, mean coverage in [0.34, 0.44],
+        100% two-call Brier-Coron coverage with chi^2/(N-1) in [0.80, 1.25];
+        W=16 negation Pollard rho solves 112/112 cold SWU targets with OLS in
+        [0.44, 0.56] while trapdoor and SWU^{-1} probes solve 0/28
+        [pcc:unverified].
+      confidence: 0.97
+    - id: P5
+      about: [Q5]
+      text: >-
+        lean/SwuHashToCurveObliviousDlogWall.lean compiles under v4.34.1 in
+        < 15 s with >= 140 public constructive theorems, 0 sorry, and standard
+        axioms [propext, Quot.sound] only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-swu-hash-to-curve-oblivious-dlog-20261225
+paths:
+  root: research/prime_field_swu_hash_to_curve_oblivious_dlog_20261225
+  out: research/prime_field_swu_hash_to_curve_oblivious_dlog_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_swu_hash_to_curve_oblivious_dlog_20261225/native/Cargo.toml
+    timeout_s: 30
+  - id: build-lean
+    title: Verify zero-dep Core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_swu_hash_to_curve_oblivious_dlog_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_swu_hash_to_curve_oblivious_dlog_20261225/native/target/release/prime_swu_oblivious_dlog
+      - --seeds
+      - research/prime_field_swu_hash_to_curve_oblivious_dlog_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-swu-hash-to-curve-oblivious-dlog/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-swu-hash-to-curve-oblivious-dlog/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        Panel 1 verifies 24,000/24,000 on-curve SWU and SWU^{-1} round-trips
+        with <= 4 fibers in O(log p), and Panel 2 verifies 24/24 O(1) trapdoor
+        dlog recovery and 240/240 Pedersen equivocations [pcc:unverified].
+      verdict: >-
+        Both positive controls pass: algebraic invertibility of SWU and
+        trapdoor Pedersen collapse are empirically calibrated [pcc:unverified].
+    - id: R2
+      about: [Q3, Q4]
+      when: >-
+        0/28 cold curves leak across all 6 SWU^{-1} invariants, 16/16 small
+        curves verify <= 4 fibers and Brier-Coron two-call uniformity, 0/28
+        cold relation/Pedersen probes succeed, and W=16 negation Pollard rho
+        solves 112/112 cold SWU targets at OLS ~ 0.50 [pcc:unverified].
+      verdict: >-
+        Negative oblivious-sampling attack result (dlog rigidity confirmed):
+        RFC-9380 Simplified-SWU algebraic invertibility confers zero discrete-log
+        or Pedersen-opening shortcut on cold prime-order E(F_p) [pcc:unverified].
+    - id: R3
+      about: [Q5]
+      when: >-
+        lean/SwuHashToCurveObliviousDlogWall.lean builds cleanly under v4.34.1
+        with >= 140 public constructive theorems, 0 sorry, and [propext,
+        Quot.sound] only [pcc:unverified].
+      verdict: >-
+        Formal Simplified-SWU polynomial identity, <= 4 fiber bound, Pedersen
+        binding <-> ECDLP equivalence, non-homomorphism obstruction, and NIST
+        P-256 / secp256k1 security wall certified [pcc:unverified].
+  invalidation:
+    - Any SWU(u) output not satisfying y^2 == x^3 + a*x + b mod p.
+    - Any SWU^{-1}(SWU(u)) round-trip failure or fiber cardinality > 4.
+    - Trapdoor control < 24/24 or Pedersen control < 240/240.
+    - Any reported Pollard-rho recovery failing [k_rec]G == Q verification.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not dropped.
+reporting:
+  results_file: research/prime_field_swu_hash_to_curve_oblivious_dlog_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_swu_hash_to_curve_oblivious_dlog_20261225/REPORT.md
+    - research/prime_field_swu_hash_to_curve_oblivious_dlog_20261225/REPORT.svg
+    - research/prime_field_swu_hash_to_curve_oblivious_dlog_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-swu-hash-to-curve-oblivious-dlog
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

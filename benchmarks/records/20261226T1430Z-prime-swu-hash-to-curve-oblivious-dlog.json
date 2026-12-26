@@ -1,0 +1,180 @@
+{
+  "branch": "research/prime-swu-hash-to-curve-oblivious-dlog-20261225",
+  "closed_utc": "2026-12-26T14:33:09+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/tmp/wave99c_target/release/prime_swu_oblivious_dlog",
+        "--seeds",
+        "research/prime_field_swu_hash_to_curve_oblivious_dlog_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-swu-hash-to-curve-oblivious-dlog/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T14:30:25+00:00",
+      "wall_s": 0.34
+    }
+  ],
+  "commit": "09135f4f2b6243881c951b0d143698e87f3c291b",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T14:30:25+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-swu-hash-to-curve-oblivious-dlog"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1430Z-prime-swu-hash-to-curve-oblivious-dlog",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "p1_swu_roundtrip_ok",
+      "note": "Panel 1 exact RFC-9380 SWU & SWU^-1 round-trips out of 24,000 across 24 curves (12..20b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 24000.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p1_inv_ops_ols",
+      "note": "Panel 1 exact SWU^-1 O(log p) field-op OLS scaling slope",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.047294
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "p2_pedersen_equiv_ok",
+      "note": "Panel 2 trapdoor H_trap Pedersen equivocations & reverse dlog extractions out of 240",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 240.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p3a_cold_curves_leaked",
+      "note": "Panel 3A cold E(F_p) curves breaching |Z|>4.2 across 28,000 targets & 6 SWU^-1 invariants",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p3a_pooled_mean_auc",
+      "note": "Panel 3A pooled mean AUC across 6 SWU^-1 invariants (null 0.500)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.500536
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "p3b_mean_image_coverage",
+      "note": "Panel 3B exhaustive 16-curve SWU image coverage (theory 3/8=0.375, 0 fibers > 4)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.374867
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p3b_cold_dlog_breaks",
+      "note": "Panel 3B cold SWU dlog_G(H) and Pedersen opening breaks out of 28 curves",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "p4_rho_verified_solves",
+      "note": "Panel 4 W=16 negation Pollard rho verified cold SWU solves out of 112 (O(1) RAM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 112.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p4_rho_ops_ols",
+      "note": "Panel 4 W=16 negation Pollard rho EC-op OLS slope (theory 0.50)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.519432
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "p5_lean_theorems",
+      "note": "Panel 5 zero-dep Core Lean 4 v4.34.1 constructive theorems (0 sorry, [propext, Quot.sound] only)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 256.0
+    }
+  ],
+  "problem": "prime_field_ecdlp",
+  "raw": [
+    {
+      "bytes": 59655,
+      "path": "benchmarks/20261225-prime-swu-hash-to-curve-oblivious-dlog/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e5/e52e8433dea56daa6bf50230f674232af7f00f865f339825a770f1e3f3a0c6e3",
+      "sha256": "e52e8433dea56daa6bf50230f674232af7f00f865f339825a770f1e3f3a0c6e3",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_swu_hash_to_curve_oblivious_dlog_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_swu_hash_to_curve_oblivious_dlog_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-swu-hash-to-curve-oblivious-dlog",
+  "status": "measured",
+  "summary": "Wave 99C (EXP-PHRO-001): P1 24k/24k SWU & SWU^-1 (max fiber 4, inv OLS=0.0473), P2 24/24 trapdoor O(1) & 240/240 Pedersen, P3A 0/28 cold leaks (max|Z|=3.869, AUC=0.5005), P3B 16/16 cov=0.3749 & 0/28 cold breaks, P4 112/112 W=16 rho (OLS=0.5194), P5 256 Lean 4 theorems (0 sorry) [pcc:unverified]",
+  "validation": null
+}

@@ -1,0 +1,25 @@
+{
+  "target_id": "blind-0",
+  "panel_sha256": "1b3fa05ba1d71702c1ff939efa11a84fdb708f3a9125002cc585db63a21cd27a",
+  "binary_sha256": "a8a64a389b4e449e75ef1ec60b45f53ad6342a5da2497b453cb9c035a577e8f0",
+  "command": [
+    "timeout",
+    "35s",
+    "/workspace/scratch/cryptanalysis/.resume/xor-batch32-cold-target/release/examples/ecc2k130_two_arm_ordinary",
+    "query-three-leaf-batch32",
+    "/workspace/scratch/cryptanalysis/suite/docs/ic/runs/ecc2k130-two-arm-ordinary-20261225/panel.json",
+    "blind-0",
+    "/workspace/scratch/cryptanalysis/.resume/xor-batch32-ordinary/blind-0.result.json"
+  ],
+  "status": "unknown_or_rejected",
+  "returncode": 0,
+  "wall_s": 18.659384433995,
+  "child_user_s": 15.532444,
+  "child_sys_s": 3.087587,
+  "peak_child_rss_kb": 918268,
+  "address_space_cap_bytes": 4294967296,
+  "wall_cap_s": 35,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "b6f5f2e984da2fa7dc4aa08f640eab62580405eef7171f1c704a3198896014c1",
+  "result_sha256": "1ace3ee552907f7b6d6217739bfc2800c44197de8523bec246f76cf40f717a2e"
+}

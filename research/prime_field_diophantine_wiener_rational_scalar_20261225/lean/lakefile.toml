@@ -1,0 +1,6 @@
+name = "diophantineWienerRationalScalar"
+version = "0.1.0"
+defaultTargets = ["DiophantineWienerRationalScalar"]
+
+[[lean_lib]]
+name = "DiophantineWienerRationalScalar"

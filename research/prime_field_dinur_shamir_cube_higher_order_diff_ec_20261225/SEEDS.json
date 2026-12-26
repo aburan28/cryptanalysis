@@ -1,0 +1,67 @@
+{
+  "study_id": "PRIME-DINUR-SHAMIR-CUBE-HIGHER-ORDER-DIFF-EC-WALL-20261225",
+  "experiment_id": "EXP-PCUB-001",
+  "wave": "104C",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T16:05:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612251043,
+  "streams": {
+    "panel1_fp_polys": 2026122510431,
+    "panel1_f2_cubes": 2026122510432,
+    "panel2_quad_cubic": 2026122510433,
+    "panel2_birthday_walk": 2026122510434,
+    "panel3a_small_curves": 2026122510435,
+    "panel3a_rand_perms": 2026122510436,
+    "panel3b_cold_curves": 2026122510437,
+    "panel3b_cold_targets": 2026122510438,
+    "panel4_pollard_rho": 2026122510439
+  },
+  "panel1_params": {
+    "fp_prime_bits": [12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 19, 20],
+    "fp_degrees": [2, 3, 4, 5],
+    "fp_polys_per_prime": 3,
+    "fp_zero_sum_checks_per_poly": 4,
+    "f2_key_bits": 16,
+    "f2_degrees": [3, 4],
+    "f2_instances_per_degree": 12
+  },
+  "panel2_params": {
+    "prime_bits": [
+      12, 12, 12,
+      13, 13, 13,
+      14, 14, 14,
+      15, 15, 15,
+      16, 16, 16,
+      17, 17, 17,
+      18, 18,
+      19, 19,
+      20, 20
+    ],
+    "birthday_replicates_per_prime": 4
+  },
+  "panel3a_params": {
+    "small_p_min": 101,
+    "small_p_max": 509,
+    "small_curve_count": 16,
+    "max_zero_check_order": 16,
+    "require_n_lt_p": true
+  },
+  "panel3b_params": {
+    "cold_bits_schedule": [
+      12, 12, 12, 12,
+      13, 13, 13, 13,
+      14, 14, 14, 14,
+      15, 15, 15, 15,
+      16, 16, 16, 16,
+      17, 17, 17, 17,
+      18, 18, 18, 18
+    ],
+    "targets_per_curve": 1000,
+    "cube_dims": [1, 2, 3, 4, 5]
+  },
+  "panel4_params": {
+    "rho_targets_per_curve": 4,
+    "rho_walk_branches": 16
+  }
+}

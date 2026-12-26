@@ -1,0 +1,19 @@
+# Frozen affine-substitution microbenchmark
+
+## Mechanism and scope
+
+Test whether invertible affine hash coordinates can make the prime-field three-pair Semaev core of a six-summand decomposition cheaper. In the paired representation, three disjoint pairs of base points have abscissae `x1,x2,x3`; the original core is `S3(x1,x2,x3)=0`. The candidate replaces these by `u_i=alpha_i*x_i+beta_i mod p` and explicitly expands `S3((u_i-beta_i)/alpha_i)` as a sparse polynomial. The control evaluates the published direct `S3` formula on the same three x values. Both arms use the exact same base, query and ordered grid triples. This is a coordinate reparameterization screen, not a claim that affine hashing alone yields a factor-base oracle. [pcc:unverified]
+
+For the full six-summand equation `S7(x_1,...,x_6,x_Q)`, each base variable has degree `2^5=32`. A separate algebraic argument will check that nonzero affine slopes preserve that degree in each variable. The microbenchmark only evaluates the `S3` core. It cannot rule out a different structured `S7` solver or a tensor contraction breakthrough. [pcc:unverified]
+
+## Frozen inputs and output
+
+Use `INPUTS.json` exactly. These four public toy curves and the base/query law were used in prior component screens; this is an explicitly exploratory reused panel, not a family-disjoint holdout. FactorDB must confirm p and r before the run and again before reporting. Check subgroup order and ordinary status independently where feasible. Audit six-distinct-index full-point sums on every rung; `p_rel` is exact support divided by `r-1-N`, with duplicate sums deduplicated. Toy scalar enumeration is not fed to the evaluator. The fixed Q arrives by coordinates only; record whether it has a six-subset witness. Count identity, repeated-x, signed and coincident branches separately where encountered. No planted witness is a performance sample. [pcc:unverified]
+
+Build distinct full two-label pair sums, deduplicate nonidentity pair x values (`m`), then compute distinct finite x roots of `Q-S` (`t`). The candidate and control evaluate the same lexicographically first 128 triples of the `m*m*t` grid. Verify all sampled values agree, count all coefficient construction, inverse affine slopes, mapping and sparse-evaluation `F_p` M/S/A/I, plus common base scanning, Legendre/square-root exponentiation, pair construction and target translations. A full-grid cost projection is exact for the input-independent arithmetic circuits; verify on at least one entire smallest-rung grid and retain raw counts. Report peak resident words. The grid test is a **feasibility microbenchmark**, not a full solver or a cold ECDLP speed claim. Root/sign/mask recovery, sparse LA, descent and verification are granted free in the optimistic gate; a failing gate is decisive only for this explicit grid architecture. [pcc:unverified]
+
+The primary stop gate is `N * min(control_full_grid_fp, candidate_full_grid_fp) / p_rel < sqrt(r)` on every rung, even before the omitted costs. Report direct quotient-Horner / best IC and same-target automorphism-aware rho as required future controls for any positive end-to-end claim. If the gate fails, do not write solver plumbing. Record the exact representation-specific asymptotic term and negative result in `NEGATIVE_RESULTS.md`. No exponent is fitted from these toys. [pcc:unverified]
+
+## Reproducibility
+
+The script and inputs are committed and checkpointed before execution. There is no PRNG and no adaptive seed search. `results.jsonl` contains every rung, including failures; source and raw hashes, exact command, host, tool versions, and replay appear in the run receipt. An independent Sage check on the first two rungs expands the transformed polynomial directly and compares exact support and sampled evaluations. Check the repository benchmark record and progress report. [pcc:unverified]

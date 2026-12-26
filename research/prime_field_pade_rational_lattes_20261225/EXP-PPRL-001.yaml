@@ -1,0 +1,198 @@
+schema: crypto.experiment/v1
+id: EXP-PPRL-001
+version: 1
+title: Pade/Cauchy rational-function reconstruction of secret Lattes maps and rational-degree floor on prime-order E(F_p)
+status: draft
+owner: antigravity-wave56b
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - pade-interpolation
+  - cauchy-rational-reconstruction
+  - lattes-maps
+  - cm-endomorphisms
+  - lean4
+links:
+  protocol: research/prime_field_pade_rational_lattes_20261225/PROTOCOL.md
+  results: research/prime_field_pade_rational_lattes_20261225/REPORT.md
+question:
+  summary: >-
+    Test whether Cauchy/Pade rational-function reconstruction from unlimited free
+    (x([i]P), x([i]Q)) pairs can recover k or predict held-out pairs faster than
+    Pollard rho on prime-order E(F_p), measure the exact minimal rational-degree
+    floor D_min(k) on generic and j=0 curves, and certify uniqueness, degree-threshold,
+    and counting bounds in zero-dep Lean 4 v4.34.1 [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does exact Cauchy/Pade reconstruction over F_p achieve 100% recovery and
+        held-out prediction on small-k Lattes maps (k in {2..6}, D=k^2) and small-norm
+        j=0 CM endomorphisms (N(alpha) in {3,4,7,9,13}, full-size k) across 16..24b [pcc:unverified]?
+    - id: Q2
+      text: >-
+        What is the exact minimal rational-function degree D_min(k) interpolating L_k
+        across all (N-1)/2 abscissas on 10..12b generic and j=0 prime-order E(F_p)
+        curves compared to random_involution_function_null [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Do bounded-degree Pade approximants (D in {4,8,16,32,64}) exceed uniform
+        1/p chance on 480,000 held-out evaluations across 14..18b curves, and how
+        does Pade recovery cost compare to matched W=16 Pollard rho [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can rational-function uniqueness, the M >= 2D+1 Pade sample-count bound,
+        L_k negation symmetry, the k^4 > N => k^2 > sqrt(N) threshold, Eisenstein
+        norm laws, and the exact p^(2D+1) counting bound be certified in zero-dep
+        Lean 4 v4.34.1 with >= 35 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        PC1 achieves 80/80 exact rational recovery (deg u = k^2, deg v = k^2 - 1,
+        exact k = sqrt(deg u)) and 8,000/8,000 held-out predictions at D = k^2,
+        with 0/80 solutions at under-degree D = k^2 - 1 [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: >-
+        PC2 achieves 80/80 exact rational recovery (deg u = N(alpha), deg v = N(alpha)-1)
+        and 8,000/8,000 held-out predictions at D = N(alpha) in {3,4,7,9,13} on j=0
+        curves despite full-size scalar k = a + b*lambda mod N [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q2]
+      text: >-
+        Generic 10..12b curves (12 curves, 768 targets) saturate D_min(k)/((N-1)/4)
+        in [0.98, 1.02], match random_involution_function_null (|Z| < 3.0), and
+        scale as Theta(N) with 0/768 targets below sqrt(N) [pcc:unverified].
+      confidence: 0.97
+    - id: P4
+      about: [Q2]
+      text: >-
+        j=0 10..12b curves (6 curves, 384 targets) satisfy D_min(k) == N_min(alpha_k)
+        on 100% of incircle targets with mean D_min/((N-1)/4) near the Eisenstein
+        Voronoi constant 1 - pi*sqrt(3)/12 = 0.5465, while still scaling as Theta(N) [pcc:unverified].
+      confidence: 0.95
+    - id: P5
+      about: [Q3]
+      text: >-
+        Bounded-degree Pade fits (D in {4,8,16,32,64}) on 24 14..18b curves (480,000
+        held-out evaluations) match exact 1/p chance (|Z| < 3.0) with 0/480 recoveries [pcc:unverified].
+      confidence: 0.98
+    - id: P6
+      about: [Q3, Q4]
+      text: >-
+        Matched W=16 Pollard rho verifies 96/96 solves across 14..18b with S_rho
+        in [1.0, 2.0], dominating generic Pade O(N^3) by >= O(N^(5/2)); Lean 4
+        compiles in < 5 s with >= 35 theorems and 0 sorry [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-pade-rational-lattes-20261225
+paths:
+  root: research/prime_field_pade_rational_lattes_20261225
+  out: research/prime_field_pade_rational_lattes_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_pade_rational_lattes_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_pade_rational_lattes_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1 and 2 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_pade_rational_lattes_20261225/native/target/release/prime_pade_lattes
+      - --seeds
+      - research/prime_field_pade_rational_lattes_20261225/SEEDS.json
+      - --out
+      - research/prime_field_pade_rational_lattes_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_pade_rational_lattes_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        PC1 recovers 80/80 small-k Lattes maps (8,000/8,000 held-out, 0/80 at D=k^2-1)
+        and PC2 recovers 80/80 j=0 CM maps (8,000/8,000 held-out) [pcc:unverified].
+      verdict: >-
+        Instrument validated: exact Cauchy/Pade solver detects both small-k Lattes
+        maps and hidden low-degree CM endomorphisms with 100% accuracy [pcc:unverified].
+    - id: R2
+      about: [Q2, Q3]
+      when: >-
+        Generic D_min(k)/((N-1)/4) matches random_involution_function_null in
+        [0.98, 1.02], j=0 D_min(k) remains Theta(N), Panel 2B held-out hits match
+        1/p chance (|Z| < 3.0), and W=16 Pollard rho verifies 96/96 solves [pcc:unverified].
+      verdict: >-
+        Negative rational-reconstruction result: secret Lattes maps L_k on generic
+        and j=0 prime-order E(F_p) saturate linear Theta(N) rational degree with
+        zero bounded-degree held-out prediction advantage over chance [pcc:unverified].
+    - id: R3
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly with >= 35 theorems, 0 sorry, standard axioms only [pcc:unverified].
+      verdict: >-
+        Formal uniqueness, degree-threshold, and counting lower bounds certified
+        in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any PC1 or PC2 positive control fails exact degree recovery or 100% held-out accuracy.
+    - Any PC1 under-degree control (D = k^2 - 1) yields a nontrivial kernel vector.
+    - Any Panel 2A D_min(k) witness fails exact interpolation on any of the (N-1)/2 abscissas.
+    - Any Panel 2B Pollard rho solve fails [k_rec]P == Q verification.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_pade_rational_lattes_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_pade_rational_lattes_20261225/REPORT.md
+    - research/prime_field_pade_rational_lattes_20261225/REPORT.svg
+    - research/prime_field_pade_rational_lattes_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-pade-rational-lattes
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

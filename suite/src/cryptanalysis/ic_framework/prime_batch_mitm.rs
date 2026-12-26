@@ -35,7 +35,7 @@ use crate::cryptanalysis::ic_boundary::prime_batch::{
     prime_probe_candidates, MontBase, PrimeBatchScratch,
 };
 use crate::cryptanalysis::ic_boundary::{
-    FactorBase, GroupOps, OracleCounters, PairTable, PrimeCurve, PrimePoint,
+    FactorBase, GroupOps, OracleCounters, PairTable, PrimeCurve, PrimePoint, XRun,
 };
 
 pub struct PrimeBatchMitmOracle {
@@ -174,7 +174,7 @@ impl DecompositionOracle<PrimeCurve> for PrimeBatchMitmOracle {
         self.groups = fb
             .abscissa_list
             .iter()
-            .map(|x| fb.x_index.get(x).cloned().unwrap_or_default())
+            .map(|x| fb.x_index.get(*x).map(|r| r.to_vec()).unwrap_or_default())
             .collect();
         self.setup_ns = started.elapsed().as_nanos() as u64;
         if !self.native_setup {
@@ -238,7 +238,7 @@ impl DecompositionOracle<PrimeCurve> for PrimeBatchMitmOracle {
                 .map(|(i, j)| vec![i, j]);
         }
         let base = self.base.as_ref()?;
-        let groups: Vec<&Vec<usize>> = self.groups.iter().collect();
+        let groups: Vec<XRun<'_>> = self.groups.iter().map(|v| XRun::List(v)).collect();
         for chunk in groups.chunks(self.probe_chunk) {
             let started = Instant::now();
             self.candidates.clear();

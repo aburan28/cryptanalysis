@@ -1,0 +1,6 @@
+name = "serreOpenImageGl2ModEllGaloisEcWall"
+version = "0.1.0"
+defaultTargets = ["SerreOpenImageGl2ModEllGaloisEcWall"]
+
+[[lean_lib]]
+name = "SerreOpenImageGl2ModEllGaloisEcWall"

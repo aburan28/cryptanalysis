@@ -1,0 +1,22 @@
+# Pre-Registered Predictions (`PRIME-PAIRING-DISTORTION-VERHEUL-BK-20261225`)
+
+All thresholds and expected ranges below are frozen before implementation and measurement (`[pcc:unverified]`).
+
+- **P1 (Panel 1A — Supersingular `k = 2` Distortion-Map Positive Control):** Across all `16` supersingular curves $E: y^2 = x^3 + x$ (`14..22b`, $p = 4r - 1 \equiv 3 \pmod 4$) and `64` scalar-blind targets, the live Miller-loop reduced Tate pairing $\hat{e}(P, Q) = f_{r, P}(\phi(Q))^{(p^2-1)/r}$ achieves `100.0%` (`16/16`) non-degeneracy (exact order $r$), `100.0%` (`64/64`) bilinearity, and **`100.0%` (`64/64`)** verified end-to-end MOV recovery `[k_rec]P == Q` inside $\mu_r(\mathbb{F}_{p^2}^*)$ (`[pcc:unverified]`).
+  - *Instrument failure threshold:* Any failed non-degeneracy, bilinearity, or MOV recovery (`< 64/64`) `[pcc:unverified]`.
+
+- **P2 (Panel 1B — Ordinary Small-`k` Positive Control vs Rational Endomorphism Annihilation):** Across all `16` ordinary pairing-friendly curves ($k \in \{2, 3, 4, 6\}$, `14..20b`), with $R \in E(\mathbb{F}_{p^k})[r] \setminus E(\mathbb{F}_p)[r]$, the live reduced Tate pairing $e_r(P, R)$ achieves `100.0%` (`16/16`) non-degeneracy, `100.0%` (`64/64`) bilinearity, and **`100.0%` (`64/64`)** verified MOV solves, whereas for EVERY $\mathbb{F}_p$-rational endomorphism $\psi \in \{\mathrm{id}, -1, \omega, \omega^2, i, -i\}$, the self-pairing satisfies $e_r(P, \psi(P)) = 1$ identically (`100.0%` degeneracy, `0` exceptions) (`[pcc:unverified]`).
+  - *Instrument failure threshold:* Any non-degenerate self-pairing $e_r(P, \psi(P)) \ne 1$ or any failed MOV solve with $R \in \mathbb{G}_2$ `[pcc:unverified]`.
+
+- **P3 (Panel 2A — Verheul Commutative-`End(E)` Impossibility):** Across all `32` ordinary curves (`8` $j=0$, `8` $j=1728$, `8` explicit degree-2 Vélu $D = -8$ CM $\sqrt{-2}$, `8` generic), `100.0%` of tested endomorphisms $\psi \in \operatorname{End}(E)$ satisfy exact Frobenius commutativity $\psi \circ \operatorname{Frob}_p = \operatorname{Frob}_p \circ \psi$, map $P$ to $[\lambda_\psi]P \in E(\mathbb{F}_p)[r]$, and yield `100.0%` trivial live Tate and Weil self-pairings ($e_r(P, \psi(P)) = 1$, $w_r(P, \psi(P)) = 1$) while matched $\mathbb{G}_2$ controls are `100.0%` non-degenerate (`[pcc:unverified]`).
+
+- **P4 (Panel 2B — Balasubramanian–Koblitz `k = ord_N(p)` Linear Explosion):** Across `2,048` random prime-order $E(\mathbb{F}_p)$ curves (`12..24b`), exact $k = \operatorname{ord}_N(p)$ exhibits OLS slope of $\log_2 k$ vs $\log_2 N$ in `[0.95, 1.05]` ($k = \Theta(N)$), primitive-root fraction $\Pr[k = N - 1]$ within `0.04` of Artin's constant `0.3739558`, median $k / (N - 1) \ge 0.25$, fraction with $k \le \log_2^2 N$ below `0.02` (`0` at `20..24b`), and super-exponentially diverging $\log_2 L_{p^k}(1/3)$ and $\log_2(p^k)$ relative to $\frac{1}{2} \log_2 N$ Pollard $\rho$ (`[pcc:unverified]`).
+  - *Falsification of BK barrier:* If OLS slope of $\log_2 k$ vs $\log_2 N$ fell below `0.85` or `> 5%` of `20..24b` random prime-order curves had $k \le \log_2^2 N$ `[pcc:unverified]`.
+
+- **P5 (Panel 3 — Truncated / Unexponentiated `F_p`-Only Miller Function Null):** Across `32` prime-order curves (`12..20b`, `32,768` points, `6` loop lengths $m \in \{3, 5, 7, 16, 32, |t-1|\}$):
+  1. Raw $\mathbb{F}_p$-only Miller bilinearity mismatch rate exceeds `99.9%` (matching $1 - 1/p$ vs `0.0%` in Controls 1A/1B).
+  2. Pooled correlation, mutual information, and Walsh bias against $k \bmod N$ show `max |Z| < 2.0` vs the `200`-permutation null.
+  3. Miller-smooth factor base $B_{\text{mil}} = \{Q : f_{m,P}(Q) < p/8\}$ yields zero $m = 2$ relation-rate boost vs matched random factor base (`|Z| < 2.0`), and `64/64` verified `miller_fb_ic` solves are strictly more expensive in `ops30` than `64/64` verified $W = 16$ Pollard $\rho$ solves (`[pcc:unverified]`).
+  - *Falsification / positive lead:* If pooled `|Z| >= 3.5` on any leakage metric, or $B_{\text{mil}}$ relation rate exceeded $B_{\text{rand}}$ with `Z >= 3.0`, or `miller_fb_ic` beat $W = 16$ Pollard $\rho$ in `ops30` `[pcc:unverified]`.
+
+- **P6 (Panel 4 — Zero-Dependency Core Lean 4 Formalization):** `lean/PrimePairingDistortionVerheulBk.lean` compiles cleanly under `leanprover/lean4:v4.34.1` in `< 15 s` with `>= 55` constructive proved theorems, `0 sorry`, and standard axioms only, certifying alternating-bilinear self-pairing degeneracy, Verheul's distortion-map impossibility, MOV reduction soundness, and BK extension-field representation lower bounds (`[pcc:unverified]`).

@@ -1,0 +1,13 @@
+{
+  "schema": "ecc2k130.correlated_build/v1",
+  "cold_test_build_s": 651,
+  "cached_census_example_build_s": 407,
+  "cached_query_example_build_s": 3.64,
+  "target_dir_bytes": 489165515,
+  "control_binary_sha256": "7fc886fb04f0d74900a74199ae15a18abf4ea73f3e2276ce9e9fd4a265c45f09",
+  "census_binary_sha256": "8938ba94c6d7c0b776864184b8e33c936c2bbc67629ad64b5a99de446ad14f6e",
+  "query_binary_sha256": "315881ebf76c15d3a65c320ff040c0e2d70328b0fbf70439f23f07ebee0418bb",
+  "query_total_wall_s": 140.51054558299802,
+  "query_total_user_s": 131.102889,
+  "query_total_system_s": 9.152973
+}

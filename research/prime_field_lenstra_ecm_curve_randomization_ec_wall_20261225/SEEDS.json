@@ -1,0 +1,58 @@
+{
+  "study_id": "PRIME-LENSTRA-ECM-CURVE-RANDOMIZATION-ZERO-DIVISOR-EC-WALL-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T15:40:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 2026122510401,
+  "streams": {
+    "panel1_semiprime_gen": 2026122510411,
+    "panel1_ecm_curves": 2026122510412,
+    "panel2_prime_gen": 2026122510421,
+    "panel2_smooth_resample": 2026122510422,
+    "panel2_ph_targets": 2026122510423,
+    "panel3_cold_curves": 2026122510431,
+    "panel3_cold_targets": 2026122510432,
+    "panel3_smooth_neighbors": 2026122510433,
+    "panel4_rho_targets": 2026122510441,
+    "panel4_rho_walks": 2026122510442
+  },
+  "panel1_semiprime_bits": [
+    28, 28, 30, 30, 32, 32, 34, 34, 36, 36, 38, 38,
+    40, 40, 42, 42, 44, 44, 46, 46, 47, 47, 48, 48
+  ],
+  "panel1_params": {
+    "min_p_ratio_sqrt_m": 0.75,
+    "max_p_ratio_sqrt_m": 0.96,
+    "ecm_repeats_per_semiprime": 3,
+    "max_curves_per_semiprime": 4096,
+    "stage2_d": 30
+  },
+  "panel2_prime_bits": [
+    12, 12, 13, 13, 14, 14, 14, 15, 15, 15, 16, 16,
+    16, 17, 17, 17, 18, 18, 18, 19, 19, 19, 20, 20
+  ],
+  "panel2_params": {
+    "smooth_bound_b": 29,
+    "max_resample_trials": 10000
+  },
+  "panel3_curve_bits": [
+    12, 12, 12, 12,
+    13, 13, 13, 13,
+    14, 14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16,
+    17, 17, 17, 17,
+    18, 18, 18, 18
+  ],
+  "panel3_params": {
+    "targets_per_curve": 1000,
+    "smooth_neighbor_bound_b": 29,
+    "stage1_bounds_b": [11, 19, 31],
+    "mi_bins": 8
+  },
+  "panel4_params": {
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4,
+    "rho_use_negation_map": true
+  }
+}
