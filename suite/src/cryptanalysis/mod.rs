@@ -367,6 +367,13 @@ pub mod semaev_higher;
 pub mod semaev_leading_form;
 pub mod semaev_sat;
 pub mod sha1_differential;
+pub mod sha256_birthday;
+pub mod sha256_trail_cnf;
+pub mod sha256_milp;
+pub mod sha256_msgmod;
+pub mod sha256_witness;
+#[cfg(feature = "cadical-progsat")]
+pub mod sha256_progsat;
 pub mod shor;
 pub mod signal_ratchet;
 pub mod signature_corpus;

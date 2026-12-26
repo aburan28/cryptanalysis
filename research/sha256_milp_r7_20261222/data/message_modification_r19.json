@@ -1,0 +1,94 @@
+{
+  "title": "R=19 message modification and carry analysis",
+  "date": "2026-12-23",
+  "status": "[pcc:unverified]",
+  "steps": 19,
+
+  "linearized_trail_analysis": {
+    "description": "XOR-linearized trail search over all single-bit and two-word message differences",
+    "best_single_bit": {
+      "word": 15, "bit": 0,
+      "collision_hw_linear": 60,
+      "note": "Steps 15-18 active bits: 1,10,20,28"
+    },
+    "milp_pattern_comparison": {
+      "W7_W12": {"collision_hw_linear": 118, "note": "MILP-optimal at word level, WORSE at bit level"},
+      "W15_bit0": {"collision_hw_linear": 60, "note": "Best single-bit"},
+      "W14_W15": {"collision_hw_linear": 83, "note": "Best 2-word pair"}
+    },
+    "sigma1_kernel": "empty (sigma1 invertible over GF(2)^32)",
+    "implication": "Every nonzero DW[15] creates nonzero DW[17] = sigma1(DW[15])"
+  },
+
+  "carry_controlled_search": {
+    "method": "Force bit b of (S15+W[15]) to 0, preventing carry at step 15",
+    "results": [
+      {"delta_bit": 0, "best_dist": 50, "trials": 2000000, "carry_rate": "100%"},
+      {"delta_bit": 1, "best_dist": 45, "trials": 2000000, "carry_rate": "100%"},
+      {"delta_bit": 5, "best_dist": 47, "trials": 2000000, "carry_rate": "100%"},
+      {"delta_bit": 7, "best_dist": 50, "trials": 2000000, "carry_rate": "100%"},
+      {"delta_bit": 15, "best_dist": 50, "trials": 2000000, "carry_rate": "100%"},
+      {"delta_bit": 31, "best_dist": 46, "trials": 2000000, "carry_rate": "100%"}
+    ],
+    "phase2_controlled": {
+      "delta_bit": 0, "best_dist": 46, "trials": "50M", "time_s": 5.76,
+      "note": "Marginal improvement over uncontrolled (48 vs 46)"
+    }
+  },
+
+  "greedy_modification": {
+    "method": "Single-bit greedy flipping of W[0]-W[14] with DW[15]=2",
+    "greedy_1pass_1000starts": {"best_dist": 49, "time_s": 0.1},
+    "multipass_greedy": {"best_dist": 49, "note": "No improvement (stuck at local min)"},
+    "simulated_annealing_120s": {
+      "best_dist": 43,
+      "iterations": 482000000,
+      "note": "Best overall result for single-word difference",
+      "best_message_m1": "e5fd0b2b 640788f4 213c1615 24e307f9 3b3e2f74 f1987a34 3cd74f51 65558e98 eca8d6bf b67543ee 93683169 4bd55f21 681e5703 ed30324f 7b0a8b01 b905e7ff"
+    },
+    "bit_scan_200starts": {
+      "best_bits": [1, 8],
+      "best_dist": 48,
+      "all_bits_range": "48-56"
+    }
+  },
+
+  "expansion_cancellation": {
+    "method": "Set DW[0]=sigma0(sigma1(delta)), DW[1]=sigma1(delta), DW[15]=delta to XOR-cancel expansion diffs",
+    "theory": "XOR-linear: DW[16]=0, DW[17]=0, DW[18]=0",
+    "reality": {
+      "DW16_actual_hw": "4-9 (carry effects destroy cancellation)",
+      "DW17_actual_hw": "0-5 (partial cancellation)",
+      "DW18_actual_hw": "7-14 (cascade from non-cancelled terms)"
+    },
+    "results": [
+      {"delta_bit": 0, "best_dist_5M_random": 86, "best_dist_SA_90s": 78},
+      {"delta_bit": 1, "best_dist_5M_random": 87, "best_dist_SA_90s": 82}
+    ],
+    "conclusion": "Triple cancellation is strictly WORSE than single-word DW[15]. Modular addition carries destroy XOR-linear cancellation."
+  },
+
+  "sfs_result": {
+    "solver": "CaDiCaL 1.9.5",
+    "status": "TIMEOUT",
+    "timeout_s": 1800,
+    "vars": 36933,
+    "seed": 42,
+    "note": "R=19 SFS (chosen IV, all words free) also intractable for SAT"
+  },
+
+  "conclusions": {
+    "best_near_collision_distance": 43,
+    "distance_to_collision": 43,
+    "bottleneck": "Expansion steps 16-18: carry chains in modular additions create ~40-50 uncontrollable bit conditions",
+    "key_findings": [
+      "W[15] is optimal at bit level (collision_hw=60 linear, 43 SA) despite MILP suggesting W[7]+W[12]",
+      "Carry control at step 15 alone saves only 2-3 bits (48→45)",
+      "sigma1 is invertible: every nonzero DW[15] creates nonzero DW[17]",
+      "Expansion cancellation fails: modular addition carries destroy XOR-linear prediction",
+      "R=19 SFS also intractable for SAT (1800s timeout)"
+    ],
+    "estimated_collision_complexity": "2^{30-40} with carry-chain MILP + full message modification",
+    "path_forward": "Carry-chain MILP model for trail search, then constructive message modification with neutral-bit tunnels"
+  }
+}
