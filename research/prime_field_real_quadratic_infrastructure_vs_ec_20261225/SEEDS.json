@@ -1,0 +1,58 @@
+{
+  "study_id": "PRIME-REAL-QUADRATIC-INFRASTRUCTURE-PELL-VS-EC-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T10:00:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612258503,
+  "streams": {
+    "panel1_disc_gen": 202612258511,
+    "panel1_pair_gen": 202612258512,
+    "panel2_disc_gen": 202612258521,
+    "panel2_target_gen": 202612258522,
+    "panel2_ic_walk": 202612258523,
+    "panel3_curve_gen": 202612258531,
+    "panel3_metric_samples": 202612258532,
+    "panel4_ec_targets": 202612258541,
+    "panel4_rho_walks": 202612258542,
+    "panel4_smooth_ic_probe": 202612258543
+  },
+  "panel1_disc_bits": [
+    10, 10, 10, 11, 11, 11, 12, 12,
+    12, 13, 13, 13, 14, 14, 14, 15,
+    15, 15, 16, 16, 16, 17, 17, 18
+  ],
+  "panel1_params": {
+    "pairs_per_disc": 100,
+    "max_rho_steps": 100000,
+    "max_reduce_steps": 1024
+  },
+  "panel2_disc_bits": [
+    22, 24, 26, 28, 30, 32, 34, 36, 38, 40,
+    42, 44, 46, 48, 49, 50, 50, 51, 51, 52
+  ],
+  "panel2_params": {
+    "ic_extra_relations": 14,
+    "ic_walk_len": 6,
+    "ic_max_trials": 500000,
+    "bsgs_max_steps": 500000,
+    "max_reduce_steps": 1024
+  },
+  "panel3_curve_bits": [
+    12, 12, 12, 12, 13, 13, 13, 13,
+    14, 14, 14, 14, 15, 15, 15, 15,
+    16, 16, 16, 16, 17, 17, 17, 17,
+    18, 18, 18, 18
+  ],
+  "panel3_params": {
+    "consecutive_pairs_per_curve": 1000,
+    "addition_pairs_per_curve": 1000,
+    "mi_bins": 4
+  },
+  "panel4_params": {
+    "rho_walk_width": 16,
+    "rho_seeds_per_curve": 4,
+    "cfrac_depth": 4,
+    "smooth_ic_bound": 67,
+    "smooth_ic_extra_relations": 8
+  }
+}
