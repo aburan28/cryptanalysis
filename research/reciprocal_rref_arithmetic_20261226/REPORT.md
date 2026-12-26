@@ -1,49 +1,78 @@
 # Reciprocal RREF normalization
 
-Status: smoke complete; independent review cleared the full ladder. All empirical results are
-`[pcc:unverified]`. Implementation commit: `9e7e5084b2042c32fb38b428f35e2f889b7d0e16`; draft PR #3699.
+Status: full panel, analysis, and remote readback complete; independent full-panel audit is in progress.
+All empirical results are `[pcc:unverified]`. Implementation commit:
+`9e7e5084b2042c32fb38b428f35e2f889b7d0e16`; draft PR #3699.
 
 ## Question and frozen experiment
 
 Does assigning exact one at the known leading RREF pivot, instead of evaluating `pivot * inverse(pivot)`,
 reduce charged scalar work while preserving RREF, rank, target recovery, and width-8 replay documents?
-The baseline is D0BC/P8BC from the independently reviewed cancelling lane. D0BR/P8BR differ only at the
-leading pivot assignment after computing the same charged inverse. Protocol and seeds are frozen here.
+D0BC/P8BC are the reviewed cancelling baselines. D0BR/P8BR compute the same charged inverse and differ only
+by assigning exact one at the leading column. Public synthetic prime-field curves use 12–26-bit primes,
+seeds 11/23/37, `B=ceil(r^(1/3))`, `L=ceil(B^1.10)`, inversion weight 16, a 100,000,000 total-work cap, two
+clean repeats, a 120-second CPU cap, and a 2-GiB memory cap. Protocol, seeds, and pre-outcome amendments
+are frozen here.
 
-## Controls
+## Results
 
-All 16 focused quasilinear library tests, 21 end-to-end example tests, and 5 analysis tests pass. Explicit
-controls cover pivots `1`, `-1`, generic nonunit pivots, dependent rows, and original/sparse/reduced/signed/
-cancelling/reciprocal RREF differential equality. The pre-outcome controls corrected the savings rule:
-`{1,-1}` already avoid self-products through existing shortcuts; other pivots save exactly one operation.
-`AMENDMENT-20261226.md` records this correction before any experiment outcome.
+All 96 cells and 192 invocation slots completed with identical repeat mathematical JSON and replay bytes.
+All 48 D0BC/P8BC baselines reproduce exactly. All 46 admitted baseline/reciprocal pairs have byte-identical
+replay documents and identical independent-replay work. Admission is 24/22/24/22, with no transitions.
+
+| Matched comparison | Wins | Median reciprocal/baseline | Range | Matched aggregate | Saved charged work | Scalar-op ratio | Exact two-sided sign p |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| D0BR / D0BC | 24/24 | 0.9999937762772406 | 0.9999388990723769–0.999998375927947 | 0.9999971043407175 | 1,228 | 0.9999560443194961 | 1.1920928955078125e-7 |
+| P8BR / P8BC | 22/22 | 0.9999887859577472 | 0.9999384574599026–0.9999982072716102 | 0.9999964925349093 | 1,061 | 0.9999425336787306 | 4.76837158203125e-7 |
+
+D0 scalar operations fall from 27,937,231 to 27,936,003 while producer work falls from 287,326,107 to
+287,324,879. P8 scalar operations fall from 18,462,988 to 18,461,927 while producer work falls from
+201,426,231 to 201,425,170. Independent replay is unchanged in every pair and has zero inversions. Every
+total-work saving equals the scalar-operation saving exactly.
+
+The four censored rows are P8BC/P8BR 126755949/126755794 (26-bit seed 23) and 102699051/102698890 (seed 37).
+Descriptive finite fits give D0BC 1.9564701755471503, D0BR 1.9564822637272365, P8BC 1.829875141371551,
+and P8BR 1.829886113576733. These fits establish no asymptotic result.
+
+## Correctness and independent review
+
+Explicit controls cover pivots `1`, `-1`, generic nonunit pivots, and dependent rows. Six-path RREF
+differential controls compare original, sparse, reduced, signed, cancelling, and reciprocal pivots,
+right-hand sides, independence, rank, and solutions. All 16 focused quasilinear library tests, 21 example
+tests, and seven analysis tests pass. The end-to-end control requires byte-identical documents, equal scalar
+and total-work savings, correct target recovery, 508 table additions, and zero replay inversions.
+
+Pre-outcome controls corrected the savings rule: `{1,-1}` already avoid self-products through existing
+unit and signed-negation paths; other independent pivots save exactly one operation. Independent agent-48
+cleared the arithmetic and wiring, then required symmetric candidate/baseline missing-report censoring and
+a collision-safe resume. The corrected analyzer reproduces the smoke analysis byte-for-byte.
 
 The full repository clippy command failed on 41 existing warnings outside this change. The rustup shim and
 Clippy component subsequently became unavailable. The release example built successfully with the installed
 1.99.0 compiler; no scoped Clippy pass is claimed.
 
-## Smoke result
+## Interruption and recovery
 
-The 12-bit four-arm smoke completed with two clean repeats per cell, exact baseline reproduction, exact
-replay-document parity, correct targets, zero replay inversions, and no cap transitions.
+The initial outer task timed out after 90 complete cells and 180 complete invocations. One additional D0BR
+cell had a complete first invocation but no repeat or row; five cells were unstarted. Its original log and
+replay are preserved as `b26-s23-d0br.interrupted.{log,replay.json}` with SHA-256 bindings in
+`INTERRUPTION.json`. Independent review verified those hashes and cleared a guarded resume. The resume
+skipped only the 90 complete cells, refused every pending-file collision before manifest mutation, and ran
+all six missing rows with two fresh invocations each. No completed row was overwritten.
 
-| Matched comparison | Baseline work | Candidate work | Saved work | Ratio | Scalar ratio |
-|---|---:|---:|---:|---:|---:|
-| D0BR / D0BC | 146,435 | 146,430 | 5 | 0.9999658551575784 | 0.9993663667469269 |
-| P8BR / P8BC | 383,504 | 383,496 | 8 | 0.9999791397221411 | 0.9995657601910655 |
+## Evidence and interpretation
 
-Raw run: `research/reciprocal_rref_arithmetic_20261226/data/smoke-v1-20261226T125718Z`.
+Raw run: `research/reciprocal_rref_arithmetic_20261226/data/ladder-v1-20261226T131218Z`.
 Remote archive: `gs://clyde-frog/artifacts/reciprocal-rref-arithmetic-20261226/v1/`.
-The manifest binds 22 raw objects totaling 395,977 bytes; fresh readback passed all 23 objects including
-the manifest, with zero failures. Manifest SHA-256 is
-`d7159f87157e006c6a4249576867cbe0e2bf706b00af9e45e6e17b28463addb2`.
-Analysis SHA-256 is `3d022cf93cb0b5759837884507b59d749d604ee58a6acc6cddeacb38dd11f82d`; raw rows SHA-256
-is `91e97881f8367ef52d486e19b3583e5b5716c4f8e087da79f56a9e9f7f873f9b`.
+The manifest binds 393 raw objects totaling 188,405,374 bytes: the 390 full-panel objects plus the
+interrupted log, replay, and interruption receipt. Fresh recursive readback checked all 394 objects
+(including the manifest), with matching sizes and SHA-256 digests and zero failures; `data/GCS-READBACK.json`
+is the receipt.
 
-This is one-cell scalar implementation evidence, not scaling evidence, an asymptotic result, a wall-time
-result, or a sub-rho algorithm.
+- Results SHA-256: `94ed01d414b04c9a00f2bf3b65dcaa18db9c27c4b64c798a7ede8acb337bcdad`.
+- Raw rows SHA-256: `3e0ca49ba9e08e00e6593c994e976de9b8b324a66e025eda21bdd2538b7b7ee1`.
+- Artifact manifest SHA-256: `3c1ca0af8fdf6117b79047cdae0a33b6707ed9e4787bf6137f6462b0ad20db85`.
 
-Independent agent-48 cleared the arithmetic and wiring, then identified missing-report suppression in the
-analyzer. Symmetric candidate/baseline censoring fixes now preserve unrelated admitted comparisons. Seven
-analysis tests pass, and the corrected analyzer reproduces the smoke analysis byte-for-byte. The same
-reviewer explicitly cleared the full 96-cell ladder at `ee5281f9fa080d2f0378965053c9c07e703fd672`.
+This is a uniform toy scalar-implementation reduction with exact RREF and replay parity. It is not a novel
+relation collector, an asymptotic improvement, a wall-time result, or a sub-rho algorithm. Reciprocal pivot
+assignment removes actual scalar multiplications and their charges; no work is moved to another counter.
