@@ -86,3 +86,7 @@ verified through the IR, the crate `u32` reference and a standalone SHA-256.
   `research/sha2_sfs_local27_20261226/SCHEDULE_PIN_REPORT.md`. This adds
   bounded search evidence only; the 25-step lab baseline and open problem
   are unchanged.
+- 2026-12-26: a separate shifted `{3,11,12}` CNF for a 26-step route also
+  stopped `Unknown` at 5,000,000 conflicts (389.772 s), with no model. See
+  `research/sha2_sfs_local27_20261226/SHIFT26_REPORT.md`. The 26-step
+  route remains open; register-difference assignment is the next bottleneck.

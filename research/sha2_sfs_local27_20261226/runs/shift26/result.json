@@ -1,0 +1,19 @@
+{
+  "cnf_sha256": "7eadd058be7e4621c1d12c840d37ba965d6d67f61edd942267d12b2683b6545e",
+  "conflict_budget": 5000000,
+  "elapsed_seconds": 389.77162903000044,
+  "map_sha256": "52229d4a18f4dce5988913aba82f900df8834a37e6ffd2773ea4dd317390c816",
+  "memory_cap_bytes": 4294967296,
+  "pysat_version": "1.9.dev27",
+  "schema": "sha2-sfs-schedule-pin26-result/v1",
+  "solver": "pysat cadical195",
+  "standalone_checker_sha256": "e7a5aa1e6d6c9e05ad6f62448121fda885597115448d7dd02acb03f205c0875d",
+  "stats": {
+    "conflicts": 5000000,
+    "decisions": 20219779,
+    "propagations": 328413679,
+    "restarts": 194082
+  },
+  "status": "Unknown",
+  "witness": null
+}
