@@ -1,0 +1,6 @@
+[package]
+name = "prime_isogeny_csidh_dg_ecdlp"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
