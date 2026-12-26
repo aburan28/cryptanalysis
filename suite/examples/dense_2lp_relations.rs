@@ -42,6 +42,8 @@ enum DenseArm {
     P8bx,
     D0bs,
     P8bs,
+    D0be,
+    P8be,
 }
 
 #[derive(Clone, Debug, Default, Serialize)]
@@ -499,6 +501,7 @@ fn dense_arm(
     priming: usize,
     batch_candidates: bool,
     sparse_normalization: bool,
+    reduced_arithmetic: bool,
 ) -> (Dense2lpCollector, usize, MultiBaseStats) {
     let base = FactorBase::build(&public.curve, b).expect("frozen factor base");
     let pool = build_disjoint_pool(&public.curve, &base, pool_size).expect("frozen pool");
@@ -524,7 +527,9 @@ fn dense_arm(
         }
     }
     let table_entries = table.values().map(Vec::len).sum();
-    let mut collector = if sparse_normalization {
+    let mut collector = if reduced_arithmetic {
+        Dense2lpCollector::new_reduced(public, base, pool)
+    } else if sparse_normalization {
         Dense2lpCollector::new_sparse_normalized(public, base, pool)
     } else {
         Dense2lpCollector::new(public, base, pool)
@@ -1250,7 +1255,9 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
         | DenseArm::D0bx
         | DenseArm::P8bx
         | DenseArm::D0bs
-        | DenseArm::P8bs => {
+        | DenseArm::P8bs
+        | DenseArm::D0be
+        | DenseArm::P8be => {
             base_period = match arm {
                 DenseArm::M2 | DenseArm::B4 | DenseArm::B8 => 2,
                 DenseArm::M4 => 4,
@@ -1266,7 +1273,8 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
                 | DenseArm::P8x
                 | DenseArm::P8b
                 | DenseArm::P8bx
-                | DenseArm::P8bs => 8,
+                | DenseArm::P8bs
+                | DenseArm::P8be => 8,
                 DenseArm::M2 | DenseArm::M4 | DenseArm::Dense2lp => usize::MAX,
                 _ => 0,
             };
@@ -1287,7 +1295,8 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
                     | DenseArm::P8x
                     | DenseArm::P8b
                     | DenseArm::P8bx
-                    | DenseArm::P8bs => 8,
+                    | DenseArm::P8bs
+                    | DenseArm::P8be => 8,
                     _ => 0,
                 },
                 matches!(
@@ -1298,8 +1307,11 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
                         | DenseArm::P8bx
                         | DenseArm::D0bs
                         | DenseArm::P8bs
+                        | DenseArm::D0be
+                        | DenseArm::P8be
                 ),
                 matches!(arm, DenseArm::D0bs | DenseArm::P8bs),
+                matches!(arm, DenseArm::D0be | DenseArm::P8be),
             );
             multi_stats = stats;
             let (graph_summary, nulls, null_work) = null_analysis(&dense, bits, seed);
@@ -1341,6 +1353,8 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
             | DenseArm::P8bx
             | DenseArm::D0bs
             | DenseArm::P8bs
+            | DenseArm::D0be
+            | DenseArm::P8be
     );
     let replay_outcome = replay.verify_with_mode(match arm {
         DenseArm::D0x
@@ -1348,7 +1362,9 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
         | DenseArm::D0bx
         | DenseArm::P8bx
         | DenseArm::D0bs
-        | DenseArm::P8bs => ReplayMode::WideWindowedClosedRelations,
+        | DenseArm::P8bs
+        | DenseArm::D0be
+        | DenseArm::P8be => ReplayMode::WideWindowedClosedRelations,
         DenseArm::D0w | DenseArm::P8w => ReplayMode::WindowedClosedRelations,
         DenseArm::D0j | DenseArm::P8j => ReplayMode::JacobianClosedRelations,
         DenseArm::D0c | DenseArm::P8c => ReplayMode::ClosedRelations,
@@ -1378,7 +1394,9 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
         && replay_outcome.target_replayed;
     let unique_edges = graph.as_ref().map(|summary| summary.edges).unwrap_or(0);
     let report = Report {
-        schema: if matches!(arm, DenseArm::D0bs | DenseArm::P8bs) {
+        schema: if matches!(arm, DenseArm::D0be | DenseArm::P8be) {
+            "reduced-rref-arithmetic-row/v1"
+        } else if matches!(arm, DenseArm::D0bs | DenseArm::P8bs) {
             "sparse-rank-normalization-row/v1"
         } else if matches!(arm, DenseArm::D0bx | DenseArm::P8bx) {
             "combined-batched-wide-row/v1"
@@ -1473,6 +1491,8 @@ fn parse_arm(value: &str) -> DenseArm {
         "p8bx" => DenseArm::P8bx,
         "d0bs" => DenseArm::D0bs,
         "p8bs" => DenseArm::P8bs,
+        "d0be" => DenseArm::D0be,
+        "p8be" => DenseArm::P8be,
         _ => panic!("unknown arm"),
     }
 }
@@ -1873,6 +1893,33 @@ mod multibase_tests {
         assert!(combined.producer_work.fp_inv < baseline.producer_work.fp_inv);
         assert!(combined.complete_work < baseline.complete_work);
         let outcome = combined_document.verify_with_mode(ReplayMode::WideWindowedClosedRelations);
+        assert_eq!(outcome.replayed, outcome.relations);
+        assert_eq!(outcome.partials_replayed, 0);
+        assert_eq!(outcome.partial_candidates_not_replayed, outcome.partials);
+        assert!(outcome.target_replayed);
+        assert_eq!(outcome.window_table_additions, 508);
+        assert_eq!(outcome.independent_work.fp_inv, 0);
+    }
+
+    #[test]
+    fn reduced_rref_cell_preserves_documents_and_replay() {
+        let (baseline, baseline_document) = run_cell(12, 11, DenseArm::D0bs);
+        let (reduced, reduced_document) = run_cell(12, 11, DenseArm::D0be);
+        assert!(baseline.complete, "baseline not admitted: {baseline:?}");
+        assert!(reduced.complete, "reduced not admitted: {reduced:?}");
+        assert_eq!(
+            serde_json::to_vec(&baseline_document).unwrap(),
+            serde_json::to_vec(&reduced_document).unwrap()
+        );
+        assert_eq!(
+            baseline.independent_replay_work,
+            reduced.independent_replay_work
+        );
+        assert_eq!(baseline.rank, reduced.rank);
+        assert_eq!(baseline.recovered, reduced.recovered);
+        assert!(reduced.producer_work.scalar_ops < baseline.producer_work.scalar_ops);
+        assert!(reduced.complete_work < baseline.complete_work);
+        let outcome = reduced_document.verify_with_mode(ReplayMode::WideWindowedClosedRelations);
         assert_eq!(outcome.replayed, outcome.relations);
         assert_eq!(outcome.partials_replayed, 0);
         assert_eq!(outcome.partial_candidates_not_replayed, outcome.partials);
