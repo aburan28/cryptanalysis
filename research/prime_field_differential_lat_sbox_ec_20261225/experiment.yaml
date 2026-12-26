@@ -1,0 +1,210 @@
+schema: crypto.experiment/v1
+id: EXP-PDIF-001
+version: 1
+title: Differential Cryptanalysis (DDT), Matsui Linear (LAT), Boomerang (BCT), and S-Box Inversion vs Prime-Order E(F_p) Scalar-Multiplication
+status: draft
+owner: antigravity-wave91d
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - differential-cryptanalysis
+  - ddt
+  - matsui-lat
+  - boomerang-connectivity
+  - sbox-inversion
+  - lean4
+links:
+  protocol: research/prime_field_differential_lat_sbox_ec_20261225/PROTOCOL.md
+  results: research/prime_field_differential_lat_sbox_ec_20261225/REPORT.md
+question:
+  summary: >-
+    Audit symmetric-key differential cryptanalysis (exact Biham-Shamir DDT and DU),
+    Matsui linear cryptanalysis (exact Fourier LAT and bit-linear masks), and boomerang
+    connectivity (BCT) on the prime-order E(F_p) scalar-multiplication S-box
+    S_G(k) = x([k]G) mod p and point-addition differentials Q -> Q + [a]G against
+    affine/quadratic/cubic/Nyberg-inversion F_p controls, even-order 2-descent parity
+    controls, and matched W=16 Pollard rho, certified with >= 120 zero-dep constructive
+    Lean 4 theorems [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Across 16 odd primes p in [257, 997], do exact DDT and Bluestein-FFT LAT
+        verify affine DU==p / LAT==p (16/16 O(1) 1-query recovery), quadratic exact
+        APN DU==1 / Gauss-bent |LAT|==sqrt(p) (16/16 O(1) derivative recovery),
+        cubic DU==2 / Tonelli-Shanks recovery (16/16), and Nyberg inversion DU<=4 /
+        Kloosterman Weil |Kl|<=2*sqrt(p) (16/16) with 0 Parseval errors [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 24 even-order E(F_p) curves (12b..20b, 24,000 points), does shifting
+        Q -> Q + G flip k mod 2 with probability 1.0000 and recover exact LSB(k) in
+        O(1) via chi(x(Q) - x_0) on 24,000/24,000 points (AUC=1.0000, MI_bc>=0.999 bits) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On 16 prime-order E(F_p) curves (p in [257, 997]) and 28 cold 12b..18b curves
+        (28,000 differential pairs, 1,792 Matsui masks), do S_G(k) = x([k]G) and
+        (Q, Q+[a]G) match Poisson(1) DDT extremes (0/16 high-prob diffs), O(sqrt(log N))
+        random LAT (0/16 linear trails), uniform 1/p boomerang switch rate, 100.0%
+        group-law differential simulation without k, and 0/28 cold leakage or Matsui
+        bias curves [pcc:unverified]?
+    - id: Q4
+      text: >-
+        In end-to-end live 12b..18b benchmarks, do affine/quadratic/even-order controls
+        succeed at 100.0% in O(1) (OLS ~ 0.00) while matched W=16 negation-map Pollard
+        rho verifies 112/112 solves (OLS ~ 0.50, O(1) RAM) against 0/28 cold differential
+        and 0/28 cold Matsui linear recoveries [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can the exact Z/pZ DDT laws (affine, quadratic APN, cubic, Nyberg inversion),
+        the Group-Law Differential Simulator Theorem on E(F_p), discrete LAT Parseval
+        conservation, even-order 2-torsion flip vs odd prime-order 2-invertibility, and
+        Omega(sqrt(N)) / secp256k1 bounds be formalized constructively in zero-dep
+        Lean 4 v4.34.1 with >= 120 public theorems, 0 sorry, and [propext, Quot.sound] only [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        All 16/16 primes verify exact affine DU==p/LAT==p (16/16 O(1) recovery),
+        quadratic DU==1/|LAT|==sqrt(p) (1,600/1,600 O(1) recovery), cubic DU==2
+        (1,600/1,600 Tonelli-Shanks recovery), and Nyberg DU<=4 / |Kl|<=2*sqrt(p)
+        with 0 Parseval errors [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        All 24/24 even-order curves (24,000/24,000 points) achieve 100.0% probability-1
+        Q -> Q + G parity flip and exact O(1) LSB(k) recovery with AUC=1.0000 and
+        MI_bc>=0.999 bits [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        16/16 small prime-order curves yield 0/16 high-prob differentials (DU<=12,
+        TV_DDT<=0.02), 0/16 linear trails (|Z_LAT|<2.0, 0 Parseval errors), and
+        BCT_rate*p in [0.95, 1.05]; 28/28 cold curves verify 112,000/112,000 exact
+        (G,Q,a) differential simulation, AUC in [0.493, 0.507], MI_bc<=0.0003 bits,
+        and 0/28 Bonferroni-significant Matsui mask curves [pcc:unverified].
+      confidence: 0.97
+    - id: P4
+      about: [Q4]
+      text: >-
+        Affine (112/112), quadratic (112/112), and even-order 2-descent (24,000/24,000)
+        controls solve in O(1); W=16 Pollard rho verifies 112/112 solves with OLS slope
+        in [0.42, 0.58] and O(1) RAM, while cold differential and Matsui probes yield
+        0/28 recoveries each [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q5]
+      text: >-
+        lean/DifferentialCryptanalysisLatSboxEcWall.lean compiles under Lean 4 v4.34.1
+        in < 15 s with >= 120 public constructive theorems, 0 sorry, 0 axiom, 0 native_decide,
+        and standard axioms [propext, Quot.sound] only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-differential-lat-sbox-ec-20261225
+paths:
+  root: research/prime_field_differential_lat_sbox_ec_20261225
+  out: benchmarks/20261225-prime-differential-lat-sbox-ec
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_differential_lat_sbox_ec_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_differential_lat_sbox_ec_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1 through 4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_differential_lat_sbox_ec_20261225/native/target/release/prime_differential_lat_sbox_ec
+      - --seeds
+      - research/prime_field_differential_lat_sbox_ec_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-differential-lat-sbox-ec/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-differential-lat-sbox-ec/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2, Q3, Q4]
+      when: >-
+        Panel 1 algebraic controls verify 16/16 across affine/quadratic/cubic/Nyberg,
+        Panel 2 even-order 2-descent verifies 24,000/24,000 parity flips and LSB(k),
+        Panel 3A yields 0/16 high-prob DDT or LAT trails with Poisson(1) DDT and 1/p BCT,
+        Panel 3B verifies 112,000/112,000 group-law differential simulation with 0/28
+        leakage or Matsui bias curves, and Panel 4 verifies 112/112 W=16 Pollard rho
+        vs 0/28 differential and 0/28 Matsui recoveries [pcc:unverified].
+      verdict: >-
+        Decisive negative obstruction: treating prime-order E(F_p) scalar multiplication
+        S_G(k) = x([k]G) mod p as a symmetric-key S-box yields Poisson(1) DDT, random
+        O(sqrt(log N)) LAT, uniform 1/p boomerang switch rates, and zero differential
+        or Matsui bias because Q + [a]G is deterministically simulable from (G, Q) alone [pcc:unverified].
+    - id: R2
+      about: [Q5]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 120 public constructive theorems,
+        0 sorry, and [propext, Quot.sound] only [pcc:unverified].
+      verdict: >-
+        Exact Z/pZ DDT laws, Group-Law Differential Simulator Theorem, discrete LAT
+        Parseval conservation, even-vs-odd 2-torsion dichotomy, and Omega(sqrt(N)) /
+        secp256k1 bounds formally certified [pcc:unverified].
+  invalidation:
+    - Any Bluestein FFT discrete Parseval error > 1e-6.
+    - Panel 1 fails 16/16 exact algebraic DDT/LAT/recovery checks.
+    - Panel 2 fails 24,000/24,000 exact differential parity flips or LSB(k) recovery.
+    - Panel 3B fails 112,000/112,000 exact group-law simulator checks.
+    - Any Pollard rho solve fails exact [k_rec]G == Q verification.
+  censoring:
+    - Any step exceeding timeout is recorded censored and never silently dropped.
+reporting:
+  results_file: research/prime_field_differential_lat_sbox_ec_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_differential_lat_sbox_ec_20261225/REPORT.md
+    - research/prime_field_differential_lat_sbox_ec_20261225/REPORT.svg
+    - research/prime_field_differential_lat_sbox_ec_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-differential-lat-sbox-ec
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
