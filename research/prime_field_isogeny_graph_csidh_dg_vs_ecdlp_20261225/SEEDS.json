@@ -1,0 +1,56 @@
+{
+  "study_id": "PRIME-ISOGENY-GRAPH-CSIDH-DELFS-GALBRAITH-VS-ECDLP-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T04:45:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612257102,
+  "streams": {
+    "panel1_prime_gen": 202612257111,
+    "panel1_pairs": 202612257112,
+    "panel1_lanczos_init": 202612257113,
+    "panel1_dg_walks": 202612257114,
+    "panel2_csidh_primes": 202612257121,
+    "panel2_commutativity": 202612257122,
+    "panel2_csidh_targets": 202612257123,
+    "panel2_ordinary_curves": 202612257124,
+    "panel2_cycle_points": 202612257125,
+    "panel3_matched_primes": 202612257131,
+    "panel3_csidh_targets": 202612257132,
+    "panel3_g2_pairs": 202612257133,
+    "panel3_rho_targets": 202612257134,
+    "panel3_rho_walks": 202612257135
+  },
+  "panel1_prime_bits": [
+    10, 10, 10, 11, 11, 11, 12, 12, 12,
+    13, 13, 13, 14, 14, 14, 15, 15, 15
+  ],
+  "panel1_params": {
+    "pairs_per_prime": 16,
+    "lanczos_max_iters": 120,
+    "lanczos_tol": 1e-9,
+    "dg_walk_width": 16,
+    "dg_step_l1_weight": 2
+  },
+  "panel2_prime_bits": [
+    12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18
+  ],
+  "panel2_params": {
+    "commutativity_pairs_per_prime": 32,
+    "csidh_targets_per_prime": 16,
+    "csidh_secret_steps": 36,
+    "csidh_walk_width": 16,
+    "csidh_step_l1_weight": 2,
+    "ordinary_cycle_points_per_curve": 16
+  },
+  "panel3_prime_bits": [
+    10, 11, 12, 12, 13, 13, 14, 14,
+    15, 15, 16, 16, 17, 18, 19, 20
+  ],
+  "panel3_params": {
+    "solves_per_prime_per_solver": 8,
+    "g2_mix_walk_len": 40,
+    "rho_walk_width": 16,
+    "csidh_walk_width": 16,
+    "csidh_step_l1_weight": 2
+  }
+}
