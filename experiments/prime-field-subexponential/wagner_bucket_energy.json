@@ -1,0 +1,1701 @@
+{
+  "asymptotic_claimed": false,
+  "bucket_count": 8,
+  "fixtures": [
+    {
+      "families": {
+        "balanced_hash": {
+          "buckets": [
+            {
+              "bucket": 0,
+              "doubling_ratio": 7.1,
+              "energy": 4770,
+              "normalized_energy": 0.17666666666666667,
+              "ordered_pair_count": 900,
+              "size": 30,
+              "sumset_size": 213
+            },
+            {
+              "bucket": 1,
+              "doubling_ratio": 7.103448275862069,
+              "energy": 4341,
+              "normalized_energy": 0.17799007749395218,
+              "ordered_pair_count": 841,
+              "size": 29,
+              "sumset_size": 206
+            },
+            {
+              "bucket": 2,
+              "doubling_ratio": 7.275862068965517,
+              "energy": 4169,
+              "normalized_energy": 0.170937717823609,
+              "ordered_pair_count": 841,
+              "size": 29,
+              "sumset_size": 211
+            },
+            {
+              "bucket": 3,
+              "doubling_ratio": 7.275862068965517,
+              "energy": 4329,
+              "normalized_energy": 0.17749805240067243,
+              "ordered_pair_count": 841,
+              "size": 29,
+              "sumset_size": 211
+            },
+            {
+              "bucket": 4,
+              "doubling_ratio": 6.9655172413793105,
+              "energy": 4329,
+              "normalized_energy": 0.17749805240067243,
+              "ordered_pair_count": 841,
+              "size": 29,
+              "sumset_size": 202
+            },
+            {
+              "bucket": 5,
+              "doubling_ratio": 7.103448275862069,
+              "energy": 4261,
+              "normalized_energy": 0.17470991020542048,
+              "ordered_pair_count": 841,
+              "size": 29,
+              "sumset_size": 206
+            },
+            {
+              "bucket": 6,
+              "doubling_ratio": 7.172413793103448,
+              "energy": 4253,
+              "normalized_energy": 0.1743818934765673,
+              "ordered_pair_count": 841,
+              "size": 29,
+              "sumset_size": 208
+            },
+            {
+              "bucket": 7,
+              "doubling_ratio": 6.862068965517241,
+              "energy": 4277,
+              "normalized_energy": 0.17536594366312683,
+              "ordered_pair_count": 841,
+              "size": 29,
+              "sumset_size": 199
+            }
+          ],
+          "median_doubling_ratio": 7.103448275862069,
+          "median_normalized_energy": 0.17601630516489675
+        },
+        "hidden_scalar_interval": {
+          "buckets": [
+            {
+              "bucket": 0,
+              "doubling_ratio": 1.9666666666666666,
+              "energy": 18010,
+              "normalized_energy": 0.667037037037037,
+              "ordered_pair_count": 900,
+              "size": 30,
+              "sumset_size": 59
+            },
+            {
+              "bucket": 1,
+              "doubling_ratio": 1.9655172413793103,
+              "energy": 16269,
+              "normalized_energy": 0.667063020214031,
+              "ordered_pair_count": 841,
+              "size": 29,
+              "sumset_size": 57
+            },
+            {
+              "bucket": 2,
+              "doubling_ratio": 1.9655172413793103,
+              "energy": 16269,
+              "normalized_energy": 0.667063020214031,
+              "ordered_pair_count": 841,
+              "size": 29,
+              "sumset_size": 57
+            },
+            {
+              "bucket": 3,
+              "doubling_ratio": 1.9655172413793103,
+              "energy": 16269,
+              "normalized_energy": 0.667063020214031,
+              "ordered_pair_count": 841,
+              "size": 29,
+              "sumset_size": 57
+            },
+            {
+              "bucket": 4,
+              "doubling_ratio": 1.9655172413793103,
+              "energy": 16269,
+              "normalized_energy": 0.667063020214031,
+              "ordered_pair_count": 841,
+              "size": 29,
+              "sumset_size": 57
+            },
+            {
+              "bucket": 5,
+              "doubling_ratio": 1.9655172413793103,
+              "energy": 16269,
+              "normalized_energy": 0.667063020214031,
+              "ordered_pair_count": 841,
+              "size": 29,
+              "sumset_size": 57
+            },
+            {
+              "bucket": 6,
+              "doubling_ratio": 1.9655172413793103,
+              "energy": 16269,
+              "normalized_energy": 0.667063020214031,
+              "ordered_pair_count": 841,
+              "size": 29,
+              "sumset_size": 57
+            },
+            {
+              "bucket": 7,
+              "doubling_ratio": 1.9655172413793103,
+              "energy": 16269,
+              "normalized_energy": 0.667063020214031,
+              "ordered_pair_count": 841,
+              "size": 29,
+              "sumset_size": 57
+            }
+          ],
+          "median_doubling_ratio": 1.9655172413793103,
+          "median_normalized_energy": 0.667063020214031
+        },
+        "mumford_u0": {
+          "buckets": [
+            {
+              "bucket": 0,
+              "doubling_ratio": 4.480769230769231,
+              "energy": 35124,
+              "normalized_energy": 0.24980086481565772,
+              "ordered_pair_count": 2704,
+              "size": 52,
+              "sumset_size": 233
+            },
+            {
+              "bucket": 1,
+              "doubling_ratio": 6.085714285714285,
+              "energy": 9579,
+              "normalized_energy": 0.22341690962099126,
+              "ordered_pair_count": 1225,
+              "size": 35,
+              "sumset_size": 213
+            },
+            {
+              "bucket": 2,
+              "doubling_ratio": 5.25,
+              "energy": 19932,
+              "normalized_energy": 0.23398760330578514,
+              "ordered_pair_count": 1936,
+              "size": 44,
+              "sumset_size": 231
+            },
+            {
+              "bucket": 3,
+              "doubling_ratio": 6.3125,
+              "energy": 920,
+              "normalized_energy": 0.224609375,
+              "ordered_pair_count": 256,
+              "size": 16,
+              "sumset_size": 101
+            },
+            {
+              "bucket": 4,
+              "doubling_ratio": 6.05,
+              "energy": 1956,
+              "normalized_energy": 0.2445,
+              "ordered_pair_count": 400,
+              "size": 20,
+              "sumset_size": 121
+            },
+            {
+              "bucket": 5,
+              "doubling_ratio": 6.863636363636363,
+              "energy": 2250,
+              "normalized_energy": 0.21130728775356875,
+              "ordered_pair_count": 484,
+              "size": 22,
+              "sumset_size": 151
+            },
+            {
+              "bucket": 6,
+              "doubling_ratio": 6.625,
+              "energy": 2984,
+              "normalized_energy": 0.21585648148148148,
+              "ordered_pair_count": 576,
+              "size": 24,
+              "sumset_size": 159
+            },
+            {
+              "bucket": 7,
+              "doubling_ratio": 7.15,
+              "energy": 1580,
+              "normalized_energy": 0.1975,
+              "ordered_pair_count": 400,
+              "size": 20,
+              "sumset_size": 143
+            }
+          ],
+          "median_doubling_ratio": 6.199107142857143,
+          "median_normalized_energy": 0.22401314231049563
+        },
+        "mumford_u1": {
+          "buckets": [
+            {
+              "bucket": 0,
+              "doubling_ratio": 5.82051282051282,
+              "energy": 13503,
+              "normalized_energy": 0.22763364183482526,
+              "ordered_pair_count": 1521,
+              "size": 39,
+              "sumset_size": 227
+            },
+            {
+              "bucket": 1,
+              "doubling_ratio": 4.314814814814815,
+              "energy": 40514,
+              "normalized_energy": 0.2572905553015292,
+              "ordered_pair_count": 2916,
+              "size": 54,
+              "sumset_size": 233
+            },
+            {
+              "bucket": 2,
+              "doubling_ratio": 5.021739130434782,
+              "energy": 23018,
+              "normalized_energy": 0.23647982247061725,
+              "ordered_pair_count": 2116,
+              "size": 46,
+              "sumset_size": 231
+            },
+            {
+              "bucket": 3,
+              "doubling_ratio": 6.6875,
+              "energy": 888,
+              "normalized_energy": 0.216796875,
+              "ordered_pair_count": 256,
+              "size": 16,
+              "sumset_size": 107
+            },
+            {
+              "bucket": 4,
+              "doubling_ratio": 6.95,
+              "energy": 1652,
+              "normalized_energy": 0.2065,
+              "ordered_pair_count": 400,
+              "size": 20,
+              "sumset_size": 139
+            },
+            {
+              "bucket": 5,
+              "doubling_ratio": 6.277777777777778,
+              "energy": 1318,
+              "normalized_energy": 0.22599451303155008,
+              "ordered_pair_count": 324,
+              "size": 18,
+              "sumset_size": 113
+            },
+            {
+              "bucket": 6,
+              "doubling_ratio": 7.045454545454546,
+              "energy": 2186,
+              "normalized_energy": 0.20529676934635613,
+              "ordered_pair_count": 484,
+              "size": 22,
+              "sumset_size": 155
+            },
+            {
+              "bucket": 7,
+              "doubling_ratio": 7.611111111111111,
+              "energy": 1094,
+              "normalized_energy": 0.18758573388203018,
+              "ordered_pair_count": 324,
+              "size": 18,
+              "sumset_size": 137
+            }
+          ],
+          "median_doubling_ratio": 6.482638888888889,
+          "median_normalized_energy": 0.22139569401577502
+        },
+        "mumford_u_linear": {
+          "buckets": [
+            {
+              "bucket": 0,
+              "doubling_ratio": 6.5588235294117645,
+              "energy": 8214,
+              "normalized_energy": 0.20898636271117443,
+              "ordered_pair_count": 1156,
+              "size": 34,
+              "sumset_size": 223
+            },
+            {
+              "bucket": 1,
+              "doubling_ratio": 7.4,
+              "energy": 3129,
+              "normalized_energy": 0.200256,
+              "ordered_pair_count": 625,
+              "size": 25,
+              "sumset_size": 185
+            },
+            {
+              "bucket": 2,
+              "doubling_ratio": 6.78125,
+              "energy": 6480,
+              "normalized_energy": 0.19775390625,
+              "ordered_pair_count": 1024,
+              "size": 32,
+              "sumset_size": 217
+            },
+            {
+              "bucket": 3,
+              "doubling_ratio": 5.625,
+              "energy": 14328,
+              "normalized_energy": 0.223875,
+              "ordered_pair_count": 1600,
+              "size": 40,
+              "sumset_size": 225
+            },
+            {
+              "bucket": 4,
+              "doubling_ratio": 6.09375,
+              "energy": 7496,
+              "normalized_energy": 0.228759765625,
+              "ordered_pair_count": 1024,
+              "size": 32,
+              "sumset_size": 195
+            },
+            {
+              "bucket": 5,
+              "doubling_ratio": 7.35,
+              "energy": 1628,
+              "normalized_energy": 0.2035,
+              "ordered_pair_count": 400,
+              "size": 20,
+              "sumset_size": 147
+            },
+            {
+              "bucket": 6,
+              "doubling_ratio": 7.05,
+              "energy": 1604,
+              "normalized_energy": 0.2005,
+              "ordered_pair_count": 400,
+              "size": 20,
+              "sumset_size": 141
+            },
+            {
+              "bucket": 7,
+              "doubling_ratio": 6.566666666666666,
+              "energy": 5970,
+              "normalized_energy": 0.22111111111111112,
+              "ordered_pair_count": 900,
+              "size": 30,
+              "sumset_size": 197
+            }
+          ],
+          "median_doubling_ratio": 6.673958333333333,
+          "median_normalized_energy": 0.20624318135558722
+        },
+        "mumford_v0": {
+          "buckets": [
+            {
+              "bucket": 0,
+              "doubling_ratio": 6.705882352941177,
+              "energy": 7338,
+              "normalized_energy": 0.18669855485446774,
+              "ordered_pair_count": 1156,
+              "size": 34,
+              "sumset_size": 228
+            },
+            {
+              "bucket": 1,
+              "doubling_ratio": 4.218181818181818,
+              "energy": 42491,
+              "normalized_energy": 0.2553929376408715,
+              "ordered_pair_count": 3025,
+              "size": 55,
+              "sumset_size": 232
+            },
+            {
+              "bucket": 2,
+              "doubling_ratio": 4.218181818181818,
+              "energy": 42491,
+              "normalized_energy": 0.2553929376408715,
+              "ordered_pair_count": 3025,
+              "size": 55,
+              "sumset_size": 232
+            },
+            {
+              "bucket": 3,
+              "doubling_ratio": 6.631578947368421,
+              "energy": 1315,
+              "normalized_energy": 0.1917189094620207,
+              "ordered_pair_count": 361,
+              "size": 19,
+              "sumset_size": 126
+            },
+            {
+              "bucket": 4,
+              "doubling_ratio": 6.85,
+              "energy": 1500,
+              "normalized_energy": 0.1875,
+              "ordered_pair_count": 400,
+              "size": 20,
+              "sumset_size": 137
+            },
+            {
+              "bucket": 5,
+              "doubling_ratio": 6.533333333333333,
+              "energy": 591,
+              "normalized_energy": 0.1751111111111111,
+              "ordered_pair_count": 225,
+              "size": 15,
+              "sumset_size": 98
+            },
+            {
+              "bucket": 6,
+              "doubling_ratio": 6.533333333333333,
+              "energy": 591,
+              "normalized_energy": 0.1751111111111111,
+              "ordered_pair_count": 225,
+              "size": 15,
+              "sumset_size": 98
+            },
+            {
+              "bucket": 7,
+              "doubling_ratio": 6.85,
+              "energy": 1500,
+              "normalized_energy": 0.1875,
+              "ordered_pair_count": 400,
+              "size": 20,
+              "sumset_size": 137
+            }
+          ],
+          "median_doubling_ratio": 6.582456140350877,
+          "median_normalized_energy": 0.1875
+        },
+        "mumford_v1": {
+          "buckets": [
+            {
+              "bucket": 0,
+              "doubling_ratio": 3.640625,
+              "energy": 77984,
+              "normalized_energy": 0.2974853515625,
+              "ordered_pair_count": 4096,
+              "size": 64,
+              "sumset_size": 233
+            },
+            {
+              "bucket": 1,
+              "doubling_ratio": 5.155555555555556,
+              "energy": 20869,
+              "normalized_energy": 0.22901508916323732,
+              "ordered_pair_count": 2025,
+              "size": 45,
+              "sumset_size": 232
+            },
+            {
+              "bucket": 2,
+              "doubling_ratio": 5.155555555555556,
+              "energy": 20869,
+              "normalized_energy": 0.22901508916323732,
+              "ordered_pair_count": 2025,
+              "size": 45,
+              "sumset_size": 232
+            },
+            {
+              "bucket": 3,
+              "doubling_ratio": 6.588235294117647,
+              "energy": 929,
+              "normalized_energy": 0.18909016893954814,
+              "ordered_pair_count": 289,
+              "size": 17,
+              "sumset_size": 112
+            },
+            {
+              "bucket": 4,
+              "doubling_ratio": 6.8125,
+              "energy": 700,
+              "normalized_energy": 0.1708984375,
+              "ordered_pair_count": 256,
+              "size": 16,
+              "sumset_size": 109
+            },
+            {
+              "bucket": 5,
+              "doubling_ratio": 6.933333333333334,
+              "energy": 547,
+              "normalized_energy": 0.16207407407407406,
+              "ordered_pair_count": 225,
+              "size": 15,
+              "sumset_size": 104
+            },
+            {
+              "bucket": 6,
+              "doubling_ratio": 6.933333333333334,
+              "energy": 547,
+              "normalized_energy": 0.16207407407407406,
+              "ordered_pair_count": 225,
+              "size": 15,
+              "sumset_size": 104
+            },
+            {
+              "bucket": 7,
+              "doubling_ratio": 6.8125,
+              "energy": 700,
+              "normalized_energy": 0.1708984375,
+              "ordered_pair_count": 256,
+              "size": 16,
+              "sumset_size": 109
+            }
+          ],
+          "median_doubling_ratio": 6.700367647058823,
+          "median_normalized_energy": 0.17999430321977405
+        }
+      },
+      "field_prime": 11,
+      "generator": {
+        "u": [
+          0,
+          1
+        ],
+        "v": [
+          2
+        ]
+      },
+      "jacobian_order": 233,
+      "subgroup_order": 233
+    },
+    {
+      "families": {
+        "balanced_hash": {
+          "buckets": [
+            {
+              "bucket": 0,
+              "doubling_ratio": 6.173913043478261,
+              "energy": 2487,
+              "normalized_energy": 0.20440535875729432,
+              "ordered_pair_count": 529,
+              "size": 23,
+              "sumset_size": 142
+            },
+            {
+              "bucket": 1,
+              "doubling_ratio": 6.434782608695652,
+              "energy": 2311,
+              "normalized_energy": 0.18994000164379057,
+              "ordered_pair_count": 529,
+              "size": 23,
+              "sumset_size": 148
+            },
+            {
+              "bucket": 2,
+              "doubling_ratio": 6.739130434782608,
+              "energy": 2239,
+              "normalized_energy": 0.1840223555519027,
+              "ordered_pair_count": 529,
+              "size": 23,
+              "sumset_size": 155
+            },
+            {
+              "bucket": 3,
+              "doubling_ratio": 6.636363636363637,
+              "energy": 2086,
+              "normalized_energy": 0.1959053343350864,
+              "ordered_pair_count": 484,
+              "size": 22,
+              "sumset_size": 146
+            },
+            {
+              "bucket": 4,
+              "doubling_ratio": 6.7272727272727275,
+              "energy": 1986,
+              "normalized_energy": 0.18651389932381668,
+              "ordered_pair_count": 484,
+              "size": 22,
+              "sumset_size": 148
+            },
+            {
+              "bucket": 5,
+              "doubling_ratio": 6.454545454545454,
+              "energy": 2074,
+              "normalized_energy": 0.19477836213373403,
+              "ordered_pair_count": 484,
+              "size": 22,
+              "sumset_size": 142
+            },
+            {
+              "bucket": 6,
+              "doubling_ratio": 6.5,
+              "energy": 2094,
+              "normalized_energy": 0.196656649135988,
+              "ordered_pair_count": 484,
+              "size": 22,
+              "sumset_size": 143
+            },
+            {
+              "bucket": 7,
+              "doubling_ratio": 6.5,
+              "energy": 2010,
+              "normalized_energy": 0.18876784372652142,
+              "ordered_pair_count": 484,
+              "size": 22,
+              "sumset_size": 143
+            }
+          ],
+          "median_doubling_ratio": 6.5,
+          "median_normalized_energy": 0.1923591818887623
+        },
+        "hidden_scalar_interval": {
+          "buckets": [
+            {
+              "bucket": 0,
+              "doubling_ratio": 1.9565217391304348,
+              "energy": 8119,
+              "normalized_energy": 0.667296786389414,
+              "ordered_pair_count": 529,
+              "size": 23,
+              "sumset_size": 45
+            },
+            {
+              "bucket": 1,
+              "doubling_ratio": 1.9545454545454546,
+              "energy": 7106,
+              "normalized_energy": 0.6673553719008265,
+              "ordered_pair_count": 484,
+              "size": 22,
+              "sumset_size": 43
+            },
+            {
+              "bucket": 2,
+              "doubling_ratio": 1.9565217391304348,
+              "energy": 8119,
+              "normalized_energy": 0.667296786389414,
+              "ordered_pair_count": 529,
+              "size": 23,
+              "sumset_size": 45
+            },
+            {
+              "bucket": 3,
+              "doubling_ratio": 1.9545454545454546,
+              "energy": 7106,
+              "normalized_energy": 0.6673553719008265,
+              "ordered_pair_count": 484,
+              "size": 22,
+              "sumset_size": 43
+            },
+            {
+              "bucket": 4,
+              "doubling_ratio": 1.9545454545454546,
+              "energy": 7106,
+              "normalized_energy": 0.6673553719008265,
+              "ordered_pair_count": 484,
+              "size": 22,
+              "sumset_size": 43
+            },
+            {
+              "bucket": 5,
+              "doubling_ratio": 1.9565217391304348,
+              "energy": 8119,
+              "normalized_energy": 0.667296786389414,
+              "ordered_pair_count": 529,
+              "size": 23,
+              "sumset_size": 45
+            },
+            {
+              "bucket": 6,
+              "doubling_ratio": 1.9545454545454546,
+              "energy": 7106,
+              "normalized_energy": 0.6673553719008265,
+              "ordered_pair_count": 484,
+              "size": 22,
+              "sumset_size": 43
+            },
+            {
+              "bucket": 7,
+              "doubling_ratio": 1.9545454545454546,
+              "energy": 7106,
+              "normalized_energy": 0.6673553719008265,
+              "ordered_pair_count": 484,
+              "size": 22,
+              "sumset_size": 43
+            }
+          ],
+          "median_doubling_ratio": 1.9545454545454546,
+          "median_normalized_energy": 0.6673553719008265
+        },
+        "mumford_u0": {
+          "buckets": [
+            {
+              "bucket": 0,
+              "doubling_ratio": 5.954545454545454,
+              "energy": 2490,
+              "normalized_energy": 0.23384673178061607,
+              "ordered_pair_count": 484,
+              "size": 22,
+              "sumset_size": 131
+            },
+            {
+              "bucket": 1,
+              "doubling_ratio": 6.28,
+              "energy": 3409,
+              "normalized_energy": 0.218176,
+              "ordered_pair_count": 625,
+              "size": 25,
+              "sumset_size": 157
+            },
+            {
+              "bucket": 2,
+              "doubling_ratio": 6.1875,
+              "energy": 960,
+              "normalized_energy": 0.234375,
+              "ordered_pair_count": 256,
+              "size": 16,
+              "sumset_size": 99
+            },
+            {
+              "bucket": 3,
+              "doubling_ratio": 5.766666666666667,
+              "energy": 6162,
+              "normalized_energy": 0.22822222222222222,
+              "ordered_pair_count": 900,
+              "size": 30,
+              "sumset_size": 173
+            },
+            {
+              "bucket": 4,
+              "doubling_ratio": 5.964285714285714,
+              "energy": 5068,
+              "normalized_energy": 0.2308673469387755,
+              "ordered_pair_count": 784,
+              "size": 28,
+              "sumset_size": 167
+            },
+            {
+              "bucket": 5,
+              "doubling_ratio": 5.205882352941177,
+              "energy": 9502,
+              "normalized_energy": 0.24175656421738245,
+              "ordered_pair_count": 1156,
+              "size": 34,
+              "sumset_size": 177
+            },
+            {
+              "bucket": 6,
+              "doubling_ratio": 3.9,
+              "energy": 350,
+              "normalized_energy": 0.35,
+              "ordered_pair_count": 100,
+              "size": 10,
+              "sumset_size": 39
+            },
+            {
+              "bucket": 7,
+              "doubling_ratio": 6.214285714285714,
+              "energy": 626,
+              "normalized_energy": 0.22813411078717202,
+              "ordered_pair_count": 196,
+              "size": 14,
+              "sumset_size": 87
+            }
+          ],
+          "median_doubling_ratio": 5.959415584415584,
+          "median_normalized_energy": 0.2323570393596958
+        },
+        "mumford_u1": {
+          "buckets": [
+            {
+              "bucket": 0,
+              "doubling_ratio": 6.0588235294117645,
+              "energy": 1177,
+              "normalized_energy": 0.23956849175656422,
+              "ordered_pair_count": 289,
+              "size": 17,
+              "sumset_size": 103
+            },
+            {
+              "bucket": 1,
+              "doubling_ratio": 6.25,
+              "energy": 1908,
+              "normalized_energy": 0.2385,
+              "ordered_pair_count": 400,
+              "size": 20,
+              "sumset_size": 125
+            },
+            {
+              "bucket": 2,
+              "doubling_ratio": 6.208333333333333,
+              "energy": 3224,
+              "normalized_energy": 0.2332175925925926,
+              "ordered_pair_count": 576,
+              "size": 24,
+              "sumset_size": 149
+            },
+            {
+              "bucket": 3,
+              "doubling_ratio": 5.833333333333333,
+              "energy": 6066,
+              "normalized_energy": 0.22466666666666665,
+              "ordered_pair_count": 900,
+              "size": 30,
+              "sumset_size": 175
+            },
+            {
+              "bucket": 4,
+              "doubling_ratio": 5.7,
+              "energy": 6450,
+              "normalized_energy": 0.2388888888888889,
+              "ordered_pair_count": 900,
+              "size": 30,
+              "sumset_size": 171
+            },
+            {
+              "bucket": 5,
+              "doubling_ratio": 6.55,
+              "energy": 1748,
+              "normalized_energy": 0.2185,
+              "ordered_pair_count": 400,
+              "size": 20,
+              "sumset_size": 131
+            },
+            {
+              "bucket": 6,
+              "doubling_ratio": 7.136363636363637,
+              "energy": 2114,
+              "normalized_energy": 0.1985349361382419,
+              "ordered_pair_count": 484,
+              "size": 22,
+              "sumset_size": 157
+            },
+            {
+              "bucket": 7,
+              "doubling_ratio": 5.9375,
+              "energy": 992,
+              "normalized_energy": 0.2421875,
+              "ordered_pair_count": 256,
+              "size": 16,
+              "sumset_size": 95
+            }
+          ],
+          "median_doubling_ratio": 6.133578431372548,
+          "median_normalized_energy": 0.2358587962962963
+        },
+        "mumford_u_linear": {
+          "buckets": [
+            {
+              "bucket": 0,
+              "doubling_ratio": 6.5,
+              "energy": 2330,
+              "normalized_energy": 0.21882043576258453,
+              "ordered_pair_count": 484,
+              "size": 22,
+              "sumset_size": 143
+            },
+            {
+              "bucket": 1,
+              "doubling_ratio": 6.04,
+              "energy": 3473,
+              "normalized_energy": 0.222272,
+              "ordered_pair_count": 625,
+              "size": 25,
+              "sumset_size": 151
+            },
+            {
+              "bucket": 2,
+              "doubling_ratio": 6.35,
+              "energy": 1828,
+              "normalized_energy": 0.2285,
+              "ordered_pair_count": 400,
+              "size": 20,
+              "sumset_size": 127
+            },
+            {
+              "bucket": 3,
+              "doubling_ratio": 6.346153846153846,
+              "energy": 3982,
+              "normalized_energy": 0.2265589440145653,
+              "ordered_pair_count": 676,
+              "size": 26,
+              "sumset_size": 165
+            },
+            {
+              "bucket": 4,
+              "doubling_ratio": 6.5,
+              "energy": 3782,
+              "normalized_energy": 0.21517979062357762,
+              "ordered_pair_count": 676,
+              "size": 26,
+              "sumset_size": 169
+            },
+            {
+              "bucket": 5,
+              "doubling_ratio": 5.611111111111111,
+              "energy": 1494,
+              "normalized_energy": 0.25617283950617287,
+              "ordered_pair_count": 324,
+              "size": 18,
+              "sumset_size": 101
+            },
+            {
+              "bucket": 6,
+              "doubling_ratio": 5.5,
+              "energy": 1534,
+              "normalized_energy": 0.2630315500685871,
+              "ordered_pair_count": 324,
+              "size": 18,
+              "sumset_size": 99
+            },
+            {
+              "bucket": 7,
+              "doubling_ratio": 6.541666666666667,
+              "energy": 3216,
+              "normalized_energy": 0.2326388888888889,
+              "ordered_pair_count": 576,
+              "size": 24,
+              "sumset_size": 157
+            }
+          ],
+          "median_doubling_ratio": 6.348076923076922,
+          "median_normalized_energy": 0.22752947200728266
+        },
+        "mumford_v0": {
+          "buckets": [
+            {
+              "bucket": 0,
+              "doubling_ratio": 6.4,
+              "energy": 1588,
+              "normalized_energy": 0.1985,
+              "ordered_pair_count": 400,
+              "size": 20,
+              "sumset_size": 128
+            },
+            {
+              "bucket": 1,
+              "doubling_ratio": 6.111111111111111,
+              "energy": 3955,
+              "normalized_energy": 0.20093481684702535,
+              "ordered_pair_count": 729,
+              "size": 27,
+              "sumset_size": 165
+            },
+            {
+              "bucket": 2,
+              "doubling_ratio": 6.333333333333333,
+              "energy": 2840,
+              "normalized_energy": 0.20543981481481483,
+              "ordered_pair_count": 576,
+              "size": 24,
+              "sumset_size": 152
+            },
+            {
+              "bucket": 3,
+              "doubling_ratio": 6.55,
+              "energy": 1520,
+              "normalized_energy": 0.19,
+              "ordered_pair_count": 400,
+              "size": 20,
+              "sumset_size": 131
+            },
+            {
+              "bucket": 4,
+              "doubling_ratio": 6.55,
+              "energy": 1520,
+              "normalized_energy": 0.19,
+              "ordered_pair_count": 400,
+              "size": 20,
+              "sumset_size": 131
+            },
+            {
+              "bucket": 5,
+              "doubling_ratio": 6.333333333333333,
+              "energy": 2840,
+              "normalized_energy": 0.20543981481481483,
+              "ordered_pair_count": 576,
+              "size": 24,
+              "sumset_size": 152
+            },
+            {
+              "bucket": 6,
+              "doubling_ratio": 6.111111111111111,
+              "energy": 3955,
+              "normalized_energy": 0.20093481684702535,
+              "ordered_pair_count": 729,
+              "size": 27,
+              "sumset_size": 165
+            },
+            {
+              "bucket": 7,
+              "doubling_ratio": 6.176470588235294,
+              "energy": 1029,
+              "normalized_energy": 0.2094443313657643,
+              "ordered_pair_count": 289,
+              "size": 17,
+              "sumset_size": 105
+            }
+          ],
+          "median_doubling_ratio": 6.333333333333333,
+          "median_normalized_energy": 0.20093481684702535
+        },
+        "mumford_v1": {
+          "buckets": [
+            {
+              "bucket": 0,
+              "doubling_ratio": 5.758620689655173,
+              "energy": 5073,
+              "normalized_energy": 0.2080036081840174,
+              "ordered_pair_count": 841,
+              "size": 29,
+              "sumset_size": 167
+            },
+            {
+              "bucket": 1,
+              "doubling_ratio": 6.3478260869565215,
+              "energy": 2375,
+              "normalized_energy": 0.1952001315032465,
+              "ordered_pair_count": 529,
+              "size": 23,
+              "sumset_size": 146
+            },
+            {
+              "bucket": 2,
+              "doubling_ratio": 6.35,
+              "energy": 1588,
+              "normalized_energy": 0.1985,
+              "ordered_pair_count": 400,
+              "size": 20,
+              "sumset_size": 127
+            },
+            {
+              "bucket": 3,
+              "doubling_ratio": 6.32,
+              "energy": 3085,
+              "normalized_energy": 0.19744,
+              "ordered_pair_count": 625,
+              "size": 25,
+              "sumset_size": 158
+            },
+            {
+              "bucket": 4,
+              "doubling_ratio": 6.32,
+              "energy": 3085,
+              "normalized_energy": 0.19744,
+              "ordered_pair_count": 625,
+              "size": 25,
+              "sumset_size": 158
+            },
+            {
+              "bucket": 5,
+              "doubling_ratio": 6.35,
+              "energy": 1588,
+              "normalized_energy": 0.1985,
+              "ordered_pair_count": 400,
+              "size": 20,
+              "sumset_size": 127
+            },
+            {
+              "bucket": 6,
+              "doubling_ratio": 6.3478260869565215,
+              "energy": 2375,
+              "normalized_energy": 0.1952001315032465,
+              "ordered_pair_count": 529,
+              "size": 23,
+              "sumset_size": 146
+            },
+            {
+              "bucket": 7,
+              "doubling_ratio": 6.0,
+              "energy": 538,
+              "normalized_energy": 0.19606413994169097,
+              "ordered_pair_count": 196,
+              "size": 14,
+              "sumset_size": 84
+            }
+          ],
+          "median_doubling_ratio": 6.333913043478261,
+          "median_normalized_energy": 0.19744
+        }
+      },
+      "field_prime": 31,
+      "generator": {
+        "u": [
+          22,
+          13,
+          1
+        ],
+        "v": [
+          2,
+          27
+        ]
+      },
+      "jacobian_order": 1253,
+      "subgroup_order": 179
+    },
+    {
+      "families": {
+        "balanced_hash": {
+          "buckets": [
+            {
+              "bucket": 0,
+              "doubling_ratio": 7.997058823529412,
+              "energy": 5094988,
+              "normalized_energy": 0.12963026663952779,
+              "ordered_pair_count": 115600,
+              "size": 340,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 1,
+              "doubling_ratio": 7.997058823529412,
+              "energy": 5087620,
+              "normalized_energy": 0.12944280480358233,
+              "ordered_pair_count": 115600,
+              "size": 340,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 2,
+              "doubling_ratio": 7.997058823529412,
+              "energy": 5090328,
+              "normalized_energy": 0.12951170364339507,
+              "ordered_pair_count": 115600,
+              "size": 340,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 3,
+              "doubling_ratio": 7.997058823529412,
+              "energy": 5089356,
+              "normalized_energy": 0.12948697333604722,
+              "ordered_pair_count": 115600,
+              "size": 340,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 4,
+              "doubling_ratio": 7.997058823529412,
+              "energy": 5087864,
+              "normalized_energy": 0.12944901282312232,
+              "ordered_pair_count": 115600,
+              "size": 340,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 5,
+              "doubling_ratio": 7.997058823529412,
+              "energy": 5089700,
+              "normalized_energy": 0.12949572562589048,
+              "ordered_pair_count": 115600,
+              "size": 340,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 6,
+              "doubling_ratio": 7.997058823529412,
+              "energy": 5102544,
+              "normalized_energy": 0.1298225117036434,
+              "ordered_pair_count": 115600,
+              "size": 340,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 7,
+              "doubling_ratio": 8.020648967551622,
+              "energy": 5033719,
+              "normalized_energy": 0.1292081396226044,
+              "ordered_pair_count": 114921,
+              "size": 339,
+              "sumset_size": 2719
+            }
+          ],
+          "median_doubling_ratio": 7.997058823529412,
+          "median_normalized_energy": 0.12949134948096885
+        },
+        "hidden_scalar_interval": {
+          "buckets": [
+            {
+              "bucket": 0,
+              "doubling_ratio": 1.9970588235294118,
+              "energy": 26202780,
+              "normalized_energy": 0.6666695501730103,
+              "ordered_pair_count": 115600,
+              "size": 340,
+              "sumset_size": 679
+            },
+            {
+              "bucket": 1,
+              "doubling_ratio": 1.9970588235294118,
+              "energy": 26202780,
+              "normalized_energy": 0.6666695501730103,
+              "ordered_pair_count": 115600,
+              "size": 340,
+              "sumset_size": 679
+            },
+            {
+              "bucket": 2,
+              "doubling_ratio": 1.9970588235294118,
+              "energy": 26202780,
+              "normalized_energy": 0.6666695501730103,
+              "ordered_pair_count": 115600,
+              "size": 340,
+              "sumset_size": 679
+            },
+            {
+              "bucket": 3,
+              "doubling_ratio": 1.9970588235294118,
+              "energy": 26202780,
+              "normalized_energy": 0.6666695501730103,
+              "ordered_pair_count": 115600,
+              "size": 340,
+              "sumset_size": 679
+            },
+            {
+              "bucket": 4,
+              "doubling_ratio": 1.9970588235294118,
+              "energy": 26202780,
+              "normalized_energy": 0.6666695501730103,
+              "ordered_pair_count": 115600,
+              "size": 340,
+              "sumset_size": 679
+            },
+            {
+              "bucket": 5,
+              "doubling_ratio": 1.9970588235294118,
+              "energy": 26202780,
+              "normalized_energy": 0.6666695501730103,
+              "ordered_pair_count": 115600,
+              "size": 340,
+              "sumset_size": 679
+            },
+            {
+              "bucket": 6,
+              "doubling_ratio": 1.9970588235294118,
+              "energy": 26202780,
+              "normalized_energy": 0.6666695501730103,
+              "ordered_pair_count": 115600,
+              "size": 340,
+              "sumset_size": 679
+            },
+            {
+              "bucket": 7,
+              "doubling_ratio": 1.9970501474926254,
+              "energy": 25972259,
+              "normalized_energy": 0.6666695672099384,
+              "ordered_pair_count": 114921,
+              "size": 339,
+              "sumset_size": 677
+            }
+          ],
+          "median_doubling_ratio": 1.9970588235294118,
+          "median_normalized_energy": 0.6666695501730103
+        },
+        "mumford_u0": {
+          "buckets": [
+            {
+              "bucket": 0,
+              "doubling_ratio": 7.388586956521739,
+              "energy": 7031464,
+              "normalized_energy": 0.14109197136722282,
+              "ordered_pair_count": 135424,
+              "size": 368,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 1,
+              "doubling_ratio": 8.799352750809062,
+              "energy": 3569757,
+              "normalized_energy": 0.12099382757287247,
+              "ordered_pair_count": 95481,
+              "size": 309,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 2,
+              "doubling_ratio": 6.831658291457287,
+              "energy": 9598530,
+              "normalized_energy": 0.1522493721606695,
+              "ordered_pair_count": 158404,
+              "size": 398,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 3,
+              "doubling_ratio": 7.997058823529412,
+              "energy": 5181580,
+              "normalized_energy": 0.13183340118054143,
+              "ordered_pair_count": 115600,
+              "size": 340,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 4,
+              "doubling_ratio": 7.193121693121693,
+              "energy": 7844534,
+              "normalized_energy": 0.145241842681724,
+              "ordered_pair_count": 142884,
+              "size": 378,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 5,
+              "doubling_ratio": 8.340490797546012,
+              "energy": 4397538,
+              "normalized_energy": 0.12692781406995143,
+              "ordered_pair_count": 106276,
+              "size": 326,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 6,
+              "doubling_ratio": 8.944078947368421,
+              "energy": 3382920,
+              "normalized_energy": 0.12041233461510424,
+              "ordered_pair_count": 92416,
+              "size": 304,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 7,
+              "doubling_ratio": 9.18581081081081,
+              "energy": 3019264,
+              "normalized_energy": 0.11641956053935601,
+              "ordered_pair_count": 87616,
+              "size": 296,
+              "sumset_size": 2719
+            }
+          ],
+          "median_doubling_ratio": 8.168774810537712,
+          "median_normalized_energy": 0.12938060762524645
+        },
+        "mumford_u1": {
+          "buckets": [
+            {
+              "bucket": 0,
+              "doubling_ratio": 7.881159420289855,
+              "energy": 5482505,
+              "normalized_energy": 0.1335124456255384,
+              "ordered_pair_count": 119025,
+              "size": 345,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 1,
+              "doubling_ratio": 6.66421568627451,
+              "energy": 10574712,
+              "normalized_energy": 0.15569980154691634,
+              "ordered_pair_count": 166464,
+              "size": 408,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 2,
+              "doubling_ratio": 8.289634146341463,
+              "energy": 4523568,
+              "normalized_energy": 0.12819160705735552,
+              "ordered_pair_count": 107584,
+              "size": 328,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 3,
+              "doubling_ratio": 7.90406976744186,
+              "energy": 5446840,
+              "normalized_energy": 0.13380405970543474,
+              "ordered_pair_count": 118336,
+              "size": 344,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 4,
+              "doubling_ratio": 7.348648648648648,
+              "energy": 7216270,
+              "normalized_energy": 0.14246480958679644,
+              "ordered_pair_count": 136900,
+              "size": 370,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 5,
+              "doubling_ratio": 8.604430379746836,
+              "energy": 3916444,
+              "normalized_energy": 0.12411682950030323,
+              "ordered_pair_count": 99856,
+              "size": 316,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 6,
+              "doubling_ratio": 8.71474358974359,
+              "energy": 3732976,
+              "normalized_energy": 0.12291118781503396,
+              "ordered_pair_count": 97344,
+              "size": 312,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 7,
+              "doubling_ratio": 9.18581081081081,
+              "energy": 3038160,
+              "normalized_energy": 0.11714816990109174,
+              "ordered_pair_count": 87616,
+              "size": 296,
+              "sumset_size": 2719
+            }
+          ],
+          "median_doubling_ratio": 8.096851956891662,
+          "median_normalized_energy": 0.13085202634144696
+        },
+        "mumford_u_linear": {
+          "buckets": [
+            {
+              "bucket": 0,
+              "doubling_ratio": 8.092261904761905,
+              "energy": 4975248,
+              "normalized_energy": 0.13115863905085845,
+              "ordered_pair_count": 112896,
+              "size": 336,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 1,
+              "doubling_ratio": 8.41795665634675,
+              "energy": 4252987,
+              "normalized_energy": 0.1262078848149669,
+              "ordered_pair_count": 104329,
+              "size": 323,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 2,
+              "doubling_ratio": 7.193121693121693,
+              "energy": 7826286,
+              "normalized_energy": 0.14490398027393073,
+              "ordered_pair_count": 142884,
+              "size": 378,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 3,
+              "doubling_ratio": 7.813218390804598,
+              "energy": 5668932,
+              "normalized_energy": 0.13451276987348576,
+              "ordered_pair_count": 121104,
+              "size": 348,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 4,
+              "doubling_ratio": 7.950292397660819,
+              "energy": 5284674,
+              "normalized_energy": 0.13211127490419905,
+              "ordered_pair_count": 116964,
+              "size": 342,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 5,
+              "doubling_ratio": 7.858381502890174,
+              "energy": 5554878,
+              "normalized_energy": 0.13410538853320875,
+              "ordered_pair_count": 119716,
+              "size": 346,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 6,
+              "doubling_ratio": 9.440972222222221,
+              "energy": 2724768,
+              "normalized_energy": 0.1140649112654321,
+              "ordered_pair_count": 82944,
+              "size": 288,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 7,
+              "doubling_ratio": 7.594972067039106,
+              "energy": 6346250,
+              "normalized_energy": 0.13831462272761907,
+              "ordered_pair_count": 128164,
+              "size": 358,
+              "sumset_size": 2719
+            }
+          ],
+          "median_doubling_ratio": 7.904336950275496,
+          "median_normalized_energy": 0.1331083317187039
+        },
+        "mumford_v0": {
+          "buckets": [
+            {
+              "bucket": 0,
+              "doubling_ratio": 8.116417910447762,
+              "energy": 4804731,
+              "normalized_energy": 0.1278011191536193,
+              "ordered_pair_count": 112225,
+              "size": 335,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 1,
+              "doubling_ratio": 7.190476190476191,
+              "energy": 7717682,
+              "normalized_energy": 0.14289317312049038,
+              "ordered_pair_count": 142884,
+              "size": 378,
+              "sumset_size": 2718
+            },
+            {
+              "bucket": 2,
+              "doubling_ratio": 6.916030534351145,
+              "energy": 9008145,
+              "normalized_energy": 0.14840813828265847,
+              "ordered_pair_count": 154449,
+              "size": 393,
+              "sumset_size": 2718
+            },
+            {
+              "bucket": 3,
+              "doubling_ratio": 6.916030534351145,
+              "energy": 9008145,
+              "normalized_energy": 0.14840813828265847,
+              "ordered_pair_count": 154449,
+              "size": 393,
+              "sumset_size": 2718
+            },
+            {
+              "bucket": 4,
+              "doubling_ratio": 7.190476190476191,
+              "energy": 7717682,
+              "normalized_energy": 0.14289317312049038,
+              "ordered_pair_count": 142884,
+              "size": 378,
+              "sumset_size": 2718
+            },
+            {
+              "bucket": 5,
+              "doubling_ratio": 9.372413793103448,
+              "energy": 2741450,
+              "normalized_energy": 0.11240518266431589,
+              "ordered_pair_count": 84100,
+              "size": 290,
+              "sumset_size": 2718
+            },
+            {
+              "bucket": 6,
+              "doubling_ratio": 9.847826086956522,
+              "energy": 2261584,
+              "normalized_energy": 0.1075685902060522,
+              "ordered_pair_count": 76176,
+              "size": 276,
+              "sumset_size": 2718
+            },
+            {
+              "bucket": 7,
+              "doubling_ratio": 9.847826086956522,
+              "energy": 2261584,
+              "normalized_energy": 0.1075685902060522,
+              "ordered_pair_count": 76176,
+              "size": 276,
+              "sumset_size": 2718
+            }
+          ],
+          "median_doubling_ratio": 7.653447050461976,
+          "median_normalized_energy": 0.13534714613705484
+        },
+        "mumford_v1": {
+          "buckets": [
+            {
+              "bucket": 0,
+              "doubling_ratio": 6.73019801980198,
+              "energy": 10039952,
+              "normalized_energy": 0.15226060151353826,
+              "ordered_pair_count": 163216,
+              "size": 404,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 1,
+              "doubling_ratio": 7.810344827586207,
+              "energy": 5582116,
+              "normalized_energy": 0.13245279444436853,
+              "ordered_pair_count": 121104,
+              "size": 348,
+              "sumset_size": 2718
+            },
+            {
+              "bucket": 2,
+              "doubling_ratio": 7.878260869565217,
+              "energy": 5391837,
+              "normalized_energy": 0.1313044574121257,
+              "ordered_pair_count": 119025,
+              "size": 345,
+              "sumset_size": 2718
+            },
+            {
+              "bucket": 3,
+              "doubling_ratio": 7.878260869565217,
+              "energy": 5391837,
+              "normalized_energy": 0.1313044574121257,
+              "ordered_pair_count": 119025,
+              "size": 345,
+              "sumset_size": 2718
+            },
+            {
+              "bucket": 4,
+              "doubling_ratio": 7.810344827586207,
+              "energy": 5582116,
+              "normalized_energy": 0.13245279444436853,
+              "ordered_pair_count": 121104,
+              "size": 348,
+              "sumset_size": 2718
+            },
+            {
+              "bucket": 5,
+              "doubling_ratio": 9.34020618556701,
+              "energy": 2779723,
+              "normalized_energy": 0.11280349446483429,
+              "ordered_pair_count": 84681,
+              "size": 291,
+              "sumset_size": 2718
+            },
+            {
+              "bucket": 6,
+              "doubling_ratio": 8.52037617554859,
+              "energy": 3970775,
+              "normalized_energy": 0.12232162157324869,
+              "ordered_pair_count": 101761,
+              "size": 319,
+              "sumset_size": 2718
+            },
+            {
+              "bucket": 7,
+              "doubling_ratio": 8.52037617554859,
+              "energy": 3970775,
+              "normalized_energy": 0.12232162157324869,
+              "ordered_pair_count": 101761,
+              "size": 319,
+              "sumset_size": 2718
+            }
+          ],
+          "median_doubling_ratio": 7.878260869565217,
+          "median_normalized_energy": 0.1313044574121257
+        }
+      },
+      "field_prime": 53,
+      "generator": {
+        "u": [
+          0,
+          1
+        ],
+        "v": [
+          2
+        ]
+      },
+      "jacobian_order": 2719,
+      "subgroup_order": 2719
+    }
+  ],
+  "protocol": "wagner_bucket_energy_protocol.md",
+  "schema": "prime-field-wagner-bucket-energy/v1",
+  "source_sha256": {
+    "toy_jacobian.py": "bcda4b8d773c537250df131b46e2b1117c5c1a95d19c425a3685cd2bd2062a9e",
+    "wagner_differential_crossfield.py": "0c4932895acd9cc966a8bc3dab024b7110bf651f346cac5850ea3ba1461d054a",
+    "wagner_partition_control.py": "5ceda2fbcc78636f88a23f9590985ea2fa6ef55939e826ebfaabe531ca074a1c"
+  }
+}

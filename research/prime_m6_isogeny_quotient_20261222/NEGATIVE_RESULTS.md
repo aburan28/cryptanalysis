@@ -1,0 +1,7 @@
+# Negative-results ledger: rational degree-two image buckets
+
+| Mechanism | Exact failure term | Scope and evidence |
+| --- | --- | --- |
+| Map a paired `P,P+T` factor base through a rational 2-isogeny, deduplicate image three-sum keys, then find six-summand sources by an explicit 3+3 hash scan. | A fixed-degree fiber reduces distinct triple keys by at most two. For `N=Theta(r^(1/6))` and generic collision-free seed triples, the image still has `Theta(N^3)=Theta(r^(1/2))` keys and materialization work and space. If one scans all image keys per uniform source and obtains one useful row per success, `q=Theta(N)` native columns with nonunit failure probability add `Omega(N^4/p_rel)=Omega(r^(2/3)/p_rel)` query work; this second term is architecture-conditional and **not** a universal lower bound. | Three ordinary cofactor-two prime-field toy curves, exact full-point six-label and subgroup-source census, counted Fp query work, independent Euclidean-affine replay. The `r=8167` image has 77 distinct triple keys versus 154 native keys, but 35 image-positive subgroup sources have no exact full-point six-sum. No held-out DLP, rho, quotient-Horner or IC attack comparison. [pcc:unverified] |
+
+The fixed-degree image cannot supply the missing `N^(1+o(1))` oracle in this explicit-table architecture. Unbounded-degree isogenies, implicit indices, and other relation mechanisms remain open. The [post-outcome correction](AMENDMENT.md) withdraws an invalid subgroup-support ratio from the frozen protocol without changing any measured endpoint. [pcc:unverified]

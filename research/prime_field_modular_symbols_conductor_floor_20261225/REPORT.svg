@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>
+  .title { font: bold 15px Helvetica, Arial, sans-serif; fill: #111827; }
+  .sub { font: 10.5px Helvetica, Arial, sans-serif; fill: #4b5563; }
+  .ptitle { font: bold 12px Helvetica, Arial, sans-serif; fill: #1f2937; }
+  .axis { stroke: #374151; stroke-width: 1.1; }
+  .grid { stroke: #e5e7eb; stroke-width: 0.7; stroke-dasharray: 2,2; }
+  .lbl { font: 9.5px Helvetica, Arial, sans-serif; fill: #374151; }
+  .ann { font: bold 9.5px Helvetica, Arial, sans-serif; fill: #111827; }
+</style>
+<text x="24" y="26" class="title">Wave 57D: Prime-Field E(F_p) Modular Symbols, Lift Conductor Floor &amp; Free-Lift Mordell-Weil Barrier</text>
+<text x="24" y="42" class="sub">EXP-PMSCF-001 | All empirical counts, slopes, and ratios tagged [pcc:unverified] | Lean 4 v4.34.1: 90 theorems, 0 sorry</text>
+<rect x="20" y="56" width="450" height="265" rx="6" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
+<text x="32" y="74" class="ptitle">Panel 1: Live Manin-Symbol |P^1(Z/NZ)| = psi(N) (9/9 genera, 98/98 Hecke)</text>
+<line x1="70" y1="281" x2="450" y2="281" class="axis"/>
+<line x1="70" y1="90" x2="70" y2="281" class="axis"/>
+<line x1="70" y1="281.0" x2="450" y2="281.0" class="grid"/>
+<text x="64" y="284.0" text-anchor="end" class="lbl">0</text>
+<line x1="70" y1="236.9" x2="450" y2="236.9" class="grid"/>
+<text x="64" y="239.9" text-anchor="end" class="lbl">12</text>
+<line x1="70" y1="192.8" x2="450" y2="192.8" class="grid"/>
+<text x="64" y="195.8" text-anchor="end" class="lbl">24</text>
+<line x1="70" y1="148.8" x2="450" y2="148.8" class="grid"/>
+<text x="64" y="151.8" text-anchor="end" class="lbl">36</text>
+<line x1="70" y1="104.7" x2="450" y2="104.7" class="grid"/>
+<text x="64" y="107.7" text-anchor="end" class="lbl">48</text>
+<rect x="77.1" y="236.9" width="13" height="44.1" fill="#2563eb"/>
+<rect x="92.1" y="240.6" width="13" height="40.4" fill="#93c5fd"/>
+<text x="91.1" y="294" text-anchor="middle" class="lbl">N=11</text>
+<text x="84.1" y="233.9" text-anchor="middle" class="lbl">12</text>
+<rect x="119.3" y="192.8" width="13" height="88.2" fill="#2563eb"/>
+<rect x="134.3" y="229.6" width="13" height="51.4" fill="#93c5fd"/>
+<text x="133.3" y="294" text-anchor="middle" class="lbl">N=14</text>
+<text x="126.3" y="189.8" text-anchor="middle" class="lbl">24</text>
+<rect x="161.6" y="192.8" width="13" height="88.2" fill="#2563eb"/>
+<rect x="176.6" y="225.9" width="13" height="55.1" fill="#93c5fd"/>
+<text x="175.6" y="294" text-anchor="middle" class="lbl">N=15</text>
+<text x="168.6" y="189.8" text-anchor="middle" class="lbl">24</text>
+<rect x="203.8" y="214.9" width="13" height="66.1" fill="#2563eb"/>
+<rect x="218.8" y="218.6" width="13" height="62.4" fill="#93c5fd"/>
+<text x="217.8" y="294" text-anchor="middle" class="lbl">N=17</text>
+<text x="210.8" y="211.9" text-anchor="middle" class="lbl">18</text>
+<rect x="246.0" y="207.5" width="13" height="73.5" fill="#2563eb"/>
+<rect x="261.0" y="211.2" width="13" height="69.8" fill="#93c5fd"/>
+<text x="260.0" y="294" text-anchor="middle" class="lbl">N=19</text>
+<text x="253.0" y="204.5" text-anchor="middle" class="lbl">20</text>
+<rect x="288.2" y="148.8" width="13" height="132.2" fill="#2563eb"/>
+<rect x="303.2" y="207.5" width="13" height="73.5" fill="#93c5fd"/>
+<text x="302.2" y="294" text-anchor="middle" class="lbl">N=20</text>
+<text x="295.2" y="145.8" text-anchor="middle" class="lbl">36</text>
+<rect x="330.4" y="163.5" width="13" height="117.5" fill="#2563eb"/>
+<rect x="345.4" y="203.9" width="13" height="77.1" fill="#93c5fd"/>
+<text x="344.4" y="294" text-anchor="middle" class="lbl">N=21</text>
+<text x="337.4" y="160.5" text-anchor="middle" class="lbl">32</text>
+<rect x="372.7" y="104.7" width="13" height="176.3" fill="#2563eb"/>
+<rect x="387.7" y="163.5" width="13" height="117.5" fill="#93c5fd"/>
+<text x="386.7" y="294" text-anchor="middle" class="lbl">N=32</text>
+<text x="379.7" y="101.7" text-anchor="middle" class="lbl">48</text>
+<rect x="414.9" y="141.4" width="13" height="139.6" fill="#2563eb"/>
+<rect x="429.9" y="145.1" width="13" height="135.9" fill="#93c5fd"/>
+<text x="428.9" y="294" text-anchor="middle" class="lbl">N=37</text>
+<text x="421.9" y="138.4" text-anchor="middle" class="lbl">38</text>
+<rect x="78" y="94" width="10" height="8" fill="#2563eb"/>
+<text x="92" y="102" class="lbl">|P^1(Z/NZ)| = psi(N) (dim M_2)</text>
+<rect x="245" y="94" width="10" height="8" fill="#93c5fd"/>
+<text x="259" y="102" class="lbl">Conductor N (psi &gt; N)</text>
+<text x="446" y="118" text-anchor="end" class="ann">Eichler-Shimura: 98/98 (100%)</text>
+<rect x="490" y="56" width="450" height="265" rx="6" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
+<text x="502" y="74" class="ptitle">Panel 2: Global Lift Floor H_50 ~ p^1.198 & psi(rad) >> sqrt(p) (8..17b)</text>
+<line x1="546" y1="281" x2="922" y2="281" class="axis"/>
+<line x1="546" y1="90" x2="546" y2="281" class="axis"/>
+<line x1="546" y1="281.0" x2="922" y2="281.0" class="grid"/>
+<text x="540" y="284.0" text-anchor="end" class="lbl">10^1</text>
+<line x1="546" y1="249.2" x2="922" y2="249.2" class="grid"/>
+<text x="540" y="252.2" text-anchor="end" class="lbl">10^2</text>
+<line x1="546" y1="217.3" x2="922" y2="217.3" class="grid"/>
+<text x="540" y="220.3" text-anchor="end" class="lbl">10^3</text>
+<line x1="546" y1="185.5" x2="922" y2="185.5" class="grid"/>
+<text x="540" y="188.5" text-anchor="end" class="lbl">10^4</text>
+<line x1="546" y1="153.7" x2="922" y2="153.7" class="grid"/>
+<text x="540" y="156.7" text-anchor="end" class="lbl">10^5</text>
+<line x1="546" y1="121.8" x2="922" y2="121.8" class="grid"/>
+<text x="540" y="124.8" text-anchor="end" class="lbl">10^6</text>
+<line x1="546" y1="90.0" x2="922" y2="90.0" class="grid"/>
+<text x="540" y="93.0" text-anchor="end" class="lbl">10^7</text>
+<text x="574.8" y="294" text-anchor="middle" class="lbl">2^8</text>
+<text x="649.6" y="294" text-anchor="middle" class="lbl">2^10</text>
+<text x="724.3" y="294" text-anchor="middle" class="lbl">2^12</text>
+<text x="799.1" y="294" text-anchor="middle" class="lbl">2^14</text>
+<text x="873.9" y="294" text-anchor="middle" class="lbl">2^16</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="2" points="566.6,204.8 602.2,195.4 642.0,182.2 681.0,170.1 709.3,160.9 744.2,150.8 788.3,137.6 815.3,129.1 859.3,115.3 904.7,101.5"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="2" points="566.6,250.6 602.2,239.5 642.0,233.9 681.0,219.1 709.3,208.3 744.2,195.6 788.3,178.1 815.3,164.7 859.3,161.1 904.7,129.6"/>
+<polyline fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="5,3" points="566.6,275.6 602.2,271.0 642.0,265.9 681.0,260.9 709.3,257.3 744.2,252.8 788.3,247.1 815.3,243.7 859.3,238.0 904.7,232.2"/>
+<circle cx="566.6" cy="204.8" r="2.7" fill="#dc2626"/>
+<circle cx="566.6" cy="250.6" r="2.7" fill="#2563eb"/>
+<circle cx="602.2" cy="195.4" r="2.7" fill="#dc2626"/>
+<circle cx="602.2" cy="239.5" r="2.7" fill="#2563eb"/>
+<circle cx="642.0" cy="182.2" r="2.7" fill="#dc2626"/>
+<circle cx="642.0" cy="233.9" r="2.7" fill="#2563eb"/>
+<circle cx="681.0" cy="170.1" r="2.7" fill="#dc2626"/>
+<circle cx="681.0" cy="219.1" r="2.7" fill="#2563eb"/>
+<circle cx="709.3" cy="160.9" r="2.7" fill="#dc2626"/>
+<circle cx="709.3" cy="208.3" r="2.7" fill="#2563eb"/>
+<circle cx="744.2" cy="150.8" r="2.7" fill="#dc2626"/>
+<circle cx="744.2" cy="195.6" r="2.7" fill="#2563eb"/>
+<circle cx="788.3" cy="137.6" r="2.7" fill="#dc2626"/>
+<circle cx="788.3" cy="178.1" r="2.7" fill="#2563eb"/>
+<circle cx="815.3" cy="129.1" r="2.7" fill="#dc2626"/>
+<circle cx="815.3" cy="164.7" r="2.7" fill="#2563eb"/>
+<circle cx="859.3" cy="115.3" r="2.7" fill="#dc2626"/>
+<circle cx="859.3" cy="161.1" r="2.7" fill="#2563eb"/>
+<circle cx="904.7" cy="101.5" r="2.7" fill="#dc2626"/>
+<circle cx="904.7" cy="129.6" r="2.7" fill="#2563eb"/>
+<text x="554" y="104" class="lbl" fill="#dc2626">H_50(p): slope 1.1980 (theory 1.200)</text>
+<text x="554" y="117" class="lbl" fill="#2563eb">psi(rad_min): slope 1.361 (17b: 1666x sqrt(p))</text>
+<text x="554" y="130" class="lbl" fill="#059669">Pollard rho O(sqrt(p)): slope 0.500</text>
+<rect x="20" y="336" width="450" height="265" rx="6" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
+<text x="32" y="354" class="ptitle">Panel 3A: Exact Mordell-Weil Denominator Digit Blowup (d([m]P)^3 ~ exp(c m^2))</text>
+<line x1="70" y1="561" x2="450" y2="561" class="axis"/>
+<line x1="70" y1="370" x2="70" y2="561" class="axis"/>
+<line x1="70" y1="561.0" x2="450" y2="561.0" class="grid"/>
+<text x="64" y="564.0" text-anchor="end" class="lbl">0</text>
+<line x1="70" y1="515.5" x2="450" y2="515.5" class="grid"/>
+<text x="64" y="518.5" text-anchor="end" class="lbl">100</text>
+<line x1="70" y1="470.0" x2="450" y2="470.0" class="grid"/>
+<text x="64" y="473.0" text-anchor="end" class="lbl">200</text>
+<line x1="70" y1="424.6" x2="450" y2="424.6" class="grid"/>
+<text x="64" y="427.6" text-anchor="end" class="lbl">300</text>
+<line x1="70" y1="379.1" x2="450" y2="379.1" class="grid"/>
+<text x="64" y="382.1" text-anchor="end" class="lbl">400</text>
+<text x="133.3" y="574" text-anchor="middle" class="lbl">m=5</text>
+<text x="196.7" y="574" text-anchor="middle" class="lbl">m=10</text>
+<text x="260.0" y="574" text-anchor="middle" class="lbl">m=15</text>
+<text x="323.3" y="574" text-anchor="middle" class="lbl">m=20</text>
+<text x="386.7" y="574" text-anchor="middle" class="lbl">m=25</text>
+<text x="450.0" y="574" text-anchor="middle" class="lbl">m=30</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="1.9" points="82.7,560.5 95.3,560.5 108.0,560.5 120.7,560.5 133.3,560.5 146.0,560.5 158.7,560.1 171.3,559.6 184.0,559.6 196.7,560.1 209.3,558.7 222.0,558.7 234.7,558.3 247.3,557.8 260.0,557.4 272.7,558.3 285.3,556.5 298.0,556.0 310.7,555.5 323.3,555.1 336.0,554.2 348.7,553.7 361.3,552.8 374.0,551.9 386.7,551.5 399.3,551.5 412.0,549.6 424.7,549.2 437.3,548.3 450.0,547.4"/>
+<line x1="78" y1="379" x2="92" y2="379" stroke="#dc2626" stroke-width="2"/>
+<text x="96" y="382" class="lbl">37a1 (N=37, r=1, slope=2.03, m30=30d)</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.9" points="82.7,560.5 95.3,560.5 108.0,560.5 120.7,560.5 133.3,560.5 146.0,560.1 158.7,560.5 171.3,559.6 184.0,559.2 196.7,559.2 209.3,559.2 222.0,558.3 234.7,557.8 247.3,557.8 260.0,556.5 272.7,556.0 285.3,555.5 298.0,555.5 310.7,554.2 323.3,553.3 336.0,552.8 348.7,551.9 361.3,551.0 374.0,550.1 386.7,551.9 399.3,548.3 412.0,547.4 424.7,546.4 437.3,545.5 450.0,544.2"/>
+<line x1="78" y1="392" x2="92" y2="392" stroke="#2563eb" stroke-width="2"/>
+<text x="96" y="395" class="lbl">43a1 (N=43, r=1, slope=2.02, m30=37d)</text>
+<polyline fill="none" stroke="#7c3aed" stroke-width="1.9" points="82.7,560.5 95.3,560.5 108.0,560.5 120.7,560.5 133.3,560.5 146.0,559.6 158.7,559.6 171.3,559.6 184.0,558.7 196.7,558.3 209.3,557.4 222.0,556.9 234.7,557.4 247.3,555.5 260.0,554.6 272.7,553.7 285.3,552.8 298.0,552.8 310.7,551.0 323.3,549.6 336.0,549.2 348.7,547.4 361.3,546.4 374.0,545.1 386.7,543.7 399.3,543.3 412.0,540.5 424.7,539.2 437.3,537.8 450.0,536.0"/>
+<line x1="78" y1="405" x2="92" y2="405" stroke="#7c3aed" stroke-width="2"/>
+<text x="96" y="408" class="lbl">53a1 (N=53, r=1, slope=2.02, m30=55d)</text>
+<polyline fill="none" stroke="#d97706" stroke-width="1.9" points="82.7,560.5 95.3,560.5 108.0,560.5 120.7,560.5 133.3,560.5 146.0,560.1 158.7,559.6 171.3,559.6 184.0,558.7 196.7,558.7 209.3,558.3 222.0,557.4 234.7,556.9 247.3,556.5 260.0,555.5 272.7,556.9 285.3,554.2 298.0,553.3 310.7,552.4 323.3,551.5 336.0,551.0 348.7,549.6 361.3,548.3 374.0,547.4 386.7,546.0 399.3,545.1 412.0,544.2 424.7,542.4 437.3,541.4 450.0,539.6"/>
+<line x1="78" y1="418" x2="92" y2="418" stroke="#d97706" stroke-width="2"/>
+<text x="96" y="421" class="lbl">61a1 (N=61, r=1, slope=2.01, m30=47d)</text>
+<polyline fill="none" stroke="#059669" stroke-width="1.9" points="82.7,560.5 95.3,560.1 108.0,559.2 120.7,557.8 133.3,556.0 146.0,554.2 158.7,551.0 171.3,547.8 184.0,544.6 196.7,541.4 209.3,536.4 222.0,531.9 234.7,526.4 247.3,521.0 260.0,515.1 272.7,509.6 285.3,502.3 298.0,495.1 310.7,487.3 323.3,480.1 336.0,471.4 348.7,462.8 361.3,453.2 374.0,443.7 386.7,433.7 399.3,425.9 412.0,412.7 424.7,401.4 437.3,389.6 450.0,378.2"/>
+<line x1="78" y1="431" x2="92" y2="431" stroke="#059669" stroke-width="2"/>
+<text x="96" y="434" class="lbl">389a1 (N=389, r=2, slope=2.01, m30=402d)</text>
+<line x1="70" y1="515.5" x2="450" y2="515.5" stroke="#9ca3af" stroke-dasharray="4,2"/>
+<text x="446" y="511.5" text-anchor="end" class="ann">389a1 m=15: 101 digits</text>
+<rect x="490" y="336" width="450" height="265" rx="6" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
+<text x="502" y="354" class="ptitle">Panel 3B: Free-Lift Expected Work S_lift vs Matched W=16 Pollard rho (14..20b)</text>
+<line x1="540" y1="561" x2="920" y2="561" class="axis"/>
+<line x1="540" y1="370" x2="540" y2="561" class="axis"/>
+<line x1="540" y1="561.0" x2="920" y2="561.0" class="grid"/>
+<text x="534" y="564.0" text-anchor="end" class="lbl">0</text>
+<line x1="540" y1="517.6" x2="920" y2="517.6" class="grid"/>
+<text x="534" y="520.6" text-anchor="end" class="lbl">10</text>
+<line x1="540" y1="474.2" x2="920" y2="474.2" class="grid"/>
+<text x="534" y="477.2" text-anchor="end" class="lbl">20</text>
+<line x1="540" y1="430.8" x2="920" y2="430.8" class="grid"/>
+<text x="534" y="433.8" text-anchor="end" class="lbl">30</text>
+<line x1="540" y1="387.4" x2="920" y2="387.4" class="grid"/>
+<text x="534" y="390.4" text-anchor="end" class="lbl">40</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.2" points="571.7,537.0 635.0,525.8 698.3,510.4 761.7,493.6 825.0,464.1 888.3,387.1"/>
+<polyline fill="none" stroke="#059669" stroke-width="2.2" points="571.7,549.9 635.0,550.5 698.3,553.7 761.7,551.5 825.0,552.8 888.3,552.4"/>
+<circle cx="571.7" cy="537.0" r="3.2" fill="#dc2626"/>
+<circle cx="571.7" cy="549.9" r="3.2" fill="#059669"/>
+<text x="571.7" y="574" text-anchor="middle" class="lbl">14b</text>
+<text x="571.7" y="530.0" text-anchor="middle" class="lbl">2.2x</text>
+<circle cx="635.0" cy="525.8" r="3.2" fill="#dc2626"/>
+<circle cx="635.0" cy="550.5" r="3.2" fill="#059669"/>
+<text x="635.0" y="574" text-anchor="middle" class="lbl">15b</text>
+<text x="635.0" y="518.8" text-anchor="middle" class="lbl">3.4x</text>
+<circle cx="698.3" cy="510.4" r="3.2" fill="#dc2626"/>
+<circle cx="698.3" cy="553.7" r="3.2" fill="#059669"/>
+<text x="698.3" y="574" text-anchor="middle" class="lbl">16b</text>
+<text x="698.3" y="503.4" text-anchor="middle" class="lbl">6.9x</text>
+<circle cx="761.7" cy="493.6" r="3.2" fill="#dc2626"/>
+<circle cx="761.7" cy="551.5" r="3.2" fill="#059669"/>
+<text x="761.7" y="574" text-anchor="middle" class="lbl">17b</text>
+<text x="761.7" y="486.6" text-anchor="middle" class="lbl">7.1x</text>
+<circle cx="825.0" cy="464.1" r="3.2" fill="#dc2626"/>
+<circle cx="825.0" cy="552.8" r="3.2" fill="#059669"/>
+<text x="825.0" y="574" text-anchor="middle" class="lbl">18b</text>
+<text x="825.0" y="457.1" text-anchor="middle" class="lbl">11.8x</text>
+<circle cx="888.3" cy="387.1" r="3.2" fill="#dc2626"/>
+<circle cx="888.3" cy="552.4" r="3.2" fill="#059669"/>
+<text x="888.3" y="574" text-anchor="middle" class="lbl">20b</text>
+<text x="888.3" y="380.1" text-anchor="middle" class="lbl">20.3x</text>
+<text x="548" y="384" class="lbl" fill="#dc2626">Free-lift search S_lift = (N/M_ball)/sqrt(N) (20b: 40.06)</text>
+<text x="548" y="397" class="lbl" fill="#059669">Matched W=16 Pollard rho S_rho (120/120 ok, 20b: 1.976)</text>
+<text x="548" y="410" class="ann">Planted: 120/120 | Cold hits: 0/7,680 (exp 5.10, z=-2.26)</text>
+</svg>

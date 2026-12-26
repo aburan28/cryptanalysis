@@ -1,0 +1,3 @@
+# Coordinate panel frozen before search
+
+The Rust SHA-256 generator produced [panel.json](panel.json), SHA-256 `f6c3c7196dfeba3aa9f694ec14ad399835dc2274eb126c39efaf4cd2665b5751`, from the committed [seed manifest](SEEDS.json), SHA-256 `112daf12336fb8618b188fffd8864603c77fd009108fa5f36ed3f0448f47f383`. The first accepted counters were one and four. The Rust query recomputes both coordinate targets and rejects any changed panel. Query blind-0 branch 0 once at 60 seconds/4 GiB/1,000,000 conflicts and apply the frozen endpoint-activation and 100-conflict telemetry gate before the remaining seven branches. [pcc:unverified]

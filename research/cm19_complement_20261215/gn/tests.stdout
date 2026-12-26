@@ -1,0 +1,47 @@
+
+running 1 test
+test eleven::cm19_numerator_admission ... {"a":2,"cofactor":1525,"k":1,"twist":16775}
+{"a":2,"cofactor":1525,"k":1,"twist":16775}
+{"accepted":1,"claimed":0,"control":[17070,19470,1302,55],"counts":[723,167,102,14],"level":0}
+{"accepted":0,"claimed":0,"control":[36320,41030,1852,22],"counts":[14123,15787,813,14],"level":1}
+{"accepted":0,"claimed":0,"control":[34570,39000,1766,22],"counts":[14723,16167,642,14],"level":2}
+{"accepted":0,"claimed":0,"control":[32820,36970,1680,22],"counts":[12723,13907,582,14],"level":3}
+{"accepted":0,"claimed":0,"control":[31070,34940,1594,22],"counts":[11923,12967,534,14],"level":4}
+{"accepted":0,"claimed":0,"control":[36320,41030,1852,22],"counts":[2423,2097,159,14],"level":5}
+{"accepted":0,"claimed":0,"control":[17500,20400,860,11],"counts":[2423,2097,159,14],"level":6}
+{"accepted":1,"claimed":1,"control":[17070,19470,1302,55],"counts":[723,167,102,14],"level":0}
+{"accepted":1,"claimed":1,"control":[74820,86900,4382,66],"counts":[14123,15787,813,14],"level":1}
+{"accepted":0,"claimed":1,"control":[50420,57670,2761,33],"counts":[14723,16167,642,14],"level":2}
+{"accepted":0,"claimed":1,"control":[43320,49400,2394,33],"counts":[12723,13907,582,14],"level":3}
+{"accepted":0,"claimed":1,"control":[39820,45310,2200,33],"counts":[11923,12967,534,14],"level":4}
+{"accepted":0,"claimed":1,"control":[36320,41050,1864,22],"counts":[2423,2097,159,14],"level":5}
+{"accepted":0,"claimed":1,"control":[17500,20400,860,11],"counts":[2423,2097,159,14],"level":6}
+{"accepted":1,"claimed":2,"control":[17070,19470,1302,55],"counts":[723,167,102,14],"level":0}
+{"accepted":1,"claimed":2,"control":[74820,86900,4382,66],"counts":[14123,15787,813,14],"level":1}
+{"accepted":1,"claimed":2,"control":[85420,99250,4987,77],"counts":[14723,16167,642,14],"level":2}
+{"accepted":0,"claimed":2,"control":[59170,67870,3269,44],"counts":[12723,13907,582,14],"level":3}
+{"accepted":0,"claimed":2,"control":[50320,57560,2806,44],"counts":[11923,12967,534,14],"level":4}
+{"accepted":0,"claimed":2,"control":[36320,41050,1864,22],"counts":[2423,2097,159,14],"level":5}
+{"accepted":0,"claimed":2,"control":[17500,20400,860,11],"counts":[2423,2097,159,14],"level":6}
+{"accepted":1,"claimed":3,"control":[17070,19470,1302,55],"counts":[723,167,102,14],"level":0}
+{"accepted":1,"claimed":3,"control":[74820,86900,4382,66],"counts":[14123,15787,813,14],"level":1}
+{"accepted":1,"claimed":3,"control":[85420,99250,4987,77],"counts":[14723,16167,642,14],"level":2}
+{"accepted":1,"claimed":3,"control":[90670,105380,5323,88],"counts":[12723,13907,582,14],"level":3}
+{"accepted":0,"claimed":3,"control":[66170,76030,3681,55],"counts":[11923,12967,534,14],"level":4}
+{"accepted":0,"claimed":3,"control":[36320,41050,1864,22],"counts":[2423,2097,159,14],"level":5}
+{"accepted":0,"claimed":3,"control":[17500,20400,860,11],"counts":[2423,2097,159,14],"level":6}
+{"accepted":1,"claimed":4,"control":[17070,19470,1302,55],"counts":[723,167,102,14],"level":0}
+{"accepted":1,"claimed":4,"control":[74820,86900,4382,66],"counts":[14123,15787,813,14],"level":1}
+{"accepted":1,"claimed":4,"control":[85420,99250,4987,77],"counts":[14723,16167,642,14],"level":2}
+{"accepted":1,"claimed":4,"control":[90670,105380,5323,88],"counts":[12723,13907,582,14],"level":3}
+{"accepted":1,"claimed":4,"control":[94170,109470,5563,99],"counts":[11923,12967,534,14],"level":4}
+{"accepted":0,"claimed":4,"control":[36320,41050,1864,22],"counts":[2423,2097,159,14],"level":5}
+{"accepted":0,"claimed":4,"control":[17500,20400,860,11],"counts":[2423,2097,159,14],"level":6}
+{"all_products":839542,"fixture":[458506,517040,21874,507],"negative":[153660,162680,7569,280],"positive":[141645,153265,7386,210],"setup":[85731,98590,3452,43]}
+{"a":2,"cofactor":1525,"k":1,"twist":16775}
+{"a":2,"cofactor":1525,"k":1,"twist":16775}
+{"cases":55,"extra_setup":[544237,615630,25446,550],"pair_costs":[274200,238800],"pairs":196,"panel":[1973950,405170,307670]}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.68s
+

@@ -9,7 +9,6 @@
 .github/workflows/chained-transfer-induced-proof.yml
 .github/workflows/cloud-ecc2k130.yml
 .github/workflows/cloud.yml
-.github/workflows/codeql.yml
 .github/workflows/compact-s3-exact-base.yml
 .github/workflows/curve-identities.yml
 .github/workflows/disable-retired-workflows.yml

@@ -1,0 +1,5 @@
+name = "koblitz-setup-phase-vs-rho"
+defaultTargets = ["KoblitzSetupPhaseVsRho"]
+
+[[lean_lib]]
+name = "KoblitzSetupPhaseVsRho"

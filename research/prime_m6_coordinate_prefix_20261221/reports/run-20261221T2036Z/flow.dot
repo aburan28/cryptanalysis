@@ -1,0 +1,10 @@
+digraph flow {
+  graph [rankdir=LR, bgcolor="white", fontname="Helvetica", label="Run 20261221T2036Z · exact six-summand screen", labelloc=t, fontsize=16, nodesep=.3];
+  node [shape=box, style="rounded,filled", fillcolor="#f2f6fa", color="#57748a", fontname="Helvetica", fontsize=14, margin=.13];
+  base [label="6B points\nsix disjoint lists"];
+  pairs [label="3B² full-point\npair-sum rows"];
+  thin [label="x bucket vs\nmatched random"];
+  four [label="D-key four-sum\ndictionary"];
+  probe [label="Q+[a]G−third pair\nlookup + re-sum"];
+  base -> pairs -> thin -> four -> probe;
+}

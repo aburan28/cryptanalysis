@@ -1,0 +1,44 @@
+{
+  "study_id": "PRIME-GENERAL-M-ARITY-MITM-SEMAEV-EXPONENT-WALL-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T08:00:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612258001,
+  "streams": {
+    "curve_gen": 202612258011,
+    "target_q": 202612258012,
+    "rho_targets": 202612258013,
+    "rho_walks": 202612258014,
+    "panel1_oracle_relations": 202612258015,
+    "panel2_mitm_relations": 202612258016,
+    "panel3_semaev_verify": 202612258017
+  },
+  "panel1_curve_bits": [
+    12, 12, 12, 13, 13, 13, 14, 14, 14,
+    15, 15, 15, 16, 16, 16, 17, 17, 17,
+    18, 18, 18, 19, 19, 19, 20, 20, 20
+  ],
+  "panel1_arities": [2, 3, 4, 5],
+  "panel2_max_bits": 18,
+  "panel2_mitm_pairs": [
+    [2, 1],
+    [3, 2],
+    [4, 2],
+    [4, 3],
+    [5, 3]
+  ],
+  "rho_params": {
+    "walk_width": 16,
+    "r_adding": 16,
+    "targets_per_curve": 4
+  },
+  "panel3_params": {
+    "arities": [2, 3, 4, 5, 6, 7, 8],
+    "mitm_a_list": [1, 2, 3, 4, 5, 10],
+    "target_bits": 256,
+    "symbolic_prime": 10007,
+    "symbolic_curve_a": 3,
+    "symbolic_curve_b": 7,
+    "vanishing_checks_per_arity": 64
+  }
+}

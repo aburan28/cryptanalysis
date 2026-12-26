@@ -1,0 +1,212 @@
+schema: crypto.experiment/v1
+id: EXP-PBIN-001
+version: 1
+title: Prime-field E(F_p) Boolean Fourier analysis — exact variable influences, noise stability, low-degree weight, and LMN learning barrier
+status: draft
+owner: antigravity-wave64d
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - boolean-fourier-analysis
+  - fwht
+  - variable-influence
+  - noise-stability
+  - lmn-learning
+  - goldreich-levin
+  - lean4
+links:
+  protocol: research/prime_field_boolean_influence_noise_lmn_20261225/PROTOCOL.md
+  results: research/prime_field_boolean_influence_noise_lmn_20261225/REPORT.md
+question:
+  summary: >-
+    Determine via exact 2^b Fast Walsh-Hadamard Transforms across b in {10, 12, 14, 16}
+    whether prime-order E(F_p) scalar-multiplication predicates exhibit any bit-influence
+    concentration (KKL/Friedgut), noise stability (Stab_rho), low-degree Fourier weight
+    (W^{<= d}), Goldreich-Levin heavy characters, or LMN degree-2 learnability relative to
+    structured positive controls and matched 20x random-function nulls [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do structured positive controls (3-Junta, Maj_b, LTF, MSB(3*k mod p), and live
+        anomalous #E(F_p)=p Smart-lifted MSB) verify exact Parseval < 1e-12, low total
+        influence I[f] << b/2, high noise stability Stab_{0.9} > 0.70, concentrated W^{<= 2},
+        100% Goldreich-Levin heavy-character detection, and 85%..100% live LMN degree-2
+        held-out prediction accuracy [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 24 prime-order E(F_p) curves (b in {10, 12, 14, 16}) and 5 balanced coordinate
+        predicates, do per-bit influences Inf_i, total influence I[f]/(b/2), noise stability
+        Stab_rho (rho in {0.5, 0.8, 0.9, 0.95}), low-degree weight W^{<= d} (d in {1, 2, 3, 4}),
+        and max |hat{f}(S)| match uniform random Boolean functions (max |pooled Z| < 2.0)
+        against matched 20x random-function nulls [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 16 prime-order E(F_p) curves (b in {10, 12, 14, 16}) and 5 predicates, do live
+        degree-2 LMN learners collapse to 50.0% (+/- 1%, max |pooled Z| < 2.0) held-out accuracy
+        with 0 Goldreich-Levin heavy coefficients above tau = 4*sqrt(b/2^b), while 64/64
+        matched W=16 Pollard rho solves verify exact O(2^{b/2}) recovery [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can exact Boolean Parseval, the influence-degree identity, the noise-stability Fourier
+        formula, and the LMN low-degree approximation and disagreement lower bounds be proved
+        constructively in zero-dep core Lean 4 v4.34.1 (>= 55 theorems, 0 sorry, < 15 s)
+        [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        All positive controls (1A and anomalous Smart-lift 1B, 87,040/87,040 exact lifts)
+        verify Parseval < 1e-12, I[f] << b/2, Stab_{0.9} > 0.70, W^{<= 2} > 0.60, 100% GL
+        heavy-character detection, and 85%..100% LMN held-out accuracy (100.0% on 1B)
+        [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Across 24 prime-order curves and 5 predicates (120 exact FWHT spectra), Inf_i = 0.500
+        +/- O(2^{-b/2}) uniformly across all bit positions and I[f]/(b/2) matches 1.000 with
+        max |pooled Z| < 2.0 against 20x random nulls [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q2]
+      text: >-
+        For rho in {0.5, 0.8, 0.9, 0.95}, Stab_rho(f) matches ((1+rho)/2)^b, ||T_rho f||_2^2
+        matches ((1+rho^2)/2)^b, and distinct-point Stab_rho^{!=}(f) collapses to 0.000 with
+        max |pooled Z| < 2.0 across all (predicate, rho) pairs [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q2]
+      text: >-
+        For d in {1, 2, 3, 4}, W^{<= d}[f] matches sum_{j<=d} binom(b,j)/2^b (max |pooled Z| < 2.0),
+        decaying exponentially from b=10 to b=16 [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q3]
+      text: >-
+        Live degree-2 LMN learners achieve 50.0% (|acc - 0.50| < 0.01, max |pooled Z| < 2.0)
+        held-out accuracy on 16 prime-order curves x 5 predicates with 0 Fourier coefficients
+        above tau = 4*sqrt(b/2^b), while 64/64 matched W=16 Pollard rho solves verify O(2^{b/2})
+        recovery [pcc:unverified].
+      confidence: 0.98
+    - id: P6
+      about: [Q4]
+      text: >-
+        lean/BooleanInfluenceNoiseLmn.lean compiles cleanly under leanprover/lean4:v4.34.1 in
+        < 15 s with >= 55 theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-boolean-influence-noise-lmn-20261225
+paths:
+  root: research/prime_field_boolean_influence_noise_lmn_20261225
+  out: research/prime_field_boolean_influence_noise_lmn_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep FWHT/LMN/GL/Rho crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_boolean_influence_noise_lmn_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_boolean_influence_noise_lmn_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_boolean_influence_noise_lmn_20261225/native/target/release/prime_boolean_lmn
+      - --seeds
+      - research/prime_field_boolean_influence_noise_lmn_20261225/SEEDS.json
+      - --out
+      - research/prime_field_boolean_influence_noise_lmn_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_boolean_influence_noise_lmn_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        All Control 1A and Control 1B (87,040/87,040 Smart lifts) verify Parseval < 1e-12,
+        I[f] << b/2, Stab_{0.9} > 0.70, W^{<= 2} > 0.60, 100% GL detection, and 85%..100%
+        LMN held-out accuracy [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: FWHT, influence, noise stability, GL heavy-character
+        extraction, and live LMN degree-2 learning reliably detect low-degree / noise-stable
+        structure whenever present [pcc:unverified].
+    - id: R2
+      about: [Q2, Q3]
+      when: >-
+        All 120 prime-order E(F_p) FWHT spectra verify Parseval < 1e-12, Inf_i = 0.500 +/- O(2^{-b/2}),
+        I[f]/(b/2) = 1.000, Stab_rho matches random baseline, W^{<= d} matches binomial fraction
+        (all max |pooled Z| < 2.0), live LMN accuracy is 50.0% (|acc - 0.50| < 0.01), GL finds
+        0 heavy coefficients above tau = 4*sqrt(b/2^b), and 64/64 W=16 Pollard rho solves verify
+        [k_rec]G == Q [pcc:unverified].
+      verdict: >-
+        Negative prime-order E(F_p) learning obstruction confirmed: scalar-multiplication
+        predicates behave indistinguishably from uniform random Boolean functions under exact
+        Fourier influence, noise stability, low-degree weight, GL extraction, and LMN learning
+        [pcc:unverified].
+    - id: R3
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 55 theorems, 0 sorry, and standard
+        axioms only [pcc:unverified].
+      verdict: >-
+        Boolean Parseval, influence-degree, noise-stability Fourier, and LMN approximation and
+        disagreement lower bounds certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any FWHT Parseval error >= 1e-12 or direct-vs-Fourier influence discrepancy >= 1e-12.
+    - Any anomalous Smart-lift recovery mismatch k_smart != k.
+    - Any prime-order curve failing exact prime order N > 2^{b+1} or any Pollard rho solve failing [k_rec]G == Q.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_boolean_influence_noise_lmn_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_boolean_influence_noise_lmn_20261225/REPORT.md
+    - research/prime_field_boolean_influence_noise_lmn_20261225/REPORT.svg
+    - research/prime_field_boolean_influence_noise_lmn_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-boolean-influence-noise-lmn
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

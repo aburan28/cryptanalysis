@@ -1,0 +1,35 @@
+{
+  "schema": "prime-m3-functional-reduction-instrument/v1",
+  "source": {
+    "repository": "isogeny-labs/cryptanalysis",
+    "commit": "e32e97c6f3662ed9101d43e8b9dd29457890edde",
+    "rustc": "1.98.0 (88d9e12ae 2026-08-18)",
+    "msrv_check": "1.78.0"
+  },
+  "protocol_sha256": "456736bab71ef3c33638f7bf1541d307b6ce3a1fa23ce330cd87e3de32e0d423",
+  "input_sha256": "a30d0772b246f05bcc0b33348e3c0a1d8f59ce355b13b65e5f0e1a107e9d6992",
+  "binaries": {
+    "m3-functional-cnf": "fc92d0d99a57f1d26567969e30db2066979b14a4e575d81f2fc6a4f681ce210a",
+    "m3-cnf-replay": "ab0a1754d97b300c53d3cd6aee34c4060fe661ad76566e409cdf2dbf9e5de10e",
+    "cadical-2.1.3": "4acf586001aa286dff6e1a390a273023c3160f0175aba2693e3e6a0065089e70",
+    "drat-trim": "e0be57a73addb80cd2e9321c7c42c17e2d52065fad7ca4c0799e63584101a1a6"
+  },
+  "planted_cnf": {
+    "variables": 101381,
+    "clauses": 358310,
+    "sha256": "20ba269b5dd0febc8a80ff00b00b61f2a3ce437867cebfb0eabaa22d85aafcf1"
+  },
+  "qualification": {
+    "native_tests": "17/17 pass",
+    "existing_emitter_tests": "4/4 pass",
+    "f5_pairs_per_operation": 25,
+    "production_auxiliaries_functionally_defined": true,
+    "full_planted_native_replay": "pass",
+    "corrupted_auxiliary_witness": "rejected",
+    "msrv_all_targets": "pass",
+    "clippy": "five pre-existing library findings; none in functional emitter",
+    "solver_outcomes_observed": false,
+    "pre_run": true
+  },
+  "wall_time_comparison": false
+}

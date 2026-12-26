@@ -1,0 +1,17 @@
+error: the loop variable `j` is only used to index `minima`
+    --> suite/tests/cm19/kernels.rs:5723:22
+     |
+5723 |             for j in 0..=usize::from(sep) {
+     |                      ^^^^^^^^^^^^^^^^^^^^
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#needless_range_loop
+     = note: `-D clippy::needless-range-loop` implied by `-D warnings`
+     = help: to override `-D warnings` add `#[allow(clippy::needless_range_loop)]`
+help: consider using an iterator
+     |
+5723 -             for j in 0..=usize::from(sep) {
+5723 +             for <item> in minima.iter_mut().take(usize::from(sep) + 1) {
+     |
+
+error: aborting due to 1 previous error
+

@@ -1,0 +1,20 @@
+{
+  "command": [
+    "timeout",
+    "120s",
+    "/workspace/scratch/cryptanalysis/suite/target/release/deps/cryptanalysis_suite-cf2329839714d407",
+    "cryptanalysis::projected_five_union_sat::tests::exact_union_five_s3_lazy_first_bridge_fixed_witness_replays",
+    "--exact",
+    "--nocapture"
+  ],
+  "binary_sha256": "3308184a715e850a1df55ebd5ae27844c74adac43164646ef09df128d2db0652",
+  "returncode": 101,
+  "wall_s": 24.826066109999374,
+  "child_user_s": 14.359488,
+  "child_sys_s": 10.332014,
+  "peak_child_rss_kb": 2395496,
+  "wall_cap_s": 120,
+  "address_space_cap_bytes": 4294967296,
+  "stdout_sha256": "5dbb98f57a3144fac20c00f076285d7168cd15a49ade596c691a6aa2791f013b",
+  "stderr_sha256": "45f8ff94890ed0f675daaec8456a762dac3a59c104cf3513c73df2fd156f77e9"
+}

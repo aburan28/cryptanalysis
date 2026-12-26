@@ -1,0 +1,25 @@
+\input{joint-common}
+\begin{document}
+\heading{JOINT OPTIMIZATION / EM--ES}{Choosing the forward and return maps together}
+Require a polarized forward map acting by $(x,y)\mapsto(y,x+y)$ on rational pairs and a polarized return recovering both inputs on $H^2$. The least product of multipliers stays at 1,036,104,951,735 when both maps can vary.
+\subhead{Which determinants are possible?}
+Below the fixed-map bound every exact product is scalar $\lambda I$, with $\lambda=1+(\pi^{11}-1)z$. Remove common content by writing $A=\gamma A_0$ with primitive $A_0$. The return is
+\[
+ B=\frac{\lambda}{\gamma\det A_0}\operatorname{adj}(A_0).
+\]
+Its entries are integral precisely when $\gamma\det A_0$ divides $\lambda$, since the adjugate entries generate the unit ideal. The \evidence{em/tests.stdout}{determinant filter} retains 2,842 combinations.
+\subhead{Balance among the ties}
+The \evidence{en/tests.stdout}{first search} and \evidence{eo/tests.stdout}{reverse reconstruction} give eight pairs, including the fixed forward map. The \evidence{eq/tests.stdout}{separable search} and \evidence{er/tests.stdout}{reverse check} give two at the higher total of 2,525,004,763,200.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Choice & Forward & Return\\
+\midrule
+Fixed minimum forward & 21 & 49,338,331,035\\
+Balanced at minimum total & 13,965 & 74,192,979\\
+Balanced at separable minimum & 11,280 & 223,847,940\\
+\bottomrule\end{tabular}
+\end{center}
+\subhead{What happens on coordinates?}
+The best \evidence{ep/tests.stdout}{literal loop} took 84,740,079 base products for 121 pairs. Using \evidence{es/tests.stdout}{least norm coefficients} gave a best count of 73,680,195 and raised costs for two loops. Both presentations agree at every intermediate point. The integer control uses only 8,691,942 by allowing different intermediate points with the same rational action and exact recovery.
+\finishreport
+\end{document}

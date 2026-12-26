@@ -1,0 +1,27 @@
+
+running 1 test
+test kernels::cm19_shortest_polar ... {"after":10,"before":1,"depth":0,"first":[null,null,null,null,null,null,null,null,null,null]}
+{"after":28,"before":24,"depth":1,"first":[null,null,null,null,null,null,null,null,null,null]}
+{"after":98,"before":68,"depth":2,"first":[null,null,null,null,null,null,null,null,null,null]}
+{"after":300,"before":208,"depth":3,"first":[null,null,null,null,null,null,null,null,null,null]}
+{"after":784,"before":660,"depth":4,"first":[null,null,null,null,null,null,null,null,null,null]}
+{"after":2024,"before":1900,"depth":5,"first":[null,null,null,null,null,null,null,null,null,null]}
+{"depth":6,"k":2,"matrix":[[-115,-48],[44,-44],[221,23],[169,84]],"steps":[144,10,23,11,37,16,15]}
+{"depth":6,"k":9,"matrix":[[-115,-48],[44,-44],[0,-42],[183,48]],"steps":[144,10,23,11,37,16,13]}
+{"after":3976,"before":5584,"depth":6,"first":[null,6,null,null,null,null,null,null,6,null]}
+{"depth":7,"k":5,"matrix":[[72,117],[-330,-33],[-297,-108],[18,-117]],"steps":[144,1,23,11,17,1,26,13]}
+{"depth":7,"k":6,"matrix":[[72,117],[-330,-33],[-450,-54],[-117,-147]],"steps":[144,1,23,11,17,1,26,15]}
+{"after":5112,"before":15116,"depth":7,"first":[null,6,null,null,7,7,null,null,6,null]}
+{"depth":8,"k":4,"matrix":[[457,51],[66,55],[-132,57],[51,-51]],"steps":[144,15,36,38,20,4,38,26,13]}
+{"depth":8,"k":7,"matrix":[[457,51],[66,55],[232,298],[-370,7]],"steps":[144,15,36,38,20,4,38,26,15]}
+{"after":5520,"before":34980,"depth":8,"first":[null,6,null,8,7,7,8,null,6,null]}
+{"depth":9,"k":1,"matrix":[[468,117],[-330,-33],[-297,-108],[414,-117]],"steps":[144,1,33,18,3,38,16,1,26,13]}
+{"depth":9,"k":10,"matrix":[[468,117],[-330,-33],[-54,342],[-513,-147]],"steps":[144,1,33,18,3,38,16,1,26,15]}
+{"after":5520,"before":54372,"depth":9,"first":[9,6,null,8,7,7,8,null,6,9]}
+{"depth":10,"k":3,"matrix":[[-1017,-873],[1188,-99],[2574,288],[1404,873]],"steps":[144,10,36,32,26,13,34,27,1,26,15]}
+{"depth":10,"k":8,"matrix":[[-1017,-873],[1188,-99],[2520,441],[477,513]],"steps":[144,10,36,32,26,13,34,27,1,26,13]}
+{"after":5520,"before":58048,"depth":10,"first":[9,6,10,8,7,7,8,10,6,9]}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 56 filtered out; finished in 1.36s
+

@@ -1,0 +1,183 @@
+schema: crypto.experiment/v1
+id: EXP-PRICF-001
+version: 1
+title: Real-quadratic function-field infrastructure and continued-fraction expansion on prime-order E(F_p)
+status: draft
+owner: antigravity-wave56a
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - real-quadratic
+  - infrastructure
+  - continued-fraction
+  - hyperelliptic-control
+  - lean4
+links:
+  protocol: research/prime_field_real_infrastructure_cf_20261225/PROTOCOL.md
+  results: research/prime_field_real_infrastructure_cf_20261225/REPORT.md
+question:
+  summary: >-
+    Test whether the birationally equivalent real-quadratic quartic model C_4 : Y^2 = D_4(X)
+    and its Artin-Stein continued-fraction infrastructure yield any relation-harvesting,
+    regulator-compression, or step-cost advantage over Weierstrass Pollard rho on prime-order
+    E(F_p), calibrated against a g=3 real-quadratic hyperelliptic positive control [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does the exact birational real-quadratic quartic model C_4 : Y^2 = D_4(X) on 24
+        prime-order E(F_p) curves (10..18b) exhibit regulator compression (R_CF < N),
+        multi-factor ideal splitting (deg Q_i >= 2), or anomalous partial-quotient degrees [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Using the identical Artin-Stein CF engine, do g=3 real-quadratic curves Y^2 = D_8(X)
+        genuinely split into 3 distinct degree-1 primes at ~1/6 rate, and do C_4 infrastructure
+        BSGS or Pollard rho beat matched Weierstrass W=16 Pollard rho in ops30 or scaling exponent [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Can the g=1 degree-1 irreducibility barrier, g>=2 splitting contrast, birational
+        group-order and prime-order regulator invariance (R=N), and Omega(sqrt(N)) birthday
+        floor be formally proved in zero-dep Lean 4 v4.34.1 with >= 35 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        All 12,000/12,000 birational checks pass, all 12/12 exhaustive 10..14b curves satisfy
+        exact R_CF == N and period L == N-1, and all 12/12 15..18b curves satisfy ord(D_inf) == N [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: >-
+        Across >100,000 reduced ideals on all 24 curves, 100.0% have deg(Q_i) <= 1 and 0
+        admit nontrivial multi-factor splittings into smaller-degree prime ideals [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q1]
+      text: >-
+        Partial-quotient degrees satisfy Pr[deg(a_i)=1] = (N-2)/(N-1) ~ 1 - 1/p and
+        Pr[deg(a_i)=2] = 1/(N-1) ~ 1/p with no anomalous root clustering [pcc:unverified].
+      confidence: 0.97
+    - id: P4
+      about: [Q2]
+      text: >-
+        Positive control g=3 curves Y^2 = D_8(X) over p in {31, 61, 101, 251} (32,000 ideals)
+        split completely into 3 distinct F_p-rational linear primes at rate in [0.12, 0.21] (~1/6) [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q2]
+      text: >-
+        Across 16 curves (12..18b, 384/384 verified solves), cf_infrastructure_bsgs,
+        cf_infrastructure_rho, and weierstrass_rho all scale with OLS exponent in [0.42, 0.58],
+        with cf_infrastructure_rho strictly >2.0x slower in ops30 than weierstrass_rho [pcc:unverified].
+      confidence: 0.96
+    - id: P6
+      about: [Q3]
+      text: >-
+        Zero-dep Lean 4 v4.34.1 formalization builds in <5s with >=35 theorems, 0 sorry,
+        and standard core axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-real-infrastructure-cf-20261225
+paths:
+  root: research/prime_field_real_infrastructure_cf_20261225
+  out: research/prime_field_real_infrastructure_cf_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_real_infrastructure_cf_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_real_infrastructure_cf_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1 and 2 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_real_infrastructure_cf_20261225/native/target/release/prime_real_infra_cf
+      - --seeds
+      - research/prime_field_real_infrastructure_cf_20261225/SEEDS.json
+      - --out
+      - research/prime_field_real_infrastructure_cf_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_real_infrastructure_cf_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        100% birational verification, 12/12 exhaustive R_CF == N, 12/12 bounded ord == N,
+        and 0 multi-factor splittings across >100,000 reduced ideals [pcc:unverified].
+      verdict: >-
+        Negative structural result: genus-1 real-quadratic CF infrastructure exhibits exact
+        regulator rigidity R_CF == N and zero smooth relation splitting [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        g=3 positive control splits completely into 3 linear primes at ~1/6 rate, while
+        all three E2E arms scale at OLS exponent ~0.50 with infrastructure >2x slower in ops30 [pcc:unverified].
+      verdict: >-
+        Negative algorithmic result: real-quadratic infrastructure offers zero sub-rho advantage
+        and strictly higher polynomial-step overhead than Weierstrass Pollard rho [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly with >=35 theorems, 0 sorry, standard axioms only [pcc:unverified].
+      verdict: >-
+        Formal g=1 irreducibility, regulator rigidity, and birthday floor certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any birational round-trip mismatch between Weierstrass E(F_p) and quartic C_4.
+    - Any E2E solve failing [k_rec]G == Q verification.
+    - Positive control g=3 complete 3-linear splitting rate outside [0.10, 0.23] or unverified roots.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_real_infrastructure_cf_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_real_infrastructure_cf_20261225/REPORT.md
+    - research/prime_field_real_infrastructure_cf_20261225/REPORT.svg
+    - research/prime_field_real_infrastructure_cf_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-real-infrastructure-cf
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

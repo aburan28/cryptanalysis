@@ -1,0 +1,24 @@
+{
+  "schema": "ecc2k130.dual_unary_stage/v1",
+  "stage": "build",
+  "command": [
+    "/workspace/.cargo/bin/cargo",
+    "+1.88.0",
+    "test",
+    "--release",
+    "--lib",
+    "--no-run",
+    "--manifest-path",
+    "/workspace/scratch/cryptanalysis/suite/Cargo.toml"
+  ],
+  "returncode": 0,
+  "wall_cap_s": null,
+  "address_space_cap_bytes": null,
+  "wall_s": 574.6731215889886,
+  "child_user_s": 1435.248073,
+  "child_sys_s": 63.97037,
+  "peak_child_rss_kb": 5358696,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "c0455f34604836b4d53f1b1dd6357641abdd823c9d477dc3a98a1df0ce20637c",
+  "binary_sha256": "adae2708e1be9327f383a2ff89a31d77a9f959fad19509c65b63384079452ca8"
+}

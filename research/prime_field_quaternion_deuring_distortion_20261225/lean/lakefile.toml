@@ -1,0 +1,6 @@
+name = "primeQuaternionDeuringDistortion"
+version = "0.1.0"
+defaultTargets = ["PrimeQuaternionDeuringDistortion"]
+
+[[lean_lib]]
+name = "PrimeQuaternionDeuringDistortion"

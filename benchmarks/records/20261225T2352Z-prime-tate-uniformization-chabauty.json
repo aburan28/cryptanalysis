@@ -1,0 +1,132 @@
+{
+  "branch": "research/prime-tate-uniformization-chabauty-20261225",
+  "closed_utc": "2026-12-25T23:52:49+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_tate_uniformization_chabauty_20261225/native/target/release/prime_tate_chabauty",
+        "--seeds",
+        "research/prime_field_tate_uniformization_chabauty_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-tate-uniformization-chabauty/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T23:52:44+00:00",
+      "wall_s": 3.848
+    }
+  ],
+  "commit": "a3af4a6d5f693d63028d135ac294d7f4c581fd04",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T23:52:44+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-tate-uniformization-chabauty"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T2352Z-prime-tate-uniformization-chabauty",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "nodal_28b_ic_over_sqrt_r",
+      "note": "Control 1A live F_p* index calculus trials / sqrt(r) at 28b (48/48 solves) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.8228
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "panel2_defect_smooth_z",
+      "note": "Panel 2 mean 64-smoothness Z-score across 54,000 defect pairs on 36 smooth curves [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.1931
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "panel2_t_deg_k8",
+      "note": "Panel 2 exact rational t-series degree at k=8 (floor(k^2/2) explosion) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 32.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "panel3_teich_annihilated",
+      "note": "Target 3C canonical/Teichmuller lifts with h_p=0 and I_2=0 mod p^{k-1} (768/768) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 768.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "panel3_det_lift_r2_k",
+      "note": "Target 3C non-canonical deterministic minimal-integer lift mean OLS R^2 vs k [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.005257
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "lean_theorem_count",
+      "note": "Zero-dep core Lean 4 v4.34.1 proved theorems (0 sorry, standard axioms only) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 82.0
+    }
+  ],
+  "problem": "ecdlp:prime-tate-uniformization-chabauty",
+  "raw": [
+    {
+      "bytes": 45413,
+      "path": "benchmarks/20261225-prime-tate-uniformization-chabauty/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/57/57b5d5836e131bfd670cf6fd510552dfbe2800ea9d937846c770c38997281207",
+      "sha256": "57b5d5836e131bfd670cf6fd510552dfbe2800ea9d937846c770c38997281207",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_tate_uniformization_chabauty_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_tate_uniformization_chabauty_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-tate-uniformization-chabauty",
+  "status": "measured",
+  "summary": "Wave 57A CLOSED-OBSTRUCTED: P1 144/144 positive controls (24,000/24,000 hom); P2 36 curves / 54,000 defect pairs (v_p(Delta)=0, v_p(j)>=0, smooth Z=+0.193, exact deg=floor(k^2/2)); P3 800/800 37a1 quad + 48/48 Smart + 768/768 Teichmuller annihilation + 768/768 E_1 coset invariance (det R^2=0.0053); 82 Lean 4 theorems (0 sorry) [pcc:unverified]",
+  "validation": null
+}

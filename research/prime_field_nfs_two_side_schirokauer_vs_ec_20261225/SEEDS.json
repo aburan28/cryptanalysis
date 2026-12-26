@@ -1,0 +1,42 @@
+{
+  "study_id": "PRIME-NFS-TWO-SIDE-SCHIROKAUER-VS-EC-LIFT-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T07:05:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612257801,
+  "streams": {
+    "panel1_safe_primes": 202612257811,
+    "panel1_targets": 202612257812,
+    "panel1_schirokauer_pairs": 202612257813,
+    "panel1_rho_walks": 202612257814,
+    "panel1_descent_rng": 202612257815,
+    "panel2_prime_curves": 202612257821,
+    "panel2_cold_points": 202612257822,
+    "panel2_fp_matched_samples": 202612257823,
+    "panel2_anomalous_curves": 202612257824,
+    "panel2_e2e_targets": 202612257825,
+    "panel2_ec_rho_walks": 202612257826,
+    "panel2_ec_s3_ic": 202612257827
+  },
+  "panel1_params": {
+    "bit_lengths": [16, 18, 20, 22, 24, 26, 28, 30],
+    "primes_per_bit": 4,
+    "schirokauer_additivity_pairs_per_prime": 64,
+    "rho_walk_width": 16,
+    "rho_max_restarts": 16
+  },
+  "panel2_curve_schedule": {
+    "generic": [12, 12, 12, 13, 13, 14, 14, 14, 15, 15, 16, 16, 16, 17, 17, 18, 18, 18, 19, 19, 20, 20, 20],
+    "j0": [12, 13, 14, 15, 16, 17, 18, 19, 20]
+  },
+  "panel2_params": {
+    "points_per_curve": 1500,
+    "padic_check_points_per_curve": 100,
+    "anomalous_bit_lengths": [12, 12, 13, 13, 14, 14, 15, 16],
+    "anomalous_additivity_pairs_per_curve": 64,
+    "anomalous_dlp_targets_per_curve": 2,
+    "e2e_targets_per_curve": 2,
+    "rho_walk_width": 16,
+    "rho_max_restarts": 16
+  }
+}

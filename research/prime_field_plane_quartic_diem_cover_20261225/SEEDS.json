@@ -1,0 +1,35 @@
+{
+  "schema": "prime-plane-quartic-diem-cover/seeds/v1",
+  "study_id": "PRIME-PLANE-QUARTIC-DIEM-COVER-20261225",
+  "exp_id": "EXP-PPQD-001",
+  "prng": "splitmix64",
+  "master_seed": 670120261225,
+  "panel1": {
+    "bit_sizes": [10, 11, 12, 13, 14, 15],
+    "curves_per_bit": 4,
+    "min_r1_ratio_denom": 8,
+    "verify_lines_per_curve": 256,
+    "diem_c4_fb_coeff": 3.5,
+    "diem_c4_extra_rels": 16,
+    "live_wiedemann_max_bits": 13,
+    "seed_offset": 1000
+  },
+  "panel2": {
+    "split_audit_bit_sizes": [10, 11, 12, 13, 14],
+    "split_audit_fb_coeff": 2.0,
+    "split_audit_max_lines": 60000,
+    "e2e_bit_sizes": [10, 11, 12, 13],
+    "e2e_targets_per_curve": 3,
+    "e2e_fb_coeff": 2.0,
+    "e2e_rel_oversample": 1.35,
+    "rho_walks": 16,
+    "seed_offset": 2000
+  },
+  "panel3": {
+    "bit_sizes": [10, 11, 12, 13, 14],
+    "s4_relations_per_curve": 200,
+    "s4_random_controls_per_curve": 200,
+    "orthogonality_points_per_curve": 256,
+    "seed_offset": 3000
+  }
+}

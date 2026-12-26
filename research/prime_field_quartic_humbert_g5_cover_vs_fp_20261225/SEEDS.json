@@ -1,0 +1,44 @@
+{
+  "study_id": "PRIME-QUARTIC-HUMBERT-G5-COVER-VS-FP-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T05:18:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612257301,
+  "streams": {
+    "panel12_humbert_gen": 202612257311,
+    "panel1_fq4_control": 202612257312,
+    "panel2_hyperplane_pencil": 202612257321,
+    "panel2_factor_base": 202612257322,
+    "panel2_orthogonality": 202612257323,
+    "panel2_prime_h1_curves": 202612257324,
+    "panel3_humbert_gen": 202612257331,
+    "panel3_rho_targets": 202612257332,
+    "panel3_rho_walks": 202612257333,
+    "panel3_hyperplane_bench": 202612257334
+  },
+  "panel12_prime_bits": [
+    8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13
+  ],
+  "panel1_params": {
+    "fq4_live_primes": [7, 11, 13, 17, 19, 23],
+    "fq4_asymptotic_log2_q": [8, 12, 16, 20, 24, 32, 48, 64],
+    "automorphism_sample_per_curve": 128,
+    "pushforward_hyperplanes_target_per_curve": 64
+  },
+  "panel2_params": {
+    "factor_base_fraction": 0.65,
+    "hyperplane_trials_per_curve": 30000,
+    "orthogonality_relations_per_quotient": 64,
+    "base_change_frob_checks_per_curve": 64
+  },
+  "panel3_curve_bits": [
+    10, 10, 12, 12, 12, 14, 14, 14,
+    16, 16, 16, 18, 18, 18, 20, 20
+  ],
+  "panel3_params": {
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4,
+    "live_hyperplane_bench_trials": 200,
+    "asymptotic_log2_field_bits": [32, 64, 96, 128, 160, 192, 224, 256]
+  }
+}

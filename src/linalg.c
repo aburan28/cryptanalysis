@@ -1309,11 +1309,23 @@ static ca_status lanczos(const ca_spmat *A, const uint64_t *b, uint64_t q, uint6
         if (zero) { rc = CA_OK; break; }
         if (wBw == 0) { rc = CA_ERR_SINGULAR; break; } /* breakdown */
         uint64_t inv = ca_invmod(wBw, q);
+        /* A nonzero w.Bw can still be a zero divisor when q is not prime,
+         * and ca_invmod then returns 0.  Carrying on would zero coef, c1
+         * and c2 and let the recurrence run to completion with silently
+         * wrong coefficients -- a bad answer reported as CA_OK, which is
+         * worse than no answer.  Treat it as the breakdown it is, the same
+         * way dense_solve_rowops treats a zero-divisor pivot.  For the odd
+         * prime q this solver is contracted for (linalg.h), a nonzero w.Bw
+         * is always invertible, so this cannot fire and the prime path is
+         * unchanged. */
+        if (!inv) { rc = CA_ERR_SINGULAR; break; }
         /* x += (w . bp) / (w . Bw) * w */
         uint64_t coef = ca_mulmod(dots[1], inv, q);
         /* w_next = Bw - c1 w_cur - c2 w_prev */
         uint64_t c1 = ca_mulmod(dots[2], inv, q);
-        uint64_t c2 = prev_wBw ? ca_mulmod(wBw, ca_invmod(prev_wBw, q), q) : 0;
+        uint64_t prev_inv = prev_wBw ? ca_invmod(prev_wBw, q) : 0;
+        if (prev_wBw && !prev_inv) { rc = CA_ERR_SINGULAR; break; }
+        uint64_t c2 = prev_wBw ? ca_mulmod(wBw, prev_inv, q) : 0;
         if (shoup) {
             /* coef, c1 and c2 are fixed for the whole vector update */
             const uint64_t coefp = shoup_pre(coef, q), c1p = shoup_pre(c1, q),

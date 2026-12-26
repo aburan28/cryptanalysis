@@ -1,0 +1,40 @@
+{
+  "base": "isogeny-labs/cryptanalysis main b9404480380a1fcbd71eb4859148c08c201da931",
+  "ca_icx_release": {
+    "binary_sha256": "fee16478afe59f2b72fe9050eb29a7f3b214bbc6ada974898ee0a96c75fd37ae",
+    "cargo_reported_build": "10m 26s",
+    "exit_code": 0,
+    "stderr_sha256": "c4bb862db50f7c1fbe85500bb7a74443a4b7f4d0f4198a2e4d02a5baaba63d9c"
+  },
+  "focused_six_test": {
+    "cargo_reported_build": "12m 21s",
+    "exit_code": 0,
+    "filtered_out": 5246,
+    "passed": 1,
+    "stderr_sha256": "4e5bd54a30d2e9f994811749ce4040da1fed5a8883ce00c7f0f6d0a7353f20cd",
+    "stdout_sha256": "4c5018615129b9cf4f2a14454a78f23e4141a5c4c87e50c5ce511faf96b3b973",
+    "test_binary_sha256": "161ff47136dc8201884d7d1025c6409d181c4d586e8b9deb0cfdb0923e83724c"
+  },
+  "migrated_run_report_prose_lint": {
+    "exit_code": 0,
+    "files": 4,
+    "findings": 0
+  },
+  "projected_base_test": {
+    "exit_code": 0,
+    "passed": 1,
+    "stdout_sha256": "d0d387a18802dfc86a4696c365704bb8b1ef4207c6a03610e4ca150597e8abf1"
+  },
+  "python_runner_py_compile_exit_code": 0,
+  "schema": "ecc2k130.isogeny_port_quality/v1",
+  "source_branch": "codex/sac2020-ecc2k130-port-20261221 at 0e6fb3df1",
+  "staged_diff_check_exit_code": 0,
+  "whole_suite_clippy": {
+    "changed_ecc2k130_file_diagnostics": 0,
+    "existing_library_diagnostics": 355,
+    "exit_code": 101,
+    "stderr_gzip_bytes": 23533,
+    "stderr_gzip_sha256": "f231ea354c9726e5bdc1aa67f2a7b5902825ecc7102abfed92a484d2a06ed1f4",
+    "stderr_sha256": "7b42a67e000d39c0a9140f8482774c075a5dfd459305cab2e007bd3629c8ee3a"
+  }
+}

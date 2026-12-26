@@ -1,0 +1,5 @@
+name = "tate_curve_tropical_valuation"
+defaultTargets = ["TateCurveTropicalValuation"]
+
+[[lean_lib]]
+name = "TateCurveTropicalValuation"

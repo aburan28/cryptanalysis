@@ -1,0 +1,6 @@
+name = "cycleVowNivaschBrent"
+version = "0.1.0"
+defaultTargets = ["CycleVowNivaschBrent"]
+
+[[lean_lib]]
+name = "CycleVowNivaschBrent"

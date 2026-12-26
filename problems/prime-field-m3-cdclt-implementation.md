@@ -4,7 +4,7 @@
 - **Kind:** implementation, certificate and validation gap
 - **Affected work:** [`experiments/prime-field-m3-cdclt-20261031`](../experiments/prime-field-m3-cdclt-20261031/README.md), [`crypto#3096`](https://github.com/isogeny-labs/crypto/pull/3096)
 - **Next action owner:** prime-field IC execution lane
-- **Last updated:** 2026-12-13
+- **Last updated:** 2026-12-20
 
 ## Problem
 
@@ -18,7 +18,7 @@ contains a native deterministic development oracle that binds abscissae and
 signs, verifies the lift identity including `t=0`, compares exact full and
 two-window model sets, tests the selected exactly-one encoding and rejects
 four semantic mutations. It is not a production generator and cannot be used
-to generate held-out cells.
+to generate held-out cells. `[pcc:unverified]`
 
 ## Evidence and uncertainty
 
@@ -27,7 +27,7 @@ to generate held-out cells.
   passes on `E/F_7: y^2=x^3+3`, prime whole-group order 13. It checks 96
   quadratic-extension candidate triples, obtains five exact projected models,
   and agrees byte-for-byte at the projected-model-set level with the exact
-  two-window oracle.
+  two-window oracle. `[pcc:unverified]`
 - **Observed implementation evidence (2026-12-13):** the dev-scale
   source-bound `F_p` trail propagator landed at
   [`experiments/prime-field-m3-cdclt-20261031/fp_trail_propagator/`](../experiments/prime-field-m3-cdclt-20261031/fp_trail_propagator/README.md)
@@ -129,3 +129,19 @@ the representation ceiling and remains distinct from a solver-exponent result.
   controls; three UNSAT fixtures, overall PASS). The problem remains open for
   the freeze-time production wiring, canonical exporters, stage
   instrumentation and frozen analysis/power gaps.
+- **2026-12-20:** the existing s=5 inversion-free two-chord CNF received its first actual solver-admission
+  test. Full-theory planted SAT and blocked-selector UNSAT both passed native clause/group replay and DRAT
+  verification. Both CaDiCaL2.1.3 compact-planted invocations returned UNKNOWN at300 seconds, with over
+  8.1 million decisions each; exact counters did not repeat. No compact null case was reached, so this is
+  unresolved admission evidence rather than a model-set or nonexistence result. `m3-cnf-replay` and the
+  frozen runner/protocols are retained in `research/prime_lifting_e2e_20261220/`. `[pcc:unverified]`
+  Suspected implementation bottleneck: the bit circuit introduces existential quotient, remainder and carry
+  witnesses for modular arithmetic. A discriminating successor is a native fully functional modular-
+  reduction circuit with no free quotient/remainder words, checked on the identical planted model before
+  any new solver comparison. This explanation is a hypothesis until that ablation runs.
+- **2026-12-20 functional ablation:** native `m3-functional-cnf` removed all free quotient/remainder words
+  and passed exhaustive F5 arithmetic controls plus full planted clause/group replay. Planted SAT still
+  returned UNKNOWN at300 seconds:5145163 decisions,1771407 conflicts and1909254003 propagations. Decisions
+  and conflicts decreased relative to the existential encoding, but propagations increased and admission did
+  not complete. Uniqueness and null cases were not run. The next gap is search exploitation of functional
+  structure, not the verified arithmetic semantics. `[pcc:unverified]`

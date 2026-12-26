@@ -1,0 +1,9 @@
+
+running 1 test
+test eleven::cm19_padded_synthesis ... {"bit":0,"compressed":[[1,358719],[0,710488],[1,350575],[0,710435],[1,359915],[0,2],[1,351771],[0,55]],"lengths":{"2841960":56,"3552450":710434}}
+{"bit":1,"compressed":[[0,359316],[1,709294],[0,351172],[1,710435],[0,359318],[1,1196],[0,351174],[1,55]],"lengths":{"2841960":56,"3552450":710434}}
+{"cases":[100,27],"lengths":{"10657350":76,"14209800":14,"3552450":4,"7104900":33},"pad_to":14209800,"sufficient":14209832,"targets":127}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 36 filtered out; finished in 0.93s
+

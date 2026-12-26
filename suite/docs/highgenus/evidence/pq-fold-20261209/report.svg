@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="595.2755905511812" height="841.8897637795277" preserveAspectRatio="xMinYMin meet" viewBox="0 0 595 841" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="595.2755905511812" height="841.8897637795277"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-841)" style="clip-path: url(#clip)">
+		<g transform="">
+			<text x="56.69291338582678" y="779.5275590551182" style="font-family: Helvetica-Bold; font-size: 13px;fill: rgb(6%,6%,6%); stroke:none;" transform="translate(0,1559) scale(1,-1)">Superelliptic-quartic automorphism fold — ablation</text>
+			<text x="56.69291338582678" y="762.5196850393702" style="font-family: Times-Roman; font-size: 7.5px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1525) scale(1,-1)">study pq-fold-20261209 — what the DEFAULT-ON fold buys vs --no-fold (mechanism, not an improvement over the baseline of record)</text>
+			<text x="56.69291338582678" y="748.3464566929135" style="font-family: Times-Roman; font-size: 7px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1496) scale(1,-1)">[pcc:unverified] — within-engine ablation, one shared cloud container (7 sibling sessions); medians over 3 seeds; picard m=3.</text>
+			<rect x="79.37007874015748" y="581.1023622047245" width="204.09448818897638" height="113.38582677165357" style="stroke: rgb(33%,33%,33%); stroke-linecap: butt; stroke-width: 0.6; fill: none; fill-rule: evenodd;"/>
+			<text x="79.37007874015748" y="700.4881889763781" style="font-family: Helvetica-Bold; font-size: 8.5px;fill: rgb(6%,6%,6%); stroke:none;" transform="translate(0,1400) scale(1,-1)">A. Fold / no-fold ratio (lower = fold buys more)</text>
+			<path d="M 79.370079,581.102362 L 79.370079,578.102362 Z" style="stroke: rgb(33%,33%,33%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="73.37007874015748" y="570.1023622047245" style="font-family: Times-Roman; font-size: 6px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1140) scale(1,-1)">1009</text>
+			<path d="M 147.308362,581.102362 L 147.308362,578.102362 Z" style="stroke: rgb(33%,33%,33%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="141.30836163587026" y="570.1023622047245" style="font-family: Times-Roman; font-size: 6px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1140) scale(1,-1)">2011</text>
+			<path d="M 215.564446,581.102362 L 215.564446,578.102362 Z" style="stroke: rgb(33%,33%,33%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="209.56444606344604" y="570.1023622047245" style="font-family: Times-Roman; font-size: 6px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1140) scale(1,-1)">4021</text>
+			<path d="M 255.105069,581.102362 L 255.105069,578.102362 Z" style="stroke: rgb(33%,33%,33%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="249.10506938479304" y="570.1023622047245" style="font-family: Times-Roman; font-size: 6px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1140) scale(1,-1)">6007</text>
+			<path d="M 283.464567,581.102362 L 283.464567,578.102362 Z" style="stroke: rgb(33%,33%,33%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="277.46456692913387" y="570.1023622047245" style="font-family: Times-Roman; font-size: 6px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1140) scale(1,-1)">8011</text>
+			<path d="M 79.370079,581.102362 L 283.464567,581.102362 Z" style="stroke: rgb(86%,86%,86%); stroke-linecap: butt; stroke-width: 0.4;"/>
+			<text x="64.87007874015748" y="578.6023622047245" style="font-family: Times-Roman; font-size: 6px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1157) scale(1,-1)">0.15</text>
+			<path d="M 79.370079,603.779528 L 283.464567,603.779528 Z" style="stroke: rgb(86%,86%,86%); stroke-linecap: butt; stroke-width: 0.4;"/>
+			<text x="64.87007874015748" y="601.2795275590552" style="font-family: Times-Roman; font-size: 6px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1202) scale(1,-1)">0.34</text>
+			<path d="M 79.370079,626.456693 L 283.464567,626.456693 Z" style="stroke: rgb(86%,86%,86%); stroke-linecap: butt; stroke-width: 0.4;"/>
+			<text x="64.87007874015748" y="623.956692913386" style="font-family: Times-Roman; font-size: 6px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1247) scale(1,-1)">0.53</text>
+			<path d="M 79.370079,649.133858 L 283.464567,649.133858 Z" style="stroke: rgb(86%,86%,86%); stroke-linecap: butt; stroke-width: 0.4;"/>
+			<text x="64.87007874015748" y="646.6338582677166" style="font-family: Times-Roman; font-size: 6px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1293) scale(1,-1)">0.72</text>
+			<path d="M 79.370079,671.811024 L 283.464567,671.811024 Z" style="stroke: rgb(86%,86%,86%); stroke-linecap: butt; stroke-width: 0.4;"/>
+			<text x="64.87007874015748" y="669.3110236220473" style="font-family: Times-Roman; font-size: 6px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1338) scale(1,-1)">0.91</text>
+			<path d="M 79.370079,694.488189 L 283.464567,694.488189 Z" style="stroke: rgb(86%,86%,86%); stroke-linecap: butt; stroke-width: 0.4;"/>
+			<text x="67.87007874015748" y="691.9881889763781" style="font-family: Times-Roman; font-size: 6px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1383) scale(1,-1)">1.1</text>
+			<text x="147.21107283464568" y="561.1023622047245" style="font-family: Times-Roman; font-size: 6.5px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1122) scale(1,-1)">field p (picard ladder, log)</text>
+			<text x="49.41282874015748" y="637.7952755905512" style="font-family: Times-Roman; font-size: 6.5px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1275) scale(1,-1)">ratio</text>
+			<path d="M 79.370079,682.552839 L 283.464567,682.552839 Z" style="stroke: rgb(6%,6%,6%); stroke-linecap: butt; stroke-width: 0.5; stroke-dasharray: 3, 2;"/>
+			<polyline points="79.37008 603.1519, 147.3084 602.9838, 215.5644 602.9838, 255.1051 602.977, 283.4646 602.979" style="stroke: rgb(15%,52%,22%); stroke-linecap: butt; stroke-width: 1.3; fill: None; fill-rule: evenodd;"/>
+			<circle cx="79.37007874015748" cy="603.151881899829" r="1.5" style="stroke: rgb(15%,52%,22%); stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,52%,22%); fill-rule: evenodd;"/>
+			<circle cx="147.30836163587026" cy="602.9838375466226" r="1.5" style="stroke: rgb(15%,52%,22%); stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,52%,22%); fill-rule: evenodd;"/>
+			<circle cx="215.56444606344604" cy="602.9838375466226" r="1.5" style="stroke: rgb(15%,52%,22%); stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,52%,22%); fill-rule: evenodd;"/>
+			<circle cx="255.10506938479304" cy="602.9770204628971" r="1.5" style="stroke: rgb(15%,52%,22%); stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,52%,22%); fill-rule: evenodd;"/>
+			<circle cx="283.46456692913387" cy="602.978985778254" r="1.5" style="stroke: rgb(15%,52%,22%); stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,52%,22%); fill-rule: evenodd;"/>
+			<path d="M 79.370079,550.102362 L 88.370079,550.102362 Z" style="stroke: rgb(15%,52%,22%); stroke-linecap: butt; stroke-width: 1.3;"/>
+			<text x="91.37007874015748" y="547.6023622047245" style="font-family: Times-Roman; font-size: 6.5px;fill: rgb(6%,6%,6%); stroke:none;" transform="translate(0,1095) scale(1,-1)">cols</text>
+			<polyline points="79.37008 617.0067, 147.3084 600.8823, 215.5644 595.0725, 255.1051 594.8833, 283.4646 591.184" style="stroke: rgb(12%,43%,69%); stroke-linecap: butt; stroke-width: 1.3; fill: None; fill-rule: evenodd;"/>
+			<circle cx="79.37007874015748" cy="617.0067487166572" r="1.5" style="stroke: rgb(12%,43%,69%); stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,43%,69%); fill-rule: evenodd;"/>
+			<circle cx="147.30836163587026" cy="600.8823479763311" r="1.5" style="stroke: rgb(12%,43%,69%); stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,43%,69%); fill-rule: evenodd;"/>
+			<circle cx="215.56444606344604" cy="595.0725013644033" r="1.5" style="stroke: rgb(12%,43%,69%); stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,43%,69%); fill-rule: evenodd;"/>
+			<circle cx="255.10506938479304" cy="594.8833206569651" r="1.5" style="stroke: rgb(12%,43%,69%); stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,43%,69%); fill-rule: evenodd;"/>
+			<circle cx="283.46456692913387" cy="591.1840468329435" r="1.5" style="stroke: rgb(12%,43%,69%); stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,43%,69%); fill-rule: evenodd;"/>
+			<path d="M 139.370079,550.102362 L 148.370079,550.102362 Z" style="stroke: rgb(12%,43%,69%); stroke-linecap: butt; stroke-width: 1.3;"/>
+			<text x="151.37007874015748" y="547.6023622047245" style="font-family: Times-Roman; font-size: 6.5px;fill: rgb(6%,6%,6%); stroke:none;" transform="translate(0,1095) scale(1,-1)">mulmods</text>
+			<polyline points="79.37008 682.8689, 147.3084 677.9752, 215.5644 659.2427, 255.1051 637.9731, 283.4646 614.5325" style="stroke: rgb(75%,22%,16%); stroke-linecap: butt; stroke-width: 1.3; fill: None; fill-rule: evenodd;"/>
+			<circle cx="79.37007874015748" cy="682.8688543625071" r="1.5" style="stroke: rgb(75%,22%,16%); stroke-linecap: butt; stroke-width: 1; fill: rgb(75%,22%,16%); fill-rule: evenodd;"/>
+			<circle cx="147.30836163587026" cy="677.9752310530064" r="1.5" style="stroke: rgb(75%,22%,16%); stroke-linecap: butt; stroke-width: 1; fill: rgb(75%,22%,16%); fill-rule: evenodd;"/>
+			<circle cx="215.56444606344604" cy="659.2427307995049" r="1.5" style="stroke: rgb(75%,22%,16%); stroke-linecap: butt; stroke-width: 1; fill: rgb(75%,22%,16%); fill-rule: evenodd;"/>
+			<circle cx="255.10506938479304" cy="637.9731222030749" r="1.5" style="stroke: rgb(75%,22%,16%); stroke-linecap: butt; stroke-width: 1; fill: rgb(75%,22%,16%); fill-rule: evenodd;"/>
+			<circle cx="283.46456692913387" cy="614.5324899257267" r="1.5" style="stroke: rgb(75%,22%,16%); stroke-linecap: butt; stroke-width: 1; fill: rgb(75%,22%,16%); fill-rule: evenodd;"/>
+			<path d="M 199.370079,550.102362 L 208.370079,550.102362 Z" style="stroke: rgb(75%,22%,16%); stroke-linecap: butt; stroke-width: 1.3;"/>
+			<text x="211.37007874015748" y="547.6023622047245" style="font-family: Times-Roman; font-size: 6.5px;fill: rgb(6%,6%,6%); stroke:none;" transform="translate(0,1095) scale(1,-1)">total</text>
+			<rect x="340.15748031496065" y="581.1023622047245" width="187.08661417322838" height="113.38582677165357" style="stroke: rgb(33%,33%,33%); stroke-linecap: butt; stroke-width: 0.6; fill: none; fill-rule: evenodd;"/>
+			<text x="340.15748031496065" y="700.4881889763781" style="font-family: Helvetica-Bold; font-size: 8.5px;fill: rgb(6%,6%,6%); stroke:none;" transform="translate(0,1400) scale(1,-1)">B. Cost share of total (nofold): LA overtakes rel.</text>
+			<path d="M 340.15748,581.102362 L 340.15748,578.102362 Z" style="stroke: rgb(33%,33%,33%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="334.15748031496065" y="570.1023622047245" style="font-family: Times-Roman; font-size: 6px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1140) scale(1,-1)">1009</text>
+			<path d="M 402.43424,581.102362 L 402.43424,578.102362 Z" style="stroke: rgb(33%,33%,33%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="396.43423963603067" y="570.1023622047245" style="font-family: Times-Roman; font-size: 6px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1140) scale(1,-1)">2011</text>
+			<path d="M 465.002317,581.102362 L 465.002317,578.102362 Z" style="stroke: rgb(33%,33%,33%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="459.00231702797515" y="570.1023622047245" style="font-family: Times-Roman; font-size: 6px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1140) scale(1,-1)">4021</text>
+			<path d="M 501.247888,581.102362 L 501.247888,578.102362 Z" style="stroke: rgb(33%,33%,33%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="495.24788840587655" y="570.1023622047245" style="font-family: Times-Roman; font-size: 6px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1140) scale(1,-1)">6007</text>
+			<path d="M 527.244094,581.102362 L 527.244094,578.102362 Z" style="stroke: rgb(33%,33%,33%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="521.244094488189" y="570.1023622047245" style="font-family: Times-Roman; font-size: 6px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1140) scale(1,-1)">8011</text>
+			<path d="M 340.15748,581.102362 L 527.244094,581.102362 Z" style="stroke: rgb(86%,86%,86%); stroke-linecap: butt; stroke-width: 0.4;"/>
+			<text x="333.15748031496065" y="578.6023622047245" style="font-family: Times-Roman; font-size: 6px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1157) scale(1,-1)">0</text>
+			<path d="M 340.15748,603.779528 L 527.244094,603.779528 Z" style="stroke: rgb(86%,86%,86%); stroke-linecap: butt; stroke-width: 0.4;"/>
+			<text x="328.65748031496065" y="601.2795275590552" style="font-family: Times-Roman; font-size: 6px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1202) scale(1,-1)">0.2</text>
+			<path d="M 340.15748,626.456693 L 527.244094,626.456693 Z" style="stroke: rgb(86%,86%,86%); stroke-linecap: butt; stroke-width: 0.4;"/>
+			<text x="328.65748031496065" y="623.956692913386" style="font-family: Times-Roman; font-size: 6px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1247) scale(1,-1)">0.4</text>
+			<path d="M 340.15748,649.133858 L 527.244094,649.133858 Z" style="stroke: rgb(86%,86%,86%); stroke-linecap: butt; stroke-width: 0.4;"/>
+			<text x="328.65748031496065" y="646.6338582677166" style="font-family: Times-Roman; font-size: 6px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1293) scale(1,-1)">0.6</text>
+			<path d="M 340.15748,671.811024 L 527.244094,671.811024 Z" style="stroke: rgb(86%,86%,86%); stroke-linecap: butt; stroke-width: 0.4;"/>
+			<text x="328.65748031496065" y="669.3110236220473" style="font-family: Times-Roman; font-size: 6px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1338) scale(1,-1)">0.8</text>
+			<path d="M 340.15748,694.488189 L 527.244094,694.488189 Z" style="stroke: rgb(86%,86%,86%); stroke-linecap: butt; stroke-width: 0.4;"/>
+			<text x="333.15748031496065" y="691.9881889763781" style="font-family: Times-Roman; font-size: 6px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1383) scale(1,-1)">1</text>
+			<text x="399.4945374015748" y="561.1023622047245" style="font-family: Times-Roman; font-size: 6.5px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1122) scale(1,-1)">field p (picard ladder, log)</text>
+			<text x="309.29998031496064" y="637.7952755905512" style="font-family: Times-Roman; font-size: 6.5px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,1275) scale(1,-1)">share</text>
+			<polyline points="340.1575 583.0837, 402.4342 590.9586, 465.0023 618.2345, 501.2479 639.8165, 527.2441 666.9936" style="stroke: rgb(12%,43%,69%); stroke-linecap: butt; stroke-width: 1.3; fill: None; fill-rule: evenodd;"/>
+			<circle cx="340.15748031496065" cy="583.0837424371582" r="1.5" style="stroke: rgb(12%,43%,69%); stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,43%,69%); fill-rule: evenodd;"/>
+			<circle cx="402.43423963603067" cy="590.9585785965374" r="1.5" style="stroke: rgb(12%,43%,69%); stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,43%,69%); fill-rule: evenodd;"/>
+			<circle cx="465.00231702797515" cy="618.2345348790697" r="1.5" style="stroke: rgb(12%,43%,69%); stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,43%,69%); fill-rule: evenodd;"/>
+			<circle cx="501.24788840587655" cy="639.8165203175778" r="1.5" style="stroke: rgb(12%,43%,69%); stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,43%,69%); fill-rule: evenodd;"/>
+			<circle cx="527.244094488189" cy="666.9936208856496" r="1.5" style="stroke: rgb(12%,43%,69%); stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,43%,69%); fill-rule: evenodd;"/>
+			<path d="M 340.15748,550.102362 L 349.15748,550.102362 Z" style="stroke: rgb(12%,43%,69%); stroke-linecap: butt; stroke-width: 1.3;"/>
+			<text x="352.15748031496065" y="547.6023622047245" style="font-family: Times-Roman; font-size: 6.5px;fill: rgb(6%,6%,6%); stroke:none;" transform="translate(0,1095) scale(1,-1)">LA share</text>
+			<polyline points="340.1575 692.5068, 402.4342 684.4756, 465.0023 662.165, 501.2479 634.5582, 527.2441 608.5969" style="stroke: rgb(75%,22%,16%); stroke-linecap: butt; stroke-width: 1.3; fill: None; fill-rule: evenodd;"/>
+			<circle cx="340.15748031496065" cy="692.5068087439444" r="1.5" style="stroke: rgb(75%,22%,16%); stroke-linecap: butt; stroke-width: 1; fill: rgb(75%,22%,16%); fill-rule: evenodd;"/>
+			<circle cx="402.43423963603067" cy="684.4755677923443" r="1.5" style="stroke: rgb(75%,22%,16%); stroke-linecap: butt; stroke-width: 1; fill: rgb(75%,22%,16%); fill-rule: evenodd;"/>
+			<circle cx="465.00231702797515" cy="662.1649526877617" r="1.5" style="stroke: rgb(75%,22%,16%); stroke-linecap: butt; stroke-width: 1; fill: rgb(75%,22%,16%); fill-rule: evenodd;"/>
+			<circle cx="501.24788840587655" cy="634.558159857561" r="1.5" style="stroke: rgb(75%,22%,16%); stroke-linecap: butt; stroke-width: 1; fill: rgb(75%,22%,16%); fill-rule: evenodd;"/>
+			<circle cx="527.244094488189" cy="608.5969302954529" r="1.5" style="stroke: rgb(75%,22%,16%); stroke-linecap: butt; stroke-width: 1; fill: rgb(75%,22%,16%); fill-rule: evenodd;"/>
+			<path d="M 400.15748,550.102362 L 409.15748,550.102362 Z" style="stroke: rgb(75%,22%,16%); stroke-linecap: butt; stroke-width: 1.3;"/>
+			<text x="412.15748031496065" y="547.6023622047245" style="font-family: Times-Roman; font-size: 6.5px;fill: rgb(6%,6%,6%); stroke:none;" transform="translate(0,1095) scale(1,-1)">rel-collect share</text>
+			<text x="56.69291338582678" y="535.748031496063" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(6%,6%,6%); stroke:none;" transform="translate(0,1071) scale(1,-1)">Measured verdicts (PREREG as amended; numbers from summary_as_frozen.json)</text>
+			<text x="62.36220472440945" y="518.740157480315" style="font-family: Helvetica-Bold; font-size: 7.3px;fill: rgb(6%,6%,6%); stroke:none;" transform="translate(0,1037) scale(1,-1)">Baseline of record:</text>
+			<text x="175.74803149606302" y="518.740157480315" style="font-family: Times-Roman; font-size: 7.3px;fill: rgb(6%,6%,6%); stroke:none;" transform="translate(0,1037) scale(1,-1)">the DEFAULT (folded) config; --no-fold is the ablation reference (fold is default-ON)</text>
+			<text x="62.36220472440945" y="501.732283464567" style="font-family: Helvetica-Bold; font-size: 7.3px;fill: rgb(6%,6%,6%); stroke:none;" transform="translate(0,1003) scale(1,-1)">E0 identity gate:</text>
+			<text x="175.74803149606302" y="501.732283464567" style="font-family: Times-Roman; font-size: 7.3px;fill: rgb(6%,6%,6%); stroke:none;" transform="translate(0,1003) scale(1,-1)">PASS at all 18 cells; the fold changes only columns + accounting, never the recovered log</text>
+			<text x="62.36220472440945" y="484.72440944881896" style="font-family: Helvetica-Bold; font-size: 7.3px;fill: rgb(6%,6%,6%); stroke:none;" transform="translate(0,969) scale(1,-1)">Fold column cut:</text>
+			<text x="175.74803149606302" y="484.72440944881896" style="font-family: Times-Roman; font-size: 7.3px;fill: rgb(6%,6%,6%); stroke:none;" transform="translate(0,969) scale(1,-1)">~x3 (picard, 0.333-0.335; not exact in 10/18 cells) / exactly x4 (quartic-y4)</text>
+			<text x="62.36220472440945" y="467.71653543307093" style="font-family: Helvetica-Bold; font-size: 7.3px;fill: rgb(6%,6%,6%); stroke:none;" transform="translate(0,935) scale(1,-1)">Fold total cut:</text>
+			<text x="175.74803149606302" y="467.71653543307093" style="font-family: Times-Roman; font-size: 7.3px;fill: rgb(6%,6%,6%); stroke:none;" transform="translate(0,935) scale(1,-1)">ratio 1.00 -&gt; 0.43 along p=1009..8011; robust (S8,S32) at p&gt;=2011; counted units only</text>
+			<text x="62.36220472440945" y="450.7086614173229" style="font-family: Helvetica-Bold; font-size: 7.3px;fill: rgb(6%,6%,6%); stroke:none;" transform="translate(0,901) scale(1,-1)">Wall clock:</text>
+			<text x="175.74803149606302" y="450.7086614173229" style="font-family: Times-Roman; font-size: 7.3px;fill: rgb(6%,6%,6%); stroke:none;" transform="translate(0,901) scale(1,-1)">NO wall benefit claimed: frozen seconds verdict False at p=6007/8011 (fold slower in median)</text>
+			<text x="62.36220472440945" y="433.70078740157487" style="font-family: Helvetica-Bold; font-size: 7.3px;fill: rgb(6%,6%,6%); stroke:none;" transform="translate(0,867) scale(1,-1)">Mechanism (H4):</text>
+			<text x="175.74803149606302" y="433.70078740157487" style="font-family: Times-Roman; font-size: 7.3px;fill: rgb(6%,6%,6%); stroke:none;" transform="translate(0,867) scale(1,-1)">LA share overtakes relation-collection share at p ~ 6007 -&gt; drives the size-growing cut</text>
+			<text x="62.36220472440945" y="416.69291338582684" style="font-family: Helvetica-Bold; font-size: 7.3px;fill: rgb(6%,6%,6%); stroke:none;" transform="translate(0,833) scale(1,-1)">Scaling (H3):</text>
+			<text x="175.74803149606302" y="416.69291338582684" style="font-family: Times-Roman; font-size: 7.3px;fill: rgb(6%,6%,6%); stroke:none;" transform="translate(0,833) scale(1,-1)">fold total slope 0.737 [0.525, 0.785] vs nofold 1.11 [0.902, 1.18] (disjoint; measured range only)</text>
+			<text x="62.36220472440945" y="399.6850393700788" style="font-family: Helvetica-Bold; font-size: 7.3px;fill: rgb(6%,6%,6%); stroke:none;" transform="translate(0,799) scale(1,-1)">Distance to rho:</text>
+			<text x="175.74803149606302" y="399.6850393700788" style="font-family: Times-Roman; font-size: 7.3px;fill: rgb(6%,6%,6%); stroke:none;" transform="translate(0,799) scale(1,-1)">no signal: per-curve nb 16..33, per-seed ratio spans &gt;10x within a cell; rho model lacks</text>
+			<text x="175.74803149606302" y="382.6771653543308" style="font-family: Times-Roman; font-size: 7.3px;fill: rgb(6%,6%,6%); stroke:none;" transform="translate(0,765) scale(1,-1)">the negation map (~1.41x favourable to IC). No beats-rho claim at any cell.</text>
+			<text x="62.36220472440945" y="365.66929133858275" style="font-family: Helvetica-Bold; font-size: 7.3px;fill: rgb(6%,6%,6%); stroke:none;" transform="translate(0,731) scale(1,-1)">A/A replay:</text>
+			<text x="175.74803149606302" y="365.66929133858275" style="font-family: Times-Roman; font-size: 7.3px;fill: rgb(6%,6%,6%); stroke:none;" transform="translate(0,731) scale(1,-1)">counted units identical pass1&lt;-&gt;pass2</text>
+			<text x="62.36220472440945" y="348.6614173228347" style="font-family: Helvetica-Bold; font-size: 7.3px;fill: rgb(6%,6%,6%); stroke:none;" transform="translate(0,697) scale(1,-1)">Verdict:</text>
+			<text x="175.74803149606302" y="348.6614173228347" style="font-family: Times-Roman; font-size: 7.3px;fill: rgb(6%,6%,6%); stroke:none;" transform="translate(0,697) scale(1,-1)">ablation: the default fold robustly shrinks the LA phase (to ~x2.3 of total at the top size); NOT a new improvement</text>
+			<text x="56.69291338582678" y="42.51968503937008" style="font-family: Times-Roman; font-size: 6.3px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,85) scale(1,-1)">Binary blake3 9d2045e2...0d614e (same as the null study; fold already in the engine); RAYON_NUM_THREADS=1.</text>
+			<text x="56.69291338582678" y="31.181102362204726" style="font-family: Times-Roman; font-size: 6.3px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,62) scale(1,-1)">Counted units primary; wall secondary (A/A shows +-20% contention). Successor (b) reduced-base GTTD DLP held by the orchestrator.</text>
+		</g>
+	</g>
+</svg>

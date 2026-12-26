@@ -1,0 +1,24 @@
+{
+  "schema": "ecc2k130.s4_circuit_stage/v1",
+  "stage": "rebuild",
+  "command": [
+    "/workspace/.cargo/bin/cargo",
+    "+1.88.0",
+    "test",
+    "--release",
+    "--lib",
+    "--no-run",
+    "--manifest-path",
+    "/workspace/scratch/cryptanalysis/suite/Cargo.toml"
+  ],
+  "returncode": 0,
+  "wall_cap_s": null,
+  "address_space_cap_bytes": null,
+  "wall_s": 532.1964568930125,
+  "child_user_s": 1265.190963,
+  "child_sys_s": 49.518541,
+  "peak_child_rss_kb": 5321132,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "6d147dd7ccf4431bef3d0a5d9e287795338e2c12ba9ec84c8362057bf33e6735",
+  "binary_sha256": "edb06ccf19ebdc13148742fb7f8a764bc59be31abac4c3a17a987b297d7bef8d"
+}

@@ -1,0 +1,29 @@
+\input{actions-common}
+\begin{document}
+\heading{FULL ACTIONS / BV--BX}{Which differences survive restriction?}
+Of the 130 chosen maps, 96 act distinctly on the full degree-eleven group squared. Only five actions remain on the stable domain, one per prescribed coefficient.
+\subhead{The field matters}
+Two matrices act equally over the degree-$n$ field precisely when their entries agree modulo $\pi^n-1$. The \evidence{bv/tests.stdout}{field test} finds 1, 103, 127, 128 and 130 distinct actions in degrees one through five. All quadratic decisions agree with direct point evaluation. Combining degrees two and three also separates every pair.
+\subhead{A small certificate for degree eleven}
+Write $w,q$ for the primary coefficients modulo 121. The common factor $U$ kills the complementary summand, leaving outputs with coefficients
+\[
+ ((1+11a)w,\ (1+11c)w+11kq).
+\]
+The \evidence{bw/tests.stdout}{residue test} gives at most 79 distinct outputs on a single input. Two axis probes suffice. Restricting to $11\mid w$ removes both free digits $a,c$. One probe with $q=1$ now suffices.
+\subhead{Fresh evaluations on unrestricted inputs}
+Put $X=UW$ and $T=\mathrm{Tr}$. The first result is $2X+(a-5)TW$ and the second is $2X+(c-5)TW+kTQ$. The \evidence{bx/tests.stdout}{coordinate replay} counts extension multiplications across 130 maps per row.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$(w,q)$ & Matrix after $U$ & Scalars after $U$ & Shared trace\\
+\midrule
+$(1,0)$ & 691,666 & 416,501 & 265,212\\
+$(0,1)$ & 672,821 & 361,574 & 223,528\\
+$(1,4)$ & 1,087,081 & 486,745 & 294,130\\
+$(11,1)$ & 1,038,751 & 476,419 & 248,896\\
+\bottomrule
+\end{tabular}
+\end{center}
+Common setup cost 12,200. Generating each input cost 59 or 118. All four include complementary offsets. No membership test applies here. The table concerns these implementations and inputs only.
+\finishreport
+\end{document}

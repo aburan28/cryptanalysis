@@ -1,0 +1,7 @@
+\input{common}
+\newcommand{\record}[2]{\href{https://github.com/isogeny-labs/cryptanalysis/blob/d55db8f4f5393f3d4d9f046cc1c633650bfbe696/#1}{#2}}
+\newcommand{\evidence}[2]{\record{research/cm19_complement_20261215/#1}{#2}}
+\newcommand{\finishreport}{\vfill\hrule\small
+\evidence{README.md}{Written proofs} $\cdot$ \evidence{PROTOCOL.md}{Controls} $\cdot$ \evidence{combined-dz/tests.stdout}{Raw results} $\cdot$ \evidence{combined-dz/command}{Invocation} $\cdot$ \evidence{formal/PROOF_MAP.md}{Formal scope}\par
+Cryptanalysis \#2933 $\cdot$ 15 December 2026 $\cdot$ \texttt{EC1P3Ccm19hf49aa6b9d975}\par
+Rust 1.99.1 at \texttt{a44e7b492}, one test thread. Exact finite checks. Unsigned research. No solver cost claim.}

@@ -1,0 +1,211 @@
+schema: crypto.experiment/v1
+id: EXP-PIDLWP-001
+version: 1
+title: Univariate and rational polynomial interpolation complexity of prime-field ECDLP (Lange-Winterhof degree bounds, sparsity, Pade EEA, and algebraic immunity)
+status: draft
+owner: antigravity-wave76c
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - lange-winterhof
+  - lagrange-interpolation
+  - pade-rational-reconstruction
+  - algebraic-immunity
+  - lean4
+links:
+  protocol: research/prime_field_interpolation_degree_lange_winterhof_pade_20261225/PROTOCOL.md
+  results: research/prime_field_interpolation_degree_lange_winterhof_pade_20261225/REPORT.md
+question:
+  summary: >-
+    Audit univariate Lagrange interpolation degree, monomial sparsity, Extended-Euclidean
+    Pade rational reconstruction complexity, and Boolean algebraic immunity of LSB(k)/MSB(k)
+    on cold prime-order E(F_p) versus exact low-degree, sparse, rational, and F_p* index
+    polynomial controls [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do exact Newton/Lagrange interpolation, EEA Pade rational reconstruction, and
+        Vandermonde annihilator finding achieve 100% O(1)-degree recovery on additive F_p DLP,
+        planted deg<=4 rational maps, and 4-term sparse polynomials across 12 prime fields
+        (12b..18b) [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does the classical F_p* index polynomial closed form match exact Lagrange interpolation
+        100% across 12 primes p in [101, 521] (exact deg=p-2, 100% density on 1..p-2), and how
+        does it compare with full canonical half-curve E(F_p) interpolation across 16 curves
+        (7b..11b) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 35 cold prime-order E(F_p) curves (12b..18b), do subset Lagrange interpolation
+        (M in {32,64,128,256,512}), EEA Pade reconstruction (M in {32,64,128,256}), and exact
+        algebraic immunity of LSB(k)/MSB(k) (M in {64,128,256}) confirm maximal linear
+        complexity matching uniform-random permutations [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Across 21 cold prime-order E(F_p) curves (12b..18b, 100% verified solves), how do
+        <-1>-Pollard rho (W=16), lagrange_interp_solver, pade_rational_solver, and
+        planted_rational_control separate in exact fmul, ops30, wall_ns, and OLS scaling
+        exponents [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can polynomial root-count/Lagrange uniqueness, Pade rational uniqueness and lower
+        bounds, balanced algebraic immunity AI>=M/2, and the Lange-Winterhof Omega(M) shift
+        degree bound be proved in zero-dep core Lean 4 v4.34.1 (>= 80 theorems, 0 sorry)
+        [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        All 12 additive, 12 planted rational (deg<=4), and 12 sparse (t=4) controls achieve
+        100% exact recovery and 100% unseen holdout accuracy, with planted rational per-target
+        evaluation beating 18b <-1>-rho by >= 100x [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        All 12 F_p* primes match closed-form index polynomial 100% (deg=p-2, 100% density on
+        1..p-2), and all 16 full half-curve E(F_p) instances (7b..11b) satisfy Pade total
+        degree >= M-2 and high monomial density [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q3]
+      text: >-
+        Across 35 cold 12b..18b E(F_p) curves, subset Lagrange deg(f) >= M-2 on > 99.5% of
+        instances with |supp(f)|/M ~ 1-1/p and max |Z| < 2 vs random null [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q3]
+      text: >-
+        Across 35 cold 12b..18b E(F_p) curves, EEA Pade min(deg P + deg Q) >= M-2 on 100% of
+        instances and exact Vandermonde algebraic immunity AI = min(|S_0|, |S_1|) ~ M/2 on
+        100% of LSB(k) and MSB(k) instances [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q4]
+      text: >-
+        Across 21 cold 12b..18b E(F_p) curves (100% verified solves), planted_rational_control
+        scales O(1) (slope ~ 0.00), rho_neg_w16 scales O(N^(1/2)) (slope in [0.44, 0.56]), and
+        lagrange_interp_solver and pade_rational_solver scale Omega(N) (slope in [0.85, 1.15])
+        [pcc:unverified].
+      confidence: 0.98
+    - id: P6
+      about: [Q5]
+      text: >-
+        lean/LangeWinterhofPade.lean compiles cleanly under leanprover/lean4:v4.34.1 in < 15 s
+        with >= 80 constructive theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-interpolation-degree-lange-winterhof-pade-20261225
+paths:
+  root: research/prime_field_interpolation_degree_lange_winterhof_pade_20261225
+  out: research/prime_field_interpolation_degree_lange_winterhof_pade_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust interpolation/Pade/AI crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_interpolation_degree_lange_winterhof_pade_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_interpolation_degree_lange_winterhof_pade_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_interpolation_degree_lange_winterhof_pade_20261225/native/target/release/prime_interp_lw_pade
+      - --seeds
+      - research/prime_field_interpolation_degree_lange_winterhof_pade_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-interpolation-degree-lange-winterhof-pade/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-interpolation-degree-lange-winterhof-pade/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        100% exact recovery on all Panel 1 controls (additive, planted rational, sparse) and
+        100% coefficient match on all 12 F_p* index polynomials in Panel 2 [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: exact Lagrange, EEA Pade, and Vandermonde annihilator
+        engines reliably detect low-degree, sparse, and rational structure whenever present
+        [pcc:unverified].
+    - id: R2
+      about: [Q3, Q4]
+      when: >-
+        Across 35 cold E(F_p) curves, deg(f)>=M-2 on >99.5%, |supp|/M ~ 1-1/p (max |Z|<2),
+        Pade min(deg P+deg Q)>=M-2 on 100%, AI=min(|S_0|,|S_1|) on 100%, and 100% verified
+        solves show O(1) planted < O(N^(1/2)) rho < Omega(N) interpolation/Pade solvers
+        [pcc:unverified].
+      verdict: >-
+        Negative ECDLP result confirmed: prime-field E(F_p) discrete logarithms and their
+        single-bit predicates resist univariate polynomial, sparse, rational Pade, and Boolean
+        annihilator compression at the theoretical Lange-Winterhof linear limit [pcc:unverified].
+    - id: R3
+      about: [Q5]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 80 constructive theorems, 0 sorry,
+        and standard axioms only [pcc:unverified].
+      verdict: >-
+        Lagrange uniqueness, Pade rational bounds, balanced algebraic immunity, and
+        Lange-Winterhof shift-invariant degree lower bounds certified in core Lean 4
+        [pcc:unverified].
+  invalidation:
+    - Any Panel 1 control fails 100% exact recovery or holdout prediction.
+    - Any Panel 2 F_p* index polynomial deviates from exact Lagrange interpolation.
+    - Any Panel 3 Vandermonde algebraic immunity rank check disagrees with min(|S_0|,|S_1|).
+    - Any Panel 4 solver fails [k_rec]G==Q verification.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_interpolation_degree_lange_winterhof_pade_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_interpolation_degree_lange_winterhof_pade_20261225/REPORT.md
+    - research/prime_field_interpolation_degree_lange_winterhof_pade_20261225/REPORT.svg
+    - research/prime_field_interpolation_degree_lange_winterhof_pade_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-interpolation-degree-lange-winterhof-pade
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

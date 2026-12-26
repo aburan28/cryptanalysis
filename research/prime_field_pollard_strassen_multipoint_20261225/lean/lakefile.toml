@@ -1,0 +1,6 @@
+name = "pollardStrassenMultipoint"
+version = "0.1.0"
+defaultTargets = ["PollardStrassenMultipoint"]
+
+[[lean_lib]]
+name = "PollardStrassenMultipoint"

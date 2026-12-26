@@ -1,0 +1,6 @@
+name = "nullstellensatzPcSosRefutation"
+version = "0.1.0"
+defaultTargets = ["NullstellensatzPcSosRefutation"]
+
+[[lean_lib]]
+name = "NullstellensatzPcSosRefutation"

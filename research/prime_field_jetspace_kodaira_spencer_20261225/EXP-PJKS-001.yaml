@@ -1,0 +1,221 @@
+schema: crypto.experiment/v1
+id: EXP-PJKS-001
+version: 1
+title: Prime-field E(F_p) jet-space and dual-number deformations E_eps(F_p[eps]/(eps^k)), Kodaira-Spencer splitting, and equal- vs mixed-characteristic barrier
+status: draft
+owner: antigravity-wave59a
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - jet-space
+  - dual-numbers
+  - kodaira-spencer
+  - schur-zassenhaus
+  - formal-group
+  - semaev-s3
+  - msolve-f4
+  - lean4
+links:
+  protocol: research/prime_field_jetspace_kodaira_spencer_20261225/PROTOCOL.md
+  results: research/prime_field_jetspace_kodaira_spencer_20261225/REPORT.md
+question:
+  summary: >-
+    Test whether lifting a prime-order curve E/F_p into equal-characteristic
+    k-jet / dual-number rings R_k = F_p[eps]/(eps^k) (k in {2, 3, 4}), trivially
+    or via non-trivial Kodaira-Spencer deformations E_eps, leaks discrete
+    logarithms, breaks anomalous curves, yields improved index-calculus factor
+    bases, or simplifies Semaev S_3 F4 systems on prime-order E(F_p) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does exact complete projective arithmetic on E_eps(R_k) (k in {2, 3, 4},
+        24 curves 14..22b) pass >= 10,000 axiom checks and solve 100% of E_1(R_k)
+        DLP instances in O(1) time via log_E(t) mod eps^k, and how does [p]P_tilde
+        behave on 16 anomalous curves (64 instances) across Z/p^2 Z vs trivial,
+        isotrivial, and non-trivial Kodaira-Spencer E_eps(R_2) lifts [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 32 ordinary prime-order curves (gcd(N, p) = 1, 12..20b, k in {2, 3, 4}),
+        does the Schur-Zassenhaus section s(P) split E_eps(R_k) uniquely across
+        >= 16,000 points with zero-MI coset decoupling, and does the canonical
+        Kodaira-Spencer jet coordinate x_1(P) leak any k mod N bias or improve
+        m=2,3 factor-base yields or end-to-end IC over direct E(F_p) IC and W=16
+        Pollard rho (64/64 solves) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On live msolve 0.11.0 F4 across p in {103, 307, 1009} and |B| in {4, 6, 8},
+        does jet-lifted S_3^(E_eps) mod eps^2 preserve 100% solution-set parity
+        while blowing up peak Macaulay cells by >> 10x relative to direct E(F_p)
+        S_3 [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can dual-number R_2 arithmetic, E_1(R_2) O(1) DLP soundness, equal-char
+        p-annihilation vs Z/p^2 Z contrast, Schur-Zassenhaus unique splitting and
+        zero-MI coset decoupling, and S_m relation conservation be proved in
+        zero-dep core Lean 4 v4.34.1 (>= 55 theorems, 0 sorry) [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Complete projective E_eps(R_k) passes 100% of 10,800 axiom checks;
+        truncated formal-group log solves 216/216 E_1(R_k) DLP instances in O(1)
+        time with 216/216 [p]u = O annihilation and exact 3/6/10 fmul/mul cost [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: >-
+        On 16 anomalous curves (64 instances), Smart Z/p^2 Z and non-trivial
+        Kodaira-Spencer E_eps(R_2) (ks != 0) both solve 64/64 in O(1) time with
+        exact lift-independence and KS linearity, whereas trivial and isotrivial
+        equal-char lifts (ks = 0) yield [p]P_tilde = O on 64/64 (0/64 solves) [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q2]
+      text: >-
+        Across 32 ordinary curves (17,280 points, k in {2, 3, 4}), s(P) is 100%
+        lift-independent, an exact N-torsion homomorphism, and [N](s(P)+u) = [N]u
+        has zero excess mutual information with k mod N (max |Z| < 2.0) [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q2]
+      text: >-
+        Canonical x_1([k]P) shows no correlation, MI, or Walsh bias (|Z| < 2.0);
+        B_jet and B_joint match B_x0/B_rand yields (|Z| < 2.0); and across 64/64
+        verified solves, Jet-IC suffers >= 3x fmul overhead with zero exponent gain
+        while matched W=16 Pollard rho strictly beats both IC arms [pcc:unverified].
+      confidence: 0.96
+    - id: P5
+      about: [Q3]
+      text: >-
+        Live msolve 0.11.0 F4 verifies 18/18 exact solution-set parity between
+        direct S_3 and jet-Lagrange S_3 while jet-lifting causes >> 10x peak
+        Macaulay-cell blowup (> 50x Lagrange, > 200x Product at |B|=8) [pcc:unverified].
+      confidence: 0.97
+    - id: P6
+      about: [Q4]
+      text: >-
+        Zero-dep Lean 4 v4.34.1 builds in < 15s with >= 55 constructive proved
+        theorems, 0 sorry, 0 axiom, 0 native_decide, standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-jetspace-kodaira-spencer-20261225
+paths:
+  root: research/prime_field_jetspace_kodaira_spencer_20261225
+  out: research/prime_field_jetspace_kodaira_spencer_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_jetspace_kodaira_spencer_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_jetspace_kodaira_spencer_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 (including live msolve 0.11.0) and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_jetspace_kodaira_spencer_20261225/native/target/release/prime_jetspace_ks
+      - --seeds
+      - research/prime_field_jetspace_kodaira_spencer_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-jetspace-kodaira-spencer/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-jetspace-kodaira-spencer/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        Panel 1A passes 10,800/10,800 axioms and 216/216 O(1) E_1(R_k) DLP solves,
+        and Panel 1B passes 64/64 Smart Z/p^2 Z and 64/64 non-trivial KS anomalous
+        solves vs 0/64 on trivial and isotrivial equal-char lifts [pcc:unverified].
+      verdict: >-
+        Positive controls calibrated: equal-char non-trivial Kodaira-Spencer
+        deformations break anomalous splitting via Frobenius-Verschiebung while
+        trivial and isotrivial equal-char lifts vanish identically [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Panel 2A verifies 17,280/17,280 unique N-torsion Schur-Zassenhaus splitting
+        with zero-MI coset decoupling (|Z| < 2.0), and Panel 2B confirms pseudorandom
+        x_1(P) (|Z| < 2.0), factor-base yield parity (|Z| < 2.0), >= 3x Jet-IC fmul
+        overhead, and 64/64 verified solves with W=16 Pollard rho strictly faster [pcc:unverified].
+      verdict: >-
+        Negative ordinary-curve result: Schur-Zassenhaus forces unique splitting
+        even for non-trivial Kodaira-Spencer deformations; canonical jet coordinates
+        provide zero ECDLP or index-calculus advantage [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Live msolve 0.11.0 F4 verifies 18/18 exact solution-set parity and >> 10x
+        peak Macaulay-cell blowup across p in {103, 307, 1009}, |B| in {4, 6, 8} [pcc:unverified].
+      verdict: >-
+        Negative algebraic-system result: jet-lifted S_3 adds zero new relations
+        while severely blowing up F4 Macaulay matrices [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds in < 15s with >= 55 theorems, 0 sorry, standard axioms only [pcc:unverified].
+      verdict: >-
+        Formal Schur-Zassenhaus splitting, equal- vs mixed-char, and S_m relation
+        conservation obstruction theorems certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any RCB group-axiom failure across 10,800 tuples or missed E_1(R_k) DLP solve.
+    - Any failed Smart Z/p^2 Z anomalous solve or nonzero [p]P_tilde on trivial/isotrivial E(R_2).
+    - Any lift-dependence, homomorphism error, or nonzero [N]s(P) on 17,280 ordinary points.
+    - Any unverified [k_rec]P != Q solve among 64/64 targets per Panel 2B solver.
+    - Any msolve 0.11.0 solution-set discrepancy between direct and jet-Lagrange S_3.
+  censoring:
+    - No solver censoring is expected on 12..18b; any timeout or restart is explicitly recorded.
+reporting:
+  results_file: research/prime_field_jetspace_kodaira_spencer_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_jetspace_kodaira_spencer_20261225/REPORT.md
+    - research/prime_field_jetspace_kodaira_spencer_20261225/REPORT.svg
+    - research/prime_field_jetspace_kodaira_spencer_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-jetspace-kodaira-spencer
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: ask
+    open_pr: ask

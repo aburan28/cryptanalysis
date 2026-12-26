@@ -1,0 +1,4 @@
+p,r,n,paired_raw,flat_raw,paired_support,flat_support,image_support,image_false_sources,max_canonical_rows,triple_words,image_triple_points,base_fp,source_step_fp,paired_setup_fp,flat_setup_fp,image_map_fp,support_census_fp,direct_trial_fp,image_trial_fp,flat_trial_fp,direct_probes,image_probes,image_mask_tests,image_full_checks,image_false_hits,base_legendre,base_sqrt,base_reject,base_inversions,paired_setup_inversions,direct_trial_inversions,image_trial_inversions,flat_trial_inversions
+4099,2053,10,210,210,35,176,45,10,1,120,30,4072,23,5328,5280,6400,46569,1438,788,2565,60,30,7,2,2200,18,10,8,135,222,59,33,106
+8191,4133,12,924,924,89,782,105,16,3,220,44,7412,33,13600,13872,18960,288330,2990,1676,6932,88,44,11,4,9440,16,12,4,186,400,87,49,203
+16381,8167,14,3003,3003,322,2526,357,35,1,364,77,14155,35,26208,26208,45024,1081044,5543,3068,12920,154,77,16,7,30380,32,15,17,316,728,153,85,358

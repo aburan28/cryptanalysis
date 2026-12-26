@@ -1,0 +1,159 @@
+{
+  "branch": "research/prime-pairing-distortion-verheul-bk-20261225",
+  "closed_utc": "2026-12-26T01:50:49+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_pairing_distortion_verheul_bk_20261225/native/target/release/prime_ppdv",
+        "--seeds",
+        "research/prime_field_pairing_distortion_verheul_bk_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-pairing-distortion-verheul-bk/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T01:48:23+00:00",
+      "wall_s": 1.537
+    }
+  ],
+  "commit": "b86be2f2d83b3f853be30711d48e8e79ab92f906",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T01:48:22+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-pairing-distortion-verheul-bk"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0148Z-prime-pairing-distortion-verheul-bk",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 64,
+      "name": "p1a_ss_mov_rate",
+      "note": "Control 1A supersingular k=2 distortion-map live MOV solve rate (64/64)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 64,
+      "name": "p1b_ord_mov_rate",
+      "note": "Control 1B ordinary k in {2,3,4,6} G_2 live MOV solve rate (64/64) with 64/64 self-pairing degeneracy",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 136,
+      "name": "p2a_verheul_self_annihilation",
+      "note": "Panel 2A Verheul commutative End(E) Tate & Weil self-pairing annihilation rate across 32 ordinary curves (136/136)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 2048,
+      "name": "p2b_bk_log2k_slope",
+      "note": "Panel 2B Balasubramanian-Koblitz OLS slope of log_2(k) vs log_2(N) across 2048 prime-order 12..24b curves (R^2=0.8531)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.9737,
+        1.0094
+      ],
+      "unit": "ratio",
+      "value": 0.9915
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 2048,
+      "name": "p2b_prim_root_frac",
+      "note": "Panel 2B fraction of curves with k=N-1 primitive root vs Artin 0.3740",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.3545
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 98304,
+      "name": "p3_miller_bilin_mismatch",
+      "note": "Panel 3 raw F_p-only Miller bilinearity mismatch rate across 98304 pairs (6 loop lengths)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.999929
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 64,
+      "name": "p3_mil_ic_over_rho_ops30",
+      "note": "Panel 3 mean Miller-FB IC / W=16 Pollard rho ops30 ratio across 64 verified solves (64/64 slower)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 14.1459
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1+2+3)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 1.537
+    }
+  ],
+  "problem": "ecdlp:prime-pairing-distortion-verheul-bk",
+  "raw": [
+    {
+      "bytes": 36929,
+      "path": "benchmarks/20261225-prime-pairing-distortion-verheul-bk/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/14/14c23e78b33ef16c1d0391b8a4ef29b8d383f42c7c88c94a643d15d1bef229af",
+      "sha256": "14c23e78b33ef16c1d0391b8a4ef29b8d383f42c7c88c94a643d15d1bef229af",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_pairing_distortion_verheul_bk_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_pairing_distortion_verheul_bk_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-pairing-distortion-verheul-bk",
+  "status": "measured",
+  "summary": "Wave 60D prime-field pairing/Verheul/BK/Miller audit: P1A 64/64 SS k=2 & P1B 64/64 ord k={2,3,4,6} live MOV (64/64 self-deg); P2A 32 curves 136/136 Frob/Tate/Weil=1 (8/8 Velu); P2B 2048 curves slope 0.9915 (prim 0.3545, 0 small-k at 19..24b); P3 32768 pts 99.9929% bilin mismatch, null leakage, 64/64 IC slower than W=16 rho (14.15x); P4 96 Lean 4 theorems (0 sorry)",
+  "validation": null
+}

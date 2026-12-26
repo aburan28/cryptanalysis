@@ -1,0 +1,12 @@
+{
+  "exit": 0,
+  "timeout": false,
+  "stdout": "{\n  \"baseline\": {\n    \"added_clauses\": 26586,\n    \"clauses\": 888561,\n    \"lowered_xors\": 6181,\n    \"vars\": 311248,\n    \"xors\": 16415\n  },\n  \"baseline_setup_s\": 10.778929968,\n  \"candidate\": {\n    \"added_clauses\": 23506,\n    \"clauses\": 819151,\n    \"lowered_xors\": 5456,\n    \"vars\": 285908,\n    \"xors\": 13910\n  },\n  \"candidate_setup_s\": 3.727962129,\n  \"mask\": [\n    false,\n    true,\n    false,\n    true,\n    false\n  ],\n  \"panel_sha256\": \"1b3fa05ba1d71702c1ff939efa11a84fdb708f3a9125002cc585db63a21cd27a\",\n  \"schema\": \"ecc2k130.correlated_census/v1\",\n  \"target_id\": \"blind-0\",\n  \"total_s\": 14.626098583\n}\n",
+  "stderr": "",
+  "wall_s": 14.804708625000785,
+  "user_s": 9.351472,
+  "system_s": 5.401559,
+  "maxrss_kib": 1323096,
+  "cap_s": 120,
+  "as_limit_bytes": 4294967296
+}

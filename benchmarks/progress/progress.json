@@ -32,7 +32,7 @@
       "sha256": "6f381158020b724e5e014377b74031ac377f947a7cc6868b4943c666cc85f0e1"
     }
   ],
-  "latest_record": "20261226T0746Z-prime-symmetric-vieta-s4-chebotarev",
+  "latest_record": "20261226T0145Z-prime-minrank-support-minors-semaev",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 6 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 17,
@@ -10288,282 +10288,6 @@
         }
       ],
       "problem": "ecdlp:prime-sos-qubo-landscape",
-      "unit": "wall_s"
-    },
-    {
-      "better": "higher",
-      "first": 113.0,
-      "latest": 113.0,
-      "latest_derived": {},
-      "metric": "lean_theorems",
-      "points": [
-        {
-          "commit": "694dfba5984c",
-          "date": "2026-12-26",
-          "derived": {},
-          "n": null,
-          "record": "20261226T0746Z-prime-symmetric-vieta-s4-chebotarev",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Wave 79A CLOSED_OBSTRUCTED: exact S_4^sym (deg 12->4, 540->51 monomials, monic quartic in e_3) 24k/24k Res_u & S_4-perm parity, 120k Cheb max|Z|=1.143; 32-curve wrap collapse 0.000->0.894 across p^(1/3) & 128k direct S_4^sym=0 solves confirm uniform e_3 (Z=0.715/0.128), Cheb 1/6 (Z=1.097/0.194, 100% E(Fp) lift), and -12.90 sigma small-box anti-wrap depletion; 24/24 cold 12..18b solves 0/24 IC wins (gm 32.4x, 18b 60.6x worse than W=16 Brent <-1>-rho) & free-oracle AM-GM >=6.77x std rho; 113 zero-sorry Lean 4 theorems (1.742s) [pcc:unverified]",
-          "value": 113.0
-        }
-      ],
-      "problem": "ecdlp:prime-symmetric-vieta-s4",
-      "unit": "count"
-    },
-    {
-      "better": "lower",
-      "first": 1.1432,
-      "latest": 1.1432,
-      "latest_derived": {},
-      "metric": "p1_cheb_max_abs_z",
-      "points": [
-        {
-          "commit": "694dfba5984c",
-          "date": "2026-12-26",
-          "derived": {},
-          "n": 120000,
-          "record": "20261226T0746Z-prime-symmetric-vieta-s4-chebotarev",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Wave 79A CLOSED_OBSTRUCTED: exact S_4^sym (deg 12->4, 540->51 monomials, monic quartic in e_3) 24k/24k Res_u & S_4-perm parity, 120k Cheb max|Z|=1.143; 32-curve wrap collapse 0.000->0.894 across p^(1/3) & 128k direct S_4^sym=0 solves confirm uniform e_3 (Z=0.715/0.128), Cheb 1/6 (Z=1.097/0.194, 100% E(Fp) lift), and -12.90 sigma small-box anti-wrap depletion; 24/24 cold 12..18b solves 0/24 IC wins (gm 32.4x, 18b 60.6x worse than W=16 Brent <-1>-rho) & free-oracle AM-GM >=6.77x std rho; 113 zero-sorry Lean 4 theorems (1.742s) [pcc:unverified]",
-          "value": 1.1432
-        }
-      ],
-      "problem": "ecdlp:prime-symmetric-vieta-s4",
-      "unit": "ratio"
-    },
-    {
-      "better": "higher",
-      "first": 1.0,
-      "latest": 1.0,
-      "latest_derived": {},
-      "metric": "p1_s4_identity_rate",
-      "points": [
-        {
-          "commit": "694dfba5984c",
-          "date": "2026-12-26",
-          "derived": {},
-          "n": 24000,
-          "record": "20261226T0746Z-prime-symmetric-vieta-s4-chebotarev",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Wave 79A CLOSED_OBSTRUCTED: exact S_4^sym (deg 12->4, 540->51 monomials, monic quartic in e_3) 24k/24k Res_u & S_4-perm parity, 120k Cheb max|Z|=1.143; 32-curve wrap collapse 0.000->0.894 across p^(1/3) & 128k direct S_4^sym=0 solves confirm uniform e_3 (Z=0.715/0.128), Cheb 1/6 (Z=1.097/0.194, 100% E(Fp) lift), and -12.90 sigma small-box anti-wrap depletion; 24/24 cold 12..18b solves 0/24 IC wins (gm 32.4x, 18b 60.6x worse than W=16 Brent <-1>-rho) & free-oracle AM-GM >=6.77x std rho; 113 zero-sorry Lean 4 theorems (1.742s) [pcc:unverified]",
-          "value": 1.0
-        }
-      ],
-      "problem": "ecdlp:prime-symmetric-vieta-s4",
-      "unit": "ratio"
-    },
-    {
-      "better": "higher",
-      "first": 0.89375,
-      "latest": 0.89375,
-      "latest_derived": {},
-      "metric": "p2a_wrap_rate_a45",
-      "points": [
-        {
-          "commit": "694dfba5984c",
-          "date": "2026-12-26",
-          "derived": {},
-          "n": 32000,
-          "record": "20261226T0746Z-prime-symmetric-vieta-s4-chebotarev",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Wave 79A CLOSED_OBSTRUCTED: exact S_4^sym (deg 12->4, 540->51 monomials, monic quartic in e_3) 24k/24k Res_u & S_4-perm parity, 120k Cheb max|Z|=1.143; 32-curve wrap collapse 0.000->0.894 across p^(1/3) & 128k direct S_4^sym=0 solves confirm uniform e_3 (Z=0.715/0.128), Cheb 1/6 (Z=1.097/0.194, 100% E(Fp) lift), and -12.90 sigma small-box anti-wrap depletion; 24/24 cold 12..18b solves 0/24 IC wins (gm 32.4x, 18b 60.6x worse than W=16 Brent <-1>-rho) & free-oracle AM-GM >=6.77x std rho; 113 zero-sorry Lean 4 theorems (1.742s) [pcc:unverified]",
-          "value": 0.89375
-        }
-      ],
-      "problem": "ecdlp:prime-symmetric-vieta-s4",
-      "unit": "ratio"
-    },
-    {
-      "better": "lower",
-      "first": 0.128,
-      "latest": 0.128,
-      "latest_derived": {},
-      "metric": "p2b_sbox_e3_chi2_z",
-      "points": [
-        {
-          "commit": "694dfba5984c",
-          "date": "2026-12-26",
-          "derived": {},
-          "n": 63744,
-          "record": "20261226T0746Z-prime-symmetric-vieta-s4-chebotarev",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Wave 79A CLOSED_OBSTRUCTED: exact S_4^sym (deg 12->4, 540->51 monomials, monic quartic in e_3) 24k/24k Res_u & S_4-perm parity, 120k Cheb max|Z|=1.143; 32-curve wrap collapse 0.000->0.894 across p^(1/3) & 128k direct S_4^sym=0 solves confirm uniform e_3 (Z=0.715/0.128), Cheb 1/6 (Z=1.097/0.194, 100% E(Fp) lift), and -12.90 sigma small-box anti-wrap depletion; 24/24 cold 12..18b solves 0/24 IC wins (gm 32.4x, 18b 60.6x worse than W=16 Brent <-1>-rho) & free-oracle AM-GM >=6.77x std rho; 113 zero-sorry Lean 4 theorems (1.742s) [pcc:unverified]",
-          "value": 0.128
-        }
-      ],
-      "problem": "ecdlp:prime-symmetric-vieta-s4",
-      "unit": "ratio"
-    },
-    {
-      "better": "lower",
-      "first": 0.1942,
-      "latest": 0.1942,
-      "latest_derived": {},
-      "metric": "p2b_sbox_split_111_z",
-      "points": [
-        {
-          "commit": "694dfba5984c",
-          "date": "2026-12-26",
-          "derived": {},
-          "n": 63744,
-          "record": "20261226T0746Z-prime-symmetric-vieta-s4-chebotarev",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Wave 79A CLOSED_OBSTRUCTED: exact S_4^sym (deg 12->4, 540->51 monomials, monic quartic in e_3) 24k/24k Res_u & S_4-perm parity, 120k Cheb max|Z|=1.143; 32-curve wrap collapse 0.000->0.894 across p^(1/3) & 128k direct S_4^sym=0 solves confirm uniform e_3 (Z=0.715/0.128), Cheb 1/6 (Z=1.097/0.194, 100% E(Fp) lift), and -12.90 sigma small-box anti-wrap depletion; 24/24 cold 12..18b solves 0/24 IC wins (gm 32.4x, 18b 60.6x worse than W=16 Brent <-1>-rho) & free-oracle AM-GM >=6.77x std rho; 113 zero-sorry Lean 4 theorems (1.742s) [pcc:unverified]",
-          "value": 0.1942
-        }
-      ],
-      "problem": "ecdlp:prime-symmetric-vieta-s4",
-      "unit": "ratio"
-    },
-    {
-      "better": "lower",
-      "first": 6.7703,
-      "latest": 6.7703,
-      "latest_derived": {},
-      "metric": "p3_free_oracle_vs_std_rho_min",
-      "points": [
-        {
-          "commit": "694dfba5984c",
-          "date": "2026-12-26",
-          "derived": {},
-          "n": 24,
-          "record": "20261226T0746Z-prime-symmetric-vieta-s4-chebotarev",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Wave 79A CLOSED_OBSTRUCTED: exact S_4^sym (deg 12->4, 540->51 monomials, monic quartic in e_3) 24k/24k Res_u & S_4-perm parity, 120k Cheb max|Z|=1.143; 32-curve wrap collapse 0.000->0.894 across p^(1/3) & 128k direct S_4^sym=0 solves confirm uniform e_3 (Z=0.715/0.128), Cheb 1/6 (Z=1.097/0.194, 100% E(Fp) lift), and -12.90 sigma small-box anti-wrap depletion; 24/24 cold 12..18b solves 0/24 IC wins (gm 32.4x, 18b 60.6x worse than W=16 Brent <-1>-rho) & free-oracle AM-GM >=6.77x std rho; 113 zero-sorry Lean 4 theorems (1.742s) [pcc:unverified]",
-          "value": 6.7703
-        }
-      ],
-      "problem": "ecdlp:prime-symmetric-vieta-s4",
-      "unit": "ratio"
-    },
-    {
-      "better": "lower",
-      "first": 0.478374,
-      "latest": 0.478374,
-      "latest_derived": {},
-      "metric": "p3_rho_steps_ols_slope",
-      "points": [
-        {
-          "commit": "694dfba5984c",
-          "date": "2026-12-26",
-          "derived": {},
-          "n": 24,
-          "record": "20261226T0746Z-prime-symmetric-vieta-s4-chebotarev",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Wave 79A CLOSED_OBSTRUCTED: exact S_4^sym (deg 12->4, 540->51 monomials, monic quartic in e_3) 24k/24k Res_u & S_4-perm parity, 120k Cheb max|Z|=1.143; 32-curve wrap collapse 0.000->0.894 across p^(1/3) & 128k direct S_4^sym=0 solves confirm uniform e_3 (Z=0.715/0.128), Cheb 1/6 (Z=1.097/0.194, 100% E(Fp) lift), and -12.90 sigma small-box anti-wrap depletion; 24/24 cold 12..18b solves 0/24 IC wins (gm 32.4x, 18b 60.6x worse than W=16 Brent <-1>-rho) & free-oracle AM-GM >=6.77x std rho; 113 zero-sorry Lean 4 theorems (1.742s) [pcc:unverified]",
-          "value": 0.478374
-        }
-      ],
-      "problem": "ecdlp:prime-symmetric-vieta-s4",
-      "unit": "ratio"
-    },
-    {
-      "better": "lower",
-      "first": 0.630046,
-      "latest": 0.630046,
-      "latest_derived": {},
-      "metric": "p3_s3_m2_fmul_ols_slope",
-      "points": [
-        {
-          "commit": "694dfba5984c",
-          "date": "2026-12-26",
-          "derived": {},
-          "n": 24,
-          "record": "20261226T0746Z-prime-symmetric-vieta-s4-chebotarev",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Wave 79A CLOSED_OBSTRUCTED: exact S_4^sym (deg 12->4, 540->51 monomials, monic quartic in e_3) 24k/24k Res_u & S_4-perm parity, 120k Cheb max|Z|=1.143; 32-curve wrap collapse 0.000->0.894 across p^(1/3) & 128k direct S_4^sym=0 solves confirm uniform e_3 (Z=0.715/0.128), Cheb 1/6 (Z=1.097/0.194, 100% E(Fp) lift), and -12.90 sigma small-box anti-wrap depletion; 24/24 cold 12..18b solves 0/24 IC wins (gm 32.4x, 18b 60.6x worse than W=16 Brent <-1>-rho) & free-oracle AM-GM >=6.77x std rho; 113 zero-sorry Lean 4 theorems (1.742s) [pcc:unverified]",
-          "value": 0.630046
-        }
-      ],
-      "problem": "ecdlp:prime-symmetric-vieta-s4",
-      "unit": "ratio"
-    },
-    {
-      "better": "lower",
-      "first": 60.5901,
-      "latest": 60.5901,
-      "latest_derived": {},
-      "metric": "p3_vieta_vs_rho_fmul_18b",
-      "points": [
-        {
-          "commit": "694dfba5984c",
-          "date": "2026-12-26",
-          "derived": {},
-          "n": 6,
-          "record": "20261226T0746Z-prime-symmetric-vieta-s4-chebotarev",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Wave 79A CLOSED_OBSTRUCTED: exact S_4^sym (deg 12->4, 540->51 monomials, monic quartic in e_3) 24k/24k Res_u & S_4-perm parity, 120k Cheb max|Z|=1.143; 32-curve wrap collapse 0.000->0.894 across p^(1/3) & 128k direct S_4^sym=0 solves confirm uniform e_3 (Z=0.715/0.128), Cheb 1/6 (Z=1.097/0.194, 100% E(Fp) lift), and -12.90 sigma small-box anti-wrap depletion; 24/24 cold 12..18b solves 0/24 IC wins (gm 32.4x, 18b 60.6x worse than W=16 Brent <-1>-rho) & free-oracle AM-GM >=6.77x std rho; 113 zero-sorry Lean 4 theorems (1.742s) [pcc:unverified]",
-          "value": 60.5901
-        }
-      ],
-      "problem": "ecdlp:prime-symmetric-vieta-s4",
-      "unit": "ratio"
-    },
-    {
-      "better": "lower",
-      "first": 32.3696,
-      "latest": 32.3696,
-      "latest_derived": {},
-      "metric": "p3_vieta_vs_rho_fmul_gm",
-      "points": [
-        {
-          "commit": "694dfba5984c",
-          "date": "2026-12-26",
-          "derived": {},
-          "n": 24,
-          "record": "20261226T0746Z-prime-symmetric-vieta-s4-chebotarev",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Wave 79A CLOSED_OBSTRUCTED: exact S_4^sym (deg 12->4, 540->51 monomials, monic quartic in e_3) 24k/24k Res_u & S_4-perm parity, 120k Cheb max|Z|=1.143; 32-curve wrap collapse 0.000->0.894 across p^(1/3) & 128k direct S_4^sym=0 solves confirm uniform e_3 (Z=0.715/0.128), Cheb 1/6 (Z=1.097/0.194, 100% E(Fp) lift), and -12.90 sigma small-box anti-wrap depletion; 24/24 cold 12..18b solves 0/24 IC wins (gm 32.4x, 18b 60.6x worse than W=16 Brent <-1>-rho) & free-oracle AM-GM >=6.77x std rho; 113 zero-sorry Lean 4 theorems (1.742s) [pcc:unverified]",
-          "value": 32.3696
-        }
-      ],
-      "problem": "ecdlp:prime-symmetric-vieta-s4",
-      "unit": "ratio"
-    },
-    {
-      "better": "lower",
-      "first": 1.565,
-      "latest": 1.565,
-      "latest_derived": {},
-      "metric": "wall_s",
-      "points": [
-        {
-          "commit": "694dfba5984c",
-          "date": "2026-12-26",
-          "derived": {},
-          "n": null,
-          "record": "20261226T0746Z-prime-symmetric-vieta-s4-chebotarev",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Wave 79A CLOSED_OBSTRUCTED: exact S_4^sym (deg 12->4, 540->51 monomials, monic quartic in e_3) 24k/24k Res_u & S_4-perm parity, 120k Cheb max|Z|=1.143; 32-curve wrap collapse 0.000->0.894 across p^(1/3) & 128k direct S_4^sym=0 solves confirm uniform e_3 (Z=0.715/0.128), Cheb 1/6 (Z=1.097/0.194, 100% E(Fp) lift), and -12.90 sigma small-box anti-wrap depletion; 24/24 cold 12..18b solves 0/24 IC wins (gm 32.4x, 18b 60.6x worse than W=16 Brent <-1>-rho) & free-oracle AM-GM >=6.77x std rho; 113 zero-sorry Lean 4 theorems (1.742s) [pcc:unverified]",
-          "value": 1.565
-        }
-      ],
-      "problem": "ecdlp:prime-symmetric-vieta-s4",
       "unit": "wall_s"
     },
     {
@@ -37571,6 +37295,121 @@
       ],
       "problem": "prime-m6-split-line-pencil",
       "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 89.47,
+      "latest": 89.47,
+      "latest_derived": {},
+      "metric": "ks_sm_macaulay_blowup_b10",
+      "points": [
+        {
+          "commit": "d48c33a47a04",
+          "date": "2026-12-26",
+          "derived": {},
+          "n": 6,
+          "record": "20261226T0145Z-prime-minrank-support-minors-semaev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 62A scoped negative: 48/48 SM+KS pos ctrl, 4800/4800 collinear rank-2/3, 32768/32768 det(M_3)==psi_4_red with 16384/16384 curve & field rk=3 (0 exh F_p-roots), 8191/8192 S_4 5x5 & 6x6 full rank, 24/24 Panel 3 parity (0/96 censored) with KS/SM 89.5x & Sylv 1231.9x Macaulay blowup at |B|=10, 56/56 rho verified, 74 Lean 4 theorems (0 sorry).",
+          "value": 89.47
+        }
+      ],
+      "problem": "prime-minrank-support-minors-semaev",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "m3_curve_full_rank_rate",
+      "points": [
+        {
+          "commit": "d48c33a47a04",
+          "date": "2026-12-26",
+          "derived": {},
+          "n": 16384,
+          "record": "20261226T0145Z-prime-minrank-support-minors-semaev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 62A scoped negative: 48/48 SM+KS pos ctrl, 4800/4800 collinear rank-2/3, 32768/32768 det(M_3)==psi_4_red with 16384/16384 curve & field rk=3 (0 exh F_p-roots), 8191/8192 S_4 5x5 & 6x6 full rank, 24/24 Panel 3 parity (0/96 censored) with KS/SM 89.5x & Sylv 1231.9x Macaulay blowup at |B|=10, 56/56 rho verified, 74 Lean 4 theorems (0 sorry).",
+          "value": 1.0
+        }
+      ],
+      "problem": "prime-minrank-support-minors-semaev",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 80.0,
+      "latest": 80.0,
+      "latest_derived": {},
+      "metric": "panel3_parity_and_rho_verified",
+      "points": [
+        {
+          "commit": "d48c33a47a04",
+          "date": "2026-12-26",
+          "derived": {},
+          "n": 80,
+          "record": "20261226T0145Z-prime-minrank-support-minors-semaev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 62A scoped negative: 48/48 SM+KS pos ctrl, 4800/4800 collinear rank-2/3, 32768/32768 det(M_3)==psi_4_red with 16384/16384 curve & field rk=3 (0 exh F_p-roots), 8191/8192 S_4 5x5 & 6x6 full rank, 24/24 Panel 3 parity (0/96 censored) with KS/SM 89.5x & Sylv 1231.9x Macaulay blowup at |B|=10, 56/56 rho verified, 74 Lean 4 theorems (0 sorry).",
+          "value": 80.0
+        }
+      ],
+      "problem": "prime-minrank-support-minors-semaev",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "planted_sm_ks_recovery",
+      "points": [
+        {
+          "commit": "d48c33a47a04",
+          "date": "2026-12-26",
+          "derived": {},
+          "n": 48,
+          "record": "20261226T0145Z-prime-minrank-support-minors-semaev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 62A scoped negative: 48/48 SM+KS pos ctrl, 4800/4800 collinear rank-2/3, 32768/32768 det(M_3)==psi_4_red with 16384/16384 curve & field rk=3 (0 exh F_p-roots), 8191/8192 S_4 5x5 & 6x6 full rank, 24/24 Panel 3 parity (0/96 censored) with KS/SM 89.5x & Sylv 1231.9x Macaulay blowup at |B|=10, 56/56 rho verified, 74 Lean 4 theorems (0 sorry).",
+          "value": 1.0
+        }
+      ],
+      "problem": "prime-minrank-support-minors-semaev",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1231.94,
+      "latest": 1231.94,
+      "latest_derived": {},
+      "metric": "sylvester_macaulay_blowup_b10",
+      "points": [
+        {
+          "commit": "d48c33a47a04",
+          "date": "2026-12-26",
+          "derived": {},
+          "n": 6,
+          "record": "20261226T0145Z-prime-minrank-support-minors-semaev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 62A scoped negative: 48/48 SM+KS pos ctrl, 4800/4800 collinear rank-2/3, 32768/32768 det(M_3)==psi_4_red with 16384/16384 curve & field rk=3 (0 exh F_p-roots), 8191/8192 S_4 5x5 & 6x6 full rank, 24/24 Panel 3 parity (0/96 censored) with KS/SM 89.5x & Sylv 1231.9x Macaulay blowup at |B|=10, 56/56 rho verified, 74 Lean 4 theorems (0 sorry).",
+          "value": 1231.94
+        }
+      ],
+      "problem": "prime-minrank-support-minors-semaev",
+      "unit": "ratio"
     },
     {
       "better": "lower",

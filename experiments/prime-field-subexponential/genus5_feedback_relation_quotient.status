@@ -1,0 +1,10 @@
+Source commit: 86433bfbe5
+Python: 3.12.14
+Command: timeout 120s python3 experiments/prime-field-subexponential/genus5_feedback_relation_quotient.py > experiments/prime-field-subexponential/genus5_feedback_relation_quotient.json
+Exit status: 0
+Script SHA-256: b414375059abc7105d77097eb15929a0266687faf68ddaf1cb88a30c19ec7880
+Raw JSON SHA-256: f06037405a8a5b1046cf7872913fc41ad06d9aeb0c9ef7fef118554243709d3c
+Observed: 2000 graph edges in 96 components; 1048-dimensional exact rational kernel of the signless pair-state incidence matrix. All 1048 free-column basis vectors project to canonical ruling-identity coefficients; formal oriented-label quotient rank over Q is 0. No noncanonical witness was produced.
+Scope: the previously disclosed special diagonal F_31 graph only. This does not measure a generic-curve feedback rate or DLP complexity.
+Replay: after a postrun Git checkpoint, timeout 120s python3 experiments/prime-field-subexponential/genus5_feedback_relation_quotient.py > /tmp/genus5_feedback_relation_quotient_replay.json; cmp against the raw JSON exited 0.
+Independent arithmetic check: SymPy 1.14.0 recomputed nullspace bases from the same frozen edge builder; 1048 basis vectors, each with equal two-ruling coefficients for every quadric and total canonical coefficient zero. This cross-checks the rational linear algebra and quotient, not an independently generated graph.

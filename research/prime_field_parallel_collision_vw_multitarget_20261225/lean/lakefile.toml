@@ -1,0 +1,6 @@
+name = "parallelCollisionVwMultiTarget"
+version = "0.1.0"
+defaultTargets = ["ParallelCollisionVwMultiTarget"]
+
+[[lean_lib]]
+name = "ParallelCollisionVwMultiTarget"

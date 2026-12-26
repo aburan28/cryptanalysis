@@ -1,0 +1,50 @@
+{
+  "study_id": "PRIME-EXPONENTIAL-SUM-KLOOSTERMAN-GAUSS-WEIL-BOUND-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T09:42:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612258403,
+  "streams": {
+    "panel1_kloosterman": 202612258411,
+    "panel1_fp_additive": 202612258412,
+    "panel2_composite_curves": 202612258421,
+    "panel2_composite_targets": 202612258422,
+    "panel3a_cold_curves": 202612258431,
+    "panel3a_multipliers": 202612258432,
+    "panel3b_cold_curves": 202612258433,
+    "panel3b_targets": 202612258434,
+    "panel3b_mc_shifts": 202612258435,
+    "panel4_rho_targets": 202612258441,
+    "panel4_rho_walks": 202612258442,
+    "panel4_scan_targets": 202612258443
+  },
+  "panel1_gauss_primes": [
+    11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53,
+    59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 131, 257
+  ],
+  "panel1_kloosterman_pairs_per_prime": 100,
+  "panel1_fp_additive_bits": [
+    10, 10, 10, 10, 11, 11, 11, 11, 12, 12,
+    12, 12, 13, 13, 13, 13, 14, 14, 14, 14
+  ],
+  "panel2_composite_spec": [
+    {"bits": 10, "d": 3}, {"bits": 11, "d": 3}, {"bits": 12, "d": 3}, {"bits": 13, "d": 3},
+    {"bits": 11, "d": 5}, {"bits": 12, "d": 5}, {"bits": 13, "d": 5}, {"bits": 14, "d": 5},
+    {"bits": 12, "d": 7}, {"bits": 12, "d": 7}, {"bits": 13, "d": 7}, {"bits": 14, "d": 7},
+    {"bits": 13, "d": 11}, {"bits": 13, "d": 11}, {"bits": 14, "d": 11}, {"bits": 14, "d": 11}
+  ],
+  "panel2_auc_targets_per_curve": 200,
+  "panel3a_curve_bits": [
+    9, 9, 9, 9, 10, 10, 10, 10, 11, 11, 11, 11, 12, 12, 12, 12
+  ],
+  "panel3a_multipliers_per_curve": 4,
+  "panel3a_direct_crosscheck_k": 256,
+  "panel3b_curve_bits": [
+    12, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14, 15, 15, 15, 15,
+    16, 16, 16, 16, 17, 17, 17, 17, 18, 18, 18, 18
+  ],
+  "panel3b_targets_per_curve": 1000,
+  "panel3b_mc_samples_m": 128,
+  "panel4_rho_seeds_per_curve": 4,
+  "panel4_rho_walk_width": 16
+}

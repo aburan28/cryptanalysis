@@ -1,0 +1,7 @@
+
+running 1 test
+test kernels::cm19_reversible_residuals ... {"exceptional":[[230,23,[[-32,-12],[0,-10],[21,-9],[44,12]]],[483,23,[[-21,-12],[0,-10],[21,-9],[55,12]]],[483,23,[[-21,-1],[0,1],[10,2],[-22,1]]],[529,23,[[-34,1],[-16,-5],[-37,-28],[28,-5]]],[690,23,[[-63,-14],[5,-15],[24,-23],[71,18]]],[690,23,[[36,8],[16,18],[-42,-1],[-50,-15]]]],"kernel_sep_coprime":[[[1,false,true],16],[[1,true,true],63],[[23,false,false],2],[[23,true,false],4]]}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 130 filtered out; finished in 0.95s
+

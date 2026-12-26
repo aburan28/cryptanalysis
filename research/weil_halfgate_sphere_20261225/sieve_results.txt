@@ -1,0 +1,16 @@
+   n      B  |FB|     cands  smooth   rank  kernel  ns/cand
+  24    457    43   3131766  124440     43     257    271.3
+  28    850    71   3011327  104602     71     229    284.3
+  32   1564   119   2995033   80847    118     182    306.3
+  36   3175   219   5239030  107202    170     130    465.8
+  40   4000   272  17756490  232492    184     116    488.6
+
+Reading: with 300 sampled rows over a |FB|-column exponent matrix,
+kernel = 300 - rank > 0 is FORCED once 300 > |FB|.  Those kernel
+vectors are identities prod N(u_i+v_i*z3)^{e_i} = 1 of RATIONAL
+INTEGERS -- trivially true, and information-free for the ECDLP:
+Z[zeta_3] has class number 1, so there is no class group for the
+relations to live in, and no homomorphism into E(F_p)[r].  The
+sieve runs at ~polylog amortized cost per candidate (ns/cand grows
+only ~sqrt(log)-ish plus Python overhead), but SPEED IS NOT THE
+OBSTRUCTION: the relation lattice carries zero DLP information.

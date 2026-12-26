@@ -1,0 +1,13 @@
+{
+  "exit": 0,
+  "timeout": false,
+  "stdout": "\nrunning 1 test\ntest cryptanalysis::sat::tests::event_xor_matches_exhaustive_three_variable_truth_and_incremental_blocking ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4267 filtered out; finished in 0.00s\n\n",
+  "stderr": "",
+  "wall_s": 0.034291329997358844,
+  "user_s": 0.004777,
+  "system_s": 0.025828999999999998,
+  "maxrss_kib": 7864,
+  "cap_s": 60,
+  "as_limit_bytes": 4294967296,
+  "binary_sha256": "54d37a72c64d622e565b8f23c7ee864cd10da5c79d1d0da08ef30a2069ba4087"
+}

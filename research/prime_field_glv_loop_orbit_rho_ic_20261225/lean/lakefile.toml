@@ -1,0 +1,6 @@
+name = "glvLoopOrbitRhoIc"
+version = "0.1.0"
+defaultTargets = ["GlvLoopOrbitRhoIc"]
+
+[[lean_lib]]
+name = "GlvLoopOrbitRhoIc"

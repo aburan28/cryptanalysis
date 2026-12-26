@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="780" viewBox="0 0 1120 780">
+<style>
+  text { font-family: DejaVu Sans, Arial, Helvetica, sans-serif; fill: #18212b; }
+  .title { font-size: 16.0px; font-weight: 700; }
+  .subtitle { font-size: 9.5px; fill: #475569; }
+  .ptitle { font-size: 11.8px; font-weight: 700; fill: #0f172a; }
+  .axis { stroke: #334155; stroke-width: 1.1; }
+  .grid { stroke: #e2e8f0; stroke-width: 0.8; stroke-dasharray: 3,3; }
+  .tick { font-size: 9.0px; fill: #475569; }
+  .lbl { font-size: 9.6px; font-weight: 600; fill: #334155; }
+  .note { font-size: 8.7px; fill: #334155; }
+  .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+</style>
+<rect x="0" y="0" width="1120" height="780" fill="#f8fafc"/>
+<text x="24" y="28" class="title">Wave 60B: Prime-Field E(F_p) Galois-Cohomology m-Descent &amp; Kummer Annihilation Audit</text>
+<text x="24" y="45" class="subtitle">PRIME-GALOIS-DESCENT-KUMMER-ANNIHILATION-20261225 | P1 Controls: 32 curves (14..22b), 100% O(1) mod-2/mod-3 recovery | P2 Prime-Order: 32 curves (12..20b), 100.0000% annihilation | P4: 98 Lean 4 theorems (0 sorry) [pcc:unverified]</text>
+<rect x="20" y="58" width="530" height="340" class="card"/>
+<rect x="570" y="58" width="530" height="340" class="card"/>
+<rect x="20" y="414" width="530" height="346" class="card"/>
+<rect x="570" y="414" width="530" height="346" class="card"/>
+<text x="34" y="80" class="ptitle">A. Positive Controls vs Prime-Order Kummer Annihilation</text>
+<line x1="208.0" y1="102" x2="208.0" y2="354" class="grid"/>
+<text x="208.0" y="368" text-anchor="middle" class="tick">0%</text>
+<line x1="287.0" y1="102" x2="287.0" y2="354" class="grid"/>
+<text x="287.0" y="368" text-anchor="middle" class="tick">25%</text>
+<line x1="366.0" y1="102" x2="366.0" y2="354" class="grid"/>
+<text x="366.0" y="368" text-anchor="middle" class="tick">50%</text>
+<line x1="445.0" y1="102" x2="445.0" y2="354" class="grid"/>
+<text x="445.0" y="368" text-anchor="middle" class="tick">75%</text>
+<line x1="524.0" y1="102" x2="524.0" y2="354" class="grid"/>
+<text x="524.0" y="368" text-anchor="middle" class="tick">100%</text>
+<line x1="208" y1="102" x2="208" y2="354" class="axis"/>
+<line x1="208" y1="354" x2="524" y2="354" class="axis"/>
+<text x="200" y="120.8" text-anchor="end" class="note">C1A: 2-descent hom (4800)</text>
+<rect x="208" y="107.8" width="316.0" height="20.0" fill="#16a34a" fill-opacity="0.86" rx="2.5"/>
+<text x="214.0" y="120.8" class="note" style="fill:#ffffff;font-weight:600">4800/4800 (100.0%)</text>
+<text x="200" y="152.2" text-anchor="end" class="note">C1A: O(1) k mod 2 (768)</text>
+<rect x="208" y="139.2" width="316.0" height="20.0" fill="#15803d" fill-opacity="0.86" rx="2.5"/>
+<text x="214.0" y="152.2" class="note" style="fill:#ffffff;font-weight:600">768/768 (100.0%)</text>
+<text x="200" y="183.8" text-anchor="end" class="note">C1B: 3-descent hom (4800)</text>
+<rect x="208" y="170.8" width="316.0" height="20.0" fill="#0284c7" fill-opacity="0.86" rx="2.5"/>
+<text x="214.0" y="183.8" class="note" style="fill:#ffffff;font-weight:600">4800/4800 (100.0%)</text>
+<text x="200" y="215.2" text-anchor="end" class="note">C1B: O(1) k mod 3 (768)</text>
+<rect x="208" y="202.2" width="316.0" height="20.0" fill="#0369a1" fill-opacity="0.86" rx="2.5"/>
+<text x="214.0" y="215.2" class="note" style="fill:#ffffff;font-weight:600">768/768 (100.0%)</text>
+<text x="200" y="246.8" text-anchor="end" class="note">P2A: L2 chi_2 != 1 (16384)</text>
+<rect x="208" y="233.8" width="2.5" height="20.0" fill="#dc2626" fill-opacity="0.86" rx="2.5"/>
+<text x="215.5" y="246.8" class="note" style="fill:#b91c1c;font-weight:600">0/16384 (0.0000% leak)</text>
+<text x="200" y="278.2" text-anchor="end" class="note">P2B: A3 delta_3 != 1 (8192)</text>
+<rect x="208" y="265.2" width="2.5" height="20.0" fill="#b91c1c" fill-opacity="0.86" rx="2.5"/>
+<text x="215.5" y="278.2" class="note" style="fill:#b91c1c;font-weight:600">0/8192 (0.0000% leak)</text>
+<text x="200" y="309.8" text-anchor="end" class="note">P3B: Halving deg-1 root</text>
+<rect x="208" y="296.8" width="316.0" height="20.0" fill="#7c3aed" fill-opacity="0.86" rx="2.5"/>
+<text x="214.0" y="309.8" class="note" style="fill:#ffffff;font-weight:600">2048/2048 unique root</text>
+<text x="200" y="341.2" text-anchor="end" class="note">P3B: Lang #C_a(F_p)==N</text>
+<rect x="208" y="328.2" width="316.0" height="20.0" fill="#6d28d9" fill-opacity="0.86" rx="2.5"/>
+<text x="214.0" y="341.2" class="note" style="fill:#ffffff;font-weight:600">32/32 QNR-c4 exact</text>
+<text x="366.0" y="386" text-anchor="middle" class="lbl">Measured rate (%): O(1) torsion descent vs prime-order annihilation [pcc:unverified]</text>
+<text x="584" y="80" class="ptitle">B. Higher L_2* Characters chi_r: Homomorphism Failure &amp; Zero-Bias Z</text>
+<line x1="626" y1="350.0" x2="1074" y2="350.0" class="grid"/>
+<text x="619" y="353.0" text-anchor="end" class="tick">0.00</text>
+<line x1="626" y1="291.0" x2="1074" y2="291.0" class="grid"/>
+<text x="619" y="294.0" text-anchor="end" class="tick">0.25</text>
+<line x1="626" y1="231.9" x2="1074" y2="231.9" class="grid"/>
+<text x="619" y="234.9" text-anchor="end" class="tick">0.50</text>
+<line x1="626" y1="172.9" x2="1074" y2="172.9" class="grid"/>
+<text x="619" y="175.9" text-anchor="end" class="tick">0.75</text>
+<line x1="626" y1="113.8" x2="1074" y2="113.8" class="grid"/>
+<text x="619" y="116.8" text-anchor="end" class="tick">1.00</text>
+<line x1="650.2" y1="102" x2="650.2" y2="350" class="grid"/>
+<text x="650.2" y="364" text-anchor="middle" class="tick">r=3</text>
+<line x1="747.1" y1="102" x2="747.1" y2="350" class="grid"/>
+<text x="747.1" y="364" text-anchor="middle" class="tick">r=7</text>
+<line x1="892.4" y1="102" x2="892.4" y2="350" class="grid"/>
+<text x="892.4" y="364" text-anchor="middle" class="tick">r=13</text>
+<line x1="1037.7" y1="102" x2="1037.7" y2="350" class="grid"/>
+<text x="1037.7" y="364" text-anchor="middle" class="tick">r=19</text>
+<line x1="626" y1="102" x2="626" y2="350" class="axis"/>
+<line x1="626" y1="350" x2="1074" y2="350" class="axis"/>
+<path d="M638.1,208.3 L650.2,192.5 L662.3,181.3 L674.4,172.9 L686.5,166.3 L698.6,161.0 L710.8,156.8 L722.9,153.2 L735.0,150.1 L747.1,147.6 L759.2,145.3 L771.3,143.3 L783.4,141.6 L795.5,140.1 L807.6,138.7 L819.7,137.4 L831.8,136.3 L843.9,135.3 L856.1,134.3 L868.2,133.5 L880.3,132.7 L892.4,132.0 L904.5,131.3 L916.6,130.7 L928.7,130.1 L940.8,129.6 L952.9,129.0 L965.0,128.6 L977.1,128.1 L989.2,127.7 L1001.4,127.3 L1013.5,126.9 L1025.6,126.6 L1037.7,126.2 L1049.8,125.9 L1061.9,125.6" fill="none" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5,3"/>
+<path d="M650.2,190.9 L747.1,148.2 L892.4,131.0 L1037.7,126.7" fill="none" stroke="#dc2626" stroke-width="2.0"/>
+<circle cx="650.2" cy="190.9" r="4.8" fill="#f59e0b" stroke="#ffffff" stroke-width="1.2"/>
+<text x="650.2" y="180.9" text-anchor="middle" class="note" style="font-weight:600">67.4%</text>
+<circle cx="747.1" cy="148.2" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<text x="747.1" y="138.2" text-anchor="middle" class="note" style="font-weight:600">85.4%</text>
+<circle cx="892.4" cy="131.0" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<text x="892.4" y="145.0" text-anchor="middle" class="note" style="font-weight:600">92.7%</text>
+<circle cx="1037.7" cy="126.7" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<text x="1037.7" y="116.7" text-anchor="middle" class="note" style="font-weight:600">94.6%</text>
+<rect x="645.2" y="345.0" width="10" height="10" fill="#0284c7" stroke="#ffffff" stroke-width="1.2"/>
+<text x="660.2" y="344.0" class="note" style="fill:#0369a1;font-weight:600">Control 1B (3|#E): 0.0% fail</text>
+<rect x="864" y="232" width="202" height="86" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
+<text x="872" y="247" class="note" style="font-weight:700">Scalar Correlation vs k mod N (16,384 pts)</text>
+<text x="872" y="263" class="note">Pooled Pearson Z: +0.844 (|Z|&lt;2)</text>
+<text x="872" y="278" class="note">Pooled MI(mod 2) Z: -0.776 (|Z|&lt;2)</text>
+<text x="872" y="293" class="note">Pooled 512-FWHT Z: -0.648 (|Z|&lt;2)</text>
+<text x="872" y="308" class="note" style="fill:#15803d;font-weight:600">Max |Z| = 0.844 (entropy 99.61% max)</text>
+<text x="850.0" y="386" text-anchor="middle" class="lbl">Character order r | (p^2+p+1) (dashed = random 1 - 1/r null) [pcc:unverified]</text>
+<text x="34" y="436" class="ptitle">C. Cubic-Torus (B_tor) &amp; L2-Smooth (B_smooth) m=2 Relation Yield</text>
+<line x1="78" y1="710.0" x2="526" y2="710.0" class="grid"/>
+<text x="71" y="713.0" text-anchor="end" class="tick">0.85x</text>
+<line x1="78" y1="668.0" x2="526" y2="668.0" class="grid"/>
+<text x="71" y="671.0" text-anchor="end" class="tick">0.90x</text>
+<line x1="78" y1="626.0" x2="526" y2="626.0" class="grid"/>
+<text x="71" y="629.0" text-anchor="end" class="tick">0.95x</text>
+<line x1="78" y1="584.0" x2="526" y2="584.0" class="axis"/>
+<text x="71" y="587.0" text-anchor="end" class="tick">1.00x</text>
+<line x1="78" y1="542.0" x2="526" y2="542.0" class="grid"/>
+<text x="71" y="545.0" text-anchor="end" class="tick">1.05x</text>
+<line x1="78" y1="500.0" x2="526" y2="500.0" class="grid"/>
+<text x="71" y="503.0" text-anchor="end" class="tick">1.10x</text>
+<line x1="78" y1="458.0" x2="526" y2="458.0" class="grid"/>
+<text x="71" y="461.0" text-anchor="end" class="tick">1.15x</text>
+<line x1="115.3" y1="458" x2="115.3" y2="710" class="grid"/>
+<text x="115.3" y="724" text-anchor="middle" class="tick">12b</text>
+<line x1="208.7" y1="458" x2="208.7" y2="710" class="grid"/>
+<text x="208.7" y="724" text-anchor="middle" class="tick">14b</text>
+<line x1="302.0" y1="458" x2="302.0" y2="710" class="grid"/>
+<text x="302.0" y="724" text-anchor="middle" class="tick">16b</text>
+<line x1="395.3" y1="458" x2="395.3" y2="710" class="grid"/>
+<text x="395.3" y="724" text-anchor="middle" class="tick">18b</text>
+<line x1="488.7" y1="458" x2="488.7" y2="710" class="grid"/>
+<text x="488.7" y="724" text-anchor="middle" class="tick">20b</text>
+<line x1="78" y1="458" x2="78" y2="710" class="axis"/>
+<line x1="78" y1="710" x2="526" y2="710" class="axis"/>
+<path d="M115.3,577.2 L208.7,580.2 L302.0,589.3 L395.3,581.4 L488.7,539.3" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+<path d="M115.3,609.4 L208.7,582.7 L302.0,543.2 L395.3,557.5 L488.7,557.2" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="6,3"/>
+<circle cx="115.3" cy="577.2" r="4.2" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="208.7" cy="580.2" r="4.2" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="302.0" cy="589.3" r="4.2" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="395.3" cy="581.4" r="4.2" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="488.7" cy="539.3" r="4.2" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<rect x="111.5" y="605.6" width="7.6" height="7.6" fill="#0284c7" stroke="#ffffff" stroke-width="1"/>
+<rect x="204.9" y="578.9" width="7.6" height="7.6" fill="#0284c7" stroke="#ffffff" stroke-width="1"/>
+<rect x="298.2" y="539.4" width="7.6" height="7.6" fill="#0284c7" stroke="#ffffff" stroke-width="1"/>
+<rect x="391.5" y="553.7" width="7.6" height="7.6" fill="#0284c7" stroke="#ffffff" stroke-width="1"/>
+<rect x="484.9" y="553.4" width="7.6" height="7.6" fill="#0284c7" stroke="#ffffff" stroke-width="1"/>
+<rect x="90" y="462" width="318" height="40" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
+<circle cx="102" cy="474" r="4" fill="#dc2626"/>
+<text x="112" y="477" class="note">B_tor / B_rand: pooled 1.0124x (Z = +0.597, 16,384 probes)</text>
+<rect x="98" y="487" width="7.5" height="7.5" fill="#0284c7"/>
+<text x="112" y="494" class="note">B_smooth / B_rand: pooled 1.0136x (Z = +0.855)</text>
+<text x="302.0" y="748" text-anchor="middle" class="lbl">Prime bitlength b (1.00x = zero relation-yield boost) [pcc:unverified]</text>
+<text x="584" y="436" class="ptitle">D. Cold ECDLP ops30 Scaling (64/64 Verified Solves Each, 12..20b)</text>
+<line x1="630" y1="700.3" x2="1076" y2="700.3" class="grid"/>
+<text x="623" y="703.3" text-anchor="end" class="tick">2^12</text>
+<line x1="630" y1="661.5" x2="1076" y2="661.5" class="grid"/>
+<text x="623" y="664.5" text-anchor="end" class="tick">2^14</text>
+<line x1="630" y1="622.8" x2="1076" y2="622.8" class="grid"/>
+<text x="623" y="625.8" text-anchor="end" class="tick">2^16</text>
+<line x1="630" y1="584.0" x2="1076" y2="584.0" class="grid"/>
+<text x="623" y="587.0" text-anchor="end" class="tick">2^18</text>
+<line x1="630" y1="545.2" x2="1076" y2="545.2" class="grid"/>
+<text x="623" y="548.2" text-anchor="end" class="tick">2^20</text>
+<line x1="630" y1="506.5" x2="1076" y2="506.5" class="grid"/>
+<text x="623" y="509.5" text-anchor="end" class="tick">2^22</text>
+<line x1="630" y1="467.7" x2="1076" y2="467.7" class="grid"/>
+<text x="623" y="470.7" text-anchor="end" class="tick">2^24</text>
+<line x1="667.2" y1="458" x2="667.2" y2="710" class="grid"/>
+<text x="667.2" y="724" text-anchor="middle" class="tick">12b</text>
+<line x1="760.1" y1="458" x2="760.1" y2="710" class="grid"/>
+<text x="760.1" y="724" text-anchor="middle" class="tick">14b</text>
+<line x1="853.0" y1="458" x2="853.0" y2="710" class="grid"/>
+<text x="853.0" y="724" text-anchor="middle" class="tick">16b</text>
+<line x1="945.9" y1="458" x2="945.9" y2="710" class="grid"/>
+<text x="945.9" y="724" text-anchor="middle" class="tick">18b</text>
+<line x1="1038.8" y1="458" x2="1038.8" y2="710" class="grid"/>
+<text x="1038.8" y="724" text-anchor="middle" class="tick">20b</text>
+<line x1="630" y1="458" x2="630" y2="710" class="axis"/>
+<line x1="630" y1="710" x2="1076" y2="710" class="axis"/>
+<path d="M667.2,581.1 L760.1,545.7 L853.0,537.5 L945.9,502.8 L1038.8,486.7" fill="none" stroke="#dc2626" stroke-width="2.3"/>
+<path d="M667.2,582.6 L760.1,527.3 L853.0,529.4 L945.9,498.5 L1038.8,499.4" fill="none" stroke="#f59e0b" stroke-width="2.0" stroke-dasharray="5,3"/>
+<path d="M667.2,686.0 L760.1,667.8 L853.0,639.9 L945.9,626.5 L1038.8,599.8" fill="none" stroke="#16a34a" stroke-width="2.4"/>
+<circle cx="667.2" cy="581.1" r="4.2" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="760.1" cy="545.7" r="4.2" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="853.0" cy="537.5" r="4.2" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="945.9" cy="502.8" r="4.2" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="1038.8" cy="486.7" r="4.2" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<rect x="663.6" y="579.0" width="7.2" height="7.2" fill="#f59e0b" stroke="#ffffff" stroke-width="1"/>
+<rect x="756.5" y="523.7" width="7.2" height="7.2" fill="#f59e0b" stroke="#ffffff" stroke-width="1"/>
+<rect x="849.4" y="525.8" width="7.2" height="7.2" fill="#f59e0b" stroke="#ffffff" stroke-width="1"/>
+<rect x="942.3" y="494.9" width="7.2" height="7.2" fill="#f59e0b" stroke="#ffffff" stroke-width="1"/>
+<rect x="1035.2" y="495.8" width="7.2" height="7.2" fill="#f59e0b" stroke="#ffffff" stroke-width="1"/>
+<circle cx="667.2" cy="686.0" r="4.4" fill="#16a34a" stroke="#ffffff" stroke-width="1"/>
+<circle cx="760.1" cy="667.8" r="4.4" fill="#16a34a" stroke="#ffffff" stroke-width="1"/>
+<circle cx="853.0" cy="639.9" r="4.4" fill="#16a34a" stroke="#ffffff" stroke-width="1"/>
+<circle cx="945.9" cy="626.5" r="4.4" fill="#16a34a" stroke="#ffffff" stroke-width="1"/>
+<circle cx="1038.8" cy="599.8" r="4.4" fill="#16a34a" stroke="#ffffff" stroke-width="1"/>
+<line x1="1048.8" y1="599.8" x2="1048.8" y2="486.7" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="2,2"/>
+<text x="1032.8" y="543.3" text-anchor="end" class="note" style="fill:#b91c1c;font-weight:700">57.1x slower</text>
+<rect x="640" y="460" width="265" height="54" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
+<circle cx="650" cy="472" r="4" fill="#dc2626"/>
+<text x="660" y="475" class="note">B_tor m=2 IC (slope 0.577, 57.1x @20b)</text>
+<rect x="646.5" y="484" width="7" height="7" fill="#f59e0b"/>
+<text x="660" y="491" class="note">B_rand m=2 IC (36.3x @20b, 64/64 verified)</text>
+<circle cx="650" cy="504" r="4" fill="#16a34a"/>
+<text x="660" y="507" class="note" style="fill:#15803d;font-weight:600">W=16 Pollard rho (slope 0.517, 768 B, 32/32 wins)</text>
+<text x="853.0" y="748" text-anchor="middle" class="lbl">Prime-order group bitlength log2(N) vs mean ops30 [pcc:unverified]</text>
+</svg>

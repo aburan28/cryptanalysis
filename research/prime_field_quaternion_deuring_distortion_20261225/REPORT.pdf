@@ -1,0 +1,85 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 3479 >>
+stream
+BT
+/F2 11.5 Tf
+1 0 0 1 36 758.0 Tm (PRIME-QUATERNION-DEURING-DISTORTION-VS-ORDINARY-FP-20261225 \(EXP-PQDD-001\) [pcc:unverified]) Tj
+/F1 8.5 Tf
+1 0 0 1 36 740.1 Tm (Wave 79C Audit | Zero-dep Rust probe wall time: 0.300 s | Lean 4 v4.34.1: 125 theorems \(0 sorry\) [pcc:unverified]) Tj
+/F2 10 Tf
+1 0 0 1 36 725.2 Tm (1. Panel 1: Supersingular E_0\(F_{p^2}\) Quaternion Subring & Distortion MOV Collapse \(12b..20b\) [pcc:unverified]) Tj
+/F1 8.5 Tf
+1 0 0 1 36 708.8 Tm (   Quaternion identities \(20 curves\): iota^2=-1 \(2560/2560\), pi^2=-p \(2560/2560\), anti-comm \(2560/2560\).) Tj
+/F1 8.5 Tf
+1 0 0 1 36 693.9 Tm (   Euler 4-square norm action: 2560/2560 exact; non-vacuous E_0\(F_{p^3}\) pi^2=-p != id: 640/640.) Tj
+/F1 8.5 Tf
+1 0 0 1 36 679.0 Tm (   Distortion self-pairing e_N\(P, iota\(P\)\) != 1: 1280/1280 non-deg, 1280/1280 bilinear, 1280/1280 scalar==1.) Tj
+/F1 8.5 Tf
+1 0 0 1 36 664.1 Tm (   Live Z[i] MOV IC \(80/80 verified\): slope alpha_mov = 0.2357 \(R^2=0.872\) << 0.35, beating E_0 rho by 2.08x at 20b.) Tj
+/F2 10 Tf
+1 0 0 1 36 649.2 Tm (2. Panel 2: KLPT-Style Rank-4 Quaternary Norm Solver via Cornacchia \(12b..24b, 28 primes\) [pcc:unverified]) Tj
+/F1 8.5 Tf
+1 0 0 1 36 632.8 Tm (   Quaternary a^2+b^2+p\(c^2+d^2\)=M: 112/112 \(100.0%\) solved in mean 4.43 / max 36 \(<= 50\) trials.) Tj
+/F1 8.5 Tf
+1 0 0 1 36 617.9 Tm (   Live E_0\(F_{p^2}\) degree verification \(alpha_bar o alpha\)\(P\) == [M]P: 896/896 \(100.0%\) exact.) Tj
+/F2 10 Tf
+1 0 0 1 36 603.0 Tm (3. Panel 3A: Cold Ordinary Rank-2 Endomorphism Degree Wall \(12b..20b, 40 prime-order curves\) [pcc:unverified]) Tj
+/F1 8.5 Tf
+1 0 0 1 36 586.6 Tm (   Discriminant scaling: OLS log_2|D_E| vs log_2 p slope = 0.9897 \(R^2=0.9617\), mean |D_E|/p = 2.8696 \(Sato-Tate ~ 3.0\).) Tj
+/F1 8.5 Tf
+1 0 0 1 36 571.7 Tm (   Exact minimum non-scalar degree bound: 0/158897 hits below |D_E|/4 \(100% hard wall\).) Tj
+/F1 8.5 Tf
+1 0 0 1 36 556.8 Tm (   Same smooth targets M > 128p in ordinary rank-2 Z[pi]: 0/160 \(0.0%\) vs rank-4 KLPT 112/112 \(100.0%\).) Tj
+/F2 10 Tf
+1 0 0 1 36 541.9 Tm (4. Panel 3B: Self-Pairing Annihilation & Zero Distortion Map \(40/40 ordinary curves\) [pcc:unverified]) Tj
+/F1 8.5 Tf
+1 0 0 1 36 525.5 Tm (   Frobenius fixed points Frob_p\(P\) == P: 2560/2560 \(100.0%\); non-trivial F_p-rational distortion maps: 0/40.) Tj
+/F1 8.5 Tf
+1 0 0 1 36 510.6 Tm (   Alternating Weil self-pairing collapse e_N\(P, [lambda]P\) == 1: 1280/1280 \(100.0%\) on same engine non-deg on E_0.) Tj
+/F2 10 Tf
+1 0 0 1 36 495.7 Tm (5. Panel 3C: Live 4-Arm End-to-End ECDLP Benchmarks \(12b..20b, 360/360 verified\) [pcc:unverified]) Tj
+/F1 8.5 Tf
+1 0 0 1 36 479.3 Tm (   Supersingular E_0 Z[i] MOV: alpha=0.2357 \(sub-rho collapse\) vs E_0 W=16 <-1>-rho: alpha=0.5114 \(80/80\).) Tj
+/F1 8.5 Tf
+1 0 0 1 36 464.4 Tm (   Cold ordinary W=16 <-1>-rho \(160/160\): alpha=0.5528, O\(1\) RAM.) Tj
+/F1 8.5 Tf
+1 0 0 1 36 449.5 Tm (   Cold ordinary m=2 S_3 IC \(40/40, 3624/3624 S_3==0\): alpha=0.6511, loses 20/20 \(min 11.69x slower\).) Tj
+/F2 10 Tf
+1 0 0 1 36 434.6 Tm (6. Lean 4 v4.34.1 Formal Certification & Verdict [pcc:unverified]) Tj
+/F1 8.5 Tf
+1 0 0 1 36 418.2 Tm (   PrimeQuaternionDeuringDistortion.lean: 125 constructive theorems, 0 sorry, 0 axiom, 0 native_decide, standard axioms only.) Tj
+/F1 8.5 Tf
+1 0 0 1 36 403.3 Tm (   Verdict: Non-commutative rank-4 B_{p,inf} enables KLPT synthesis & MOV collapse; commutative rank-2 ordinary E\(F_p\) enforces Omega\(p\) degree wall & pairing collapse.) Tj
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+3927
+%%EOF

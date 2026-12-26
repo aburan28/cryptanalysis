@@ -1,0 +1,36 @@
+\input{covers-common}
+\begin{document}
+\heading{GEOMETRIC PAIRINGS / CB--CD}{Recovering the mixed basis from the covers}
+The cubic and quadratic pullbacks identify the genus-two Jacobian with $E^2$ over the prime field. The polarization in this basis has diagonal entries 3 and 2 and upper off-diagonal entry $w=2+\pi$.
+\subhead{Two differential traces and a degree bound}
+Write $l,r$ for the two quadratic pushes. Their involutions differ by the hyperelliptic involution, so $l^\dagger l+r^\dagger r=2$. For a cubic push $f$ the pair $(x,y)=(fl^\dagger,fr^\dagger)$ therefore satisfies
+\[
+ N(x)+N(y)=6,\qquad 4N(a+b\pi)=(2a-3b)^2+19b^2.
+\]
+Only nine order elements have norm at most six. The differential of $a+b\pi$ is $a$ modulo seven. Summing each cubic differential over each quadratic involution and dividing by the corresponding quotient differential gives the two residues.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Cover & Form in units of $dW/Y$ & Residues & Surviving pair\\
+\midrule
+\evidence{cb/tests.stdout}{Original} & $5+3W$ & $(1,2)$ & $(1,2+\pi)$\\
+\evidence{cc/tests.stdout}{Complement} & $6+3W$ & $(1,1)$ & $(1+\pi,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The complementary residues also allow the reversed pair. The two images over $(1,3)$ on the first quotient sum to $(2,2)$, twice the input. The images at infinity cancel. This resolves the order and identifies the second inverse row as $3r-\bar w h$, with $h$ the original cubic push.
+\subhead{Exhausting the smallest covers}
+The \evidence{cd/tests.stdout}{two enumerations} agree up to sign and translation. Here $\sigma$ is the first quotient involution. Slopes use the second coordinate divided by the first on rational eleven-torsion.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Cover & $p_2$ & $p_1$ & $H_3$ & $H_3\sigma$ & $-K$ & $-K\sigma$\\
+\midrule
+Pullback & $\infty$ & 1 & 0 & 2 & 10 & 3\\
+Push & 10 & 0 & 1 & 7 & $\infty$ & 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+The geometric argument uses Jacobian duality and the ordinary endomorphism order theorem. Formal checks cover the finite residue filters and algebraic identities.
+\finishreport
+\end{document}

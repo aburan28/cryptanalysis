@@ -158,7 +158,7 @@ def load(paths):
                             raise ValueError(f"missing successful report for {key}")
                         continue
                     validate_report(raw, report, manifest)
-                if any(run.get("report", {}).get("status") == "complete" for run in raw["runs"]):
+                if any((run.get("report") or {}).get("status") == "complete" for run in raw["runs"]):
                     if raw.get("mathematical_json_equal") is not True or raw.get("replay_json_equal") is not True:
                         raise ValueError(f"complete row lacks repeatability for {key}")
                 previous = binary_by_arm.setdefault(cell["arm"], manifest["binary_sha256"])

@@ -1,0 +1,6 @@
+name = "entropyCompressionKaliskiPrg"
+version = "0.1.0"
+defaultTargets = ["EntropyCompressionKaliskiPrg"]
+
+[[lean_lib]]
+name = "EntropyCompressionKaliskiPrg"

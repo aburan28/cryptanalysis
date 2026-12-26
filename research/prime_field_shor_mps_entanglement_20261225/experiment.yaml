@@ -1,0 +1,185 @@
+schema: crypto.experiment/v1
+id: EXP-PSME-001
+version: 1
+title: Classical MPS tensor-network simulation barrier for Shor prime-field E(F_p) state
+status: draft
+owner: antigravity-wave54d
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - shor-algorithm
+  - matrix-product-state
+  - tensor-network
+  - entanglement-entropy
+  - lean4
+links:
+  protocol: research/prime_field_shor_mps_entanglement_20261225/PROTOCOL.md
+  results: research/prime_field_shor_mps_entanglement_20261225/REPORT.md
+question:
+  summary: >-
+    Measure exact Schmidt spectra, von Neumann and Renyi-2 entanglement entropies,
+    and Eckart-Young MPS truncation fidelities of Shor's prime-order E(F_p) oracle
+    state |psi_E>, phase-oracle state |phi_E>, and post-measurement coset state
+    |psi_coset(k)> vs low-bond-dimension positive controls and W=16 Pollard rho [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does Shor's prime-order E(F_p) oracle state |psi_E> (2b-qubit interleaved and A|B cuts)
+        and phase-oracle state |phi_E> (b-qubit midpoint cut) saturate volume-law / Page-law
+        entanglement matching random_bijection_null, cleanly separated from pow2_period_ctrl
+        and anomalous_linear_ctrl [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does classical MPS contraction at the minimum bond dimension chi_0.5 required for
+        F(chi) >= 0.50 across 10..18b scale as Theta(N)..Theta(N^{3/2}), strictly worse
+        than matched W=16 cycle-free Pollard rho [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Can Eckart-Young flat/bounded-spectrum truncation bounds, bijection and 2-to-1
+        elliptic x-coordinate Schmidt rank bounds, binary-addition carry <= 2 bounds, and
+        MPS vs Pollard rho complexity separation be proved in zero-dep Lean 4 v4.34.1
+        with >= 35 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Positive control pow2_period_ctrl achieves exact chi_max == 2, S_1 <= 1.000 bits,
+        and F(chi=2) == 1.000000 across all interleaved cuts; anomalous_linear_ctrl has
+        chi == 1 at c_an=1 and chi <= 28 independent of b at c_an=3 [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: >-
+        Interleaved 2b-qubit |psi_E> saturates sparse volume-law rank chi(b/2) > 0.35*N
+        (slope in [0.85, 1.15]) with exact A|B rank (N+1)/2, while random-k |psi_coset>
+        also grows linearly in N and small-k |psi_coset> remains carry-bounded [pcc:unverified].
+      confidence: 0.95
+    - id: P3
+      about: [Q1, Q2]
+      text: >-
+        Phase-oracle |phi_E> saturates exact Page-law rank 2^{floor(b/2)} ~ sqrt(N) across
+        6..18b with mean |Z| < 2.5 vs random_bijection_null and OLS chi_50, chi_99 slopes
+        in [0.45, 0.55] [pcc:unverified].
+      confidence: 0.95
+    - id: P4
+      about: [Q2]
+      text: >-
+        All 144/144 matched W=16 Pollard rho solves across 10..18b verify with S_rho in
+        [1.0, 2.2], while MPS cost at chi_0.5 scales as chi_0.5^2 = Theta(N) and
+        chi_0.5^3 = Theta(N^{3/2}), strictly worse than Pollard rho by Omega(sqrt(N)) [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q3]
+      text: >-
+        Zero-dep Lean 4 v4.34.1 formalization compiles in < 5 s with >= 35 theorems,
+        0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-shor-mps-entanglement-20261225
+paths:
+  root: research/prime_field_shor_mps_entanglement_20261225
+  out: research/prime_field_shor_mps_entanglement_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_shor_mps_entanglement_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_shor_mps_entanglement_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1 and 2 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_shor_mps_entanglement_20261225/native/target/release/prime_shor_mps
+      - --seeds
+      - research/prime_field_shor_mps_entanglement_20261225/SEEDS.json
+      - --out
+      - research/prime_field_shor_mps_entanglement_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_shor_mps_entanglement_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        pow2_period_ctrl has chi_max == 2 and F(2) == 1.0, anomalous c_an=1 has chi == 1,
+        and prime-order |psi_E> / |phi_E> saturate volume-law / Page-law entanglement
+        matching random_bijection_null [pcc:unverified].
+      verdict: >-
+        Negative classical-MPS compressibility result: Shor's prime-field E(F_p) oracle
+        state saturates volume-law entanglement with exponentially collapsing Eckart-Young
+        truncation fidelity [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        All 144/144 W=16 Pollard rho solves verify while MPS chi_0.5 scales as Theta(sqrt(N))
+        yielding Theta(N)..Theta(N^{3/2}) classical contraction cost [pcc:unverified].
+      verdict: >-
+        Negative algorithmic cost result: classical MPS simulation of Shor's E(F_p) state
+        is strictly Omega(sqrt(N)) slower than Pollard rho [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly with >= 35 theorems, 0 sorry, standard axioms only [pcc:unverified].
+      verdict: >-
+        Formal entanglement and MPS complexity barrier theorems certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Jacobi decomposition violates |sum sigma_i^2 - 1| >= 1e-11 or off-diag residual >= 1e-12.
+    - pow2_period_ctrl deviates from chi_max == 2, S_1 <= 1.0, or F(2) == 1.0.
+    - anomalous_linear_ctrl at c_an=1 deviates from chi == 1.
+    - Any Pollard rho solve fails [x_rec]G == Q verification.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_shor_mps_entanglement_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_shor_mps_entanglement_20261225/REPORT.md
+    - research/prime_field_shor_mps_entanglement_20261225/REPORT.svg
+    - research/prime_field_shor_mps_entanglement_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-shor-mps-entanglement
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

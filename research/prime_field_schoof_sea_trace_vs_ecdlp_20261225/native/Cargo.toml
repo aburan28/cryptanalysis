@@ -1,0 +1,8 @@
+[package]
+name = "prime_schoof_sea_vs_ecdlp"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "prime_schoof_sea_vs_ecdlp"
+path = "src/main.rs"

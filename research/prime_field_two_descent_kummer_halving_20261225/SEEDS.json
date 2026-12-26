@@ -1,0 +1,62 @@
+{
+  "study_id": "PRIME-TWO-DESCENT-KUMMER-HALVING-TREE-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T06:55:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612257703,
+  "streams": {
+    "panel1_even_curve_gen": 202612257711,
+    "panel1_full2tor_curve_gen": 202612257712,
+    "panel1_kummer_pairs": 202612257713,
+    "panel1_kummer_lsb": 202612257714,
+    "panel1_ph_targets": 202612257715,
+    "panel2_char0_modp_primes": 202612257721,
+    "panel3_prime_curve_gen": 202612257731,
+    "panel3_halving_oracle": 202612257732,
+    "panel3_chain_targets": 202612257733,
+    "panel4_ecdlp_targets": 202612257741,
+    "panel4_rho_walks": 202612257742
+  },
+  "panel1_even_schedule": [
+    {"e": 1, "bits": 12}, {"e": 1, "bits": 16}, {"e": 1, "bits": 20},
+    {"e": 2, "bits": 12}, {"e": 2, "bits": 16}, {"e": 2, "bits": 20},
+    {"e": 3, "bits": 14}, {"e": 3, "bits": 16}, {"e": 3, "bits": 20},
+    {"e": 4, "bits": 14}, {"e": 4, "bits": 18}, {"e": 4, "bits": 20},
+    {"e": 5, "bits": 14}, {"e": 5, "bits": 18}, {"e": 5, "bits": 20},
+    {"e": 6, "bits": 16}, {"e": 6, "bits": 18}, {"e": 6, "bits": 20}
+  ],
+  "panel1_full2tor_bits": [14, 16],
+  "panel1_params": {
+    "hom_pairs_per_curve": 200,
+    "lsb_targets_per_curve": 500,
+    "halving_mult_queries_per_curve": 100,
+    "ph_targets_per_curve": 4
+  },
+  "panel2_params": {
+    "num_char0_curves": 12,
+    "good_reduction_prime_bits": [16, 16, 16, 17, 17, 17, 18, 18, 18, 20, 20, 20]
+  },
+  "panel3_prime_bit_schedule": [
+    12, 12, 12, 12,
+    13, 13, 13, 13,
+    14, 14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16,
+    17, 17, 17, 17,
+    18, 18, 18, 18,
+    19, 19, 19, 19,
+    20, 20, 20, 20
+  ],
+  "panel3_params": {
+    "halving_oracle_queries_per_curve": 300,
+    "chain_targets_per_curve": 500,
+    "chain_depth": 16
+  },
+  "panel4_params": {
+    "benchmark_bits": [12, 14, 16, 18],
+    "curves_per_bit": 4,
+    "targets_per_curve": 4,
+    "rho_walk_width": 16,
+    "halving_rho_half_partitions": 8
+  }
+}

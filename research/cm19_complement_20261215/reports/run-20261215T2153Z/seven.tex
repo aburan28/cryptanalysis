@@ -1,0 +1,32 @@
+\input{seven-common}
+\begin{document}
+\heading{OPTIMAL PROJECTION / CQ--CT}{Seven additions for the stable projection}
+The degree-eleven projection on the CM19 instance needs exactly seven additions with free Frobenius shifts and signs. The construction also saves field multiplications when the shifts are charged in the existing coordinate routine.
+\subhead{A word for the geometric endomorphism}
+Set $X_0=P$. Use eleven single Frobenius applications in the following word and return $-X_7$.
+\[
+\begin{aligned}
+ X_1&=P+\pi^3P & X_2&=X_1-\pi^2X_1\\
+ X_3&=X_2+X_1 & X_4&=X_3-\pi P\\
+ X_5&=X_4-\pi^2 X_3 & X_6&=X_5-\pi X_4\\
+ X_7&=X_6-\pi^2 X_5
+\end{aligned}
+\]
+The output is $(9070+776\pi)P$ by $\pi^2+3\pi+7=0$. The \evidence{cr/tests.stdout}{construction} came from a deterministic sample. The separate \evidence{cq/tests.stdout}{exclusion} covered 834,888,384 normalized prefixes and checked all possible final cancellations. No six-addition program sufficed. The \evidence{ct/tests.stdout}{rotation search} reduces eleven shifts to ten by caching $\pi P$ on the fixed graph. The table below charges all eleven.
+\subhead{Matched coordinate costs}
+The \evidence{cs/tests.stdout}{point replay} checked 2,541 intermediate results. The table counts extension-field multiplications for 33 accepted and 330 rejected points. Each total includes 33,918 for setup and fixture generation.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Method & Accepted & Rejected & Total\\
+\midrule
+Quotient & 41,520 & 398,970 & 474,408\\
+Trace then quotient & 54,357 & 153,450 & 241,725\\
+Seven additions & 19,623 & 198,000 & 251,541\\
+Trace then seven additions & 33,021 & 153,450 & 220,389\\
+\bottomrule
+\end{tabular}
+\end{center}
+Direct evaluation is cheapest for accepted inputs. The trace-first schedule saves 21,336 multiplications over the previous trace-first quotient on this rejection-heavy panel. The minimum concerns addition count, with no claim of minimum coordinate cost or faster scalar recovery.
+\finishreport
+\end{document}

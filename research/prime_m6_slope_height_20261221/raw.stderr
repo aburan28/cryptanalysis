@@ -1,0 +1,26 @@
+rung=0 h=8 root_matches=1 duplicate_matches=0 diagnostic_fp=3472 replay_fp=4428 setup_M=4973 setup_S=6773 setup_A=3064 setup_I=53 setup_leg=348 setup_sqrt=179
+rung=0 h=14 root_matches=2 duplicate_matches=0 diagnostic_fp=5202 replay_fp=7470 setup_M=14061 setup_S=18804 setup_A=8533 setup_I=64 setup_leg=1020 setup_sqrt=531
+rung=1 h=14 root_matches=0 duplicate_matches=0 diagnostic_fp=12332 replay_fp=558 setup_M=28899 setup_S=37757 setup_A=12823 setup_I=126 setup_leg=1530 setup_sqrt=748
+rung=1 h=33 root_matches=0 duplicate_matches=0 diagnostic_fp=12332 replay_fp=558 setup_M=151641 setup_S=196625 setup_A=66787 setup_I=145 setup_leg=8250 setup_sqrt=4159
+rung=2 h=16 root_matches=0 duplicate_matches=0 diagnostic_fp=22400 replay_fp=826 setup_M=55308 setup_S=55516 setup_A=18870 setup_I=184 setup_leg=2233 setup_sqrt=1123
+rung=2 h=40 root_matches=1 duplicate_matches=0 diagnostic_fp=29787 replay_fp=37996 setup_M=327361 setup_S=326005 setup_A=110833 setup_I=216 setup_leg=13712 setup_sqrt=6881
+rung=3 h=32 root_matches=1 duplicate_matches=0 diagnostic_fp=103896 replay_fp=130810 setup_M=252581 setup_S=392218 setup_A=106371 setup_I=483 setup_leg=12950 setup_sqrt=6505
+rung=3 h=100 root_matches=1 duplicate_matches=0 diagnostic_fp=129672 replay_fp=130810 setup_M=2330017 setup_S=3601427 setup_A=976375 setup_I=551 setup_leg=121750 setup_sqrt=60806
+        0.14 real         0.04 user         0.00 sys
+             3145728  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                 375  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                  26  involuntary context switches
+           312455373  instructions retired
+           157582002  cycles elapsed
+             2294168  peak memory footprint

@@ -1,0 +1,25 @@
+{
+  "schema": "ecc2k130.two_arm_ordinary/v1",
+  "targets": [
+    {
+      "id": "blind-0",
+      "x_hex": "64632593d3df1cd27b62b4c58b606ceb9",
+      "y_hex": "5cda2557dcfb21befffd59479d3b81667"
+    },
+    {
+      "id": "blind-1",
+      "x_hex": "3ba346c8a57dba3491fad8576055d1997",
+      "y_hex": "68245e5c4de67aa787d8fda35a73d191f"
+    },
+    {
+      "id": "blind-2",
+      "x_hex": "e3707d1e75849f95faeed52823c0f74c",
+      "y_hex": "1e2e3f556c9bb8fd2ca3fcfdcab9ec364"
+    },
+    {
+      "id": "blind-3",
+      "x_hex": "69356ae24b9bd4c3c9238dd6f06eeef13",
+      "y_hex": "4360a39920c7177d91324947cf98a290d"
+    }
+  ]
+}

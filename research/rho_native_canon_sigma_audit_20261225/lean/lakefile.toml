@@ -1,0 +1,6 @@
+name = "rho_native_canon_sigma"
+version = "0.1.0"
+defaultTargets = ["RhoNativeCanonSigma"]
+
+[[lean_lib]]
+name = "RhoNativeCanonSigma"

@@ -1,0 +1,6 @@
+name = "cmHilbertBrauerSiegel"
+version = "0.1.0"
+defaultTargets = ["CmHilbertBrauerSiegel"]
+
+[[lean_lib]]
+name = "CmHilbertBrauerSiegel"

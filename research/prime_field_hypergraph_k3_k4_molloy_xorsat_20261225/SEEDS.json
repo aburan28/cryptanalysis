@@ -1,0 +1,70 @@
+{
+  "study_id": "PRIME-HYPERGRAPH-K3-K4-MOLLOY-XORSAT-RANK-SEMAEV-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T08:30:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612258103,
+  "streams": {
+    "panel1_random_hypergraph": 202612258111,
+    "panel2_planted_clique": 202612258121,
+    "panel3_curve_gen": 202612258131,
+    "panel3_target_q": 202612258132,
+    "panel3_harvest_k3": 202612258133,
+    "panel3_harvest_k4": 202612258134,
+    "panel3_matched_null": 202612258135,
+    "panel4_e2e_s4": 202612258141,
+    "panel4_e2e_s3": 202612258142,
+    "panel4_e2e_rho": 202612258143
+  },
+  "panel1_params": {
+    "prime_modulus": 2147483647,
+    "k_values": [2, 3, 4],
+    "n_values": [128, 256, 512],
+    "trials_by_n": [24, 16, 12],
+    "ratios": [
+      0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.74, 0.77, 0.79,
+      0.81, 0.82, 0.84, 0.86, 0.88, 0.90, 0.91, 0.92, 0.94, 0.95,
+      0.97, 0.98, 0.99, 1.00, 1.05, 1.10
+    ]
+  },
+  "panel2_params": {
+    "prime_modulus": 2147483647,
+    "k_values": [3, 4],
+    "n_values": [128, 256, 512],
+    "clique_fraction": 0.15,
+    "clique_edge_prob": 0.70,
+    "trials": 20,
+    "ratios": [0.15, 0.20, 0.25, 0.30, 0.35, 0.45, 0.60]
+  },
+  "panel3_curve_bits": [
+    12, 12, 12, 12,
+    13, 13, 13, 13,
+    14, 14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16,
+    17, 17, 17, 17,
+    18, 18, 18, 18
+  ],
+  "panel3_params": {
+    "fb_size_by_bits": {
+      "12": 64,
+      "13": 64,
+      "14": 64,
+      "15": 128,
+      "16": 128,
+      "17": 256,
+      "18": 256
+    },
+    "ratios": [
+      0.65, 0.70, 0.75, 0.78, 0.80, 0.82, 0.85, 0.88,
+      0.90, 0.92, 0.95, 0.98, 1.00, 1.02, 1.05
+    ],
+    "matched_null_trials": 40
+  },
+  "panel4_params": {
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4,
+    "ic_fb_coeff_p_cbrt": 1.25,
+    "ic_fb_min": 24
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "branch": "research/prime-lattes-map-arithmetic-dynamics-20261225",
+  "closed_utc": "2026-12-26T09:00:30+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_lattes_map_arithmetic_dynamics_20261225/native/target/release/prime_lattes_dynamics",
+        "--seeds",
+        "research/prime_field_lattes_map_arithmetic_dynamics_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-lattes-map-arithmetic-dynamics/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T08:57:12+00:00",
+      "wall_s": 1.324
+    }
+  ],
+  "commit": "483ef6bec2e943a7119e6f0a1ae68e3482ef85e5",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T08:57:11+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-lattes-map-arithmetic-dynamics"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0857Z-prime-lattes-map-arithmetic-dynamics",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1+2+3)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 1.322461
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "rand4_z_sep_14b",
+      "note": "Single-map Z separation of 14b random deg-4 rational maps vs prime-order Lattes f_2 (0% tail)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 154.528855
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "rand4_z_sep_pooled",
+      "note": "Pooled Z separation of 80 matched random deg-4 rational maps vs prime-order Lattes f_2",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 422.444411
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "planted_19b_speedup_gops",
+      "note": "Planted on-orbit Q=[+-2^t]G speedup over W=16 <-1>-rho at 19b M_19 (L_2=19)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 91.797101
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "planted_31b_speedup_gops",
+      "note": "Planted on-orbit Q=[+-2^t]G speedup over W=16 <-1>-rho at 31b M_31 (L_2=31)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 4443.360656
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "cold_max_abs_auc_dev",
+      "note": "Max |AUC - 0.5| across 40 cold orbital observable cells (32,768 targets)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.00788
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "cold_max_abs_z",
+      "note": "Max |Z| across 40 cold orbital observable cells (32,768 targets)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.978356
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "fp_legendre_ctrl_z",
+      "note": "Calibrated F_p* Legendre positive control Z-score (AUC=1.0000, MI_bc=1.0000)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 128.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "alpha_std_rho_gops",
+      "note": "OLS scaling exponent of standard_rho_w16 gops (12b..18b, 448/448 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.509416
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "alpha_lattes_mixed_gops",
+      "note": "OLS scaling exponent of lattes_mixed_rho_w16 gops (12b..18b, 448/448 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.500175
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "lattes_mixed_fmul_sq_ratio",
+      "note": "Mean fmul+fsqr overhead of lattes_mixed_rho_w16 vs standard_rho_w16 (12b..18b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.754553
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "tangent_mixed_fmul_sq_ratio",
+      "note": "Mean fmul+fsqr overhead of tangent_mixed_rho_w16 vs standard_rho_w16 (12b..18b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.16341
+    }
+  ],
+  "problem": "ecdlp:prime_lattes_map_arithmetic_dynamics_20261225",
+  "raw": [
+    {
+      "bytes": 36536,
+      "path": "benchmarks/20261225-prime-lattes-map-arithmetic-dynamics/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/c9/c91a48f2a0a00bc12623b0c720745d1d9964615ca6f7a63a045cd10f65a52862",
+      "sha256": "c91a48f2a0a00bc12623b0c720745d1d9964615ca6f7a63a045cd10f65a52862",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_lattes_map_arithmetic_dynamics_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_lattes_map_arithmetic_dynamics_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-lattes-map-arithmetic-dynamics",
+  "status": "measured",
+  "summary": "Wave 82A clean-tree audit: 24,000/24,000 exact f_2/f_3 parity, 20/20 prime pure bijection vs 20/20 even e-depth trees & 80 rand deg-4 (154.5s at 14b), 136/136 planted (91.8x 19b, 4443.4x M_31) vs disjoint-orbit cold trap (max|AUC-0.5|=0.0079, max|Z|=1.98), 0 pure f_2 collisions, 1,792/1,792 unique 2-adic preimages, 1,344/1,344 rho (lattes_mixed 1.755x fmul+fsqr), 98 Lean 4 theorems (0 sorry) [pcc:unverified].",
+  "validation": null
+}

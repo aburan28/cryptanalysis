@@ -1,0 +1,242 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="770" viewBox="0 0 1140 770">
+<style>
+  text { font-family: DejaVu Sans, Arial, Helvetica, sans-serif; fill: #18212b; }
+  .title { font-size: 16px; font-weight: 700; }
+  .subtitle { font-size: 9.6px; fill: #475569; }
+  .ptitle { font-size: 12px; font-weight: 700; fill: #0f172a; }
+  .axis { stroke: #334155; stroke-width: 1.1; }
+  .grid { stroke: #e2e8f0; stroke-width: 0.8; stroke-dasharray: 3,3; }
+  .tick { font-size: 9px; fill: #475569; }
+  .lbl { font-size: 9.6px; font-weight: 600; fill: #334155; }
+  .note { font-size: 8.6px; fill: #334155; }
+  .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+</style>
+<rect x="0" y="0" width="1140" height="770" fill="#f8fafc"/>
+<text x="22" y="27" class="title">Wave 68A: Montgomery u64 REDC &amp; 64-Way Batch-Inverted IC vs Matched Batched Pollard Rho</text>
+<text x="22" y="44" class="subtitle">PRIME-MODULAR-INVERSION-BATCH-IC-CEILING-20261225 (LEAD-ICP-prime-ic-constant-engineering) | P1: 100.0% parity (B=64: 9.40x wall) | P2: 352/352 cold solves (12..24b) | Lean 4: 87 theorems, 0 sorry [pcc:unverified]</text>
+<rect x="20" y="56" width="540" height="332" class="card"/>
+<rect x="580" y="56" width="540" height="332" class="card"/>
+<rect x="20" y="408" width="540" height="342" class="card"/>
+<rect x="580" y="408" width="540" height="342" class="card"/>
+<text x="34" y="78" class="ptitle">A. Positive Control: B-Way Montgomery Batch Inversion (14..24b)</text>
+<line x1="80" y1="334.0" x2="524" y2="334.0" class="grid"/>
+<text x="73" y="337.0" text-anchor="end" class="tick">0</text>
+<line x1="80" y1="297.4" x2="524" y2="297.4" class="grid"/>
+<text x="73" y="300.4" text-anchor="end" class="tick">5</text>
+<line x1="80" y1="260.9" x2="524" y2="260.9" class="grid"/>
+<text x="73" y="263.9" text-anchor="end" class="tick">10</text>
+<line x1="80" y1="224.3" x2="524" y2="224.3" class="grid"/>
+<text x="73" y="227.3" text-anchor="end" class="tick">15</text>
+<line x1="80" y1="187.8" x2="524" y2="187.8" class="grid"/>
+<text x="73" y="190.8" text-anchor="end" class="tick">20</text>
+<line x1="80" y1="151.2" x2="524" y2="151.2" class="grid"/>
+<text x="73" y="154.2" text-anchor="end" class="tick">25</text>
+<line x1="80" y1="114.6" x2="524" y2="114.6" class="grid"/>
+<text x="73" y="117.6" text-anchor="end" class="tick">30</text>
+<line x1="80" y1="100" x2="80" y2="334" class="axis"/>
+<line x1="80" y1="334" x2="524" y2="334" class="axis"/>
+<line x1="524" y1="100" x2="524" y2="334" class="axis"/>
+<text x="531" y="337.0" class="tick" style="fill:#059669">0x</text>
+<text x="531" y="292.4" class="tick" style="fill:#059669">2x</text>
+<text x="531" y="247.9" class="tick" style="fill:#059669">4x</text>
+<text x="531" y="203.3" class="tick" style="fill:#059669">6x</text>
+<text x="531" y="158.7" class="tick" style="fill:#059669">8x</text>
+<text x="531" y="114.1" class="tick" style="fill:#059669">10x</text>
+<rect x="112.5" y="114.6" width="46.0" height="219.4" fill="#3b82f6" fill-opacity="0.78" rx="3"/>
+<text x="135.5" y="109.6" text-anchor="middle" class="note" style="font-weight:600">30.00</text>
+<text x="135.5" y="348" text-anchor="middle" class="tick">B=1</text>
+<rect x="223.5" y="287.4" width="46.0" height="46.6" fill="#3b82f6" fill-opacity="0.78" rx="3"/>
+<text x="246.5" y="282.4" text-anchor="middle" class="note" style="font-weight:600">6.38</text>
+<text x="246.5" y="348" text-anchor="middle" class="tick">B=8</text>
+<rect x="334.5" y="305.9" width="46.0" height="28.1" fill="#3b82f6" fill-opacity="0.78" rx="3"/>
+<text x="357.5" y="300.9" text-anchor="middle" class="note" style="font-weight:600">3.84</text>
+<text x="357.5" y="348" text-anchor="middle" class="tick">B=32</text>
+<rect x="445.5" y="309.0" width="46.0" height="25.0" fill="#3b82f6" fill-opacity="0.78" rx="3"/>
+<text x="468.5" y="304.0" text-anchor="middle" class="note" style="font-weight:600">3.42</text>
+<text x="468.5" y="348" text-anchor="middle" class="tick">B=64</text>
+<path d="M135.5,312.6 L246.5,228.3 L357.5,153.3 L468.5,124.5" fill="none" stroke="#059669" stroke-width="2.4"/>
+<circle cx="135.5" cy="312.6" r="4.2" fill="#059669" stroke="#fff" stroke-width="1.2"/>
+<text x="141.5" y="303.6" text-anchor="start" class="note" style="fill:#059669;font-weight:700">0.96x</text>
+<circle cx="246.5" cy="228.3" r="4.2" fill="#059669" stroke="#fff" stroke-width="1.2"/>
+<text x="238.5" y="218.3" text-anchor="end" class="note" style="fill:#059669;font-weight:700">4.74x</text>
+<circle cx="357.5" cy="153.3" r="4.2" fill="#059669" stroke="#fff" stroke-width="1.2"/>
+<text x="363.5" y="143.3" text-anchor="start" class="note" style="fill:#059669;font-weight:700">8.11x</text>
+<circle cx="468.5" cy="124.5" r="4.2" fill="#059669" stroke="#fff" stroke-width="1.2"/>
+<text x="474.5" y="114.5" text-anchor="start" class="note" style="fill:#059669;font-weight:700">9.40x</text>
+<rect x="222" y="230.0" width="262" height="34" fill="#ffffff" fill-opacity="0.92" stroke="#e2e8f0" rx="3"/>
+<rect x="230" y="238.0" width="11" height="10" fill="#3b82f6" fill-opacity="0.78" rx="2"/>
+<text x="246" y="247.0" class="note">Amortized ops30/inv (1/B inv + 3(B-1)/B mul)</text>
+<line x1="230" y1="257.0" x2="241" y2="257.0" stroke="#059669" stroke-width="2.4"/>
+<text x="246" y="260.0" class="note" style="fill:#059669">Wall speedup vs naive u128 inv (right axis)</text>
+<text x="302.0" y="376" text-anchor="middle" class="lbl">Batch width B (100.0% parity across 40,320 inversions) [pcc:unverified]</text>
+<text x="594" y="78" class="ptitle">B. Head-to-Head Scaling: 5 Solvers on Cold Prime-Order E(F_p)</text>
+<line x1="638" y1="336.0" x2="1098" y2="336.0" class="grid"/>
+<text x="631" y="339.0" text-anchor="end" class="tick">2^10</text>
+<line x1="638" y1="288.4" x2="1098" y2="288.4" class="grid"/>
+<text x="631" y="291.4" text-anchor="end" class="tick">2^12</text>
+<line x1="638" y1="240.8" x2="1098" y2="240.8" class="grid"/>
+<text x="631" y="243.8" text-anchor="end" class="tick">2^14</text>
+<line x1="638" y1="193.2" x2="1098" y2="193.2" class="grid"/>
+<text x="631" y="196.2" text-anchor="end" class="tick">2^16</text>
+<line x1="638" y1="145.6" x2="1098" y2="145.6" class="grid"/>
+<text x="631" y="148.6" text-anchor="end" class="tick">2^18</text>
+<line x1="638" y1="98.0" x2="1098" y2="98.0" class="grid"/>
+<text x="631" y="101.0" text-anchor="end" class="tick">2^20</text>
+<line x1="658.9" y1="98" x2="658.9" y2="336" class="grid"/>
+<text x="658.9" y="350" text-anchor="middle" class="tick">12b</text>
+<line x1="728.6" y1="98" x2="728.6" y2="336" class="grid"/>
+<text x="728.6" y="350" text-anchor="middle" class="tick">14b</text>
+<line x1="798.3" y1="98" x2="798.3" y2="336" class="grid"/>
+<text x="798.3" y="350" text-anchor="middle" class="tick">16b</text>
+<line x1="868.0" y1="98" x2="868.0" y2="336" class="grid"/>
+<text x="868.0" y="350" text-anchor="middle" class="tick">18b</text>
+<line x1="937.7" y1="98" x2="937.7" y2="336" class="grid"/>
+<text x="937.7" y="350" text-anchor="middle" class="tick">20b</text>
+<line x1="1007.4" y1="98" x2="1007.4" y2="336" class="grid"/>
+<text x="1007.4" y="350" text-anchor="middle" class="tick">22b</text>
+<line x1="1077.1" y1="98" x2="1077.1" y2="336" class="grid"/>
+<text x="1077.1" y="350" text-anchor="middle" class="tick">24b</text>
+<line x1="638" y1="98" x2="638" y2="336" class="axis"/>
+<line x1="638" y1="336" x2="1098" y2="336" class="axis"/>
+<path d="M646.9,247.5 L688.4,231.8 L709.8,221.4 L744.5,207.2 L777.2,196.4 L817.6,176.7 L855.2,160.7 L926.1,127.7" fill="none" stroke="#94a3b8" stroke-width="2.1" stroke-dasharray="4,3"/>
+<circle cx="646.9" cy="247.5" r="3.0" fill="#94a3b8"/>
+<circle cx="688.4" cy="231.8" r="3.0" fill="#94a3b8"/>
+<circle cx="709.8" cy="221.4" r="3.0" fill="#94a3b8"/>
+<circle cx="744.5" cy="207.2" r="3.0" fill="#94a3b8"/>
+<circle cx="777.2" cy="196.4" r="3.0" fill="#94a3b8"/>
+<circle cx="817.6" cy="176.7" r="3.0" fill="#94a3b8"/>
+<circle cx="855.2" cy="160.7" r="3.0" fill="#94a3b8"/>
+<circle cx="926.1" cy="127.7" r="3.0" fill="#94a3b8"/>
+<path d="M646.9,261.7 L688.4,239.2 L709.8,229.0 L744.5,228.7 L777.2,197.0 L817.6,196.6 L855.2,178.1 L926.1,130.6" fill="none" stroke="#dc2626" stroke-width="2.1"/>
+<circle cx="646.9" cy="261.7" r="3.0" fill="#dc2626"/>
+<circle cx="688.4" cy="239.2" r="3.0" fill="#dc2626"/>
+<circle cx="709.8" cy="229.0" r="3.0" fill="#dc2626"/>
+<circle cx="744.5" cy="228.7" r="3.0" fill="#dc2626"/>
+<circle cx="777.2" cy="197.0" r="3.0" fill="#dc2626"/>
+<circle cx="817.6" cy="196.6" r="3.0" fill="#dc2626"/>
+<circle cx="855.2" cy="178.1" r="3.0" fill="#dc2626"/>
+<circle cx="926.1" cy="130.6" r="3.0" fill="#dc2626"/>
+<path d="M646.9,288.6 L688.4,273.6 L709.8,266.8 L744.5,262.0 L777.2,250.7 L817.6,235.4 L855.2,221.4 L926.1,187.5" fill="none" stroke="#f59e0b" stroke-width="2.1"/>
+<circle cx="646.9" cy="288.6" r="3.0" fill="#f59e0b"/>
+<circle cx="688.4" cy="273.6" r="3.0" fill="#f59e0b"/>
+<circle cx="709.8" cy="266.8" r="3.0" fill="#f59e0b"/>
+<circle cx="744.5" cy="262.0" r="3.0" fill="#f59e0b"/>
+<circle cx="777.2" cy="250.7" r="3.0" fill="#f59e0b"/>
+<circle cx="817.6" cy="235.4" r="3.0" fill="#f59e0b"/>
+<circle cx="855.2" cy="221.4" r="3.0" fill="#f59e0b"/>
+<circle cx="926.1" cy="187.5" r="3.0" fill="#f59e0b"/>
+<path d="M646.9,281.3 L688.4,270.8 L709.8,266.7 L744.5,253.4 L777.2,238.3 L817.6,226.6 L855.2,210.9 L926.1,201.6 L992.9,162.3 L1067.7,148.1" fill="none" stroke="#6366f1" stroke-width="2.1" stroke-dasharray="4,2"/>
+<circle cx="646.9" cy="281.3" r="3.0" fill="#6366f1"/>
+<circle cx="688.4" cy="270.8" r="3.0" fill="#6366f1"/>
+<circle cx="709.8" cy="266.7" r="3.0" fill="#6366f1"/>
+<circle cx="744.5" cy="253.4" r="3.0" fill="#6366f1"/>
+<circle cx="777.2" cy="238.3" r="3.0" fill="#6366f1"/>
+<circle cx="817.6" cy="226.6" r="3.0" fill="#6366f1"/>
+<circle cx="855.2" cy="210.9" r="3.0" fill="#6366f1"/>
+<circle cx="926.1" cy="201.6" r="3.0" fill="#6366f1"/>
+<circle cx="992.9" cy="162.3" r="3.0" fill="#6366f1"/>
+<circle cx="1067.7" cy="148.1" r="3.0" fill="#6366f1"/>
+<path d="M646.9,318.4 L688.4,313.0 L709.8,314.8 L744.5,307.7 L777.2,297.8 L817.6,293.3 L855.2,283.8 L926.1,269.8 L992.9,249.0 L1067.7,215.1" fill="none" stroke="#059669" stroke-width="2.1"/>
+<circle cx="646.9" cy="318.4" r="3.0" fill="#059669"/>
+<circle cx="688.4" cy="313.0" r="3.0" fill="#059669"/>
+<circle cx="709.8" cy="314.8" r="3.0" fill="#059669"/>
+<circle cx="744.5" cy="307.7" r="3.0" fill="#059669"/>
+<circle cx="777.2" cy="297.8" r="3.0" fill="#059669"/>
+<circle cx="817.6" cy="293.3" r="3.0" fill="#059669"/>
+<circle cx="855.2" cy="283.8" r="3.0" fill="#059669"/>
+<circle cx="926.1" cy="269.8" r="3.0" fill="#059669"/>
+<circle cx="992.9" cy="249.0" r="3.0" fill="#059669"/>
+<circle cx="1067.7" cy="215.1" r="3.0" fill="#059669"/>
+<line x1="646" y1="110" x2="662" y2="110" stroke="#94a3b8" stroke-width="2.1" stroke-dasharray="4,3"/>
+<text x="667" y="113" class="note">Naive IC m=2 (16+ a=0.672)</text>
+<line x1="646" y1="123" x2="662" y2="123" stroke="#dc2626" stroke-width="2.1"/>
+<text x="667" y="126" class="note">Eng IC m=3 (16+ a=0.671)</text>
+<line x1="646" y1="136" x2="662" y2="136" stroke="#f59e0b" stroke-width="2.1"/>
+<text x="667" y="139" class="note">Eng IC m=2 +1LP/2C (16+ a=0.617)</text>
+<line x1="646" y1="149" x2="662" y2="149" stroke="#6366f1" stroke-width="2.1" stroke-dasharray="4,2"/>
+<text x="667" y="152" class="note">Naive Rho W=16 (a=0.483)</text>
+<line x1="646" y1="162" x2="662" y2="162" stroke="#059669" stroke-width="2.1"/>
+<text x="667" y="165" class="note">Eng Rho 64-lane &lt;-1&gt; (16+ fmul=0.452)</text>
+<text x="868.0" y="376" text-anchor="middle" class="lbl">Curve order log_2(N) vs exact total ops30 (all phases charged) [pcc:unverified]</text>
+<text x="34" y="430" class="ptitle">C. 20-Bit Cold Shootout: ops30 Ratio vs Eng Rho + Peak RAM</text>
+<line x1="152.0" y1="452" x2="152.0" y2="696" class="grid"/>
+<text x="152.0" y="710" text-anchor="middle" class="tick">1x</text>
+<line x1="219.5" y1="452" x2="219.5" y2="696" class="grid"/>
+<text x="219.5" y="710" text-anchor="middle" class="tick">3.2x</text>
+<line x1="287.0" y1="452" x2="287.0" y2="696" class="grid"/>
+<text x="287.0" y="710" text-anchor="middle" class="tick">10x</text>
+<line x1="354.5" y1="452" x2="354.5" y2="696" class="grid"/>
+<text x="354.5" y="710" text-anchor="middle" class="tick">31.6x</text>
+<line x1="422.0" y1="452" x2="422.0" y2="696" class="grid"/>
+<text x="422.0" y="710" text-anchor="middle" class="tick">100x</text>
+<line x1="152" y1="452" x2="152" y2="696" class="axis"/>
+<line x1="152" y1="696" x2="422" y2="696" class="axis"/>
+<text x="144" y="479.4" text-anchor="end" class="note">Eng Rho 64-lane &lt;-1&gt;</text>
+<rect x="152" y="463.9" width="6.0" height="25.0" fill="#059669" fill-opacity="0.85" rx="3"/>
+<text x="164.0" y="479.4" class="note" style="font-weight:600">1.0x (80 us, 20.5 KiB)</text>
+<text x="144" y="528.2" text-anchor="end" class="note">Naive Rho W=16</text>
+<rect x="152" y="512.7" width="116.4" height="25.0" fill="#6366f1" fill-opacity="0.85" rx="3"/>
+<text x="274.4" y="528.2" class="note" style="font-weight:600">7.3x (193 us, 576 B)</text>
+<text x="144" y="577.0" text-anchor="end" class="note">Eng IC m=2 (1LP+2C)</text>
+<rect x="152" y="561.5" width="140.4" height="25.0" fill="#f59e0b" fill-opacity="0.85" rx="3"/>
+<text x="298.4" y="577.0" class="note" style="font-weight:600">11.0x (602 us, 271.2 KiB)</text>
+<text x="144" y="625.8" text-anchor="end" class="note">Eng IC m=3 (T2+2C)</text>
+<rect x="152" y="610.3" width="237.7" height="25.0" fill="#dc2626" fill-opacity="0.85" rx="3"/>
+<text x="395.7" y="625.8" class="note" style="font-weight:600">57.6x (2075 us, 72.0 KiB)</text>
+<text x="144" y="674.6" text-anchor="end" class="note">Naive IC m=2 (Dense)</text>
+<rect x="152" y="659.1" width="242.6" height="25.0" fill="#64748b" fill-opacity="0.85" rx="3"/>
+<text x="400.6" y="674.6" class="note" style="font-weight:600">62.6x (1630 us, 671.7 KiB)</text>
+<text x="287.0" y="738" text-anchor="middle" class="lbl">20b ops30 ratio vs Eng Rho (log10 scale), wall time &amp; peak RAM [pcc:unverified]</text>
+<text x="594" y="430" class="ptitle">D. Constant-vs-Exponent Ceiling (16..256b): log_2((IC/K) / Rho)</text>
+<line x1="638" y1="698.0" x2="1098" y2="698.0" class="grid"/>
+<text x="631" y="701.0" text-anchor="end" class="tick">-20b</text>
+<line x1="638" y1="671.0" x2="1098" y2="671.0" class="grid"/>
+<text x="631" y="674.0" text-anchor="end" class="tick">-10b</text>
+<line x1="638" y1="644.1" x2="1098" y2="644.1" class="axis"/>
+<text x="631" y="647.1" text-anchor="end" class="tick">0b</text>
+<line x1="638" y1="617.1" x2="1098" y2="617.1" class="grid"/>
+<text x="631" y="620.1" text-anchor="end" class="tick">+10b</text>
+<line x1="638" y1="590.2" x2="1098" y2="590.2" class="grid"/>
+<text x="631" y="593.2" text-anchor="end" class="tick">+20b</text>
+<line x1="638" y1="563.2" x2="1098" y2="563.2" class="grid"/>
+<text x="631" y="566.2" text-anchor="end" class="tick">+30b</text>
+<line x1="638" y1="536.3" x2="1098" y2="536.3" class="grid"/>
+<text x="631" y="539.3" text-anchor="end" class="tick">+40b</text>
+<line x1="638" y1="509.3" x2="1098" y2="509.3" class="grid"/>
+<text x="631" y="512.3" text-anchor="end" class="tick">+50b</text>
+<line x1="638" y1="482.3" x2="1098" y2="482.3" class="grid"/>
+<text x="631" y="485.3" text-anchor="end" class="tick">+60b</text>
+<line x1="638" y1="455.4" x2="1098" y2="455.4" class="grid"/>
+<text x="631" y="458.4" text-anchor="end" class="tick">+70b</text>
+<line x1="638.0" y1="450" x2="638.0" y2="698" class="grid"/>
+<text x="638.0" y="712" text-anchor="middle" class="tick">16b</text>
+<line x1="730.0" y1="450" x2="730.0" y2="698" class="grid"/>
+<text x="730.0" y="712" text-anchor="middle" class="tick">64b</text>
+<line x1="852.7" y1="450" x2="852.7" y2="698" class="grid"/>
+<text x="852.7" y="712" text-anchor="middle" class="tick">128b</text>
+<line x1="975.3" y1="450" x2="975.3" y2="698" class="grid"/>
+<text x="975.3" y="712" text-anchor="middle" class="tick">192b</text>
+<line x1="1098.0" y1="450" x2="1098.0" y2="698" class="grid"/>
+<text x="1098.0" y="712" text-anchor="middle" class="tick">256b</text>
+<line x1="638" y1="450" x2="638" y2="698" class="axis"/>
+<line x1="638" y1="698" x2="1098" y2="698" class="axis"/>
+<rect x="638" y="450" width="460" height="194.1" fill="#fee2e2" fill-opacity="0.28"/>
+<text x="1092" y="464" text-anchor="end" class="note" style="fill:#991b1b;font-weight:700">Matched Eng Rho wins (IC loses by 2^(+y))</text>
+<path d="M638.0,632.1 L668.7,621.4 L730.0,599.8 L791.3,578.2 L852.7,556.7 L914.0,535.1 L975.3,513.5 L1036.7,492.0 L1098.0,470.4" fill="none" stroke="#dc2626" stroke-width="2.0"/>
+<circle cx="1098.0" cy="470.4" r="3.4" fill="#dc2626"/>
+<path d="M638.0,685.9 L668.7,675.1 L730.0,653.5 L791.3,632.0 L852.7,610.4 L914.0,588.8 L975.3,567.3 L1036.7,545.7 L1098.0,524.1" fill="none" stroke="#dc2626" stroke-width="2.0" stroke-dasharray="5,3"/>
+<circle cx="1098.0" cy="524.1" r="3.4" fill="#dc2626"/>
+<path d="M638.0,637.4 L668.7,630.2 L730.0,615.8 L791.3,601.4 L852.7,587.0 L914.0,572.7 L975.3,558.3 L1036.7,543.9 L1098.0,529.5" fill="none" stroke="#d97706" stroke-width="2.0"/>
+<circle cx="1098.0" cy="529.5" r="3.4" fill="#d97706"/>
+<path d="M638.0,691.1 L668.7,683.9 L730.0,669.5 L791.3,655.2 L852.7,640.8 L914.0,626.4 L975.3,612.0 L1036.7,597.6 L1098.0,583.3" fill="none" stroke="#d97706" stroke-width="2.0" stroke-dasharray="5,3"/>
+<circle cx="1098.0" cy="583.3" r="3.4" fill="#d97706"/>
+<line x1="646" y1="462" x2="664" y2="462" stroke="#dc2626" stroke-width="2.0"/>
+<text x="669" y="465" class="note">m=3 (a=3/4), K=1</text>
+<line x1="646" y1="475" x2="664" y2="475" stroke="#dc2626" stroke-width="2.0" stroke-dasharray="5,3"/>
+<text x="669" y="478" class="note">m=3 (a=3/4), K=10^6 (N0=78b)</text>
+<line x1="646" y1="488" x2="664" y2="488" stroke="#d97706" stroke-width="2.0"/>
+<text x="669" y="491" class="note">m=2 (a=2/3), K=1</text>
+<line x1="646" y1="501" x2="664" y2="501" stroke="#d97706" stroke-width="2.0" stroke-dasharray="5,3"/>
+<text x="669" y="504" class="note">m=2 (a=2/3), K=10^6 (N0=121b)</text>
+<text x="868.0" y="738" text-anchor="middle" class="lbl">Cryptographic curve size log_2(N) (calibrated constants + Lean 4 witnesses) [pcc:unverified]</text>
+</svg>

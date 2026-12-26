@@ -1,0 +1,2 @@
+engine=pycryptosat/5.19.0 vars=311248 clauses=888561 xors=16415 sha256=1c298492038bd182bf95e6ecd528d1ec27db8144985e675475ae8c47427671d3 setup_s=1.886 peak_rss_kb=118048
+status=unknown solve_s=91.272 total_s=93.159 peak_rss_kb=317024

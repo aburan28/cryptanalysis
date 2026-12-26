@@ -258,6 +258,208 @@ established. A wider or differently structured base still needs measured yield
 and affordable decomposition. The exact remaining obligation is tracked in the
 [ECC2K-130 relation-yield problem record](../../../problems/ecc2k130-index-calculus-relation-yield.md).
 
+The separate `projected_hamming_weight_two_factor_base` control starts from
+the same normal-coordinate weight-two x candidates, lifts all curve points,
+and maps them through the public cofactor `[4]` before closing their abscissae
+under Frobenius. The native builder obtains **32 signed orbit columns and
+8,384 subgroup points**, matching an independently written Rust control in
+`aburan28/certicom-ecc-challenges` PR #1. [pcc:unverified] Projection changes
+the x-coordinates: this is an explicit nonlinear orbit domain, not the
+supplied 14-column fixed campaign profile, and its larger size does not
+establish a cheaper relation query or an ECC2K-130 logarithm. The suite unit
+test checks the count and each signed-orbit representative's subgroup order.
+
+`ProjectedNormalWeightMembership` avoids storing that domain for membership
+queries: it computes the subgroup preimage under `[4]`, adds each of the four
+points in `E(F₂)=ker[4]`, and checks normal-coordinate weight. Its query uses
+two subgroup-order-length scalar multiplications, one `[4]` verification,
+at most four additions and four basis conversions. Tests compare it with the
+materialized weight-two signed orbits and a weight-three seed; it does not
+produce a point-sum witness. [pcc:unverified]
+
+For base construction, `cofactor_four_abscissa` composes the binary-curve
+identity `x([2]P)=x(P)²+b/x(P)²` twice after confirming that the seed x lifts.
+It obtains `x([4]P)` without a y-coordinate or group scalar multiplication;
+exact group-law tests and the weight-two/three census tests agree. This changes
+construction operations, not the relation-yield bound. [pcc:unverified]
+
+The native weight-at-most-three projected census enumerates 2,862 normal-basis
+x-orbits and obtains 1,392 signed orbit columns and 364,704 subgroup points
+without materializing that full base. It is a counting control, not a relation
+query; its five-summand uniform-target coverage ceiling is below `9.49e-12`.
+[pcc:unverified]
+
+The SAC 2020 slide controls are integrated through the Rust modules:
+binary `S₃` and symmetric `S₄` Weil descent in `binary_semaev` and
+`binary_semaev_s4`; the five-slot `S₆` Sylvester resultant and bounded Boolean
+descent in `binary_semaev_s6`; linearized-polynomial invariant bases, signed
+Frobenius orbit columns, shifted orbit bases, relation verification, and
+Gröbner/SAT decomposition in `koblitz_index_calculus`; and the exact challenge
+curve, ONB conversion, and both weight-two base recipes in
+`ecc2k130_index_calculus`. The toy `S₆` exhaustive ANF builder has 32 input
+assignments and does not serve as the degree-131 relation oracle. A separate
+unit test checks its resultant on a known five-point sum over the exact
+ECC2K-130 field. [pcc:unverified]
+`binary_semaev_s3_circuit` separately encodes the two-summand `S₃` equation
+over all 131 field bits with finite polynomial-coordinate domains. An exact
+ECC2K-130 constructed pair gives SAT, while a perturbed target coordinate
+gives UNSAT; the positive pair is checked by group addition. This is an
+encoding control, not ordinary-target relation yield or a five-summand
+oracle. [pcc:unverified]
+`projected_weight_sat` encodes projected normal-weight membership without
+listing the orbit domain: 131 normal-coordinate bits, a weight counter,
+the rational-lift trace condition, and exact multiplication constraints for
+both x-only doublings. At weight two the encoding has 35,499 Boolean
+variables, 103,614 CNF clauses, and 918 native XOR rows before fixing a
+witness. A release control fixed the full arithmetic witness
+and checked SAT, a perturbed projection, and a stricter weight bound. A
+seed-only solve was stopped after more than two minutes without a verdict,
+so this gadget has no demonstrated practical free membership query or
+relation yield. [pcc:unverified]
+An inversion-free alternative uses
+`x([4]P)*(u^12+u^4)=u^16+u^8+1` for `u=x(P)`, with a verified
+nonzero prime-subgroup target point. It has 18,076 variables, 52,131 CNF
+clauses, and 655 native XOR rows at normal weight two. The exact-curve
+fixed-wire control passed; a free constructed positive query returned SAT
+and replayed a rational seed in 0.19 s for the whole test, while the
+published target returned UNSAT in 29.62 s for the whole negative-control
+test and agreed with the group-preimage predicate. These single runs on
+an unisolated editing VM are correctness controls, not a cost comparison
+or ordinary-target relation yield. [pcc:unverified]
+An exact-width joint S3 circuit now constrains two variable projected
+normal-weight abscissae through the inversion-free identity and a single
+binary Semaev S3 equation. Candidate models are replayed by rational lifting,
+cofactor multiplication, and exact group addition; rejected models are
+blocked before another SAT solve. On the exact curve, a fully fixed-wire
+constructed pair passed SAT and group replay, while the same wires with an
+altered target were UNSAT (0.64 s for the whole control test). Fixing only
+the seeds in an earlier version and leaving the complete constructed-pair
+query free each exceeded a 30 s cap without a verdict. These censored runs
+establish no free-query cost or ordinary-target relation yield, and S3 here
+handles two summands, not the needed five. [pcc:unverified]
+The exact-curve five-summand verifier now accepts five normal-coordinate
+seeds, projects their rational lifts, checks binary S6, and accepts only a
+direct group sum to the coordinate-input target. It reduces accepted points
+to canonical signed Frobenius columns and independently replays that row.
+A constructed weight-five witness passed in the focused release test (0.10 s
+for the whole test), while those fixed seeds did not verify against the
+published target. This is witness verification, not candidate generation or
+ordinary-target relation yield. [pcc:unverified]
+At weight at most five, the projected base has at most 619,388,176 points;
+for a uniform target, each fixed four-point complement test hits it with
+probability at most `619388176/N < 9.11e-31`. [pcc:unverified]
+An exact-width five-summand candidate circuit chains four binary S3
+equations across five implicit projected weight-five domains. The public-Q
+construction has 390,224 Boolean variables, 1,122,681 original CNF clauses,
+and 8,777 native XOR rows; cold construction took 2.92 s and peaked at
+679,104 KB RSS in one unisolated run. A fully fixed constructed five-point
+witness passed exact S6/group replay and an altered fixed target was UNSAT
+(11.05 s for both encodings). Unrestricted public-Q queries, with and without
+priority on the 655 seed bits, each exceeded a 30 s cap without a verdict;
+the priority run peaked at 1,107,844 KB RSS. These are censored solver runs,
+not relation absence, yield, or an advantage over rho. [pcc:unverified]
+The same exact public-Q circuit was exported as 27,679,916 bytes of extended
+DIMACS (SHA-256 `a9140940de7eb577e63ebf7f33ee35ab6549db5fb801b00be37e58b20d7e2e8f`)
+in 3.088 s wall and 702,404 KB peak RSS. PyCryptoSat 5.19.0 loaded its
+1,122,681 CNF clauses and 8,777 XOR rows in 1.917 s, then returned `unknown`
+after a 31.066 s one-thread solve under a 30 s internal limit; the full
+process took 33.177 s wall and peaked at 302,596 KB RSS. There was no model
+to replay. This is one censored backend screen, not ordinary-target relation
+yield or a comparative speed result. [pcc:unverified]
+An equivalent characteristic-two S3 form,
+`((x+y)z+xy)^2+xyz+1=0`, reduced the chained exact-width circuit to
+389,700 variables, 1,105,520 stored CNF clauses, and 8,253 XOR rows.
+The fixed five-point witness still passed independent S6/group replay and
+the altered fixed target was UNSAT (9.145 s for that whole control test).
+Cold public-Q construction took 2.510 s wall and 648,132 KB peak RSS in a
+separate test. The unrestricted public-Q query again reached a 30 s external
+cap without a verdict (30.076 s wall, 1,052,596 KB peak RSS). This is a
+smaller circuit, not a successful ordinary-target relation query or a speed
+comparison. [pcc:unverified]
+The hybrid pilot fixed the first rational projected weight-two normal seed
+(`0x3`) and all seven field registers implied by its `[4]` projection,
+leaving four projected weight-five seeds free in the five-S3 circuit. A
+constructed fixed-wire five-point control passed S6/group replay and rejected
+an altered target (9.654 s for the whole control). The unrestricted public-Q
+pilot reached a 30 s cap without a verdict (30.059 s wall, 1,052,780 KB peak
+RSS). For any one fixed point, the four-summand uniform-target coverage
+ceiling is `(619388176)^4/N < 0.00021627`; this is an upper bound, not a
+yield estimate. The pilot establishes no relation or noncoverage. [pcc:unverified]
+An opt-in mixed parity backend lowered the revised five-S3 circuit's 3,003
+XOR rows of arity at most four into 13,108 stored CNF clauses, leaving 5,250
+native XOR rows and 389,700 variables for public Q. Exhaustive three- and
+four-bit parity equivalence controls and a fixed five-point S6/group witness
+with altered-target negative control passed. The unrestricted public-Q run
+again reached a 30 s external cap without a verdict (30.048 s wall,
+746,028 KB peak RSS, including 2.446 s of setup). This one run does not
+establish a timing improvement, relation yield, or noncoverage. [pcc:unverified]
+The exact projected normal-weight-at-most-five census now uses cyclic-gap
+necklaces and 37 resumable cursor shards, avoiding materialization of all
+309,694,088 candidate abscissae. All 2,364,078 candidate Frobenius x-orbits
+were processed on ECC2K-130: 1,181,808 had rational lifts, one projected
+to the identity, and the remaining 1,181,807 gave distinct projected
+Frobenius columns. No projected key belongs to the proper subfield `F₂`, so
+every nonidentity x-orbit has length 131 and two rational signs. The base
+therefore has exactly 309,633,434 signed points and 1,181,807 columns.
+All shard indices, end markers and SHA-256s were validated, and the weight-three
+prefix reproduced the independent 1,392-column census. The 37 cold shard
+runs took 546.910 s aggregate wall, 541.937 s child user and 1.828 s child
+sys, with 11,648 KB peak child RSS; the global dedup merge took 2.461 s
+and peaked at 126,124 KB RSS. Shards and manifests/audit occupy
+133,704,268 bytes. The ordered five-tuple count divided by the subgroup
+order is about 4,181.86, which is the average representation count over
+uniform targets, not a measured relation yield or per-target coverage
+probability. No ordinary-target relation or independent relation rank was
+found by this census. [pcc:unverified]
+The [census run report](runs/ecc2k130-weight5-census-20261225/README.md)
+contains the shard manifests, checksums, reproduction commands, and archival
+limit.
+An exact [adjacent-Frobenius union screen](runs/ecc2k130-adjacent-union-20261225/RESULT.md)
+maps every projected point `P` to `P+Frob(P)` using the K0 identity
+`x(P+Frob(P))=x(P)+1/x(P)`. The transformed base is disjoint from the
+original on all 1,181,807 tested orbits, giving a union of 619,266,868
+signed points with the same 1,181,807 factor-log columns. The complete
+hash-checked run took 450.555 s wall and 280,488 KB peak child RSS.
+There were no direct overlap relations, decomposition queries, or measured
+ordinary-target yield. [pcc:unverified]
+A [two-arm S3 circuit control](runs/ecc2k130-adjacent-union-sat-20261225/RESULT.md)
+now encodes `x*z=x²+1` for selected adjacent-Frobenius leaves and folds
+accepted rows onto the original log columns. A constructed exact-group/S6
+witness and altered-target negative control passed at a separately declared
+4-GiB cap (11.617 s wall, 2,470,128 KB peak child RSS). The full five-arm
+native and mixed-XOR controls and the masked two-arm control each failed at
+the initial 2-GiB address-space cap before a solver verdict. The passing
+control is planted; it establishes no ordinary-target relation yield or
+practical query cost. [pcc:unverified]
+A subsequently frozen [four-target ordinary panel](runs/ecc2k130-two-arm-ordinary-20261225/RESULT.md)
+ran the same masked two-arm circuit in fresh 35-second/4-GiB processes.
+All four constructed the 425,072-variable system and timed out without a
+solver verdict or model. Verified relation yield and independent rank are
+zero under this budget; this is censored solver evidence, not a proof of
+noncoverage or an index-calculus speedup. [pcc:unverified]
+The [fixed-target S3 reduction](runs/ecc2k130-fixed-target-s3-20261225/RESULT.md)
+specializes the last equation to one general field multiplier, reducing the
+masked circuit by 35,108 variables, 68,775 clauses and 655 XOR rows. Exact
+constructed positives and altered-target negatives passed. In a
+[matched four-target ordinary A/B](runs/ecc2k130-fixed-target-ordinary-20261225/RESULT.md),
+peak RSS fell about 12.3% per target, but all four still reached the same
+35-second cap without a verdict or relation. No solve-time or rho speedup
+is established. [pcc:unverified]
+An optional [recursive Karatsuba product gadget](runs/ecc2k130-karatsuba-gadget-20261225/RESULT.md)
+passed four exact GF(2^131) product and mutated-output controls. Its
+one-product CNF count fell from 51,483 to 8,097 clauses, but XOR rows rose
+from 131 to 8,554. The prospectively capped
+[all-Karatsuba two-arm control](runs/ecc2k130-karatsuba-union-20261225/RESULT.md)
+then exhausted a 4-GiB address-space cap during construction before any
+circuit size, SAT verdict or group witness. No ordinary target was queried
+with that backend. This is a bounded resource negative for the full
+encoding, not a statement about hybrid multiplication or relation
+coverage. [pcc:unverified]
+The slide 13 torus construction supplies multiplicative smoothness relations;
+its pointwise rational-kernel premise over the only proper subfield `F₂` is
+not met by a degree-131 elliptic kernel. No elliptic point-sum relation
+algorithm follows from that construction for this curve. [pcc:unverified]
+
 ## Evidence and accounting
 
 The [fixed campaign contract](https://github.com/aburan28/crypto/blob/main/research/fixed_parameters_20260915/contract.json)

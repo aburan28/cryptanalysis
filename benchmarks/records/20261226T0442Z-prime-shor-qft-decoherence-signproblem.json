@@ -1,0 +1,198 @@
+{
+  "branch": "research/prime-shor-qft-decoherence-signproblem-20261225",
+  "closed_utc": "2026-12-26T04:45:50+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_shor_qft_decoherence_signproblem_20261225/native/target/release/prime_shor_qft_decoherence",
+        "--seeds",
+        "research/prime_field_shor_qft_decoherence_signproblem_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-shor-qft-decoherence-signproblem/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T04:42:21+00:00",
+      "wall_s": 0.496
+    }
+  ],
+  "commit": "cae9b7cb1fb760b0b2ebc87283608cc24d20767e",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T04:42:20+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-shor-qft-decoherence-signproblem"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0442Z-prime-shor-qft-decoherence-signproblem",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 12,
+      "name": "p1_qft_n_min_dual_mass",
+      "note": "Panel 1 exact mod-N QFT_N x QFT_N minimum dual-line probability mass across 12 prime-order curves N in [13,199] (12/12 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 12,
+      "name": "p1_qft_2m_min_near_mass",
+      "note": "Panel 1 radix-2 QFT_{2^m} x QFT_{2^m} minimum +-1 near-ridge mass across 12 curves (12/12 verified, min exact rounded 0.8152)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.873054
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "p2_qft_1d_l1_l2_slope",
+      "note": "Panel 2 exact 1D ||U_QFT_N||_1 / ||U_QFT_N||_2 = sqrt(N) OLS slope (2D = 1.0000)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.5,
+        0.5
+      ],
+      "unit": "ratio",
+      "value": 0.5
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "p2_mc_single_bin_slope",
+      "note": "Panel 2 classical single-bin Shor amplitude MC S_req OLS slope (Theta(N))",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.890401,
+        1.029637
+      ],
+      "unit": "ratio",
+      "value": 0.960019
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "p2_mc_birthday_ustat_slope",
+      "note": "Panel 2 classical birthday-assisted marginal Fourier U-statistic S_req OLS slope (Omega(sqrt(N)), no sub-rho speedup)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.416637,
+        0.496085
+      ],
+      "unit": "ratio",
+      "value": 0.456361
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 14,
+      "name": "p3_ladder_shor_slope",
+      "note": "Panel 3 8..20b ladder Shor 2D QFT expected coherent oracle queries OLS slope (O(1))",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        -0.000507,
+        -0.000123
+      ],
+      "unit": "ratio",
+      "value": -0.000315
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 14,
+      "name": "p3_ladder_grover_slope",
+      "note": "Panel 3 8..20b ladder Grover (pi/4)sqrt(N) expected queries OLS slope (max analytic err 5.12e-11)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.501691,
+        0.508977
+      ],
+      "unit": "ratio",
+      "value": 0.505334
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 14,
+      "name": "p3_ladder_rho_slope",
+      "note": "Panel 3 8..20b ladder classical W=16 Pollard rho OLS slope (304/304 verified solves)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.45666,
+        0.542066
+      ],
+      "unit": "ratio",
+      "value": 0.499363
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 14,
+      "name": "p3_ladder_rho_over_grover",
+      "note": "Panel 3 8..20b ladder mean Pollard rho / Grover constant factor (OLS slope -0.0060 [-0.0483, +0.0363])",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.555599
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust statevector probe wall time (Panels 1+2+3)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.496
+    }
+  ],
+  "problem": "ecdlp:prime-shor-qft-decoherence-signproblem",
+  "raw": [
+    {
+      "bytes": 64416,
+      "path": "benchmarks/20261225-prime-shor-qft-decoherence-signproblem/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e6/e66905b19d3324de226bc01ffff0104ac78dca92c080983cf8d514cb69461a8c",
+      "sha256": "e66905b19d3324de226bc01ffff0104ac78dca92c080983cf8d514cb69461a8c",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_shor_qft_decoherence_signproblem_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_shor_qft_decoherence_signproblem_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-shor-qft-decoherence-signproblem",
+  "status": "measured",
+  "summary": "Wave 71A Shor 2D QFT decoherence & sign-problem study: P1 12/12 QFT_N (1.000000 mass, 1.027 queries) + 12/12 QFT_2m (>=0.8731 near-ridge, 1.142 shots); P2 exact linear depolarizing 1-gamma (err 2.11e-15, 0 bits MI at gamma=1), per-qubit exponential (1-2p)^m decay (0 at p_z=0.5), L1/L2 slope 0.5000 (1D) / 1.0000 (2D), single-bin MC 0.9600 & birthday U-stat 0.4564 (no sub-rho); P3 8..20b ladder Shor -0.0003 vs Grover 0.5053 vs W=16 Pollard rho 0.4994 (304/304 verified, flat 2.56x ratio); 112 Lean 4 theorems (0 sorry)",
+  "validation": null
+}

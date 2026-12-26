@@ -665,8 +665,7 @@ pub fn fp2_subfield_factor_base(inst: &Fp2Instance, size: Option<usize>) -> Fact
     for (i, pt) in fb.points.iter().enumerate() {
         fb.point_index.insert(curve.key(pt), i);
     }
-    fb.abscissa_list = fb.x_index.keys().copied().collect();
-    fb.abscissa_list.sort_unstable();
+    fb.abscissa_list = fb.x_index.sorted_keys();
     fb.cost.wall_ns = start.elapsed().as_nanos() as u64;
     fb.cost.count("abscissae_scanned", scanned);
     fb.cost.count("legendre_symbols", scanned);
@@ -1059,10 +1058,8 @@ impl DecompositionOracle<Fp2Curve> for Fp2WeilOracle<'_> {
         _params: &Params,
         _ops: &mut GroupOps,
     ) -> Result<(), String> {
-        if fb.x_index.keys().any(|&x| x >= self.instance.p()) {
-            return Err(
-                "fp2-weil needs a factor base of F_p-rational abscissae; use fp2-subfield".into(),
-            );
+        if fb.x_index.any_key_at_or_above(self.instance.p()) {
+            return Err("fp2-weil needs a factor base of F_p-rational abscissae; use fp2-subfield".into());
         }
         Ok(())
     }
@@ -1113,7 +1110,7 @@ impl DecompositionOracle<Fp2Curve> for Fp2WeilOracle<'_> {
                 let x2 = w.mul(w.sub(e1, s), half);
                 self.candidates += 1;
                 counters.lookups += 2;
-                if !fb.x_index.contains_key(&x1) || !fb.x_index.contains_key(&x2) {
+                if !fb.x_index.contains_key(x1) || !fb.x_index.contains_key(x2) {
                     self.pairs_not_in_base += 1;
                     counters.unliftable_systems += 1;
                     continue;

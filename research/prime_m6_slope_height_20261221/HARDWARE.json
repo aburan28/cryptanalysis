@@ -1,0 +1,15 @@
+{
+  "host": "Adams-MacBook-Pro-4.local",
+  "cpu": "Apple M4 Pro",
+  "architecture": "arm64",
+  "cpus_online": 14,
+  "os": "macOS 27.2",
+  "rustc": "rustc 1.93.1 (01f6ddf75 2026-02-11) (Homebrew)",
+  "typst": "0.15.1",
+  "isolation": "unstated; no time-performance claim",
+  "threads": 1,
+  "run_id": "20261221T2257Z-prime-m6-slope-height",
+  "count_unit": "underlying Fp M/S/A; inversion exponentiation expanded once",
+  "peak_rss_tool": "/usr/bin/time -l",
+  "peak_rss_bytes": 3145728
+}

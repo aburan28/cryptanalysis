@@ -689,9 +689,11 @@ int cmdRun(Options o, const HostWalk &walk, bool bench)
     unsigned long long iterations = iterations0, reports = 0, verified = 0, badReports = 0,
                        restarts = 0, dropped = 0;
     int rc = 0;
+    int launchesDone = 0; // phase-profile normalization: (warp,step) pairs covered
     std::vector<DpRecord> recs;
     for (int l = 0; launches == 0 || l < launches; ++l) {
         e.launch(iterations / e.laneCount());
+        ++launchesDone;
         unsigned counts[3] = {0, 0, 0};
         e.fetch(recs, counts);
         iterations += e.laneCount() * (unsigned long long)o.steps;
@@ -736,6 +738,13 @@ int cmdRun(Options o, const HostWalk &walk, bool bench)
         if (stopRequested) break;
     }
     CUDA_CHECK(cudaDeviceSynchronize());
+#if ECC_PHASE_PROFILE
+    // ECC2K_PHASE_DUMP=1 prints the kernel's built-in per-warp-step phase
+    // breakdown (forward / inversion / reverse) and resets the counters.
+    if (getenv("ECC2K_PHASE_DUMP") && launchesDone > 0)
+        eccPacked131::phaseProfileReport(
+            double(o.threads) / 32.0 * double(o.steps) * double(launchesDone));
+#endif
     const double dt = now() - t0;
     if (!bench && !corpus.sync()) {
         fprintf(stderr, "writing the corpus failed\n");

@@ -1,0 +1,8 @@
+[package]
+name = "prime_ghs_genus_bound"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "prime_ghs_genus_bound"
+path = "src/main.rs"

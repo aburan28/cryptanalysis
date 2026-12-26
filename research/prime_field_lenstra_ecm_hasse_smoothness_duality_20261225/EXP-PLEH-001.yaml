@@ -1,0 +1,205 @@
+schema: crypto.experiment/v1
+id: EXP-PLEH-001
+version: 1
+title: Lenstra ECM L_q[1/2] Hasse-interval smoothness engine vs Tate isogeny-class rigidity and fixed prime-order E(F_p) ECDLP duality
+status: draft
+owner: antigravity-wave71d
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - lenstra-ecm
+  - hasse-interval
+  - dickman-smoothness
+  - tate-isogeny
+  - velu-isogeny
+  - pohlig-hellman
+  - pollard-rho
+  - lean4
+links:
+  protocol: research/prime_field_lenstra_ecm_hasse_smoothness_duality_20261225/PROTOCOL.md
+  results: research/prime_field_lenstra_ecm_hasse_smoothness_duality_20261225/REPORT.md
+question:
+  summary: >-
+    Measure live over identical prime fields F_p and certify in core Lean 4 why Lenstra's
+    ECM elliptic-curve smoothness engine achieves subexponential L_q[1/2] integer factoring
+    (and sub-sqrt(p) Pohlig-Hellman DLP on smooth-order curves) yet yields zero sub-O(sqrt(N))
+    speedup on fixed prime-order E(F_p) ECDLP [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does our zero-dep Stage-1 + Stage-2 Montgomery x-only Lenstra ECM engine factor 44/44
+        balanced 24..44b semiprimes with sub-0.50 log_2(ops) scaling in log_2(q_min), beat
+        Brent Pollard-rho factoring at 36..44b, and factor 6/6 safe-prime semiprimes where
+        Pollard p-1 stalls [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 16 prime fields (14..24b), does the Hasse-interval smooth-curve census match
+        Dickman rho(u) for u in {2,3,4} independently of log_2 p, while explicit Kohel-Velu
+        ell-isogenies (ell in {3,5,7}) preserve #E'(F_p)==#E(F_p)==N on 100% of prime-order
+        curves (0 smooth curves reachable) and every same-field smooth curve satisfies
+        gcd(N, #E_smooth)==1 and Hom(E, E_smooth)={0} [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Over the exact same 16 prime fields (14..24b), does smooth-curve Pohlig-Hellman
+        verify 64/64 solves with slope << 0.50 and beat matched cold W=16 Pollard rho
+        (64/64 verified, slope ~0.50, O(1) RAM) by >= 20x at 24b, and can the full
+        Curve-Randomization vs Tate Rigidity Duality be certified in zero-dep core Lean 4
+        v4.34.1 with >= 65 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Stage-1 + Stage-2 Montgomery ECM factors 44/44 balanced 24..44b semiprimes with OLS
+        log_2(ops) slope in [0.22, 0.38] vs [0.45, 0.55] for Brent Pollard-rho and beats
+        Brent Pollard-rho in total modular ops at 36..44b [pcc:unverified].
+      confidence: 0.96
+    - id: P2
+      about: [Q1]
+      text: >-
+        Pollard p-1 recovers 6/6 p-1-smooth semiprimes in O(B_1) ops and stalls (0/6) on
+        safe-prime semiprimes, while ECM recovers 6/6 safe-prime semiprimes via curve
+        randomization [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q2]
+      text: >-
+        Across 16,000 random curves (16 primes, 14..24b), Hasse-interval B-smoothness matches
+        Dickman rho(2)=0.3069, rho(3)=0.0486, rho(4)=0.00491 within [0.70, 1.50]x independently
+        of log_2 p [pcc:unverified].
+      confidence: 0.95
+    - id: P4
+      about: [Q2]
+      text: >-
+        Explicit Kohel-Velu ell-isogenies (ell in {3,5,7}) preserve #E'(F_p)==N on 100.0% of
+        constructed curves (0 smooth escapes), and 100.0% of same-field (E, E_smooth) pairs
+        satisfy gcd(N, #E_smooth)==1, [B!]G != O for B < N, and Hom={0} [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q3]
+      text: >-
+        Smooth-curve Pohlig-Hellman verifies 64/64 solves with OLS slope < 0.28 and beats
+        matched prime-order W=16 Pollard rho (64/64 verified, slope in [0.45, 0.56], O(1) RAM)
+        by >= 20x at 24b [pcc:unverified].
+      confidence: 0.98
+    - id: P6
+      about: [Q3]
+      text: >-
+        lean/LenstraEcmHasseSmoothnessDuality.lean compiles cleanly under leanprover/lean4:v4.34.1
+        in < 15 s with >= 65 constructive proved theorems, 0 sorry, and standard axioms only
+        [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-lenstra-ecm-hasse-smoothness-duality-20261225
+paths:
+  root: research/prime_field_lenstra_ecm_hasse_smoothness_duality_20261225
+  out: research/prime_field_lenstra_ecm_hasse_smoothness_duality_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust ECM/Hasse/Velu/PH/Rho crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_lenstra_ecm_hasse_smoothness_duality_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_lenstra_ecm_hasse_smoothness_duality_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_lenstra_ecm_hasse_smoothness_duality_20261225/native/target/release/prime_ecm_hasse_duality
+      - --seeds
+      - research/prime_field_lenstra_ecm_hasse_smoothness_duality_20261225/SEEDS.json
+      - --out
+      - research/prime_field_lenstra_ecm_hasse_smoothness_duality_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_lenstra_ecm_hasse_smoothness_duality_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        44/44 balanced semiprimes and 12/12 controls factor as predicted, ECM OLS slope is
+        in [0.22, 0.38] vs ~0.50 Brent rho, ECM beats Brent rho at 36..44b, and Pollard p-1
+        recovers 6/6 smooth vs 0/6 safe-prime while ECM recovers 6/6 safe-prime [pcc:unverified].
+      verdict: >-
+        Positive control confirmed: Lenstra ECM genuinely achieves subexponential L_q[1/2]
+        factoring via Hasse-interval curve randomization [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Hasse smoothness census matches Dickman rho(2), rho(3), rho(4) flat in log_2 p,
+        100% of explicit Kohel-Velu ell-isogenies preserve #E'(F_p)==N (0 smooth escapes),
+        and 100% of same-field smooth pairs satisfy gcd(N, #E_smooth)==1 and Hom={0}
+        [pcc:unverified].
+      verdict: >-
+        Tate isogeny-class rigidity and coprime non-transferability confirmed on fixed
+        prime-order E(F_p) [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Smooth-curve Pohlig-Hellman (64/64) scales < 0.28 and beats matched prime-order
+        W=16 Pollard rho (64/64, slope ~0.50, O(1) RAM) by >= 20x at 24b, and Lean 4 v4.34.1
+        builds cleanly with >= 65 theorems and 0 sorry [pcc:unverified].
+      verdict: >-
+        Curve-Randomization vs Tate Rigidity Duality empirically measured and formally
+        certified: ECM's L_q[1/2] smoothness superpower is strictly locked to curve
+        randomization and transfers zero speedup to fixed prime-order E(F_p) [pcc:unverified].
+  invalidation:
+    - Any Panel 1 balanced semiprime fails verified factor recovery 1 < f < M and M % f == 0.
+    - Any projective Montgomery ladder mismatch against affine Weierstrass arithmetic.
+    - Any explicit Kohel-Velu ell-isogeny fails homomorphism check or #E'(F_p)==#E(F_p).
+    - Any Panel 3 DLP solve fails [k_rec]G == Q verification.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_lenstra_ecm_hasse_smoothness_duality_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_lenstra_ecm_hasse_smoothness_duality_20261225/REPORT.md
+    - research/prime_field_lenstra_ecm_hasse_smoothness_duality_20261225/REPORT.svg
+    - research/prime_field_lenstra_ecm_hasse_smoothness_duality_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-lenstra-ecm-hasse-smoothness-duality
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

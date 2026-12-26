@@ -1,0 +1,6 @@
+name = "jacobiThetaRiemannQuadratic"
+version = "0.1.0"
+defaultTargets = ["JacobiThetaRiemannQuadratic"]
+
+[[lean_lib]]
+name = "JacobiThetaRiemannQuadratic"

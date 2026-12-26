@@ -1,0 +1,34 @@
+== BARRIER B-1: d-dim BSGS group-op exponent vs n ==
+   n   d   bound        ops  log2(ops)/n  found
+  16   2     222        223        0.488   True  (0.00s)
+  16   4      16        281        0.508   True  (0.00s)
+  16   8       5        743        0.596   True  (0.00s)
+  20   2     987       1974        0.547  False  (0.00s)
+  20   4      33       1746        0.538   True  (0.00s)
+  20   8       7       2951        0.576   True  (0.00s)
+  24   2    4040       5088        0.513   True  (0.00s)
+  24   4      65       4925        0.511   True  (0.00s)
+  24   8       9       6644        0.529   True  (0.00s)
+  28   2   12821      18890        0.507   True  (0.01s)
+  28   4     115      13316        0.489   True  (0.02s)
+  28   8      12      41472        0.548  False  (0.18s)
+
+exponent fit per d (log2(ops) vs n, expect slope -> 0.5):
+  d=2: slope = 0.534
+  d=4: slope = 0.464
+  d=8: slope = 0.484
+
+== BARRIER B-2: representation redundancy (scalar side) ==
+slack=1 ranges => ~1 representation per target (no redundancy
+for rep-methods to exploit); slack=c gives c^d reps but the
+search space grows to c^d * r, so Wagner-time (c^d r)^{1/(1+lg d)}
+is minimized at c=1 and still requires SCALAR bit pruning,
+impossible on group elements.
+  n=20 d=2: reps(slack=1)~1.00 (expect 1.00)  reps(slack=2)~5.0 (expect 4.0)
+  n=20 d=3: reps(slack=1)~1.00 (expect 1.06)  reps(slack=2)~0.0 (expect 8.2)
+  n=20 d=4: reps(slack=1)~3.00 (expect 1.30)  reps(slack=2)~0.0 (expect 18.3)
+  n=20 d=8: reps(slack=1)~0.00 (expect 8.12)  reps(slack=2)~0.0 (expect 605.8)
+  n=28 d=2: reps(slack=1)~0.00 (expect 1.00)  reps(slack=2)~0.0 (expect 4.0)
+  n=28 d=3: reps(slack=1)~0.00 (expect 1.01)  reps(slack=2)~0.0 (expect 8.0)
+  n=28 d=4: reps(slack=1)~0.00 (expect 1.06)  reps(slack=2)~0.0 (expect 16.4)
+  n=28 d=8: reps(slack=1)~0.00 (expect 3.76)  reps(slack=2)~0.0 (expect 508.0)

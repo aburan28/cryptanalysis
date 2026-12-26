@@ -1,0 +1,401 @@
+{
+  "study_id": "PRIME-MULTI-MODEL-BIRATIONAL-INVARIANCE-20261225",
+  "total_wall_s": 3.246897,
+  "panel1_summary": {
+    "total_curves": 32,
+    "total_iso_checked": 12800,
+    "total_iso_passed": 12800,
+    "total_arith_checked": 2000,
+    "total_arith_passed": 2000,
+    "mean_w_jac_fmul_bit": 16.371912,
+    "mean_m_lad_fmul_bit": 10.000000,
+    "mean_e_ext_fmul_bit": 13.215911,
+    "mean_j_proj_fmul_bit": 17.741078,
+    "mean_h_proj_fmul_bit": 13.756071,
+    "mont_vs_weier_speedup": 1.637191,
+    "ed_vs_weier_speedup": 1.238803,
+    "hess_vs_weier_speedup": 1.198475,
+    "step_count_ratio": 1.000000
+  },
+  "panel1_rows": [
+    {"family": "FamilyA_WMEJ", "p": 11161, "bits": 14, "order_e": 11348, "cofactor": 4, "r": 2837, "iso_checked": 400, "iso_passed": 400, "w_jac_fmul_bit": 15.957935, "m_lad_fmul_bit": 10.000000, "e_ext_fmul_bit": 12.892925, "j_proj_fmul_bit": 17.294455, "h_proj_fmul_bit": 0.000000, "step_ratio": 1.000000, "arith_ok": 100, "arith_n": 100},
+    {"family": "FamilyA_WMEJ", "p": 12109, "bits": 14, "order_e": 12196, "cofactor": 4, "r": 3049, "iso_checked": 400, "iso_passed": 400, "w_jac_fmul_bit": 16.043274, "m_lad_fmul_bit": 10.000000, "e_ext_fmul_bit": 12.954845, "j_proj_fmul_bit": 17.385701, "h_proj_fmul_bit": 0.000000, "step_ratio": 1.000000, "arith_ok": 100, "arith_n": 100},
+    {"family": "FamilyA_WMEJ", "p": 22381, "bits": 15, "order_e": 22564, "cofactor": 4, "r": 5641, "iso_checked": 400, "iso_passed": 400, "w_jac_fmul_bit": 16.109966, "m_lad_fmul_bit": 10.000000, "e_ext_fmul_bit": 13.018041, "j_proj_fmul_bit": 17.459622, "h_proj_fmul_bit": 0.000000, "step_ratio": 1.000000, "arith_ok": 100, "arith_n": 100},
+    {"family": "FamilyA_WMEJ", "p": 30113, "bits": 15, "order_e": 30308, "cofactor": 4, "r": 7577, "iso_checked": 400, "iso_passed": 400, "w_jac_fmul_bit": 16.217028, "m_lad_fmul_bit": 10.000000, "e_ext_fmul_bit": 13.096828, "j_proj_fmul_bit": 17.574290, "h_proj_fmul_bit": 0.000000, "step_ratio": 1.000000, "arith_ok": 100, "arith_n": 100},
+    {"family": "FamilyA_WMEJ", "p": 32969, "bits": 16, "order_e": 32924, "cofactor": 4, "r": 8231, "iso_checked": 400, "iso_passed": 400, "w_jac_fmul_bit": 16.406780, "m_lad_fmul_bit": 10.000000, "e_ext_fmul_bit": 13.224576, "j_proj_fmul_bit": 17.775424, "h_proj_fmul_bit": 0.000000, "step_ratio": 1.000000, "arith_ok": 100, "arith_n": 100},
+    {"family": "FamilyA_WMEJ", "p": 51229, "bits": 16, "order_e": 51196, "cofactor": 4, "r": 12799, "iso_checked": 400, "iso_passed": 400, "w_jac_fmul_bit": 16.600639, "m_lad_fmul_bit": 10.000000, "e_ext_fmul_bit": 13.368211, "j_proj_fmul_bit": 17.983227, "h_proj_fmul_bit": 0.000000, "step_ratio": 1.000000, "arith_ok": 100, "arith_n": 100},
+    {"family": "FamilyA_WMEJ", "p": 114217, "bits": 17, "order_e": 114292, "cofactor": 4, "r": 28573, "iso_checked": 400, "iso_passed": 400, "w_jac_fmul_bit": 16.394245, "m_lad_fmul_bit": 10.000000, "e_ext_fmul_bit": 13.243165, "j_proj_fmul_bit": 17.766906, "h_proj_fmul_bit": 0.000000, "step_ratio": 1.000000, "arith_ok": 100, "arith_n": 100},
+    {"family": "FamilyA_WMEJ", "p": 71437, "bits": 17, "order_e": 71836, "cofactor": 4, "r": 17959, "iso_checked": 400, "iso_passed": 400, "w_jac_fmul_bit": 16.620047, "m_lad_fmul_bit": 10.000000, "e_ext_fmul_bit": 13.386169, "j_proj_fmul_bit": 18.004662, "h_proj_fmul_bit": 0.000000, "step_ratio": 1.000000, "arith_ok": 100, "arith_n": 100},
+    {"family": "FamilyA_WMEJ", "p": 172021, "bits": 18, "order_e": 171604, "cofactor": 4, "r": 42901, "iso_checked": 400, "iso_passed": 400, "w_jac_fmul_bit": 16.263014, "m_lad_fmul_bit": 10.000000, "e_ext_fmul_bit": 13.160274, "j_proj_fmul_bit": 17.628767, "h_proj_fmul_bit": 0.000000, "step_ratio": 1.000000, "arith_ok": 100, "arith_n": 100},
+    {"family": "FamilyA_WMEJ", "p": 251033, "bits": 18, "order_e": 250612, "cofactor": 4, "r": 62653, "iso_checked": 400, "iso_passed": 400, "w_jac_fmul_bit": 16.740541, "m_lad_fmul_bit": 10.000000, "e_ext_fmul_bit": 13.490541, "j_proj_fmul_bit": 18.136486, "h_proj_fmul_bit": 0.000000, "step_ratio": 1.000000, "arith_ok": 100, "arith_n": 100},
+    {"family": "FamilyA_WMEJ", "p": 439289, "bits": 19, "order_e": 439564, "cofactor": 4, "r": 109891, "iso_checked": 400, "iso_passed": 400, "w_jac_fmul_bit": 16.548628, "m_lad_fmul_bit": 10.000000, "e_ext_fmul_bit": 13.369701, "j_proj_fmul_bit": 17.934539, "h_proj_fmul_bit": 0.000000, "step_ratio": 1.000000, "arith_ok": 100, "arith_n": 100},
+    {"family": "FamilyA_WMEJ", "p": 979717, "bits": 20, "order_e": 978244, "cofactor": 4, "r": 244561, "iso_checked": 400, "iso_passed": 400, "w_jac_fmul_bit": 16.560847, "m_lad_fmul_bit": 10.000000, "e_ext_fmul_bit": 13.385655, "j_proj_fmul_bit": 17.948854, "h_proj_fmul_bit": 0.000000, "step_ratio": 1.000000, "arith_ok": 100, "arith_n": 100},
+    {"family": "FamilyB_WH", "p": 14549, "bits": 14, "order_e": 14361, "cofactor": 3, "r": 4787, "iso_checked": 400, "iso_passed": 400, "w_jac_fmul_bit": 16.022628, "m_lad_fmul_bit": 0.000000, "e_ext_fmul_bit": 0.000000, "j_proj_fmul_bit": 0.000000, "h_proj_fmul_bit": 13.386423, "step_ratio": 1.000000, "arith_ok": 100, "arith_n": 100},
+    {"family": "FamilyB_WH", "p": 20021, "bits": 15, "order_e": 20109, "cofactor": 3, "r": 6703, "iso_checked": 400, "iso_passed": 400, "w_jac_fmul_bit": 16.005055, "m_lad_fmul_bit": 0.000000, "e_ext_fmul_bit": 0.000000, "j_proj_fmul_bit": 0.000000, "h_proj_fmul_bit": 13.377422, "step_ratio": 1.000000, "arith_ok": 100, "arith_n": 100},
+    {"family": "FamilyB_WH", "p": 53093, "bits": 16, "order_e": 52797, "cofactor": 3, "r": 17599, "iso_checked": 400, "iso_passed": 400, "w_jac_fmul_bit": 16.480480, "m_lad_fmul_bit": 0.000000, "e_ext_fmul_bit": 0.000000, "j_proj_fmul_bit": 0.000000, "h_proj_fmul_bit": 13.747748, "step_ratio": 1.000000, "arith_ok": 100, "arith_n": 100},
+    {"family": "FamilyB_WH", "p": 33857, "bits": 16, "order_e": 33933, "cofactor": 3, "r": 11311, "iso_checked": 400, "iso_passed": 400, "w_jac_fmul_bit": 16.474389, "m_lad_fmul_bit": 0.000000, "e_ext_fmul_bit": 0.000000, "j_proj_fmul_bit": 0.000000, "h_proj_fmul_bit": 13.737589, "step_ratio": 1.000000, "arith_ok": 100, "arith_n": 100},
+    {"family": "FamilyB_WH", "p": 111593, "bits": 17, "order_e": 112011, "cofactor": 3, "r": 37337, "iso_checked": 400, "iso_passed": 400, "w_jac_fmul_bit": 16.495105, "m_lad_fmul_bit": 0.000000, "e_ext_fmul_bit": 0.000000, "j_proj_fmul_bit": 0.000000, "h_proj_fmul_bit": 13.766434, "step_ratio": 1.000000, "arith_ok": 100, "arith_n": 100},
+    {"family": "FamilyB_WH", "p": 261773, "bits": 18, "order_e": 262263, "cofactor": 3, "r": 87421, "iso_checked": 400, "iso_passed": 400, "w_jac_fmul_bit": 16.704225, "m_lad_fmul_bit": 0.000000, "e_ext_fmul_bit": 0.000000, "j_proj_fmul_bit": 0.000000, "h_proj_fmul_bit": 13.932138, "step_ratio": 1.000000, "arith_ok": 100, "arith_n": 100},
+    {"family": "FamilyB_WH", "p": 493193, "bits": 19, "order_e": 494121, "cofactor": 3, "r": 164707, "iso_checked": 400, "iso_passed": 400, "w_jac_fmul_bit": 16.909312, "m_lad_fmul_bit": 0.000000, "e_ext_fmul_bit": 0.000000, "j_proj_fmul_bit": 0.000000, "h_proj_fmul_bit": 14.090688, "step_ratio": 1.000000, "arith_ok": 100, "arith_n": 100},
+    {"family": "FamilyB_WH", "p": 598457, "bits": 20, "order_e": 598251, "cofactor": 3, "r": 199417, "iso_checked": 400, "iso_passed": 400, "w_jac_fmul_bit": 16.799285, "m_lad_fmul_bit": 0.000000, "e_ext_fmul_bit": 0.000000, "j_proj_fmul_bit": 0.000000, "h_proj_fmul_bit": 14.010125, "step_ratio": 1.000000, "arith_ok": 100, "arith_n": 100},
+    {"family": "FamilyC_WMob", "p": 15881, "bits": 14, "order_e": 15923, "cofactor": 1, "r": 15923, "iso_checked": 400, "iso_passed": 400, "w_jac_fmul_bit": 0.000000, "m_lad_fmul_bit": 0.000000, "e_ext_fmul_bit": 0.000000, "j_proj_fmul_bit": 0.000000, "h_proj_fmul_bit": 0.000000, "step_ratio": 1.000000, "arith_ok": 0, "arith_n": 0},
+    {"family": "FamilyC_WMob", "p": 13043, "bits": 14, "order_e": 13063, "cofactor": 1, "r": 13063, "iso_checked": 400, "iso_passed": 400, "w_jac_fmul_bit": 0.000000, "m_lad_fmul_bit": 0.000000, "e_ext_fmul_bit": 0.000000, "j_proj_fmul_bit": 0.000000, "h_proj_fmul_bit": 0.000000, "step_ratio": 1.000000, "arith_ok": 0, "arith_n": 0},
+    {"family": "FamilyC_WMob", "p": 31541, "bits": 15, "order_e": 31793, "cofactor": 1, "r": 31793, "iso_checked": 400, "iso_passed": 400, "w_jac_fmul_bit": 0.000000, "m_lad_fmul_bit": 0.000000, "e_ext_fmul_bit": 0.000000, "j_proj_fmul_bit": 0.000000, "h_proj_fmul_bit": 0.000000, "step_ratio": 1.000000, "arith_ok": 0, "arith_n": 0},
+    {"family": "FamilyC_WMob", "p": 29587, "bits": 15, "order_e": 29669, "cofactor": 1, "r": 29669, "iso_checked": 400, "iso_passed": 400, "w_jac_fmul_bit": 0.000000, "m_lad_fmul_bit": 0.000000, "e_ext_fmul_bit": 0.000000, "j_proj_fmul_bit": 0.000000, "h_proj_fmul_bit": 0.000000, "step_ratio": 1.000000, "arith_ok": 0, "arith_n": 0},
+    {"family": "FamilyC_WMob", "p": 37243, "bits": 16, "order_e": 37447, "cofactor": 1, "r": 37447, "iso_checked": 400, "iso_passed": 400, "w_jac_fmul_bit": 0.000000, "m_lad_fmul_bit": 0.000000, "e_ext_fmul_bit": 0.000000, "j_proj_fmul_bit": 0.000000, "h_proj_fmul_bit": 0.000000, "step_ratio": 1.000000, "arith_ok": 0, "arith_n": 0},
+    {"family": "FamilyC_WMob", "p": 41413, "bits": 16, "order_e": 41333, "cofactor": 1, "r": 41333, "iso_checked": 400, "iso_passed": 400, "w_jac_fmul_bit": 0.000000, "m_lad_fmul_bit": 0.000000, "e_ext_fmul_bit": 0.000000, "j_proj_fmul_bit": 0.000000, "h_proj_fmul_bit": 0.000000, "step_ratio": 1.000000, "arith_ok": 0, "arith_n": 0},
+    {"family": "FamilyC_WMob", "p": 83761, "bits": 17, "order_e": 83561, "cofactor": 1, "r": 83561, "iso_checked": 400, "iso_passed": 400, "w_jac_fmul_bit": 0.000000, "m_lad_fmul_bit": 0.000000, "e_ext_fmul_bit": 0.000000, "j_proj_fmul_bit": 0.000000, "h_proj_fmul_bit": 0.000000, "step_ratio": 1.000000, "arith_ok": 0, "arith_n": 0},
+    {"family": "FamilyC_WMob", "p": 127733, "bits": 17, "order_e": 127727, "cofactor": 1, "r": 127727, "iso_checked": 400, "iso_passed": 400, "w_jac_fmul_bit": 0.000000, "m_lad_fmul_bit": 0.000000, "e_ext_fmul_bit": 0.000000, "j_proj_fmul_bit": 0.000000, "h_proj_fmul_bit": 0.000000, "step_ratio": 1.000000, "arith_ok": 0, "arith_n": 0},
+    {"family": "FamilyC_WMob", "p": 146191, "bits": 18, "order_e": 146297, "cofactor": 1, "r": 146297, "iso_checked": 400, "iso_passed": 400, "w_jac_fmul_bit": 0.000000, "m_lad_fmul_bit": 0.000000, "e_ext_fmul_bit": 0.000000, "j_proj_fmul_bit": 0.000000, "h_proj_fmul_bit": 0.000000, "step_ratio": 1.000000, "arith_ok": 0, "arith_n": 0},
+    {"family": "FamilyC_WMob", "p": 148711, "bits": 18, "order_e": 148609, "cofactor": 1, "r": 148609, "iso_checked": 400, "iso_passed": 400, "w_jac_fmul_bit": 0.000000, "m_lad_fmul_bit": 0.000000, "e_ext_fmul_bit": 0.000000, "j_proj_fmul_bit": 0.000000, "h_proj_fmul_bit": 0.000000, "step_ratio": 1.000000, "arith_ok": 0, "arith_n": 0},
+    {"family": "FamilyC_WMob", "p": 520679, "bits": 19, "order_e": 520427, "cofactor": 1, "r": 520427, "iso_checked": 400, "iso_passed": 400, "w_jac_fmul_bit": 0.000000, "m_lad_fmul_bit": 0.000000, "e_ext_fmul_bit": 0.000000, "j_proj_fmul_bit": 0.000000, "h_proj_fmul_bit": 0.000000, "step_ratio": 1.000000, "arith_ok": 0, "arith_n": 0},
+    {"family": "FamilyC_WMob", "p": 663821, "bits": 20, "order_e": 662999, "cofactor": 1, "r": 662999, "iso_checked": 400, "iso_passed": 400, "w_jac_fmul_bit": 0.000000, "m_lad_fmul_bit": 0.000000, "e_ext_fmul_bit": 0.000000, "j_proj_fmul_bit": 0.000000, "h_proj_fmul_bit": 0.000000, "step_ratio": 1.000000, "arith_ok": 0, "arith_n": 0}
+  ],
+  "panel2_summary": {
+    "total_curves": 24,
+    "max_abs_rel_z": 1.936606,
+    "max_abs_pseudo_z": 1.891178,
+    "total_ecdlp_solves": 128,
+    "verified_ecdlp_solves": 128,
+    "pooled_rho_ols": {"slope": 0.470912, "intercept": 1.655583, "r2": 0.490582, "ci95_low": 0.351463, "ci95_high": 0.590360},
+    "pooled_ic_ols": {"slope": 0.582605, "intercept": 1.851904, "r2": 0.868745, "ci95_low": 0.526236, "ci95_high": 0.638975},
+    "ols_by_solver": {
+      "rho_w16_weierstrass": {"ols": {"slope": 0.577217, "intercept": 0.342247, "r2": 0.583283, "ci95_low": 0.321646, "ci95_high": 0.832788}, "mean_ops": 312.937500, "mean_s_sqrt_r": 3.052041},
+      "rho_w16_montgomery": {"ols": {"slope": 0.590517, "intercept": 0.492849, "r2": 0.598671, "ci95_low": 0.337249, "ci95_high": 0.843786}, "mean_ops": 352.312500, "mean_s_sqrt_r": 3.670494},
+      "rho_w16_edwards": {"ols": {"slope": 0.329951, "intercept": 3.381706, "r2": 0.359818, "ci95_low": 0.099408, "ci95_high": 0.560493}, "mean_ops": 242.250000, "mean_s_sqrt_r": 2.850201},
+      "rho_w16_hessian": {"ols": {"slope": 0.474262, "intercept": 1.699228, "r2": 0.505449, "ci95_low": 0.098887, "ci95_high": 0.849637}, "mean_ops": 349.125000, "mean_s_sqrt_r": 3.190273},
+      "rho_w16_mobius": {"ols": {"slope": 0.704616, "intercept": -2.508176, "r2": 0.777776, "ci95_low": 0.403246, "ci95_high": 1.005986}, "mean_ops": 339.750000, "mean_s_sqrt_r": 1.622756},
+      "ic_m2_weierstrass": {"ols": {"slope": 0.568844, "intercept": 1.967930, "r2": 0.871447, "ci95_low": 0.454397, "ci95_high": 0.683291}, "mean_ops": 760.687500, "mean_s_sqrt_r": 7.475857},
+      "ic_m2_montgomery": {"ols": {"slope": 0.591985, "intercept": 1.672428, "r2": 0.835340, "ci95_low": 0.454307, "ci95_high": 0.729664}, "mean_ops": 795.375000, "mean_s_sqrt_r": 7.650212},
+      "ic_m2_edwards": {"ols": {"slope": 0.513332, "intercept": 2.756041, "r2": 0.774172, "ci95_low": 0.368101, "ci95_high": 0.658564}, "mean_ops": 810.687500, "mean_s_sqrt_r": 8.118562},
+      "ic_m2_hessian": {"ols": {"slope": 0.632204, "intercept": 1.169832, "r2": 0.938364, "ci95_low": 0.502556, "ci95_high": 0.761853}, "mean_ops": 960.000000, "mean_s_sqrt_r": 7.722356},
+      "ic_m2_mobius": {"ols": {"slope": 0.553314, "intercept": 2.502587, "r2": 0.949206, "ci95_low": 0.450895, "ci95_high": 0.655733}, "mean_ops": 2121.750000, "mean_s_sqrt_r": 9.907242}
+    }
+  },
+  "panel2_models": [
+    {"model": "weierstrass_x", "n_curves": 24, "m2_small_mean": 0.412250, "m2_rand_mean": 0.398642, "m2_pooled_z": 1.936606, "m3_small_mean": 0.247333, "m3_rand_mean": 0.250200, "m3_pooled_z": -0.367394, "pearson_pooled_z": 0.391665, "mi_pooled_z": 1.460351, "fwht_pooled_z": 0.435887},
+    {"model": "montgomery_u", "n_curves": 8, "m2_small_mean": 0.402500, "m2_rand_mean": 0.398375, "m2_pooled_z": 0.344808, "m3_small_mean": 0.243250, "m3_rand_mean": 0.251375, "m3_pooled_z": -0.681465, "pearson_pooled_z": -1.891178, "mi_pooled_z": -1.037076, "fwht_pooled_z": 0.095256},
+    {"model": "edwards_x", "n_curves": 8, "m2_small_mean": 0.408750, "m2_rand_mean": 0.406750, "m2_pooled_z": 0.048870, "m3_small_mean": 0.274500, "m3_rand_mean": 0.276625, "m3_pooled_z": -0.242014, "pearson_pooled_z": 0.074188, "mi_pooled_z": 0.326333, "fwht_pooled_z": 0.297260},
+    {"model": "edwards_y", "n_curves": 8, "m2_small_mean": 0.392250, "m2_rand_mean": 0.401100, "m2_pooled_z": -0.668476, "m3_small_mean": 0.255750, "m3_rand_mean": 0.250950, "m3_pooled_z": 0.497067, "pearson_pooled_z": -1.171007, "mi_pooled_z": -0.436783, "fwht_pooled_z": -1.001169},
+    {"model": "jacobi_u", "n_curves": 8, "m2_small_mean": 0.397250, "m2_rand_mean": 0.404575, "m2_pooled_z": -0.656057, "m3_small_mean": 0.275500, "m3_rand_mean": 0.274450, "m3_pooled_z": -0.038757, "pearson_pooled_z": 1.057224, "mi_pooled_z": 0.170409, "fwht_pooled_z": -0.744363},
+    {"model": "hessian_xz", "n_curves": 8, "m2_small_mean": 0.397250, "m2_rand_mean": 0.402125, "m2_pooled_z": -0.559860, "m3_small_mean": 0.274000, "m3_rand_mean": 0.275475, "m3_pooled_z": -0.105244, "pearson_pooled_z": -1.127381, "mi_pooled_z": -0.731555, "fwht_pooled_z": -0.544432},
+    {"model": "mobius_u", "n_curves": 8, "m2_small_mean": 0.390250, "m2_rand_mean": 0.396425, "m2_pooled_z": -0.502699, "m3_small_mean": 0.232000, "m3_rand_mean": 0.244525, "m3_pooled_z": -1.253377, "pearson_pooled_z": -0.353813, "mi_pooled_z": -0.291210, "fwht_pooled_z": 0.050441}
+  ],
+  "panel2_ecdlp_rows": [
+    {"family": "FamilyA", "p": 2213, "r": 547, "bits_r": 9.095397, "solver": "rho_w16_weierstrass", "group_ops": 69, "verified": true},
+    {"family": "FamilyA", "p": 2213, "r": 547, "bits_r": 9.095397, "solver": "rho_w16_montgomery", "group_ops": 126, "verified": true},
+    {"family": "FamilyA", "p": 2213, "r": 547, "bits_r": 9.095397, "solver": "rho_w16_edwards", "group_ops": 87, "verified": true},
+    {"family": "FamilyA", "p": 2213, "r": 547, "bits_r": 9.095397, "solver": "ic_m2_weierstrass", "group_ops": 125, "verified": true},
+    {"family": "FamilyA", "p": 2213, "r": 547, "bits_r": 9.095397, "solver": "ic_m2_montgomery", "group_ops": 242, "verified": true},
+    {"family": "FamilyA", "p": 2213, "r": 547, "bits_r": 9.095397, "solver": "ic_m2_edwards", "group_ops": 176, "verified": true},
+    {"family": "FamilyA", "p": 2213, "r": 547, "bits_r": 9.095397, "solver": "rho_w16_weierstrass", "group_ops": 54, "verified": true},
+    {"family": "FamilyA", "p": 2213, "r": 547, "bits_r": 9.095397, "solver": "rho_w16_montgomery", "group_ops": 12, "verified": true},
+    {"family": "FamilyA", "p": 2213, "r": 547, "bits_r": 9.095397, "solver": "rho_w16_edwards", "group_ops": 84, "verified": true},
+    {"family": "FamilyA", "p": 2213, "r": 547, "bits_r": 9.095397, "solver": "ic_m2_weierstrass", "group_ops": 147, "verified": true},
+    {"family": "FamilyA", "p": 2213, "r": 547, "bits_r": 9.095397, "solver": "ic_m2_montgomery", "group_ops": 98, "verified": true},
+    {"family": "FamilyA", "p": 2213, "r": 547, "bits_r": 9.095397, "solver": "ic_m2_edwards", "group_ops": 253, "verified": true},
+    {"family": "FamilyA", "p": 7669, "r": 1931, "bits_r": 10.915132, "solver": "rho_w16_weierstrass", "group_ops": 90, "verified": true},
+    {"family": "FamilyA", "p": 7669, "r": 1931, "bits_r": 10.915132, "solver": "rho_w16_montgomery", "group_ops": 270, "verified": true},
+    {"family": "FamilyA", "p": 7669, "r": 1931, "bits_r": 10.915132, "solver": "rho_w16_edwards", "group_ops": 204, "verified": true},
+    {"family": "FamilyA", "p": 7669, "r": 1931, "bits_r": 10.915132, "solver": "ic_m2_weierstrass", "group_ops": 295, "verified": true},
+    {"family": "FamilyA", "p": 7669, "r": 1931, "bits_r": 10.915132, "solver": "ic_m2_montgomery", "group_ops": 179, "verified": true},
+    {"family": "FamilyA", "p": 7669, "r": 1931, "bits_r": 10.915132, "solver": "ic_m2_edwards", "group_ops": 689, "verified": true},
+    {"family": "FamilyA", "p": 7669, "r": 1931, "bits_r": 10.915132, "solver": "rho_w16_weierstrass", "group_ops": 48, "verified": true},
+    {"family": "FamilyA", "p": 7669, "r": 1931, "bits_r": 10.915132, "solver": "rho_w16_montgomery", "group_ops": 180, "verified": true},
+    {"family": "FamilyA", "p": 7669, "r": 1931, "bits_r": 10.915132, "solver": "rho_w16_edwards", "group_ops": 93, "verified": true},
+    {"family": "FamilyA", "p": 7669, "r": 1931, "bits_r": 10.915132, "solver": "ic_m2_weierstrass", "group_ops": 238, "verified": true},
+    {"family": "FamilyA", "p": 7669, "r": 1931, "bits_r": 10.915132, "solver": "ic_m2_montgomery", "group_ops": 265, "verified": true},
+    {"family": "FamilyA", "p": 7669, "r": 1931, "bits_r": 10.915132, "solver": "ic_m2_edwards", "group_ops": 175, "verified": true},
+    {"family": "FamilyA", "p": 15349, "r": 3889, "bits_r": 11.925184, "solver": "rho_w16_weierstrass", "group_ops": 54, "verified": true},
+    {"family": "FamilyA", "p": 15349, "r": 3889, "bits_r": 11.925184, "solver": "rho_w16_montgomery", "group_ops": 210, "verified": true},
+    {"family": "FamilyA", "p": 15349, "r": 3889, "bits_r": 11.925184, "solver": "rho_w16_edwards", "group_ops": 45, "verified": true},
+    {"family": "FamilyA", "p": 15349, "r": 3889, "bits_r": 11.925184, "solver": "ic_m2_weierstrass", "group_ops": 478, "verified": true},
+    {"family": "FamilyA", "p": 15349, "r": 3889, "bits_r": 11.925184, "solver": "ic_m2_montgomery", "group_ops": 403, "verified": true},
+    {"family": "FamilyA", "p": 15349, "r": 3889, "bits_r": 11.925184, "solver": "ic_m2_edwards", "group_ops": 311, "verified": true},
+    {"family": "FamilyA", "p": 15349, "r": 3889, "bits_r": 11.925184, "solver": "rho_w16_weierstrass", "group_ops": 444, "verified": true},
+    {"family": "FamilyA", "p": 15349, "r": 3889, "bits_r": 11.925184, "solver": "rho_w16_montgomery", "group_ops": 108, "verified": true},
+    {"family": "FamilyA", "p": 15349, "r": 3889, "bits_r": 11.925184, "solver": "rho_w16_edwards", "group_ops": 111, "verified": true},
+    {"family": "FamilyA", "p": 15349, "r": 3889, "bits_r": 11.925184, "solver": "ic_m2_weierstrass", "group_ops": 322, "verified": true},
+    {"family": "FamilyA", "p": 15349, "r": 3889, "bits_r": 11.925184, "solver": "ic_m2_montgomery", "group_ops": 363, "verified": true},
+    {"family": "FamilyA", "p": 15349, "r": 3889, "bits_r": 11.925184, "solver": "ic_m2_edwards", "group_ops": 457, "verified": true},
+    {"family": "FamilyA", "p": 24137, "r": 5987, "bits_r": 12.547618, "solver": "rho_w16_weierstrass", "group_ops": 72, "verified": true},
+    {"family": "FamilyA", "p": 24137, "r": 5987, "bits_r": 12.547618, "solver": "rho_w16_montgomery", "group_ops": 267, "verified": true},
+    {"family": "FamilyA", "p": 24137, "r": 5987, "bits_r": 12.547618, "solver": "rho_w16_edwards", "group_ops": 312, "verified": true},
+    {"family": "FamilyA", "p": 24137, "r": 5987, "bits_r": 12.547618, "solver": "ic_m2_weierstrass", "group_ops": 543, "verified": true},
+    {"family": "FamilyA", "p": 24137, "r": 5987, "bits_r": 12.547618, "solver": "ic_m2_montgomery", "group_ops": 580, "verified": true},
+    {"family": "FamilyA", "p": 24137, "r": 5987, "bits_r": 12.547618, "solver": "ic_m2_edwards", "group_ops": 677, "verified": true},
+    {"family": "FamilyA", "p": 24137, "r": 5987, "bits_r": 12.547618, "solver": "rho_w16_weierstrass", "group_ops": 228, "verified": true},
+    {"family": "FamilyA", "p": 24137, "r": 5987, "bits_r": 12.547618, "solver": "rho_w16_montgomery", "group_ops": 162, "verified": true},
+    {"family": "FamilyA", "p": 24137, "r": 5987, "bits_r": 12.547618, "solver": "rho_w16_edwards", "group_ops": 708, "verified": true},
+    {"family": "FamilyA", "p": 24137, "r": 5987, "bits_r": 12.547618, "solver": "ic_m2_weierstrass", "group_ops": 755, "verified": true},
+    {"family": "FamilyA", "p": 24137, "r": 5987, "bits_r": 12.547618, "solver": "ic_m2_montgomery", "group_ops": 564, "verified": true},
+    {"family": "FamilyA", "p": 24137, "r": 5987, "bits_r": 12.547618, "solver": "ic_m2_edwards", "group_ops": 466, "verified": true},
+    {"family": "FamilyA", "p": 53441, "r": 13259, "bits_r": 13.694684, "solver": "rho_w16_weierstrass", "group_ops": 450, "verified": true},
+    {"family": "FamilyA", "p": 53441, "r": 13259, "bits_r": 13.694684, "solver": "rho_w16_montgomery", "group_ops": 510, "verified": true},
+    {"family": "FamilyA", "p": 53441, "r": 13259, "bits_r": 13.694684, "solver": "rho_w16_edwards", "group_ops": 186, "verified": true},
+    {"family": "FamilyA", "p": 53441, "r": 13259, "bits_r": 13.694684, "solver": "ic_m2_weierstrass", "group_ops": 550, "verified": true},
+    {"family": "FamilyA", "p": 53441, "r": 13259, "bits_r": 13.694684, "solver": "ic_m2_montgomery", "group_ops": 878, "verified": true},
+    {"family": "FamilyA", "p": 53441, "r": 13259, "bits_r": 13.694684, "solver": "ic_m2_edwards", "group_ops": 1122, "verified": true},
+    {"family": "FamilyA", "p": 53441, "r": 13259, "bits_r": 13.694684, "solver": "rho_w16_weierstrass", "group_ops": 240, "verified": true},
+    {"family": "FamilyA", "p": 53441, "r": 13259, "bits_r": 13.694684, "solver": "rho_w16_montgomery", "group_ops": 684, "verified": true},
+    {"family": "FamilyA", "p": 53441, "r": 13259, "bits_r": 13.694684, "solver": "rho_w16_edwards", "group_ops": 378, "verified": true},
+    {"family": "FamilyA", "p": 53441, "r": 13259, "bits_r": 13.694684, "solver": "ic_m2_weierstrass", "group_ops": 966, "verified": true},
+    {"family": "FamilyA", "p": 53441, "r": 13259, "bits_r": 13.694684, "solver": "ic_m2_montgomery", "group_ops": 820, "verified": true},
+    {"family": "FamilyA", "p": 53441, "r": 13259, "bits_r": 13.694684, "solver": "ic_m2_edwards", "group_ops": 722, "verified": true},
+    {"family": "FamilyA", "p": 33797, "r": 8461, "bits_r": 13.046612, "solver": "rho_w16_weierstrass", "group_ops": 297, "verified": true},
+    {"family": "FamilyA", "p": 33797, "r": 8461, "bits_r": 13.046612, "solver": "rho_w16_montgomery", "group_ops": 642, "verified": true},
+    {"family": "FamilyA", "p": 33797, "r": 8461, "bits_r": 13.046612, "solver": "rho_w16_edwards", "group_ops": 201, "verified": true},
+    {"family": "FamilyA", "p": 33797, "r": 8461, "bits_r": 13.046612, "solver": "ic_m2_weierstrass", "group_ops": 1017, "verified": true},
+    {"family": "FamilyA", "p": 33797, "r": 8461, "bits_r": 13.046612, "solver": "ic_m2_montgomery", "group_ops": 510, "verified": true},
+    {"family": "FamilyA", "p": 33797, "r": 8461, "bits_r": 13.046612, "solver": "ic_m2_edwards", "group_ops": 553, "verified": true},
+    {"family": "FamilyA", "p": 33797, "r": 8461, "bits_r": 13.046612, "solver": "rho_w16_weierstrass", "group_ops": 564, "verified": true},
+    {"family": "FamilyA", "p": 33797, "r": 8461, "bits_r": 13.046612, "solver": "rho_w16_montgomery", "group_ops": 207, "verified": true},
+    {"family": "FamilyA", "p": 33797, "r": 8461, "bits_r": 13.046612, "solver": "rho_w16_edwards", "group_ops": 135, "verified": true},
+    {"family": "FamilyA", "p": 33797, "r": 8461, "bits_r": 13.046612, "solver": "ic_m2_weierstrass", "group_ops": 895, "verified": true},
+    {"family": "FamilyA", "p": 33797, "r": 8461, "bits_r": 13.046612, "solver": "ic_m2_montgomery", "group_ops": 1341, "verified": true},
+    {"family": "FamilyA", "p": 33797, "r": 8461, "bits_r": 13.046612, "solver": "ic_m2_edwards", "group_ops": 458, "verified": true},
+    {"family": "FamilyA", "p": 122953, "r": 30803, "bits_r": 14.910783, "solver": "rho_w16_weierstrass", "group_ops": 1080, "verified": true},
+    {"family": "FamilyA", "p": 122953, "r": 30803, "bits_r": 14.910783, "solver": "rho_w16_montgomery", "group_ops": 276, "verified": true},
+    {"family": "FamilyA", "p": 122953, "r": 30803, "bits_r": 14.910783, "solver": "rho_w16_edwards", "group_ops": 261, "verified": true},
+    {"family": "FamilyA", "p": 122953, "r": 30803, "bits_r": 14.910783, "solver": "ic_m2_weierstrass", "group_ops": 1593, "verified": true},
+    {"family": "FamilyA", "p": 122953, "r": 30803, "bits_r": 14.910783, "solver": "ic_m2_montgomery", "group_ops": 2316, "verified": true},
+    {"family": "FamilyA", "p": 122953, "r": 30803, "bits_r": 14.910783, "solver": "ic_m2_edwards", "group_ops": 980, "verified": true},
+    {"family": "FamilyA", "p": 122953, "r": 30803, "bits_r": 14.910783, "solver": "rho_w16_weierstrass", "group_ops": 243, "verified": true},
+    {"family": "FamilyA", "p": 122953, "r": 30803, "bits_r": 14.910783, "solver": "rho_w16_montgomery", "group_ops": 696, "verified": true},
+    {"family": "FamilyA", "p": 122953, "r": 30803, "bits_r": 14.910783, "solver": "rho_w16_edwards", "group_ops": 360, "verified": true},
+    {"family": "FamilyA", "p": 122953, "r": 30803, "bits_r": 14.910783, "solver": "ic_m2_weierstrass", "group_ops": 1864, "verified": true},
+    {"family": "FamilyA", "p": 122953, "r": 30803, "bits_r": 14.910783, "solver": "ic_m2_montgomery", "group_ops": 1447, "verified": true},
+    {"family": "FamilyA", "p": 122953, "r": 30803, "bits_r": 14.910783, "solver": "ic_m2_edwards", "group_ops": 2067, "verified": true},
+    {"family": "FamilyA", "p": 143569, "r": 35759, "bits_r": 15.126019, "solver": "rho_w16_weierstrass", "group_ops": 780, "verified": true},
+    {"family": "FamilyA", "p": 143569, "r": 35759, "bits_r": 15.126019, "solver": "rho_w16_montgomery", "group_ops": 855, "verified": true},
+    {"family": "FamilyA", "p": 143569, "r": 35759, "bits_r": 15.126019, "solver": "rho_w16_edwards", "group_ops": 540, "verified": true},
+    {"family": "FamilyA", "p": 143569, "r": 35759, "bits_r": 15.126019, "solver": "ic_m2_weierstrass", "group_ops": 1625, "verified": true},
+    {"family": "FamilyA", "p": 143569, "r": 35759, "bits_r": 15.126019, "solver": "ic_m2_montgomery", "group_ops": 836, "verified": true},
+    {"family": "FamilyA", "p": 143569, "r": 35759, "bits_r": 15.126019, "solver": "ic_m2_edwards", "group_ops": 2079, "verified": true},
+    {"family": "FamilyA", "p": 143569, "r": 35759, "bits_r": 15.126019, "solver": "rho_w16_weierstrass", "group_ops": 294, "verified": true},
+    {"family": "FamilyA", "p": 143569, "r": 35759, "bits_r": 15.126019, "solver": "rho_w16_montgomery", "group_ops": 432, "verified": true},
+    {"family": "FamilyA", "p": 143569, "r": 35759, "bits_r": 15.126019, "solver": "rho_w16_edwards", "group_ops": 171, "verified": true},
+    {"family": "FamilyA", "p": 143569, "r": 35759, "bits_r": 15.126019, "solver": "ic_m2_weierstrass", "group_ops": 758, "verified": true},
+    {"family": "FamilyA", "p": 143569, "r": 35759, "bits_r": 15.126019, "solver": "ic_m2_montgomery", "group_ops": 1884, "verified": true},
+    {"family": "FamilyA", "p": 143569, "r": 35759, "bits_r": 15.126019, "solver": "ic_m2_edwards", "group_ops": 1786, "verified": true},
+    {"family": "FamilyB", "p": 2099, "r": 677, "bits_r": 9.403012, "solver": "rho_w16_hessian", "group_ops": 54, "verified": true},
+    {"family": "FamilyB", "p": 2099, "r": 677, "bits_r": 9.403012, "solver": "ic_m2_hessian", "group_ops": 149, "verified": true},
+    {"family": "FamilyB", "p": 5237, "r": 1789, "bits_r": 10.804938, "solver": "rho_w16_hessian", "group_ops": 111, "verified": true},
+    {"family": "FamilyB", "p": 5237, "r": 1789, "bits_r": 10.804938, "solver": "ic_m2_hessian", "group_ops": 205, "verified": true},
+    {"family": "FamilyB", "p": 12659, "r": 4177, "bits_r": 12.028251, "solver": "rho_w16_hessian", "group_ops": 177, "verified": true},
+    {"family": "FamilyB", "p": 12659, "r": 4177, "bits_r": 12.028251, "solver": "ic_m2_hessian", "group_ops": 536, "verified": true},
+    {"family": "FamilyB", "p": 22727, "r": 7639, "bits_r": 12.899168, "solver": "rho_w16_hessian", "group_ops": 591, "verified": true},
+    {"family": "FamilyB", "p": 22727, "r": 7639, "bits_r": 12.899168, "solver": "ic_m2_hessian", "group_ops": 653, "verified": true},
+    {"family": "FamilyB", "p": 57059, "r": 19163, "bits_r": 14.226036, "solver": "rho_w16_hessian", "group_ops": 252, "verified": true},
+    {"family": "FamilyB", "p": 57059, "r": 19163, "bits_r": 14.226036, "solver": "ic_m2_hessian", "group_ops": 1679, "verified": true},
+    {"family": "FamilyB", "p": 51749, "r": 17123, "bits_r": 14.063648, "solver": "rho_w16_hessian", "group_ops": 108, "verified": true},
+    {"family": "FamilyB", "p": 51749, "r": 17123, "bits_r": 14.063648, "solver": "ic_m2_hessian", "group_ops": 925, "verified": true},
+    {"family": "FamilyB", "p": 67307, "r": 22541, "bits_r": 14.460264, "solver": "rho_w16_hessian", "group_ops": 1020, "verified": true},
+    {"family": "FamilyB", "p": 67307, "r": 22541, "bits_r": 14.460264, "solver": "ic_m2_hessian", "group_ops": 872, "verified": true},
+    {"family": "FamilyB", "p": 195539, "r": 65027, "bits_r": 15.988751, "solver": "rho_w16_hessian", "group_ops": 480, "verified": true},
+    {"family": "FamilyB", "p": 195539, "r": 65027, "bits_r": 15.988751, "solver": "ic_m2_hessian", "group_ops": 2661, "verified": true},
+    {"family": "FamilyC", "p": 3907, "r": 3853, "bits_r": 11.911766, "solver": "rho_w16_mobius", "group_ops": 39, "verified": true},
+    {"family": "FamilyC", "p": 3907, "r": 3853, "bits_r": 11.911766, "solver": "ic_m2_mobius", "group_ops": 598, "verified": true},
+    {"family": "FamilyC", "p": 6637, "r": 6547, "bits_r": 12.676618, "solver": "rho_w16_mobius", "group_ops": 48, "verified": true},
+    {"family": "FamilyC", "p": 6637, "r": 6547, "bits_r": 12.676618, "solver": "ic_m2_mobius", "group_ops": 760, "verified": true},
+    {"family": "FamilyC", "p": 8263, "r": 8291, "bits_r": 13.017330, "solver": "rho_w16_mobius", "group_ops": 288, "verified": true},
+    {"family": "FamilyC", "p": 8263, "r": 8291, "bits_r": 13.017330, "solver": "ic_m2_mobius", "group_ops": 963, "verified": true},
+    {"family": "FamilyC", "p": 24251, "r": 24379, "bits_r": 14.573351, "solver": "rho_w16_mobius", "group_ops": 189, "verified": true},
+    {"family": "FamilyC", "p": 24251, "r": 24379, "bits_r": 14.573351, "solver": "ic_m2_mobius", "group_ops": 1299, "verified": true},
+    {"family": "FamilyC", "p": 62351, "r": 62653, "bits_r": 15.935096, "solver": "rho_w16_mobius", "group_ops": 348, "verified": true},
+    {"family": "FamilyC", "p": 62351, "r": 62653, "bits_r": 15.935096, "solver": "ic_m2_mobius", "group_ops": 2616, "verified": true},
+    {"family": "FamilyC", "p": 36929, "r": 36781, "bits_r": 15.166673, "solver": "rho_w16_mobius", "group_ops": 384, "verified": true},
+    {"family": "FamilyC", "p": 36929, "r": 36781, "bits_r": 15.166673, "solver": "ic_m2_mobius", "group_ops": 1405, "verified": true},
+    {"family": "FamilyC", "p": 75227, "r": 75253, "bits_r": 16.199461, "solver": "rho_w16_mobius", "group_ops": 654, "verified": true},
+    {"family": "FamilyC", "p": 75227, "r": 75253, "bits_r": 16.199461, "solver": "ic_m2_mobius", "group_ops": 2575, "verified": true},
+    {"family": "FamilyC", "p": 227651, "r": 227399, "bits_r": 17.794866, "solver": "rho_w16_mobius", "group_ops": 768, "verified": true},
+    {"family": "FamilyC", "p": 227651, "r": 227399, "bits_r": 17.794866, "solver": "ic_m2_mobius", "group_ops": 6758, "verified": true}
+  ],
+  "panel3_summary": {
+    "total_instances": 21,
+    "parity_instances_ok": 21,
+    "total_msolve_calls": 69,
+    "uncensored_calls": 69,
+    "censored_calls": 0,
+    "min_mont_cell_ratio": 1.000000,
+    "max_mont_cell_ratio": 1.000000,
+    "min_4var_cell_blowup": 26.007055,
+    "max_4var_cell_blowup": 2464.076923
+  },
+  "panel3_instances": [
+    {
+      "suite": "FamilyA_WMEJ", "p": 103, "order_e": 104, "r": 13, "fb_size": 4, "mitm_sols": 2, "mitm_ops": 8, "mitm_wall_ms": 0.000941, "rho_ops": 6, "rho_verified": true, "parity_ok": true,
+      "models": [
+        {"model": "weierstrass_s3", "nvars": 2, "censored": false, "sat": true, "quotient_dim": 2, "d_f4": 7, "peak_rows": 17, "peak_cols": 15, "peak_cells": 255, "f4_rounds": 7, "wall_ms": 25.569452, "cell_ratio_vs_weier": 1.000000},
+        {"model": "montgomery_s3", "nvars": 2, "censored": false, "sat": true, "quotient_dim": 2, "d_f4": 7, "peak_rows": 17, "peak_cols": 15, "peak_cells": 255, "f4_rounds": 7, "wall_ms": 40.584408, "cell_ratio_vs_weier": 1.000000},
+        {"model": "edwards_4var", "nvars": 4, "censored": false, "sat": true, "quotient_dim": 2, "d_f4": 7, "peak_rows": 112, "peak_cols": 97, "peak_cells": 10864, "f4_rounds": 15, "wall_ms": 40.756568, "cell_ratio_vs_weier": 42.603922},
+        {"model": "jacobi_4var", "nvars": 4, "censored": false, "sat": true, "quotient_dim": 2, "d_f4": 8, "peak_rows": 101, "peak_cols": 138, "peak_cells": 13938, "f4_rounds": 20, "wall_ms": 40.712502, "cell_ratio_vs_weier": 54.658824}
+      ]
+    },
+    {
+      "suite": "FamilyA_WMEJ", "p": 103, "order_e": 104, "r": 13, "fb_size": 6, "mitm_sols": 2, "mitm_ops": 12, "mitm_wall_ms": 0.001422, "rho_ops": 12, "rho_verified": true, "parity_ok": true,
+      "models": [
+        {"model": "weierstrass_s3", "nvars": 2, "censored": false, "sat": true, "quotient_dim": 2, "d_f4": 9, "peak_rows": 21, "peak_cols": 27, "peak_cells": 567, "f4_rounds": 9, "wall_ms": 40.643588, "cell_ratio_vs_weier": 1.000000},
+        {"model": "montgomery_s3", "nvars": 2, "censored": false, "sat": true, "quotient_dim": 2, "d_f4": 9, "peak_rows": 21, "peak_cols": 27, "peak_cells": 567, "f4_rounds": 9, "wall_ms": 35.580254, "cell_ratio_vs_weier": 1.000000},
+        {"model": "edwards_4var", "nvars": 4, "censored": false, "sat": true, "quotient_dim": 2, "d_f4": 8, "peak_rows": 101, "peak_cols": 146, "peak_cells": 14746, "f4_rounds": 21, "wall_ms": 46.336944, "cell_ratio_vs_weier": 26.007055},
+        {"model": "jacobi_4var", "nvars": 4, "censored": false, "sat": true, "quotient_dim": 2, "d_f4": 12, "peak_rows": 168, "peak_cols": 164, "peak_cells": 27552, "f4_rounds": 32, "wall_ms": 35.581906, "cell_ratio_vs_weier": 48.592593}
+      ]
+    },
+    {
+      "suite": "FamilyA_WMEJ", "p": 103, "order_e": 104, "r": 13, "fb_size": 8, "mitm_sols": 4, "mitm_ops": 16, "mitm_wall_ms": 0.002073, "rho_ops": 51, "rho_verified": true, "parity_ok": true,
+      "models": [
+        {"model": "weierstrass_s3", "nvars": 2, "censored": false, "sat": true, "quotient_dim": 4, "d_f4": 11, "peak_rows": 25, "peak_cols": 39, "peak_cells": 975, "f4_rounds": 10, "wall_ms": 40.602215, "cell_ratio_vs_weier": 1.000000},
+        {"model": "montgomery_s3", "nvars": 2, "censored": false, "sat": true, "quotient_dim": 4, "d_f4": 11, "peak_rows": 25, "peak_cols": 39, "peak_cells": 975, "f4_rounds": 10, "wall_ms": 50.849025, "cell_ratio_vs_weier": 1.000000},
+        {"model": "edwards_4var", "nvars": 4, "censored": false, "sat": true, "quotient_dim": 4, "d_f4": 9, "peak_rows": 151, "peak_cols": 199, "peak_cells": 30049, "f4_rounds": 25, "wall_ms": 35.519762, "cell_ratio_vs_weier": 30.819487},
+        {"model": "jacobi_4var", "nvars": 4, "censored": false, "sat": true, "quotient_dim": 4, "d_f4": 16, "peak_rows": 438, "peak_cols": 440, "peak_cells": 192720, "f4_rounds": 36, "wall_ms": 45.622864, "cell_ratio_vs_weier": 197.661538}
+      ]
+    },
+    {
+      "suite": "FamilyA_WMEJ", "p": 307, "order_e": 328, "r": 41, "fb_size": 4, "mitm_sols": 4, "mitm_ops": 8, "mitm_wall_ms": 0.001342, "rho_ops": 18, "rho_verified": true, "parity_ok": true,
+      "models": [
+        {"model": "weierstrass_s3", "nvars": 2, "censored": false, "sat": true, "quotient_dim": 4, "d_f4": 7, "peak_rows": 17, "peak_cols": 15, "peak_cells": 255, "f4_rounds": 6, "wall_ms": 35.519251, "cell_ratio_vs_weier": 1.000000},
+        {"model": "montgomery_s3", "nvars": 2, "censored": false, "sat": true, "quotient_dim": 4, "d_f4": 7, "peak_rows": 17, "peak_cols": 15, "peak_cells": 255, "f4_rounds": 6, "wall_ms": 65.872123, "cell_ratio_vs_weier": 1.000000},
+        {"model": "edwards_4var", "nvars": 4, "censored": false, "sat": true, "quotient_dim": 4, "d_f4": 7, "peak_rows": 112, "peak_cols": 97, "peak_cells": 10864, "f4_rounds": 15, "wall_ms": 40.615025, "cell_ratio_vs_weier": 42.603922},
+        {"model": "jacobi_4var", "nvars": 4, "censored": false, "sat": true, "quotient_dim": 4, "d_f4": 8, "peak_rows": 121, "peak_cols": 122, "peak_cells": 14762, "f4_rounds": 18, "wall_ms": 35.611791, "cell_ratio_vs_weier": 57.890196}
+      ]
+    },
+    {
+      "suite": "FamilyA_WMEJ", "p": 307, "order_e": 328, "r": 41, "fb_size": 6, "mitm_sols": 8, "mitm_ops": 12, "mitm_wall_ms": 0.002033, "rho_ops": 60, "rho_verified": true, "parity_ok": true,
+      "models": [
+        {"model": "weierstrass_s3", "nvars": 2, "censored": false, "sat": true, "quotient_dim": 8, "d_f4": 9, "peak_rows": 21, "peak_cols": 27, "peak_cells": 567, "f4_rounds": 7, "wall_ms": 25.562050, "cell_ratio_vs_weier": 1.000000},
+        {"model": "montgomery_s3", "nvars": 2, "censored": false, "sat": true, "quotient_dim": 8, "d_f4": 9, "peak_rows": 21, "peak_cols": 27, "peak_cells": 567, "f4_rounds": 7, "wall_ms": 40.564728, "cell_ratio_vs_weier": 1.000000},
+        {"model": "edwards_4var", "nvars": 4, "censored": false, "sat": true, "quotient_dim": 8, "d_f4": 8, "peak_rows": 101, "peak_cols": 146, "peak_cells": 14746, "f4_rounds": 20, "wall_ms": 35.610750, "cell_ratio_vs_weier": 26.007055},
+        {"model": "jacobi_4var", "nvars": 4, "censored": false, "sat": true, "quotient_dim": 8, "d_f4": 12, "peak_rows": 726, "peak_cols": 732, "peak_cells": 531432, "f4_rounds": 31, "wall_ms": 50.758156, "cell_ratio_vs_weier": 937.269841}
+      ]
+    },
+    {
+      "suite": "FamilyA_WMEJ", "p": 307, "order_e": 328, "r": 41, "fb_size": 8, "mitm_sols": 12, "mitm_ops": 16, "mitm_wall_ms": 0.002033, "rho_ops": 24, "rho_verified": true, "parity_ok": true,
+      "models": [
+        {"model": "weierstrass_s3", "nvars": 2, "censored": false, "sat": true, "quotient_dim": 12, "d_f4": 11, "peak_rows": 25, "peak_cols": 39, "peak_cells": 975, "f4_rounds": 8, "wall_ms": 40.802338, "cell_ratio_vs_weier": 1.000000},
+        {"model": "montgomery_s3", "nvars": 2, "censored": false, "sat": true, "quotient_dim": 12, "d_f4": 11, "peak_rows": 25, "peak_cols": 39, "peak_cells": 975, "f4_rounds": 8, "wall_ms": 40.792092, "cell_ratio_vs_weier": 1.000000},
+        {"model": "edwards_4var", "nvars": 4, "censored": false, "sat": true, "quotient_dim": 12, "d_f4": 9, "peak_rows": 151, "peak_cols": 199, "peak_cells": 30049, "f4_rounds": 23, "wall_ms": 36.906160, "cell_ratio_vs_weier": 30.819487},
+        {"model": "jacobi_4var", "nvars": 4, "censored": false, "sat": true, "quotient_dim": 12, "d_f4": 16, "peak_rows": 1545, "peak_cols": 1555, "peak_cells": 2402475, "f4_rounds": 35, "wall_ms": 50.716233, "cell_ratio_vs_weier": 2464.076923}
+      ]
+    },
+    {
+      "suite": "FamilyA_WMEJ", "p": 1009, "order_e": 1052, "r": 263, "fb_size": 4, "mitm_sols": 4, "mitm_ops": 8, "mitm_wall_ms": 0.001492, "rho_ops": 42, "rho_verified": true, "parity_ok": true,
+      "models": [
+        {"model": "weierstrass_s3", "nvars": 2, "censored": false, "sat": true, "quotient_dim": 4, "d_f4": 7, "peak_rows": 17, "peak_cols": 15, "peak_cells": 255, "f4_rounds": 6, "wall_ms": 30.591512, "cell_ratio_vs_weier": 1.000000},
+        {"model": "montgomery_s3", "nvars": 2, "censored": false, "sat": true, "quotient_dim": 4, "d_f4": 7, "peak_rows": 17, "peak_cols": 15, "peak_cells": 255, "f4_rounds": 6, "wall_ms": 45.674352, "cell_ratio_vs_weier": 1.000000},
+        {"model": "edwards_4var", "nvars": 4, "censored": false, "sat": true, "quotient_dim": 4, "d_f4": 7, "peak_rows": 112, "peak_cols": 97, "peak_cells": 10864, "f4_rounds": 15, "wall_ms": 35.673044, "cell_ratio_vs_weier": 42.603922},
+        {"model": "jacobi_4var", "nvars": 4, "censored": false, "sat": true, "quotient_dim": 4, "d_f4": 8, "peak_rows": 121, "peak_cols": 122, "peak_cells": 14762, "f4_rounds": 18, "wall_ms": 35.571351, "cell_ratio_vs_weier": 57.890196}
+      ]
+    },
+    {
+      "suite": "FamilyA_WMEJ", "p": 1009, "order_e": 1052, "r": 263, "fb_size": 6, "mitm_sols": 8, "mitm_ops": 12, "mitm_wall_ms": 0.001762, "rho_ops": 54, "rho_verified": true, "parity_ok": true,
+      "models": [
+        {"model": "weierstrass_s3", "nvars": 2, "censored": false, "sat": true, "quotient_dim": 8, "d_f4": 9, "peak_rows": 21, "peak_cols": 27, "peak_cells": 567, "f4_rounds": 7, "wall_ms": 35.555717, "cell_ratio_vs_weier": 1.000000},
+        {"model": "montgomery_s3", "nvars": 2, "censored": false, "sat": true, "quotient_dim": 8, "d_f4": 9, "peak_rows": 21, "peak_cols": 27, "peak_cells": 567, "f4_rounds": 7, "wall_ms": 40.555464, "cell_ratio_vs_weier": 1.000000},
+        {"model": "edwards_4var", "nvars": 4, "censored": false, "sat": true, "quotient_dim": 8, "d_f4": 8, "peak_rows": 101, "peak_cols": 146, "peak_cells": 14746, "f4_rounds": 20, "wall_ms": 35.528565, "cell_ratio_vs_weier": 26.007055},
+        {"model": "jacobi_4var", "nvars": 4, "censored": false, "sat": true, "quotient_dim": 8, "d_f4": 12, "peak_rows": 729, "peak_cols": 735, "peak_cells": 535815, "f4_rounds": 31, "wall_ms": 45.648413, "cell_ratio_vs_weier": 945.000000}
+      ]
+    },
+    {
+      "suite": "FamilyA_WMEJ", "p": 1009, "order_e": 1052, "r": 263, "fb_size": 8, "mitm_sols": 12, "mitm_ops": 16, "mitm_wall_ms": 0.002564, "rho_ops": 45, "rho_verified": true, "parity_ok": true,
+      "models": [
+        {"model": "weierstrass_s3", "nvars": 2, "censored": false, "sat": true, "quotient_dim": 12, "d_f4": 11, "peak_rows": 25, "peak_cols": 39, "peak_cells": 975, "f4_rounds": 8, "wall_ms": 25.511403, "cell_ratio_vs_weier": 1.000000},
+        {"model": "montgomery_s3", "nvars": 2, "censored": false, "sat": true, "quotient_dim": 12, "d_f4": 11, "peak_rows": 25, "peak_cols": 39, "peak_cells": 975, "f4_rounds": 8, "wall_ms": 25.426715, "cell_ratio_vs_weier": 1.000000},
+        {"model": "edwards_4var", "nvars": 4, "censored": false, "sat": true, "quotient_dim": 12, "d_f4": 9, "peak_rows": 151, "peak_cols": 199, "peak_cells": 30049, "f4_rounds": 23, "wall_ms": 45.735666, "cell_ratio_vs_weier": 30.819487},
+        {"model": "jacobi_4var", "nvars": 4, "censored": false, "sat": true, "quotient_dim": 12, "d_f4": 16, "peak_rows": 1545, "peak_cols": 1555, "peak_cells": 2402475, "f4_rounds": 35, "wall_ms": 35.552692, "cell_ratio_vs_weier": 2464.076923}
+      ]
+    },
+    {
+      "suite": "FamilyB_WH", "p": 103, "order_e": 117, "r": 13, "fb_size": 4, "mitm_sols": 4, "mitm_ops": 8, "mitm_wall_ms": 0.001132, "rho_ops": 3, "rho_verified": true, "parity_ok": true,
+      "models": [
+        {"model": "weierstrass_s3", "nvars": 2, "censored": false, "sat": true, "quotient_dim": 4, "d_f4": 7, "peak_rows": 17, "peak_cols": 15, "peak_cells": 255, "f4_rounds": 6, "wall_ms": 40.592731, "cell_ratio_vs_weier": 1.000000},
+        {"model": "hessian_5var", "nvars": 5, "censored": false, "sat": true, "quotient_dim": 4, "d_f4": 6, "peak_rows": 145, "peak_cols": 209, "peak_cells": 30305, "f4_rounds": 17, "wall_ms": 35.498680, "cell_ratio_vs_weier": 118.843137}
+      ]
+    },
+    {
+      "suite": "FamilyB_WH", "p": 103, "order_e": 117, "r": 13, "fb_size": 6, "mitm_sols": 4, "mitm_ops": 12, "mitm_wall_ms": 0.001413, "rho_ops": 18, "rho_verified": true, "parity_ok": true,
+      "models": [
+        {"model": "weierstrass_s3", "nvars": 2, "censored": false, "sat": true, "quotient_dim": 4, "d_f4": 9, "peak_rows": 21, "peak_cols": 27, "peak_cells": 567, "f4_rounds": 8, "wall_ms": 35.498960, "cell_ratio_vs_weier": 1.000000},
+        {"model": "hessian_5var", "nvars": 5, "censored": false, "sat": true, "quotient_dim": 4, "d_f4": 7, "peak_rows": 194, "peak_cols": 196, "peak_cells": 38024, "f4_rounds": 22, "wall_ms": 30.490681, "cell_ratio_vs_weier": 67.061728}
+      ]
+    },
+    {
+      "suite": "FamilyB_WH", "p": 103, "order_e": 117, "r": 13, "fb_size": 8, "mitm_sols": 4, "mitm_ops": 16, "mitm_wall_ms": 0.002364, "rho_ops": 12, "rho_verified": true, "parity_ok": true,
+      "models": [
+        {"model": "weierstrass_s3", "nvars": 2, "censored": false, "sat": true, "quotient_dim": 4, "d_f4": 11, "peak_rows": 25, "peak_cols": 39, "peak_cells": 975, "f4_rounds": 10, "wall_ms": 35.552953, "cell_ratio_vs_weier": 1.000000},
+        {"model": "hessian_5var", "nvars": 5, "censored": false, "sat": true, "quotient_dim": 4, "d_f4": 9, "peak_rows": 224, "peak_cols": 278, "peak_cells": 62272, "f4_rounds": 26, "wall_ms": 35.520644, "cell_ratio_vs_weier": 63.868718}
+      ]
+    },
+    {
+      "suite": "FamilyB_WH", "p": 307, "order_e": 333, "r": 37, "fb_size": 4, "mitm_sols": 4, "mitm_ops": 8, "mitm_wall_ms": 0.001582, "rho_ops": 18, "rho_verified": true, "parity_ok": true,
+      "models": [
+        {"model": "weierstrass_s3", "nvars": 2, "censored": false, "sat": true, "quotient_dim": 4, "d_f4": 7, "peak_rows": 17, "peak_cols": 15, "peak_cells": 255, "f4_rounds": 6, "wall_ms": 35.550539, "cell_ratio_vs_weier": 1.000000},
+        {"model": "hessian_5var", "nvars": 5, "censored": false, "sat": true, "quotient_dim": 4, "d_f4": 6, "peak_rows": 145, "peak_cols": 210, "peak_cells": 30450, "f4_rounds": 17, "wall_ms": 35.550829, "cell_ratio_vs_weier": 119.411765}
+      ]
+    },
+    {
+      "suite": "FamilyB_WH", "p": 307, "order_e": 333, "r": 37, "fb_size": 6, "mitm_sols": 8, "mitm_ops": 12, "mitm_wall_ms": 0.001422, "rho_ops": 45, "rho_verified": true, "parity_ok": true,
+      "models": [
+        {"model": "weierstrass_s3", "nvars": 2, "censored": false, "sat": true, "quotient_dim": 8, "d_f4": 9, "peak_rows": 21, "peak_cols": 27, "peak_cells": 567, "f4_rounds": 7, "wall_ms": 35.571590, "cell_ratio_vs_weier": 1.000000},
+        {"model": "hessian_5var", "nvars": 5, "censored": false, "sat": true, "quotient_dim": 8, "d_f4": 7, "peak_rows": 199, "peak_cols": 205, "peak_cells": 40795, "f4_rounds": 22, "wall_ms": 30.452863, "cell_ratio_vs_weier": 71.948854}
+      ]
+    },
+    {
+      "suite": "FamilyB_WH", "p": 307, "order_e": 333, "r": 37, "fb_size": 8, "mitm_sols": 12, "mitm_ops": 16, "mitm_wall_ms": 0.002383, "rho_ops": 30, "rho_verified": true, "parity_ok": true,
+      "models": [
+        {"model": "weierstrass_s3", "nvars": 2, "censored": false, "sat": true, "quotient_dim": 12, "d_f4": 11, "peak_rows": 25, "peak_cols": 39, "peak_cells": 975, "f4_rounds": 8, "wall_ms": 35.524719, "cell_ratio_vs_weier": 1.000000},
+        {"model": "hessian_5var", "nvars": 5, "censored": false, "sat": true, "quotient_dim": 12, "d_f4": 9, "peak_rows": 518, "peak_cols": 528, "peak_cells": 273504, "f4_rounds": 25, "wall_ms": 35.541645, "cell_ratio_vs_weier": 280.516923}
+      ]
+    },
+    {
+      "suite": "FamilyB_WH", "p": 1009, "order_e": 981, "r": 109, "fb_size": 4, "mitm_sols": 4, "mitm_ops": 8, "mitm_wall_ms": 0.001332, "rho_ops": 48, "rho_verified": true, "parity_ok": true,
+      "models": [
+        {"model": "weierstrass_s3", "nvars": 2, "censored": false, "sat": true, "quotient_dim": 4, "d_f4": 7, "peak_rows": 17, "peak_cols": 15, "peak_cells": 255, "f4_rounds": 6, "wall_ms": 25.499776, "cell_ratio_vs_weier": 1.000000},
+        {"model": "hessian_5var", "nvars": 5, "censored": false, "sat": true, "quotient_dim": 4, "d_f4": 6, "peak_rows": 145, "peak_cols": 210, "peak_cells": 30450, "f4_rounds": 17, "wall_ms": 40.551758, "cell_ratio_vs_weier": 119.411765}
+      ]
+    },
+    {
+      "suite": "FamilyB_WH", "p": 1009, "order_e": 981, "r": 109, "fb_size": 6, "mitm_sols": 8, "mitm_ops": 12, "mitm_wall_ms": 0.002574, "rho_ops": 36, "rho_verified": true, "parity_ok": true,
+      "models": [
+        {"model": "weierstrass_s3", "nvars": 2, "censored": false, "sat": true, "quotient_dim": 8, "d_f4": 9, "peak_rows": 21, "peak_cols": 27, "peak_cells": 567, "f4_rounds": 7, "wall_ms": 35.562617, "cell_ratio_vs_weier": 1.000000},
+        {"model": "hessian_5var", "nvars": 5, "censored": false, "sat": true, "quotient_dim": 8, "d_f4": 7, "peak_rows": 199, "peak_cols": 205, "peak_cells": 40795, "f4_rounds": 22, "wall_ms": 35.563078, "cell_ratio_vs_weier": 71.948854}
+      ]
+    },
+    {
+      "suite": "FamilyB_WH", "p": 1009, "order_e": 981, "r": 109, "fb_size": 8, "mitm_sols": 12, "mitm_ops": 16, "mitm_wall_ms": 0.002433, "rho_ops": 36, "rho_verified": true, "parity_ok": true,
+      "models": [
+        {"model": "weierstrass_s3", "nvars": 2, "censored": false, "sat": true, "quotient_dim": 12, "d_f4": 11, "peak_rows": 25, "peak_cols": 39, "peak_cells": 975, "f4_rounds": 8, "wall_ms": 35.689989, "cell_ratio_vs_weier": 1.000000},
+        {"model": "hessian_5var", "nvars": 5, "censored": false, "sat": true, "quotient_dim": 12, "d_f4": 9, "peak_rows": 661, "peak_cols": 671, "peak_cells": 443531, "f4_rounds": 25, "wall_ms": 45.624266, "cell_ratio_vs_weier": 454.903590}
+      ]
+    },
+    {
+      "suite": "Unified5_WMEJH", "p": 1009, "order_e": 1044, "r": 29, "fb_size": 4, "mitm_sols": 4, "mitm_ops": 8, "mitm_wall_ms": 0.001332, "rho_ops": 30, "rho_verified": true, "parity_ok": true,
+      "models": [
+        {"model": "weierstrass_s3", "nvars": 2, "censored": false, "sat": true, "quotient_dim": 4, "d_f4": 7, "peak_rows": 17, "peak_cols": 15, "peak_cells": 255, "f4_rounds": 6, "wall_ms": 25.396791, "cell_ratio_vs_weier": 1.000000},
+        {"model": "montgomery_s3", "nvars": 2, "censored": false, "sat": true, "quotient_dim": 4, "d_f4": 7, "peak_rows": 17, "peak_cols": 15, "peak_cells": 255, "f4_rounds": 6, "wall_ms": 30.464801, "cell_ratio_vs_weier": 1.000000},
+        {"model": "edwards_4var", "nvars": 4, "censored": false, "sat": true, "quotient_dim": 4, "d_f4": 7, "peak_rows": 112, "peak_cols": 97, "peak_cells": 10864, "f4_rounds": 15, "wall_ms": 35.556287, "cell_ratio_vs_weier": 42.603922},
+        {"model": "jacobi_4var", "nvars": 4, "censored": false, "sat": true, "quotient_dim": 4, "d_f4": 8, "peak_rows": 121, "peak_cols": 122, "peak_cells": 14762, "f4_rounds": 18, "wall_ms": 35.538750, "cell_ratio_vs_weier": 57.890196},
+        {"model": "hessian_5var", "nvars": 5, "censored": false, "sat": true, "quotient_dim": 4, "d_f4": 6, "peak_rows": 145, "peak_cols": 210, "peak_cells": 30450, "f4_rounds": 17, "wall_ms": 35.543408, "cell_ratio_vs_weier": 119.411765}
+      ]
+    },
+    {
+      "suite": "Unified5_WMEJH", "p": 1009, "order_e": 1044, "r": 29, "fb_size": 6, "mitm_sols": 8, "mitm_ops": 12, "mitm_wall_ms": 0.001642, "rho_ops": 27, "rho_verified": true, "parity_ok": true,
+      "models": [
+        {"model": "weierstrass_s3", "nvars": 2, "censored": false, "sat": true, "quotient_dim": 8, "d_f4": 9, "peak_rows": 21, "peak_cols": 27, "peak_cells": 567, "f4_rounds": 7, "wall_ms": 35.555406, "cell_ratio_vs_weier": 1.000000},
+        {"model": "montgomery_s3", "nvars": 2, "censored": false, "sat": true, "quotient_dim": 8, "d_f4": 9, "peak_rows": 21, "peak_cols": 27, "peak_cells": 567, "f4_rounds": 7, "wall_ms": 40.603236, "cell_ratio_vs_weier": 1.000000},
+        {"model": "edwards_4var", "nvars": 4, "censored": false, "sat": true, "quotient_dim": 8, "d_f4": 8, "peak_rows": 101, "peak_cols": 146, "peak_cells": 14746, "f4_rounds": 20, "wall_ms": 35.543478, "cell_ratio_vs_weier": 26.007055},
+        {"model": "jacobi_4var", "nvars": 4, "censored": false, "sat": true, "quotient_dim": 8, "d_f4": 12, "peak_rows": 729, "peak_cols": 735, "peak_cells": 535815, "f4_rounds": 31, "wall_ms": 40.605500, "cell_ratio_vs_weier": 945.000000},
+        {"model": "hessian_5var", "nvars": 5, "censored": false, "sat": true, "quotient_dim": 8, "d_f4": 7, "peak_rows": 199, "peak_cols": 205, "peak_cells": 40795, "f4_rounds": 22, "wall_ms": 25.432324, "cell_ratio_vs_weier": 71.948854}
+      ]
+    },
+    {
+      "suite": "Unified5_WMEJH", "p": 1009, "order_e": 1044, "r": 29, "fb_size": 8, "mitm_sols": 12, "mitm_ops": 16, "mitm_wall_ms": 0.002143, "rho_ops": 21, "rho_verified": true, "parity_ok": true,
+      "models": [
+        {"model": "weierstrass_s3", "nvars": 2, "censored": false, "sat": true, "quotient_dim": 12, "d_f4": 11, "peak_rows": 25, "peak_cols": 39, "peak_cells": 975, "f4_rounds": 8, "wall_ms": 30.460033, "cell_ratio_vs_weier": 1.000000},
+        {"model": "montgomery_s3", "nvars": 2, "censored": false, "sat": true, "quotient_dim": 12, "d_f4": 11, "peak_rows": 25, "peak_cols": 39, "peak_cells": 975, "f4_rounds": 8, "wall_ms": 40.592180, "cell_ratio_vs_weier": 1.000000},
+        {"model": "edwards_4var", "nvars": 4, "censored": false, "sat": true, "quotient_dim": 12, "d_f4": 9, "peak_rows": 151, "peak_cols": 199, "peak_cells": 30049, "f4_rounds": 23, "wall_ms": 30.500705, "cell_ratio_vs_weier": 30.819487},
+        {"model": "jacobi_4var", "nvars": 4, "censored": false, "sat": true, "quotient_dim": 12, "d_f4": 16, "peak_rows": 1545, "peak_cols": 1555, "peak_cells": 2402475, "f4_rounds": 35, "wall_ms": 30.496650, "cell_ratio_vs_weier": 2464.076923},
+        {"model": "hessian_5var", "nvars": 5, "censored": false, "sat": true, "quotient_dim": 12, "d_f4": 9, "peak_rows": 622, "peak_cols": 632, "peak_cells": 393104, "f4_rounds": 25, "wall_ms": 40.564257, "cell_ratio_vs_weier": 403.183590}
+      ]
+    }
+  ]
+}

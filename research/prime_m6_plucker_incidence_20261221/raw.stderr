@@ -1,0 +1,22 @@
+rung=0 panel p=4099 r=4073 exact_support=84 C_N6=84 detchecks=64 base_legendre=24 base_sqrt=12 candidate_exceptions=1 false_zeros=0
+rung=1 panel p=65519 r=65831 exact_support=2926 C_N6=3003 detchecks=64 base_legendre=32 base_sqrt=17 candidate_exceptions=0 false_zeros=0
+rung=2 panel p=131071 r=131009 exact_support=4972 C_N6=5005 detchecks=64 base_legendre=37 base_sqrt=18 candidate_exceptions=0 false_zeros=0
+rung=3 panel p=524287 r=524497 exact_support=26007 C_N6=27132 detchecks=64 base_legendre=48 base_sqrt=22 candidate_exceptions=0 false_zeros=0
+        1.59 real         1.44 user         0.05 sys
+            74760192  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                4746  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                 477  involuntary context switches
+         17433000190  instructions retired
+          5884521132  cycles elapsed
+            73925064  peak memory footprint

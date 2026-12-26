@@ -1,0 +1,120 @@
+{
+  "branch": "research/prime-minrank-support-minors-semaev-20261225",
+  "closed_utc": "2026-12-26T01:49:53+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_minrank_support_minors_semaev_20261225/native/target/release/prime_minrank_semaev",
+        "--seeds",
+        "research/prime_field_minrank_support_minors_semaev_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-minrank-support-minors-semaev/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T01:45:57+00:00",
+      "wall_s": 30.557
+    }
+  ],
+  "commit": "d48c33a47a045095aacd5a3ff8011cc113225c70",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T01:45:57+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-minrank-support-minors-semaev"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0145Z-prime-minrank-support-minors-semaev",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 48,
+      "name": "planted_sm_ks_recovery",
+      "note": "48/48 SM b=1 and 48/48 live msolve KS planted F_p MinRank exact recovery",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 16384,
+      "name": "m3_curve_full_rank_rate",
+      "note": "16,384/16,384 prime-order curve points rank(M_3(x_Q))==3 (zero F_p 4-torsion)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 6,
+      "name": "ks_sm_macaulay_blowup_b10",
+      "note": "KS and SM peak Macaulay cells / Direct S_3 at |B|=10 (132,330 vs 1,479)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 89.47
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 6,
+      "name": "sylvester_macaulay_blowup_b10",
+      "note": "Sylvester-Resultant MinRank peak Macaulay cells / Direct S_3 at |B|=10 (1,822,043 vs 1,479)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1231.94
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 80,
+      "name": "panel3_parity_and_rho_verified",
+      "note": "24/24 Panel 3 exact solution-set parity (0/96 censored) + 56/56 verified W=16 Pollard rho solves",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 80.0
+    }
+  ],
+  "problem": "prime-minrank-support-minors-semaev",
+  "raw": [
+    {
+      "bytes": 23045,
+      "path": "benchmarks/20261225-prime-minrank-support-minors-semaev/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/7d/7d33078eb27dea11f040cf32ce93c6840161238fd5db002d0288901258564a56",
+      "sha256": "7d33078eb27dea11f040cf32ce93c6840161238fd5db002d0288901258564a56",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_minrank_support_minors_semaev_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_minrank_support_minors_semaev_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-minrank-support-minors-semaev",
+  "status": "measured",
+  "summary": "Wave 62A scoped negative: 48/48 SM+KS pos ctrl, 4800/4800 collinear rank-2/3, 32768/32768 det(M_3)==psi_4_red with 16384/16384 curve & field rk=3 (0 exh F_p-roots), 8191/8192 S_4 5x5 & 6x6 full rank, 24/24 Panel 3 parity (0/96 censored) with KS/SM 89.5x & Sylv 1231.9x Macaulay blowup at |B|=10, 56/56 rho verified, 74 Lean 4 theorems (0 sorry).",
+  "validation": null
+}

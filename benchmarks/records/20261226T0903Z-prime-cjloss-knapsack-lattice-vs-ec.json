@@ -1,0 +1,180 @@
+{
+  "branch": "research/prime-cjloss-knapsack-lattice-vs-ec-20261225",
+  "closed_utc": "2026-12-26T09:05:53+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_cjloss_knapsack_lattice_vs_ec_20261225/native/target/release/prime_cjloss_knapsack",
+        "--seeds",
+        "research/prime_field_cjloss_knapsack_lattice_vs_ec_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-cjloss-knapsack-lattice-vs-ec/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T09:03:16+00:00",
+      "wall_s": 0.932
+    }
+  ],
+  "commit": "fe4223e7d9a7fcd32ce3b1313585a2ebf7dfc29f",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T09:03:16+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-cjloss-knapsack-lattice-vs-ec"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0903Z-prime-cjloss-knapsack-lattice-vs-ec",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 120,
+      "name": "p1_low_d_z_rate",
+      "note": "Panel 1 CJLOSS low-density Z (d<=0.65) exact recovery 120/120",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 48,
+      "name": "p1_low_d_mod_rate",
+      "note": "Panel 1 CJLOSS low-density Z/NZ (d<=0.65) exact recovery 47/48",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.9792
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 32,
+      "name": "p1_high_d_mod_rate",
+      "note": "Panel 1 CJLOSS high-density Z/NZ (d>=1.05) collapse 3/32",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0938
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 16,
+      "name": "p2_planted_mitm_med_speedup",
+      "note": "Panel 2 restricted-basis MITM speedup over cold W=16 <-1>-rho (16/16 wins)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        4.97,
+        391.68
+      ],
+      "unit": "ratio",
+      "value": 29.44
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 240,
+      "name": "p3_wall1_x_cjloss_rate",
+      "note": "Panel 3 Wall 1 observable x-coord CJLOSS EC recovery 0/240 vs 240/240 scalar",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 2560,
+      "name": "p3_wall1_residual_max_z",
+      "note": "Panel 3 Wall 1 x-additivity residual uniformity max|Z| across 32 curves",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.3176
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p3_wall2_cold_mitm_slope",
+      "note": "Panel 3 Wall 2 cold binary-basis MITM OLS ops30 slope (12..18b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4308,
+        0.5161
+      ],
+      "unit": "ratio",
+      "value": 0.4734
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p3_wall2_rho_neg_slope",
+      "note": "Panel 3 Wall 2 cold W=16 <-1>-rho OLS ops30 slope (12..18b, 608 B RAM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.3731,
+        0.5114
+      ],
+      "unit": "ratio",
+      "value": 0.4422
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p3_wall2_planted_mitm_slope",
+      "note": "Panel 3 Wall 2 planted restricted-basis MITM (n=floor(b/2)) OLS ops30 slope",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.1998,
+        0.3138
+      ],
+      "unit": "ratio",
+      "value": 0.2568
+    }
+  ],
+  "problem": "prime_ecdlp",
+  "raw": [
+    {
+      "bytes": 36703,
+      "path": "benchmarks/20261225-prime-cjloss-knapsack-lattice-vs-ec/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/40/40020cb041a48e2f55ca427101429f7ed203cbb4a4fb5a473e80d14f29ad1417",
+      "sha256": "40020cb041a48e2f55ca427101429f7ed203cbb4a4fb5a473e80d14f29ad1417",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_cjloss_knapsack_lattice_vs_ec_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_cjloss_knapsack_lattice_vs_ec_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-cjloss-knapsack-lattice-vs-ec",
+  "status": "measured",
+  "summary": "Wave 80D PRIME-CJLOSS-KNAPSACK-LATTICE-DENSITY-VS-EC-20261225: 416 CJLOSS runs (low-d Z 120/120, Z/NZ 47/48; high-d Z/NZ 3/32), 16/16 planted MITM wins (med 29.4x, max 391.7x), Wall 1 240/240 scalar vs 0/240 x-coord (max|Z|=1.318), Wall 2 24/24 d>=1.008 & 0/24 x-CJLOSS, 130 Lean 4 theorems (0 sorry) [pcc:unverified]",
+  "validation": null
+}

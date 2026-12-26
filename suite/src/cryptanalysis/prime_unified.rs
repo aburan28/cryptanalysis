@@ -150,22 +150,31 @@ struct Column {
     minus: PrimePoint,
 }
 
-/// A signed pool keyed by abscissa.
+/// Which pool a matched abscissa belongs to.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum PoolTag {
+    Factor(usize),
+    Large(usize),
+}
+
+/// One signed lookup table for the disjoint factor-base and large-prime
+/// pools.  A residual costs one hash probe, not one per pool.
 struct Pool {
-    columns: Vec<Column>,
-    by_x: FxMap<u64, usize>,
+    factor: Vec<Column>,
+    large: Vec<Column>,
+    by_x: FxMap<u64, PoolTag>,
 }
 
 impl Pool {
-    /// Build the disjoint factor-base and large-prime pools in one scan.
-    /// The large-prime pool starts after the factor base; building it from
-    /// `x = 1` would make every large prime a factor-base point as well.
-    fn build_pair(
+    /// Build both pools in one scan.  The large-prime pool starts after the
+    /// factor base; scanning it from `x = 1` would make every large prime a
+    /// factor-base point as well.
+    fn build(
         curve: &PrimeCurve,
         factor_base_columns: usize,
         large_prime_columns: usize,
         counters: &mut PoolCounters,
-    ) -> (Self, Self) {
+    ) -> Self {
         let p = curve.p;
         let total = factor_base_columns + large_prime_columns;
         let mut columns = Vec::with_capacity(total);
@@ -189,30 +198,41 @@ impl Pool {
         } else {
             columns.split_off(factor_base_columns.min(columns.len()))
         };
-        (Self::from_columns(columns), Self::from_columns(large))
-    }
-
-    fn from_columns(columns: Vec<Column>) -> Self {
-        let mut by_x = FxMap::with_capacity_and_hasher(columns.len(), FxBuild::default());
+        let mut by_x =
+            FxMap::with_capacity_and_hasher(columns.len() + large.len(), FxBuild::default());
         for (index, column) in columns.iter().enumerate() {
-            by_x.insert(column.plus.x, index);
+            by_x.insert(column.plus.x, PoolTag::Factor(index));
         }
-        Self { columns, by_x }
+        for (index, column) in large.iter().enumerate() {
+            by_x.insert(column.plus.x, PoolTag::Large(index));
+        }
+        Self {
+            factor: columns,
+            large,
+            by_x,
+        }
     }
 
-    fn len(&self) -> usize {
-        self.columns.len()
+    fn factor_len(&self) -> usize {
+        self.factor.len()
     }
 
-    /// Match an exact signed point to a column, with `true` for the
-    /// canonical ordinate and `false` for its negation.
-    fn match_point(&self, point: PrimePoint) -> Option<(usize, bool)> {
-        let &column = self.by_x.get(&point.x)?;
-        let candidate = self.columns[column];
+    fn large_len(&self) -> usize {
+        self.large.len()
+    }
+
+    /// Match an exact signed point, with `true` for the canonical ordinate
+    /// and `false` for its negation.
+    fn match_point(&self, point: PrimePoint) -> Option<(PoolTag, bool)> {
+        let &tag = self.by_x.get(&point.x)?;
+        let candidate = match tag {
+            PoolTag::Factor(index) => self.factor[index],
+            PoolTag::Large(index) => self.large[index],
+        };
         if point == candidate.plus {
-            Some((column, true))
+            Some((tag, true))
         } else if point == candidate.minus {
-            Some((column, false))
+            Some((tag, false))
         } else {
             None
         }
@@ -739,15 +759,15 @@ pub fn solve_prime_unified(
     };
     let mut pool_counters = PoolCounters::default();
     let mut ops = GroupOps::default();
-    let (factor_base, large_primes) =
-        Pool::build_pair(curve, base_size, large_prime_columns, &mut pool_counters);
+    let pool = Pool::build(curve, base_size, large_prime_columns, &mut pool_counters);
+    let factor_columns = pool.factor_len();
 
     let mut random_rng = SplitMix64::new(config.seed ^ 0x5072_696D_6555_6E69);
     let mut target_walk = config
         .target_walk
         .then(|| TargetWalk::new(curve, generator, target, r, config.seed, &mut ops));
-    let mut full = Echelon::new(r, factor_base.len());
-    let mut core = TwoCore::new(r, factor_base.len());
+    let mut full = Echelon::new(r, factor_columns);
+    let mut core = TwoCore::new(r, factor_columns);
     let mut lp1 = Lp1Table::new(r);
     let mut matrix = MatrixCounters::default();
     let mut pending = None;
@@ -757,9 +777,9 @@ pub fn solve_prime_unified(
     let mut full_relations = 0u64;
     let mut batch_subtractions = 0u64;
     let mut scratch = GroupPairScratch::default();
-    let mut targets = Vec::with_capacity(factor_base.len());
-    let mut residuals = Vec::with_capacity(factor_base.len());
-    let mut negatives = Vec::with_capacity(factor_base.len());
+    let mut targets = Vec::with_capacity(factor_columns);
+    let mut residuals = Vec::with_capacity(factor_columns);
+    let mut negatives = Vec::with_capacity(factor_columns);
 
     while trials < config.max_trials {
         trials += 1;
@@ -782,7 +802,7 @@ pub fn solve_prime_unified(
         let row_b = neg_mod(b, r);
 
         // A target that is itself a base point is a one-column relation.
-        if let Some((column, positive)) = factor_base.match_point(point) {
+        if let Some((PoolTag::Factor(column), positive)) = pool.match_point(point) {
             full_relations += 1;
             let coefficient = if positive { 1 } else { neg_mod(1, r) };
             let row = Row::from_unsorted(vec![(column, coefficient)], row_a, row_b, r);
@@ -792,7 +812,7 @@ pub fn solve_prime_unified(
                 &mut full,
                 &mut core,
                 &mut pending,
-                factor_base.len(),
+                factor_columns,
                 &mut matrix,
             ) {
                 recovered = Some(scalar);
@@ -802,16 +822,11 @@ pub fn solve_prime_unified(
         }
 
         targets.clear();
-        targets.resize(factor_base.len(), point);
+        targets.resize(factor_columns, point);
         negatives.clear();
-        negatives.extend(
-            factor_base
-                .columns
-                .iter()
-                .map(|column| curve.neg(column.plus)),
-        );
+        negatives.extend(pool.factor.iter().map(|column| curve.neg(column.plus)));
         residuals.clear();
-        residuals.resize(factor_base.len(), PrimePoint::INFINITY);
+        residuals.resize(factor_columns, PrimePoint::INFINITY);
         curve.add_pairwise(&mut ops, &targets, &negatives, &mut residuals, &mut scratch);
         batch_subtractions += 1;
 
@@ -820,28 +835,32 @@ pub fn solve_prime_unified(
                 continue;
             }
 
-            if let Some((other, positive)) = factor_base.match_point(residual) {
-                full_relations += 1;
-                let coefficient = if positive { 1 } else { neg_mod(1, r) };
-                let row =
-                    Row::from_unsorted(vec![(column, 1), (other, coefficient)], row_a, row_b, r);
-                if let Some(scalar) = push(
-                    config.mode,
-                    row,
-                    &mut full,
-                    &mut core,
-                    &mut pending,
-                    factor_base.len(),
-                    &mut matrix,
-                ) {
-                    recovered = Some(scalar);
-                    break;
+            match pool.match_point(residual) {
+                Some((PoolTag::Factor(other), positive)) => {
+                    full_relations += 1;
+                    let coefficient = if positive { 1 } else { neg_mod(1, r) };
+                    let row = Row::from_unsorted(
+                        vec![(column, 1), (other, coefficient)],
+                        row_a,
+                        row_b,
+                        r,
+                    );
+                    if let Some(scalar) = push(
+                        config.mode,
+                        row,
+                        &mut full,
+                        &mut core,
+                        &mut pending,
+                        factor_columns,
+                        &mut matrix,
+                    ) {
+                        recovered = Some(scalar);
+                        break;
+                    }
                 }
-                continue;
-            }
-
-            if config.mode == UnifiedMode::TwoCoreLp1 {
-                if let Some((large_prime, positive)) = large_primes.match_point(residual) {
+                Some((PoolTag::Large(large_prime), positive))
+                    if config.mode == UnifiedMode::TwoCoreLp1 =>
+                {
                     let partial = Partial {
                         row: Row::from_unsorted(vec![(column, 1)], row_a, row_b, r),
                         positive,
@@ -854,7 +873,7 @@ pub fn solve_prime_unified(
                             &mut full,
                             &mut core,
                             &mut pending,
-                            factor_base.len(),
+                            factor_columns,
                             &mut matrix,
                         ) {
                             recovered = Some(scalar);
@@ -862,6 +881,7 @@ pub fn solve_prime_unified(
                         }
                     }
                 }
+                _ => {}
             }
         }
         if recovered.is_some() {
@@ -895,8 +915,8 @@ pub fn solve_prime_unified(
         mode: config.mode.name(),
         recovered,
         verified,
-        factor_base_columns: factor_base.len(),
-        large_prime_columns: large_primes.len(),
+        factor_base_columns: factor_columns,
+        large_prime_columns: pool.large_len(),
         trials,
         full_relations,
         lp1_partials: lp1.partials,
@@ -960,17 +980,26 @@ mod tests {
     #[test]
     fn the_large_prime_pool_starts_after_the_factor_base() {
         let (curve, _, _, _) = toy();
-        let (factor_base, large_primes) =
-            Pool::build_pair(&curve, 40, 160, &mut PoolCounters::default());
-        assert_eq!(factor_base.len(), 40);
-        assert_eq!(large_primes.len(), 160);
-        assert!(
-            factor_base
-                .by_x
-                .keys()
-                .all(|x| !large_primes.by_x.contains_key(x)),
-            "a large prime is also a factor-base column"
-        );
+        let pool = Pool::build(&curve, 40, 160, &mut PoolCounters::default());
+        assert_eq!(pool.factor_len(), 40);
+        assert_eq!(pool.large_len(), 160);
+        assert!(matches!(
+            pool.match_point(pool.factor[0].plus),
+            Some((PoolTag::Factor(0), true))
+        ));
+        assert!(matches!(
+            pool.match_point(pool.large[0].plus),
+            Some((PoolTag::Large(0), true))
+        ));
+        assert!(pool
+            .factor
+            .iter()
+            .all(|column| !pool.by_x.contains_key(&column.plus.x)
+                || matches!(pool.by_x[&column.plus.x], PoolTag::Factor(_))));
+        assert!(pool
+            .large
+            .iter()
+            .all(|column| matches!(pool.by_x[&column.plus.x], PoolTag::Large(_))));
     }
 
     #[test]

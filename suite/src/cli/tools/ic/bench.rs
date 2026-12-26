@@ -331,10 +331,10 @@ fn calibration_for<G: CountedGroup>(
 ) -> (Calibration, PinOutcome) {
     let mut calib = Calibration::default();
     if !points.is_empty() {
-        calibrate_group(g, points, &mut calib);
+        calibrate_group(g, points, &mut calib, true, 512);
     }
     calibrate_row_ops(modulus, &mut calib);
-    calib.ns_per_word_xor = Some(calibrate_word_xor());
+    calib.ns_per_word_xor = Some(calibrate_word_xor(16));
     let pins = calib.pin(regime, instance);
     (calib, pins)
 }
@@ -346,8 +346,7 @@ fn calibration_for<G: CountedGroup>(
 /// its base build is priced at the measured Artin–Schreier factor
 /// rather than left at zero.
 fn calibration_for_binary(inst: &BinaryInstance, regime: &str) -> (Calibration, PinOutcome) {
-    let mut calib = calibrate_binary_instance(inst);
-    calibrate_row_ops(inst.r, &mut calib);
+    let mut calib = calibrate_binary_instance(inst, regime);
     let pins = calib.pin(regime, &inst.name);
     (calib, pins)
 }

@@ -1679,12 +1679,18 @@ static ca_status large_part_logs(const ca_spmat *A, const uint64_t *b, uint64_t 
         uint64_t qk1 = qk * q;
         for (uint32_t i = 0; i < rows; i++) {
             ca_i128 acc = (ca_i128)(b[i] % qk1);
+            /* A row that touches a column the solver left undetermined carries
+             * no usable constraint: it is skipped deliberately, with a zero
+             * residual.  That is distinct from the invariant failure below and
+             * must not be confused with it. */
+            int skipped = 0;
             for (uint32_t kk = A->row_ptr[i]; kk < A->row_ptr[i + 1]; kk++) {
                 uint32_t j = A->col[kk];
                 /* j < cols by construction; the bound is checked anyway so
                  * that a malformed matrix cannot index out of the solution. */
                 if (j >= cols || !known[j]) {
                     acc = 0;
+                    skipped = 1;
                     break;
                 }
                 acc -= (ca_i128)A->val[kk] * (ca_i128)x[j];
@@ -1692,9 +1698,17 @@ static ca_status large_part_logs(const ca_spmat *A, const uint64_t *b, uint64_t 
             ca_i128 m = (ca_i128)qk1;
             acc %= m;
             if (acc < 0) acc += m;
-            /* acc should be divisible by qk when x is a solution mod qk */
             uint64_t a = (uint64_t)acc;
-            r[i] = (a % qk == 0) ? (a / qk) % q : 0;
+            /* b_i - A_i x must be divisible by q^k when x solves row i modulo
+             * q^k, so this is an invariant of the lift and not a case to
+             * absorb.  Substituting a zero residual here would let the lift
+             * continue from a wrong value and return logs that verify against
+             * nothing; fail loudly instead. */
+            if (!skipped && a % qk != 0) {
+                free(r); free(x1); free(kn1);
+                return CA_ERR_INTERNAL;
+            }
+            r[i] = (a / qk) % q;
         }
         rc = ca_linsolve_mod_prime_mt(A, r, q, x1, kn1, seed + k, threads, NULL);
         if (rc != CA_OK) { free(r); free(x1); free(kn1); return rc; }

@@ -1,0 +1,185 @@
+schema: crypto.experiment/v1
+id: EXP-PECK-001
+version: 1
+title: Prime-field E(F_p) universal compression, F_2 Berlekamp-Massey linear complexity, online PPM/LZ78 prediction, and backdoored Dual-EC Kaliski PRG audit
+status: draft
+owner: antigravity-wave67c
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - universal-compression
+  - berlekamp-massey
+  - dual-ec-drbg
+  - kaliski-prg
+  - lean4
+links:
+  protocol: research/prime_field_entropy_compression_kaliski_prg_20261225/PROTOCOL.md
+  results: research/prime_field_entropy_compression_kaliski_prg_20261225/REPORT.md
+question:
+  summary: >-
+    Test whether universal data compression (LZ77, BWT+MTF+RLE), Order-k Markov/PPM
+    conditional entropy, online LZ78 prediction, or exact F_2 Berlekamp-Massey linear
+    complexity detect hidden redundancy or next-bit predictability in prime-order E(F_p)
+    coordinate streams x([k]G) across 24 curves (14..24b), contrasted against live
+    backdoored Dual-EC trapdoor recovery, weak PRNG/subgroup controls, and W=16 Pollard
+    rho, plus a >= 65-theorem zero-dep Lean 4 formalization [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does live backdoored Dual-EC trapdoor recovery (Q=[e]P, d=e^{-1} mod N) achieve
+        100% state recovery and 4-block forward prediction in O(1) curve mults across
+        240 instances (trunc in {0,2,4}), and does our compression/BM instrument suite
+        detect LCG, degree-16 LFSR, small-order subgroups, and biased top-bit controls
+        at >> 20 sigma [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 24 prime-order E(F_p) curves (14..24b), 4 traversal schedules (sequential,
+        affine, doubling, gray), and 4 binary projections (LSB, MSB, Legendre, y_parity),
+        do cold E(F_p) streams match theoretical full-entropy incompressibility
+        (L(s)/(n/2) ~ 1.000, H_1..H_3 ~ 1.000, 0 channels with |pooled Z| >= 2.5) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Do strictly out-of-sample online Order-1..6 PPM and LZ78 next-bit predictors
+        collapse to 50.0% coin-flip accuracy on cold prime-order E(F_p) while hitting
+        95..100% on weak controls, and does matched W=16 Pollard rho confirm unbroken
+        Omega(sqrt(N)) scaling across 64/64 verified solves [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can prefix-code pigeonhole incompressibility, cyclic-group bijection uniformity,
+        Dual-EC trapdoor algebraic state recovery, LFSR/subgroup periodicity bounds, and
+        Omega(sqrt(N)) collision query lower bounds be proved in zero-dep core Lean 4
+        v4.34.1 with >= 65 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Live Dual-EC trapdoor achieves 240/240 (100%) exact recovery and 4-block
+        prediction for trunc in {0, 2, 4} in O(1) curve mults; LCG, deg-16 LFSR
+        (exact L(s)=16), small-order subgroups (ord in {16,32,64}), and biased-top-bit
+        controls separate by >> 20 sigma [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        All 384 cold E(F_p) streams match uniform F_p null across LZ77, BWT+MTF+RLE,
+        H_1..H_3, F_2 Berlekamp-Massey (L(s)/(n/2) in [0.998, 1.002]), Monobit, Runs,
+        Autocorrelation, and ApEn with 0 significant channels (max |pooled Z| < 2.5)
+        and 0 lossless decode mismatches [pcc:unverified].
+      confidence: 0.96
+    - id: P3
+      about: [Q3]
+      text: >-
+        Online PPM-1..6 and LZ78 achieve 50.0% +/- 0.5% accuracy (max |Z| < 2.5) on
+        cold E(F_p) vs 95..100% on weak controls, while W=16 Pollard rho verifies 64/64
+        solves with OLS slope in [0.43, 0.57] [pcc:unverified].
+      confidence: 0.97
+    - id: P4
+      about: [Q4]
+      text: >-
+        Zero-dep core Lean 4 formalization compiles under v4.34.1 in < 15 s with
+        >= 65 theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-entropy-compression-kaliski-prg-20261225
+paths:
+  root: research/prime_field_entropy_compression_kaliski_prg_20261225
+  out: research/prime_field_entropy_compression_kaliski_prg_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_entropy_compression_kaliski_prg_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_entropy_compression_kaliski_prg_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_entropy_compression_kaliski_prg_20261225/native/target/release/prime_entropy_kaliski
+      - --seeds
+      - research/prime_field_entropy_compression_kaliski_prg_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-entropy-compression-kaliski-prg/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-entropy-compression-kaliski-prg/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2, Q3]
+      when: >-
+        Live Dual-EC trapdoor hits 240/240 across trunc in {0,2,4}, all structured
+        weak controls fire at >> 20 sigma (LFSR exact L=16), cold E(F_p) shows 0
+        significant channels (max |pooled Z| < 2.5, L/(n/2) ~ 1.000, PPM/LZ78 ~ 50.0%),
+        and W=16 Pollard rho verifies 64/64 solves at Omega(sqrt(N)) [pcc:unverified].
+      verdict: >-
+        Negative universal-compression / linear-complexity / next-bit predictability
+        result on cold prime-order E(F_p) contrasted with 100% O(1) algebraic Dual-EC
+        trapdoor recovery and >> 20 sigma structured-stream detection [pcc:unverified].
+    - id: R2
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 65 theorems, 0 sorry, and
+        standard axioms only [pcc:unverified].
+      verdict: >-
+        Formal incompressibility, bijection uniformity, Dual-EC trapdoor identity,
+        LFSR/subgroup periodicity, and Omega(sqrt(N)) query lower bound certified [pcc:unverified].
+  invalidation:
+    - Any LZ77 or BWT lossless round-trip decode mismatch.
+    - Dual-EC trapdoor recovery < 240/240 in any truncation regime.
+    - Any deg-16 LFSR stream fails exact L(s) == 16 or any weak control fails > 20 sigma.
+    - Any Panel 3B Pollard rho recovery fails [k_rec]G == Q verification.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_entropy_compression_kaliski_prg_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_entropy_compression_kaliski_prg_20261225/REPORT.md
+    - research/prime_field_entropy_compression_kaliski_prg_20261225/REPORT.svg
+    - research/prime_field_entropy_compression_kaliski_prg_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-entropy-compression-kaliski-prg
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

@@ -1,0 +1,16 @@
+
+running 1 test
+test eleven::cm19_exact_basis ... {"degree":121,"in_disk":1,"k":1,"minimizers":[[11,0]]}
+{"degree":11,"in_disk":2,"k":2,"minimizers":[[-1,1]]}
+{"degree":77,"in_disk":1,"k":3,"minimizers":[[10,1]]}
+{"degree":44,"in_disk":2,"k":4,"minimizers":[[-2,2]]}
+{"degree":55,"in_disk":2,"k":5,"minimizers":[[9,2]]}
+{"degree":55,"in_disk":2,"k":6,"minimizers":[[-9,-2]]}
+{"degree":44,"in_disk":2,"k":7,"minimizers":[[2,-2]]}
+{"degree":77,"in_disk":1,"k":8,"minimizers":[[-10,-1]]}
+{"degree":11,"in_disk":2,"k":9,"minimizers":[[1,-1]]}
+{"degree":121,"in_disk":1,"k":10,"minimizers":[[-11,0]]}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 44 filtered out; finished in 0.44s
+

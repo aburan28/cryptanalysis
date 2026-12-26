@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760">
+<style>
+  text { font-family: DejaVu Sans, Arial, Helvetica, sans-serif; fill: #18212b; }
+  .title { font-size: 16.5px; font-weight: 700; }
+  .subtitle { font-size: 9.8px; fill: #475569; }
+  .ptitle { font-size: 12.2px; font-weight: 700; fill: #0f172a; }
+  .axis { stroke: #334155; stroke-width: 1.1; }
+  .grid { stroke: #e2e8f0; stroke-width: 0.8; stroke-dasharray: 3,3; }
+  .tick { font-size: 9.3px; fill: #475569; }
+  .lbl { font-size: 9.8px; font-weight: 600; fill: #334155; }
+  .note { font-size: 9.0px; fill: #334155; }
+  .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+</style>
+<rect x="0" y="0" width="1120" height="760" fill="#f8fafc"/>
+<text x="24" y="28" class="title">Wave 56B: Pade / Cauchy Rational Reconstruction of Secret Lattes Maps on Prime-Order E(F_p)</text>
+<text x="24" y="45" class="subtitle">PRIME-PADE-RATIONAL-LATTES-20261225 | PC1/PC2 80/80 &amp; 80/80 (16,000/16,000 held-out) | P2A 1,152 EEA witnesses | P2B 480k evals &amp; 96/96 W=16 rho | 80 Lean 4 thms (0 sorry) [pcc:unverified]</text>
+<rect x="20" y="58" width="530" height="326" class="card"/>
+<rect x="570" y="58" width="530" height="326" class="card"/>
+<rect x="20" y="404" width="530" height="336" class="card"/>
+<rect x="570" y="404" width="530" height="336" class="card"/>
+<text x="34" y="80" class="ptitle">A. Positive Controls (16..24b): Recovered deg(u) vs True Degree</text>
+<line x1="76" y1="332.0" x2="524" y2="332.0" class="grid"/>
+<line x1="76.0" y1="98" x2="76.0" y2="332" class="grid"/>
+<text x="68" y="335.0" text-anchor="end" class="tick">0</text>
+<text x="76.0" y="347" text-anchor="middle" class="tick">0</text>
+<line x1="76" y1="273.5" x2="524" y2="273.5" class="grid"/>
+<line x1="188.0" y1="98" x2="188.0" y2="332" class="grid"/>
+<text x="68" y="276.5" text-anchor="end" class="tick">10</text>
+<text x="188.0" y="347" text-anchor="middle" class="tick">10</text>
+<line x1="76" y1="215.0" x2="524" y2="215.0" class="grid"/>
+<line x1="300.0" y1="98" x2="300.0" y2="332" class="grid"/>
+<text x="68" y="218.0" text-anchor="end" class="tick">20</text>
+<text x="300.0" y="347" text-anchor="middle" class="tick">20</text>
+<line x1="76" y1="156.5" x2="524" y2="156.5" class="grid"/>
+<line x1="412.0" y1="98" x2="412.0" y2="332" class="grid"/>
+<text x="68" y="159.5" text-anchor="end" class="tick">30</text>
+<text x="412.0" y="347" text-anchor="middle" class="tick">30</text>
+<line x1="76" y1="98.0" x2="524" y2="98.0" class="grid"/>
+<line x1="524.0" y1="98" x2="524.0" y2="332" class="grid"/>
+<text x="68" y="101.0" text-anchor="end" class="tick">40</text>
+<text x="524.0" y="347" text-anchor="middle" class="tick">40</text>
+<line x1="76" y1="98" x2="76" y2="332" class="axis"/>
+<line x1="76" y1="332" x2="524" y2="332" class="axis"/>
+<line x1="76.0" y1="332.0" x2="501.6" y2="109.7" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3"/>
+<circle cx="120.8" cy="308.6" r="5.5" fill="#2563eb" fill-opacity="0.88" stroke="#1e3a8a" stroke-width="1.1"/>
+<text x="128.8" y="311.6" class="note" style="fill:#1d4ed8">k=2 (D=4)</text>
+<circle cx="176.8" cy="279.4" r="5.5" fill="#2563eb" fill-opacity="0.88" stroke="#1e3a8a" stroke-width="1.1"/>
+<text x="184.8" y="282.4" class="note" style="fill:#1d4ed8">k=3 (D=9)</text>
+<circle cx="255.2" cy="238.4" r="5.5" fill="#2563eb" fill-opacity="0.88" stroke="#1e3a8a" stroke-width="1.1"/>
+<text x="263.2" y="241.4" class="note" style="fill:#1d4ed8">k=4 (D=16)</text>
+<circle cx="356.0" cy="185.8" r="5.5" fill="#2563eb" fill-opacity="0.88" stroke="#1e3a8a" stroke-width="1.1"/>
+<text x="364.0" y="188.8" class="note" style="fill:#1d4ed8">k=5 (D=25)</text>
+<circle cx="479.2" cy="121.4" r="5.5" fill="#2563eb" fill-opacity="0.88" stroke="#1e3a8a" stroke-width="1.1"/>
+<text x="487.2" y="124.4" class="note" style="fill:#1d4ed8">k=6 (D=36)</text>
+<polygon points="109.6,308.4 115.6,314.4 109.6,320.4 103.6,314.4" fill="#f59e0b" fill-opacity="0.90" stroke="#92400e" stroke-width="1.1"/>
+<polygon points="120.8,302.6 126.8,308.6 120.8,314.6 114.8,308.6" fill="#f59e0b" fill-opacity="0.90" stroke="#92400e" stroke-width="1.1"/>
+<polygon points="154.4,285.1 160.4,291.1 154.4,297.1 148.4,291.1" fill="#f59e0b" fill-opacity="0.90" stroke="#92400e" stroke-width="1.1"/>
+<polygon points="176.8,273.4 182.8,279.4 176.8,285.4 170.8,279.4" fill="#f59e0b" fill-opacity="0.90" stroke="#92400e" stroke-width="1.1"/>
+<polygon points="221.6,249.9 227.6,255.9 221.6,261.9 215.6,255.9" fill="#f59e0b" fill-opacity="0.90" stroke="#92400e" stroke-width="1.1"/>
+<text x="230.6" y="268.9" class="note" style="fill:#b45309">j=0 CM N(a) in {3,4,7,9,13}</text>
+<rect x="86" y="106" width="256" height="62" fill="#ffffff" fill-opacity="0.94" stroke="#e2e8f0" rx="4"/>
+<circle cx="98" cy="120" r="4.5" fill="#2563eb"/>
+<text x="108" y="123" class="note">PC1 Lattes: 80/80 exact, 8k/8k held-out, 0/80 at k^2-1</text>
+<polygon points="98,132 103,137 98,142 93,137" fill="#f59e0b"/>
+<text x="108" y="140" class="note">PC2 j=0 CM: 80/80 exact, 8k/8k held-out</text>
+<text x="108" y="156" class="note" style="fill:#64748b">despite full-size k (min k_eff/sqrt(N) = 16.4)</text>
+<text x="300.0" y="372" text-anchor="middle" class="lbl">True algebraic rational degree (k^2 or N(alpha))</text>
+<text x="36" y="215.0" text-anchor="middle" class="lbl" transform="rotate(-90 36 215.0)">Recovered deg(u)</text>
+<text x="584" y="80" class="ptitle">B. Exact Minimal Degree D_min(k) / ((N-1)/4) (10..12b Census)</text>
+<line x1="626" y1="332.0" x2="1074" y2="332.0" class="grid"/>
+<text x="618" y="335.0" text-anchor="end" class="tick">0.00</text>
+<line x1="626" y1="281.1" x2="1074" y2="281.1" class="grid"/>
+<text x="618" y="284.1" text-anchor="end" class="tick">0.25</text>
+<line x1="626" y1="230.3" x2="1074" y2="230.3" class="grid"/>
+<text x="618" y="233.3" text-anchor="end" class="tick">0.50</text>
+<line x1="626" y1="179.4" x2="1074" y2="179.4" class="grid"/>
+<text x="618" y="182.4" text-anchor="end" class="tick">0.75</text>
+<line x1="626" y1="128.5" x2="1074" y2="128.5" class="grid"/>
+<text x="618" y="131.5" text-anchor="end" class="tick">1.00</text>
+<text x="690.0" y="347" text-anchor="middle" class="tick">10b</text>
+<text x="850.0" y="347" text-anchor="middle" class="tick">11b</text>
+<text x="1010.0" y="347" text-anchor="middle" class="tick">12b</text>
+<line x1="626" y1="98" x2="626" y2="332" class="axis"/>
+<line x1="626" y1="332" x2="1074" y2="332" class="axis"/>
+<line x1="626" y1="128.5" x2="1074" y2="128.5" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"/>
+<line x1="626" y1="220.8" x2="1074" y2="220.8" stroke="#d97706" stroke-width="1.3" stroke-dasharray="5,3"/>
+<text x="1070" y="204.8" text-anchor="end" class="note" style="fill:#b45309">Eisenstein Voronoi 1 - pi*sqrt(3)/12 = 0.5465</text>
+<circle cx="670.8" cy="132.5" r="4.0" fill="#2563eb" fill-opacity="0.78"/>
+<circle cx="683.6" cy="132.9" r="4.0" fill="#2563eb" fill-opacity="0.78"/>
+<circle cx="696.4" cy="132.2" r="4.0" fill="#2563eb" fill-opacity="0.78"/>
+<circle cx="709.2" cy="132.1" r="4.0" fill="#2563eb" fill-opacity="0.78"/>
+<circle cx="830.8" cy="133.0" r="4.0" fill="#2563eb" fill-opacity="0.78"/>
+<circle cx="843.6" cy="133.3" r="4.0" fill="#2563eb" fill-opacity="0.78"/>
+<circle cx="856.4" cy="138.0" r="4.0" fill="#2563eb" fill-opacity="0.78"/>
+<circle cx="869.2" cy="134.8" r="4.0" fill="#2563eb" fill-opacity="0.78"/>
+<circle cx="990.8" cy="137.6" r="4.0" fill="#2563eb" fill-opacity="0.78"/>
+<circle cx="1003.6" cy="139.2" r="4.0" fill="#2563eb" fill-opacity="0.78"/>
+<circle cx="1016.4" cy="129.5" r="4.0" fill="#2563eb" fill-opacity="0.78"/>
+<circle cx="1029.2" cy="134.0" r="4.0" fill="#2563eb" fill-opacity="0.78"/>
+<rect x="676.6" y="212.6" width="7.6" height="7.6" fill="#f59e0b" fill-opacity="0.85" stroke="#92400e" stroke-width="0.8"/>
+<rect x="695.8" y="207.7" width="7.6" height="7.6" fill="#f59e0b" fill-opacity="0.85" stroke="#92400e" stroke-width="0.8"/>
+<rect x="836.6" y="222.8" width="7.6" height="7.6" fill="#f59e0b" fill-opacity="0.85" stroke="#92400e" stroke-width="0.8"/>
+<rect x="855.8" y="218.4" width="7.6" height="7.6" fill="#f59e0b" fill-opacity="0.85" stroke="#92400e" stroke-width="0.8"/>
+<rect x="996.6" y="210.5" width="7.6" height="7.6" fill="#f59e0b" fill-opacity="0.85" stroke="#92400e" stroke-width="0.8"/>
+<rect x="1015.8" y="232.4" width="7.6" height="7.6" fill="#f59e0b" fill-opacity="0.85" stroke="#92400e" stroke-width="0.8"/>
+<polyline fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="2,2" points="690.0,128.6 850.0,128.5 1010.0,128.5"/>
+<polyline fill="none" stroke="#1d4ed8" stroke-width="2.2" points="690.0,132.4 850.0,134.8 1010.0,135.1"/>
+<polyline fill="none" stroke="#d97706" stroke-width="2.2" points="690.0,214.0 850.0,224.4 1010.0,225.2"/>
+<rect x="636" y="256" width="318" height="68" fill="#ffffff" fill-opacity="0.94" stroke="#e2e8f0" rx="4"/>
+<line x1="644" y1="270" x2="660" y2="270" stroke="#475569" stroke-width="1.8" stroke-dasharray="2,2"/>
+<text x="666" y="273" class="note">random_involution_function_null: mean 0.9998</text>
+<circle cx="652" cy="288" r="4.0" fill="#2563eb"/>
+<text x="666" y="291" class="note">Generic E(F_p) (12 curves): 0.9726 (full-k 0.9911, slope 0.998)</text>
+<rect x="648" y="302" width="8" height="8" fill="#f59e0b"/>
+<text x="666" y="309" class="note">j=0 CM (6 curves): 0.5445 (342/342 exact N(a), Theta(N))</text>
+<text x="850.0" y="372" text-anchor="middle" class="lbl">Prime bit-length b (64 targets + 64 nulls per curve)</text>
+<text x="586" y="215.0" text-anchor="middle" class="lbl" transform="rotate(-90 586 215.0)">Normalized D_min / ((N-1)/4)</text>
+<text x="34" y="426" class="ptitle">C. Bounded-Degree Pade Held-Out Hits vs 1/p Chance (14..18b)</text>
+<line x1="76" y1="684.0" x2="524" y2="684.0" class="grid"/>
+<text x="68" y="687.0" text-anchor="end" class="tick">0</text>
+<line x1="76" y1="633.9" x2="524" y2="633.9" class="grid"/>
+<text x="68" y="636.9" text-anchor="end" class="tick">2</text>
+<line x1="76" y1="583.8" x2="524" y2="583.8" class="grid"/>
+<text x="68" y="586.8" text-anchor="end" class="tick">4</text>
+<line x1="76" y1="533.7" x2="524" y2="533.7" class="grid"/>
+<text x="68" y="536.7" text-anchor="end" class="tick">6</text>
+<line x1="76" y1="483.6" x2="524" y2="483.6" class="grid"/>
+<text x="68" y="486.6" text-anchor="end" class="tick">8</text>
+<line x1="76" y1="446" x2="76" y2="684" class="axis"/>
+<line x1="76" y1="684" x2="524" y2="684" class="axis"/>
+<line x1="76" y1="607.8" x2="524" y2="607.8" stroke="#059669" stroke-width="1.6" stroke-dasharray="5,3"/>
+<text x="520" y="602.8" text-anchor="end" class="note" style="fill:#047857;font-weight:700">Exact 1/p chance = 3.04 hits / 96k evals</text>
+<rect x="103.8" y="633.9" width="34.0" height="50.1" fill="#3b82f6" fill-opacity="0.82" stroke="#1d4ed8" stroke-width="1"/>
+<text x="120.8" y="628.9" text-anchor="middle" class="note" style="font-weight:700">2</text>
+<text x="120.8" y="699" text-anchor="middle" class="tick">D=4</text>
+<rect x="193.4" y="533.7" width="34.0" height="150.3" fill="#3b82f6" fill-opacity="0.82" stroke="#1d4ed8" stroke-width="1"/>
+<text x="210.4" y="528.7" text-anchor="middle" class="note" style="font-weight:700">6</text>
+<text x="210.4" y="699" text-anchor="middle" class="tick">D=8</text>
+<rect x="283.0" y="583.8" width="34.0" height="100.2" fill="#3b82f6" fill-opacity="0.82" stroke="#1d4ed8" stroke-width="1"/>
+<text x="300.0" y="578.8" text-anchor="middle" class="note" style="font-weight:700">4</text>
+<text x="300.0" y="699" text-anchor="middle" class="tick">D=16</text>
+<rect x="372.6" y="658.9" width="34.0" height="25.1" fill="#3b82f6" fill-opacity="0.82" stroke="#1d4ed8" stroke-width="1"/>
+<text x="389.6" y="653.9" text-anchor="middle" class="note" style="font-weight:700">1</text>
+<text x="389.6" y="699" text-anchor="middle" class="tick">D=32</text>
+<rect x="462.2" y="684.0" width="34.0" height="0.0" fill="#3b82f6" fill-opacity="0.82" stroke="#1d4ed8" stroke-width="1"/>
+<text x="479.2" y="679.0" text-anchor="middle" class="note" style="font-weight:700">0</text>
+<text x="479.2" y="699" text-anchor="middle" class="tick">D=64</text>
+<rect x="407.2" y="456" width="144" height="36" fill="#fef3c7" stroke="#f59e0b" rx="4"/>
+<text x="479.2" y="470" text-anchor="middle" class="note" style="fill:#92400e;font-weight:700">+1 blind j=0 14b hit</text>
+<text x="479.2" y="484" text-anchor="middle" class="note" style="fill:#92400e">N(a)=37 &lt;= 64 (1000/1000)</text>
+<rect x="84" y="454" width="268" height="44" fill="#ffffff" fill-opacity="0.94" stroke="#e2e8f0" rx="4"/>
+<text x="92" y="469" class="note">Non-recovered (479k evals): 13 hits vs 15.15 exp (Z=-0.55)</text>
+<text x="92" y="485" class="note">Generic only (360k evals): 10 hits vs 12.17 exp (Z=-0.62)</text>
+<text x="300.0" y="728" text-anchor="middle" class="lbl">Pade approximant degree D (96 targets x 1,000 held-out evals each)</text>
+<text x="36" y="565.0" text-anchor="middle" class="lbl" transform="rotate(-90 36 565.0)">Held-out hits (D &lt; D_min)</text>
+<text x="584" y="426" class="ptitle">D. E2E Cost Scaling log10(ops): Generic Pade vs W=16 Rho</text>
+<line x1="626" y1="675.5" x2="1074" y2="675.5" class="grid"/>
+<text x="618" y="678.5" text-anchor="end" class="tick">10^2</text>
+<line x1="626" y1="641.5" x2="1074" y2="641.5" class="grid"/>
+<text x="618" y="644.5" text-anchor="end" class="tick">10^4</text>
+<line x1="626" y1="607.5" x2="1074" y2="607.5" class="grid"/>
+<text x="618" y="610.5" text-anchor="end" class="tick">10^6</text>
+<line x1="626" y1="573.5" x2="1074" y2="573.5" class="grid"/>
+<text x="618" y="576.5" text-anchor="end" class="tick">10^8</text>
+<line x1="626" y1="539.5" x2="1074" y2="539.5" class="grid"/>
+<text x="618" y="542.5" text-anchor="end" class="tick">10^10</text>
+<line x1="626" y1="505.5" x2="1074" y2="505.5" class="grid"/>
+<text x="618" y="508.5" text-anchor="end" class="tick">10^12</text>
+<line x1="626" y1="471.5" x2="1074" y2="471.5" class="grid"/>
+<text x="618" y="474.5" text-anchor="end" class="tick">10^14</text>
+<text x="655.2" y="699" text-anchor="middle" class="tick">14b</text>
+<text x="752.6" y="699" text-anchor="middle" class="tick">15b</text>
+<text x="850.0" y="699" text-anchor="middle" class="tick">16b</text>
+<text x="947.4" y="699" text-anchor="middle" class="tick">17b</text>
+<text x="1044.8" y="699" text-anchor="middle" class="tick">18b</text>
+<line x1="626" y1="446" x2="626" y2="684" class="axis"/>
+<line x1="626" y1="684" x2="1074" y2="684" class="axis"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.4" points="655.2,522.4 752.6,507.8 850.0,493.3 947.4,478.9 1044.8,464.4"/>
+<polyline fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="6,3" points="655.2,649.5 752.6,644.7 850.0,639.8 947.4,635.0 1044.8,630.2"/>
+<polyline fill="none" stroke="#059669" stroke-width="2.4" points="655.2,672.5 752.6,671.7 850.0,666.8 947.4,665.4 1044.8,662.3"/>
+<circle cx="655.2" cy="522.4" r="3.6" fill="#dc2626"/>
+<circle cx="752.6" cy="507.8" r="3.6" fill="#dc2626"/>
+<circle cx="850.0" cy="493.3" r="3.6" fill="#dc2626"/>
+<circle cx="947.4" cy="478.9" r="3.6" fill="#dc2626"/>
+<circle cx="1044.8" cy="464.4" r="3.6" fill="#dc2626"/>
+<circle cx="655.2" cy="649.5" r="3.6" fill="#d97706"/>
+<circle cx="752.6" cy="644.7" r="3.6" fill="#d97706"/>
+<circle cx="850.0" cy="639.8" r="3.6" fill="#d97706"/>
+<circle cx="947.4" cy="635.0" r="3.6" fill="#d97706"/>
+<circle cx="1044.8" cy="630.2" r="3.6" fill="#d97706"/>
+<circle cx="655.2" cy="672.5" r="3.6" fill="#059669"/>
+<circle cx="752.6" cy="671.7" r="3.6" fill="#059669"/>
+<circle cx="850.0" cy="666.8" r="3.6" fill="#059669"/>
+<circle cx="947.4" cy="665.4" r="3.6" fill="#059669"/>
+<circle cx="1044.8" cy="662.3" r="3.6" fill="#059669"/>
+<text x="1040.8" y="456.4" text-anchor="end" class="note" style="fill:#b91c1c;font-weight:700">2.6e14 (4.4e11x rho)</text>
+<text x="1040.8" y="622.2" text-anchor="end" class="note" style="fill:#b45309;font-weight:700">4.6e4 (77x rho)</text>
+<text x="1040.8" y="654.3" text-anchor="end" class="note" style="fill:#047857;font-weight:700">597 ops (S=1.41)</text>
+<rect x="640" y="550.7" width="322" height="60" fill="#ffffff" fill-opacity="0.95" stroke="#e2e8f0" rx="4"/>
+<line x1="648" y1="564.7" x2="664" y2="564.7" stroke="#dc2626" stroke-width="2.4"/>
+<text x="670" y="567.7" class="note">Dense Gauss Pade O(D^3) = Theta(N^3) field ops</text>
+<line x1="648" y1="580.7" x2="664" y2="580.7" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="6,3"/>
+<text x="670" y="583.7" class="note">Idealized 1-op/deg Pade lower bound D_min = (N-1)/4</text>
+<line x1="648" y1="596.7" x2="664" y2="596.7" stroke="#059669" stroke-width="2.4"/>
+<text x="670" y="599.7" class="note">Measured W=16 Pollard rho (96/96 checked, mean S=1.28)</text>
+<text x="850.0" y="728" text-anchor="middle" class="lbl">Prime bit-length b (gap widens as Theta(N^(5/2)))</text>
+<text x="586" y="565.0" text-anchor="middle" class="lbl" transform="rotate(-90 586 565.0)">Operations (log10 scale)</text>
+</svg>

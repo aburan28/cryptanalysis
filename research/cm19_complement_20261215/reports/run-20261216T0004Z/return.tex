@@ -1,0 +1,24 @@
+\input{return-common}
+\begin{document}
+\heading{FULL INPUT RETENTION / EG--EL}{The price of an exact polarized return}
+Before taking traces, \evidence{eg/tests.stdout}{79 of 85 residuals} are bijections on $H^2$ for cyclic $H$ of order $N=1,977,296,453$. Six lose a subgroup of order 23. Coprimality of multiplier and group order suffices for invertibility. The \evidence{ei/tests.stdout}{first exception to necessity} occurs at multiplier 924.
+\subhead{The rational inverse leaves a scalar}
+On rational pairs the map $C(x,y)=(y,x+y)$ has order ten. Each \evidence{eh/tests.stdout}{minimum lift} of $C^i$ has a unique minimum partner for $C^{-i}$. For every nonidentity power the \evidence{ej/tests.stdout}{composition} leaves a scalar outside the signed Frobenius powers.
+\subhead{Why a scalar search suffices}
+Write $\alpha=\pi^{11}-1$. If $P$ returns both inputs exactly, $P=I$ modulo $\alpha$. Its polarized adjoint then equals $LI$ modulo $\alpha$ for multiplier $L$. Thus $P=LI$ modulo $\bar\alpha$. The ideals are coprime, so the off-diagonal entries and diagonal difference are divisible by $N$. Their sizes are at most $6\sqrt L$.
+\par
+When $36L<N^2$, \evidence{ek/tests.stdout}{this forces} $P=\lambda I$. For fixed forward map $A$ the \evidence{el/tests.stdout}{least return} minimizes $N(\lambda)$ with $\lambda=1+\alpha z$ and $\lambda A^{-1}$ integral.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}\toprule
+Power & Forward & Round-trip scalar & Exact return multiplier\\
+\midrule
+1, 9 & 21 & $-21$ & 49,338,331,035\\
+2, 8 & 111 & 111 & 21,144,575,259\\
+3, 7 & 78 & 78 & 66,746,376,762\\
+4, 6 & 131 & $-131$ & 165,247,711,865\\
+5 & 56 & 56 & 24,186,531,208\\
+\bottomrule\end{tabular}
+\end{center}
+The scalar column uses the minimum rational partner. The last column requires exact recovery on $H^2$. These are geometric multipliers.
+\finishreport
+\end{document}

@@ -1,0 +1,34 @@
+{
+  "schema": "hashed-tensor-coordinate-instrument/v1",
+  "source": {
+    "repository": "isogeny-labs/cryptanalysis",
+    "commit": "dbd2758439140232403ea1c4568c4fdbf13000d7"
+  },
+  "toolchain": {
+    "rustc": "1.100.1 (20ddd0171 2026-11-25)",
+    "msrv_check": "1.85.0"
+  },
+  "binary": {
+    "path": "bindings/rust/target/release/hashed-ecdl",
+    "sha256": "cfab2b173a2f338ce3cdae26f70ea6b1012b4e2db78c38959c2369e62c985de2"
+  },
+  "inputs": {
+    "protocol_sha256": "5501bb5138a4cfc04b2bdd94b0f34e692c5ff246bb651426640ec1f100e613ed",
+    "input_sha256": "0ed4d83a4d8c4e9ea5cae4f42311d7d67c8e88af14f7f06e8a8256a490317f57",
+    "curve": "(5,2,1), order 7, cofactor 1, generator (0,1)",
+    "targets": 6,
+    "solver": "original reduction::solve tensor path",
+    "repeat_invocations": 2,
+    "separate_report_replay": true
+  },
+  "qualification": {
+    "package_tests": "194/194 pass",
+    "new_library_controls": "2/2 pass",
+    "coordinate_cli_and_tamper_control": "pass",
+    "clippy_all_targets": "pass",
+    "format": "pass",
+    "msrv_all_targets": "pass",
+    "rustdoc": "four pre-existing broken links retained in raw/tensor-qualification/rustdoc.log",
+    "pre_run": true
+  }
+}

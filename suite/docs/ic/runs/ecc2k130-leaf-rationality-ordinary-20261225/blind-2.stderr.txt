@@ -1,0 +1,24 @@
+id=blind-2 setup_s=3.460108 vars=214464 clauses=608528 xors=11836
+id=blind-2 lowered_xors=4142 added_clauses=18230 conversion_s=0.079240
+sat_telemetry elapsed_s=0.008 phase=cnf phase_s=0.000 progress=0/20 decisions=0 conflicts=0 clause_visits=0 xor_passes=0 xor_row_ops=0 xor_row_scans=0 cnf_ns=0 xor_ns=0
+sat_telemetry elapsed_s=1.008 phase=xor-pivot phase_s=0.652 progress=23226328/140090896 decisions=0 conflicts=0 clause_visits=0 xor_passes=1 xor_row_ops=73959 xor_row_scans=0 cnf_ns=6430 xor_ns=0
+sat_telemetry elapsed_s=2.009 phase=xor-pivot phase_s=1.653 progress=67662768/140090896 decisions=0 conflicts=0 clause_visits=0 xor_passes=1 xor_row_ops=143890 xor_row_scans=0 cnf_ns=6430 xor_ns=0
+sat_telemetry elapsed_s=3.009 phase=xor-pivot phase_s=2.653 progress=101040288/140090896 decisions=0 conflicts=0 clause_visits=0 xor_passes=1 xor_row_ops=248905 xor_row_scans=0 cnf_ns=6430 xor_ns=0
+lazy_target_root activation=1 roots=2 guard=5 clauses=191
+lazy_leaf check=1 side=0 weight=5 finite=false
+lazy_leaf block=1 side=0 weight=5 guard=5
+sat_telemetry elapsed_s=4.011 phase=xor-pivot phase_s=0.015 progress=97173560/140090896 decisions=138 conflicts=0 clause_visits=14486 xor_passes=6 xor_row_ops=312041 xor_row_scans=59180 cnf_ns=2825474 xor_ns=3982675108
+lazy_leaf check=2 side=2 weight=5 finite=true
+sat_telemetry elapsed_s=5.011 phase=xor-scan phase_s=0.030 progress=10240/11836 decisions=170 conflicts=0 clause_visits=56533 xor_passes=9 xor_row_ops=390593 xor_row_scans=103910 cnf_ns=11875946 xor_ns=4797348495
+lazy_leaf check=3 side=1 weight=5 finite=true
+sat_telemetry elapsed_s=6.012 phase=xor-pivot phase_s=0.478 progress=21758664/140090896 decisions=266 conflicts=0 clause_visits=84847 xor_passes=14 xor_row_ops=474267 xor_row_scans=144096 cnf_ns=16691795 xor_ns=5506341461
+lazy_leaf check=4 side=0 weight=4 finite=true
+lazy_three_leaf activation=1 roots=4 guard=142 clauses=516
+lazy_leaf check=5 side=3 weight=5 finite=true
+sat_telemetry elapsed_s=7.012 phase=xor-pivot phase_s=0.112 progress=74772108/140090896 decisions=298 conflicts=0 clause_visits=165363 xor_passes=19 xor_row_ops=550456 xor_row_scans=188571 cnf_ns=40229809 xor_ns=6844392967
+sat_telemetry elapsed_s=8.012 phase=xor-pivot phase_s=0.007 progress=1792/11836 decisions=394 conflicts=0 clause_visits=195946 xor_passes=36 xor_row_ops=552775 xor_row_scans=297028 cnf_ns=52261849 xor_ns=7936443643
+sat_telemetry elapsed_s=9.013 phase=xor-pivot phase_s=0.023 progress=6400/11836 decisions=714 conflicts=9 clause_visits=202048 xor_passes=56 xor_row_ops=556708 xor_row_scans=365748 cnf_ns=54997045 xor_ns=8917630801
+sat_telemetry elapsed_s=10.014 phase=xor-pivot phase_s=0.012 progress=3328/11836 decisions=1706 conflicts=40 clause_visits=202048 xor_passes=87 xor_row_ops=556708 xor_row_scans=365748 cnf_ns=55082267 xor_ns=9924504678
+sat_telemetry elapsed_s=11.015 phase=xor-pivot phase_s=0.016 progress=4864/11836 decisions=2698 conflicts=71 clause_visits=202048 xor_passes=118 xor_row_ops=556708 xor_row_scans=365748 cnf_ns=55167448 xor_ns=10916354621
+sat_telemetry elapsed_s=12.015 phase=xor-pivot phase_s=0.016 progress=4864/11836 decisions=3562 conflicts=98 clause_visits=202048 xor_passes=145 xor_row_ops=556708 xor_row_scans=365748 cnf_ns=55243742 xor_ns=11911307470
+id=blind-2 solver_stats=SolverStats { decisions: 3594, conflicts: 100, restarts: 0, propagations: 140152, xor_passes: 146, xor_propagations: 5606, xor_conflicts: 100, xor_repivots: 743721, learnt_clauses: 99, xor_row_ops: 556708, xor_row_scans: 365748, xor_reason_lits: 575643, clause_visits: 202048, clause_lit_visits: 96933, analyze_lit_visits: 6708, learnt_lits_raw: 6440, learnt_lits_kept: 6440, ns_propagate_clauses: 55246405, ns_propagate_xors: 11976362949, ns_analyze: 7265208, ns_minimize: 6045042, ns_reduce_db: 0, conflict_level_sum: 48367, max_level: 485 }

@@ -1,0 +1,14 @@
+{
+  "algorithm_claimed": false,
+  "command": "timeout 120s python3 experiments/prime-field-subexponential/unique_thinning_elimination_holdout.py",
+  "exit_code": 124,
+  "length": 4,
+  "pool_size": 12,
+  "prime": 31,
+  "protocol": "unique_thinning_elimination_holdout_protocol.md",
+  "script_commit": "b658ef537d",
+  "status": "censored_timeout",
+  "stderr_bytes": 0,
+  "stdout_bytes": 0,
+  "timeout_seconds": 120
+}

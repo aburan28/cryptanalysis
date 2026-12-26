@@ -1,0 +1,26 @@
+{
+  "schema": "ecc2k130.dual_unary_seed_manifest/v1",
+  "curve": "ECC2K-130 K0 over GF(2^131)",
+  "target_generator": "SHA-256(tag/counter), low 131 bits little-endian, first canonical rational lift, [4] projection",
+  "target_tags": [
+    "ecc2k130/dual-unary/v1/0",
+    "ecc2k130/dual-unary/v1/1"
+  ],
+  "counter_start": 0,
+  "counter_limit_exclusive": 100000,
+  "query_order": [
+    "blind-0-branch-0",
+    "blind-0-branch-1",
+    "blind-0-branch-2",
+    "blind-0-branch-3",
+    "blind-1-branch-0",
+    "blind-1-branch-1",
+    "blind-1-branch-2",
+    "blind-1-branch-3"
+  ],
+  "solver_conflict_budget": 1000000,
+  "query_wall_cap_s": 60,
+  "address_space_cap_bytes": 4294967296,
+  "max_models": 1,
+  "randomized_choices": "none beyond SHA-256 coordinate streams"
+}

@@ -1,0 +1,8 @@
+
+running 1 test
+test eleven::cm19_three_periods ... {"arcs":[[242433,424655],[266052,276375],[269913,35640],[326089,649715],[524004,210265],[685878,161425]]}
+{"cross":265997,"sufficient":2131512,"tails":[227,27]}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 38 filtered out; finished in 0.03s
+

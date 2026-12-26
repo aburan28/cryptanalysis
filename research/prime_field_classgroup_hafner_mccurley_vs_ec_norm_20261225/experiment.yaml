@@ -1,0 +1,206 @@
+schema: crypto.experiment/v1
+id: EXP-PCHM-001
+version: 1
+title: Imaginary quadratic class group Cl(Delta) Hafner-McCurley L[1/2] index calculus vs prime-field E(F_p) norm decoupling and End(E) commutativity
+status: draft
+owner: antigravity-wave77a
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - class-group
+  - hafner-mccurley
+  - binary-quadratic-forms
+  - endomorphism-commutativity
+  - multiplicative-norm
+  - semaev-s3
+  - lean4
+links:
+  protocol: research/prime_field_classgroup_hafner_mccurley_vs_ec_norm_20261225/PROTOCOL.md
+  results: research/prime_field_classgroup_hafner_mccurley_vs_ec_norm_20261225/REPORT.md
+question:
+  summary: >-
+    Contrast live subexponential L_|Delta|[1/2] Hafner-McCurley smooth binary quadratic form
+    index calculus in imaginary quadratic class groups Cl(Delta) against prime-order elliptic
+    curves E(F_p), auditing End(E)=O_K principal-ideal commutativity, multiplicative
+    point-norm decoupling, smooth-x S_3 enrichment, and live end-to-end DLP scaling [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        On 16 prime-class-number fundamental discriminants (16b..36b |Delta|), does exact
+        binary quadratic form arithmetic achieve 100% Gauss group-law and 51,200/51,200
+        prime-form norm factorization match, and does live cold Hafner-McCurley IC achieve
+        alpha_HM < 0.38 < 0.50 = alpha_rho while beating Cl(Delta) <-1>-rho in both group ops
+        and wall time at 30b..36b [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 16 prime-order CM curves (Delta_K in {-3, -4, -11, -19}, 14b..20b), do 1,280/1,280
+        explicit principal-ideal endomorphism evaluations satisfy alpha(Q)==[k]alpha(P)==[lambda]Q
+        with exact linear-system rank_gain == 0 [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 32 prime-order E(F_p) curves (12b..20b, 51,200 smooth-x points), does E(F_p)
+        obey Dickman smoothness density (~1.00x) yet show ~0.0% multiplicative-to-additive
+        match (vs 100.0% in Cl(Delta)), ~1.00x null S_3 2-split enrichment (|Z| < 2), and
+        100% loss of m=2 S_3 IC (alpha >= 0.65) to E(F_p) <-1>-rho (alpha ~ 0.50) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can exact SL_2(Z) discriminant invariance, Lagrange 3a^2 <= |Delta|, Dirichlet norm
+        multiplicativity, End(E) zero-information commutativity, and the m=2 Omega(p^(2/3)) vs
+        O(sqrt(p)) separation be proved constructively in zero-dep core Lean 4 v4.34.1 with
+        >= 80 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        100% Gauss group-law (3,200/3,200) and smooth prime-form factorization (51,200/51,200)
+        verify exactly; live Hafner-McCurley IC (64/64 verified) scales at alpha_HM < 0.38 vs
+        Cl(Delta) <-1>-rho (64/64 verified, alpha_rho ~ 0.50) and beats Cl(Delta) rho in both
+        ops and wall time at 30b..36b [pcc:unverified].
+      confidence: 0.96
+    - id: P2
+      about: [Q2]
+      text: >-
+        All 1,280/1,280 principal-ideal endomorphism checks across Delta_K in {-3,-4,-11,-19}
+        verify exact alpha(Q)==[k]alpha(P)==[lambda]Q and exact rank_gain == 0 [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        E(F_p) smooth-x points obey Dickman density (~1.00x) yet yield ~0.0% multiplicative
+        homomorphism match (vs 100.0% in Cl(Delta)) and ~1.00x null S_3 2-split enrichment
+        (pooled |Z| < 2.0) across 51,200 vs 51,200 probes [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q3]
+      text: >-
+        On 32 prime-order E(F_p) curves (12b..20b), 128/128 <-1>-rho solves (alpha ~ 0.50)
+        beat 32/32 m=2 S_3 IC solves (alpha >= 0.65, 100% S_3==0 verified) on 32/32 curves
+        in both ops and wall time [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q4]
+      text: >-
+        lean/ClassGroupHafnerMcCurleyVsEcNorm.lean compiles in < 15 s under leanprover/lean4:v4.34.1
+        with >= 80 constructive theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-classgroup-hafner-mccurley-vs-ec-norm-20261225
+paths:
+  root: research/prime_field_classgroup_hafner_mccurley_vs_ec_norm_20261225
+  out: research/prime_field_classgroup_hafner_mccurley_vs_ec_norm_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust classgroup/EC crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_classgroup_hafner_mccurley_vs_ec_norm_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_classgroup_hafner_mccurley_vs_ec_norm_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_classgroup_hafner_mccurley_vs_ec_norm_20261225/native/target/release/prime_cl_hm_vs_ec
+      - --seeds
+      - research/prime_field_classgroup_hafner_mccurley_vs_ec_norm_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-classgroup-hafner-mccurley-vs-ec-norm/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-classgroup-hafner-mccurley-vs-ec-norm/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        3,200/3,200 group-law triples, 51,200/51,200 prime-form factorizations, 64/64 HM IC and
+        64/64 Cl(Delta) rho solves verify; alpha_HM < 0.38 < alpha_rho; HM beats Cl(Delta) rho
+        in both ops and wall time at upper bit-sizes (30b..36b) [pcc:unverified].
+      verdict: >-
+        Positive Control A confirmed: Cl(Delta) achieves genuine live sub-rho L[1/2] Hafner-McCurley
+        index calculus directly driven by its exact multiplicative reduced-form norm [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        1,280/1,280 explicit CM principal-ideal endomorphism checks across Delta_K in {-3,-4,-11,-19}
+        verify alpha(Q)==[k]alpha(P)==[lambda]Q with rank_gain == 0 [pcc:unverified].
+      verdict: >-
+        Positive Control B confirmed: End(E)=O_K principal ideals commute with [k] and act as
+        known scalars mod N, contributing 0 independent equations for k [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        51,200 E(F_p) smooth-x points obey Dickman density (~1.00x) with ~0.0% multiplicative
+        homomorphism match and ~1.00x null S_3 2-split enrichment (pooled |Z| < 2.0), while
+        E(F_p) m=2 S_3 IC (32/32 verified, alpha >= 0.65) loses on 32/32 curves to E(F_p)
+        <-1>-rho (128/128 verified, alpha ~ 0.50) [pcc:unverified].
+      verdict: >-
+        Core cold E(F_p) obstruction confirmed: absence of a multiplicative point-norm homomorphism
+        decouples coordinate smoothness from group relations and locks prime-order E(F_p) at
+        Omega(sqrt(N)) [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        lean/ClassGroupHafnerMcCurleyVsEcNorm.lean builds in < 15 s with >= 80 constructive
+        theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      verdict: >-
+        SL_2(Z) invariance, Lagrange bound, Dirichlet norm multiplicativity, End(E) zero-information
+        commutativity, and m=2 Omega(p^(2/3)) vs O(sqrt(p)) separation certified in Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Cl(Delta) group-law, prime-form factorization, or DLP verification failure.
+    - Any CM endomorphism commutativity failure or nonzero rank_gain.
+    - Any E(F_p) DLP verification failure or S_3!=0 relation mismatch.
+    - Any sorry, custom axiom, or native_decide in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_classgroup_hafner_mccurley_vs_ec_norm_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_classgroup_hafner_mccurley_vs_ec_norm_20261225/REPORT.md
+    - research/prime_field_classgroup_hafner_mccurley_vs_ec_norm_20261225/REPORT.svg
+    - research/prime_field_classgroup_hafner_mccurley_vs_ec_norm_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-classgroup-hafner-mccurley-vs-ec-norm
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

@@ -1,0 +1,6 @@
+name = "hellmanRainbowCk18PrecompEcWall"
+version = "0.1.0"
+defaultTargets = ["HellmanRainbowCk18PrecompEcWall"]
+
+[[lean_lib]]
+name = "HellmanRainbowCk18PrecompEcWall"

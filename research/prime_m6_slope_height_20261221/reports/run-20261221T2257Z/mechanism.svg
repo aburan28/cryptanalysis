@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240" role="img" aria-label="Bounded-height modular chord slope six-sum mechanism">
+<rect width="900" height="240" fill="#f8fafc"/><text x="28" y="35" font-family="sans-serif" font-size="21" font-weight="bold" fill="#172235">Small rational slopes filter six-summand witnesses</text>
+<g font-family="sans-serif" font-size="15" fill="#172235" text-anchor="middle">
+<rect x="22" y="70" width="166" height="91" rx="11" fill="#dceafe" stroke="#4677ba"/><text x="105" y="103">a/b mod p</text><text x="105" y="129">|a|, b ≤ H</text>
+<rect x="231" y="70" width="166" height="91" rx="11" fill="#e1f5ed" stroke="#2b8b69"/><text x="314" y="103">line through Pᵢ</text><text x="314" y="129">quadratic roots</text>
+<rect x="440" y="70" width="166" height="91" rx="11" fill="#fff1d8" stroke="#b57823"/><text x="523" y="103">M full-point pairs</text><text x="523" y="129">pair + one F point</text>
+<rect x="649" y="70" width="227" height="91" rx="11" fill="#f9e2e2" stroke="#b55c5c"/><text x="762" y="103">three-sum table lookup</text><text x="762" y="129">Ω(N³ + r/N²) cold</text>
+</g><g stroke="#66788f" stroke-width="2" fill="none"><path d="M188 116h36"/><path d="M397 116h36"/><path d="M606 116h36"/></g><g fill="#66788f"><path d="M224 116l-8-5v10z"/><path d="M433 116l-8-5v10z"/><path d="M642 116l-8-5v10z"/></g>
+<text x="28" y="207" font-family="sans-serif" font-size="13" fill="#4d5f75">Full-point equality · failed roots and probes charged · frozen run 20261221T2257Z · component only</text>
+</svg>

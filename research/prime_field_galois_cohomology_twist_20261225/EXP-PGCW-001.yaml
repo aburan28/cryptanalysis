@@ -1,0 +1,218 @@
+schema: crypto.experiment/v1
+id: EXP-PGCW-001
+version: 1
+title: Galois Cohomology Twist Classification, Lang Exact Sequence, Active Smooth-Twist Attacks, and Cold E(F_p) Orthogonality Wall
+status: draft
+owner: antigravity-wave83d
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - galois-cohomology
+  - quadratic-twist
+  - lang-theorem
+  - invalid-curve-attack
+  - pohlig-hellman
+  - lean4
+links:
+  protocol: research/prime_field_galois_cohomology_twist_20261225/PROTOCOL.md
+  results: research/prime_field_galois_cohomology_twist_20261225/REPORT.md
+question:
+  summary: >-
+    Test rigorously why a smooth quadratic twist E^(d)(F_p) breaks ECDLP in sub-rho time
+    under an active x-only scalar-multiplication oracle yet yields zero speedup and zero
+    leakage on cold prime-order E(F_p) instances due to gcd(N, 2(p+1)-N)=1 and Frobenius
+    eigenspace orthogonality psi(E(F_p)) intersect E^(d)(F_p) = {O} [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do exact H^1(G_{F_p}, Aut(E)) twist-order sum laws hold 100% across 36 primes
+        (2 generic, 4 quartic j=1728, 6 sextic j=0), and does a live active x-only
+        smooth-twist Pohlig-Hellman attack recover 24/24 prime-order keys (12b..22b)
+        at OLS slope < 0.25 beating matched W=16 <-1>-rho by 10x..100x+ at 18b..22b
+        [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does the explicit F_{p^2} twist isomorphism psi(x,y)=(dx,duy) verify 100% exact
+        homomorphism, anti-rationality Frob_p(psi(P))=-psi(P), and disjointness across
+        28 curves (>2,800 pairs), and does the Lang map L(P)=Frob_p(P)-P verify exact
+        ker(L)=E(F_p) and im(L)=E(F_{p^2})^- on 12 small curves [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 smooth-twist (Cohort S) vs 28 hard-twist (Cohort H) cold prime-order
+        E(F_p) curves (12b..18b, 28,000 cold targets), do exact coprimality gcd(N,#E^(d))=1,
+        zero twist-observable leakage (AUC in [0.493,0.507], MI_bc<=0.0002 bits), and
+        m=2 S_3 smoothness density parity (ratio ~1.00) hold [pcc:unverified]?
+    - id: Q4
+      text: >-
+        In head-to-head live benchmarks on Cohort S and Cohort H (12b..18b), does active
+        x-only PH scale at OLS < 0.25 while cold W=16 <-1>-rho shows ~0.50 slope and
+        ~1.00x parity between Cohort S and Cohort H, and does psi-lifted F_{p^2} rho
+        exhibit exact 1.0000x group-op parity with strict F_{p^2} fmul overhead
+        [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can quadratic/quartic/sextic twist order laws, prime-order twist coprimality,
+        Hom(Z/NZ, Z/MZ)={0}, F_{p^2} twist isomorphism equations, and Lang kernel/image
+        Frobenius eigenspace orthogonality be machine-checked in zero-dep core Lean 4
+        v4.34.1 with >= 105 theorems, 0 sorry, and < 15 s build [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        36/36 primes verify exact Generic (2(p+1)), Quartic (4(p+1)), and Sextic (6(p+1))
+        twist order sums; live active x-only smooth-twist PH recovers 24/24 verified keys
+        (12b..22b) at OLS slope < 0.25 << 0.50, beating matched W=16 <-1>-rho by 10x..100x+
+        at 18b..22b [pcc:unverified].
+      confidence: 0.98
+    - id: P2
+      about: [Q2]
+      text: >-
+        psi(x,y)=(dx,duy) verifies 100.0% homomorphism, anti-rationality, and disjointness
+        across 3,360 random pairs on 28 curves; Lang map L(P)=Frob_p(P)-P verifies 100.0%
+        exact ker/im/direct-sum sequence across 12 small curves [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        56/56 curves verify gcd(N,#E^(d))=1; 28,000 cold targets show AUC in [0.493,0.507]
+        and MI_bc <= 0.0002 bits across twist observables; Cohort S vs Cohort H m=2 S_3
+        density ratio falls in [0.97, 1.03] [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q4]
+      text: >-
+        Active x-only PH recovers 28/28 Cohort S keys at OLS < 0.25; cold W=16 <-1>-rho
+        verifies 112/112 Cohort S and 112/112 Cohort H keys at ~0.50 slope and ~1.00x ratio;
+        twist_lift_fp2_rho_w16 verifies 112/112 keys with exact 1.0000x ec_ops parity and
+        >= 3.0x F_{p^2} fmul overhead [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q5]
+      text: >-
+        lean/GaloisCohomologyTwistInvariance.lean compiles cleanly under
+        leanprover/lean4:v4.34.1 in < 15 s with >= 105 public theorems, 0 sorry, and
+        standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-galois-cohomology-twist-20261225
+paths:
+  root: research/prime_field_galois_cohomology_twist_20261225
+  out: research/prime_field_galois_cohomology_twist_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust Galois cohomology and twist probe and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_galois_cohomology_twist_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_galois_cohomology_twist_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1 through 4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_galois_cohomology_twist_20261225/native/target/release/prime_galois_twist
+      - --seeds
+      - research/prime_field_galois_cohomology_twist_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-galois-cohomology-twist/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-galois-cohomology-twist/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        36/36 twist order sum laws hold (Generic/Quartic/Sextic), 24/24 active x-only
+        smooth-twist PH solves verify [k_rec]G==Q with OLS slope < 0.25 << 0.50, and active
+        PH beats matched W=16 <-1>-rho by >= 10x at 18b..22b [pcc:unverified].
+      verdict: >-
+        Positive Control A confirmed: smooth quadratic twists completely break active x-only
+        scalar-multiplication oracles [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        3,360/3,360 psi pairs verify exact homomorphism, anti-rationality, and disjointness,
+        and 12/12 small curves verify exact Lang ker(L)=E(F_p) and im(L)=E(F_{p^2})^-
+        [pcc:unverified].
+      verdict: >-
+        Positive Control B confirmed: explicit F_{p^2} twist isomorphism maps E(F_p) into
+        the orthogonal anti-rational Frobenius eigenspace [pcc:unverified].
+    - id: R3
+      about: [Q3, Q4]
+      when: >-
+        56/56 curves verify gcd(N,#E^(d))=1, 28,000 cold targets show zero twist leakage
+        (AUC in [0.493,0.507], MI_bc<=0.0002), m=2 S_3 density ratio is ~1.00, cold rho
+        verifies 112/112 Cohort S vs 112/112 Cohort H at ~1.00x parity, and psi-lifted
+        F_{p^2} rho verifies 112/112 with exact 1.0000x ec_ops parity and >= 3x fmul
+        overhead [pcc:unverified].
+      verdict: >-
+        Cold prime-order E(F_p) twist-orthogonality wall confirmed: smooth quadratic twists
+        yield zero speedup and zero leakage without an active off-curve oracle [pcc:unverified].
+    - id: R4
+      about: [Q5]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 105 theorems, 0 sorry, and standard
+        axioms only [pcc:unverified].
+      verdict: >-
+        Galois cohomology twist classification, coprimality, zero rational homomorphisms,
+        and Lang eigenspace orthogonality certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any H^1 twist order sum mismatch across the 36 primes.
+    - Any failed [k_rec]G==Q verification in active PH or cold/lifted Pollard rho.
+    - Any psi homomorphism, anti-rationality, disjointness, or Lang exact-sequence mismatch.
+    - Any coprimality failure gcd(N,#E^(d)) != 1 or S_3!=0 hit mismatch.
+    - Any sorry, custom axiom, or native_decide in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_galois_cohomology_twist_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_galois_cohomology_twist_20261225/REPORT.md
+    - research/prime_field_galois_cohomology_twist_20261225/REPORT.svg
+    - research/prime_field_galois_cohomology_twist_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-galois-cohomology-twist
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

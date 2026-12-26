@@ -1,0 +1,8 @@
+[package]
+name = "prime_addchain_slp_ggm"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "prime_addchain_slp_ggm"
+path = "src/main.rs"

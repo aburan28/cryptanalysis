@@ -1,0 +1,29 @@
+\input{lift-common}
+\begin{document}
+\heading{RATIONAL LIFTS / GA--GH}{One recovery map for five quotient families}
+Let $Q$ be a geometric point of the CM19 trace kernel representing a rational point of one of the exceptional quotients. Its unique rational lift $P$ can be recovered without the graph parameter. Write $F$ for Frobenius and $T=F^{11}$.
+\[
+ P=(1+T^{10}+T^{11}-T^{16}-T^{22})Q
+  =(T^{322}+T^{351}-1)Q.
+\]
+The difference $Q-P$ has two possible components. On the primary part at eleven, $T$ acts by seven. On the exceptional part it acts by 5554 modulo 19183. Both polynomials annihilate both components and take the value one at one.
+\subhead{The cost of shortening the sum}
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Signed terms & Direct additions & Least degree in $F$\\
+\midrule
+\evidence{gg/tests.stdout}{Three}&2&3,861\\
+\evidence{ge/tests.stdout}{Five}&4&242\\
+\evidence{gh/tests.stdout}{Seven, nine}&6, 8&$>100$, $>64$\\
+\evidence{gh/tests.stdout}{Eleven, thirteen}&10, 12&$>42$, $>32$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These bounds require coefficient sum one. \evidence{gf/tests.stdout}{Kernel checks} use both exceptional components and a fourth-order root modulo eleven. A nonzero exceptional component needs extension degree 35,167. The formulas assume a valid lift. They do not identify the graph or validate membership.
+\subhead{Rational coordinates}
+The \evidence{gc/tests.stdout}{minimum common endomorphism degree} is $11^5\cdot19183^4$. On two matched source panels, \evidence{gd/tests.stdout}{reduced expressions} saved 8,038,961 base products per round-trip panel against centered scalars. Literal forward evaluation regressed. These comparisons exclude lifting and solving discrete logarithms.
+\par
+Four \evidence{ga/tests.stdout}{additional units} reduced the largest exponent for the two rational corrections to 14 and 13 in a \evidence{gb/tests.stdout}{fixed nine-generator search}. Exponent bounds alone give no evaluation cost.
+\finishreport
+\end{document}

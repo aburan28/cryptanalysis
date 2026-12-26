@@ -1,0 +1,6 @@
+name = "ecdsaLatticeRecurrenceVsCold"
+version = "0.1.0"
+defaultTargets = ["EcdsaLatticeRecurrenceVsCold"]
+
+[[lean_lib]]
+name = "EcdsaLatticeRecurrenceVsCold"

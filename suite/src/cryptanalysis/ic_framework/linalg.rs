@@ -35,15 +35,62 @@ fn mulmod(a: u64, b: u64, m: u64) -> u64 {
     ((a as u128 * b as u128) % m as u128) as u64
 }
 
+// ── Increment 50: division-free products by a fixed multiplier ──────
+//
+// The same Shoup scheme `koblitz_sparse_la` uses — this file keeps its
+// own add/sub/mul/inv helpers, so it keeps its own fixed-multiplier
+// helper too.  `mulmod` divides a `u128` by the modulus (`__umodti3`),
+// and that division was the LA's per-entry cost: the pivot
+// normalization scales every entry by one fixed inverse, and
+// `sparse_sub_scaled` scales every merged entry by one fixed factor.
+// With `ws = ⌊w·2⁶⁴/m⌋`, each product becomes a multiply, a shift and
+// a conditional fold.  Needs `m < 2⁶³` (the Shoup bound); wider
+// moduli keep the plain division inside `FixedMul::mul`.
+
+/// `x mod m` for `x < 2m`: `x − m` wraps past `x` exactly when `x < m`,
+/// so the smaller of the two is the residue.  Written as `min` it
+/// compiles to a conditional move.
 #[inline(always)]
-fn mul_with_recip(a: u64, b: u64, m: u64, recip: Option<U32Reciprocal>) -> u64 {
-    if let Some(r) = recip {
-        r.mul(a as u32, b as u32)
-    } else {
-        mulmod(a, b, m)
-    }
+fn fold_once(x: u64, m: u64) -> u64 {
+    x.min(x.wrapping_sub(m))
 }
 
+/// `w·t mod m` for a fixed `w < m < 2⁶³` and any `t`, by Shoup's method
+/// with `ws = ⌊w·2⁶⁴/m⌋`: writing `ws = (w·2⁶⁴ − e)/m` with `0 ≤ e < m`,
+/// `q = ⌊ws·t/2⁶⁴⌋` is `⌊w·t/m⌋` or one less, so `w·t − q·m` lies in
+/// `[0, 2m)` and one conditional subtraction makes it canonical.
+#[inline]
+fn mulmod_shoup(w: u64, ws: u64, t: u64, m: u64) -> u64 {
+    let q = ((ws as u128 * t as u128) >> 64) as u64;
+    fold_once(w.wrapping_mul(t).wrapping_sub(q.wrapping_mul(m)), m)
+}
+
+/// Multiplication by one fixed residue: Shoup's method when `m < 2⁶³`,
+/// the `u128` division otherwise.  Its set-up costs one division, so it
+/// pays wherever the same factor scales more than a couple of entries.
+#[derive(Clone, Copy, Debug)]
+struct FixedMul {
+    w: u64,
+    /// `⌊w·2⁶⁴/m⌋`, or `None` when the modulus is too wide for it.
+    ws: Option<u64>,
+}
+
+impl FixedMul {
+    #[inline]
+    fn new(w: u64, m: u64) -> Self {
+        debug_assert!(w < m, "a fixed multiplier must be reduced");
+        let ws = (m >> 63 == 0).then(|| (((w as u128) << 64) / m as u128) as u64);
+        Self { w, ws }
+    }
+
+    #[inline]
+    fn mul(self, t: u64, m: u64) -> u64 {
+        match self.ws {
+            Some(ws) => mulmod_shoup(self.w, ws, t, m),
+            None => mulmod(self.w, t, m),
+        }
+    }
+}
 fn invmod(a: u64, m: u64) -> Option<u64> {
     let (mut r0, mut r1) = (m as i128, (a % m) as i128);
     let (mut t0, mut t1) = (0i128, 1i128);
@@ -61,39 +108,41 @@ fn invmod(a: u64, m: u64) -> Option<u64> {
 /// A sparse row: `(column, coefficient)` sorted by column, no zeros.
 type Sparse = Vec<(usize, u64)>;
 
-/// `a − f·b` into `out` (reusing `out`'s allocation), counting one `row_op` per non-zero touched.
-#[inline]
-fn sparse_sub_scaled_into(
-    a: &[(usize, u64)],
-    f: u64,
-    b: &[(usize, u64)],
-    m: u64,
-    recip: Option<U32Reciprocal>,
-    ops: &mut u64,
-    out: &mut Sparse,
-) {
-    out.clear();
-    out.reserve(a.len() + b.len());
+/// `a − f·b`, both sparse and sorted, counting one `row_op` per
+/// non-zero touched.
+fn sparse_sub_scaled(a: &Sparse, f: u64, b: &Sparse, m: u64, ops: &mut u64) -> Sparse {
+    // Increment 50: the scaling factor is fixed across the merge —
+    // Shoup's fixed-multiplier product (or the plain division for a
+    // modulus >= 2⁶³) instead of a u128 division per merged entry.
+    let fm = FixedMul::new(f, m);
+    let mut out = Vec::with_capacity(a.len() + b.len());
     let (mut i, mut j) = (0, 0);
-    while i < a.len() && j < b.len() {
-        let (ca, va) = a[i];
-        let (cb, vb) = b[j];
-        if ca == cb {
-            let v = submod(va, mul_with_recip(f, vb, m, recip), m);
-            *ops += 1;
-            if v != 0 {
-                out.push((ca, v));
+    while i < a.len() || j < b.len() {
+        match (a.get(i), b.get(j)) {
+            (Some(&(ca, va)), Some(&(cb, vb))) if ca == cb => {
+                let v = submod(va, fm.mul(vb, m), m);
+                *ops += 1;
+                if v != 0 {
+                    out.push((ca, v));
+                }
+                i += 1;
+                j += 1;
             }
-            i += 1;
-            j += 1;
-        } else if ca < cb {
-            out.push((ca, va));
-            i += 1;
-        } else {
-            let v = submod(0, mul_with_recip(f, vb, m, recip), m);
-            *ops += 1;
-            if v != 0 {
-                out.push((cb, v));
+            (Some(&(ca, va)), Some(&(cb, _))) if ca < cb => {
+                out.push((ca, va));
+                i += 1;
+            }
+            (Some(&(ca, va)), None) => {
+                out.push((ca, va));
+                i += 1;
+            }
+            (_, Some(&(cb, vb))) => {
+                let v = submod(0, fm.mul(vb, m), m);
+                *ops += 1;
+                if v != 0 {
+                    out.push((cb, v));
+                }
+                j += 1;
             }
             j += 1;
         }
@@ -333,11 +382,15 @@ impl StructuredGauss {
             .min_by_key(|&(c, _)| (self.weight[c], c))
             .expect("non-empty row");
         let inv = invmod(pv, m).expect("prime modulus");
-        for (_, v) in self.scratch_a.iter_mut() {
-            *v = mul_with_recip(*v, inv, m, recip);
+        // Increment 50: the pivot inverse is fixed across the row —
+        // Shoup's fixed-multiplier product (or the plain division for a
+        // modulus >= 2⁶³) instead of a u128 division per entry.
+        let fm = FixedMul::new(inv, m);
+        for (_, v) in row.iter_mut() {
+            *v = fm.mul(*v, m);
             self.row_ops += 1;
         }
-        rhs = mul_with_recip(rhs, inv, m, recip);
+        rhs = fm.mul(rhs, m);
         self.row_ops += 1;
 
         let mut row = Vec::with_capacity(self.scratch_a.len());

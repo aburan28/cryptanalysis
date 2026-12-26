@@ -1,0 +1,253 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760">
+<style>
+  text { font-family: DejaVu Sans, Arial, Helvetica, sans-serif; fill: #18212b; }
+  .title { font-size: 16.0px; font-weight: 700; }
+  .subtitle { font-size: 9.6px; fill: #475569; }
+  .ptitle { font-size: 12.0px; font-weight: 700; fill: #0f172a; }
+  .axis { stroke: #334155; stroke-width: 1.1; }
+  .grid { stroke: #e2e8f0; stroke-width: 0.8; stroke-dasharray: 3,3; }
+  .tick { font-size: 9.0px; fill: #475569; }
+  .lbl { font-size: 9.6px; font-weight: 600; fill: #334155; }
+  .note { font-size: 8.6px; fill: #334155; }
+  .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+</style>
+<rect x="0" y="0" width="1120" height="760" fill="#f8fafc"/>
+<text x="24" y="27" class="title">Wave 64A: Prime-Field E(F_p) O(1)-RAM Vieta Slope Sieve (m = 2, 3) &amp; Last-Coefficient Wraparound Barrier</text>
+<text x="24" y="44" class="subtitle">PRIME-VIETA-SLOPE-LINE-SIEVE-20261225 | P1A: 100.0% recall (155/155 m=2, 10/10 m=3) | P1B: 10/10 F_p* 2D line sieve | P2: 307.5k m=2 + 481.9k m=3 | P3: 64/64 verified | P4: 85 Lean 4 thms [pcc:unverified]</text>
+<rect x="20" y="56" width="530" height="330" class="card"/>
+<rect x="570" y="56" width="530" height="330" class="card"/>
+<rect x="20" y="404" width="530" height="338" class="card"/>
+<rect x="570" y="404" width="530" height="338" class="card"/>
+<text x="34" y="78" class="ptitle">A. Positive Control 1B: F_p* 2D Line Sieve vs Pollard rho (24..32b)</text>
+<line x1="78" y1="319.9" x2="528" y2="319.9" class="grid"/>
+<text x="71" y="322.9" text-anchor="end" class="tick">2^11</text>
+<line x1="78" y1="283.8" x2="528" y2="283.8" class="grid"/>
+<text x="71" y="286.8" text-anchor="end" class="tick">2^12</text>
+<line x1="78" y1="247.7" x2="528" y2="247.7" class="grid"/>
+<text x="71" y="250.7" text-anchor="end" class="tick">2^13</text>
+<line x1="78" y1="211.6" x2="528" y2="211.6" class="grid"/>
+<text x="71" y="214.6" text-anchor="end" class="tick">2^14</text>
+<line x1="78" y1="175.5" x2="528" y2="175.5" class="grid"/>
+<text x="71" y="178.5" text-anchor="end" class="tick">2^15</text>
+<line x1="78" y1="139.3" x2="528" y2="139.3" class="grid"/>
+<text x="71" y="142.3" text-anchor="end" class="tick">2^16</text>
+<line x1="78" y1="103.2" x2="528" y2="103.2" class="grid"/>
+<text x="71" y="106.2" text-anchor="end" class="tick">2^17</text>
+<line x1="99.8" y1="96" x2="99.8" y2="338" class="grid"/>
+<text x="99.8" y="352" text-anchor="middle" class="tick">22b</text>
+<line x1="187.2" y1="96" x2="187.2" y2="338" class="grid"/>
+<text x="187.2" y="352" text-anchor="middle" class="tick">24b</text>
+<line x1="274.6" y1="96" x2="274.6" y2="338" class="grid"/>
+<text x="274.6" y="352" text-anchor="middle" class="tick">26b</text>
+<line x1="362.0" y1="96" x2="362.0" y2="338" class="grid"/>
+<text x="362.0" y="352" text-anchor="middle" class="tick">28b</text>
+<line x1="449.4" y1="96" x2="449.4" y2="338" class="grid"/>
+<text x="449.4" y="352" text-anchor="middle" class="tick">30b</text>
+<line x1="78" y1="96" x2="78" y2="338" class="axis"/>
+<line x1="78" y1="338" x2="528" y2="338" class="axis"/>
+<path d="M99.8,286.5 L501.8,181.3" fill="none" stroke="#059669" stroke-width="1.9" stroke-dasharray="5,3"/>
+<path d="M99.8,302.8 L501.8,130.6" fill="none" stroke="#dc2626" stroke-width="1.9" stroke-dasharray="5,3"/>
+<circle cx="113.9" cy="283.4" r="3.6" fill="#059669"/>
+<rect x="110.7" y="296.3" width="6.4" height="6.4" fill="#dc2626"/>
+<circle cx="104.4" cy="283.5" r="3.6" fill="#059669"/>
+<rect x="101.2" y="303.7" width="6.4" height="6.4" fill="#dc2626"/>
+<circle cx="227.7" cy="258.2" r="3.6" fill="#059669"/>
+<rect x="224.5" y="231.6" width="6.4" height="6.4" fill="#dc2626"/>
+<circle cx="191.3" cy="254.5" r="3.6" fill="#059669"/>
+<rect x="188.1" y="253.8" width="6.4" height="6.4" fill="#dc2626"/>
+<circle cx="291.6" cy="248.4" r="3.6" fill="#059669"/>
+<rect x="288.4" y="221.1" width="6.4" height="6.4" fill="#dc2626"/>
+<circle cx="289.1" cy="238.7" r="3.6" fill="#059669"/>
+<rect x="285.9" y="227.2" width="6.4" height="6.4" fill="#dc2626"/>
+<circle cx="387.3" cy="204.8" r="3.6" fill="#059669"/>
+<rect x="384.1" y="175.0" width="6.4" height="6.4" fill="#dc2626"/>
+<circle cx="369.7" cy="211.7" r="3.6" fill="#059669"/>
+<rect x="366.5" y="181.1" width="6.4" height="6.4" fill="#dc2626"/>
+<circle cx="482.8" cy="191.8" r="3.6" fill="#059669"/>
+<rect x="479.6" y="124.3" width="6.4" height="6.4" fill="#dc2626"/>
+<circle cx="480.4" cy="182.5" r="3.6" fill="#059669"/>
+<rect x="477.2" y="150.5" width="6.4" height="6.4" fill="#dc2626"/>
+<rect x="88" y="108" width="268" height="52" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
+<circle cx="100" cy="123" r="3.6" fill="#059669"/>
+<text x="110" y="126" class="note">2D Line Sieve mod-muls (slope 0.317, 30-32b 2.13x win)</text>
+<rect x="96.8" y="135.8" width="6.4" height="6.4" fill="#dc2626"/>
+<text x="110" y="142" class="note">Pollard rho F_p* (slope 0.518, 40/40 verified)</text>
+<text x="98" y="155" class="note" style="fill:#0f766e">No mod-p wraparound: L(1/2) beats rho on 6/6 (28..32b)</text>
+<text x="303.0" y="374" text-anchor="middle" class="lbl">Subgroup order log2(q) [bits]</text>
+<text x="36" y="217.0" text-anchor="middle" class="lbl" transform="rotate(-90 36 217.0)">Modular multiplications (log2)</text>
+<text x="584" y="78" class="ptitle">B. Prime-Order E(F_p) m=2 Last-Coefficient e_2(m) mod p (307.5k Slopes)</text>
+<line x1="628" y1="298.3" x2="1078" y2="298.3" class="grid"/>
+<text x="621" y="301.3" text-anchor="end" class="tick">0.90x</text>
+<line x1="628" y1="258.7" x2="1078" y2="258.7" class="grid"/>
+<text x="621" y="261.7" text-anchor="end" class="tick">0.95x</text>
+<line x1="628" y1="219.0" x2="1078" y2="219.0" class="axis"/>
+<text x="621" y="222.0" text-anchor="end" class="tick">1.00x</text>
+<line x1="628" y1="179.3" x2="1078" y2="179.3" class="grid"/>
+<text x="621" y="182.3" text-anchor="end" class="tick">1.05x</text>
+<line x1="628" y1="139.7" x2="1078" y2="139.7" class="grid"/>
+<text x="621" y="142.7" text-anchor="end" class="tick">1.10x</text>
+<line x1="628" y1="100" x2="628" y2="338" class="axis"/>
+<line x1="628" y1="338" x2="1078" y2="338" class="axis"/>
+<rect x="628" y="202.8" width="450" height="32.4" fill="#10b981" fill-opacity="0.12"/>
+<rect x="629.4" y="217.0" width="12.1" height="121.0" fill="#2563eb" fill-opacity="0.72"/>
+<rect x="643.5" y="214.8" width="12.1" height="123.2" fill="#2563eb" fill-opacity="0.72"/>
+<rect x="657.5" y="222.0" width="12.1" height="116.0" fill="#2563eb" fill-opacity="0.72"/>
+<rect x="671.6" y="216.7" width="12.1" height="121.3" fill="#2563eb" fill-opacity="0.72"/>
+<rect x="685.7" y="216.0" width="12.1" height="122.0" fill="#2563eb" fill-opacity="0.72"/>
+<rect x="699.7" y="219.5" width="12.1" height="118.5" fill="#2563eb" fill-opacity="0.72"/>
+<rect x="713.8" y="228.5" width="12.1" height="109.5" fill="#2563eb" fill-opacity="0.72"/>
+<rect x="727.8" y="230.5" width="12.1" height="107.5" fill="#2563eb" fill-opacity="0.72"/>
+<rect x="741.9" y="207.7" width="12.1" height="130.3" fill="#2563eb" fill-opacity="0.72"/>
+<rect x="756.0" y="216.4" width="12.1" height="121.6" fill="#2563eb" fill-opacity="0.72"/>
+<rect x="770.0" y="228.0" width="12.1" height="110.0" fill="#2563eb" fill-opacity="0.72"/>
+<rect x="784.1" y="220.4" width="12.1" height="117.6" fill="#2563eb" fill-opacity="0.72"/>
+<rect x="798.2" y="215.2" width="12.1" height="122.8" fill="#2563eb" fill-opacity="0.72"/>
+<rect x="812.2" y="221.2" width="12.1" height="116.8" fill="#2563eb" fill-opacity="0.72"/>
+<rect x="826.3" y="210.5" width="12.1" height="127.5" fill="#2563eb" fill-opacity="0.72"/>
+<rect x="840.3" y="217.1" width="12.1" height="120.9" fill="#2563eb" fill-opacity="0.72"/>
+<rect x="854.4" y="214.8" width="12.1" height="123.2" fill="#2563eb" fill-opacity="0.72"/>
+<rect x="868.5" y="233.0" width="12.1" height="105.0" fill="#2563eb" fill-opacity="0.72"/>
+<rect x="882.5" y="215.3" width="12.1" height="122.7" fill="#2563eb" fill-opacity="0.72"/>
+<rect x="896.6" y="219.0" width="12.1" height="119.0" fill="#2563eb" fill-opacity="0.72"/>
+<rect x="910.7" y="216.8" width="12.1" height="121.2" fill="#2563eb" fill-opacity="0.72"/>
+<rect x="924.7" y="238.4" width="12.1" height="99.6" fill="#2563eb" fill-opacity="0.72"/>
+<rect x="938.8" y="218.2" width="12.1" height="119.8" fill="#2563eb" fill-opacity="0.72"/>
+<rect x="952.8" y="219.1" width="12.1" height="118.9" fill="#2563eb" fill-opacity="0.72"/>
+<rect x="966.9" y="219.9" width="12.1" height="118.1" fill="#2563eb" fill-opacity="0.72"/>
+<rect x="981.0" y="220.7" width="12.1" height="117.3" fill="#2563eb" fill-opacity="0.72"/>
+<rect x="995.0" y="210.9" width="12.1" height="127.1" fill="#2563eb" fill-opacity="0.72"/>
+<rect x="1009.1" y="214.3" width="12.1" height="123.7" fill="#2563eb" fill-opacity="0.72"/>
+<rect x="1023.2" y="215.9" width="12.1" height="122.1" fill="#2563eb" fill-opacity="0.72"/>
+<rect x="1037.2" y="220.9" width="12.1" height="117.1" fill="#2563eb" fill-opacity="0.72"/>
+<rect x="1051.3" y="216.0" width="12.1" height="122.0" fill="#2563eb" fill-opacity="0.72"/>
+<rect x="1065.3" y="213.3" width="12.1" height="124.7" fill="#2563eb" fill-opacity="0.72"/>
+<text x="628.0" y="352" text-anchor="middle" class="tick">0.00</text>
+<text x="740.5" y="352" text-anchor="middle" class="tick">0.25</text>
+<text x="853.0" y="352" text-anchor="middle" class="tick">0.50</text>
+<text x="965.5" y="352" text-anchor="middle" class="tick">0.75</text>
+<text x="1078.0" y="352" text-anchor="middle" class="tick">1.00</text>
+<rect x="636" y="106" width="434" height="44" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
+<text x="644" y="121" class="note">m=2: chi2=20.42 (p=0.926), KS p=0.787, Box Z=+0.30, Rels Z=+0.48 (302/293.7)</text>
+<text x="644" y="137" class="note">m=3 (481.9k pairs): 1 hit vs 0.725 exp (Z=+0.27); small-(m,b): 1413/1418 (Z=-0.09)</text>
+<text x="853.0" y="374" text-anchor="middle" class="lbl">Normalized residue e_2(m) / p in [0, 1) (32 uniform bins; green = +-2 sigma)</text>
+<text x="586" y="219.0" text-anchor="middle" class="lbl" transform="rotate(-90 586 219.0)">Bin count / uniform mean</text>
+<text x="34" y="426" class="ptitle">C. Cold ECDLP Shootout: ops30 Scaling (12..18b, 64/64 Verified)</text>
+<line x1="78" y1="686.2" x2="528" y2="686.2" class="grid"/>
+<text x="71" y="689.2" text-anchor="end" class="tick">2^10</text>
+<line x1="78" y1="639.3" x2="528" y2="639.3" class="grid"/>
+<text x="71" y="642.3" text-anchor="end" class="tick">2^13</text>
+<line x1="78" y1="592.4" x2="528" y2="592.4" class="grid"/>
+<text x="71" y="595.4" text-anchor="end" class="tick">2^16</text>
+<line x1="78" y1="545.6" x2="528" y2="545.6" class="grid"/>
+<text x="71" y="548.6" text-anchor="end" class="tick">2^19</text>
+<line x1="78" y1="498.7" x2="528" y2="498.7" class="grid"/>
+<text x="71" y="501.7" text-anchor="end" class="tick">2^22</text>
+<line x1="78" y1="451.8" x2="528" y2="451.8" class="grid"/>
+<text x="71" y="454.8" text-anchor="end" class="tick">2^25</text>
+<line x1="90.2" y1="444" x2="90.2" y2="694" class="grid"/>
+<text x="90.2" y="708" text-anchor="middle" class="tick">11b</text>
+<line x1="151.0" y1="444" x2="151.0" y2="694" class="grid"/>
+<text x="151.0" y="708" text-anchor="middle" class="tick">12b</text>
+<line x1="211.8" y1="444" x2="211.8" y2="694" class="grid"/>
+<text x="211.8" y="708" text-anchor="middle" class="tick">13b</text>
+<line x1="272.6" y1="444" x2="272.6" y2="694" class="grid"/>
+<text x="272.6" y="708" text-anchor="middle" class="tick">14b</text>
+<line x1="333.4" y1="444" x2="333.4" y2="694" class="grid"/>
+<text x="333.4" y="708" text-anchor="middle" class="tick">15b</text>
+<line x1="394.2" y1="444" x2="394.2" y2="694" class="grid"/>
+<text x="394.2" y="708" text-anchor="middle" class="tick">16b</text>
+<line x1="455.0" y1="444" x2="455.0" y2="694" class="grid"/>
+<text x="455.0" y="708" text-anchor="middle" class="tick">17b</text>
+<line x1="515.8" y1="444" x2="515.8" y2="694" class="grid"/>
+<text x="515.8" y="708" text-anchor="middle" class="tick">18b</text>
+<line x1="78" y1="444" x2="78" y2="694" class="axis"/>
+<line x1="78" y1="694" x2="528" y2="694" class="axis"/>
+<path d="M96.2,568.7 L509.8,454.3" fill="none" stroke="#dc2626" stroke-width="1.9" stroke-dasharray="5,3"/>
+<path d="M96.2,631.9 L509.8,528.3" fill="none" stroke="#d97706" stroke-width="1.9" stroke-dasharray="5,3"/>
+<path d="M96.2,684.5 L509.8,649.5" fill="none" stroke="#059669" stroke-width="1.9" stroke-dasharray="5,3"/>
+<circle cx="119.2" cy="578.4" r="3.4" fill="#dc2626"/>
+<rect x="116.4" y="629.2" width="5.6" height="5.6" fill="#d97706"/>
+<polygon points="119.2,677.2 115.7,684.2 122.7,684.2" fill="#059669"/>
+<circle cx="103.5" cy="561.9" r="3.4" fill="#dc2626"/>
+<rect x="100.7" y="627.0" width="5.6" height="5.6" fill="#d97706"/>
+<polygon points="103.5,680.9 100.0,687.9 107.0,687.9" fill="#059669"/>
+<circle cx="179.1" cy="533.1" r="3.4" fill="#dc2626"/>
+<rect x="176.3" y="604.2" width="5.6" height="5.6" fill="#d97706"/>
+<polygon points="179.1,670.1 175.6,677.1 182.6,677.1" fill="#059669"/>
+<circle cx="212.1" cy="538.8" r="3.4" fill="#dc2626"/>
+<rect x="209.3" y="596.0" width="5.6" height="5.6" fill="#d97706"/>
+<polygon points="212.1,675.8 208.6,682.8 215.6,682.8" fill="#059669"/>
+<circle cx="266.7" cy="518.3" r="3.4" fill="#dc2626"/>
+<rect x="263.9" y="580.2" width="5.6" height="5.6" fill="#d97706"/>
+<polygon points="266.7,666.6 263.2,673.6 270.2,673.6" fill="#059669"/>
+<circle cx="232.9" cy="516.2" r="3.4" fill="#dc2626"/>
+<rect x="230.1" y="587.9" width="5.6" height="5.6" fill="#d97706"/>
+<polygon points="232.9,668.6 229.4,675.6 236.4,675.6" fill="#059669"/>
+<circle cx="308.7" cy="514.6" r="3.4" fill="#dc2626"/>
+<rect x="305.9" y="578.2" width="5.6" height="5.6" fill="#d97706"/>
+<polygon points="308.7,662.3 305.2,669.3 312.2,669.3" fill="#059669"/>
+<circle cx="280.8" cy="521.6" r="3.4" fill="#dc2626"/>
+<rect x="278.0" y="583.2" width="5.6" height="5.6" fill="#d97706"/>
+<polygon points="280.8,662.2 277.3,669.2 284.3,669.2" fill="#059669"/>
+<circle cx="365.5" cy="493.7" r="3.4" fill="#dc2626"/>
+<rect x="362.7" y="559.5" width="5.6" height="5.6" fill="#d97706"/>
+<polygon points="365.5,666.7 362.0,673.7 369.0,673.7" fill="#059669"/>
+<circle cx="337.6" cy="514.4" r="3.4" fill="#dc2626"/>
+<rect x="334.8" y="590.1" width="5.6" height="5.6" fill="#d97706"/>
+<polygon points="337.6,659.3 334.1,666.3 341.1,666.3" fill="#059669"/>
+<circle cx="391.5" cy="499.3" r="3.4" fill="#dc2626"/>
+<rect x="388.7" y="563.4" width="5.6" height="5.6" fill="#d97706"/>
+<polygon points="391.5,655.9 388.0,662.9 395.0,662.9" fill="#059669"/>
+<circle cx="400.4" cy="486.6" r="3.4" fill="#dc2626"/>
+<rect x="397.6" y="552.2" width="5.6" height="5.6" fill="#d97706"/>
+<polygon points="400.4,656.6 396.9,663.6 403.9,663.6" fill="#059669"/>
+<circle cx="433.1" cy="471.5" r="3.4" fill="#dc2626"/>
+<rect x="430.3" y="538.2" width="5.6" height="5.6" fill="#d97706"/>
+<polygon points="433.1,647.0 429.6,654.0 436.6,654.0" fill="#059669"/>
+<circle cx="435.4" cy="452.5" r="3.4" fill="#dc2626"/>
+<rect x="432.6" y="536.6" width="5.6" height="5.6" fill="#d97706"/>
+<polygon points="435.4,654.1 431.9,661.1 438.9,661.1" fill="#059669"/>
+<circle cx="466.0" cy="475.1" r="3.4" fill="#dc2626"/>
+<rect x="463.2" y="542.3" width="5.6" height="5.6" fill="#d97706"/>
+<polygon points="466.0,646.3 462.5,653.3 469.5,653.3" fill="#059669"/>
+<circle cx="492.7" cy="458.7" r="3.4" fill="#dc2626"/>
+<rect x="489.9" y="524.6" width="5.6" height="5.6" fill="#d97706"/>
+<polygon points="492.7,647.2 489.2,654.2 496.2,654.2" fill="#059669"/>
+<rect x="86" y="450" width="252" height="54" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
+<line x1="94" y1="462" x2="108" y2="462" stroke="#dc2626" stroke-width="2.4"/>
+<text x="114" y="465" class="note">Vieta m=2 IC (O(1) RAM): slope 1.076</text>
+<line x1="94" y1="477" x2="108" y2="477" stroke="#d97706" stroke-width="2.4"/>
+<text x="114" y="480" class="note">MITM Hash m=2 IC (O(L) RAM): slope 0.975</text>
+<line x1="94" y1="492" x2="108" y2="492" stroke="#059669" stroke-width="2.4"/>
+<text x="114" y="495" class="note">Pollard rho W=16 (neg-map): slope 0.329</text>
+<text x="303.0" y="730" text-anchor="middle" class="lbl">Curve prime order log2(N) [bits]</text>
+<text x="36" y="569.0" text-anchor="middle" class="lbl" transform="rotate(-90 36 569.0)">Total ops30 = fmul + 30 finv (log2)</text>
+<text x="584" y="426" class="ptitle">D. 18-Bit Cold ECDLP Cost Ratio vs Pollard rho &amp; Summary Gates</text>
+<line x1="716.0" y1="448" x2="716.0" y2="594" class="grid"/>
+<text x="716.0" y="608" text-anchor="middle" class="tick">1x</text>
+<line x1="794.5" y1="448" x2="794.5" y2="594" class="grid"/>
+<text x="794.5" y="608" text-anchor="middle" class="tick">10x</text>
+<line x1="873.0" y1="448" x2="873.0" y2="594" class="grid"/>
+<text x="873.0" y="608" text-anchor="middle" class="tick">100x</text>
+<line x1="951.5" y1="448" x2="951.5" y2="594" class="grid"/>
+<text x="951.5" y="608" text-anchor="middle" class="tick">1000x</text>
+<line x1="1030.0" y1="448" x2="1030.0" y2="594" class="grid"/>
+<text x="1030.0" y="608" text-anchor="middle" class="tick">10000x</text>
+<line x1="716" y1="448" x2="716" y2="594" class="axis"/>
+<line x1="716" y1="594" x2="1030" y2="594" class="axis"/>
+<text x="708" y="475.3" text-anchor="end" class="note">Pollard rho W=16</text>
+<rect x="716" y="459.3" width="6.0" height="26.0" fill="#059669" fill-opacity="0.86" rx="3"/>
+<text x="728.0" y="475.3" class="note" style="font-weight:600">1.0x (2.5 KiB)</text>
+<text x="708" y="524.0" text-anchor="end" class="note">MITM Hash m=2 IC</text>
+<rect x="716" y="508.0" width="175.4" height="26.0" fill="#d97706" fill-opacity="0.86" rx="3"/>
+<text x="897.4" y="524.0" class="note" style="font-weight:600">171.4x (5.6 KiB)</text>
+<text x="708" y="572.7" text-anchor="end" class="note">Vieta Slope m=2 IC</text>
+<rect x="716" y="556.7" width="280.0" height="26.0" fill="#dc2626" fill-opacity="0.86" rx="3"/>
+<text x="1002.0" y="572.7" class="note" style="font-weight:600">3685.0x (128 B*)</text>
+<rect x="584" y="620" width="502" height="106" fill="#f8fafc" stroke="#cbd5e1" rx="5"/>
+<text x="592" y="638" class="note">Control 1A (Vieta Completeness): m=2 155/155 (100.0%, comp 15.5x..158.6x); m=3 10/10 (100.0%, 18.8x..129.4x)</text>
+<text x="592" y="657" class="note">Control 1B (F_p* 2D Line Sieve): 10/10 verified, mod-mul slope 0.317 vs rho 0.518 (2.13x win at 30-32b)</text>
+<text x="592" y="676" class="note">Panel 2 (Last-Coeff Wraparound): m=2 e_2 uniform (p_chi2=0.926, Z_rel=+0.48); m=3 1 hit / 481.9k pairs (Omega(p))</text>
+<text x="592" y="695" class="note">Panel 3 (18b Cold ECDLP, 64/64): Vieta 18.33M ops30 (21.7x &gt; MITM, 3,711x &gt; rho; *128 B finder RAM)</text>
+<text x="592" y="714" class="note">Panel 4 (Core Lean 4 v4.34.1): 85 constructive theorems, 0 sorry, [propext, Quot.sound]: W_m2 &gt;= 2cN, W_m3 &gt;= 6cLN &gt;&gt; sqrt(N)</text>
+</svg>

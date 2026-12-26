@@ -1,0 +1,22 @@
+{
+  "schema": "ecc2k130.dual_endpoint_stage/v1",
+  "stage": "control",
+  "command": [
+    "timeout",
+    "120s",
+    "/workspace/scratch/cryptanalysis/suite/target-dual-endpoint-cold/release/deps/cryptanalysis_suite-cf2329839714d407",
+    "--exact",
+    "cryptanalysis::cofactor_pullback_six_sat::tests::exact_six_dual_endpoint_fixed_witness_and_wrong_target",
+    "--nocapture"
+  ],
+  "returncode": 0,
+  "wall_cap_s": 120,
+  "address_space_cap_bytes": 4294967296,
+  "wall_s": 5.827709643999697,
+  "child_user_s": 3.3722959999999995,
+  "child_sys_s": 2.420191,
+  "peak_child_rss_kb": 629180,
+  "stdout_sha256": "cf3f69d6e4547f06b1ada2ce0dcb82c330e8f6f7b68a2edc284dae5eb24f0984",
+  "stderr_sha256": "f4966946c76fda511f1695eeefe4246208d6bf510b8e6ff71a05bb940ba66276",
+  "binary_sha256": "fbeb69259f1220ddbc8d7437ea9bfbcf3f2316e1eb55b270234f8e69b599749b"
+}

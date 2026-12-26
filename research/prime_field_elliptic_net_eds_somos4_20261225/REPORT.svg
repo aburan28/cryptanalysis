@@ -1,0 +1,250 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760">
+<style>
+  text { font-family: DejaVu Sans, Arial, Helvetica, sans-serif; fill: #18212b; }
+  .title { font-size: 16px; font-weight: 700; }
+  .subtitle { font-size: 9.5px; fill: #475569; }
+  .ptitle { font-size: 12px; font-weight: 700; fill: #0f172a; }
+  .axis { stroke: #334155; stroke-width: 1.1; }
+  .grid { stroke: #e2e8f0; stroke-width: 0.8; stroke-dasharray: 3,3; }
+  .tick { font-size: 9px; fill: #475569; }
+  .lbl { font-size: 9.6px; font-weight: 600; fill: #334155; }
+  .note { font-size: 8.7px; fill: #334155; }
+  .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+</style>
+<rect x="0" y="0" width="1120" height="760" fill="#f8fafc"/>
+<text x="24" y="27" class="title">Wave 61C: Prime-Field E(F_p) EDS (W_n), Somos-4 &amp; 2D Stange Elliptic Nets W(a,b) mod p Barrier</text>
+<text x="24" y="44" class="subtitle">PRIME-ELLIPTIC-NET-EDS-SOMOS4-20261225 | P1: 252/252 char-0 div &amp; 60/60 O(1) rec, 48/48 L=2, 96/96 lin-rank 2 | P2: 24 curves (8..14b) BM L/M=1.000 | P3: 96/96 full rank, 64/64 solves | P4: 84 Lean 4 theorems [pcc:unverified]</text>
+<rect x="20" y="56" width="530" height="328" class="card"/>
+<rect x="570" y="56" width="530" height="328" class="card"/>
+<rect x="20" y="402" width="530" height="338" class="card"/>
+<rect x="570" y="402" width="530" height="338" class="card"/>
+<text x="34" y="78" class="ptitle">A. Control Collapse vs Prime-Field Saturation (BM &amp; F_p-Rank)</text>
+<text x="34" y="92" class="note">Fib/Lucas L=2 &amp; linear net rank=2/r collapse vs prime-field E(F_p) 100% saturation [pcc:unverified]</text>
+<line x1="80" y1="336.0" x2="524" y2="336.0" class="grid"/>
+<text x="74" y="339.0" text-anchor="end" class="tick">0.00</text>
+<line x1="80" y1="285.6" x2="524" y2="285.6" class="grid"/>
+<text x="74" y="288.6" text-anchor="end" class="tick">0.25</text>
+<line x1="80" y1="235.1" x2="524" y2="235.1" class="grid"/>
+<text x="74" y="238.1" text-anchor="end" class="tick">0.50</text>
+<line x1="80" y1="184.7" x2="524" y2="184.7" class="grid"/>
+<text x="74" y="187.7" text-anchor="end" class="tick">0.75</text>
+<line x1="80" y1="134.2" x2="524" y2="134.2" class="grid"/>
+<text x="74" y="137.2" text-anchor="end" class="tick">1.00</text>
+<line x1="80" y1="110" x2="80" y2="336" class="axis"/>
+<line x1="80" y1="336" x2="524" y2="336" class="axis"/>
+<rect x="87.4" y="329.7" width="18.9" height="6.3" fill="#059669" rx="2"/>
+<rect x="109.2" y="134.2" width="18.9" height="201.8" fill="#dc2626" rx="2"/>
+<text x="107.8" y="349" text-anchor="middle" class="tick">BM M=64</text>
+<text x="96.8" y="325.7" text-anchor="middle" class="note">0.03</text>
+<rect x="142.9" y="332.8" width="18.9" height="3.2" fill="#059669" rx="2"/>
+<rect x="164.8" y="134.2" width="18.9" height="201.8" fill="#dc2626" rx="2"/>
+<text x="163.2" y="349" text-anchor="middle" class="tick">BM M=128</text>
+<rect x="198.4" y="334.0" width="18.9" height="2.0" fill="#059669" rx="2"/>
+<rect x="220.2" y="134.2" width="18.9" height="201.8" fill="#dc2626" rx="2"/>
+<text x="218.8" y="349" text-anchor="middle" class="tick">BM M=256</text>
+<rect x="253.9" y="334.0" width="18.9" height="2.0" fill="#059669" rx="2"/>
+<rect x="275.8" y="134.2" width="18.9" height="201.8" fill="#dc2626" rx="2"/>
+<text x="274.2" y="349" text-anchor="middle" class="tick">BM M=512</text>
+<text x="285.2" y="130.2" text-anchor="middle" class="note">1.00</text>
+<rect x="309.4" y="285.6" width="18.9" height="50.4" fill="#059669" rx="2"/>
+<rect x="331.2" y="134.2" width="18.9" height="201.8" fill="#dc2626" rx="2"/>
+<text x="329.8" y="349" text-anchor="middle" class="tick">Rank r=8</text>
+<text x="318.8" y="281.6" text-anchor="middle" class="note">0.25</text>
+<rect x="364.9" y="310.8" width="18.9" height="25.2" fill="#059669" rx="2"/>
+<rect x="386.8" y="134.2" width="18.9" height="201.8" fill="#dc2626" rx="2"/>
+<text x="385.2" y="349" text-anchor="middle" class="tick">Rank r=16</text>
+<rect x="420.4" y="323.4" width="18.9" height="12.6" fill="#059669" rx="2"/>
+<rect x="442.2" y="134.2" width="18.9" height="201.8" fill="#dc2626" rx="2"/>
+<text x="440.8" y="349" text-anchor="middle" class="tick">Rank r=32</text>
+<rect x="475.9" y="329.7" width="18.9" height="6.3" fill="#059669" rx="2"/>
+<rect x="497.8" y="134.2" width="18.9" height="201.8" fill="#dc2626" rx="2"/>
+<text x="496.2" y="349" text-anchor="middle" class="tick">Rank r=64</text>
+<text x="507.2" y="130.2" text-anchor="middle" class="note">1.00</text>
+<rect x="90" y="114" width="10" height="8" fill="#059669" rx="1"/>
+<text x="104" y="121" class="note">Controls (Fib/Lucas L=2; Linear Net rank 2/r)</text>
+<rect x="335" y="114" width="10" height="8" fill="#dc2626" rx="1"/>
+<text x="349" y="121" class="note">Prime E(F_p) (1.000x saturated)</text>
+<text x="302.0" y="374" text-anchor="middle" class="lbl">Normalized complexity L/M (left 4) &amp; matrix rank/r (right 4)</text>
+<text x="584" y="78" class="ptitle">B. Char-0 E(Q) Divisibility vs Mod-p Destruction (Panel 1A &amp; 2)</text>
+<text x="584" y="92" class="note">Char-0 100% divisibility &amp; O(1) height inversion collapse to Dirichlet random gcd mod p [pcc:unverified]</text>
+<line x1="720.0" y1="114" x2="720.0" y2="338" class="grid"/>
+<text x="720.0" y="351" text-anchor="middle" class="tick">0%</text>
+<line x1="808.0" y1="114" x2="808.0" y2="338" class="grid"/>
+<text x="808.0" y="351" text-anchor="middle" class="tick">25%</text>
+<line x1="896.0" y1="114" x2="896.0" y2="338" class="grid"/>
+<text x="896.0" y="351" text-anchor="middle" class="tick">50%</text>
+<line x1="984.0" y1="114" x2="984.0" y2="338" class="grid"/>
+<text x="984.0" y="351" text-anchor="middle" class="tick">75%</text>
+<line x1="1072.0" y1="114" x2="1072.0" y2="338" class="grid"/>
+<text x="1072.0" y="351" text-anchor="middle" class="tick">100%</text>
+<line x1="720" y1="114" x2="720" y2="338" class="axis"/>
+<line x1="720" y1="338" x2="1072" y2="338" class="axis"/>
+<text x="712" y="135.7" text-anchor="end" class="note">Char-0 W_m|W_dm (1..48)</text>
+<rect x="720" y="121.7" width="352.0" height="22.0" fill="#059669" fill-opacity="0.88" rx="3"/>
+<text x="1066.0" y="135.7" text-anchor="end" class="note" style="fill:#ffffff;font-weight:600">100.0% (594/594)</text>
+<text x="712" y="173.0" text-anchor="end" class="note">Char-0 O(1) k-rec (5..24)</text>
+<rect x="720" y="159.0" width="352.0" height="22.0" fill="#0f766e" fill-opacity="0.88" rx="3"/>
+<text x="1066.0" y="173.0" text-anchor="end" class="note" style="fill:#ffffff;font-weight:600">100.0% (60/60)</text>
+<text x="712" y="210.3" text-anchor="end" class="note">Mod-p EDS gcd&gt;1</text>
+<rect x="720" y="196.3" width="138.0" height="22.0" fill="#2563eb" fill-opacity="0.88" rx="3"/>
+<text x="864.0" y="210.3" text-anchor="start" class="note" style="fill:#18212b;font-weight:600">39.21% (Z=+0.73)</text>
+<text x="712" y="247.7" text-anchor="end" class="note">Random Null gcd&gt;1</text>
+<rect x="720" y="233.7" width="137.2" height="22.0" fill="#64748b" fill-opacity="0.88" rx="3"/>
+<text x="863.2" y="247.7" text-anchor="start" class="note" style="fill:#18212b;font-weight:600">38.98% (1-6/pi^2=39.21%)</text>
+<text x="712" y="285.0" text-anchor="end" class="note">Mod-p EDS W_m|W_dm</text>
+<rect x="720" y="271.0" width="4.0" height="22.0" fill="#dc2626" fill-opacity="0.88" rx="3"/>
+<text x="730.0" y="285.0" text-anchor="start" class="note" style="fill:#18212b;font-weight:600">0.70% (144x drop)</text>
+<text x="712" y="322.3" text-anchor="end" class="note">Random Null u|v</text>
+<rect x="720" y="308.3" width="4.0" height="22.0" fill="#94a3b8" fill-opacity="0.88" rx="3"/>
+<text x="730.0" y="322.3" text-anchor="start" class="note" style="fill:#18212b;font-weight:600">0.52% floor</text>
+<text x="896.0" y="374" text-anchor="middle" class="lbl">Char-0 R^2(5..48): 0.9989 (37a1), 0.9986 (43a1), 0.9992 (53a1)</text>
+<text x="34" y="424" class="ptitle">C. 2D Stange-Net Zero-Search vs Matched W=16 Pollard Rho (10..18b)</text>
+<text x="34" y="438" class="note">64/64 verified solves: Stange grid slope 0.921 (Theta(N)) vs Rho 0.453 (137x at 18b) [pcc:unverified]</text>
+<line x1="105.5" y1="456" x2="105.5" y2="692" class="grid"/>
+<text x="105.5" y="705" text-anchor="middle" class="tick">10b</text>
+<line x1="207.6" y1="456" x2="207.6" y2="692" class="grid"/>
+<text x="207.6" y="705" text-anchor="middle" class="tick">12b</text>
+<line x1="309.7" y1="456" x2="309.7" y2="692" class="grid"/>
+<text x="309.7" y="705" text-anchor="middle" class="tick">14b</text>
+<line x1="411.7" y1="456" x2="411.7" y2="692" class="grid"/>
+<text x="411.7" y="705" text-anchor="middle" class="tick">16b</text>
+<line x1="513.8" y1="456" x2="513.8" y2="692" class="grid"/>
+<text x="513.8" y="705" text-anchor="middle" class="tick">18b</text>
+<line x1="80" y1="679.2" x2="524" y2="679.2" class="grid"/>
+<text x="74" y="682.2" text-anchor="end" class="tick">2^6</text>
+<line x1="80" y1="628.2" x2="524" y2="628.2" class="grid"/>
+<text x="74" y="631.2" text-anchor="end" class="tick">2^10</text>
+<line x1="80" y1="577.2" x2="524" y2="577.2" class="grid"/>
+<text x="74" y="580.2" text-anchor="end" class="tick">2^14</text>
+<line x1="80" y1="526.2" x2="524" y2="526.2" class="grid"/>
+<text x="74" y="529.2" text-anchor="end" class="tick">2^18</text>
+<line x1="80" y1="475.1" x2="524" y2="475.1" class="grid"/>
+<text x="74" y="478.1" text-anchor="end" class="tick">2^22</text>
+<line x1="80" y1="456" x2="80" y2="692" class="axis"/>
+<line x1="80" y1="692" x2="524" y2="692" class="axis"/>
+<path d="M105.5,628.2 L513.8,526.2" fill="none" stroke="#fca5a5" stroke-width="1.3" stroke-dasharray="4,4"/>
+<path d="M105.5,679.2 L513.8,628.2" fill="none" stroke="#86efac" stroke-width="1.3" stroke-dasharray="4,4"/>
+<path d="M94.1,569.0 L143.7,546.0 L193.0,546.7 L252.4,525.2 L264.2,533.5 L281.6,518.6 L334.6,523.8 L350.3,499.1 L390.4,498.5 L395.5,485.4 L397.3,516.0 L416.2,497.7 L429.4,503.9 L470.7,474.0 L477.6,468.6 L489.6,470.4" fill="none" stroke="#991b1b" stroke-width="2.0"/>
+<path d="M94.1,634.7 L143.7,611.8 L193.0,612.3 L252.4,590.8 L264.2,599.1 L281.6,584.1 L334.6,589.3 L350.3,564.6 L390.4,564.0 L395.5,550.9 L397.3,581.4 L416.2,563.2 L429.4,569.4 L470.7,539.5 L477.6,534.0 L489.6,535.8" fill="none" stroke="#dc2626" stroke-width="2.0"/>
+<path d="M94.1,606.7 L143.7,599.8 L193.0,611.5 L252.4,587.5 L264.2,593.4 L281.6,590.2 L334.6,591.2 L350.3,589.0 L390.4,582.4 L395.5,584.1 L397.3,579.7 L416.2,584.7 L429.4,568.8 L470.7,563.8 L477.6,564.3 L489.6,559.1" fill="none" stroke="#1d4ed8" stroke-width="2.0"/>
+<path d="M94.1,671.1 L143.7,664.1 L193.0,675.8 L252.4,651.8 L264.2,657.8 L281.6,654.6 L334.6,655.6 L350.3,653.4 L390.4,646.7 L395.5,648.4 L397.3,644.0 L416.2,649.1 L429.4,633.1 L470.7,628.1 L477.6,628.7 L489.6,623.5" fill="none" stroke="#059669" stroke-width="2.0"/>
+<circle cx="94.1" cy="569.0" r="2.7" fill="#991b1b"/>
+<circle cx="143.7" cy="546.0" r="2.7" fill="#991b1b"/>
+<circle cx="193.0" cy="546.7" r="2.7" fill="#991b1b"/>
+<circle cx="252.4" cy="525.2" r="2.7" fill="#991b1b"/>
+<circle cx="264.2" cy="533.5" r="2.7" fill="#991b1b"/>
+<circle cx="281.6" cy="518.6" r="2.7" fill="#991b1b"/>
+<circle cx="334.6" cy="523.8" r="2.7" fill="#991b1b"/>
+<circle cx="350.3" cy="499.1" r="2.7" fill="#991b1b"/>
+<circle cx="390.4" cy="498.5" r="2.7" fill="#991b1b"/>
+<circle cx="395.5" cy="485.4" r="2.7" fill="#991b1b"/>
+<circle cx="397.3" cy="516.0" r="2.7" fill="#991b1b"/>
+<circle cx="416.2" cy="497.7" r="2.7" fill="#991b1b"/>
+<circle cx="429.4" cy="503.9" r="2.7" fill="#991b1b"/>
+<circle cx="470.7" cy="474.0" r="2.7" fill="#991b1b"/>
+<circle cx="477.6" cy="468.6" r="2.7" fill="#991b1b"/>
+<circle cx="489.6" cy="470.4" r="2.7" fill="#991b1b"/>
+<circle cx="94.1" cy="634.7" r="2.7" fill="#dc2626"/>
+<circle cx="143.7" cy="611.8" r="2.7" fill="#dc2626"/>
+<circle cx="193.0" cy="612.3" r="2.7" fill="#dc2626"/>
+<circle cx="252.4" cy="590.8" r="2.7" fill="#dc2626"/>
+<circle cx="264.2" cy="599.1" r="2.7" fill="#dc2626"/>
+<circle cx="281.6" cy="584.1" r="2.7" fill="#dc2626"/>
+<circle cx="334.6" cy="589.3" r="2.7" fill="#dc2626"/>
+<circle cx="350.3" cy="564.6" r="2.7" fill="#dc2626"/>
+<circle cx="390.4" cy="564.0" r="2.7" fill="#dc2626"/>
+<circle cx="395.5" cy="550.9" r="2.7" fill="#dc2626"/>
+<circle cx="397.3" cy="581.4" r="2.7" fill="#dc2626"/>
+<circle cx="416.2" cy="563.2" r="2.7" fill="#dc2626"/>
+<circle cx="429.4" cy="569.4" r="2.7" fill="#dc2626"/>
+<circle cx="470.7" cy="539.5" r="2.7" fill="#dc2626"/>
+<circle cx="477.6" cy="534.0" r="2.7" fill="#dc2626"/>
+<circle cx="489.6" cy="535.8" r="2.7" fill="#dc2626"/>
+<circle cx="94.1" cy="606.7" r="2.7" fill="#1d4ed8"/>
+<circle cx="143.7" cy="599.8" r="2.7" fill="#1d4ed8"/>
+<circle cx="193.0" cy="611.5" r="2.7" fill="#1d4ed8"/>
+<circle cx="252.4" cy="587.5" r="2.7" fill="#1d4ed8"/>
+<circle cx="264.2" cy="593.4" r="2.7" fill="#1d4ed8"/>
+<circle cx="281.6" cy="590.2" r="2.7" fill="#1d4ed8"/>
+<circle cx="334.6" cy="591.2" r="2.7" fill="#1d4ed8"/>
+<circle cx="350.3" cy="589.0" r="2.7" fill="#1d4ed8"/>
+<circle cx="390.4" cy="582.4" r="2.7" fill="#1d4ed8"/>
+<circle cx="395.5" cy="584.1" r="2.7" fill="#1d4ed8"/>
+<circle cx="397.3" cy="579.7" r="2.7" fill="#1d4ed8"/>
+<circle cx="416.2" cy="584.7" r="2.7" fill="#1d4ed8"/>
+<circle cx="429.4" cy="568.8" r="2.7" fill="#1d4ed8"/>
+<circle cx="470.7" cy="563.8" r="2.7" fill="#1d4ed8"/>
+<circle cx="477.6" cy="564.3" r="2.7" fill="#1d4ed8"/>
+<circle cx="489.6" cy="559.1" r="2.7" fill="#1d4ed8"/>
+<circle cx="94.1" cy="671.1" r="2.7" fill="#059669"/>
+<circle cx="143.7" cy="664.1" r="2.7" fill="#059669"/>
+<circle cx="193.0" cy="675.8" r="2.7" fill="#059669"/>
+<circle cx="252.4" cy="651.8" r="2.7" fill="#059669"/>
+<circle cx="264.2" cy="657.8" r="2.7" fill="#059669"/>
+<circle cx="281.6" cy="654.6" r="2.7" fill="#059669"/>
+<circle cx="334.6" cy="655.6" r="2.7" fill="#059669"/>
+<circle cx="350.3" cy="653.4" r="2.7" fill="#059669"/>
+<circle cx="390.4" cy="646.7" r="2.7" fill="#059669"/>
+<circle cx="395.5" cy="648.4" r="2.7" fill="#059669"/>
+<circle cx="397.3" cy="644.0" r="2.7" fill="#059669"/>
+<circle cx="416.2" cy="649.1" r="2.7" fill="#059669"/>
+<circle cx="429.4" cy="633.1" r="2.7" fill="#059669"/>
+<circle cx="470.7" cy="628.1" r="2.7" fill="#059669"/>
+<circle cx="477.6" cy="628.7" r="2.7" fill="#059669"/>
+<circle cx="489.6" cy="623.5" r="2.7" fill="#059669"/>
+<line x1="90" y1="466" x2="106" y2="466" stroke="#991b1b" stroke-width="2.2"/>
+<text x="111" y="469" class="note">Stange Net ops30 (slope 0.918)</text>
+<line x1="90" y1="480" x2="106" y2="480" stroke="#dc2626" stroke-width="2.2"/>
+<text x="111" y="483" class="note">Stange Net evals (slope 0.921)</text>
+<line x1="90" y1="494" x2="106" y2="494" stroke="#1d4ed8" stroke-width="2.2"/>
+<text x="111" y="497" class="note">Pollard Rho ops30 (slope 0.453)</text>
+<line x1="90" y1="508" x2="106" y2="508" stroke="#059669" stroke-width="2.2"/>
+<text x="111" y="511" class="note">Pollard Rho steps (slope 0.453, 736 B)</text>
+<text x="302.0" y="730" text-anchor="middle" class="lbl">Prime group order log2(N) (16 curves, 4 targets/curve = 64/64 verified)</text>
+<text x="584" y="424" class="ptitle">D. Near-Zero Residue Uniformity Around W(a_0, b_0)=0 (d=1..5)</text>
+<text x="584" y="438" class="note">7295 nonzero W(a,b)/p residues around 64 zeros: all |Z| &lt;= 1.15 &lt; 2.0 [pcc:unverified]</text>
+<rect x="630" y="481.4" width="444" height="187.2" fill="#ecfdf5" fill-opacity="0.7"/>
+<line x1="630" y1="668.6" x2="1074" y2="668.6" class="grid"/>
+<text x="624" y="671.6" text-anchor="end" class="tick">-2.0s</text>
+<line x1="630" y1="621.8" x2="1074" y2="621.8" class="grid"/>
+<text x="624" y="624.8" text-anchor="end" class="tick">-1.0s</text>
+<line x1="630" y1="575.0" x2="1074" y2="575.0" class="axis"/>
+<text x="624" y="578.0" text-anchor="end" class="tick">+0.0s</text>
+<line x1="630" y1="528.2" x2="1074" y2="528.2" class="grid"/>
+<text x="624" y="531.2" text-anchor="end" class="tick">+1.0s</text>
+<line x1="630" y1="481.4" x2="1074" y2="481.4" class="grid"/>
+<text x="624" y="484.4" text-anchor="end" class="tick">+2.0s</text>
+<line x1="630" y1="458" x2="630" y2="692" class="axis"/>
+<line x1="630" y1="692" x2="1074" y2="692" class="axis"/>
+<rect x="647.5" y="529.9" width="24.9" height="45.1" fill="#2563eb" rx="2"/>
+<rect x="676.4" y="575.0" width="24.9" height="36.9" fill="#d97706" rx="2"/>
+<text x="674.4" y="705" text-anchor="middle" class="tick">d=1 (n=503)</text>
+<text x="660.0" y="525.9" text-anchor="middle" class="note">+0.96</text>
+<text x="688.8" y="621.9" text-anchor="middle" class="note">-0.79</text>
+<rect x="736.3" y="575.0" width="24.9" height="15.7" fill="#2563eb" rx="2"/>
+<rect x="765.2" y="575.0" width="24.9" height="26.2" fill="#d97706" rx="2"/>
+<text x="763.2" y="705" text-anchor="middle" class="tick">d=2 (n=993)</text>
+<text x="748.8" y="600.7" text-anchor="middle" class="note">-0.34</text>
+<text x="777.6" y="611.2" text-anchor="middle" class="note">-0.56</text>
+<rect x="825.1" y="575.0" width="24.9" height="1.5" fill="#2563eb" rx="2"/>
+<rect x="854.0" y="575.0" width="24.9" height="4.5" fill="#d97706" rx="2"/>
+<text x="852.0" y="705" text-anchor="middle" class="tick">d=3 (n=1471)</text>
+<text x="837.6" y="585.7" text-anchor="middle" class="note">-0.01</text>
+<text x="866.4" y="589.5" text-anchor="middle" class="note">-0.10</text>
+<rect x="913.9" y="521.1" width="24.9" height="53.9" fill="#2563eb" rx="2"/>
+<rect x="942.8" y="573.9" width="24.9" height="1.5" fill="#d97706" rx="2"/>
+<text x="940.8" y="705" text-anchor="middle" class="tick">d=4 (n=1937)</text>
+<text x="926.4" y="517.1" text-anchor="middle" class="note">+1.15</text>
+<text x="955.2" y="569.9" text-anchor="middle" class="note">+0.02</text>
+<rect x="1002.7" y="575.0" width="24.9" height="2.7" fill="#2563eb" rx="2"/>
+<rect x="1031.6" y="524.3" width="24.9" height="50.7" fill="#d97706" rx="2"/>
+<text x="1029.6" y="705" text-anchor="middle" class="tick">d=5 (n=2391)</text>
+<text x="1015.2" y="587.7" text-anchor="middle" class="note">-0.06</text>
+<text x="1044.0" y="520.3" text-anchor="middle" class="note">+1.08</text>
+<rect x="640" y="462" width="10" height="8" fill="#2563eb" rx="1"/>
+<text x="654" y="469" class="note">Z_mean (E[W/p]=0.50)</text>
+<rect x="795" y="462" width="10" height="8" fill="#d97706" rx="1"/>
+<text x="809" y="469" class="note">Z_low10 (Pr[W/p&lt;0.1]=0.10)</text>
+<text x="960" y="469" class="note" style="fill:#059669">Green: |Z|&lt;2 null band</text>
+<text x="852.0" y="730" text-anchor="middle" class="lbl">L_inf distance d from nontrivial zero (a_0, b_0) in 2D Stange net</text>
+</svg>

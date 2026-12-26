@@ -1,0 +1,14 @@
+{
+  "measurements_file": "measurements.json",
+  "measurements_sha256": "1883ae9a812e1cf47a67958d2c55a76d577b9cd4ba2cbebc2178d22d79bf1f44",
+  "lean_file": "RhoNativeCanonSigma.lean",
+  "lean_sha256": "0f0ca6c41e5da6384bc67f0c13fafdf3593436bab83fd3e6fd4254759ad33e7f",
+  "lean_theorems": 58,
+  "p1_design_c_vs_floor": "2.165x",
+  "p1_bailey_sigma_vs_floor": "1.156x",
+  "p1_rot_inv_vs_floor": "1.200x",
+  "p2_koblitz_e2e_solves": "1536/1536",
+  "p3_fp64_branchfree_speedup": "1.894x",
+  "p3_fp64_mismatches": 0,
+  "falsifier_triggered": false
+}

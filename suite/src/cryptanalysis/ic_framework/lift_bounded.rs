@@ -688,7 +688,7 @@ impl<'i> LiftBoundedOracle<'i> {
         self.canonical = fb
             .abscissa_list
             .iter()
-            .filter_map(|x| fb.x_index.get(x).and_then(|v| v.first().copied()))
+            .filter_map(|x| fb.x_index.get(*x).and_then(|v| v.first()))
             .collect();
         self.multiples = Vec::with_capacity(self.canonical.len());
         self.table = fast_map(self.canonical.len() * (m as usize - 1));
@@ -806,7 +806,7 @@ impl<'i> LiftBoundedOracle<'i> {
         let canonical: Vec<usize> = fb
             .abscissa_list
             .iter()
-            .filter_map(|x| fb.x_index.get(x).and_then(|v| v.first().copied()))
+            .filter_map(|x| fb.x_index.get(*x).and_then(|v| v.first()))
             .collect();
         let shifts = self.shifts();
         for a in 0..canonical.len() {
@@ -1113,7 +1113,7 @@ mod tests {
         let inst = planted();
         let fb = prime_factor_base(&inst, 30);
         assert!(
-            fb.x_index.contains_key(&3) && fb.x_index.contains_key(&20),
+            fb.x_index.contains_key(3) && fb.x_index.contains_key(20),
             "base must hold x = 3, 20"
         );
         let c = ctx(&inst);

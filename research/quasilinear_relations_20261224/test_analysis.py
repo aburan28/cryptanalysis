@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
+import json
+import tempfile
 import unittest
+from pathlib import Path
 
 import combine_runs
 import fit_results
@@ -109,12 +112,42 @@ class AnalysisGuardsTest(unittest.TestCase):
         self.assertFalse(combine_runs.clean_report({**value, "independent_replay_work": 10}, manifest()))
         self.assertFalse(combine_runs.clean_report({**value, "collection_work": 19, "la_work": 81}, manifest()))
 
+    def test_load_accepts_paired_timeout_rows(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)
+            metadata = {
+                **manifest(),
+                "repeatability": True,
+            }
+            (path / "manifest.json").write_text(json.dumps(metadata))
+            raw = {
+                "cell": {"bits": 16, "seed": 11, "beta": 1 / 3, "arm": "pair"},
+                "runs": [
+                    {"repeat_index": 0, "report": None, "timed_out": True, "exit_code": None},
+                    {"repeat_index": 1, "report": None, "timed_out": True, "exit_code": None},
+                ],
+            }
+            (path / "rows.jsonl").write_text(json.dumps(raw) + "\n")
+            rows, _, _ = combine_runs.load([path])
+            self.assertEqual(len(rows), 1)
+
     def test_stale_trace_and_schema_are_rejected(self):
         raw = {"cell": {"bits": 16, "seed": 11, "beta": 1 / 3, "arm": "semaev"}}
         for key, invalid in (("schema", "quasilinear-relations-row/v2"),
                              ("trace_variant", "s3_generic_sqrt_v1")):
             with self.assertRaises(ValueError):
                 combine_runs.validate_report(raw, {**report(), key: invalid}, manifest())
+
+    def test_timeout_censoring_uses_matching_cell_metadata(self):
+        rows = [
+            {"bits": 16, "seed": 11, "beta": 1 / 3, "arm": "multipoint", "b": None},
+            {"bits": 16, "seed": 11, "beta": 1 / 3, "arm": "pair", "b": 40,
+             "r": 62003, "eligible_sub_rho": True},
+        ]
+        fit_results.fill_missing_cell_metadata(rows)
+        self.assertEqual(rows[0]["b"], 40)
+        self.assertEqual(rows[0]["r"], 62003)
+        self.assertTrue(rows[0]["eligible_sub_rho"])
 
     def test_no_positive_any_cell_decision(self):
         records = []

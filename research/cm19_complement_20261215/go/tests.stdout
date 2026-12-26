@@ -1,0 +1,11 @@
+
+running 1 test
+test eleven::cm19_subfield_line ... {"a":2,"cofactor":1525,"k":1,"twist":16775}
+{"a":2,"cofactor":1525,"k":1,"twist":16775}
+{"all":[118818513,128622747],"arm":0,"base":[41802510,45113400],"counts":[295305,315945,14955,490],"fixture":[458506,517040,21874,507],"setup":[85731,98590,3452,43]}
+{"all":[85641378,92664097],"arm":1,"base":[8625375,9154750],"counts":[46805,232295,184170,490],"fixture":[458506,517040,21874,507],"setup":[85731,98590,3452,43]}
+{"extra_pairs":144}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 190 filtered out; finished in 0.13s
+

@@ -1,0 +1,66 @@
+{
+  "study_id": "PRIME-SCHNORR-SUMCHECK-INTERACTIVE-PROOF-ASYMMETRY-20261225",
+  "experiment_id": "EXP-PSSI-001",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T09:05:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612258302,
+  "streams": {
+    "curve_gen_12_18": 202612258311,
+    "curve_gen_20_24_hnp": 202612258312,
+    "panel1_schnorr_honest": 202612258321,
+    "panel1_schnorr_rewind": 202612258322,
+    "panel1_schnorr_reuse": 202612258323,
+    "panel1_hnp_biased": 202612258324,
+    "panel2_bulletproof_ipa": 202612258331,
+    "panel2_ipa_rewind": 202612258332,
+    "panel2_lfkn_sumcheck": 202612258333,
+    "panel3_hvzk_transcripts": 202612258341,
+    "panel3_leaky_control": 202612258342,
+    "panel3_folding_audit": 202612258343,
+    "panel4_e2e_targets": 202612258351,
+    "panel4_e2e_walks": 202612258352,
+    "panel4_bootstrap_ci": 202612258353
+  },
+  "curve_schedule": {
+    "core_12_18_bits": [12, 13, 14, 15, 16, 17, 18],
+    "curves_per_core_bit": 4,
+    "total_core_curves": 28,
+    "hnp_showcase_bits": [20, 21, 22, 23, 24],
+    "curves_per_showcase_bit": 1,
+    "total_showcase_curves": 5
+  },
+  "panel1_params": {
+    "schnorr_honest_proofs": 1000,
+    "schnorr_rewinding_extractions": 1000,
+    "schnorr_nonce_reuse_extractions": 1000,
+    "hnp_leak_bits_l": 6,
+    "hnp_signatures_m": 10,
+    "hnp_lll_max_swaps": 20000,
+    "hnp_lll_delta": 0.99,
+    "hnp_trials_per_curve": 4
+  },
+  "panel2_params": {
+    "ipa_vector_lengths": [4, 8, 16, 32],
+    "ipa_instances_per_len": 12,
+    "ipa_rewind_lengths": [4, 8],
+    "ipa_rewind_instances_per_len": 12,
+    "sumcheck_vars": [4, 6, 8, 10],
+    "sumcheck_honest_per_v": 50,
+    "sumcheck_cheating_per_v": 50,
+    "sumcheck_prime_bits": 31
+  },
+  "panel3_params": {
+    "hvzk_real_per_curve": 500,
+    "hvzk_sim_per_curve": 500,
+    "hvzk_mi_bins": 16,
+    "leaky_nonce_bits_l": 6,
+    "folding_challenges_per_curve": 100
+  },
+  "panel4_params": {
+    "seeds_per_curve": 4,
+    "rho_walk_width": 16,
+    "bulletproof_fold_rounds": 4,
+    "bootstrap_resamples": 1000
+  }
+}

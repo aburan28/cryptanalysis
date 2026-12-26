@@ -1,0 +1,77 @@
+{
+  "branch": "research/prime-m6-coset-multirow-20261222",
+  "closed_utc": "2026-12-22T01:52:45+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/bin/sh",
+        "-c",
+        "/tmp/prime_m6_coset_multirow_gate > research/prime_m6_coset_multirow_20261222/raw.csv"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T01:52:10+00:00",
+      "wall_s": 3.096
+    }
+  ],
+  "commit": "5e24bc31aa2ebaafd701c2998ec66a5526f08795",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T01:51:30+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T0151Z-prime-m6-coset-multirow-gate",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "largest_coset_rank_weighted_query_fp",
+      "note": "Fp M/S/A component diagnostic; exact support and native rank; r=524497; no DLP-to-rho comparison",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 20179121.221
+    }
+  ],
+  "problem": "prime-field-six-summand-decomposition",
+  "raw": [
+    {
+      "bytes": 3941,
+      "path": "research/prime_m6_coset_multirow_20261222/raw.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/a2/a215414c82ccb1e76fa162c89233b0bdf9d7c0bab21d4c745e9e5d92d0440997",
+      "sha256": "a215414c82ccb1e76fa162c89233b0bdf9d7c0bab21d4c745e9e5d92d0440997",
+      "uploaded": false
+    },
+    {
+      "bytes": 833,
+      "path": "research/prime_m6_coset_multirow_20261222/audit.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e1/e1a53226c2c9696558f72bc0c0e3ffd999c7668f3d9042fe11525b09bcbb5cc8",
+      "sha256": "e1a53226c2c9696558f72bc0c0e3ffd999c7668f3d9042fe11525b09bcbb5cc8",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_coset_multirow_20261222/REPORT.pdf",
+    "png": [
+      "research/prime_m6_coset_multirow_20261222/cost_and_rows.png"
+    ],
+    "svg": [
+      "research/prime_m6_coset_multirow_20261222/cost_and_rows.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-coset-multirow-gate",
+  "status": "measured",
+  "summary": "Deterministic exact canonical-row and Fp component census; scoped collision-free seed-coset mechanism negative, no DLP gain claim",
+  "validation": "research/prime_m6_coset_multirow_20261222/audit.csv"
+}

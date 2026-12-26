@@ -1,0 +1,14 @@
+{
+  "stage": "venv",
+  "command": [
+    "python3",
+    "-m",
+    "venv",
+    ".resume/external-xor-venv"
+  ],
+  "returncode": 0,
+  "wall_s": 3.074503823001578,
+  "child_user_s": 2.600518,
+  "child_sys_s": 0.454673,
+  "peak_child_rss_kb": 65936
+}

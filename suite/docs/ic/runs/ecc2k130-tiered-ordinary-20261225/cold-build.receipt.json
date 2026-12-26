@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/workspace/.cargo/bin/cargo",
+    "+1.88.0",
+    "build",
+    "--release",
+    "--example",
+    "ecc2k130_two_arm_ordinary"
+  ],
+  "returncode": 0,
+  "wall_s": 440.76229998000053,
+  "child_user_s": 1151.799708,
+  "child_sys_s": 53.275056,
+  "peak_child_rss_kb": 4123756,
+  "target_directory": "/workspace/scratch/cryptanalysis/.resume/tiered-cold-target",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "3ff9023d88e6467239416ad52fba627ee7fc0958999d837c3ede046c666bcf70",
+  "binary_sha256": "41cfd5b41dcb1e62b5b57714cc503adb23a3c7001e4f5e9c8bf0c1353f97b864",
+  "binary_bytes": 1439752,
+  "target_directory_bytes": 427585194
+}

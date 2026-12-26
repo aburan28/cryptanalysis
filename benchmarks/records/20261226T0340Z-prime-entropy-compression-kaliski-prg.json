@@ -1,0 +1,168 @@
+{
+  "branch": "research/prime-entropy-compression-kaliski-prg-20261225",
+  "closed_utc": "2026-12-26T03:43:01+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_entropy_compression_kaliski_prg_20261225/native/target/release/prime_entropy_kaliski",
+        "--seeds",
+        "research/prime_field_entropy_compression_kaliski_prg_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-entropy-compression-kaliski-prg/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T03:40:09+00:00",
+      "wall_s": 3.614
+    }
+  ],
+  "commit": "8e3342d8b3b5c1e6f52b833f3f813b232916433d",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T03:40:09+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-entropy-compression-kaliski-prg"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0340Z-prime-entropy-compression-kaliski-prg",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end Rust zero-dep probe wall time (Panels 1+2+3)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 3.614
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "dual_ec_recovery_rate",
+      "note": "Live backdoored Dual-EC trapdoor recovery across 720/720 instances (trunc in {0,2,4}, 2880/2880 blocks)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "controls_min_pooled_z",
+      "note": "Minimum pooled peak |Z| across all 4 structured positive control classes (96/96 > 20 sigma, LFSR-16 exact L=16 24/24)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2607.4487
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "cold_max_pooled_z",
+      "note": "Max Welch |pooled Z| across all 12 channels on 384 cold prime-order E(F_p) streams (0/12 >= 2.5)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.2417
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "cold_bm_l_ratio",
+      "note": "Mean F_2 Berlekamp-Massey normalized linear complexity L(s)/(n/2) across 384 cold E(F_p) streams",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.000259
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "cold_h3_entropy",
+      "note": "Mean Order-3 Markov conditional entropy rate H_3 across 384 cold E(F_p) streams",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.997144
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "cold_ppm6_accuracy",
+      "note": "Strictly out-of-sample Order-6 PPM accuracy across 147,456 cold E(F_p) bits (Z=-2.010)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.497382
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "rho_alpha_ols",
+      "note": "Live W=16 Pollard rho OLS scaling exponent across 64/64 verified 14..24b solves (0 restarts)",
+      "reference": 0.5,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.507927
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "rho_mean_s",
+      "note": "Mean normalized W=16 Pollard rho cost S = ops/sqrt(N) across 64/64 verified cold solves",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "S",
+      "value": 2.718712
+    }
+  ],
+  "problem": "ecdlp:prime-entropy-compression-kaliski-prg",
+  "raw": [
+    {
+      "bytes": 12542,
+      "path": "benchmarks/20261225-prime-entropy-compression-kaliski-prg/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/bd/bdbef266f3679d10b9e019897c0e5f5b26556a039aa37237c59dd0fb8d1018e2",
+      "sha256": "bdbef266f3679d10b9e019897c0e5f5b26556a039aa37237c59dd0fb8d1018e2",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_entropy_compression_kaliski_prg_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_entropy_compression_kaliski_prg_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-entropy-compression-kaliski-prg",
+  "status": "measured",
+  "summary": "Wave 67C: Dual-EC 720/720 O(1) trapdoor recovery & 96/96 weak controls (>2607 sigma, LFSR-16 L=16 24/24) vs cold prime-order E(F_p) 384 streams 0/12 sig (max|Z|=2.242, BM L/(n/2)=1.0003, H3=0.9971), PPM/LZ78 50.0% null, W=16 rho 64/64 (alpha=0.5079, S=2.719), 96 Lean 4 theorems (0 sorry).",
+  "validation": null
+}

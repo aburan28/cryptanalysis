@@ -1,0 +1,7 @@
+# Run 20261222T0601Z — random RR function-sampling gate
+
+The [frozen protocol](../../PROTOCOL.md), [exceptional-target amendment](../../AMENDMENT.md), [panel](../../PANEL.json), and [seed manifest](../../SEEDS.json) define this deterministic four-rung toy run. Host: macOS 27.2 arm64, shared and unisolated. No wall-time comparison, independent stochastic replicates, cold target solve or attack-to-rho claim is made. Four of four rungs completed. [pcc:unverified]
+
+Exact eligible-word counts were 38,556; 134,546; 376,639; and 593,766. The coordinate-only target had W_Q=11,1,1,2. All 16,384 conditioned function draws were evaluated against the whole base, with zero six-zero captures. [Rust raw rows](../../results.jsonl), [independent Sage audit](../../sage_audit.jsonl), [resource trace](../../resource.txt), [quantitative graph](yield_cost.svg), and [PDF](RUN.pdf) are the run evidence. Sage reproduced each order, support count and W_Q and checked one natural witness and one nonwitness evaluation-matrix nullity per rung. [pcc:unverified]
+
+Source SHA-256: Rust `761a6deaea7434ba1924d0268399123b38d677701420f3d5e4ccaa1251e8069b`; protocol `627e872d641b6a74c8ec8b54501d6a91908b188ef71c419c98a1ba8573181a89`; amendment `b19544e1965904ba86fc7767d84b133cf5e2622b33825879458d2fd79db01d77`; panel `efaaf440649afec74a2f23f288b2114d3bf72cd8ec14f1368674595bc9bedf84`; seed manifest `4aff67c84a2fb2e3eeb2bb35885d01b7f3475253caa44aa61a6a881d7aa092e3`. The benchmark record pins raw hashes. [pcc:unverified]

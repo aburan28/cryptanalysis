@@ -1,0 +1,8 @@
+{
+  "measurements_file": "measurements.json",
+  "measurements_sha256": "2bd2795eb9050d66355c2b3d7e7414544f580697184069467ad7d3f9fe020598",
+  "lean_file": "SchnorrSumcheckAsymmetry.lean",
+  "lean_sha256": "ea93fe4a6abab67f35585b49f11d1ea3e9cdd804c3098b64e296897f71686c3c",
+  "lean_theorems": 147,
+  "falsifier_triggered": false
+}

@@ -1,0 +1,6 @@
+name = "gowersSumProdObstruction"
+version = "0.1.0"
+defaultTargets = ["GowersSumProdObstruction"]
+
+[[lean_lib]]
+name = "GowersSumProdObstruction"

@@ -1,0 +1,6 @@
+{"version": "1.2.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "sparse_la_harvest_floor",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

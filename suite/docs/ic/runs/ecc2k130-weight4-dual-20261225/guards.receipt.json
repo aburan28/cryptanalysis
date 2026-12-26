@@ -1,0 +1,22 @@
+{
+  "schema": "ecc2k130.weight4_dual_stage/v1",
+  "stage": "guards",
+  "command": [
+    "timeout",
+    "120s",
+    "/workspace/scratch/cryptanalysis/suite/target-weight4-dual-cold/release/deps/cryptanalysis_suite-cf2329839714d407",
+    "--exact",
+    "cryptanalysis::cofactor_pullback_six_sat::tests::dual_endpoint_sparse_guards_cover_saturated_and_unsaturated_seeds",
+    "--nocapture"
+  ],
+  "returncode": 0,
+  "wall_cap_s": 120,
+  "address_space_cap_bytes": 4294967296,
+  "wall_s": 0.03311074800149072,
+  "child_user_s": 0.007278000000000007,
+  "child_sys_s": 0.022493000000000096,
+  "peak_child_rss_kb": 57596,
+  "stdout_sha256": "a9ba75347bcbd1ebc8902bd2a40c946c62c762f2b1cdb699f0855da3ca35748e",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "binary_sha256": "f9b560ef25695c821e1702a848141c76db960e4a8f4d6a120b0468847ab4692f"
+}

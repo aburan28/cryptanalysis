@@ -1,0 +1,51 @@
+{
+  "study_id": "PRIME-MAURER-WOLF-CDH-AUX-CURVE-REDUCTION-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T07:16:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612257803,
+  "streams": {
+    "panel1_curves": 202612257811,
+    "panel1_aux_search": 202612257812,
+    "panel1_targets": 202612257813,
+    "panel1_rho_walks": 202612257814,
+    "panel2_ss_curves": 202612257821,
+    "panel2_ss_tuples": 202612257822,
+    "panel2_cold_curves": 202612257823,
+    "panel2_cold_tuples": 202612257824,
+    "panel3a_poly_train": 202612257831,
+    "panel3a_poly_holdout": 202612257832,
+    "panel3b_e2e_targets": 202612257833,
+    "panel3b_e2e_walks": 202612257834
+  },
+  "panel1_maurer_wolf_params": {
+    "core_bits": [12, 14, 16, 18, 20, 22],
+    "extended_bits": [12, 14, 16, 18, 20, 22, 24, 26],
+    "curves_per_bit": 4,
+    "targets_per_curve": 5,
+    "b_smooth_targets": [19, 29, 43, 61, 89, 113, 151, 199],
+    "aux_search_budget": 2000,
+    "rho_walk_width": 16
+  },
+  "panel2_ddh_params": {
+    "ss_bits": [12, 14, 16, 18],
+    "ss_curves_per_bit": 3,
+    "ss_tuples_per_curve": 200,
+    "cold_bits": [12, 14, 16, 18],
+    "cold_curves_per_bit": 6,
+    "cold_tuples_per_curve": 800,
+    "mi_bins": 8
+  },
+  "panel3_cold_cdh_params": {
+    "poly_bits": [12, 14, 16, 18],
+    "poly_curves_per_bit": 6,
+    "poly_max_degree": 3,
+    "interp_train_pairs": 10,
+    "ols_train_pairs": 500,
+    "holdout_pairs_per_curve": 500,
+    "e2e_bits": [12, 14, 16, 18, 20],
+    "e2e_curves_per_bit": 4,
+    "e2e_targets_per_curve": 5,
+    "rho_walk_width": 16
+  }
+}

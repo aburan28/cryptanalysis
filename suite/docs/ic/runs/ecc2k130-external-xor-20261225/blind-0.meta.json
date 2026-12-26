@@ -1,0 +1,32 @@
+{
+  "added_clauses": 26586,
+  "branch_vars": [
+    null,
+    71836,
+    null,
+    143672,
+    null
+  ],
+  "clauses": 888561,
+  "id": "blind-0",
+  "lowered_xors": 6181,
+  "panel_sha256": "1b3fa05ba1d71702c1ff939efa11a84fdb708f3a9125002cc585db63a21cd27a",
+  "schema": "ecc2k130.union_xcnf/v1",
+  "seed_starts": [
+    1,
+    28865,
+    71837,
+    100701,
+    143673
+  ],
+  "setup_s": 8.584365237,
+  "target": {
+    "x_hex": "64632593d3df1cd27b62b4c58b606ceb9",
+    "y_hex": "5cda2557dcfb21befffd59479d3b81667"
+  },
+  "total_s": 8.891483423,
+  "vars": 311248,
+  "xcnf_bytes": 19527470,
+  "xcnf_sha256": "1c298492038bd182bf95e6ecd528d1ec27db8144985e675475ae8c47427671d3",
+  "xors": 16415
+}

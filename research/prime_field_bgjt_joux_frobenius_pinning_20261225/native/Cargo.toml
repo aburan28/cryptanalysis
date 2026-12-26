@@ -1,0 +1,8 @@
+[package]
+name = "prime_bgjt_joux_pinning"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "prime_bgjt_joux_pinning"
+path = "src/main.rs"

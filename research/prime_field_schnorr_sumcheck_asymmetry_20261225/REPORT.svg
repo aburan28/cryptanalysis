@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="320" viewBox="0 0 740 320">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="370.0" y="19" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.8" font-weight="bold" fill="#0f172a">EXP-PSSI-001: Interactive-Proof Asymmetry vs Cold Prime-Field E(F_p) ECDLP Wall</text>
+<text x="206.5" y="34" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.0" font-weight="bold" fill="#1e293b">A. Live E2E log2(fmul_eq) vs Group Bits (12b-24b)</text>
+<line x1="48" y1="230.4" x2="365" y2="230.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="44" y="233.4" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.8" fill="#475569">2^11</text>
+<line x1="48" y1="183.3" x2="365" y2="183.3" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="44" y="186.3" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.8" fill="#475569">2^13</text>
+<line x1="48" y1="136.2" x2="365" y2="136.2" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="44" y="139.2" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.8" fill="#475569">2^15</text>
+<line x1="48" y1="89.1" x2="365" y2="89.1" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="44" y="92.1" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.8" fill="#475569">2^17</text>
+<line x1="48" y1="42.0" x2="365" y2="42.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="44" y="45.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.8" fill="#475569">2^19</text>
+<text x="62.4" y="267" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.8" fill="#0f172a">12b</text>
+<text x="110.4" y="267" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.8" fill="#0f172a">14b</text>
+<text x="158.5" y="267" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.8" fill="#0f172a">16b</text>
+<text x="206.5" y="267" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.8" fill="#0f172a">18b</text>
+<text x="254.5" y="267" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.8" fill="#0f172a">20b</text>
+<text x="302.6" y="267" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.8" fill="#0f172a">22b</text>
+<text x="350.6" y="267" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.8" fill="#0f172a">24b</text>
+<polyline fill="none" stroke="#16a34a" stroke-width="1.9" points="62.4,213.8 86.4,213.9 110.4,212.5 134.5,210.3 158.5,207.5 182.5,206.7 206.5,204.7 254.5,205.9 278.5,196.7 302.6,197.7 326.6,197.5 350.6,198.1"/>
+<circle cx="62.4" cy="213.8" r="2.3" fill="#16a34a"/>
+<circle cx="86.4" cy="213.9" r="2.3" fill="#16a34a"/>
+<circle cx="110.4" cy="212.5" r="2.3" fill="#16a34a"/>
+<circle cx="134.5" cy="210.3" r="2.3" fill="#16a34a"/>
+<circle cx="158.5" cy="207.5" r="2.3" fill="#16a34a"/>
+<circle cx="182.5" cy="206.7" r="2.3" fill="#16a34a"/>
+<circle cx="206.5" cy="204.7" r="2.3" fill="#16a34a"/>
+<circle cx="254.5" cy="205.9" r="2.3" fill="#16a34a"/>
+<circle cx="278.5" cy="196.7" r="2.3" fill="#16a34a"/>
+<circle cx="302.6" cy="197.7" r="2.3" fill="#16a34a"/>
+<circle cx="326.6" cy="197.5" r="2.3" fill="#16a34a"/>
+<circle cx="350.6" cy="198.1" r="2.3" fill="#16a34a"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.9" points="62.4,226.1 86.4,211.3 110.4,201.3 134.5,187.8 158.5,188.0 182.5,169.9 206.5,149.4 254.5,114.0 278.5,96.4 302.6,85.9 326.6,60.1 350.6,61.4"/>
+<circle cx="62.4" cy="226.1" r="2.3" fill="#2563eb"/>
+<circle cx="86.4" cy="211.3" r="2.3" fill="#2563eb"/>
+<circle cx="110.4" cy="201.3" r="2.3" fill="#2563eb"/>
+<circle cx="134.5" cy="187.8" r="2.3" fill="#2563eb"/>
+<circle cx="158.5" cy="188.0" r="2.3" fill="#2563eb"/>
+<circle cx="182.5" cy="169.9" r="2.3" fill="#2563eb"/>
+<circle cx="206.5" cy="149.4" r="2.3" fill="#2563eb"/>
+<circle cx="254.5" cy="114.0" r="2.3" fill="#2563eb"/>
+<circle cx="278.5" cy="96.4" r="2.3" fill="#2563eb"/>
+<circle cx="302.6" cy="85.9" r="2.3" fill="#2563eb"/>
+<circle cx="326.6" cy="60.1" r="2.3" fill="#2563eb"/>
+<circle cx="350.6" cy="61.4" r="2.3" fill="#2563eb"/>
+<polyline fill="none" stroke="#f59e0b" stroke-width="1.9" stroke-dasharray="4,2" points="62.4,206.2 86.4,190.6 110.4,180.0 134.5,166.1 158.5,166.4 182.5,147.6 206.5,126.7"/>
+<circle cx="62.4" cy="206.2" r="2.3" fill="#f59e0b"/>
+<circle cx="86.4" cy="190.6" r="2.3" fill="#f59e0b"/>
+<circle cx="110.4" cy="180.0" r="2.3" fill="#f59e0b"/>
+<circle cx="134.5" cy="166.1" r="2.3" fill="#f59e0b"/>
+<circle cx="158.5" cy="166.4" r="2.3" fill="#f59e0b"/>
+<circle cx="182.5" cy="147.6" r="2.3" fill="#f59e0b"/>
+<circle cx="206.5" cy="126.7" r="2.3" fill="#f59e0b"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="1.9" stroke-dasharray="2,2" points="62.4,175.9 86.4,187.1 110.4,162.5 134.5,158.2 158.5,137.8 182.5,117.5 206.5,109.8"/>
+<circle cx="62.4" cy="175.9" r="2.3" fill="#dc2626"/>
+<circle cx="86.4" cy="187.1" r="2.3" fill="#dc2626"/>
+<circle cx="110.4" cy="162.5" r="2.3" fill="#dc2626"/>
+<circle cx="134.5" cy="158.2" r="2.3" fill="#dc2626"/>
+<circle cx="158.5" cy="137.8" r="2.3" fill="#dc2626"/>
+<circle cx="182.5" cy="117.5" r="2.3" fill="#dc2626"/>
+<circle cx="206.5" cy="109.8" r="2.3" fill="#dc2626"/>
+<text x="572.5" y="34" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.0" font-weight="bold" fill="#1e293b">B1. LFKN Sumcheck Prover/Verifier Op Asymmetry</text>
+<rect x="449.0" y="106.6" width="40" height="31.4" fill="#0ea5e9" rx="2"/>
+<text x="469.0" y="103.6" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.5" font-weight="bold" fill="#0f172a">8.9x</text>
+<text x="469.0" y="149.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.6" fill="#334155">v=4</text>
+<rect x="518.0" y="91.8" width="40" height="46.2" fill="#0ea5e9" rx="2"/>
+<text x="538.0" y="88.8" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.5" font-weight="bold" fill="#0f172a">25.0x</text>
+<text x="538.0" y="149.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.6" fill="#334155">v=6</text>
+<rect x="587.0" y="75.7" width="40" height="62.3" fill="#0ea5e9" rx="2"/>
+<text x="607.0" y="72.7" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.5" font-weight="bold" fill="#0f172a">76.1x</text>
+<text x="607.0" y="149.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.6" fill="#334155">v=8</text>
+<rect x="656.0" y="58.9" width="40" height="79.1" fill="#0ea5e9" rx="2"/>
+<text x="676.0" y="55.9" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.5" font-weight="bold" fill="#0f172a">245.0x</text>
+<text x="676.0" y="149.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.6" fill="#334155">v=10</text>
+<line x1="420" y1="138" x2="725" y2="138" stroke="#94a3b8" stroke-width="1"/>
+<text x="572.5" y="166" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.0" font-weight="bold" fill="#1e293b">B2. HVZK Transcript MI_bc (bits) &amp; Distinguisher AUC</text>
+<text x="502" y="184" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.6" fill="#334155">Honest MI_bc</text>
+<rect x="508.0" y="175" width="163.0" height="11" fill="#f1f5f9" rx="2"/>
+<rect x="508.0" y="175" width="2.0" height="11" fill="#2563eb" rx="2"/>
+<text x="676.0" y="184" font-family="DejaVu Sans, sans-serif" font-size="7.6" font-weight="bold" fill="#0f172a">0.0000 b</text>
+<text x="502" y="203" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.6" fill="#334155">Leaky MI_bc (l=6)</text>
+<rect x="508.0" y="194" width="163.0" height="11" fill="#f1f5f9" rx="2"/>
+<rect x="508.0" y="194" width="140.9" height="11" fill="#16a34a" rx="2"/>
+<text x="676.0" y="203" font-family="DejaVu Sans, sans-serif" font-size="7.6" font-weight="bold" fill="#0f172a">3.458 b</text>
+<text x="502" y="222" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.6" fill="#334155">Honest AUC</text>
+<rect x="508.0" y="213" width="163.0" height="11" fill="#f1f5f9" rx="2"/>
+<rect x="508.0" y="213" width="81.4" height="11" fill="#64748b" rx="2"/>
+<text x="676.0" y="222" font-family="DejaVu Sans, sans-serif" font-size="7.6" font-weight="bold" fill="#0f172a">0.4992</text>
+<text x="502" y="241" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.6" fill="#334155">Leaky HNP AUC</text>
+<rect x="508.0" y="232" width="163.0" height="11" fill="#f1f5f9" rx="2"/>
+<rect x="508.0" y="232" width="163.0" height="11" fill="#dc2626" rx="2"/>
+<text x="676.0" y="241" font-family="DejaVu Sans, sans-serif" font-size="7.6" font-weight="bold" fill="#0f172a">1.0000</text>
+<rect x="22" y="280" width="8" height="7" fill="#16a34a" rx="1"/>
+<text x="33" y="287" font-family="DejaVu Sans, sans-serif" font-size="7.6" fill="#334155">Biased HNP LLL (0.07)</text>
+<rect x="190" y="280" width="8" height="7" fill="#2563eb" rx="1"/>
+<text x="201" y="287" font-family="DejaVu Sans, sans-serif" font-size="7.6" fill="#334155">Cold W=16 rho (0.49)</text>
+<rect x="22" y="296" width="8" height="7" fill="#f59e0b" rx="1"/>
+<text x="33" y="303" font-family="DejaVu Sans, sans-serif" font-size="7.6" fill="#334155">Schnorr sim rho (0.51)</text>
+<rect x="190" y="296" width="8" height="7" fill="#dc2626" rx="1"/>
+<text x="201" y="303" font-family="DejaVu Sans, sans-serif" font-size="7.6" fill="#334155">BP 4-fold rho (0.55)</text>
+<text x="420" y="290" font-family="DejaVu Sans, sans-serif" font-size="7.6" fill="#475569">All metrics [pcc:unverified] | 28/28 curves won by cold W=16 rho</text>
+<text x="420" y="303" font-family="DejaVu Sans, sans-serif" font-size="7.6" fill="#475569">Lean 4 v4.34.1: 147 theorems, 0 sorry | Benchrec wall: 1.97s</text>
+</svg>
