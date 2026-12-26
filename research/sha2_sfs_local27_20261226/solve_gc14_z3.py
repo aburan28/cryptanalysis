@@ -2,6 +2,7 @@
 """Exact SHA-256 bit-vector screen for the frozen {4,12,13} 14-step path."""
 
 import json
+import resource
 import sys
 import time
 from pathlib import Path
@@ -75,6 +76,7 @@ def main():
     started = time.monotonic()
     result = s.check()
     record = {"kind": "target_14_z3", "result": str(result), "seconds": time.monotonic() - started,
+              "maxrss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
               "reason_unknown": s.reason_unknown() if result == z3.unknown else None,
               "z3": z3.get_version_string(), "timeout_ms": 120000, "random_seed": 1,
               "support": [4, 12, 13], "delta": DELTA}
