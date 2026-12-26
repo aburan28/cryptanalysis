@@ -1,0 +1,221 @@
+schema: crypto.experiment/v1
+id: EXP-PABC-001
+version: 1
+title: Prime-field E(F_p) arithmetic circuits, ABPs, Baur-Strassen differentiation & Paterson-Stockmeyer batch Semaev audit
+status: draft
+owner: antigravity-wave67b
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - arithmetic-circuits
+  - algebraic-branching-programs
+  - baur-strassen
+  - nisan-hankel-rank
+  - paterson-stockmeyer
+  - semaev-s3
+  - lean4
+links:
+  protocol: research/prime_field_abp_baurstrassen_circuit_semaev_20261225/PROTOCOL.md
+  results: research/prime_field_abp_baurstrassen_circuit_semaev_20261225/REPORT.md
+question:
+  summary: >-
+    Test rigorously whether compact O(log k) division-polynomial SLPs, width-4 Semaev S_3 ABPs,
+    Baur-Strassen reverse-mode partial derivatives, or Paterson-Stockmeyer O(sqrt(d)) non-scalar
+    circuit evaluation can evaluate prime-field E(F_p) discrete logs or batch Semaev indicators
+    Phi_B in sub-sqrt(N) non-scalar multiplications, or whether Nisan Hankel-rank saturation and
+    weighted AM-GM lock prime-field E(F_p) at full rank and Omega(sqrt(N)) / Omega(N^(2/3)) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does our zero-dep Rust SLP + Baur-Strassen reverse-mode adjoint engine achieve 100% exactness
+        on O(log k) psi_k SLPs up to k=2^20-1, Baur-Strassen gradients with <= 3.0x overhead, and
+        low-rank ABP/Hankel positive controls (S_3 rank <= 3, factored rank r, Smart anomalous DLP
+        rank <= 2) [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 16 cold prime-order E(F_p) curves (10..16b), do Nisan DLP evaluation/Hankel/indicator
+        matrices saturate full F_p-rank (100%), batch Semaev Phi_B saturate min(2|B|+1, M), binary
+        Z_B match random bipartite graphs, and univariate DLP interpolants saturate degree M-1 and
+        full shifted-derivative / Wronskian rank [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Does Paterson-Stockmeyer cut Phi_B non-scalar multiplications from 2|B| to <= 2 sqrt(2|B|)
+        yet still hit Omega(N^(2/3)) and Omega(N^(4/5)) in live m=2 Semaev relation search, losing
+        strictly to matched W=16 Pollard rho across 64/64 verified 12..18b solves [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can SLP degree doubling, Baur-Strassen exactness & <= 3x multiplicative overhead, Nisan ABP
+        width >= Hankel rank, Paterson-Stockmeyer O(sqrt(d)) upper/lower bounds, Omega(sqrt(N)) DLP
+        non-scalar floor, and Omega(N^(2/3)) / Omega(N^(4/5)) batch-Semaev barriers be proved in
+        zero-dep core Lean 4 v4.34.1 with >= 65 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        O(log k) psi_k SLP matches direct [k]P scalar multiplication 100% up to k=2^20-1 across 12
+        curves (12..22b) with < 1000 non-scalar muls vs degree ~5.5e11, and Baur-Strassen adjoint
+        gradients match exact symbolic/dual derivatives 100% with <= 3.0x overhead [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: >-
+        Low-rank positive controls are detected with 100% exactness: fixed-x_3 S_3 rank == 3 on
+        12/12 curves, factored rank-r polynomials hit exact rank r, and Smart anomalous #E=p lift
+        achieves 100% single-query DLP recovery and bivariate rank == 2 on 6/6 curves [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q2]
+      text: >-
+        Cold prime-order E(F_p) Nisan matrices H_split, H_hankel, and H_ind hit >= 99.5% (expected
+        100%) full F_p-rank across M in {16, 32, 64, 128}, vs exact rank 2 on additive (F_p, +) and
+        multiplicative F_p^* homomorphic controls [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q2]
+      text: >-
+        Batch Semaev Phi_B saturates exact rank min(2|B|+1, M) across |B| in {4, 8, 16, 32, 64}
+        (vs rank 1/4 equal-degree factored controls) and binary Z_B matches density-matched random
+        bipartite graphs within 5% [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q2]
+      text: >-
+        Univariate DLP interpolants L_DLP(x) on 12 curves (10..14b) saturate >= 99.5% of degree M-1
+        and achieve 25/25 (100%) full shifted-derivative / Wronskian rank vs strict rank collapse on
+        monomial, shifted-power, and low-degree positive controls [pcc:unverified].
+      confidence: 0.98
+    - id: P6
+      about: [Q3]
+      text: >-
+        Paterson-Stockmeyer achieves >= 10x non-scalar reduction at |B|=256 (d=512) with 100% exact
+        parity, yet on 64/64 verified 12..18b solves both ps_semaev_n23 (non-scalar slope [0.60, 0.76])
+        and ps_semaev_n25 (non-scalar+LA slope [0.72, 0.90]) scale strictly worse than W=16 Pollard
+        rho (ops30 slope [0.42, 0.58], < 2 KiB RAM) [pcc:unverified].
+      confidence: 0.98
+    - id: P7
+      about: [Q4]
+      text: >-
+        lean/AbpBaurStrassenCircuitSemaev.lean compiles cleanly under leanprover/lean4:v4.34.1 in
+        < 15 s with >= 65 constructive theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-abp-baurstrassen-circuit-semaev-20261225
+paths:
+  root: research/prime_field_abp_baurstrassen_circuit_semaev_20261225
+  out: research/prime_field_abp_baurstrassen_circuit_semaev_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust SLP/ABP/Paterson-Stockmeyer crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_abp_baurstrassen_circuit_semaev_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_abp_baurstrassen_circuit_semaev_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_abp_baurstrassen_circuit_semaev_20261225/native/target/release/prime_abp_baurstrassen
+      - --seeds
+      - research/prime_field_abp_baurstrassen_circuit_semaev_20261225/SEEDS.json
+      - --out
+      - research/prime_field_abp_baurstrassen_circuit_semaev_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_abp_baurstrassen_circuit_semaev_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        100% exact psi_k SLP parity up to k=2^20-1, 100% Baur-Strassen adjoint parity with <= 3.0x
+        overhead, and 100% detection of S_3 rank <= 3, factored rank r, and Smart anomalous rank <= 2
+        [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: our SLP, Baur-Strassen AD, and Nisan Hankel-rank instruments
+        reliably exploit compact algebraic structure whenever it exists [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Cold prime-order E(F_p) saturates >= 99.5% full Nisan rank on H_split/H_hankel/H_ind, exact
+        min(2|B|+1, M) on Phi_B, random-bipartite rank on Z_B, and >= 99.5% degree M-1 + 100%
+        shifted-derivative rank on L_DLP [pcc:unverified].
+      verdict: >-
+        Nisan-Wigderson rank obstruction confirmed: prime-field E(F_p) DLP and batch Semaev relation
+        indicators exhibit zero low-rank ABP or ADE collapse [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Paterson-Stockmeyer cuts Phi_B non-scalar muls by >= 10x at d=512 (100% exact), yet 64/64
+        verified solves confirm both ps_semaev_n23 and ps_semaev_n25 scale worse than W=16 Pollard
+        rho and lose in ops30 on 16/16 curves [pcc:unverified].
+      verdict: >-
+        Paterson-Stockmeyer non-scalar speedup cannot break the O(N^(1/2)) prime-field ECDLP barrier:
+        m=2 batch Semaev remains trapped at Omega(N^(2/3)) / Omega(N^(4/5)) [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        lean/AbpBaurStrassenCircuitSemaev.lean builds in < 15 s with >= 65 theorems, 0 sorry, and
+        standard axioms only [pcc:unverified].
+      verdict: >-
+        SLP degree doubling, Baur-Strassen <= 3x bound, Nisan ABP rank lower bound, Paterson-Stockmeyer
+        floor, and Omega(N^(2/3)) / Omega(N^(4/5)) batch-Semaev barriers certified in core Lean 4
+        [pcc:unverified].
+  invalidation:
+    - Any psi_k SLP, Baur-Strassen derivative, or Paterson-Stockmeyer evaluation mismatch occurs.
+    - Any positive control fails its expected low-rank or ADE drop threshold.
+    - Any Panel 3 ECDLP solve fails [k_rec]G==Q or S_3==0 verification.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_abp_baurstrassen_circuit_semaev_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_abp_baurstrassen_circuit_semaev_20261225/REPORT.md
+    - research/prime_field_abp_baurstrassen_circuit_semaev_20261225/REPORT.svg
+    - research/prime_field_abp_baurstrassen_circuit_semaev_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-abp-baurstrassen-circuit-semaev
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never
