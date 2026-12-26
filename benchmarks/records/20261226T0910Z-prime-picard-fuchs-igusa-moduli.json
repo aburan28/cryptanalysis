@@ -1,0 +1,156 @@
+{
+  "branch": "research/prime-picard-fuchs-igusa-moduli-20261225",
+  "closed_utc": "2026-12-26T09:10:51+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_picard_fuchs_igusa_moduli_20261225/native/target/release/prime_picard_fuchs_moduli",
+        "--seeds",
+        "research/prime_field_picard_fuchs_igusa_moduli_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-picard-fuchs-igusa-moduli/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T09:10:26+00:00",
+      "wall_s": 0.857
+    }
+  ],
+  "commit": "4b7b9fad5c2188e657dab533ee08d3029c7a8c9f",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T09:10:26+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-picard-fuchs-igusa-moduli"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0910Z-prime-picard-fuchs-igusa-moduli",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "panel1_picard_fuchs_ode_pass",
+      "note": "Exact Picard-Fuchs ODE annihilation and gcd(H_p,H_p')=1 across 40 odd primes p in [11,509] (4980/4980 Deuring-Igusa)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 40.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "panel2_alpha_mov",
+      "note": "Supersingular H_p(-1)=0 live k=2 MOV Z[i] IC OLS log-log exponent (40/40 verified, 12b..20b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.2339
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "panel2_alpha_ph",
+      "note": "Smooth-order neighbor E_{lambda+delta} live Pohlig-Hellman OLS exponent (40/40 verified, max 15.0x speedup)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0814
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "panel3_non_isog_shared_subgroup",
+      "note": "Shared prime subgroup order count across 2,043 non-isogenous deformation pairs (1,021 Leg + 1,022 SW -> Hom=0)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "panel3_max_cold_mi_bc_bits",
+      "note": "Max Miller-Madow bias-corrected MI in bits across 32,768 cold targets (AUC in [0.4969, 0.5047], max|Z|=1.031)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.000104
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "panel3_alpha_sw_rho",
+      "note": "Cold prime-order SW W=16 <-1>-Pollard rho OLS exponent (32/32 verified, wins 16/16 vs S_3 IC)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.4796
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "panel3_alpha_sw_s3_ic_ideal",
+      "note": "Cold moduli-filtered m=2 Semaev S_3 IC idealized-calls OLS exponent (32/32 verified, charged alpha=1.3462)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.664
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe clean-tree wall time",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.8554
+    }
+  ],
+  "problem": "ecdlp:prime-picard-fuchs-igusa-moduli",
+  "raw": [
+    {
+      "bytes": 20919,
+      "path": "benchmarks/20261225-prime-picard-fuchs-igusa-moduli/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/36/365ff99b9e3c94aa1ae2441acc66c6d08505d828d6abfb448270b9a4ef00bf81",
+      "sha256": "365ff99b9e3c94aa1ae2441acc66c6d08505d828d6abfb448270b9a4ef00bf81",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_picard_fuchs_igusa_moduli_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_picard_fuchs_igusa_moduli_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-picard-fuchs-igusa-moduli",
+  "status": "measured",
+  "summary": "Wave 82B Picard-Fuchs / Hasse-Igusa moduli deformation audit: 40/40 exact PF ODE & Igusa simple roots (4,980/4,980 Deuring-Igusa), live H_p=0 k=2 MOV (alpha=0.2339) & smooth-neighbor PH (alpha=0.0814, max 15.0x) vs cold prime-order E(F_p) 100% Hom=0 coprimality, 32,768 targets AUC=[0.4969,0.5047] max MI_bc=0.000104b max|Z|=1.03, cold W=16 <-1>-rho beating m=2 S_3 IC on 32/32 curves + 99 Core Lean 4 theorems (0 sorry)",
+  "validation": null
+}

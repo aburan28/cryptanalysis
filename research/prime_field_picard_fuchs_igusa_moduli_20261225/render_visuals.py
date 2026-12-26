@@ -157,7 +157,7 @@ def main() -> None:
     series = [
         (group_mean_curve(p3_rows, "n_sw", "sw_ic_charged"), "#dc2626", f"Cold S_3 IC charged (a={p3_e2e['alpha_sw_ic_charged']:.2f})"),
         (group_mean_curve(p3_rows, "n_sw", "sw_ic_ideal"), "#ea580c", f"Cold S_3 IC ideal (a={p3_e2e['alpha_sw_ic_ideal']:.2f})"),
-        (group_mean_curve(p2_rows, "r_cold", "mean_cold_rho_ops"), "#1e293b", f"Cold W=16 <-1>-Rho (a={p2_sum['alpha_cold_rho']:.2f})"),
+        (group_mean_curve(p2_rows, "r_cold", "mean_cold_rho_ops"), "#1e293b", f"Cold W=16 &lt;-1&gt;-Rho (a={p2_sum['alpha_cold_rho']:.2f})"),
         (group_mean_curve(p2_rows, "r_ss", "mean_mov_ops"), "#2563eb", f"H_p=0 k=2 MOV Z[i] (a={p2_sum['alpha_mov']:.2f})"),
         (group_mean_curve(p2_rows, "ord_smooth", "mean_ph_ops"), "#059669", f"Smooth-neighbor PH (a={p2_sum['alpha_ph']:.2f})"),
     ]
@@ -188,12 +188,12 @@ def main() -> None:
     chs = p3_leak["channels"]
     bars = [
         ("Alg. Section Control", p3_leak["ctrl_lagrange_auc"], "#059669", "256/256 exact"),
-        ("H_p & H_p' -> LSB", chs["hp_deriv_lsb"]["auc"], "#2563eb", f"Z={chs['hp_deriv_lsb']['z_auc']:+.2f}"),
-        ("H_p & H_p' -> MSB", chs["hp_deriv_msb"]["auc"], "#2563eb", f"Z={chs['hp_deriv_msb']['z_auc']:+.2f}"),
-        ("j + a_p(lam+1) -> LSB", chs["j_neighbor_trace_lsb"]["auc"], "#2563eb", f"Z={chs['j_neighbor_trace_lsb']['z_auc']:+.2f}"),
-        ("lam-Lagrange -> LSB", chs["lambda_lagrange_extrap_lsb"]["auc"], "#2563eb", f"Z={chs['lambda_lagrange_extrap_lsb']['z_auc']:+.2f}"),
-        ("SS Residue -> LSB", chs["ss_residue_probe_lsb"]["auc"], "#2563eb", f"Z={chs['ss_residue_probe_lsb']['z_auc']:+.2f}"),
-        ("SW B-Lagrange -> LSB", chs["sw_b_lagrange_extrap_lsb"]["auc"], "#2563eb", f"Z={chs['sw_b_lagrange_extrap_lsb']['z_auc']:+.2f}"),
+        ("H_p &amp; H_p' -&gt; LSB", chs["hp_deriv_lsb"]["auc"], "#2563eb", f"Z={chs['hp_deriv_lsb']['z_auc']:+.2f}"),
+        ("H_p &amp; H_p' -&gt; MSB", chs["hp_deriv_msb"]["auc"], "#2563eb", f"Z={chs['hp_deriv_msb']['z_auc']:+.2f}"),
+        ("j + a_p(lam+1) -&gt; LSB", chs["j_neighbor_trace_lsb"]["auc"], "#2563eb", f"Z={chs['j_neighbor_trace_lsb']['z_auc']:+.2f}"),
+        ("lam-Lagrange -&gt; LSB", chs["lambda_lagrange_extrap_lsb"]["auc"], "#2563eb", f"Z={chs['lambda_lagrange_extrap_lsb']['z_auc']:+.2f}"),
+        ("SS Residue -&gt; LSB", chs["ss_residue_probe_lsb"]["auc"], "#2563eb", f"Z={chs['ss_residue_probe_lsb']['z_auc']:+.2f}"),
+        ("SW B-Lagrange -&gt; LSB", chs["sw_b_lagrange_extrap_lsb"]["auc"], "#2563eb", f"Z={chs['sw_b_lagrange_extrap_lsb']['z_auc']:+.2f}"),
     ]
 
     def map_cx(auc: float):
