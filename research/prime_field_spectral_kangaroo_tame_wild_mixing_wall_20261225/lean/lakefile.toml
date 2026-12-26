@@ -1,0 +1,6 @@
+name = "spectralKangarooTameWildMixingWall"
+version = "0.1.0"
+defaultTargets = ["SpectralKangarooTameWildMixingWall"]
+
+[[lean_lib]]
+name = "SpectralKangarooTameWildMixingWall"
