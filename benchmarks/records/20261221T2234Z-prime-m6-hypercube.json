@@ -1,0 +1,208 @@
+{
+  "branch": "research/prime-m6-hypercube-20261221",
+  "closed_utc": "2026-12-21T22:40:41+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/bin/zsh",
+        "-c",
+        ".resume/prime_m6_hypercube > research/prime_m6_hypercube_20261221/raw.csv 2> research/prime_m6_hypercube_20261221/raw.stderr"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T22:34:56+00:00",
+      "wall_s": 0.294
+    }
+  ],
+  "commit": "ba20dad586980b96d95d8bc4af0d896ab6dd7c1a",
+  "commit_dirty": false,
+  "created_utc": "2026-12-21T22:34:51+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261221T2234Z-prime-m6-hypercube",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 128,
+      "name": "support_fraction_r2621",
+      "note": "Exploratory component screen; no cold rho comparison",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.5642884395268981
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 128,
+      "name": "test_fp_total_r2621",
+      "note": "Exploratory component screen; no cold rho comparison",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 192360.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 128,
+      "name": "hits_r2621",
+      "note": "Exploratory component screen; no cold rho comparison",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 77.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 128,
+      "name": "support_fraction_r33547",
+      "note": "Exploratory component screen; no cold rho comparison",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.38146481056428294
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 128,
+      "name": "test_fp_total_r33547",
+      "note": "Exploratory component screen; no cold rho comparison",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1297792.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 128,
+      "name": "hits_r33547",
+      "note": "Exploratory component screen; no cold rho comparison",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 43.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 128,
+      "name": "support_fraction_r63647",
+      "note": "Exploratory component screen; no cold rho comparison",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.6921771646739046
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 128,
+      "name": "test_fp_total_r63647",
+      "note": "Exploratory component screen; no cold rho comparison",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1007300.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 128,
+      "name": "hits_r63647",
+      "note": "Exploratory component screen; no cold rho comparison",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 87.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 128,
+      "name": "support_fraction_r999377",
+      "note": "Exploratory component screen; no cold rho comparison",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.5586090134153577
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 128,
+      "name": "test_fp_total_r999377",
+      "note": "Exploratory component screen; no cold rho comparison",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 8233996.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 128,
+      "name": "hits_r999377",
+      "note": "Exploratory component screen; no cold rho comparison",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 64.0
+    }
+  ],
+  "problem": "prime-m6-six-summand",
+  "raw": [
+    {
+      "bytes": 632,
+      "path": "research/prime_m6_hypercube_20261221/raw.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/3e/3e3485180884a689a1d4224d486cb13c5296f32af65bbc5e6621581137f91169",
+      "sha256": "3e3485180884a689a1d4224d486cb13c5296f32af65bbc5e6621581137f91169",
+      "uploaded": false
+    },
+    {
+      "bytes": 595,
+      "path": "research/prime_m6_hypercube_20261221/raw.stderr",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/5f/5f5dfc42f8adb107867b91d0c70f023e3a168fb3391af7af9f037cd386ef2d1c",
+      "sha256": "5f5dfc42f8adb107867b91d0c70f023e3a168fb3391af7af9f037cd386ef2d1c",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_hypercube_20261221/reports/run-20261221T2234Z/report.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_hypercube_20261221/reports/run-20261221T2234Z/mechanism.svg",
+      "research/prime_m6_hypercube_20261221/reports/run-20261221T2234Z/support.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-hypercube",
+  "status": "measured",
+  "summary": "Toy-only component screen: explicit coefficient two-list matching retains an Omega(sqrt(r)) cold term; no ECDLP performance claim",
+  "validation": null
+}

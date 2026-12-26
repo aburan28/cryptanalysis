@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Screen a Boolean hypercube factor base for explicit six-summand decomposition on ordinary prime-field curves; frozen Rust microbenchmark and exact cyclic-support replay show a scoped negative for two-list matching: optimized cold term Ω(√r), and Ω(r^0.5321075) at N=r^(1/3) (Codex, started and completed 2026-12-21, branch research/prime-m6-hypercube-20261221, PR #3235) [pcc:unverified]
 - [ ] Screen dense elliptic group-algebra convolution for prime-field six-summand relations (Codex, started 2026-12-21, branch codex/prime-m6-group-algebra-20261221, PR #3233)
 - [ ] Screen zero-word elliptic-code interpolation for prime-field six-summand decomposition at N near r^(1/6) (Codex, started 2026-12-21, branch codex/prime-m6-ec-code-20261221, PR #3231)
 - [x] Screen bounded-height rational reconstruction of prime-field pair sums for six-summand relations at N near r^(1/6): 396 complete toy relations, 8 rational and 4 equal-size random survivors; explicit hash retrieval has an optimistic Omega(r^(7/12)) cold floor (Codex, started and completed 2026-12-21, branch codex/prime-m6-rational-pair-20261221, PR #3227)
