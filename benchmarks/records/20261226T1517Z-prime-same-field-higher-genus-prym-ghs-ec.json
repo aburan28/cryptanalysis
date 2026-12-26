@@ -1,0 +1,162 @@
+{
+  "branch": "research/prime-same-field-higher-genus-prym-ghs-ec-20261225",
+  "closed_utc": "2026-12-26T15:19:51+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/tmp/pghs_target/release/prime_same_field_higher_genus",
+        "--seeds",
+        "research/prime_field_same_field_higher_genus_prym_ghs_ec_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-same-field-higher-genus-prym-ghs-ec/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T15:17:32+00:00",
+      "wall_s": 3.579
+    }
+  ],
+  "commit": "98f03f6ca0a4a6e409937f00e0987cbae84f6415",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T15:17:32+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-same-field-higher-genus-prym-ghs-ec"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1517Z-prime-same-field-higher-genus-prym-ghs-ec",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 2400,
+      "name": "p1_bielliptic_pullback_hom_rate",
+      "note": "2400/2400 exact pi_1*([k]G)==[k]pi_1*(G) and 2400/2400 exact Cantor associativity across 24 prime-order curves (12..18b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "p2_small_q_g3_gt_ols_slope",
+      "note": "12/12 small-q Jac(C_3)(F_q) Gaudry-Theriault O(q^(4/3)) beats matched Jac(C_3) Pollard rho on 12/12 curves (up to 3.86x at q=59)",
+      "reference": 0.5289,
+      "reference_kind": "matched_rho",
+      "spread": [
+        0.2306,
+        0.4274
+      ],
+      "unit": "ratio",
+      "value": 0.329
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p3a_pullback_anomalous_curves",
+      "note": "0/28 anomalous cold curves across 28,000 pullback probes (split=0.4993, B=sqrt(p) obs/exp=1.0657, B=p^(1/3) obs/exp=1.0410)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p3b_prime_n1_proper_subfields",
+      "note": "28/28 cold prime-order curves certified n=1 with 0 proper subfields blocking GHS Weil descent",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p4_native_rho_18b_s",
+      "note": "112/112 native W=16 negation Pollard rho (608 B RAM, OLS 0.5817) vs same-field Jac(C_2) IC (127.4x ops, 868.3x fmuls at 18b)",
+      "reference": 222.5,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "S",
+      "value": 1.7472
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p4_same_field_ic_ols_slope",
+      "note": "28/28 same-field Jac(C_2)(F_p) IC verified solves lose on 28/28 curves (OLS 0.9935 vs theory 1.00)",
+      "reference": 0.5817,
+      "reference_kind": "matched_rho",
+      "spread": [
+        0.9393,
+        1.0476
+      ],
+      "unit": "ratio",
+      "value": 0.9935
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p4_pullback_rho_vs_native_fmuls_18b",
+      "note": "112/112 pullback Jac(C_2) Pollard rho (OLS 0.4976) incurs 6.20x field muls and 9.62x wall time vs native E(F_p) rho at 18b",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 6.199
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "Clean-tree native zero-dep Rust probe wall time across Panels 1-4",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 3.579
+    }
+  ],
+  "problem": "ecdlp:prime-same-field-higher-genus-prym-ghs-ec",
+  "raw": [
+    {
+      "bytes": 9884,
+      "path": "benchmarks/20261225-prime-same-field-higher-genus-prym-ghs-ec/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e8/e8ce9f4b73ca2bc15d2bbfb53bb984ed28078f0f892dfef47010366e10a756b6",
+      "sha256": "e8ce9f4b73ca2bc15d2bbfb53bb984ed28078f0f892dfef47010366e10a756b6",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_same_field_higher_genus_prym_ghs_ec_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_same_field_higher_genus_prym_ghs_ec_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-same-field-higher-genus-prym-ghs-ec",
+  "status": "measured",
+  "summary": "EXP-PGHS-001 Wave 102B same-field higher-genus/Prym cover embeddings over F_p vs composite-field GHS wall: P1 2400/2400 exact deg-6 balanced Cantor pullback+assoc; P2 12/12 small-q Jac(C_3) GT OLS 0.3290 beats matched rho (0.5289) on 12/12 curves; P3A 0/28 anomalous (split 0.4993, 1-DOF null); P3B 28/28 n=1 (0 subfields); P4 112/112 native rho (OLS 0.5817, 608 B) beats 112/112 pullback rho (6.20x fmul) and 28/28 same-field IC (OLS 0.9935, 127.4x ops/868.3x fmul at 18b); 266 Core Lean 4 v4.34.1 theorems (0 sorry, [propext, Quot.sound])",
+  "validation": null
+}

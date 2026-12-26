@@ -1,0 +1,14 @@
+{
+  "measurements_file": "measurements.json",
+  "measurements_sha256": "e8ce9f4b73ca2bc15d2bbfb53bb984ed28078f0f892dfef47010366e10a756b6",
+  "lean_file": "SameFieldHigherGenusPrymGhsEcWall.lean",
+  "lean_sha256": "b6e73f9e1333f66280abc9a7af21b80a0a09a712c164bee54059cf8b3784c3af",
+  "lean_theorems": 266,
+  "p1_hom_assoc": "2400/2400",
+  "p2_gt_ols": "0.3290",
+  "p3a_anomalous": 0,
+  "p3b_n1_subfields": 0,
+  "p4_same_field_ic_ols": "0.9935",
+  "falsifier_triggered": false,
+  "transfers_to_prime_field_fp": false
+}
