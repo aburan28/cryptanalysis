@@ -1,0 +1,201 @@
+schema: crypto.experiment/v1
+id: EXP-PTHS-001
+version: 1
+title: "Wave 91A: Multiparty Threshold Shamir / Feldman / Pedersen VSS & DKG vs. Cold Prime-Field E(F_p) ECDLP"
+status: draft
+owner: antigravity-wave91a
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - shamir-secret-sharing
+  - feldman-vss
+  - pedersen-vss
+  - threshold-dkg
+  - lagrange-interpolation
+  - lean4
+links:
+  protocol: research/prime_field_threshold_shamir_feldman_dkg_20261225/PROTOCOL.md
+  results: research/prime_field_threshold_shamir_feldman_dkg_20261225/REPORT.md
+question:
+  summary: >-
+    Shamir (t, n) threshold secret sharing with Feldman/Pedersen VSS and threshold DKG
+    reconstructs k in Z/NZ in O(t^2) Lagrange interpolation from t shares while publishing
+    t elliptic-curve commitments C_j = [a_j]G (C_0 = [k]G = Q). We test across 24..28
+    prime-order E(F_p) curves (12b..22b), 28,000 cold Feldman transcripts, 5 live solver
+    arms, and >= 120 zero-sorry core Lean 4 theorems whether holding t - 1 valid shares plus
+    all t public Feldman commitments yields any sub-rho advantage over bare (G, Q) ECDLP [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        On 24 prime-order curves (12b..22b) across (t, n) in {(2,3),(3,5),(4,7),(5,9)},
+        do Feldman VSS verification, O(t^2) Lagrange reconstruction (beating W=16 Pollard rho
+        by > 100x at 22b), and Pedersen VSS + O(1) trapdoor equivocation / binding extraction
+        hold at 100% exactness [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Do active dealer faults (degree-drop a_{t-1}=0 and biased top-coefficient
+        0 <= a_{t-1} < floor(sqrt(N))) collapse t - 1 shares to 100% O(t^2) recovery and
+        100% live O(N^{1/4}) Pollard Kangaroo recovery (strictly sub-rho OLS ~0.25 vs ~0.50) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28,000 cold (t-1)-share + Feldman transcripts (28 curves 12b..18b), does the
+        exact simulator identity C_j == [a_j^{(0)}]G + [ell_j]Q hold 100.0% with zero
+        information leakage (AUC ~0.50, MI_bc ~0.000 bits vs t-share MI_bc ~1.000 bit),
+        alongside 100% Pedersen ZK simulation and m-of-m additive DKG collapse [pcc:unverified]?
+    - id: Q4
+      text: >-
+        In live 5-arm benchmarks on 28 cold prime-order curves (12b..18b), does mixing
+        Feldman commitments C_1..C_{t-1} into a W=16 negation-map Pollard rho stepping table
+        yield ~1.0x ops parity (zero sub-rho speedup) vs bare (G, Q) Pollard rho, while
+        (t-1)-share Lagrange extrapolation yields 0/28 solves [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Does zero-dependency core Lean 4 (leanprover/lean4:v4.34.1) prove >= 120 public
+        constructive theorems (0 sorry, [propext, Quot.sound] only, build < 15 s) formalizing
+        Lagrange uniqueness, Shamir (t-1)-share bijection, Feldman simulator reduction, Pedersen
+        equivocation vs binding, biased O(sqrt(W)) collapse, and the Omega(sqrt(N)) + 2^256 wall [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Feldman & Pedersen VSS achieve 100% honest verification / 100% corrupted rejection,
+        O(t^2) Lagrange recovers 384/384 with OLS ~0.00 (>100x faster than W=16 rho at 22b),
+        and Pedersen trapdoor forging & binding extraction pass 384/384 [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Dealer degree-drop recovers 96/96 in O((t-1)^2) and biased a_{t-1} < sqrt(N) recovers
+        96/96 via live Pollard Kangaroo with OLS in [0.20, 0.30] vs rho ~0.50 [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        Feldman simulator identity holds on 28,000/28,000 (100.0%) transcripts with
+        |AUC - 0.50| < 0.02 and MI_bc < 0.01 bits (vs t-share control AUC=1.000, MI_bc ~1.00 bit),
+        Pedersen ZK simulator 2,800/2,800, and additive DKG collapse 2,800/2,800 [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: >-
+        Live 5-arm benchmarks verify 112/112 solves for Arms 1..4, 0/28 for (t-1) Lagrange
+        extrapolation, Kangaroo OLS ~0.25, bare & Feldman-augmented rho OLS ~0.50 with
+        ops ratio in [0.85, 1.15] and |Welch Z| < 2.5 [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q5]
+      text: >-
+        lean/ThresholdShamirFeldmanDkgEcWall.lean builds in < 15 s under leanprover/lean4:v4.34.1
+        with >= 120 public constructive theorems, 0 sorry, and [propext, Quot.sound] only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-threshold-shamir-feldman-dkg-20261225
+paths:
+  root: research/prime_field_threshold_shamir_feldman_dkg_20261225
+  out: research/prime_field_threshold_shamir_feldman_dkg_20261225/results
+steps:
+  - id: build-and-test-native
+    title: Build zero-dependency Rust crate and run release tests and clippy
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_threshold_shamir_feldman_dkg_20261225/native/Cargo.toml
+    timeout_s: 15
+  - id: build-lean
+    title: Verify zero-dependency core Lean 4 v4.34.1 formalization (>= 120 theorems)
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_threshold_shamir_feldman_dkg_20261225/lean
+    timeout_s: 15
+  - id: run-probe
+    title: Execute 4-panel threshold Shamir/Feldman/Pedersen/DKG vs cold E(F_p) ECDLP benchmark
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_threshold_shamir_feldman_dkg_20261225/native/target/release/prime_threshold_shamir_dkg
+      - --seeds
+      - research/prime_field_threshold_shamir_feldman_dkg_20261225/SEEDS.json
+      - --out
+      - research/prime_field_threshold_shamir_feldman_dkg_20261225/results/measurements.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - research/prime_field_threshold_shamir_feldman_dkg_20261225/results/measurements.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.01
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        Panel 1 VSS/Lagrange/Pedersen controls pass 100% (>100x rho at 22b) and Panel 2
+        degree-drop (O(t^2)) + biased a_{t-1} Kangaroo (O(N^{1/4})) pass 100% [pcc:unverified].
+      verdict: >-
+        Positive threshold & fault-collapse controls verified: instrument cleanly detects both
+        O(1)-in-log-N Lagrange and O(N^{1/4}) sub-rho Kangaroo collapses [pcc:unverified].
+    - id: R2
+      about: [Q3, Q4]
+      when: >-
+        28,000/28,000 cold Feldman transcripts satisfy exact simulator identity with zero
+        leakage (AUC ~0.50, MI_bc ~0.000 bits), additive DKG collapses 100%, and Feldman-augmented
+        rho matches bare (G, Q) rho (~1.0x, |Welch Z| < 2.5, OLS ~0.50) [pcc:unverified].
+      verdict: >-
+        Closed negative wall: (t-1) shares + all t public Feldman commitments are O(t^2)
+        black-box simulatable from (G, Q) alone and confer zero sub-rho advantage [pcc:unverified].
+    - id: R3
+      about: [Q5]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 120 public constructive theorems,
+        0 sorry, and [propext, Quot.sound] only [pcc:unverified].
+      verdict: >-
+        Exact simulator reduction, Shamir bijection, Pedersen binding, and generic Omega(sqrt(N))
+        wall certified in zero-dep core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any honest Feldman or Pedersen VSS verification failure or corrupted share acceptance.
+    - Any < 100% verified recovery in Panel 1 Lagrange or Panel 2 fault controls.
+    - Any mismatch among the 28,000 Feldman simulator transcript identities.
+    - Any unverified [k_rec]G == Q solve in Panel 4 Arms 1..4.
+    - Any Lean 4 sorry, non-standard axiom, or < 120 public theorems.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_threshold_shamir_feldman_dkg_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_threshold_shamir_feldman_dkg_20261225/REPORT.md
+    - research/prime_field_threshold_shamir_feldman_dkg_20261225/REPORT.svg
+    - research/prime_field_threshold_shamir_feldman_dkg_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-threshold-shamir-feldman-dkg
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
