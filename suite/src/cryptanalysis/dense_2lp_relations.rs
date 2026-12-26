@@ -468,6 +468,7 @@ pub struct BaseCollector {
     reduced_arithmetic: bool,
     signed_arithmetic: bool,
     cancelling_arithmetic: bool,
+    reciprocal_normalization: bool,
 }
 
 impl BaseCollector {
@@ -487,7 +488,14 @@ impl BaseCollector {
             reduced_arithmetic: false,
             signed_arithmetic: false,
             cancelling_arithmetic: false,
+            reciprocal_normalization: false,
         }
+    }
+
+    pub fn new_reciprocal(public: PublicInstance, base: FactorBase) -> Self {
+        let mut collector = Self::new_cancelling(public, base);
+        collector.reciprocal_normalization = true;
+        collector
     }
 
     pub fn new_cancelling(public: PublicInstance, base: FactorBase) -> Self {
@@ -530,7 +538,10 @@ impl BaseCollector {
             self.base.len() + 1,
         );
         self.relations.push(relation);
-        let independent = if self.cancelling_arithmetic {
+        let independent = if self.reciprocal_normalization {
+            self.rank
+                .insert_reciprocal(&self.public.curve.work, row, rhs)
+        } else if self.cancelling_arithmetic {
             self.rank
                 .insert_cancelling(&self.public.curve.work, row, rhs)
         } else if self.signed_arithmetic {
@@ -579,6 +590,17 @@ impl Dense2lpCollector {
         let graph = SignedLpGraph::new(&public.curve.work, public.curve.r, pool.len());
         Self {
             base: BaseCollector::new(public, base),
+            pool,
+            graph,
+            partials: Vec::new(),
+            failed_partial_replay: 0,
+        }
+    }
+
+    pub fn new_reciprocal(public: PublicInstance, base: FactorBase, pool: FactorBase) -> Self {
+        let graph = SignedLpGraph::new(&public.curve.work, public.curve.r, pool.len());
+        Self {
+            base: BaseCollector::new_reciprocal(public, base),
             pool,
             graph,
             partials: Vec::new(),

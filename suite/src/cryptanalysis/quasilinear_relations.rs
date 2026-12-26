@@ -801,23 +801,27 @@ impl RankSystem {
     }
 
     pub fn insert(&mut self, work: &Work, row: Vec<u64>, rhs: u64) -> bool {
-        self.insert_impl(work, row, rhs, false, false, false, false)
+        self.insert_impl(work, row, rhs, false, false, false, false, false)
     }
 
     pub fn insert_sparse_normalized(&mut self, work: &Work, row: Vec<u64>, rhs: u64) -> bool {
-        self.insert_impl(work, row, rhs, true, false, false, false)
+        self.insert_impl(work, row, rhs, true, false, false, false, false)
     }
 
     pub fn insert_reduced(&mut self, work: &Work, row: Vec<u64>, rhs: u64) -> bool {
-        self.insert_impl(work, row, rhs, true, true, false, false)
+        self.insert_impl(work, row, rhs, true, true, false, false, false)
     }
 
     pub fn insert_signed(&mut self, work: &Work, row: Vec<u64>, rhs: u64) -> bool {
-        self.insert_impl(work, row, rhs, true, true, true, false)
+        self.insert_impl(work, row, rhs, true, true, true, false, false)
     }
 
     pub fn insert_cancelling(&mut self, work: &Work, row: Vec<u64>, rhs: u64) -> bool {
-        self.insert_impl(work, row, rhs, true, true, true, true)
+        self.insert_impl(work, row, rhs, true, true, true, true, false)
+    }
+
+    pub fn insert_reciprocal(&mut self, work: &Work, row: Vec<u64>, rhs: u64) -> bool {
+        self.insert_impl(work, row, rhs, true, true, true, true, true)
     }
 
     fn mul_reduced(&self, work: &Work, a: u64, b: u64, reduced: bool, signed: bool) -> u64 {
@@ -860,6 +864,7 @@ impl RankSystem {
         reduced: bool,
         signed: bool,
         cancel: bool,
+        reciprocal: bool,
     ) -> bool {
         work.sge_la();
         assert_eq!(row.len(), self.columns);
@@ -880,8 +885,10 @@ impl RankSystem {
             return false;
         };
         let inverse = self.inv(work, row[column]).expect("prime modulus pivot");
-        for value in &mut row {
-            if !sparse || *value != 0 {
+        for (index, value) in row.iter_mut().enumerate() {
+            if reciprocal && index == column {
+                *value = 1;
+            } else if !sparse || *value != 0 {
                 *value = self.mul_reduced(work, inverse, *value, reduced, signed);
             }
         }
@@ -1605,17 +1612,41 @@ mod tests {
     }
 
     #[test]
-    fn sparse_normalization_preserves_rref_and_skips_only_zero_work() {
+    fn reciprocal_pivot_assignment_skips_only_generic_self_products() {
+        let work = Work::default();
+        for (pivot, expected_saving) in [(1, 0), (100, 0), (2, 1), (37, 1)] {
+            let mut baseline = RankSystem::new(101, 1);
+            let mut reciprocal = RankSystem::new(101, 1);
+            let before = work.snapshot();
+            assert!(baseline.insert_cancelling(&work, vec![pivot], 0));
+            let after_baseline = work.snapshot();
+            assert!(reciprocal.insert_reciprocal(&work, vec![pivot], 0));
+            let after_reciprocal = work.snapshot();
+            assert_eq!(baseline.pivots, reciprocal.pivots);
+            let baseline_cost = after_baseline.scalar_ops - before.scalar_ops;
+            let reciprocal_cost = after_reciprocal.scalar_ops - after_baseline.scalar_ops;
+            assert_eq!(baseline_cost - reciprocal_cost, expected_saving);
+            let before_dependent = work.snapshot();
+            assert!(!baseline.insert_cancelling(&work, vec![0], 0));
+            assert!(!reciprocal.insert_reciprocal(&work, vec![0], 0));
+            assert_eq!(work.snapshot().scalar_ops, before_dependent.scalar_ops);
+        }
+    }
+
+    #[test]
+    fn arithmetic_paths_preserve_rref_and_charge_only_real_work() {
         let work = Work::default();
         let mut baseline = RankSystem::new(101, 6);
         let mut sparse = RankSystem::new(101, 6);
         let mut reduced = RankSystem::new(101, 6);
         let mut signed = RankSystem::new(101, 6);
         let mut cancelling = RankSystem::new(101, 6);
+        let mut reciprocal = RankSystem::new(101, 6);
         let mut saved = 0u64;
         let mut reduced_saved = 0u64;
         let mut signed_saved = 0u64;
         let mut cancelling_saved = 0u64;
+        let mut reciprocal_saved = 0u64;
         for row_index in 0..16 {
             let mut row = Vec::new();
             let mut state = (row_index + 1) as u64;
@@ -1652,29 +1683,39 @@ mod tests {
             let signed_independent = signed.insert_signed(&work, row.clone(), rhs);
             let after_signed = work.snapshot();
             let before_cancelling = work.snapshot();
-            let cancelling_independent = cancelling.insert_cancelling(&work, row, rhs);
+            let cancelling_independent = cancelling.insert_cancelling(&work, row.clone(), rhs);
             let after_cancelling = work.snapshot();
+            let before_reciprocal = work.snapshot();
+            let reciprocal_independent = reciprocal.insert_reciprocal(&work, row, rhs);
+            let after_reciprocal = work.snapshot();
             assert_eq!(baseline_independent, sparse_independent);
             assert_eq!(baseline_independent, reduced_independent);
             assert_eq!(baseline_independent, signed_independent);
             assert_eq!(baseline_independent, cancelling_independent);
+            assert_eq!(baseline_independent, reciprocal_independent);
             assert_eq!(baseline.pivots, sparse.pivots);
             assert_eq!(baseline.pivots, reduced.pivots);
             assert_eq!(baseline.pivots, signed.pivots);
             assert_eq!(baseline.pivots, cancelling.pivots);
+            assert_eq!(baseline.pivots, reciprocal.pivots);
             assert_eq!(baseline.solution(), sparse.solution());
             assert_eq!(baseline.solution(), reduced.solution());
             assert_eq!(baseline.solution(), signed.solution());
             assert_eq!(baseline.solution(), cancelling.solution());
+            assert_eq!(baseline.solution(), reciprocal.solution());
             let baseline_cost = after_baseline.scalar_ops - before_baseline.scalar_ops;
             let sparse_cost = after_sparse.scalar_ops - before_sparse.scalar_ops;
             let reduced_cost = after_reduced.scalar_ops - before_reduced.scalar_ops;
             let signed_cost = after_signed.scalar_ops - before_signed.scalar_ops;
             let cancelling_cost = after_cancelling.scalar_ops - before_cancelling.scalar_ops;
+            let reciprocal_cost = after_reciprocal.scalar_ops - before_reciprocal.scalar_ops;
             assert!(sparse_cost <= baseline_cost);
             assert!(reduced_cost <= sparse_cost);
             assert!(signed_cost <= reduced_cost);
             assert!(cancelling_cost <= signed_cost);
+            let reciprocal_saving = cancelling_cost - reciprocal_cost;
+            assert!(reciprocal_saving <= u64::from(reciprocal_independent));
+            reciprocal_saved += reciprocal_saving;
             saved += baseline_cost - sparse_cost;
             reduced_saved += sparse_cost - reduced_cost;
             signed_saved += reduced_cost - signed_cost;
@@ -1684,11 +1725,13 @@ mod tests {
         assert!(reduced_saved > 0);
         assert!(signed_saved > 0);
         assert!(cancelling_saved > 0);
+        assert!(reciprocal_saved > 0);
         assert_eq!(baseline.rank(), 6);
         assert_eq!(baseline.solution(), sparse.solution());
         assert_eq!(baseline.solution(), reduced.solution());
         assert_eq!(baseline.solution(), signed.solution());
         assert_eq!(baseline.solution(), cancelling.solution());
+        assert_eq!(baseline.solution(), reciprocal.solution());
     }
 
     #[test]

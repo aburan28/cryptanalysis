@@ -20,17 +20,18 @@ wall-time, or sub-rho claim is preregistered.
 
 The baseline insert methods remain unchanged. Candidate paths must return identical pivot columns, pivot
 rows, right-hand sides, rank, and solution. Replay documents must be byte-identical, with zero replay
-inversions and 508 width-8 table additions. Each admitted independent insertion must save exactly one
-scalar operation relative to its matched cancelling insertion; dependent insertions save zero.
+inversions and 508 width-8 table additions. Each independent pivot outside `{1,-1}` must save exactly one
+scalar operation relative to its matched cancelling insertion; pivots in `{1,-1}` and dependent insertions
+save zero because the existing unit and signed-negation paths already remove those self-products.
 
 ## Controls and required identities
 
 Add direct nonunit-pivot controls proving exact RREF equality and a one-operation saving, unit-pivot and
 dependent-row controls, plus original/sparse/reduced/signed/cancelling/reciprocal RREF differential
 controls covering sparse rows, signed factors, zero right-hand sides, dependent rows, and full-rank
-systems. Require exact RREF/solution equality and the per-independent-row saving invariant. Add an
-end-to-end D0BC/D0BR control requiring identical documents and replay outcomes, exact scalar savings
-equal to rank, lower complete work, correct target, and successful width-8 replay.
+systems. Require exact RREF/solution equality and the unit/nonunit/dependent saving invariant. Add an
+end-to-end D0BC/D0BR control requiring identical documents and replay outcomes, equal scalar and total-work
+savings, lower complete work, correct target, and successful width-8 replay.
 
 D0BC/P8BC must exactly reproduce producer, independent replay, total counters, rank, target, and replay
 semantics from analysis SHA-256 `bbb198e299ac7d9e8038c87c256044bcd20b82feef08561642bc3aaeedc7bd4e`.
@@ -72,5 +73,5 @@ in `isogeny-labs/artifacts` with a scoped verifier and portfolio lane 27.
 ## Pre-ladder gate
 
 Run identity/RREF differential controls and a 12-bit four-arm smoke. Independent review must verify exact
-non-leading arithmetic, pivot semantics, per-rank savings, replay parity, and baseline reproduction before
+non-leading arithmetic, pivot semantics, unit/nonunit savings, replay parity, and baseline reproduction before
 the full ladder.
