@@ -1,0 +1,6 @@
+name = "henselNewtonPadicLiftingEcWall"
+version = "0.1.0"
+defaultTargets = ["HenselNewtonPadicLiftingEcWall"]
+
+[[lean_lib]]
+name = "HenselNewtonPadicLiftingEcWall"
