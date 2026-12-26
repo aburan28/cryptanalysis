@@ -3039,6 +3039,43 @@ quotient. The shared `research-kb` executable remained
 unavailable. No priority conclusion follows.
 [pcc:unverified]
 
+### A residue control when the regular trace vanishes
+
+The cyclic `p`-power case shows exactly what a residue
+replacement for the zero regular trace must extract.
+Let `G=Z/n` with `n=p^e`, choose a generator, and put
+`R=F_p[z]/(z^n-1)=F_p[t]/(t^n)` by `t=z-1`.
+For `F in R` define
+
+`rho(F)=[t^(n-1)] (1+t)^(-1)*F(1+t)`.
+
+This is the local Grothendieck residue of
+`F(z)*dz/(z*(z^n-1))` at `z=1`. On the group basis,
+`rho(z^d)=1` for `d=0 mod n` and zero for
+`1<=d<n`: for `d>0`, `(1+t)^(d-1)` has degree
+below `n-1`; for `d=0`, `(1+t)^(-1)` has top
+coefficient `1` because it equals `(1+t)^(n-1)`
+in `F_p[t]/(t^n)`. Hence `rho` is
+exactly the target-coefficient functional, even though
+the regular multiplication trace is identically zero
+because `p` divides `n`. [pcc:unverified]
+
+For known discrete-log exponents `d_i,d_T`, applying
+`rho` to
+`z^(-d_T)*[u^m]prod_i(1+u*z^(d_i))` gives the
+size-`m` modular subset-sum count. The product and
+each power `z^(d_i)` have short repeated-squaring
+circuits, but the displayed residue asks for a Hasse
+coefficient of order `n-1>=p-1`. An implementation that
+explicitly forms the truncated Taylor vector in `t`
+uses at least `n` field entries, outside `p^o(1)` work.
+This is **not** a lower bound on circuit-aware high-order
+coefficient extraction; it states the exact missing
+operation. The cyclic control also assumes the `d_i`
+logs, so a Jacobian implementation must obtain its
+characters from coordinates without that assumption.
+[pcc:unverified]
+
 The **proper-principal-minor filtration** of this additive
 matrix has no forced early zero at a regular unique witness.
 For its `m x d` evaluation submatrix `E_S`, suppose
