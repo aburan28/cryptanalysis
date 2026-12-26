@@ -1,0 +1,81 @@
+{
+  "branch": "research/prime-m6-pencil-sampling-20261222",
+  "closed_utc": "2026-12-22T08:40:38+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_pencil_sampling_20261222/harness.py"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T08:40:14+00:00",
+      "wall_s": 0.036
+    }
+  ],
+  "commit": "231495c1128bfa1d495228fb4ce9b8dbf9d732a5",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T08:40:04+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T0840Z-prime-m6-pencil-sampling",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "mean_trial_fp_ops_largest",
+      "note": "M+S+A count, fixed coordinate target, 129 projective parameters; not end-to-end",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 266.5503875968992
+    }
+  ],
+  "problem": "prime-m6-pencil-sampling",
+  "raw": [
+    {
+      "bytes": 58846,
+      "path": "research/prime_m6_pencil_sampling_20261222/results.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/8e/8e6471becd0f17e1051b7ba605e84ed90b809bb77799d85f6c2b0fbf5b0af421",
+      "sha256": "8e6471becd0f17e1051b7ba605e84ed90b809bb77799d85f6c2b0fbf5b0af421",
+      "uploaded": false
+    },
+    {
+      "bytes": 257,
+      "path": "research/prime_m6_pencil_sampling_20261222/sage_audit.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/b2/b2064cbd0f882cd314b9c7b6901dd86a5b446375238dc5766cbfe8acfe16b4b0",
+      "sha256": "b2064cbd0f882cd314b9c7b6901dd86a5b446375238dc5766cbfe8acfe16b4b0",
+      "uploaded": false
+    },
+    {
+      "bytes": 3208,
+      "path": "research/prime_m6_pencil_sampling_20261222/PROTOCOL.md",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/3c/3c1664d562d999432e87ba5b4f1bc067a70fc230db9bffcdb28cf6af64bd1c2c",
+      "sha256": "3c1664d562d999432e87ba5b4f1bc067a70fc230db9bffcdb28cf6af64bd1c2c",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_pencil_sampling_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_pencil_sampling_20261222/cost_gap.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-pencil-sampling",
+  "status": "censored",
+  "summary": "Exact natural six-word incidence law; 0/129 fixed-parameter hits per rung censored; no solver claim",
+  "validation": null
+}
