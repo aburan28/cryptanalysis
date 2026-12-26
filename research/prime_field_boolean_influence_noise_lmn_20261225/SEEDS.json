@@ -1,0 +1,48 @@
+{
+  "study_id": "PRIME-BOOLEAN-INFLUENCE-NOISE-LMN-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T02:20:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612256404,
+  "streams": {
+    "panel1_ltf_weights": 202612256411,
+    "panel1_anomalous_gen": 202612256412,
+    "panel1_lmn_split": 202612256413,
+    "panel2_curve_gen": 202612256421,
+    "panel2_random_null": 202612256422,
+    "panel3_lmn_split": 202612256431,
+    "panel3_gl_queries": 202612256432,
+    "panel3_rho_targets": 202612256433,
+    "panel3_rho_walks": 202612256434
+  },
+  "bit_lengths": [10, 12, 14, 16],
+  "panel1_params": {
+    "mod_linear_multiplier": 3,
+    "lmn_degree": 2,
+    "lmn_train_mult_b2": 4,
+    "lmn_test_cap": 4096
+  },
+  "panel2_params": {
+    "curves_per_b": 6,
+    "nulls_per_curve": 20,
+    "rhos": [0.5, 0.8, 0.9, 0.95],
+    "degrees": [1, 2, 3, 4],
+    "predicates": [
+      "lsb_x",
+      "msb_x",
+      "legendre_x",
+      "half_p",
+      "popcount_parity_x"
+    ]
+  },
+  "panel3_params": {
+    "curves_per_b": 4,
+    "lmn_degree": 2,
+    "lmn_train_mult_b2": 4,
+    "lmn_train_mult_sqrt": 8,
+    "lmn_test_cap": 4096,
+    "gl_tau_coeff": 4.0,
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4
+  }
+}
