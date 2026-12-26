@@ -1,0 +1,5 @@
+name = "zeta_basechange_gaudry_diem"
+defaultTargets = ["ZetaBasechangeGaudryDiem"]
+
+[[lean_lib]]
+name = "ZetaBasechangeGaudryDiem"

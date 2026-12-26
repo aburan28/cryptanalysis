@@ -1,0 +1,6 @@
+name = "sparse_la_harvest_floor"
+version = "0.1.0"
+defaultTargets = ["SparseLaHarvestFloor"]
+
+[[lean_lib]]
+name = "SparseLaHarvestFloor"

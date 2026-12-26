@@ -1,0 +1,209 @@
+schema: crypto.experiment/v1
+id: EXP-PHGL-001
+version: 1
+title: Hard-core bit equivalences on E(F_p) — noisy LSB halving, MSB bisection, Goldreich-Levin FWHT, and cold coordinate exhaustion
+status: draft
+owner: antigravity-wave80b
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - hardcore-bits
+  - goldreich-levin
+  - walsh-hadamard
+  - lsb-halving
+  - msb-binary-search
+  - pollard-rho
+  - lean4
+links:
+  protocol: research/prime_field_hardcore_bit_goldreich_levin_20261225/PROTOCOL.md
+  results: research/prime_field_hardcore_bit_goldreich_levin_20261225/REPORT.md
+question:
+  summary: >-
+    Audit hard-core bit equivalences for prime-order E(F_p) ECDLP via live noisy-oracle
+    LSB(k) odd-N halving and MSB(k) dyadic binary-search reductions (12..22b), live m=8
+    Goldreich-Levin 256-point FWHT list decoding from noisy <k, r> mod 2 oracles, an
+    exhaustive 12x3=36 coordinate-only single-bit bias audit across 32 cold curves
+    (38,400 targets) with live 64-target reduction plug-in contrapositive test, and an
+    >= 80-theorem zero-dep core Lean 4 v4.34.1 formalization [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Across 24 prime-order E(F_p) curves (12..22b) and noise rates p_err in
+        {0.0, 0.15, 0.25, 0.30}, do live lsb_halving_reduction and msb_binary_search_reduction
+        both verify 384/384 (100.0%) [k_rec]G==Q recoveries with polylogarithmic scaling
+        alpha_red < 0.12 << 0.50 = alpha_rho, beating matched cold W=16 <-1>-rho by
+        >= 5x..100x at 20..22b even at 75% accuracy [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 24 prime-order E(F_p) curves (12..22b) and noisy <k, r> mod 2 oracles with
+        eps in {0.35, 0.25, 0.20}, does live m=8 (256-point) Goldreich-Levin FWHT list
+        decoding verify 288/288 (100.0%) [k_rec]G==Q recoveries with polylogarithmic
+        O(b * 2^m) scaling alpha_GL < 0.15 << 0.50 = alpha_rho [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 32 cold prime-order curves (12..20b, 38,400 targets) and 12 coordinate-only
+        predictors vs all 3 hard-core bits (36 cells), do all cells confirm AUC in [0.49, 0.51],
+        MI_bc <= 0.0002 bits, and Bonferroni-null max |Z|, while live plug-in into all three
+        reductions yields 0/64 (0.0%) recoveries vs 64/64 (100.0%) for genuine eps=0.20
+        oracles and 64/64 matched W=16 <-1>-rho [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can odd-N LSB halving reconstruction, MSB interval-bisection & dyadic doubling,
+        Goldreich-Levin Walsh-Hadamard orthogonality & Parseval, Chebyshev majority-vote
+        variance bound, and the contrapositive hard-core reduction theorem be proved
+        constructively in zero-dep core Lean 4 v4.34.1 with >= 80 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Both lsb_halving_reduction and msb_binary_search_reduction verify 384/384 (100.0%)
+        [k_rec]G==Q with OLS scaling alpha_red < 0.12 vs matched W=16 rho (96/96 verified,
+        alpha_rho in [0.45, 0.56]), beating cold rho by >= 5x..100x at 20..22b even at 75%
+        oracle accuracy [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Live m=8 (256-point) Goldreich-Levin FWHT list decoding verifies 288/288 (100.0%)
+        [k_rec]G==Q across eps in {0.35, 0.25, 0.20} with polylogarithmic OLS scaling
+        alpha_GL < 0.15 << 0.50 [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        All 36 cold coordinate-predictor cells over 38,400 targets exhibit AUC in
+        [0.490, 0.510], MI_bc <= 0.0002 bits, and Bonferroni-null max |Z| < 3.5 [pcc:unverified].
+      confidence: 0.97
+    - id: P4
+      about: [Q3]
+      text: >-
+        Live reduction plug-in of the top coordinate predictors recovers 0/64 (0.0%) across
+        LSB, MSB, and GL vs 64/64 (100.0%) for genuine eps=0.20 oracles and 64/64 for
+        matched W=16 <-1>-rho (alpha_rho in [0.44, 0.56]) [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q4]
+      text: >-
+        lean/HardcoreBitGoldreichLevin.lean builds cleanly under leanprover/lean4:v4.34.1
+        in < 15 s with >= 80 constructive public theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-hardcore-bit-goldreich-levin-20261225
+paths:
+  root: research/prime_field_hardcore_bit_goldreich_levin_20261225
+  out: research/prime_field_hardcore_bit_goldreich_levin_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust hard-core bit & Goldreich-Levin crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_hardcore_bit_goldreich_levin_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_hardcore_bit_goldreich_levin_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_hardcore_bit_goldreich_levin_20261225/native/target/release/prime_hardcore_bit_goldreich_levin
+      - --seeds
+      - research/prime_field_hardcore_bit_goldreich_levin_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-hardcore-bit-goldreich-levin/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-hardcore-bit-goldreich-levin/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        384/384 LSB halving and 384/384 MSB binary-search recoveries verify [k_rec]G==Q
+        with alpha_LSB < 0.12 and alpha_MSB < 0.12 vs 96/96 matched W=16 rho
+        (alpha_rho in [0.45, 0.56]) and >= 5x..100x speedup at 20..22b even at 75% accuracy [pcc:unverified].
+      verdict: >-
+        Positive Control A confirmed: noisy single-bit LSB and MSB oracles reduce full
+        prime-field ECDLP to polylogarithmic time [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        288/288 Goldreich-Levin m=8 FWHT list-decoding runs verify [k_rec]G==Q across
+        eps in {0.35, 0.25, 0.20} with polylogarithmic OLS scaling alpha_GL < 0.15 [pcc:unverified].
+      verdict: >-
+        Positive Control B confirmed: noisy inner-product <k, r> mod 2 oracles break full
+        ECDLP in polylogarithmic O(b * 2^m) time via exact FWHT list decoding [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        All 36 coordinate-predictor cells over 38,400 targets show AUC in [0.49, 0.51],
+        MI_bc <= 0.0002 bits, and Bonferroni-null max |Z| < 3.5, while live reduction
+        plug-in yields 0/64 (0.0%) across LSB/MSB/GL vs 64/64 (100.0%) for eps=0.20
+        oracles and 64/64 matched W=16 rho [pcc:unverified].
+      verdict: >-
+        Cold coordinate-only single-bit hardness confirmed: zero exploitable bias across
+        all 12 predictors x 3 hard-core bits and 0/64 live reduction plug-in recovery [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 80 constructive theorems, 0 sorry,
+        and standard axioms only [pcc:unverified].
+      verdict: >-
+        LSB halving, MSB bisection, Goldreich-Levin Walsh-Hadamard orthogonality/Parseval,
+        Chebyshev majority-vote bound, and hard-core contrapositive certified in Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1 LSB, MSB, or matched Pollard rho recovery fails [k_rec]G==Q verification.
+    - Any Panel 2 Goldreich-Levin recovery fails [k_rec]G==Q verification.
+    - Any Panel 3 eps=0.20 control or matched Pollard rho solve fails [k_rec]G==Q verification.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_hardcore_bit_goldreich_levin_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_hardcore_bit_goldreich_levin_20261225/REPORT.md
+    - research/prime_field_hardcore_bit_goldreich_levin_20261225/REPORT.svg
+    - research/prime_field_hardcore_bit_goldreich_levin_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-hardcore-bit-goldreich-levin
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

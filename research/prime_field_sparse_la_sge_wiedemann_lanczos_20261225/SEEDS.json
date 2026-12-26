@@ -1,0 +1,35 @@
+{
+  "study_id": "EXP-PSLA-001",
+  "slug": "prime-sparse-la-sge-wiedemann-lanczos",
+  "frozen_date": "2026-12-25",
+  "panel1_synthetic_la": {
+    "modulus_prime": 2147483647,
+    "dims": [64, 128, 256, 512],
+    "matrices_per_dim": 3,
+    "row_weight": 4,
+    "block_size": 4,
+    "matrix_seed": 80100120261225,
+    "solver_seed": 80100220261225
+  },
+  "panel2_fp_star_smooth": {
+    "rungs_bits": [20, 22, 24, 26, 28],
+    "primes_per_rung": 2,
+    "fb_sizes": [64, 96, 128, 160, 200],
+    "excess_rows": 14,
+    "prime_seed": 80200120261225,
+    "harvest_seed": 80200220261225,
+    "solver_seed": 80200320261225
+  },
+  "panel3_prime_ecdlp_floor": {
+    "rungs_bits": [12, 14, 16, 18],
+    "curves_per_rung": 6,
+    "curve_seed": 80300120261225,
+    "target_seed": 80300220261225,
+    "rho_primary_seed": 80300320261225,
+    "rho_aa_seed": 80300420261225,
+    "ic_m2_seed": 80300520261225,
+    "ic_m3_seed": 80300620261225,
+    "solver_seed": 80300720261225,
+    "rho_walks": 16
+  }
+}

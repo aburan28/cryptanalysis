@@ -1,0 +1,8 @@
+[package]
+name = "prime_galois_twist"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "prime_galois_twist"
+path = "src/main.rs"

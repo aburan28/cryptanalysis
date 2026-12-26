@@ -1,0 +1,6 @@
+name = "additiveCombBsgSumProduct"
+version = "0.1.0"
+defaultTargets = ["AdditiveCombBsgSumProduct"]
+
+[[lean_lib]]
+name = "AdditiveCombBsgSumProduct"

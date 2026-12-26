@@ -1,0 +1,6 @@
+name = "hypergraphMolloyXorsat"
+version = "0.1.0"
+defaultTargets = ["HypergraphMolloyXorsat"]
+
+[[lean_lib]]
+name = "HypergraphMolloyXorsat"

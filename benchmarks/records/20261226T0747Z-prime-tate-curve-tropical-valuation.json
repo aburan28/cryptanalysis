@@ -1,0 +1,169 @@
+{
+  "branch": "research/prime-tate-curve-tropical-valuation-20261225",
+  "closed_utc": "2026-12-26T07:51:55+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_tate_curve_tropical_valuation_20261225/native/target/release/prime_tate_tropical",
+        "--seeds",
+        "research/prime_field_tate_curve_tropical_valuation_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-tate-curve-tropical-valuation/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T07:47:39+00:00",
+      "wall_s": 0.266
+    }
+  ],
+  "commit": "2faa7bd8ef5cc62c478e81582eebc38f13c45685",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T07:47:39+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-tate-curve-tropical-valuation"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0747Z-prime-tate-curve-tropical-valuation",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 320,
+      "name": "tate_dlp_mod_n_exact_pct",
+      "note": "Panel 2 ell-adic Tate curve O(1) k mod n recovery (16/16 delta, 320/320 eq, 480/480 hom, 320/320 dlp)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "percent",
+      "value": 100.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 32,
+      "name": "cold_good_reduction_pct",
+      "note": "Panel 3A cold prime-order E(F_p) v_p(Delta)=0 (n=0, Phi_p={0})",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "percent",
+      "value": 100.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12800,
+      "name": "trop_s3_pruned_pct",
+      "note": "Panel 3C trop(S_3) pruning rate on integral triples (0/12800 + 0/69254 live, min 13 tied terms)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "percent",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "Clean-tree Rust release sweep wall time",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.266
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "cusp_o1_slope",
+      "note": "Panel 1A E_cusp O(1) DLP OLS slope (84/84 verified, 4200/4200 hom exact, 11816.4x over rho at 24b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "node_fpstar_ic_slope",
+      "note": "Panel 1B E_node Waterloo F_p* IC OLS slope (48/48 verified, 3200/3200 hom exact, 71.13x ops / 60.44x wall over rho at 30b)",
+      "reference": 0.474465,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.285341
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 10240,
+      "name": "crt_lift_mi_bc_bits",
+      "note": "Panel 3B bad-prime CRT decoupling MI_bc in bits across 10,240 targets (canon AUC=0.5058, CRT AUC=0.5019, max |Z|=0.69)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "cold_rho_slope",
+      "note": "Panel 3C cold E(F_p) W=16 <-1>-rho OLS slope (112/112 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.510123
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 56,
+      "name": "trop_s3_ic_slope",
+      "note": "Panel 3C tropical_filtered_s3_fp_ic OLS slope (56/56 verified, loses 28/28 to rho, 23.48x ops at 18b)",
+      "reference": 0.510123,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.692905
+    }
+  ],
+  "problem": "ecdlp:prime-tate-curve-tropical-valuation",
+  "raw": [
+    {
+      "bytes": 36497,
+      "path": "benchmarks/20261225-prime-tate-curve-tropical-valuation/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/0d/0d0de207ef3b820427b9c9d0682f6450cb8643254fcd94bfa1611c3746fcde76",
+      "sha256": "0d0de207ef3b820427b9c9d0682f6450cb8643254fcd94bfa1611c3746fcde76",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_tate_curve_tropical_valuation_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_tate_curve_tropical_valuation_20261225/REPORT.svg",
+      "research/prime_field_tate_curve_tropical_valuation_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-tate-curve-tropical-valuation",
+  "status": "measured",
+  "summary": "Wave 78D CLOSED_OBSTRUCTED: E_cusp O(1) (4200/4200 hom, 84/84, 11816.4x at 24b), E_node F_p* IC (3200/3200 hom, 48/48, slope 0.2853, 71.13x at 30b), Tate E_q (16/16 delta, 320/320 eq, 480/480 hom, 320/320 O(1) k mod n) vs 32 cold prime-order E(F_p) (32/32 n=0, 10240 CRT MI_bc=0.0000 AUC=0.5058/0.5019 max|Z|=0.69, 0/12800 trop(S_3) pruned, cold rho 0.5101 beats trop(S_3) IC 0.6929 on 28/28 curves by 23.48x at 18b) + 96 Lean 4 theorems (0 sorry)",
+  "validation": null
+}

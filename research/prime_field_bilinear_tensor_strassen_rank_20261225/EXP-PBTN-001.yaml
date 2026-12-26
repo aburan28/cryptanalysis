@@ -1,0 +1,201 @@
+schema: crypto.experiment/v1
+id: EXP-PBTN-001
+version: 1
+title: Bilinear tensor rank, Strassen/Karatsuba/Chudnovsky-Chudnovsky compression, and Semaev S_3 multiplicative complexity vs O(sqrt(N)) prime-field ECDLP
+status: draft
+owner: antigravity-wave82c
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - bilinear-tensor-rank
+  - strassen
+  - karatsuba
+  - chudnovsky-chudnovsky
+  - tate-pairing
+  - semaev-s3
+  - lean4
+links:
+  protocol: research/prime_field_bilinear_tensor_strassen_rank_20261225/PROTOCOL.md
+  results: research/prime_field_bilinear_tensor_strassen_rank_20261225/REPORT.md
+question:
+  summary: >-
+    Determine whether low-rank bilinear/trilinear tensor decompositions (Strassen 7-mul 2x2,
+    Karatsuba/Toom-3, Chudnovsky-Chudnovsky E(F_p) interpolation, or 3x3x3 Semaev S_3 tensor
+    factorization) yield any super-constant / sub-rho advantage on cold prime-order E(F_p)
+    ECDLP, or only constant-factor fmul savings with sub-rho restricted to bilinear pairings
+    and ring-multiplication homomorphisms [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do explicit CP tensor decompositions achieve 100% exact parity and strict rank compression
+        for Strassen 2x2 (7<8) & recursive N x N (N in {16,32,64,128}), Karatsuba F_{p^2} (3<4),
+        Toom-3 F_{p^3} (5<9), and Chudnovsky-Chudnovsky E(F_p) interpolation (2d-1<d^2 for
+        d in {2,3,4}) [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 12 matched 12b..22b p==3 mod 4 instances, do F_p^+ (rank 0, O(1)), F_p^* (rank 1,
+        smooth-integer IC), and k=2 supersingular Tate pairing (100% exact bilinearity + Z[i] IC)
+        all exhibit live sub-rho DLP collapse (OLS < 0.40 << 0.50) vs matched W=16 <-1>-rho
+        [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 cold prime-order E(F_p) curves (12b..18b), does the 3x3x3 Semaev S_3 tensor
+        have full multilinear flattening rank (3,3,3) and full slice independence, while even
+        Strassen-batched and idealized omega=2.0 O(1)-entry S_3 evaluation remain trapped above
+        the Omega(p^(2/3)) harvest floor and lose to W=16 <-1>-rho (OLS ~0.50) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can Strassen 7-mul, Karatsuba/Toom-3, exact 3x3x3 S_3 contraction & 6-perm symmetry,
+        full mode-flattening rank (3,3,3), and the Omega(p^(2/3)) & Omega(sqrt(p)) invariance
+        floors be certified in zero-dep core Lean 4 v4.34.1 (>= 105 theorems, 0 sorry)
+        [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        All Panel 1 positive controls verify 100% exact tensor and multiplication parity across
+        5 primes (12b..20b) with strict rank compression: Strassen 7<8 (N=128 ratio 0.3927x),
+        F_{p^2} 3<4, F_{p^3} 5<9, and Chudnovsky-Chudnovsky 2d-1 in {3,5,7} < d^2 [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        F_p^+ solves 12/12 in 0 search muls; F_p^* IC and k=2 supersingular Tate pairing (1200/1200
+        exact bilinearity) + Z[i] IC solve 12/12 each with OLS slope < 0.40 << 0.50 vs matched
+        W=16 <-1>-rho in [0.44, 0.56] [pcc:unverified].
+      confidence: 0.96
+    - id: P3
+      about: [Q3]
+      text: >-
+        On 28 cold prime-order E(F_p) curves (12b..18b), affine/Jacobian/Montgomery-x agree
+        560/560 with >= 1 nonlinear fmul/step; S_3 tensor has exact multilinear rank (3,3,3)
+        and 100% Strassen vs direct parity; and omega=2.807 / omega=2.0 relation harvest obeys
+        (B^2 + p/B)^3 >= 27 p^2 / 4 [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q3]
+      text: >-
+        All 308/308 live E2E solves verify [k_rec]G==Q; montgomery_jacobian_rho_w16 and
+        affine_rho_w16 scale in [0.44, 0.56] with a ~3x..4x constant-factor gap, while
+        strassen_s3_tensor_ic, direct_s3_ic, and idealized_rank1_oracle_s3_ic all scale >= 0.58
+        and lose to montgomery_jacobian_rho_w16 on >= 24/28 curves (100% at 16b..18b) [pcc:unverified].
+      confidence: 0.97
+    - id: P5
+      about: [Q4]
+      text: >-
+        lean/BilinearTensorStrassenRank.lean builds under leanprover/lean4:v4.34.1 in < 15 s
+        with >= 105 public theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-bilinear-tensor-strassen-rank-20261225
+paths:
+  root: research/prime_field_bilinear_tensor_strassen_rank_20261225
+  out: research/prime_field_bilinear_tensor_strassen_rank_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust bilinear tensor / Strassen / Tate / S_3 probe crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_bilinear_tensor_strassen_rank_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization (>= 105 theorems, 0 sorry)
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_bilinear_tensor_strassen_rank_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1 through 4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_bilinear_tensor_strassen_rank_20261225/native/target/release/prime_bilinear_tensor_rank
+      - --seeds
+      - research/prime_field_bilinear_tensor_strassen_rank_20261225/SEEDS.json
+      - --out
+      - research/prime_field_bilinear_tensor_strassen_rank_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_bilinear_tensor_strassen_rank_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        All Panel 1 tensor controls verify 100% parity with strict rank compression and all
+        Panel 2 bilinear-structure DLP controls verify 100% recovery with sub-rho OLS < 0.40
+        vs matched rho ~0.50 [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: bilinear tensor rank compression yields genuine algebraic
+        speedups and bilinear group/ring homomorphisms yield live sub-rho DLP collapse [pcc:unverified].
+    - id: R2
+      about: [Q3]
+      when: >-
+        All 28 cold prime-order E(F_p) curves verify 100% coordinate & S_3 tensor parity, full
+        (3,3,3) flattening rank, all 308/308 E2E solves verify [k_rec]G==Q, and all three S_3 IC
+        arms (including idealized rank-1 oracle) scale >= 0.58 and lose to W=16 <-1>-rho [pcc:unverified].
+      verdict: >-
+        Cold prime-field E(F_p) obstruction confirmed: bilinear tensor compression yields strictly
+        constant-factor fmul savings while failing to break the Omega(sqrt(N)) ECDLP barrier or
+        the Omega(p^(2/3)) m=2 Semaev harvest floor [pcc:unverified].
+    - id: R3
+      about: [Q4]
+      when: >-
+        lean/BilinearTensorStrassenRank.lean compiles in < 15 s under v4.34.1 with >= 105
+        public theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      verdict: >-
+        Tensor rank identities, S_3 full rank (3,3,3) & symmetry, and universal Omega(p^(2/3))
+        / Omega(sqrt(p)) invariance theorems formally certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1 tensor reconstruction or product parity mismatch.
+    - Any Panel 2 Tate bilinearity or DLP recovery mismatch.
+    - Any Panel 3 coordinate parity, S_3 tensor parity, or flattening rank failure.
+    - Any Panel 4 ECDLP solve failing [k_rec]G==Q.
+    - Any sorry, custom axiom, or native_decide in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_bilinear_tensor_strassen_rank_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_bilinear_tensor_strassen_rank_20261225/REPORT.md
+    - research/prime_field_bilinear_tensor_strassen_rank_20261225/REPORT.svg
+    - research/prime_field_bilinear_tensor_strassen_rank_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-bilinear-tensor-strassen-rank
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

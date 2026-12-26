@@ -1,0 +1,6 @@
+name = "weilDescentGhsGenusBound"
+version = "0.1.0"
+defaultTargets = ["WeilDescentGhsGenusBound"]
+
+[[lean_lib]]
+name = "WeilDescentGhsGenusBound"

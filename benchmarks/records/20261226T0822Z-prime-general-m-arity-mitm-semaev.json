@@ -1,0 +1,234 @@
+{
+  "branch": "research/prime-general-m-arity-mitm-semaev-20261225",
+  "closed_utc": "2026-12-26T08:24:57+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_general_m_arity_mitm_semaev_20261225/native/target/release/prime_general_m_mitm_semaev",
+        "--seeds",
+        "research/prime_field_general_m_arity_mitm_semaev_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-general-m-arity-mitm-semaev/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T08:22:31+00:00",
+      "wall_s": 0.31
+    }
+  ],
+  "commit": "fd39f48b5d075279579b8c29393ceda651a4dfb8",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T08:22:31+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-general-m-arity-mitm-semaev"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0822Z-prime-general-m-arity-mitm-semaev",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 27,
+      "name": "p1_free_oracle_m2_slope",
+      "note": "Panel 1 free-oracle m=2 OLS total-ops slope across 27 cold 12..20b curves (R^2=0.9700, 19.04x rho at 20b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.5535,
+        0.6401
+      ],
+      "unit": "ratio",
+      "value": 0.5968
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 27,
+      "name": "p1_free_oracle_m3_slope",
+      "note": "Panel 1 free-oracle m=3 OLS total-ops slope across 27 cold 12..20b curves (R^2=0.9509, 3.68x rho at 20b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4203,
+        0.5071
+      ],
+      "unit": "ratio",
+      "value": 0.4637
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 27,
+      "name": "p1_free_oracle_m4_slope",
+      "note": "Panel 1 free-oracle m=4 LIVE SUB-RHO OLS slope across 27 cold 12..20b curves (theory 0.400, R^2=0.9207)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.3284,
+        0.4187
+      ],
+      "unit": "ratio",
+      "value": 0.3736
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 27,
+      "name": "p1_free_oracle_m5_slope",
+      "note": "Panel 1 free-oracle m=5 LIVE SUB-RHO OLS slope across 27 cold 12..20b curves (theory 0.333, R^2=0.9386)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.3052,
+        0.3771
+      ],
+      "unit": "ratio",
+      "value": 0.3411
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 108,
+      "name": "p1_rho_w16_slope",
+      "note": "Matched W=16 cycle-free <-1>-negation DP Pollard rho OLS slope (108/108 verified, max 1432 B O(1) RAM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4834,
+        0.5949
+      ],
+      "unit": "ratio",
+      "value": 0.5392
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 21,
+      "name": "p2_mitm_m2_a1_slope",
+      "note": "Panel 2 honest MITM (m=2,a=1) total-ops slope (theory 1.000, 668.61x rho at 18b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.9719,
+        1.0935
+      ],
+      "unit": "ratio",
+      "value": 1.0327
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 21,
+      "name": "p2_mitm_m3_a2_slope",
+      "note": "Panel 2 honest MITM (m=3,a=2) total-ops slope (theory 0.667, 25.74x rho at 18b, 38.3 KiB RAM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.5435,
+        0.668
+      ],
+      "unit": "ratio",
+      "value": 0.6058
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 21,
+      "name": "p2_mitm_m4_a2_slope",
+      "note": "Panel 2 honest MITM (m=4,a=2) total-ops slope (exact m-cancellation with (3,2), 30.72x rho at 18b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.5533,
+        0.6835
+      ],
+      "unit": "ratio",
+      "value": 0.6184
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 21,
+      "name": "p2_mitm_m4_a3_slope",
+      "note": "Panel 2 honest MITM (m=4,a=3) total-ops slope (theory 0.600, 17.81x rho at 18b, 21.4 KiB RAM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.5209,
+        0.7441
+      ],
+      "unit": "ratio",
+      "value": 0.6325
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 21,
+      "name": "p2_mitm_m5_a3_slope",
+      "note": "Panel 2 honest MITM (m=5,a=3) total-ops slope (identical T_3 RAM slope 0.5703, 37.04x rho at 18b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.6208,
+        0.7685
+      ],
+      "unit": "ratio",
+      "value": 0.6946
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 105,
+      "name": "p2_mitm_wins_vs_rho",
+      "note": "Number of honest MITM solves beating matched W=16 <-1>-rho across 21 curves x 5 (m,a) pairs",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1+2+3)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.309
+    }
+  ],
+  "problem": "ecdlp:prime-general-m-arity-mitm-semaev",
+  "raw": [
+    {
+      "bytes": 95465,
+      "path": "benchmarks/20261225-prime-general-m-arity-mitm-semaev/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/b5/b571403d4a70006bc57ab3f4eee1ddbeea3af9cc6450848a545656bb4a5292e9",
+      "sha256": "b571403d4a70006bc57ab3f4eee1ddbeea3af9cc6450848a545656bb4a5292e9",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_general_m_arity_mitm_semaev_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_general_m_arity_mitm_semaev_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-general-m-arity-mitm-semaev",
+  "status": "measured",
+  "summary": "Wave 80A universal m-arity prime-field IC dichotomy: P1 108/108 free-oracle (12..20b) confirms live sub-rho m=4 (0.3736) & m=5 (0.3411) vs m=2 (0.5968) & m=3 (0.4637); P2 105/105 honest MITM (12..18b) confirms m-cancellation and strict super-rho slopes (0.6058..1.0327), losing to 108/108 O(1)-RAM W=16 <-1>-rho (0.5392, 1432 B) on 21/21 curves (0/105 wins); P3 constructive S_3/S_4/S_5 192/192 vanishing + 256b MITM >=135.9b & Macaulay >=335.3b; P4 90 Core Lean 4 theorems (0 sorry)",
+  "validation": null
+}
