@@ -2916,6 +2916,68 @@ no matching lead). The shared `research-kb` executable
 was unavailable in this workspace. This search does not
 establish literature priority. [pcc:unverified]
 
+### Dual-Frobenius coherent trace
+
+The exterior-power encoding admits a target-sensitive
+**coherent Lefschetz trace** over the prime field. Let
+`pi:J -> J` be the `p`-Frobenius and
+`phi=pi^vee:A -> A` its dual (the Verschiebung on `A`).
+Use rigidified Poincare bundles so that
+`phi^* P_a ~= P_(pi(a))` compatibly with tensor products.
+Every `a in J(F_p)` satisfies `pi(a)=a`, so `phi`
+preserves each line-bundle summand of
+`E_m tensor P_(-T)`. [pcc:unverified]
+
+The tangent space to `Pic^0(A)=J` is `H^1(A,O_A)`.
+The action of `phi^*` there is the differential of its
+dual `pi`, hence zero in characteristic `p`. Since
+`H^i(A,O_A)=exterior_power^i H^1(A,O_A)`, `phi^*`
+acts by zero for every `i>0` and by the identity on
+`H^0(A,O_A)`. A nontrivial `P_a` has no cohomology.
+Consequently, with compatible rigidifications,
+
+`sum_(i=0)^g (-1)^i Tr(phi^* | H^i(A,E_m tensor P_(-T)))`
+` = f(T) mod p`.
+
+This is an exact prime-characteristic version of the
+missing modular coefficient, despite the untwisted Euler
+characteristic being zero. It remains a **formula**, not
+a trace evaluator: computing the cohomology after
+expanding `E_m` takes `M=p^(g+o(1))` summands.
+[pcc:unverified]
+
+The obvious fixed-point evaluation recovers the earlier
+Fourier barrier. The fixed scheme of `phi` is
+`H=ker(1-phi)`, the Cartier dual of
+`G=ker(1-pi)=J(F_p)`, and has length `N`. If `p` does
+not divide `N`, then `H` consists of `N` geometric
+points, dual to the `N` group characters. The fiber
+action of `phi` on `P_a` at `h in H` is the character
+`chi_a(h)`. With `D=det(1-dphi)` nonzero, the
+fixed-point formula becomes
+
+`f(T)=D^(-1)*sum_(h in H) chi_(-T)(h)`
+`             *[u^m]prod_i(1+u*chi_(a_i)(h))`.
+
+Applying the same formula to `O_A` gives `D=N` in
+`F_p`, so this is exactly the `N`-character Fourier
+inversion written geometrically. Direct localization
+still needs `N=p^(g+o(1))` terms. If `p` divides `N`,
+the fixed scheme may be nonreduced and this simple
+termwise formula does not apply, although the coherent
+trace identity above remains valid modulo `p`. A
+coordinate-aware method would need to evaluate the
+**aggregate** trace without enumerating its fixed scheme
+or expanding the exterior power. [pcc:unverified]
+
+Sources checked for this trace lead: the preceding
+regular-trace, selector, and exterior-power sections;
+the local `crypto-autoresearcher:knowledge/leads/ecdlp/`
+atlas at `HEAD` had no text match for Verschiebung,
+dual Frobenius, or Cartier dual. The shared `research-kb`
+CLI remained unavailable. This is no claim of novelty.
+[pcc:unverified]
+
 The **proper-principal-minor filtration** of this additive
 matrix has no forced early zero at a regular unique witness.
 For its `m x d` evaluation submatrix `E_S`, suppose
