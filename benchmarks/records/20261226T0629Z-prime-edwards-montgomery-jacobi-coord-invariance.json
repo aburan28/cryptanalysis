@@ -1,0 +1,84 @@
+{
+  "branch": "research/prime-edwards-montgomery-jacobi-coord-invariance-20261225",
+  "closed_utc": "2026-12-26T06:31:42+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_edwards_montgomery_jacobi_coord_invariance_20261225/native/target/release/coord_invariance_audit",
+        "--seeds",
+        "research/prime_field_edwards_montgomery_jacobi_coord_invariance_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-edwards-montgomery-jacobi-coord-invariance/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T06:29:25+00:00",
+      "wall_s": 6.559
+    }
+  ],
+  "commit": "3291700c17630a6b41dbe1176daabf152f4c3e8c",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T06:29:25+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_edwards_montgomery_jacobi_coord_invariance_20261225"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0629Z-prime-edwards-montgomery-jacobi-coord-invariance",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "mont_xladder_fmul_speedup",
+      "note": "SW_proj/Mont_xLadder fmul speedup [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.6094
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "ed_ext_wall_speedup",
+      "note": "SW_proj/Ed_ext wall speedup [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.4819
+    }
+  ],
+  "problem": "PRIME-EDWARDS-MONTGOMERY-JACOBI-COORD-INVARIANCE-20261225",
+  "raw": [
+    {
+      "bytes": 7912,
+      "path": "benchmarks/20261225-prime-edwards-montgomery-jacobi-coord-invariance/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/10/10ff55b79745a016cab499124c71c2b64a1ae6cfe0d20f56b8198e0360d87f59",
+      "sha256": "10ff55b79745a016cab499124c71c2b64a1ae6cfe0d20f56b8198e0360d87f59",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_edwards_montgomery_jacobi_coord_invariance_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_edwards_montgomery_jacobi_coord_invariance_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-edwards-montgomery-jacobi-coord-invariance",
+  "status": "measured",
+  "summary": "Wave 75C CLOSED_OBSTRUCTED_CONSTANT_FACTOR_ONLY: 20000/20000 iso, 640/640 leak vs 0/640 clamped, 8000/8000 S3/det (0 deg drops), 64k pts uniform, 192/192 E2E (0 sub-rho escape), 114 Lean 4 theorems (0 sorry) [pcc:unverified]",
+  "validation": null
+}
