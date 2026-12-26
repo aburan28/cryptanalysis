@@ -8268,7 +8268,12 @@ fn calibrate_binary(inst: &BinaryInstance, regime: &str, calib: &mut Calibration
     let g = BinaryGroup(&inst.fast);
     let mut rng = StdRng::seed_from_u64(inst.r ^ 0xB1);
     let mut ops = GroupOps::default();
-    let pts: Vec<FastPoint> = (0..64)
+    // Increment 62: eight points, matching the prime path's window —
+    // the add window cycles `(i * 7 + 1) % n`, and 7 is coprime with 8,
+    // so all eight are visited; 64 distinct points bought no measurable
+    // rate stability (both sets are L1-resident) and cost 56 extra
+    // scalar multiplications per run.
+    let pts: Vec<FastPoint> = (0..8)
         .map(|_| g.mul(&mut ops, inst.generator, rng.gen_range(1..inst.r)))
         .collect();
     calibrate_group(&g, &pts, calib);
