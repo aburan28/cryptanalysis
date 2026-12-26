@@ -1,0 +1,21 @@
+== PART A: exhaustive scan for non-unit alpha in Z[z3] with small ord mod r (r=414097) ==
+  m= 1: N(alpha)<=414100, |alpha|_max=745, scanned~1502160  -> non-unit order in (6,24]: (691, 199, 379573, 24)
+  m= 2: N(alpha)<=646, |alpha|_max=31, scanned~2346  -> non-unit order in (6,24]: None
+  m= 3: N(alpha)<=77, |alpha|_max=12, scanned~282  -> non-unit order in (6,24]: None
+  m= 4: N(alpha)<=28, |alpha|_max=8, scanned~108  -> non-unit order in (6,24]: None
+  m= 6: N(alpha)<=11, |alpha|_max=5, scanned~36  -> non-unit order in (6,24]: None
+  m= 8: N(alpha)<=8, |alpha|_max=5, scanned~30  -> non-unit order in (6,24]: None
+  m=12: N(alpha)<=5, |alpha|_max=4, scanned~18  -> non-unit order in (6,24]: None
+  m=24: N(alpha)<=4, |alpha|_max=4, scanned~18  -> non-unit order in (6,24]: None
+
+== PART C: j=0 curve with r = 2 mod 3 (no GLV): orbit m=2 only ==
+== PART C: j=0 curve with r = 2 mod 3 (no GLV): orbit m=2 only ==
+
+== PART C (revised theorem + verification, 300 curves) ==
+PART C (revised): 300 j=0 curves scanned; primes r=2 mod 3 dividing #E: 130; odd multiplicity: 0
+=> r=2 mod 3 | #E always to EVEN order (inert in Z[z3]); large prime
+   subgroups of j=0 curves are AUTOMATICALLY r=1 mod 3: GLV always applies.
+
+== PART D: endpoint constant -- orbit-rho vs 2-dim BSGS+orbit ==
+  r=1310851: 2dim+orbit ops=1505 (theory 2*sqrt(r/6)=935), orbit-rho theory=586; found=True
+  => constants within a factor ~2 of each other; BOTH exponent 1/2.

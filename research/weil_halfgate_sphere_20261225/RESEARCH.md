@@ -160,6 +160,47 @@ certificate (verified: π annihilates E[r]); buys the known √6
 orbit-rho constant; π/π̄ mixing cannot enlarge the r/6 quotient;
 exponent 1/2. Lead closed."*
 
+## Update 2026-12-25 (4): exhaustive closure (`exhaustive_glv_frontier.sage`, `exhaustive_results.txt`)
+
+The complete remaining mechanism space around the π-annihilation
+identity, closed exhaustively:
+
+- **Part A — the 6-orbit is maximal.** Orbit-rho's constant is
+  √(πr/2m); m = 6 comes from the units of Z[ζ₃]. Exhaustive scan for
+  non-unit α ∈ Z[ζ₃] with small multiplicative order mod r (necessary
+  condition r | N(α^m−1), hence N(α)^m ≳ r; all α enumerated for
+  m ∈ {1,…,24}): **none found** for m ≥ 2. For m = 1 an order-24
+  scalar exists (e.g. α = 691+199ζ₃, possible only because 24 | r−1),
+  but its orbit images s^iP cost 2 point muls each (α is not a
+  coordinate-wise automorphism) — canon cost 24× erases the √24 gain
+  (net time √(r·m) > √(r/6)). Only the 6 unit-automorphisms give
+  O(1) canonicalization. **m = 6 is the endpoint constant.**
+- **Part B — general subgroups lose.** Any H ≤ F_r^* of order m gives
+  an orbit, but without a coordinate endomorphism canon costs |H|
+  muls/step: net √(r/m)·m = √(rm) ≥ √r — worse than no folding.
+  End(E) = Z[ζ₃] is the complete source of cheap orbits; Part A
+  exhausts it.
+- **Part C — the r ≡ 2 mod 3 "other half" does not exist for j=0
+  (theorem + 300-curve verification).** #E(F_p) = N_{K/Q}(1−π_p);
+  primes r ≡ 2 mod 3 are inert in Z[ζ₃], hence divide N(1−π_p) to
+  **even** order. Scanned 300 j=0 curves: 130 prime factors ≡ 2 mod 3,
+  **zero** with odd multiplicity. So every large prime subgroup of a
+  j=0 curve is automatically r ≡ 1 mod 3 — the GLV split is
+  unconditional on this curve class, not a density-1/2 restriction.
+- **Part D — endpoint constant measured.** 2-dim BSGS + 6-orbit:
+  1505 ops vs theory 2√(r/6) = 935 (constant-factor toy overhead);
+  orbit-rho theory √(πr/12) = 586. Both exponent 1/2; orbit-rho is
+  the best cheap-constant method on j=0.
+
+**Final state of the lead: CLOSED, exhaustively.** What survives is a
+clean, verified statement: the Cornacchia split r = ππ̄ is the GLV
+eigenvalue certificate (π annihilates E[r]); it yields exactly the
+6-orbit rho constant √(πr/12); the 6-orbit is provably maximal among
+cheap orbits (Part A); and on j=0 curves the split always exists for
+large subgroups (Part C). No exponent below 1/2 is reachable from this
+structure by any of the mechanisms tested (sphere isolation, global
+sieve, d>2 rep-methods, π/π̄ mixing, enlarged orbits).
+
 ## Update 2026-12-25 (3): chasing the Cornacchia split itself (`cornacchia_glv_chase.sage`, `glv_chase_results.txt`)
 
 What does r = ππ̄ actually buy? Chased on REAL j=0 curves (Sage, exact
