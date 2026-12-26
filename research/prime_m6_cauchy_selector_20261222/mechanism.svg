@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="190" viewBox="0 0 760 190">
+<rect width="760" height="190" fill="white"/>
+<text x="30" y="27" font-family="Arial" font-size="18" font-weight="bold">Tested relation path and cost boundary</text>
+<g font-family="Arial" font-size="12" text-anchor="middle">
+<rect x="25" y="61" width="128" height="65" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="89" y="85">Base + coordinate Q</text><text x="89" y="105">cold setup</text>
+<rect x="190" y="61" width="128" height="65" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="254" y="85">Cauchy score</text><text x="254" y="105">choose one pin</text>
+<rect x="355" y="61" width="160" height="65" rx="8" fill="#ffedd5" stroke="#ea580c"/><text x="435" y="85">Explicit 2+3 join</text><text x="435" y="105">all failed triples</text>
+<rect x="552" y="61" width="178" height="65" rx="8" fill="#f1f5f9" stroke="#64748b"/><text x="641" y="85">Verified full-point row</text><text x="641" y="105">rank still untested</text>
+</g><g stroke="#475569" stroke-width="2" fill="none"><path d="M153 94 H190"/><path d="M318 94 H355"/><path d="M515 94 H552"/></g>
+<text x="30" y="158" font-family="Arial" font-size="12" fill="#334155">At N = c r^(1/6), c &lt; 720^(1/6): support probability ≤ C(N,6)/r &lt; 1; failed joins give Ω(N⁴)=Ω(r^(2/3)) for N rows.</text>
+</svg>

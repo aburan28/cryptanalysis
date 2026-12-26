@@ -1,0 +1,189 @@
+{
+  "branch": "research/prime-weil-descent-ghs-genus-bound-20261225",
+  "closed_utc": "2026-12-26T09:37:28+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_weil_descent_ghs_genus_bound_20261225/native/target/release/prime_ghs_genus_bound",
+        "--seeds",
+        "research/prime_field_weil_descent_ghs_genus_bound_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-weil-descent-ghs-genus-bound/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T09:34:27+00:00",
+      "wall_s": 8.383
+    }
+  ],
+  "commit": "2d07fb8b3c0e67ffbb368cb91405a650495a1500",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T09:34:27+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-weil-descent-ghs-genus-bound"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0934Z-prime-weil-descent-ghs-genus-bound",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 11,
+      "name": "p2_b1_ic_ops30_slope",
+      "note": "Panel 2 B1 ambient Jac(C_3)(F_q) GT-1LP+Wiedemann OLS ops30 slope (11 primes q=11..53, R^2=0.8331) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.1793,
+        0.3971
+      ],
+      "unit": "ratio",
+      "value": 0.3085
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 11,
+      "name": "p2_b1_rho_ops30_slope",
+      "note": "Panel 2 B1 ambient Jac(C_3)(F_q) Pollard rho OLS ops30 slope (44 verified solves) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.5176,
+        0.6398
+      ],
+      "unit": "ratio",
+      "value": 0.5659
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 1,
+      "name": "p2_b1_top_speedup",
+      "note": "Panel 2 B1 q=53 (17.04b) ambient rho/GT-1LP ops30 speedup [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.9162
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 9,
+      "name": "p2_b2_ic_ops30_slope",
+      "note": "Panel 2 B2 E_1(F_(q^3))->Jac(C_3')(F_q) Weil-descent GT-1LP OLS ops30 slope (9 primes q=13..89, R^2=0.9788) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.3501,
+        0.4719
+      ],
+      "unit": "ratio",
+      "value": 0.3874
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p4_rho_ops30_slope",
+      "note": "Panel 4 E_1(F_p) W=16 Pollard rho OLS ops30 slope across 28 cold 12b..18b curves (112/112 verified, wins 28/28) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.3455,
+        0.4709
+      ],
+      "unit": "ratio",
+      "value": 0.4075
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p4_pullback_rho_ops30_slope",
+      "note": "Panel 4 Jac(C_2) pi* pullback rho OLS ops30 slope (28/28 verified, 8.38x loss @18b) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4715,
+        0.6121
+      ],
+      "unit": "ratio",
+      "value": 0.5412
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p4_gaudry_2lp_ops30_slope",
+      "note": "Panel 4 live Jac(C_2) GTTD 2LP Gaudry IC OLS ops30 slope (28/28 verified, 884.4x loss @18b) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.9581,
+        1.1367
+      ],
+      "unit": "ratio",
+      "value": 1.0316
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p4_ideal_la0_plain_slope",
+      "note": "Panel 4 idealized la_ops=0 plain-IC |B|=sqrt(p) harvest slope (R^2=0.99997) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        1.4965,
+        1.5042
+      ],
+      "unit": "ratio",
+      "value": 1.4998
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 4,
+      "name": "p4_18b_gaudry_loss_ratio",
+      "note": "Panel 4 mean 18b Jac(C_2) Gaudry-2LP / E_1 Pollard rho ops30 cost ratio [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 884.374
+    }
+  ],
+  "problem": "ecdlp:prime_weil_descent_ghs_genus_bound",
+  "raw": [
+    {
+      "bytes": 37619,
+      "path": "benchmarks/20261225-prime-weil-descent-ghs-genus-bound/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/dd/dd603953c5fa2c934b7c63e7145280fb0f18f1d00ade0cbe53b8ab9259794e2e",
+      "sha256": "dd603953c5fa2c934b7c63e7145280fb0f18f1d00ade0cbe53b8ab9259794e2e",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_weil_descent_ghs_genus_bound_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_weil_descent_ghs_genus_bound_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-weil-descent-ghs-genus-bound",
+  "status": "measured",
+  "summary": "Wave 82D confirmed negative prime-field n=1 Weil-descent obstruction with dual live sub-rho positive controls (B1 Jac(C_3) 0.3085 / 2.92x win; B2 E_1(F_{q^3}) 0.3874), 28/28 cold 12b..18b prime-field curves (Gaudry-2LP 1.0316, 884.4x loss @18b, rho wins 28/28), and 135 zero-sorry Lean 4 theorems [pcc:unverified].",
+  "validation": null
+}

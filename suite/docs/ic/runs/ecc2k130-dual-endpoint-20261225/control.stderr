@@ -1,0 +1,7 @@
+six_lowered_xors=2841 added_clauses=11610
+six_circuit vars=130601 clauses=369417 xors=6510
+six_first_root activation=1 roots=2 guard=10 clauses=196
+six_target_root activation=1 roots=2 guard=5 clauses=197
+six_first_root activation=1 roots=2 guard=10 clauses=196
+six_target_root activation=1 roots=2 guard=5 clauses=192
+six_fixed_control_total_s=5.681

@@ -1,0 +1,198 @@
+{
+  "branch": "research/prime-addition-chain-slp-ggm-20261225",
+  "closed_utc": "2026-12-26T10:26:26+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_addition_chain_slp_ggm_20261225/native/target/release/prime_addchain_slp_ggm",
+        "--seeds",
+        "research/prime_field_addition_chain_slp_ggm_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-addition-chain-slp-ggm/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T10:23:37+00:00",
+      "wall_s": 1.092
+    }
+  ],
+  "commit": "6c941a81359742f1181836664b0f238197006b22",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T10:23:37+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-addition-chain-slp-ggm"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1023Z-prime-addition-chain-slp-ggm",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 24,
+      "name": "p1_m256_live_speedup",
+      "note": "Panel 1 live 12..22b Pippenger m=256 speedup (2400/2400 scalar + 96/96 MSM parity)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        5.7222,
+        7.0812
+      ],
+      "unit": "ratio",
+      "value": 6.5179
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 1000,
+      "name": "p1_sim256_m256_speedup",
+      "note": "Panel 1 256-bit Pippenger m=256 speedup vs naive binary (10.34x at m=1024, 13.15x at m=4096)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 7.913
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p2_stinson_hw4_ops30_slope",
+      "note": "Panel 2 planted hw(k)=4 Stinson-Coppersmith OLS ops30 slope across 24 curves 14..24b (24/24 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.1187,
+        0.1701
+      ],
+      "unit": "ratio",
+      "value": 0.1454
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 96,
+      "name": "p2_rho_w16_neg_ops30_slope",
+      "note": "Panel 2 matched cold W=16 <-1>-Pollard rho OLS ops30 slope across 96 verified solves (14..24b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4573,
+        0.5641
+      ],
+      "unit": "ratio",
+      "value": 0.507
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 3,
+      "name": "p2_24b_mean_speedup",
+      "note": "Panel 2 24b mean speedup of hw=4 Stinson over cold <-1>-rho (20..24b range 15.89x..50.36x)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        15.89,
+        50.36
+      ],
+      "unit": "ratio",
+      "value": 43.76
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 14000,
+      "name": "p3_slp_obs_over_exact",
+      "note": "Panel 3C 14,000 live generic q-gate SLP trials obs/exact_birthday ratio (3495/3495 verified, 0 violations)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.9892
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p4_forward_4naf_ops30_slope",
+      "note": "Panel 4 forward_4naf_eval OLS ops30 slope across 28 cold curves 12..18b (R^2=0.9566)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.0884,
+        0.1029
+      ],
+      "unit": "ratio",
+      "value": 0.0951
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p4_cold_mitm_ops30_slope",
+      "note": "Panel 4 cold_full_split_mitm OLS ops30 slope across 28 curves 12..18b (24.6 KiB RAM at 18b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4529,
+        0.5433
+      ],
+      "unit": "ratio",
+      "value": 0.4967
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_rho_ram_bytes",
+      "note": "Panel 4 W=16 <-1>-Pollard rho O(1) peak working RAM across 112/112 verified solves (28/28 RAM win vs split-MITM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "bytes",
+      "value": 680.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1-4)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 1.092
+    }
+  ],
+  "problem": "ecdlp:prime-addition-chain-slp-ggm",
+  "raw": [
+    {
+      "bytes": 26813,
+      "path": "benchmarks/20261225-prime-addition-chain-slp-ggm/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/63/635f03c6c6ec0db45b27d2ea190b5ed5daabaae5fe41f9ce7b8a808b96b01d32",
+      "sha256": "635f03c6c6ec0db45b27d2ea190b5ed5daabaae5fe41f9ce7b8a808b96b01d32",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_addition_chain_slp_ggm_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_addition_chain_slp_ggm_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-addition-chain-slp-ggm",
+  "status": "measured",
+  "summary": "Wave 85D addition-chain & Pippenger forward compression vs Shoup-Nechaev SLP GGM wall: P1 2400/2400 scalar + 96/96 MSM parity (6.52x live m=256, 7.91x 256b); P2 24/24 hw=4 Stinson slope 0.1454 vs 96/96 cold <-1>-rho 0.5070 (15.9x..50.4x at 20..24b); P3 28k cold keys AUC [0.4924,0.5034] + 14k SLP trials obs/exact=0.9892 (0 viol); P4 fwd 0.0951, 112/112 rho (680 B) beats cold split-MITM (24.6 KiB) at 18b, 0/12 cold hw<=4 at 16..18b; P5 138 Lean 4 theorems (0 sorry)",
+  "validation": null
+}

@@ -1,0 +1,180 @@
+{
+  "branch": "research/prime-quaternion-deuring-distortion-20261225",
+  "closed_utc": "2026-12-26T08:02:57+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_quaternion_deuring_distortion_20261225/native/target/release/prime_quaternion_deuring_distortion",
+        "--seeds",
+        "research/prime_field_quaternion_deuring_distortion_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-quaternion-deuring-distortion/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T08:02:35+00:00",
+      "wall_s": 0.301
+    }
+  ],
+  "commit": "fc9a9c89435bf7a858f687e1115de39b45e009ad",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T08:02:35+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-quaternion-deuring-distortion"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0802Z-prime-quaternion-deuring-distortion",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p1_ols_ss_mov",
+      "note": "Panel 1 live Z[i] MOV IC OLS ops exponent across 20 E_0 curves (12b..20b, 80/80 verified)",
+      "reference": 0.5,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.235683
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p1_ols_ss_rho",
+      "note": "Panel 1 matched E_0 W=16 <-1>-Pollard rho OLS ops exponent (80/80 verified)",
+      "reference": 0.5,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.511385
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "p1_mov_speedup_20b",
+      "note": "Panel 1 mean E_0 rho / Z[i] MOV ops speedup ratio at 20b",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.0778
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p2_klpt_mean_trials",
+      "note": "Panel 2 mean Cornacchia (c,d) trials across 112/112 solved smooth-norm equations (12b..24b, max 36)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 4.4286
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "p3_ols_log2_de_vs_p",
+      "note": "Panel 3A OLS slope log_2|D_E| vs log_2 p across 40 unfiltered cold ordinary prime-order curves",
+      "reference": 1.0,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.989659
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "p3_mean_de_over_p",
+      "note": "Panel 3A mean |D_E|/p across 40 unfiltered cold ordinary curves (Sato-Tate expectation 3.0)",
+      "reference": 3.0,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.86959
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p3_ols_ord_rho",
+      "note": "Panel 3C cold ordinary W=16 <-1>-Pollard rho OLS ops exponent (40 curves, 160/160 verified)",
+      "reference": 0.5,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.552796
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p3_ols_ord_ic",
+      "note": "Panel 3C cold ordinary m=2 S_3 IC OLS ops exponent (20 curves, 40/40 verified, loses 20/20 to rho)",
+      "reference": 0.538434,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.651084
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p3_min_ic_over_rho",
+      "note": "Panel 3C minimum m=2 S_3 IC / W=16 <-1>-rho ops ratio across all 20 ordinary curves",
+      "reference": 1.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 11.6882
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1+2+3A+3B+3C)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.299694
+    }
+  ],
+  "problem": "ecdlp:prime-quaternion-deuring-distortion",
+  "raw": [
+    {
+      "bytes": 27761,
+      "path": "benchmarks/20261225-prime-quaternion-deuring-distortion/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/2c/2c401331598032b34c7a549ff5caf2334dffad9b8a0ddd6a978cc959434226b6",
+      "sha256": "2c401331598032b34c7a549ff5caf2334dffad9b8a0ddd6a978cc959434226b6",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_quaternion_deuring_distortion_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_quaternion_deuring_distortion_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-quaternion-deuring-distortion",
+  "status": "measured",
+  "summary": "Wave 79C supersingular B_{p,inf} vs ordinary prime-order E(F_p) audit: P1 20 E_0 curves (2560/2560 exact quat & anti-comm, 640/640 F_p3 non-vacuous, 1280/1280 nondeg pairing, 80/80 Z[i] MOV alpha=0.2357 beating E_0 rho 2.08x at 20b); P2 28 primes 112/112 KLPT Cornacchia solved (mean 4.43, max 36<=50, 896/896 E_0 deg verified); P3 40 cold ordinary curves (|D_E| slope=0.9897, 0/158897 below |D_E|/4, 0/160 smooth rank-2 hits, 2560/2560 Frob fixed, 0/40 distortion, 1280/1280 Weil collapse==1, 160/160 rho alpha=0.5528 beating 40/40 m=2 S_3 IC alpha=0.6511 on 20/20 curves); 125 Lean 4 theorems (0 sorry); 0.300s",
+  "validation": null
+}

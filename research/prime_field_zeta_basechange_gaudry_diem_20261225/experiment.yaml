@@ -1,0 +1,204 @@
+schema: crypto.experiment/v1
+id: EXP-PZBG-001
+version: 1
+title: Weil Zeta-Function Extension Towers, Native E(F_{p^3}) Gaudry-Diem Sub-Rho Control, and Prime-Field Base-Change Subfield Collapse & Exponent Inversion
+status: draft
+owner: antigravity-wave81d
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - weil-zeta-function
+  - lucas-trace-recurrence
+  - gaudry-diem
+  - weil-descent
+  - subfield-collapse
+  - exponent-inversion
+  - lean4
+links:
+  protocol: research/prime_field_zeta_basechange_gaudry_diem_20261225/PROTOCOL.md
+  results: research/prime_field_zeta_basechange_gaudry_diem_20261225/REPORT.md
+question:
+  summary: >-
+    Rigorous scientific audit of Weil Zeta-function extension towers (#E(F_{p^n}) = p^n + 1 - t_n),
+    live native non-subfield E(F_{p^3}) (j not in F_p) Gaudry-Diem S_4 sub-rho control vs matched
+    Pollard rho, and prime-field base-change E/F_p -> E(F_{p^n}) subfield factor-base degeneration
+    ({x in F_p} = E(F_p) disjoint-union E'(F_p)) and exponent inversion (2 - 2/n >= 1 > 1/2 for all n >= 2) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does the Weil Zeta-function Lucas recurrence t_n = t_E t_{n-1} - p t_{n-2} predict 100%
+        of exhaustive #E(F_{p^2}) and #E(F_{p^3}) point counts across 24 small prime-order curves
+        (p in [11, 251]) and verify 100% N | #E(F_{p^n}), cofactor scaling log2(C_n)/log2(p) -> n - 1,
+        0/160 gcd(N, C_n) > 1 hits, and 100% [#E(F_{p^n})]P == O on 32 cold 12b..20b curves [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 12 native non-subfield prime-order curves E(F_{p^3}) (j(E) not in F_p, 10b..18b),
+        does our zero-dep live Gaudry-Diem S_4 Weil-descent solver achieve 100% verified [k_rec]G == Q
+        with live sub-rho OLS scaling alpha < 0.42 < 0.50 vs log2(p^3) against matched E(F_{p^3}) W=16
+        Pollard rho, with 0% Frobenius-fixed factor-base points [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On 32 cold prime-order curves E/F_p (12b..20b) base-changed into E(F_{p^n}), does
+        {x(P) in F_p} degenerate 100% into E(F_p) (odd n=3, zero compression) or E(F_p) disjoint-union
+        E'(F_p) (even n=2,4, 100% Tr=O orthogonal twist, zero cross-relations), while base-changed rho
+        incurs 3x..9x F_p-mul penalties and base-change Gaudry-Diem inverts to 2 - 2/n >= 1 > 1/2
+        (+128b..+320b deficit at 256b) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can Weil Zeta universal divisibility (p+1-t) | (p^n+1-t_n), Frobenius F_p-abscissa splitting
+        (y^p = +-y and odd-degree twist exclusion), and base-change exponent inversion (2 - 2/n >= 1 > 1/2,
+        strict monotonicity) be proved constructively in zero-dep core Lean 4 v4.34.1 with >= 80 theorems
+        and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        100.0% (24/24) exact exhaustive #E(F_{p^2}) and #E(F_{p^3}) counts match p^n+1-t_n;
+        192/192 exact N | M_n, 0/160 gcd(N, C_n) > 1, and 384/384 explicit [#E(F_{p^n})]P == O
+        on 32 cold 12b..20b curves [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        12/12 native non-subfield E(F_{p^3}) Gaudry-Diem S_4 solves verify [k_rec]G == Q with
+        OLS scaling slope alpha in [0.28, 0.42] (< 0.42 < 0.50) vs log2(p^3), separating cleanly
+        from matched E(F_{p^3}) W=16 Pollard rho (48/48 verified, slope ~ 0.50) [pcc:unverified].
+      confidence: 0.96
+    - id: P3
+      about: [Q3]
+      text: >-
+        100.0% of base-changed {x in F_p} points satisfy Frob_p(P) == +P for n=3 (0 outside E(F_p))
+        and Frob_p(P) in {+P, -P} with Tr(E') == O for n=2,4; base-changed rho matches group ops
+        1.0000x with 3x..9x F_p-mul penalty; base-change exponent 2 - 2/n climbs 1.00..1.75 (+128b..+320b at 256b) [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: >-
+        lean/ZetaBasechangeGaudryDiem.lean compiles cleanly under leanprover/lean4:v4.34.1 in
+        < 15 s with >= 80 constructive theorems, 0 sorry, zero external deps, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-zeta-basechange-gaudry-diem-20261225
+paths:
+  root: research/prime_field_zeta_basechange_gaudry_diem_20261225
+  out: benchmarks/20261225-prime-zeta-basechange-gaudry-diem
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate and run release tests (< 2 s)
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_zeta_basechange_gaudry_diem_20261225/native/Cargo.toml
+    timeout_s: 60
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization (>= 80 theorems, 0 sorry, < 15 s)
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_zeta_basechange_gaudry_diem_20261225/lean
+    timeout_s: 60
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results (< 20 s)
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_zeta_basechange_gaudry_diem_20261225/native/target/release/prime_zeta_basechange_gd
+      - --seeds
+      - research/prime_field_zeta_basechange_gaudry_diem_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-zeta-basechange-gaudry-diem/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-zeta-basechange-gaudry-diem/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      paid: false
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.01
+metrics:
+  - id: p1-zeta-exact-rate
+    kind: derived
+    unit: ratio
+    description: "Exact Weil Zeta count match rate across exhaustive #E(F_{p^2}) and #E(F_{p^3}) [pcc:unverified]"
+    source:
+      file: benchmarks/20261225-prime-zeta-basechange-gaudry-diem/results.json
+      path: panel1_summary.exhaustive_exact_rate
+    primary: true
+  - id: p2-gaudry-s4-slope
+    kind: derived
+    unit: ratio
+    description: "OLS scaling exponent of live native E(F_{p^3}) Gaudry-Diem S_4 fp_muls vs log2(p^3) [pcc:unverified]"
+    source:
+      file: benchmarks/20261225-prime-zeta-basechange-gaudry-diem/results.json
+      path: panel2_summary.gaudry_fp_muls_ols.slope
+    primary: true
+  - id: p2-rho-fp3-slope
+    kind: derived
+    unit: ratio
+    description: "OLS scaling exponent of matched native E(F_{p^3}) W=16 Pollard rho fp_muls vs log2(p^3) [pcc:unverified]"
+    source:
+      file: benchmarks/20261225-prime-zeta-basechange-gaudry-diem/results.json
+      path: panel2_summary.rho_fp_muls_ols.slope
+    primary: true
+  - id: p3-subfield-collapse-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of base-changed {x in F_p} lifts satisfying Frob_p(P) in {+P, -P} (odd n=3 strictly +P) [pcc:unverified]"
+    source:
+      file: benchmarks/20261225-prime-zeta-basechange-gaudry-diem/results.json
+      path: panel3_summary.abscissa_collapse_exact_rate
+    primary: true
+outcome:
+  decision_rules:
+    - id: SUBFIELD-COLLAPSE-AND-EXPONENT-INVERSION-CONFIRMED
+      about: [Q1, Q2, Q3, Q4]
+      when: "p1-zeta-exact-rate == 1.0, p2-gaudry-s4-slope < 0.42, p3-subfield-collapse-rate == 1.0, and Lean 4 proves >= 80 theorems with 0 sorry [pcc:unverified]"
+      verdict: "double_obstruction_confirmed_with_live_subrho_control"
+    - id: FALSIFIER-TRIGGERED
+      about: [Q1, Q2, Q3, Q4]
+      when: "p1-zeta-exact-rate < 1.0 OR p2-gaudry-s4-slope >= 0.42 OR p3-subfield-collapse-rate < 1.0 [pcc:unverified]"
+      verdict: "falsifier_triggered"
+  invalidation:
+    - "Any unverified [k_rec]G != Q or Weil Zeta count mismatch."
+    - "Any sorry, axiom, or native_decide in lean/ZetaBasechangeGaudryDiem.lean."
+  censoring:
+    - "Any step exceeding wall timeout (< 20 s benchrec, < 2 s cargo test, < 15 s lake build) is recorded censored."
+reporting:
+  results_file: research/prime_field_zeta_basechange_gaudry_diem_20261225/REPORT.md
+  required_artifacts:
+    - benchmarks/20261225-prime-zeta-basechange-gaudry-diem/results.json
+    - research/prime_field_zeta_basechange_gaudry_diem_20261225/REPORT.md
+    - research/prime_field_zeta_basechange_gaudry_diem_20261225/REPORT.svg
+    - research/prime_field_zeta_basechange_gaudry_diem_20261225/REPORT.pdf
+    - research/prime_field_zeta_basechange_gaudry_diem_20261225/otto_lab/ledger.jsonl
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-zeta-basechange-gaudry-diem
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

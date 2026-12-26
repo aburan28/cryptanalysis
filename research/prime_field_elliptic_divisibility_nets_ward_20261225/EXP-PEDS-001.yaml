@@ -1,0 +1,233 @@
+schema: crypto.experiment/v1
+id: EXP-PEDS-001
+version: 1
+title: Prime-field E(F_p) Ward-Shipsey-Stange Elliptic Divisibility Sequences and 2D Elliptic Nets vs cold ECDLP wall
+status: draft
+owner: antigravity-wave92b
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - elliptic-divisibility-sequences
+  - stange-elliptic-nets
+  - shipsey-double-and-add
+  - tate-pairing
+  - pollard-rho
+  - lean4
+links:
+  protocol: research/prime_field_elliptic_divisibility_nets_ward_20261225/PROTOCOL.md
+  results: research/prime_field_elliptic_divisibility_nets_ward_20261225/REPORT.md
+question:
+  summary: >-
+    Determine whether the Ward-Shipsey-Stange Elliptic Divisibility Sequence
+    (EDS) Somos-4 bilinear recurrence, 2D Stange Elliptic Net double-and-add
+    pairing evaluation, EDS periodicity mod p, or Z-lift quadratic height growth
+    exposes any sub-rho (< O(sqrt(N))) shortcut for inverting Q = [k]G on cold
+    prime-order E(F_p) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        On 24 prime-order curves (12b..20b), do normalized EDS terms satisfy
+        100.0% Ward bilinear recurrence checks and exact x([k]G) = x_1 -
+        W_{k-1} W_{k+1} / W_k^2 mod p, with Shipsey 8-term double-and-add
+        matching sequential EDS and [k]G in O(log N) ops and confirming exact
+        rank of apparition W_N == 0 mod p [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 16 supersingular k=2 curves (12b..20b, p = 3 mod 4), does the 2D
+        Stange Elliptic Net Tate pairing match Miller's algorithm 100.0% and
+        enable live T_2(F_p) sub-rho ECDLP recovery (OLS < 0.35 << 0.50), while
+        over Z on 37a1 (Y^2 = X^3 - 16X + 16, P = (0, 4)) exact BigInt EDS
+        terms W_1..W_25 exhibit quadratic bit-growth R^2 > 0.995 enabling O(1)
+        index recovery before mod-p reduction [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On 16 small prime-order curves (8b..11b) and 28 cold prime-order curves
+        (12b..18b, 28,000 targets), does cold E(F_p) enforce the quadruple wall:
+        exact rank of apparition r = N with Berlekamp-Massey linear complexity
+        >= N/2 (OLS ~ 1.0, R^2 > 0.999), gauge-scaling underdetermination of
+        V(k), 100.0% degenerate F_p Stange self-pairing, and zero statistical
+        leakage (AUC in [0.493, 0.507], MI_bc <= 0.0002 bits) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        In head-to-head live benchmarks across all 5 solvers, do k=2 Stange
+        net (16/16, OLS < 0.35) and Shipsey forward EDS (24/24, O(log N))
+        succeed while cold W=16 <-1>-Pollard rho verifies 112/112 solves
+        (OLS ~ 0.50, O(1) RAM) and both cold EDS/Stange F_p probes hit 0/28
+        cold solves [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can the Ward recurrence symmetry, exact gauge invariance W'_n =
+        c^{n^2-1} W_n, Shipsey doubling identities, 2D Stange net parallelogram
+        invariance, rank-of-apparition divisibility, F_p self-pairing
+        degeneracy (gcd(N, p-1) = 1), and Omega(sqrt(N)) / secp256k1 bounds be
+        proved in zero-dep Lean 4 v4.34.1 (>= 120 public theorems, 0 sorry,
+        < 15 s build) [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        24/24 prime-order curves verify 480/480 Ward recurrence checks, 240/240
+        coordinate identities, 24/24 Shipsey O(log N) forward parity (OLS <
+        0.15), and 24/24 W_N == 0 mod p [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        16/16 k=2 Stange Elliptic Net pairings match Miller's algorithm and
+        recover 16/16 verified discrete logs with OLS < 0.35, while over-Z 37a1
+        BigInt EDS W_1..W_25 achieves R^2 > 0.995 vs k^2 and 23/23 O(1) index
+        recoveries [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        16/16 small curves (8b..11b) exhibit exact rank r = N, 100.0% Ayad-Ward
+        quasi-periodicity, and Berlekamp-Massey complexity >= N/2 (OLS in
+        [0.95, 1.05], R^2 > 0.999) [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q3]
+      text: >-
+        28 cold curves (12b..18b, 28,000 targets) verify 100.0% gauge scaling,
+        28,000/28,000 degenerate F_p Stange pairings (collapsing to 1), AUC in
+        [0.493, 0.507], and MI_bc <= 0.0002 bits [pcc:unverified].
+      confidence: 0.97
+    - id: P5
+      about: [Q4]
+      text: >-
+        cold_ec_pollard_rho_w16_neg verifies 112/112 solves with OLS in
+        [0.42, 0.58] and O(1) RAM while cold_ec_eds_ratio_probe and
+        cold_ec_stange_fp_net_probe each hit 0/28 cold solves [pcc:unverified].
+      confidence: 0.98
+    - id: P6
+      about: [Q5]
+      text: >-
+        Core Lean 4 v4.34.1 formalization builds in < 15 s with >= 120 public
+        theorems, 0 sorry, and standard core axioms [propext, Quot.sound] only
+        [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-elliptic-divisibility-nets-ward-20261225
+paths:
+  root: research/prime_field_elliptic_divisibility_nets_ward_20261225
+  out: research/prime_field_elliptic_divisibility_nets_ward_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_elliptic_divisibility_nets_ward_20261225/native/Cargo.toml
+    timeout_s: 15
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_elliptic_divisibility_nets_ward_20261225/lean
+    timeout_s: 30
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_elliptic_divisibility_nets_ward_20261225/native/target/release/prime_eds_stange_ward_wall
+      - --seeds
+      - research/prime_field_elliptic_divisibility_nets_ward_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-elliptic-divisibility-nets-ward/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-elliptic-divisibility-nets-ward/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        Panel 1 verifies 24/24 EDS/Shipsey controls (480/480 Ward, 240/240
+        coords, OLS < 0.15), Panel 2A verifies 16/16 k=2 Stange pairings and
+        sub-rho solves (OLS < 0.35), and Panel 2B verifies 37a1 Z-height
+        R^2 > 0.995 with 23/23 O(1) index recoveries [pcc:unverified].
+      verdict: >-
+        All positive controls calibrated: Shipsey O(log k) forward EDS, k=2
+        Stange Elliptic Net Tate pairing sub-rho reduction, and over-Z
+        quadratic height recovery operate at 100.0% fidelity [pcc:unverified].
+    - id: R2
+      about: [Q3]
+      when: >-
+        Panel 3A hits 16/16 rank r = N with BM complexity >= N/2 (OLS in
+        [0.95, 1.05], R^2 > 0.999), Panel 3B verifies 100.0% gauge scaling,
+        and Panel 3C hits 28,000/28,000 degenerate F_p pairings with AUC in
+        [0.493, 0.507] and MI_bc <= 0.0002 bits [pcc:unverified].
+      verdict: >-
+        Quadruple cold-curve obstruction confirmed: bilinear EDS recurrence,
+        quasi-periodicity, gauge-ambiguous coordinate ratios, and F_p Stange
+        net evaluation yield zero sub-rho leakage on cold E(F_p) [pcc:unverified].
+    - id: R3
+      about: [Q4]
+      when: >-
+        cold_ec_pollard_rho_w16_neg verifies 112/112 solves (OLS in [0.42, 0.58])
+        while cold_ec_eds_ratio_probe and cold_ec_stange_fp_net_probe each hit
+        0/28 cold solves [pcc:unverified].
+      verdict: >-
+        End-to-end negative cold-curve result: Omega(sqrt(N)) Pollard rho floor
+        stands unbreached by EDS ratio and F_p Stange net probes [pcc:unverified].
+    - id: R4
+      about: [Q5]
+      when: >-
+        Lean 4 v4.34.1 builds in < 15 s with >= 120 public theorems, 0 sorry,
+        and standard core axioms [propext, Quot.sound] only [pcc:unverified].
+      verdict: >-
+        Formal Ward gauge invariance, Shipsey doubling, 2D Stange net
+        parallelogram, F_p pairing degeneracy, and Omega(sqrt(N)) wall certified
+        in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any curve fails prime-order verification or supersingular k=2 verification.
+    - Any Ward recurrence, Shipsey parity, Miller parity, or gauge check fails.
+    - Any solver claims an unverified discrete logarithm.
+    - Lean build fails or contains sorry, axiom, or native_decide.
+  censoring:
+    - No censoring permitted; all 24 Panel 1, 16 Panel 2A, 16 Panel 3A, 28 Panel 3BC, and 112 Panel 4 Pollard rho runs must terminate and verify 100%.
+reporting:
+  results_file: research/prime_field_elliptic_divisibility_nets_ward_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_elliptic_divisibility_nets_ward_20261225/REPORT.md
+    - research/prime_field_elliptic_divisibility_nets_ward_20261225/REPORT.svg
+    - research/prime_field_elliptic_divisibility_nets_ward_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-elliptic-divisibility-nets-ward
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: ask
+    open_pr: ask

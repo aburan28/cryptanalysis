@@ -1,0 +1,214 @@
+schema: crypto.experiment/v1
+id: EXP-PNFS-001
+version: 1
+title: Prime-field Number Field Sieve (NFS) algebraic norm smoothness and Schirokauer obstruction vs prime-order E(F_p)
+status: draft
+owner: antigravity-wave92d
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - number-field-sieve
+  - algebraic-norm-smoothness
+  - schirokauer-maps
+  - frobenius-endomorphism
+  - lean4
+links:
+  protocol: research/prime_field_nfs_algebraic_norm_smoothness_20261225/PROTOCOL.md
+  results: research/prime_field_nfs_algebraic_norm_smoothness_20261225/REPORT.md
+question:
+  summary: >-
+    Test rigorously why the Number Field Sieve (NFS) achieves L_p[1/3] subexponential
+    scaling on F_p^* via base-m polynomial selection, two-sided algebraic norm smoothness,
+    q-stride ideal sieving, and Schirokauer maps, yet fails completely on prime-order
+    E(F_p) despite End(E) containing the quadratic number ring Z[pi] [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does our zero-dep Rust two-sided NFS engine with exact Schirokauer maps solve 18/18
+        prime-order subgroup F_p^* DLPs (14..26b) with 100% Schirokauer additivity and
+        strictly sub-rho OLS ops slope (< 0.35 vs ~0.50 for matched F_p^* Pollard rho)
+        [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 24 primes (20..56b), do base-m degree-2 and degree-3 polynomials compress
+        log2(|F_d(a,b)|)/log2(p) strictly below 1.0 while preserving 100.0% exact q-stride
+        ideal periodicity across 60,000 checks [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On 28 cold prime-order E(F_p) curves (12..18b, 28,000 targets), do non-homomorphism
+        and smoothness-closure failure (0/28,000 valid EC factorizations), q-stride sieve
+        collapse to 1/q (> 100 sigma gap across 56,000 checks), and 100.0% Frobenius
+        pi(P)==P collapse (28,000/28,000, zero norm compression) completely block NFS
+        on E(F_p) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        In end-to-end live benchmarks, does W=16 negation Pollard rho verify 112/112 cold
+        EC solves in O(sqrt(N)) and O(1) RAM while both NFS base-m and Frobenius-norm EC
+        probes yield 0/28 solves, and can >= 120 constructive Lean 4 v4.34.1 theorems
+        certify the entire algebraic obstruction with 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Two-sided NFS with exact Schirokauer maps recovers 18/18 F_p^* DLPs (14..26b) with
+        1,800/1,800 (100.0%) Schirokauer additivity and OLS ops slope < 0.35 vs [0.45, 0.56]
+        for matched F_p^* W=16 Pollard rho [pcc:unverified].
+      confidence: 0.95
+    - id: P2
+      about: [Q2]
+      text: >-
+        Across 24 primes (20..56b), d=2 and d=3 base-m norm ratios drop strictly below 1.0
+        and 60,000/60,000 (100.0%) q-stride checks match F_d(a+k*q,b)==F_d(a,b) (mod q)
+        [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        Across 28 cold E(F_p) curves (28,000 pairs), x-coordinate multiplicative and additive
+        homomorphisms fail > 99.9% and mapping 28,000 two-sided NFS-smooth pairs onto E(F_p)
+        yields 0/28,000 valid group-law factorizations [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q3]
+      text: >-
+        Across 56,000 conditioned q-stride checks on 28 cold E(F_p) curves, divisibility
+        persistence collapses to random 1/q (|Z_null| < 3.0), > 100 sigma below NFS ideal
+        periodicity [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q3]
+      text: >-
+        Across 28,000 cold (a,b,P) triples on 28 curves, 28,000/28,000 (100.0%) satisfy
+        pi(P)==P and (a-b*pi)(P)==[a-b]P with mean log2(N(a-b*pi))/log2(p) >= 1.0
+        [pcc:unverified].
+      confidence: 0.99
+    - id: P6
+      about: [Q4]
+      text: >-
+        cold_ec_pollard_rho_w16_neg verifies 112/112 solves with OLS slope in [0.44, 0.56]
+        and O(1) RAM < 2048 B, while cold_ec_nfs_base_m_sieve_probe and
+        cold_ec_frobenius_norm_nfs_probe each achieve 0/28 cold solves [pcc:unverified].
+      confidence: 0.99
+    - id: P7
+      about: [Q4]
+      text: >-
+        lean/NumberFieldSieveAlgebraicNormEcWall.lean compiles under leanprover/lean4:v4.34.1
+        in < 15 s with >= 120 public theorems, 0 sorry, and standard axioms only
+        [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-nfs-algebraic-norm-smoothness-20261225
+paths:
+  root: research/prime_field_nfs_algebraic_norm_smoothness_20261225
+  out: research/prime_field_nfs_algebraic_norm_smoothness_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust NFS & E(F_p) obstruction crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_nfs_algebraic_norm_smoothness_20261225/native/Cargo.toml
+    timeout_s: 15
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization (>= 120 theorems)
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_nfs_algebraic_norm_smoothness_20261225/lean
+    timeout_s: 30
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_nfs_algebraic_norm_smoothness_20261225/native/target/release/prime_nfs_ec_wall
+      - --seeds
+      - research/prime_field_nfs_algebraic_norm_smoothness_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-nfs-algebraic-norm-smoothness/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-nfs-algebraic-norm-smoothness/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        18/18 F_p^* NFS DLPs verify with 1,800/1,800 Schirokauer additivity and OLS ops
+        slope < 0.35 vs ~0.50 rho, and all 24 primes (20..56b) show strict norm compression
+        (< 1.0) and 60,000/60,000 exact q-stride periodicity [pcc:unverified].
+      verdict: >-
+        Positive controls A and B confirmed: live two-sided NFS with base-m norm compression,
+        q-stride ideal sieving, and Schirokauer maps achieves genuine sub-rho scaling on
+        F_p^* [pcc:unverified].
+    - id: R2
+      about: [Q3, Q4]
+      when: >-
+        On 28 cold prime-order E(F_p) curves, non-homomorphism > 99.9%, 0/28,000 smooth
+        pairs yield valid EC factorizations, 56,000 q-stride checks collapse to 1/q
+        (> 100 sigma gap), 28,000/28,000 satisfy pi(P)==P with zero norm compression,
+        112/112 W=16 rho solves verify in O(sqrt(N))/O(1) RAM, and both EC NFS probes
+        solve 0/28 [pcc:unverified].
+      verdict: >-
+        Triple NFS obstruction on prime-order E(F_p) confirmed: absence of a ring
+        homomorphism O_K -> E(F_p), total collapse of q-stride periodicity, and trivial
+        Frobenius pi = id action prevent L_p[1/3] algebraic norm smoothness from
+        transferring to prime-field ECDLP [pcc:unverified].
+    - id: R3
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds in < 15 s with >= 120 public theorems, 0 sorry, and
+        standard axioms [propext, Quot.sound] only [pcc:unverified].
+      verdict: >-
+        Algebraic NFS mechanism and prime-order E(F_p) triple wall formally certified in
+        zero-dep core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1 F_p^* DLP fails exact verification g^{x_rec} == h (mod p).
+    - Any Schirokauer additivity check or Panel 2 q-stride periodicity check fails.
+    - Any Panel 4 cold EC Pollard rho solve fails [k_rec]G == Q.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_nfs_algebraic_norm_smoothness_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_nfs_algebraic_norm_smoothness_20261225/REPORT.md
+    - research/prime_field_nfs_algebraic_norm_smoothness_20261225/REPORT.svg
+    - research/prime_field_nfs_algebraic_norm_smoothness_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-nfs-algebraic-norm-smoothness
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

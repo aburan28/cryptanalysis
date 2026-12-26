@@ -1,0 +1,144 @@
+{
+  "branch": "research/bin-prime-koblitz-setup-phase-vs-rho-20261225",
+  "closed_utc": "2026-12-26T05:57:03+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/bin_prime_koblitz_setup_phase_vs_rho_20261225/native/target/release/koblitz_setup_vs_rho",
+        "--seeds",
+        "research/bin_prime_koblitz_setup_phase_vs_rho_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-bin-prime-koblitz-setup-phase-vs-rho/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T05:53:21+00:00",
+      "wall_s": 0.523
+    }
+  ],
+  "commit": "67dcca8be776bfa6a0c09ac49f97ab9219225bc8",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T05:53:21+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-bin-prime-koblitz-setup-phase-vs-rho"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0553Z-bin-prime-koblitz-setup-phase-vs-rho",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "panel1_min_total_ops_speedup",
+      "note": "Min engineered vs naive Koblitz setup total-ops speedup across K13..K23 (max 311.71x at K23_a1; 96/96 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 50.64
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "panel2_alpha_setup_n17_23",
+      "note": "Koblitz setup GAE OLS scaling exponent vs N_orb for n in {17,19,23} (all-6: 0.5272; harvest: 0.5580) vs matched 2n-rho 0.4569",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.6166
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 8,
+      "name": "panel2_k23_a1_cold_s",
+      "note": "K23_a1 (r=4196903, 2n=46) engineered one-target cold IC S vs matched 2n-Frobenius W=16 Pollard rho (7.044x, 99.24% setup, 48/48 verified)",
+      "reference": 0.396,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "S",
+      "value": 2.7893
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "panel2_min_retune_cold_over_rho",
+      "note": "Min one-target cold IC / 2n-rho across all 24 K-retune configs (0.5x..2.0x K_orb); zero wins over rho",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.181
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "panel2_ecc2k130_min_log2_l_star",
+      "note": "ECC2K-130 multi-target break-even log2(L*) (19.64b empirical / 20.63b asym; K-163 24.86b..26.08b; K-233 35.80b..37.49b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 19.64
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "panel3_alpha_setup_fp",
+      "note": "Prime-field E(F_p) (n=1) setup GAE OLS exponent vs matched negation Pollard rho 0.5288 (64/64 verified cold solves, 100% trivial Frobenius, 2x only)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.7147
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "Clean-tree zero-dep Rust end-to-end wall time across Panels 1+2+3 (368/368 verified solves)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.5204
+    }
+  ],
+  "problem": "ecdlp-koblitz-setup-vs-rho",
+  "raw": [
+    {
+      "bytes": 15229,
+      "path": "benchmarks/20261225-bin-prime-koblitz-setup-phase-vs-rho/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/13/13cafc245585798c835dd8c3675a915eed8cc41f4d63cb45cd87b0eaffddc1fa",
+      "sha256": "13cafc245585798c835dd8c3675a915eed8cc41f4d63cb45cd87b0eaffddc1fa",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/bin_prime_koblitz_setup_phase_vs_rho_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/bin_prime_koblitz_setup_phase_vs_rho_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "bin-prime-koblitz-setup-phase-vs-rho",
+  "status": "measured",
+  "summary": "Wave 73D LEAD-ICB-koblitz-setup-phase-cost audit: 384/384 Frobenius exact, 50.6x-311.7x setup ops speedup over naive dense Koblitz (96/96), yet one-target setup (98.4%-99.5% of cold) scales super-0.50 (alpha=0.6166 at n17-23) losing 3.05x-7.46x to matched 2n-Frobenius W=16 Pollard rho (48/48, min K-retune 2.18x, ECC2K-130 L*>2^19.6), and prime-field E(F_p) (n=1, 64/64) loses all Frobenius compression (2x only, 4.46x-22.26x rho) + 106 Lean 4 theorems",
+  "validation": null
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "ecc2k130.host/v1",
+  "cpu_vendor": "AuthenticAMD",
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "architecture": "x86_64",
+  "exposed_cpus": "5",
+  "threads_per_core": "1",
+  "sockets": "1",
+  "cache": {
+    "L1d cache": "96 KiB (3 instances)",
+    "L1i cache": "96 KiB (3 instances)",
+    "L2 cache": "3 MiB (3 instances)",
+    "L3 cache": "32 MiB (1 instance)"
+  },
+  "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "kernel": "6.18.64",
+  "virtualization": "full",
+  "hypervisor": "KVM",
+  "numa_nodes": "1",
+  "allowed_cpus": "0-4",
+  "allowed_memory_nodes": "0",
+  "cpu_quota_period_usec": "400000 100000",
+  "memory_limit_bytes": "17179869184",
+  "cpu_stat_after": "usage_usec 106079180419\nuser_usec 100492798350\nsystem_usec 5586382069\nnice_usec 0\nnr_periods 513005\nnr_throttled 49837\nthrottled_usec 298615925\nnr_bursts 0\nburst_usec 0",
+  "affinity": "default inherited allowed CPUs",
+  "memory_policy": "default; one exposed node",
+  "observed_page_placement": "not captured",
+  "physical_memory_technology": "unknown",
+  "physical_memory_speed": "unknown",
+  "physical_memory_channels": "unknown",
+  "co_runners": "not measured",
+  "rustc": "rustc 1.88.0 (6b00bc388 2025-06-23)"
+}

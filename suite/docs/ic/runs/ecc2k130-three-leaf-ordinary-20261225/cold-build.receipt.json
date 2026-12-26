@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/workspace/.cargo/bin/cargo",
+    "+1.88.0",
+    "build",
+    "--release",
+    "--example",
+    "ecc2k130_two_arm_ordinary",
+    "--target-dir",
+    "/workspace/scratch/cryptanalysis/.resume/three-leaf-ordinary-cold-target"
+  ],
+  "returncode": 0,
+  "wall_s": 447.86634038099874,
+  "child_user_s": 1149.804094,
+  "child_sys_s": 50.991084,
+  "peak_child_rss_kb": 4023728,
+  "binary_sha256": "32b27593e608e683bf3601e29a5413a25cb3bf782f3d24b49c629931c7124b9a",
+  "binary_bytes": 1409088,
+  "target_dir_bytes": 427618462,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "a4b1c34a8abd69bf55f087544fd21e208d9851cca9f8854c2d6104556d25279f"
+}

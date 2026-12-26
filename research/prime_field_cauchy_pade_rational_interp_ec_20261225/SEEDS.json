@@ -1,0 +1,62 @@
+{
+  "study_id": "PRIME-CAUCHY-PADE-RATIONAL-INTERPOLATION-EC-WALL-20261225",
+  "experiment_id": "EXP-PPAD-001",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T23:55:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612259702,
+  "streams": {
+    "panel1_prime_gen": 202612259711,
+    "panel1_rational_gen": 202612259712,
+    "panel1_eval_nodes": 202612259713,
+    "panel2_curve_gen": 202612259721,
+    "panel2_lattes_eval": 202612259722,
+    "panel3a_small_curve_gen": 202612259731,
+    "panel3a_null_map_gen": 202612259732,
+    "panel3b_cold_curve_gen": 202612259733,
+    "panel3b_train_nodes": 202612259734,
+    "panel3b_heldout_targets": 202612259735,
+    "panel4_e2e_targets": 202612259741,
+    "panel4_rho_walks": 202612259742
+  },
+  "panel1_params": {
+    "bit_lengths": [12, 14, 16, 18, 20],
+    "primes_per_bit": [5, 5, 5, 5, 4],
+    "total_primes": 24,
+    "degrees": [2, 4, 6, 8],
+    "total_instances": 96,
+    "heldout_per_instance": 100
+  },
+  "panel2_params": {
+    "curve_bit_lengths": [12, 14, 16, 18],
+    "curves_per_bit": 6,
+    "total_curves": 24,
+    "l2_train_pairs": 10,
+    "l3_train_pairs": 20,
+    "heldout_per_map": 100,
+    "total_heldout_checks": 4800
+  },
+  "panel3a_params": {
+    "p_min": 151,
+    "p_max": 509,
+    "band_ranges": [[151, 250], [251, 380], [381, 509]],
+    "curves_per_band": [5, 5, 6],
+    "total_small_curves": 16
+  },
+  "panel3b_params": {
+    "curve_bit_lengths": [12, 13, 14, 15, 16, 17, 18],
+    "curves_per_bit": 4,
+    "total_curves": 28,
+    "dlp_degrees": [4, 8, 16, 24],
+    "sqdh_degrees": [4, 8, 16],
+    "heldout_targets_per_curve": 1000,
+    "total_heldout_targets": 28000
+  },
+  "panel4_params": {
+    "seeds_per_curve": 4,
+    "total_e2e_solves_per_arm": 112,
+    "rho_walk_width": 16,
+    "dlp_probe_degree": 24,
+    "sqdh_probe_degree": 16
+  }
+}

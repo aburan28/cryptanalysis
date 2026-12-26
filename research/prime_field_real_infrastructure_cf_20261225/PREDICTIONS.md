@@ -1,0 +1,20 @@
+# Pre-Registered Predictions (`PRIME-REAL-INFRASTRUCTURE-CF-20261225`)
+
+All quantitative thresholds and expected ranges below are frozen in Commit 1 prior to implementation and measurement (`[pcc:unverified]`).
+
+- **P1 (Exact Birational Isomorphism & Regulator Rigidity `R_CF == N`):** Across all `24` prime-order curves (`10..18b`), `12,000/12,000` (`100.0%`) birational round-trip checks between Weierstrass $E(\mathbb{F}_p)$ and monic quartic $C_4 : Y^2 = D_4(X)$ pass exactly with square-free $D_4(X)$; across all `12/12` exhaustive `10..14b` curves, the Artin–Stein CF period satisfies $\ell = N - 1$ and the exact regulator satisfies $R_{\text{CF}} = N$ (`100.0%` exact match); and across all `12/12` `15..18b` curves, exact giant-step order verification confirms $\mathrm{ord}_{C_4}(D_\infty) = N$ (`[pcc:unverified]`).
+  - *Falsification of null / positive lead:* Any prime-order curve with $R_{\text{CF}} < N$ or $\ell < N - 1$ (`[pcc:unverified]`).
+
+- **P2 (Exact `g = 1` Degree-1 Irreducibility Obstruction):** Across `> 100,000` reduced ideals `(Q_i, P_i)` visited along CF walks on all `24` prime-order curves (`10..18b`), `100.0%` satisfy $\deg(Q_i) \le 1$ and **`0`** (`0.0%`) admit a nontrivial multi-factor splitting into smaller-degree prime ideals (`[pcc:unverified]`).
+  - *Falsification of null / positive lead:* Any reduced ideal with $\deg(Q_i) \ge 2$ or any multi-factor smooth relation at $g = 1$ (`[pcc:unverified]`).
+
+- **P3 (Partial-Quotient Degree Distribution & Uniformity):** On the `12` exhaustive `10..14b` $g = 1$ cycles, $\Pr[\deg(a_i) = 1] = \frac{N-2}{N-1}$ (tracking $1 - 1/p$ within $O(1/p^{3/2})$) and $\Pr[\deg(a_i) = 2] = \frac{1}{N-1} \approx 1/p$, with $\Pr[\deg(a_i) \ge 3] = 0$; linear partial-quotient roots exhibit no statistically anomalous periodic clustering in `16`-bin chi-square tests relative to uniform $\mathbb{F}_p$ elements (`[pcc:unverified]`).
+  - *Falsification of null / positive lead:* Systematic high-degree partial quotients ($\Pr[\deg(a_i) \ge 2] > 5 / p$ mid-cycle) or reproducible non-uniform root clustering across curves (`[pcc:unverified]`).
+
+- **P4 (`g = 3` Hyperelliptic Positive Control Complete-Splitting Calibration):** Running the **identical** Artin–Stein CF engine on `16` genus-$3$ real-quadratic curves $Y^2 = D_8(X)$ (`4` curves each for $p \in \{31, 61, 101, 251\}$, `32,000` total reduced ideals), $\deg(Q_i) = 3$ occurs at rate $\approx 1 - 1/p$, $\Pr[\deg(a_i) = 1] \approx 1 - 1/p$, $\Pr[\deg(a_i) \ge 2] \approx 1/p$, and reduced ideals split completely into `3` distinct verified $\mathbb{F}_p$-rational degree-$1$ factor-base primes at rate within `[0.12, 0.21]` (converging toward $1/6 \approx 16.67\%$ as $p$ increases from `31` to `251`), contrasting sharply with `0.0%` at $g = 1$ (`[pcc:unverified]`).
+  - *Instrument failure threshold:* Complete 3-factor splitting rate outside `[0.10, 0.23]` at $g = 3$ or any unverified root factorization (`[pcc:unverified]`).
+
+- **P5 (Matched E2E ECDLP Pricing: Zero Sub-Rho Advantage & Strict Polynomial Overhead):** Across `16` prime-order curves (`12..18b`, `8` targets/curve = `128` solves/arm, `384/384` independently verified `[k_rec]G == Q`), all three arms (`cf_infrastructure_bsgs`, `cf_infrastructure_rho`, `weierstrass_rho`) exhibit OLS log-log `ops30` and `fmul` scaling exponents in `[0.42, 0.58]` (consistent with $\Theta(N^{0.50})$); `cf_infrastructure_rho` incurs strictly higher `fmul`, `ops30`, and wall time than matched `weierstrass_rho` (`ops30` overhead ratio `> 2.0x`), and `cf_infrastructure_bsgs` remains strictly slower in `ops30` (and uses $O(\sqrt{N})$ memory) than `weierstrass_rho` at `16..18b` (`[pcc:unverified]`).
+  - *Falsification of null / positive lead:* Either infrastructure arm achieving OLS exponent `< 0.40` or beating matched `weierstrass_rho` in `ops30` across `16..18b` (`[pcc:unverified]`).
+
+- **P6 (Zero-Dep Core Lean 4 Formalization):** `lean/RealInfrastructureCfBarrier.lean` compiles cleanly under `leanprover/lean4:v4.34.1` in `< 5 s` with `>= 35` theorems, `0 sorry`, `0 axiom`, `0 native_decide`, and standard Lean core axioms only (`[pcc:unverified]`).

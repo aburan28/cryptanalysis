@@ -1,0 +1,74 @@
+{
+  "study_id": "PRIME-WEIL-EXPONENTIAL-SUM-DISCREPANCY-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T04:05:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612256904,
+  "streams": {
+    "panel1a_cm_primes": 202612256911,
+    "panel1b_linear_anomalous": 202612256912,
+    "panel1c_weil_bombieri": 202612256913,
+    "panel2_cold_curves": 202612256921,
+    "panel2_null_perms": 202612256922,
+    "panel3_peak_search": 202612256931,
+    "panel3_rho_curves": 202612256932,
+    "panel3_rho_targets": 202612256933,
+    "panel3_rho_walks": 202612256934
+  },
+  "panel1a_cm_bits": [
+    10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 15
+  ],
+  "panel1a_params": {
+    "j1728_count": 12,
+    "j0_count": 12,
+    "verify_gauss_jacobi_product": true
+  },
+  "panel1b_bits": [
+    10, 10, 11, 11, 12, 12, 12, 12
+  ],
+  "panel1b_params": {
+    "linear_count": 8,
+    "smart_anomalous_count": 8,
+    "weyl_u_max": 32,
+    "weyl_v_max": 32,
+    "box_grid_ks": [4, 8, 16]
+  },
+  "panel1c_bits": [
+    10, 10, 10, 10, 10, 10,
+    11, 11, 11, 11, 11, 11,
+    12, 12, 12, 12, 12, 12,
+    13, 13, 13, 13, 13, 13
+  ],
+  "panel1c_params": {
+    "freqs_per_curve": 64
+  },
+  "panel2_curve_bits": [
+    9, 9, 9, 9,
+    10, 10, 10, 10,
+    11, 11, 11, 11,
+    12, 12, 12, 12
+  ],
+  "panel2_params": {
+    "weyl_u_max": 32,
+    "weyl_v_max": 32,
+    "box_grid_ks": [4, 8, 16],
+    "null_permutations_per_curve": 24,
+    "incomplete_exponents": [0.25, 0.5, 0.75],
+    "incomplete_additive_freqs": 64,
+    "incomplete_legendre_shifts": 64
+  },
+  "panel3_peak_bits": [
+    10, 10, 11, 11, 12, 12, 13, 13, 14, 14
+  ],
+  "panel3_rho_bits": [
+    12, 12, 13, 13, 14, 14, 15, 15,
+    16, 16, 17, 17, 18, 18, 20, 20
+  ],
+  "panel3_params": {
+    "peak_targets_per_curve": 4,
+    "peak_sample_exponents": [0.25, 0.5, 0.75],
+    "peak_freqs_tested": 16,
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4
+  }
+}

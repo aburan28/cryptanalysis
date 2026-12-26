@@ -1,0 +1,202 @@
+schema: crypto.experiment/v1
+id: EXP-PCBS-001
+version: 1
+title: Bivariate Coppersmith / Howgrave-Graham LLL vs Semaev S_3 small-root existence on prime-order E(F_p)
+status: draft
+owner: antigravity-wave70b
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - coppersmith
+  - howgrave-graham
+  - jochemsz-may
+  - lll
+  - semaev-s3
+  - small-root
+  - lean4
+links:
+  protocol: research/prime_field_coppersmith_bivariate_semaev_smallroot_20261225/PROTOCOL.md
+  results: research/prime_field_coppersmith_bivariate_semaev_smallroot_20261225/REPORT.md
+question:
+  summary: >-
+    Test rigorously whether bivariate Coppersmith / Howgrave-Graham LLL with exact
+    integer Sylvester resultant can recover cold Semaev S_3(x_1, x_2, x_Q) == 0 mod p
+    relations faster than O(sqrt(N)), or whether an exact Existence-vs-Coppersmith
+    Disjointness Gap separates beta_JM(S_3) = 1/6 < 1/4 from beta_exist = 1/2 and widens
+    exponentially for general S_{m+1} [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does our zero-dep exact-BigInt Howgrave-Graham LLL + integer Sylvester resultant
+        engine recover 48/48 planted real E(F_p) S_3 decompositions (24..36b, beta <= 0.128)
+        and 32/32 total-degree-2 calibration roots (beta <= 0.21 < 1/4) with 100% norm
+        satisfaction, 100% over-Z vanishing, and 100% curve verification [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 16 prime-order E(F_p) curves (16..32b LLL cliff and 14..20b exhaustive cold
+        scans over 64 targets), does the Coppersmith norm ratio cross 1.0 strictly below
+        1/6 < 1/4 while cold S_3 solutions remain 0/64 inside [0, p^(1/4)]^2 and only
+        appear near beta = 0.50 [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Does the general S_{m+1} (m=2..6) Jochemsz-May ceiling collapse exponentially below
+        beta_exist(m) = 1/m while 64/64 verified cold W=16 Pollard rho solves hold at
+        alpha_rho ~ 0.50 and >= 65 zero-sorry core Lean 4 v4.34.1 theorems certify the
+        entire obstruction [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Panel 1A recovers 48/48 planted S_3(u,v) decompositions (24..36b, beta in
+        {0.08, 0.10, 0.115, 0.128}) and 12/12 direct S_3(x_1,x_2) cross-checks with 100%
+        Howgrave-Graham norm < 1.0, 100% over-Z vanishing, and 100% P_1 + P_2 == +-Q
+        verification [pcc:unverified].
+      confidence: 0.98
+    - id: P2
+      about: [Q1]
+      text: >-
+        Panel 1B total-degree-2 calibration control recovers 32/32 planted roots across
+        beta in {0.10, 0.14, 0.18, 0.21} with 100% norm < 1.0 and 100% over-Z vanishing,
+        attaining the full 1/4 ceiling [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q2]
+      text: >-
+        In the 16-curve (16..32b) beta cliff sweep, the Howgrave-Graham norm ratio stays
+        < 1.0 for beta <= 0.12, crosses 1.0 strictly below 1/6 < 1/4, and explodes >> 1.0
+        for beta >= 0.25 with 0% over-Z vanishing at beta >= 0.22 [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q2]
+      text: >-
+        Exhaustive cold S_3 scans across 16 prime-order curves (14..20b, 64 cold targets)
+        find 0/64 cold relations inside [0, p^(1/6)]^2 and 0/64 inside [0, p^(1/4)]^2,
+        with cold relations appearing only as beta approaches 0.50 [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q3]
+      text: >-
+        For m=2..6, beta_JM(m)/beta_exist(m) = 1/((m+1)*2^(m-2)) collapses from 0.3333 to
+        0.00893, while 64/64 verified cold W=16 Pollard rho solves (16..24b) scale with
+        OLS ops30 slope in [0.45, 0.55] and O(1) memory < 2 KiB [pcc:unverified].
+      confidence: 0.98
+    - id: P6
+      about: [Q3]
+      text: >-
+        lean/CoppersmithBivariateSemaevSmallRoot.lean builds cleanly under
+        leanprover/lean4:v4.34.1 in < 15 s with >= 65 theorems, 0 sorry, and standard
+        axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-coppersmith-bivariate-semaev-smallroot-20261225
+paths:
+  root: research/prime_field_coppersmith_bivariate_semaev_smallroot_20261225
+  out: research/prime_field_coppersmith_bivariate_semaev_smallroot_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust Coppersmith LLL + Resultant + S_3 probe and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_coppersmith_bivariate_semaev_smallroot_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_coppersmith_bivariate_semaev_smallroot_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_coppersmith_bivariate_semaev_smallroot_20261225/native/target/release/prime_coppersmith_s3
+      - --seeds
+      - research/prime_field_coppersmith_bivariate_semaev_smallroot_20261225/SEEDS.json
+      - --out
+      - research/prime_field_coppersmith_bivariate_semaev_smallroot_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_coppersmith_bivariate_semaev_smallroot_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        48/48 planted S_3(u,v) runs, 12/12 direct S_3(x_1,x_2) cross-checks, and 32/32
+        total-degree-2 calibration runs verify norm < 1.0, exact over-Z vanishing, and
+        exact polynomial-time root/curve recovery [pcc:unverified].
+      verdict: >-
+        Positive control and calibration confirmed: our Coppersmith LLL + integer resultant
+        engine attains the full 1/4 ceiling on total-degree-2 congruences and 100% exact
+        over-Z recovery on planted S_3 decompositions below 1/6 [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Coppersmith norm ratio crosses 1.0 strictly below 1/6 < 1/4 with 0% over-Z
+        vanishing at beta >= 0.22, while exhaustive cold scans find 0/64 cold S_3 relations
+        inside [0, p^(1/6)]^2 and [0, p^(1/4)]^2 and cold relations appear at beta = 0.50
+        [pcc:unverified].
+      verdict: >-
+        Existence-vs-Coppersmith Disjointness Gap confirmed: an empty dead zone (1/6, 1/2)
+        prevents bivariate Coppersmith LLL from finding any cold S_3 relation [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        S_{m+1} (m=2..6) Jochemsz-May bounds diverge exponentially below 1/m, 64/64 cold
+        W=16 Pollard rho solves verify [k_rec]G==Q with OLS slope in [0.45, 0.55], and
+        Lean 4 v4.34.1 builds cleanly with >= 65 theorems and 0 sorry [pcc:unverified].
+      verdict: >-
+        Higher-arity exponential obstruction certified formally in core Lean 4 and
+        confirmed empirically against live Omega(sqrt(N)) Pollard rho [pcc:unverified].
+  invalidation:
+    - Any Panel 1 planted instance fails Howgrave-Graham norm, over-Z vanishing, or curve check.
+    - Any Panel 3 Pollard rho solve fails [k_rec]G == Q verification.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_coppersmith_bivariate_semaev_smallroot_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_coppersmith_bivariate_semaev_smallroot_20261225/REPORT.md
+    - research/prime_field_coppersmith_bivariate_semaev_smallroot_20261225/REPORT.svg
+    - research/prime_field_coppersmith_bivariate_semaev_smallroot_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-coppersmith-bivariate-semaev-smallroot
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

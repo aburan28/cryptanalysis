@@ -1,0 +1,203 @@
+schema: crypto.experiment/v1
+id: EXP-PVBR-001
+version: 1
+title: Prime-field E(F_p) VeluSqrt biquadratic resultant evaluation vs cold factor-base decomposition and O(sqrt(|B|))-oracle Omega(N^(2/3)) barrier
+status: draft
+owner: antigravity-wave65d
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - velusqrt
+  - biquadratic-resultant
+  - subproduct-tree
+  - semaev-s3
+  - additive-energy
+  - lean4
+links:
+  protocol: research/prime_field_velusqrt_biquadratic_resultant_20261225/PROTOCOL.md
+  results: research/prime_field_velusqrt_biquadratic_resultant_20261225/REPORT.md
+question:
+  summary: >-
+    Test whether VeluSqrt's O(sqrt(ell)) biquadratic resultant evaluation machinery can
+    accelerate prime-field E(F_p) ECDLP relation collection or scalar inversion below
+    Omega(sqrt(N)), pairing a live VeluSqrt isogeny positive control with a cold factor-base
+    additive-compression audit, 64/64 cold ECDLP solves, a hypothetical O(sqrt(|B|))-oracle
+    ceiling audit, and >= 55 core Lean 4 theorems [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Across ell in {13, 29, 53, 101, 197, 389, 769} on 24..28b NTT-friendly Montgomery
+        curves, does zero-dep Rust VeluSqrt match Classical Velu on 1,400/1,400 points (100.0%)
+        with sub-linear fmul OLS slope in [0.50, 0.65] vs ~1.00 and beat Classical Velu at
+        ell in {197, 389, 769} [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 24 prime-order curves (12..18b), does structured B_AP admit exact O(sqrt(L) log^2 L)
+        biquadratic resultant membership (480/480 parity) while cold x-interval B_x exhibits
+        Sidon-like additive energy and zero I +_E J compression, and does poly_resultant_bsgs
+        scale at O(sqrt(N) log^2 N) strictly slower than hash_bsgs and W=16 Pollard rho across
+        64/64 verified cold solves [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Calibrated against live 12..18b hit rates, does even a hypothetical FREE O(sqrt(|B|))
+        per-target VeluSqrt oracle for cold B_x hit Omega(N^(4/5)) with quadratic LA and
+        Omega(N^(2/3)) even with linear-time LA across N = 2^16..2^256 [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can the exact biquadratic S_3 sum-product identities, VeluSqrt I +- J grid coverage,
+        zero-spillover/Sidon compression bounds, and Omega(N^(2/3))/Omega(N^(4/5)) oracle
+        barriers be proved constructively in zero-dep core Lean 4 v4.34.1 with >= 55 theorems
+        and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        VeluSqrt matches Classical Velu on 1,400/1,400 points (100.0%) and codomain E_{A'},
+        scales with fmul OLS slope in [0.50, 0.65] vs [0.95, 1.05] for Classical Velu, and
+        beats Classical Velu in fmul at ell in {197, 389, 769} [pcc:unverified].
+      confidence: 0.98
+    - id: P2
+      about: [Q2]
+      text: >-
+        B_AP achieves 480/480 (100.0%) biquadratic resultant parity with compression 2/sqrt(m),
+        whereas cold B_x shows Sidon-like energy ratio in [0.95, 1.35], max shift overlap
+        M_x/|B_x| < 0.15 (< 0.03 at 18b), and greedy cover cost >= 0.85 |B_x| [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q2]
+      text: >-
+        poly_resultant_bsgs verifies 64/64 cold ECDLP solves (12..18b) with ops30 OLS slope
+        in [0.58, 0.75] and loses strictly in ops30 and wall time to both hash_bsgs and
+        O(1)-memory W=16 pollard_rho_w16 on 64/64 instances [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q3]
+      text: >-
+        Live 12..18b hit rates match |B|^m / (m! N), and a hypothetical free O(sqrt(|B|))
+        m=2 oracle yields exact exponents 0.8000 (B^2 LA) and 0.6667 (linear LA), both strictly
+        worse than 0.5000 Pollard rho at every cryptographic scale up to 2^256 [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q4]
+      text: >-
+        lean/VeluSqrtBiquadraticResultant.lean compiles cleanly under leanprover/lean4:v4.34.1
+        in < 15 s with >= 55 constructive theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-velusqrt-biquadratic-resultant-20261225
+paths:
+  root: research/prime_field_velusqrt_biquadratic_resultant_20261225
+  out: research/prime_field_velusqrt_biquadratic_resultant_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust VeluSqrt and biquadratic resultant crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_velusqrt_biquadratic_resultant_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_velusqrt_biquadratic_resultant_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_velusqrt_biquadratic_resultant_20261225/native/target/release/prime_velusqrt_biquad
+      - --seeds
+      - research/prime_field_velusqrt_biquadratic_resultant_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-velusqrt-biquadratic-resultant/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-velusqrt-biquadratic-resultant/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        1,400/1,400 VeluSqrt vs Classical Velu point evaluations match identically with 100.0%
+        codomain validity, VeluSqrt fmul OLS slope is in [0.50, 0.65] vs ~1.00, and VeluSqrt
+        beats Classical Velu at ell in {197, 389, 769} [pcc:unverified].
+      verdict: >-
+        Positive control confirmed: VeluSqrt genuinely evaluates degree-ell isogenies in
+        O(sqrt(ell) log^2 ell) via baby-step/giant-step biquadratic resultants [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        B_AP achieves 480/480 parity, cold B_x has Sidon-like additive energy and greedy cover
+        cost >= 0.85 |B_x|, and poly_resultant_bsgs loses to hash_bsgs and W=16 Pollard rho
+        on 64/64 verified cold solves [pcc:unverified].
+      verdict: >-
+        Cold factor-base compression obstruction confirmed: x-intervals lack I +_E J additive
+        product structure and resultant BSGS incurs strict polylog overhead [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Live 12..18b hit rates match |B|^m/(m! N) and hypothetical O(sqrt(|B|))-oracle optima
+        scale as N^(4/5) (B^2 LA) and N^(2/3) (linear LA), strictly worse than N^(1/2) [pcc:unverified].
+      verdict: >-
+        Oracle ceiling confirmed: even a free O(sqrt(|B|)) VeluSqrt m=2 oracle cannot break
+        the Omega(sqrt(N)) Pollard rho barrier [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 55 theorems, 0 sorry, and standard
+        axioms only [pcc:unverified].
+      verdict: >-
+        Biquadratic S_3 identity, VeluSqrt grid coverage, additive-compression ceiling, and
+        Omega(N^(2/3))/Omega(N^(4/5)) oracle lower bounds certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1 VeluSqrt vs Classical Velu or codomain mismatch occurs.
+    - Any NTT vs schoolbook, Panel 2A parity, or Panel 2C [k_rec]G == Q failure occurs.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_velusqrt_biquadratic_resultant_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_velusqrt_biquadratic_resultant_20261225/REPORT.md
+    - research/prime_field_velusqrt_biquadratic_resultant_20261225/REPORT.svg
+    - research/prime_field_velusqrt_biquadratic_resultant_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-velusqrt-biquadratic-resultant
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

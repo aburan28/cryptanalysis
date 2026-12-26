@@ -1,0 +1,44 @@
+{
+  "study_id": "PRIME-POST-QUANTUM-GOPPA-ALTERNANT-SYNDROME-EC-WALL-20261225",
+  "experiment_id": "EXP-PGOP-001",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T14:20:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 20261225100201,
+  "streams": {
+    "panel1_primes": 20261225100211,
+    "panel1_rs_codes": 20261225100212,
+    "panel2_ag_curves": 20261225100221,
+    "panel2_ag_errors": 20261225100222,
+    "panel3_cold_curves": 20261225100231,
+    "panel3a_nonlin_pairs": 20261225100232,
+    "panel3a_targets": 20261225100233,
+    "panel3b_null_syndromes": 20261225100234,
+    "panel4_rho_targets": 20261225100241,
+    "panel4_rho_walks": 20261225100242
+  },
+  "panel1_rs_alternant": {
+    "bit_schedule": [12, 12, 12, 13, 13, 14, 14, 14, 15, 15, 15, 16, 16, 16, 17, 17, 17, 18, 18, 18, 19, 19, 20, 20],
+    "code_length_n": 48,
+    "error_weights_t": [2, 4, 6, 8]
+  },
+  "panel2_elliptic_ag": {
+    "bit_schedule": [12, 12, 12, 12, 13, 13, 13, 14, 14, 14, 14, 15, 15, 15, 16, 16, 16, 16, 17, 17, 17, 18, 18, 18],
+    "code_length_n": 28,
+    "pole_order_m": 12,
+    "error_weights_t": [2, 4]
+  },
+  "panel3_cold_ecdlp": {
+    "bit_schedule": [12, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14, 15, 15, 15, 15, 16, 16, 16, 16, 17, 17, 17, 17, 18, 18, 18, 18],
+    "targets_per_curve": 1000,
+    "nonlin_pairs_per_curve": 1000,
+    "affine_hom_test_pairs": 32,
+    "syndrome_t_grid": [4, 8, 12],
+    "chien_eval_points": 48,
+    "mi_bins": 8
+  },
+  "panel4_e2e_rho": {
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4
+  }
+}

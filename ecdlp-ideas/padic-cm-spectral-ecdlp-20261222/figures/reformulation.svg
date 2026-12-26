@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="660" viewBox="0 0 1000 660" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+    <marker id="arrred" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b00020"/></marker>
+  </defs>
+  <style>
+    .box{fill:#f4f6fa;stroke:#334;stroke-width:1.4}
+    .wall{fill:#fdecec;stroke:#b00020;stroke-width:1.6;stroke-dasharray:6 3}
+    .known{fill:#eef7ee;stroke:#2e7d32;stroke-width:1.4}
+    .t{fill:#111}
+    .s{fill:#444;font-size:11px}
+    .w{fill:#b00020;font-weight:bold}
+    .g{fill:#2e7d32;font-weight:bold}
+    .edge{stroke:#333;stroke-width:1.4;fill:none;marker-end:url(#arr)}
+    .bad{stroke:#b00020;stroke-width:1.6;fill:none;stroke-dasharray:6 3;marker-end:url(#arrred)}
+  </style>
+  <text x="500" y="26" text-anchor="middle" font-size="16" font-weight="bold" class="t">Prime-field ECDLP without smoothness: the reformulation chain and where it stops</text>
+  <text x="500" y="46" text-anchor="middle" class="s">E/F_p, #E(F_p) = n prime, n ≠ p, embedding degree e = ord_n(p) large; 𝔫 = (π−1), E(F_p) ≅ O/𝔫 ≅ F_n. All statements [pcc:unverified].</text>
+
+  <!-- row 1: the chain -->
+  <rect x="20" y="70" width="180" height="64" rx="6" class="box"/>
+  <text x="110" y="96" text-anchor="middle" class="t">ECDLP in E(F_p)</text>
+  <text x="110" y="114" text-anchor="middle" class="s">Q = kP, find k ∈ Z/n</text>
+
+  <rect x="220" y="70" width="210" height="64" rx="6" class="box"/>
+  <text x="325" y="90" text-anchor="middle" class="t">Torsion lift (Lemma 3.1)</text>
+  <text x="325" y="108" text-anchor="middle" class="s">P̂ = [c·p^(m−1)]P̃ ∈ E(Z/p^m)</text>
+  <text x="325" y="124" text-anchor="middle" class="s">Q̂ = [k]P̂ exactly</text>
+
+  <rect x="450" y="70" width="250" height="64" rx="6" class="box"/>
+  <text x="575" y="90" text-anchor="middle" class="t">CM form (Thm 5.1, small h(O))</text>
+  <text x="575" y="108" text-anchor="middle" class="s">Gal(K(Ẽ[𝔫])/K) ≅ F_n^×, σ_𝔞 ↦ ψ(𝔞)</text>
+  <text x="575" y="124" text-anchor="middle" class="s">find σ with σ(P̂) = Q̂</text>
+
+  <rect x="720" y="70" width="260" height="64" rx="6" class="box"/>
+  <text x="850" y="90" text-anchor="middle" class="t">Spectral form (Thm 6.1)</text>
+  <text x="850" y="108" text-anchor="middle" class="s">F(σ) = log_p Θ_𝔞(σP̂) on G = F_n^×/O^×</text>
+  <text x="850" y="124" text-anchor="middle" class="s">F̂(χ) ∝ (N𝔞 − χ(𝔞)^(±1))·L_p(χ)</text>
+
+  <line x1="200" y1="102" x2="218" y2="102" class="edge"/>
+  <line x1="430" y1="102" x2="448" y2="102" class="edge"/>
+  <line x1="700" y1="102" x2="718" y2="102" class="edge"/>
+
+  <!-- row 2: attempted exits, each hitting a wall -->
+  <rect x="220" y="180" width="210" height="96" rx="6" class="wall"/>
+  <text x="325" y="202" text-anchor="middle" class="w">p-adic wall (Thm 4.1)</text>
+  <text x="325" y="220" text-anchor="middle" class="s">every hom. E(Z_p) → Z_p</text>
+  <text x="325" y="236" text-anchor="middle" class="s">(formal log, δ-characters)</text>
+  <text x="325" y="252" text-anchor="middle" class="s">kills E(Z_p)_tors ≅ Z/n</text>
+  <text x="325" y="268" text-anchor="middle" class="s">gcd(n,p)=1 ⇒ zero information</text>
+  <line x1="325" y1="134" x2="325" y2="178" class="bad"/>
+
+  <rect x="450" y="180" width="250" height="96" rx="6" class="wall"/>
+  <text x="575" y="202" text-anchor="middle" class="w">cross-prime wall (Thm 4.3)</text>
+  <text x="575" y="220" text-anchor="middle" class="s">residue degree of 𝔮 in K(Ẽ[𝔫])</text>
+  <text x="575" y="236" text-anchor="middle" class="s">= ord of ψ(𝔮) mod 𝔫 in F_n^×</text>
+  <text x="575" y="252" text-anchor="middle" class="s">density of degree ≤ B primes</text>
+  <text x="575" y="268" text-anchor="middle" class="s">= Σ_{d|n−1,d≤B} φ(d)/(n−1) ≤ B²/(n−1)</text>
+  <line x1="575" y1="134" x2="575" y2="178" class="bad"/>
+
+  <rect x="720" y="180" width="260" height="96" rx="6" class="wall"/>
+  <text x="850" y="202" text-anchor="middle" class="w">spectral wall (Prop 6.2, informal)</text>
+  <text x="850" y="220" text-anchor="middle" class="s">invert F from (F(1), F(σ_k)) needs:</text>
+  <text x="850" y="236" text-anchor="middle" class="s">(i) ~n L-values of conductor 𝔫, or</text>
+  <text x="850" y="252" text-anchor="middle" class="s">(ii) χ(k) for a multiplicative χ: OPEN, or</text>
+  <text x="850" y="268" text-anchor="middle" class="s">(iii) generic collision search: √n</text>
+  <line x1="850" y1="134" x2="850" y2="178" class="bad"/>
+
+  <!-- row 3: the two degenerate cases where the wall opens (known attacks) -->
+  <rect x="330" y="320" width="300" height="96" rx="6" class="known"/>
+  <text x="480" y="342" text-anchor="middle" class="g">degenerate case 1: 𝔫 = 𝔭̄ (Prop 4.2)</text>
+  <text x="480" y="360" text-anchor="middle" class="s">n = p; E(F_p) = E[π̄] is the étale p-torsion</text>
+  <text x="480" y="376" text-anchor="middle" class="s">non-canonical lift: Ẽ(Z/p²) ≅ Z/p² non-split</text>
+  <text x="480" y="392" text-anchor="middle" class="s">⇒ formal log of [p]P̃ reads k (Smart 1999)</text>
+  <text x="480" y="408" text-anchor="middle" class="s">canonical lift splits (Z/p ⊕ Z/p): map ≡ 0</text>
+
+  <rect x="650" y="320" width="330" height="96" rx="6" class="known"/>
+  <text x="815" y="342" text-anchor="middle" class="g">degenerate case 2: e = ord_n(p) small</text>
+  <text x="815" y="360" text-anchor="middle" class="s">ψ(𝔭̄) = π̄ ≡ p (mod 𝔫); residue degree e at 𝔭̄</text>
+  <text x="815" y="376" text-anchor="middle" class="s">⇒ additive characters of E(F_p) ≅ (Z/n,+)</text>
+  <text x="815" y="392" text-anchor="middle" class="s">live in F_{p^e}: MOV / Frey–Rück</text>
+  <text x="815" y="408" text-anchor="middle" class="s">(not the multiplicative χ(k) of Prop 6.2(ii))</text>
+
+  <line x1="500" y1="276" x2="482" y2="318" class="edge"/>
+  <line x1="650" y1="276" x2="800" y2="318" class="edge"/>
+
+  <!-- row 4: what survives -->
+  <rect x="20" y="460" width="460" height="130" rx="6" class="box"/>
+  <text x="250" y="482" text-anchor="middle" class="t">What survives (§8): canonical non-homomorphic functions</text>
+  <text x="250" y="500" text-anchor="middle" class="s">p-adic digit coordinates X_i(P) of x(P̂) (Def 3.2); the Witt</text>
+  <text x="250" y="516" text-anchor="middle" class="s">components w_1 ≡ x_1 − x_0·q_p(x_0) carry the same information</text>
+  <text x="250" y="532" text-anchor="middle" class="s">f_x, f_y = p^(−1)·log_p of x(P̂)^12, y(P̂)^12; f_x ≡ 12·w_1/x_0 (mod p)</text>
+  <text x="250" y="548" text-anchor="middle" class="s">Conj 8.1: exp. sums ≤ C·p^(1/2+ε) ⇒ discrepancy O(p^(−1/2+ε)) (ETK)</text>
+  <text x="250" y="564" text-anchor="middle" class="s">Experiments E1–E5 (SPEC.md): specified, NOT run in this session</text>
+
+  <rect x="500" y="460" width="480" height="130" rx="6" class="box"/>
+  <text x="740" y="482" text-anchor="middle" class="t">Cost of Algorithm FC (§7)</text>
+  <text x="740" y="500" text-anchor="middle" class="s">steps 1–3, 5 (lift, elliptic units, p-adic logs, k = ψ(𝔞) mod 𝔫): poly</text>
+  <text x="740" y="516" text-anchor="middle" class="s">step 4 (spectral inversion): Θ(n) by table; O(√n) by BSGS inside G</text>
+  <text x="740" y="532" text-anchor="middle" class="s">no lower bound on step 4 proved here; case (ii) of Prop 6.2 is open</text>
+  <text x="740" y="548" text-anchor="middle" class="s">⇒ no improvement over Pollard rho found; none excluded by 6.2 alone</text>
+  <text x="740" y="564" text-anchor="middle" class="s">Shoup's Ω(√n) binds any step that sees E(F_p) only via the group law</text>
+
+  <text x="500" y="622" text-anchor="middle" class="s">Legend: grey = reformulation (written proofs, unchecked by others; Thm 5.1/6.1 rest on the cited CM main theorem) and, in row 4, what survives.</text>
+  <text x="500" y="640" text-anchor="middle" class="s">red dashed = obstruction (written theorem, or informal trichotomy with case (ii) open); green = the two known special cases. Revision 2, 2026-12-22.</text>
+</svg>

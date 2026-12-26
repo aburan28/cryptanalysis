@@ -1,0 +1,57 @@
+{
+  "study_id": "PRIME-SPARSE-FFT-SHIFT-COLLISION-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T01:05:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612256003,
+  "streams": {
+    "panel1a_sparse_prony": 202612256011,
+    "panel1b_anomalous_smart": 202612256012,
+    "panel2_curve_gen": 202612256021,
+    "panel2_null_draws": 202612256022,
+    "panel3_curve_gen": 202612256031,
+    "panel3_shift_targets": 202612256032,
+    "panel3_overlap_trials": 202612256033
+  },
+  "panel1a_prime_bits": [
+    10, 10, 10, 11, 11, 11,
+    12, 12, 12, 12, 13, 13,
+    13, 13, 14, 14, 14, 14,
+    15, 15, 15, 16, 16, 16
+  ],
+  "panel1a_sparsities": [1, 2, 4, 8],
+  "panel1a_sample_multiplier": 4,
+  "panel1b_anomalous_bits": [
+    12, 12, 12, 12, 12, 12, 12, 12,
+    14, 14, 14, 14, 14, 14, 14, 14,
+    16, 16, 16, 16, 16, 16, 16, 16,
+    18, 18, 18, 18, 18, 18, 18, 18,
+    20, 20, 20, 20, 20, 20, 20, 20,
+    22, 22, 22, 22, 22, 22, 22, 22
+  ],
+  "panel1b_cm_discriminants": [7, 11, 19, 43, 67, 163],
+  "panel2_curve_bits": [
+    9, 9, 9, 9,
+    10, 10, 10, 10,
+    11, 11, 11, 11,
+    12, 12, 12, 12,
+    13, 13, 13, 13,
+    14, 14, 14, 14
+  ],
+  "panel2_params": {
+    "null_draws_per_curve": 16,
+    "hankel_ranks": [16, 32, 64],
+    "top_k_fixed": [1, 4, 16],
+    "rank_rel_threshold": 0.001
+  },
+  "panel3_curve_bits": [
+    12, 12, 12, 13, 13, 14, 14, 14,
+    15, 15, 16, 16, 17, 17, 18, 18
+  ],
+  "panel3_params": {
+    "alphas": [0.25, 0.35, 0.45, 0.50, 0.55],
+    "targets_per_curve_alpha": 8,
+    "overlap_ratios": [0.10, 0.25, 0.50, 0.75, 1.00, 1.50, 2.00],
+    "overlap_trials_per_ratio": 1024
+  }
+}

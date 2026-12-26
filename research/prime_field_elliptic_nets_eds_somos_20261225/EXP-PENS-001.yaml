@@ -1,0 +1,214 @@
+schema: crypto.experiment/v1
+id: EXP-PENS-001
+version: 1
+title: Elliptic Divisibility Sequences (W_k), Ward/Somos-4 Recurrences, Quasi-Periodicity, and Stange 2D Elliptic Nets W(a,b) on Prime-Field E(F_p)
+status: draft
+owner: antigravity-wave76d
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - elliptic-divisibility-sequences
+  - somos-4
+  - morgan-ward
+  - stange-elliptic-nets
+  - tate-pairing
+  - berlekamp-massey
+  - lean4
+links:
+  protocol: research/prime_field_elliptic_nets_eds_somos_20261225/PROTOCOL.md
+  results: research/prime_field_elliptic_nets_eds_somos_20261225/REPORT.md
+question:
+  summary: >-
+    Audit rigorously whether Elliptic Divisibility Sequences (W_k = psi_k(P)),
+    Morgan Ward / Somos-4 bilinear recurrences, quasi-periodicity, or Stange 2D
+    elliptic nets W(a, b) yield any linear-complexity collapse, statistical leakage,
+    or algorithmic shortcut on cold prime-order E(F_p) ECDLP vs char-0 divisibility
+    and k = 2 supersingular elliptic-net Tate pairing MOV controls [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do exact Ward/Somos-4 recurrences and Shipsey O(log k) 8-term double-and-add
+        match psi_k(P), rank-of-apparition N, quasi-periodicity W_{k+N}=u*v^k*W_k
+        across 32 prime-order curves (12b..20b), and char-0 Z-EDS divisibility m|n ->
+        W_m|W_n across 4 rational curves at 100% exactness [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does Stange O(log N) 2D elliptic-net block double-and-add (zero Miller line
+        functions) verify 100% 2D net identities, 100% Tate pairing bilinearity, and
+        100% live MOV discrete-log recovery on 16 supersingular k = 2 curves (10b..18b)
+        [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On 32 cold prime-order E(F_p) curves (12b..20b), do W_k and W_{k+1}/W_k saturate
+        Berlekamp-Massey linear complexity L_BM/(n/2) ~ 1.000 with full-rank Hankel
+        matrices, and does Stange W(a, b) obey 100% exact zero-equivalence
+        W(a,b)==0 <-> a+b*k==0 mod N with zero statistical leakage of k [pcc:unverified]?
+    - id: Q4
+      text: >-
+        In live 12b..18b ECDLP benchmarks (100% [k_rec]G==Q), how do matched cold
+        <-1>-Pollard rho (W=16, O(1) RAM), eds_zero_scan_solver (Omega(N)), and
+        elliptic_net_2d_bsgs (O(sqrt(N)) ops & RAM) compare alongside k=2 net MOV
+        [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can Ward/Somos-4 identities, scale-invariance, Shipsey doubling formulas,
+        quasi-periodicity, Stange 2D net updates, and 1-to-1 2D net zero-equivalence
+        to prime-order ECDLP be proved in zero-dep core Lean 4 v4.34.1 (>= 80 theorems,
+        0 sorry) [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        100% exact parity of W_k, Ward/Somos-4 recurrence, Shipsey O(log k), rank-of-apparition
+        N, quasi-periodicity W_{k+N}=u*v^k*W_k across 32 curves, and 100% char-0 Z-EDS
+        divisibility m|n -> W_m|W_n across 4 rational curves [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        100% exact Stange 2D net identities, 128/128 Tate pairing bilinearity checks,
+        and 32/32 live MOV discrete-log recoveries across 16 k=2 supersingular curves
+        (10b..18b) with O(log N) pairing fmul scaling [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        Berlekamp-Massey linear complexity saturates L_BM/(n/2) in [0.990, 1.010] and
+        Hankel matrices achieve >= 99.5% full rank across 32 cold curves vs L_BM=8
+        and rank=8 on LFSR-8 controls [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q3]
+      text: >-
+        100% exact 2D net zero-equivalence W(a,b)==0 <-> a+b*k==0 mod N and zero
+        statistical leakage across 2,048 targets (pooled AUC in [0.49, 0.51],
+        MI_bc ~ 0.0000 bits, max |Z| < 3.0) vs planted-leakage control [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q4]
+      text: >-
+        100% verified 12b..18b solves: pollard_rho_neg_w16 scales ~0.50 with O(1) RAM,
+        eds_zero_scan_solver scales ~1.00 (Omega(N)), and elliptic_net_2d_bsgs scales
+        ~0.50 with higher fmul and O(sqrt(N)) RAM overhead [pcc:unverified].
+      confidence: 0.98
+    - id: P6
+      about: [Q5]
+      text: >-
+        lean/PrimeEllipticNetsEdsSomos.lean builds cleanly under leanprover/lean4:v4.34.1
+        in < 15 s with >= 80 theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-elliptic-nets-eds-somos-20261225
+paths:
+  root: research/prime_field_elliptic_nets_eds_somos_20261225
+  out: research/prime_field_elliptic_nets_eds_somos_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep EDS/Somos-4/Stange-2D-Net crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_elliptic_nets_eds_somos_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_elliptic_nets_eds_somos_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run all 4 live empirical panels under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_elliptic_nets_eds_somos_20261225/native/target/release/prime_eds_somos_nets
+      - --seeds
+      - research/prime_field_elliptic_nets_eds_somos_20261225/SEEDS.json
+      - --out
+      - research/prime_field_elliptic_nets_eds_somos_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_elliptic_nets_eds_somos_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        100% exact parity in Panel 1 (EDS, Ward/Somos-4, Shipsey, rank-of-apparition,
+        quasi-periodicity, char-0 Z-divisibility) and Panel 2 (Stange 2D net identities,
+        128/128 Tate bilinearity, 32/32 live MOV recoveries) [pcc:unverified].
+      verdict: >-
+        Positive controls A and B confirmed: exact EDS/Somos-4 and Stange 2D elliptic-net
+        machinery operates at 100% fidelity and solves k = 2 supersingular ECDLP purely
+        via net Tate pairings [pcc:unverified].
+    - id: R2
+      about: [Q3, Q4]
+      when: >-
+        BM linear complexity saturates L_BM/(n/2) ~ 1.000, Hankel full rank >= 99.5%,
+        100% exact 2D net zero-equivalence, zero statistical leakage (pooled AUC in
+        [0.49, 0.51], MI_bc ~ 0.0000), and 100% verified E2E solves where rho (~0.50,
+        O(1) RAM) beats eds_zero_scan (~1.00) and elliptic_net_2d_bsgs (~0.50, O(sqrt(N))
+        RAM + fmul overhead) [pcc:unverified].
+      verdict: >-
+        Negative prime-field ECDLP obstruction confirmed: EDS/Somos-4 recurrences and
+        Stange 2D elliptic nets preserve maximal linear complexity, leak zero bits of k,
+        and leave the Omega(sqrt(N)) generic barrier intact [pcc:unverified].
+    - id: R3
+      about: [Q5]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 80 theorems, 0 sorry, and
+        standard axioms only [pcc:unverified].
+      verdict: >-
+        Algebraic invariance, quasi-periodicity, Shipsey/Stange updates, and 1-to-1
+        2D net zero-equivalence to prime-order ECDLP certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any discrepancy in W_k vs psi_k(P), Ward/Somos-4, Shipsey double-and-add, or char-0 divisibility.
+    - Any Stange 2D net identity, Tate bilinearity, or MOV recovery failure.
+    - Any 2D net zero-equivalence mismatch or E2E solve failing [k_rec]G == Q.
+    - Any sorry, custom axiom, or native_decide in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_elliptic_nets_eds_somos_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_elliptic_nets_eds_somos_20261225/REPORT.md
+    - research/prime_field_elliptic_nets_eds_somos_20261225/REPORT.svg
+    - research/prime_field_elliptic_nets_eds_somos_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-elliptic-nets-eds-somos
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

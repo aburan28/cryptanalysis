@@ -1,0 +1,156 @@
+{
+  "branch": "research/prime-convex-lp-sdp-gradient-relaxation-ec-20261225",
+  "closed_utc": "2026-12-26T16:47:43+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/tmp/wave105d-target/release/prime_convex_wall",
+        "--seeds",
+        "research/prime_field_convex_lp_sdp_gradient_relaxation_ec_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-convex-lp-sdp-gradient-relaxation-ec/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T16:45:21+00:00",
+      "wall_s": 0.337
+    }
+  ],
+  "commit": "f79874eafc232f351721ad0aa20ed73e700a9549",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T16:45:21+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-convex-lp-sdp-gradient-relaxation-ec"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1645Z-prime-convex-lp-sdp-gradient-relaxation-ec",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end Rust zero-dep probe wall time (Panels 1-4)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.337
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "panel1a_bisection_ols",
+      "note": "Panel 1A convex 1D bisection OLS slope (24/24 solved, 1 local min, rho1=0.999998)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.082822
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "panel2_binary_cd_ols",
+      "note": "Panel 2 unwrapped binary CD OLS slope (24/24 solved, 0 spurious traps)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.083809
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "panel3a_1d_min_frac",
+      "note": "Panel 3A exhaustive 16-curve E(F_p) 1D strict local minima / N (~1/3 theory, OLS 1.0389, R2=0.9929)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.323152
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "panel3a_ham_scaled_beff",
+      "note": "Panel 3A exhaustive 16-curve E(F_p) hypercube local minima * (b_eff+1) / N (~1.00 WN theory)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.98753
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "panel3a_mean_abs_rho1",
+      "note": "Panel 3A cold E(F_p) lag-1 autocorrelation (white noise vs convex min rho1=0.9971)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.057763
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "panel4_rho_ols_slope",
+      "note": "Panel 4 W=16 negation Pollard rho OLS slope (112/112 verified solves, O(1) RAM)",
+      "reference": 0.5,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.497722
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "panel3b_grad_1d_auc",
+      "note": "Panel 3B 28,000-probe cold 1D discrete gradient ROC-AUC (MI_bc=0.00048 bits, max|Z|=2.53)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.498966
+    }
+  ],
+  "problem": "ecdlp:prime-convex-lp-sdp-gradient-relaxation-ec",
+  "raw": [
+    {
+      "bytes": 43113,
+      "path": "benchmarks/20261225-prime-convex-lp-sdp-gradient-relaxation-ec/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/d7/d7b72ea806018557c006aa4a09b79653cf43b442e9057beb0a8391f53c460e37",
+      "sha256": "d7b72ea806018557c006aa4a09b79653cf43b442e9057beb0a8391f53c460e37",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_convex_lp_sdp_gradient_relaxation_ec_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_convex_lp_sdp_gradient_relaxation_ec_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-convex-lp-sdp-gradient-relaxation-ec",
+  "status": "measured",
+  "summary": "Wave 105D prime-field E(F_p) continuous optimization / convex relaxation local-minima wall: Controls 24/24 bisect (OLS 0.0828) + 24/24 L1-ISTA + 24/24 bin-CD (0 traps); P3A 16 curves 1D=0.3232*N (OLS 1.0389, R2=0.9929), Ham*(beff+1)/N=0.9875, |rho1|=0.0578; P3B/4 112/112 W=16 negation rho (OLS 0.4977) vs 0/28 all 6 cold optimizers, 28k probes AUC=0.4990, max|Z|=2.53; 237 Core Lean 4 theorems (0 sorry, [propext, Quot.sound])",
+  "validation": null
+}

@@ -1,0 +1,53 @@
+{
+  "study_id": "PRIME-F5-SIGNATURE-SYZYGY-KOSZUL-SEMAEV-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T05:52:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612257501,
+  "streams": {
+    "panel1_regular_systems": 202612257511,
+    "panel1_degenerate_systems": 202612257512,
+    "panel2_fp2_weil_s3": 202612257521,
+    "panel2_fp3_weil_s3": 202612257522,
+    "panel2_fp3_ecdlp_curves": 202612257523,
+    "panel2_fp3_rho_walks": 202612257524,
+    "panel3_cold_curves": 202612257531,
+    "panel3_factor_bases": 202612257532,
+    "panel3_algebraic_slices": 202612257533,
+    "panel4_e2e_curves": 202612257541,
+    "panel4_e2e_targets": 202612257542,
+    "panel4_rho_walks": 202612257543
+  },
+  "panel1_params": {
+    "primes": [10007, 65521],
+    "regular_counts_per_dim": {
+      "m2_quad": 3,
+      "m2_cubic": 3,
+      "m3_quad": 3,
+      "m3_mixed": 3,
+      "m4_quad": 6
+    },
+    "degenerate_counts": {
+      "m2_dependent": 3,
+      "m3_planted": 3
+    }
+  },
+  "panel2_params": {
+    "fp2_primes": [19, 31, 61, 101, 251, 509],
+    "fp3_structural_primes": [13, 19, 31, 43, 67, 103],
+    "fp3_live_ecdlp_primes": [13, 19, 23, 29, 31, 37, 43, 53],
+    "fp3_rho_walk_width": 16,
+    "fp3_rho_targets_per_curve": 4
+  },
+  "panel3_params": {
+    "cold_curve_bits": [12, 13, 14, 15, 16, 17, 18, 19, 20],
+    "fb_sizes": [4, 6, 8, 10, 12],
+    "trivariate_slice_degrees": [2, 3, 4, 5, 6],
+    "s4_slice_degrees": [2, 3]
+  },
+  "panel4_params": {
+    "e2e_curve_bits": [12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18],
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4
+  }
+}

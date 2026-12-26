@@ -1,0 +1,8 @@
+[package]
+name = "prime_monsky_washnitzer_coleman"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "prime_monsky_washnitzer_coleman"
+path = "src/main.rs"

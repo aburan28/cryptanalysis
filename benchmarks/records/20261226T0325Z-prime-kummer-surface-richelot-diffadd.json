@@ -1,0 +1,157 @@
+{
+  "branch": "research/prime-kummer-surface-richelot-diffadd-20261225",
+  "closed_utc": "2026-12-26T03:29:40+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_kummer_surface_richelot_diffadd_20261225/native/target/release/prime_kummer_richelot",
+        "--seeds",
+        "research/prime_field_kummer_surface_richelot_diffadd_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-kummer-surface-richelot-diffadd/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T03:25:48+00:00",
+      "wall_s": 14.46
+    }
+  ],
+  "commit": "deca373949c1936521cfd07515eb8cdf9d55d5bb",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T03:25:48+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-kummer-surface-richelot-diffadd",
+    "research/prime_field_kummer_surface_richelot_diffadd_20261225"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0325Z-prime-kummer-surface-richelot-diffadd",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "Full 3-panel clean-tree runtime [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 14.46
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 6,
+      "name": "forward_20b_op_speedup",
+      "note": "Forward split-Jacobian vs generic Jac(C) rho at 20b [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 132.778
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 6,
+      "name": "reverse_18b_classic_penalty",
+      "note": "Reverse Gaudry classic-FB vs cold E1 W=16 rho ops ratio at 18b [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1727.37
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 6,
+      "name": "reverse_18b_opt_penalty",
+      "note": "Reverse Gaudry opt-FB vs cold E1 W=16 rho ops ratio at 18b [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 368.296
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 61440,
+      "name": "smooth_comp_enrichment",
+      "note": "Companion-randomized Mumford smoothness vs (B/p)^2/2 [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0062
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 200000,
+      "name": "kummer_vs_mont_mulsq_ratio",
+      "note": "Gaudry squared Kummer xDBLADD (28 M+S) vs Montgomery E1 xDBLADD (10 M+S) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.8
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "live_solves_verified",
+      "note": "30 forward + 72 reverse IC + 24 neg-rho live verified solves [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 126.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "lean_theorems",
+      "note": "Zero-dep core Lean 4 v4.34.1 proved theorems (0 sorry) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 110.0
+    }
+  ],
+  "problem": "ecdlp:prime-kummer-surface-richelot-diffadd",
+  "raw": [
+    {
+      "bytes": 28165,
+      "path": "benchmarks/20261225-prime-kummer-surface-richelot-diffadd/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/46/4690249231d6084470fa2498921abd955f7b009cf683408e75f49c25ac7faac5",
+      "sha256": "4690249231d6084470fa2498921abd955f7b009cf683408e75f49c25ac7faac5",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_kummer_surface_richelot_diffadd_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_kummer_surface_richelot_diffadd_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-kummer-surface-richelot-diffadd",
+  "status": "measured",
+  "summary": "Wave 66D (PRIME-KUMMER-SURFACE-RICHELOT-DIFFADD-20261225): 15/15 split curves (3840/3840 exact Richelot/CF/Gaudry/xDBL/xADD, 15/15 16_6), 30/30 forward solves (slope 0.484 vs 0.940, 20b 132.8x gain), 61440 smoothness (1.006x quad), 15 tropes 100% +1 (Z=441.7, zero k-leakage max R^2=0.00031), 72/72 reverse IC solves (rho 0.520 beats opt 0.958 by 368x & classic 1.176 by 1727x at 18b), 15/15 2-torsion disjoint (32->2), Kummer xDBLADD 2.80x Mont M+S (1000/1000 parity), 110 Lean 4 theorems (0 sorry) [pcc:unverified].",
+  "validation": null
+}

@@ -1,0 +1,55 @@
+{
+  "study_id": "PRIME-ENTROPY-COMPRESSION-KALISKI-PRG-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T03:30:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612256703,
+  "streams": {
+    "curve_gen_prime_order": 202612256711,
+    "panel1_dual_ec_instances": 202612256721,
+    "panel1_small_order_curves": 202612256722,
+    "panel1_biased_curves": 202612256723,
+    "panel1_lcg_lfsr": 202612256724,
+    "panel2_null_calibration": 202612256731,
+    "panel2_matched_uniform": 202612256732,
+    "panel2_affine_params": 202612256733,
+    "panel3_online_controls": 202612256741,
+    "panel3_rho_targets": 202612256742,
+    "panel3_rho_walks": 202612256743
+  },
+  "curve_schedule": {
+    "bits": [14, 16, 18, 20, 22, 24],
+    "curves_per_bit": 4,
+    "total_curves": 24,
+    "min_ord2_mod_n": 4096
+  },
+  "panel1_params": {
+    "dual_ec_instances_per_curve": 10,
+    "dual_ec_total_instances": 240,
+    "dual_ec_trunc_bits": [0, 2, 4],
+    "dual_ec_predict_blocks": 4,
+    "control_streams_per_class": 24,
+    "small_orders": [16, 32, 64],
+    "lfsr_degree": 16,
+    "stream_bits": 2048
+  },
+  "panel2_params": {
+    "stream_bits": 2048,
+    "null_calibration_streams": 1000,
+    "schedules": ["sequential", "affine", "doubling", "gray"],
+    "projections": ["lsb", "msb", "legendre", "y_parity"],
+    "lz77_window_bytes": 256,
+    "lz77_lookahead_bytes": 32,
+    "autocorr_max_lag": 16,
+    "apen_m": 2
+  },
+  "panel3_params": {
+    "train_bits": 2048,
+    "test_bits": 2048,
+    "ppm_orders": [1, 2, 3, 4, 5, 6],
+    "projections": ["lsb", "msb", "y_parity"],
+    "rho_walk_width": 16,
+    "rho_targets_per_bit": [12, 12, 12, 12, 8, 8],
+    "rho_total_targets": 64
+  }
+}

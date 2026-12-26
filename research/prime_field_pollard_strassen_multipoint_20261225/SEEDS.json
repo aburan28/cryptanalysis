@@ -1,0 +1,58 @@
+{
+  "study_id": "PRIME-POLLARD-STRASSEN-MULTIPOINT-ZERODIVISOR-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T07:10:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612257802,
+  "streams": {
+    "panel1a_fme_bench": 202612257811,
+    "panel1b_semiprime_gen": 202612257812,
+    "panel2a_rigidity_fp": 202612257821,
+    "panel2a_rigidity_composite": 202612257822,
+    "panel2b_curve_gen": 202612257831,
+    "panel2b_target_q": 202612257832,
+    "panel2b_rho_targets": 202612257833,
+    "panel2b_rho_walks": 202612257834
+  },
+  "panel1a_fme_sizes": [16, 32, 64, 128, 256, 512, 1024],
+  "panel1a_primes": {
+    "p_ntt": 2013265921,
+    "p_gen": 2147483647
+  },
+  "panel1b_core_semiprime_bits": [
+    16, 16, 16, 16,
+    20, 20, 20, 20,
+    24, 24, 24, 24,
+    26, 26,
+    28, 28, 28, 28,
+    30, 30,
+    32, 32, 32, 32
+  ],
+  "panel1b_ext_semiprime_bits": [
+    36, 36, 40, 40, 44, 44, 48, 48
+  ],
+  "panel1b_params": {
+    "min_p_ratio_sqrt_m": 0.72,
+    "max_p_ratio_sqrt_m": 0.98,
+    "karatsuba_threshold": 16,
+    "ntt_threshold": 32,
+    "timing_repeats_small": 3,
+    "timing_repeats_large": 1
+  },
+  "panel2a_params": {
+    "batches_per_curve": 2000,
+    "batches_per_semiprime": 2000,
+    "batch_sizes": [16, 32, 64, 128]
+  },
+  "panel2b_curve_bits": [
+    12, 12, 12, 12, 12, 12, 12, 12,
+    14, 14, 14, 14, 14, 14, 14, 14,
+    16, 16, 16, 16, 16, 16, 16, 16,
+    18, 18, 18, 18, 18, 18, 18, 18
+  ],
+  "panel2b_params": {
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4,
+    "fme_leaf_threshold": 16
+  }
+}

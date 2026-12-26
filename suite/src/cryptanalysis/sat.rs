@@ -211,10 +211,10 @@ struct VarHeap {
 
 /// Branching order key: priority class first, then VSIDS activity.
 #[inline]
-fn key_gt(a: u32, b: u32, act: &[f64], prio: &[bool]) -> bool {
+fn key_gt(a: u32, b: u32, act: &[f64], prio: &[u8]) -> bool {
     let (pa, pb) = (prio[a as usize], prio[b as usize]);
     if pa != pb {
-        return pa;
+        return pa > pb;
     }
     act[a as usize] > act[b as usize]
 }
@@ -233,7 +233,7 @@ impl VarHeap {
         self.pos[v as usize] >= 0
     }
 
-    fn percolate_up(&mut self, mut i: usize, act: &[f64], prio: &[bool]) {
+    fn percolate_up(&mut self, mut i: usize, act: &[f64], prio: &[u8]) {
         let v = self.heap[i];
         while i > 0 {
             let parent = (i - 1) >> 1;
@@ -248,7 +248,7 @@ impl VarHeap {
         self.pos[v as usize] = i as i32;
     }
 
-    fn percolate_down(&mut self, mut i: usize, act: &[f64], prio: &[bool]) {
+    fn percolate_down(&mut self, mut i: usize, act: &[f64], prio: &[u8]) {
         let v = self.heap[i];
         loop {
             let left = 2 * i + 1;
@@ -275,7 +275,7 @@ impl VarHeap {
     }
 
     /// Re-insert a variable that left the heap (on unassignment).
-    fn insert(&mut self, v: u32, act: &[f64], prio: &[bool]) {
+    fn insert(&mut self, v: u32, act: &[f64], prio: &[u8]) {
         if self.contains(v) {
             return;
         }
@@ -285,7 +285,7 @@ impl VarHeap {
     }
 
     /// A variable's activity rose; restore the heap property.
-    fn bumped(&mut self, v: u32, act: &[f64], prio: &[bool]) {
+    fn bumped(&mut self, v: u32, act: &[f64], prio: &[u8]) {
         if self.contains(v) {
             let i = self.pos[v as usize] as usize;
             self.percolate_up(i, act, prio);
@@ -293,7 +293,7 @@ impl VarHeap {
     }
 
     /// Rebuild after a wholesale change of the ordering key.
-    fn rebuild(&mut self, n_vars: u32, act: &[f64], prio: &[bool]) {
+    fn rebuild(&mut self, n_vars: u32, act: &[f64], prio: &[u8]) {
         self.heap.clear();
         self.pos.iter_mut().for_each(|p| *p = -1);
         for v in 0..n_vars {
@@ -301,7 +301,7 @@ impl VarHeap {
         }
     }
 
-    fn pop_max(&mut self, act: &[f64], prio: &[bool]) -> Option<u32> {
+    fn pop_max(&mut self, act: &[f64], prio: &[u8]) -> Option<u32> {
         if self.heap.is_empty() {
             return None;
         }
@@ -360,6 +360,15 @@ pub struct Solver {
     /// Maximum total conflicts before giving up. `u64::MAX` means
     /// no limit.
     pub conflict_budget: u64,
+    /// Decisions to accumulate between complete XOR fixpoints. One means
+    /// eager propagation; larger values are an opt-in search schedule.
+    xor_decision_batch: u64,
+    last_xor_decisions: u64,
+    /// Opt-in event-driven propagation over original parity rows.
+    xor_local_mode: bool,
+    xor_incidence: Vec<Vec<u32>>,
+    xor_local_head: usize,
+    xor_local_initial: bool,
     /// Set when `add_clause` detects UNSAT (empty clause or
     /// conflict-on-unit).  `solve()` short-circuits to UNSAT when set.
     is_unsat: bool,
@@ -417,7 +426,7 @@ pub struct Solver {
     order: VarHeap,
     /// Variables to branch on before any others.  See
     /// [`Solver::set_branch_priority`].
-    branch_priority: Vec<bool>,
+    branch_priority: Vec<u8>,
     /// Learnt clauses that have been detached from the watch lists and
     /// are no longer propagated.  They stay in `clauses` so that every
     /// index — in `reason`, in `watches` — remains valid.
@@ -428,6 +437,16 @@ pub struct Solver {
     pub max_learnts: usize,
     /// Counters for the current solve.
     pub stats: SolverStats,
+    /// Optional, rate-limited progress output for bounded research runs.
+    telemetry: Option<SolverTelemetry>,
+}
+
+struct SolverTelemetry {
+    started: std::time::Instant,
+    next_emit: std::time::Instant,
+    interval: std::time::Duration,
+    phase: &'static str,
+    phase_started: std::time::Instant,
 }
 
 /// One parity constraint: `⊕_{v ∈ mask} x_v = rhs`, with `mask` a
@@ -494,6 +513,12 @@ impl Solver {
             conflicts_since_restart: 0,
             conflicts: 0,
             conflict_budget: u64::MAX,
+            xor_decision_batch: 1,
+            last_xor_decisions: 0,
+            xor_local_mode: false,
+            xor_incidence: Vec::new(),
+            xor_local_head: 0,
+            xor_local_initial: false,
             is_unsat: false,
             xors: Vec::new(),
             epoch: 0,
@@ -507,11 +532,78 @@ impl Solver {
             redundant_stack: Vec::new(),
             learnt_buf: Vec::new(),
             order: VarHeap::new(n_vars),
-            branch_priority: vec![false; n],
+            branch_priority: vec![0; n],
             detached: Vec::new(),
             max_learnts: 0,
             stats: SolverStats::default(),
+            telemetry: None,
         }
+    }
+
+    /// Emit periodic search snapshots to stderr. Disabled by default and
+    /// never used to select clauses, variables or a solver outcome.
+    pub fn enable_telemetry(&mut self, interval: std::time::Duration) {
+        assert!(!interval.is_zero(), "telemetry interval must be positive");
+        let now = std::time::Instant::now();
+        self.telemetry = Some(SolverTelemetry {
+            started: now,
+            next_emit: now,
+            interval,
+            phase: "start",
+            phase_started: now,
+        });
+    }
+
+    /// Defer XOR propagation between decision batches. The initial root
+    /// pass, level-zero states and every prospective SAT model still get
+    /// a full CNF/XOR fixpoint.
+    pub fn set_xor_decision_batch(&mut self, batch: u64) {
+        assert!(batch > 0, "XOR decision batch must be positive");
+        self.xor_decision_batch = batch;
+    }
+
+    /// Use original-row, event-driven XOR propagation instead of Gaussian
+    /// combinations. Enable after building/lowering the formula and before
+    /// search. This trades propagation strength for fewer row visits.
+    pub fn set_xor_local_propagation(&mut self) {
+        assert!(self.trail_lim.is_empty(), "set XOR mode before search");
+        self.xor_local_mode = true;
+        self.xor_decision_batch = 1;
+        self.xor_incidence.clear();
+        self.xor_local_head = 0;
+        self.xor_local_initial = true;
+        self.xor_epoch = u64::MAX;
+    }
+
+    fn emit_telemetry(&mut self, phase: &'static str, progress: u64, total: u64) {
+        let Some(telemetry) = self.telemetry.as_mut() else {
+            return;
+        };
+        let now = std::time::Instant::now();
+        if telemetry.phase != phase {
+            telemetry.phase = phase;
+            telemetry.phase_started = now;
+        }
+        if now < telemetry.next_emit {
+            return;
+        }
+        telemetry.next_emit = now + telemetry.interval;
+        eprintln!(
+            "sat_telemetry elapsed_s={:.3} phase={} phase_s={:.3} progress={}/{} decisions={} conflicts={} clause_visits={} xor_passes={} xor_row_ops={} xor_row_scans={} cnf_ns={} xor_ns={}",
+            now.duration_since(telemetry.started).as_secs_f64(),
+            phase,
+            now.duration_since(telemetry.phase_started).as_secs_f64(),
+            progress,
+            total,
+            self.stats.decisions,
+            self.stats.conflicts,
+            self.stats.clause_visits,
+            self.stats.xor_passes,
+            self.stats.xor_row_ops,
+            self.stats.xor_row_scans,
+            self.stats.ns_propagate_clauses,
+            self.stats.ns_propagate_xors
+        );
     }
 
     /// **Add a native XOR (parity) constraint** `x_{v₁} ⊕ … ⊕ x_{v_k}
@@ -545,6 +637,8 @@ impl Solver {
         }
         self.xors.push(XorRow { mask, rhs });
         self.matrix.clear(); // rebuilt on the next pass
+        self.xor_incidence.clear();
+        self.xor_local_initial = self.xor_local_mode;
         self.xor_epoch = u64::MAX; // force a pass on the next propagate
         true
     }
@@ -552,6 +646,59 @@ impl Solver {
     /// Number of native XOR constraints installed.
     pub fn n_xors(&self) -> usize {
         self.xors.len()
+    }
+
+    /// Move short parity rows into equivalent CNF before search. A row of
+    /// arity `k` contributes `2^(k-1)` clauses, while longer rows keep native
+    /// Gauss-Jordan reasoning. This is an opt-in matrix-size experiment;
+    /// callers should not use a cutoff above eight.
+    pub fn lower_short_xors_to_cnf(&mut self, max_arity: usize) -> Result<(usize, usize), String> {
+        if max_arity > 8 || !self.trail_lim.is_empty() || self.conflicts != 0 {
+            return Err("short XOR lowering requires cutoff <= 8 before search".into());
+        }
+        let old_clauses = self.n_orig_clauses;
+        let mut kept = Vec::with_capacity(self.xors.len());
+        let mut lowered = 0;
+        for row in std::mem::take(&mut self.xors) {
+            let mut vars = Vec::new();
+            for (word_index, &word) in row.mask.iter().enumerate() {
+                let mut bits = word;
+                while bits != 0 {
+                    let bit = bits.trailing_zeros() as usize;
+                    vars.push((word_index * 64 + bit + 1) as Lit);
+                    bits &= bits - 1;
+                }
+            }
+            if vars.len() > max_arity {
+                kept.push(row);
+                continue;
+            }
+            lowered += 1;
+            for assignment in 0..(1usize << vars.len()) {
+                if (assignment.count_ones() & 1 == 1) == row.rhs {
+                    continue;
+                }
+                let clause = vars
+                    .iter()
+                    .enumerate()
+                    .map(|(bit, &var)| {
+                        if assignment & (1 << bit) != 0 {
+                            -var
+                        } else {
+                            var
+                        }
+                    })
+                    .collect();
+                self.add_clause(clause);
+            }
+        }
+        self.xors = kept;
+        self.matrix.clear();
+        self.pivot.clear();
+        self.xor_incidence.clear();
+        self.xor_local_initial = self.xor_local_mode;
+        self.xor_epoch = u64::MAX;
+        Ok((lowered, self.n_orig_clauses - old_clauses))
     }
 
     /// **Add `count` fresh variables**, returning their 1-indexed
@@ -579,13 +726,15 @@ impl Solver {
         self.watches.resize(2 * n, Vec::new());
         self.xor_reason.resize(n, Vec::new());
         self.seen.resize(n, false);
-        self.branch_priority.resize(n, false);
+        self.branch_priority.resize(n, 0);
         self.order.pos.resize(n, -1);
         for row in &mut self.xors {
             row.mask.resize(words, 0);
         }
         self.matrix.clear();
         self.pivot.clear();
+        self.xor_incidence.clear();
+        self.xor_local_initial = self.xor_local_mode;
         self.xor_epoch = u64::MAX;
         self.n_vars = new_total;
         for v in old..new_total {
@@ -613,10 +762,21 @@ impl Solver {
     ///
     /// Variables are 1-indexed, as in [`Solver::add_clause`].
     pub fn set_branch_priority(&mut self, vars: &[u32]) {
-        self.branch_priority.iter_mut().for_each(|p| *p = false);
-        for &v in vars {
-            debug_assert!(v >= 1 && v <= self.n_vars, "priority var {v} out of range");
-            self.branch_priority[(v - 1) as usize] = true;
+        self.set_branch_priority_tiers(&[vars]);
+    }
+
+    /// Exhaust higher numbered free-variable tiers before lower tiers and
+    /// defined auxiliaries. Tiers are supplied from lowest to highest.
+    /// Within a tier the existing activity ordering remains in force.
+    pub fn set_branch_priority_tiers(&mut self, tiers: &[&[u32]]) {
+        assert!(tiers.len() < usize::from(u8::MAX));
+        self.branch_priority.iter_mut().for_each(|p| *p = 0);
+        for (i, vars) in tiers.iter().enumerate() {
+            let tier = (i + 1) as u8;
+            for &v in *vars {
+                assert!(v >= 1 && v <= self.n_vars, "priority var {v} out of range");
+                self.branch_priority[(v - 1) as usize] = tier;
+            }
         }
         self.order
             .rebuild(self.n_vars, &self.activity, &self.branch_priority);
@@ -812,7 +972,22 @@ impl Solver {
     /// the current trail, so `analyze()` and `backjump()` handle it with
     /// no special-casing.
     fn propagate(&mut self) -> Option<Conflict> {
+        self.propagate_with_xors(false)
+    }
+
+    fn propagate_with_xors(&mut self, force_xors: bool) -> Option<Conflict> {
+        if force_xors && self.xor_local_mode {
+            self.xor_local_initial = true;
+            self.xor_epoch = u64::MAX;
+        }
+        let run_xors = force_xors
+            || self.xor_decision_batch == 1
+            || self.xor_epoch == u64::MAX
+            || self.trail_lim.is_empty()
+            || self.stats.decisions.saturating_sub(self.last_xor_decisions)
+                >= self.xor_decision_batch;
         loop {
+            self.emit_telemetry("cnf", self.qhead as u64, self.trail.len() as u64);
             let t = std::time::Instant::now();
             let cnf = self.propagate_clauses();
             self.stats.ns_propagate_clauses += t.elapsed().as_nanos() as u64;
@@ -823,15 +998,140 @@ impl Solver {
                 // Nothing has moved since the last Gauss-Jordan pass.
                 return None;
             }
+            if !run_xors {
+                // CNF is at a fixpoint. XOR remains pending until the
+                // decision batch, a root state or the final SAT check.
+                return None;
+            }
             self.xor_epoch = self.epoch;
+            self.emit_telemetry("xor", 0, self.matrix.len() as u64);
             let t = std::time::Instant::now();
-            let step = self.propagate_xors();
+            let step = if self.xor_local_mode {
+                self.propagate_xors_local()
+            } else {
+                self.propagate_xors()
+            };
             self.stats.ns_propagate_xors += t.elapsed().as_nanos() as u64;
+            self.last_xor_decisions = self.stats.decisions;
             match step {
                 XorStep::Conflict => return Some(Conflict::Xor),
                 XorStep::Propagated => continue,
                 XorStep::Fixpoint => return None,
             }
+        }
+    }
+
+    /// Inspect original rows affected by assignments since the last pass.
+    /// Backjumping can only remove assignments, so it cannot create a new
+    /// unit or conflict. A root/full pass covers rows with no touched input.
+    fn propagate_xors_local(&mut self) -> XorStep {
+        self.stats.xor_passes += 1;
+        if self.xor_incidence.len() != self.n_vars as usize {
+            self.xor_incidence = vec![Vec::new(); self.n_vars as usize];
+            for (row_index, row) in self.xors.iter().enumerate() {
+                for (word_index, &word) in row.mask.iter().enumerate() {
+                    let mut bits = word;
+                    while bits != 0 {
+                        let variable = word_index * 64 + bits.trailing_zeros() as usize;
+                        self.xor_incidence[variable].push(row_index as u32);
+                        bits &= bits - 1;
+                    }
+                }
+            }
+        }
+        let end = self.trail.len();
+        let rows = if self.xor_local_initial {
+            self.xor_local_initial = false;
+            (0..self.xors.len()).collect::<Vec<_>>()
+        } else {
+            let mut touched = vec![false; self.xors.len()];
+            let mut rows = Vec::new();
+            for &literal in &self.trail[self.xor_local_head.min(end)..end] {
+                for &row in &self.xor_incidence[var_of(literal) as usize] {
+                    let index = row as usize;
+                    if !touched[index] {
+                        touched[index] = true;
+                        rows.push(index);
+                    }
+                }
+            }
+            rows
+        };
+        self.xor_local_head = end;
+        let mut propagated = false;
+        for (progress, i) in rows.into_iter().enumerate() {
+            if progress & 255 == 0 {
+                self.emit_telemetry("xor-local", progress as u64, self.xors.len() as u64);
+            }
+            self.stats.xor_row_scans += 1;
+            let row = &self.xors[i];
+            let mut free_variable = None;
+            let mut multiple_free = false;
+            let mut parity = row.rhs;
+            for (w, &word) in row.mask.iter().enumerate() {
+                if word == 0 {
+                    continue;
+                }
+                let free = word & !self.assigned_w[w];
+                if free != 0 {
+                    if free.count_ones() > 1 || free_variable.is_some() {
+                        multiple_free = true;
+                        break;
+                    }
+                    free_variable = Some((w * 64) as u32 + free.trailing_zeros());
+                }
+                parity ^= ((word & self.assigned_w[w] & self.value_w[w]).count_ones() & 1) == 1;
+            }
+            if multiple_free {
+                continue;
+            }
+            match free_variable {
+                None if parity => {
+                    let mut buf = std::mem::take(&mut self.xor_conflict);
+                    self.write_xor_reason(&self.xors[i].mask, None, &mut buf);
+                    self.xor_conflict = buf;
+                    self.stats.xor_conflicts += 1;
+                    return XorStep::Conflict;
+                }
+                None => {}
+                Some(variable) => {
+                    let lit = if parity {
+                        (variable + 1) as Lit
+                    } else {
+                        -((variable + 1) as Lit)
+                    };
+                    match self.lit_value(lit) {
+                        Some(true) => continue,
+                        Some(false) => {
+                            let mut buf = std::mem::take(&mut self.xor_conflict);
+                            self.write_xor_reason(&self.xors[i].mask, None, &mut buf);
+                            self.xor_conflict = buf;
+                            self.stats.xor_conflicts += 1;
+                            return XorStep::Conflict;
+                        }
+                        None => {}
+                    }
+                    let mut buf = std::mem::take(&mut self.xor_reason[variable as usize]);
+                    self.write_xor_reason(&self.xors[i].mask, Some(lit), &mut buf);
+                    self.stats.xor_reason_lits += buf.len() as u64;
+                    self.xor_reason[variable as usize] = buf;
+                    self.stats.xor_propagations += 1;
+                    if self.enqueue(lit, Reason::XorPropagated).is_err() {
+                        std::mem::swap(
+                            &mut self.xor_conflict,
+                            &mut self.xor_reason[variable as usize],
+                        );
+                        self.stats.xor_conflicts += 1;
+                        return XorStep::Conflict;
+                    }
+                    propagated = true;
+                }
+            }
+        }
+        if propagated {
+            XorStep::Propagated
+        } else {
+            XorStep::Fixpoint
         }
     }
 
@@ -862,6 +1162,9 @@ impl Solver {
             rhs: false,
         };
         for i in 0..self.matrix.len() {
+            if i & 255 == 0 {
+                self.emit_telemetry("xor-pivot", i as u64, self.matrix.len() as u64);
+            }
             let intact = match self.pivot[i] {
                 Some(p) => self.assignment[p as usize].is_none(),
                 None => false,
@@ -892,6 +1195,13 @@ impl Solver {
                     src.rhs = self.matrix[i].rhs;
                     src.mask.copy_from_slice(&self.matrix[i].mask);
                     for j in 0..self.matrix.len() {
+                        if j & 4095 == 0 {
+                            self.emit_telemetry(
+                                "xor-pivot",
+                                (i * self.matrix.len() + j) as u64,
+                                (self.matrix.len() * self.matrix.len()) as u64,
+                            );
+                        }
                         if j == i || !bs_get(&self.matrix[j].mask, p) {
                             continue;
                         }
@@ -912,6 +1222,9 @@ impl Solver {
         // a popcount, and no further elimination is needed.
         let mut propagated = false;
         'rows: for i in 0..self.matrix.len() {
+            if i & 255 == 0 {
+                self.emit_telemetry("xor-scan", i as u64, self.matrix.len() as u64);
+            }
             let p = match self.pivot[i] {
                 Some(p) => p,
                 None => continue, // decided in phase 1
@@ -1037,6 +1350,7 @@ impl Solver {
     /// Unit propagation over the CNF. Returns `Some(clause_idx)` on conflict.
     fn propagate_clauses(&mut self) -> Option<usize> {
         while self.qhead < self.trail.len() {
+            self.emit_telemetry("cnf", self.qhead as u64, self.trail.len() as u64);
             let lit = self.trail[self.qhead];
             self.qhead += 1;
             // Clauses watching `¬lit` — that watcher has just become
@@ -1051,6 +1365,9 @@ impl Solver {
             let mut conflict: Option<usize> = None;
 
             while i < ws.len() {
+                if i & 1023 == 0 {
+                    self.emit_telemetry("cnf", self.stats.clause_visits, 0);
+                }
                 let w = ws[i];
                 i += 1;
                 // Blocker: if this literal is already true the clause is
@@ -1374,6 +1691,7 @@ impl Solver {
         }
         self.trail_lim.truncate(level);
         self.qhead = target;
+        self.xor_local_head = self.xor_local_head.min(target);
         self.epoch += 1;
     }
 
@@ -1542,7 +1860,7 @@ impl Solver {
                     self.conflicts_since_restart = 0;
                     // Level 0: a good moment to shed accumulated
                     // fill-in in the parity matrix.
-                    if !self.xors.is_empty() {
+                    if !self.xors.is_empty() && !self.xor_local_mode {
                         self.rebuild_matrix();
                         self.xor_epoch = u64::MAX;
                     }
@@ -1601,7 +1919,13 @@ impl Solver {
                 }
                 // No conflict — pick a new variable.
                 match self.pick_branching_variable() {
-                    None => return SolveResult::Sat,
+                    None => {
+                        if let Some(conflict) = self.propagate_with_xors(true) {
+                            pending_conflict = Some(conflict);
+                            continue;
+                        }
+                        return SolveResult::Sat;
+                    }
                     Some(v) => {
                         self.stats.decisions += 1;
                         self.trail_lim.push(self.trail.len());
@@ -1934,6 +2258,45 @@ pub fn to_dimacs_xor(solver: &Solver) -> String {
     output
 }
 
+/// Stream original clauses and native XOR rows without building a second
+/// in-memory copy of a large algebraic instance. Set bits in each parity row
+/// are visited directly, so export work scales with row length rather than
+/// `n_vars * n_xors`.
+pub fn write_dimacs_xor<W: std::io::Write>(solver: &Solver, output: &mut W) -> std::io::Result<()> {
+    let constraints = solver.n_orig_clauses + solver.xors.len() + usize::from(solver.is_unsat);
+    writeln!(output, "p cnf {} {}", solver.n_vars, constraints)?;
+    for clause in solver.clauses.iter().take(solver.n_orig_clauses) {
+        for &literal in clause {
+            write!(output, "{literal} ")?;
+        }
+        writeln!(output, "0")?;
+    }
+    for row in &solver.xors {
+        write!(output, "x")?;
+        let mut first = true;
+        for (word_index, &bits) in row.mask.iter().enumerate() {
+            let mut remaining = bits;
+            while remaining != 0 {
+                let bit = remaining.trailing_zeros() as usize;
+                let variable = (word_index * 64 + bit + 1) as Lit;
+                let literal = if first && !row.rhs {
+                    -variable
+                } else {
+                    variable
+                };
+                write!(output, " {literal}")?;
+                first = false;
+                remaining &= remaining - 1;
+            }
+        }
+        writeln!(output, " 0")?;
+    }
+    if solver.is_unsat {
+        writeln!(output, "0")?;
+    }
+    Ok(())
+}
+
 /// Convenience: verify that a model satisfies all clauses.
 pub fn check_model(clauses: &[Vec<Lit>], model: &[bool]) -> bool {
     for c in clauses {
@@ -1958,6 +2321,157 @@ mod tests {
     use super::*;
     use std::collections::HashSet;
 
+    #[test]
+    fn event_xor_matches_exhaustive_three_variable_truth_and_incremental_blocking() {
+        let clauses = [
+            vec![1, 2],
+            vec![-1, 2],
+            vec![-1, -2],
+            vec![2, 3],
+            vec![-2, 3],
+            vec![-2, -3],
+            vec![1],
+        ];
+        for first in 1u8..8 {
+            for second in 1u8..8 {
+                for rhs in 0u8..4 {
+                    for clause in &clauses {
+                        let mut solver = Solver::new(3);
+                        for (mask, parity) in [(first, rhs & 1 != 0), (second, rhs & 2 != 0)] {
+                            let vars: Vec<u32> = (0..3)
+                                .filter(|bit| mask & (1 << bit) != 0)
+                                .map(|bit| bit + 1)
+                                .collect();
+                            solver.add_xor(&vars, parity);
+                        }
+                        solver.add_clause(clause.clone());
+                        solver.set_xor_local_propagation();
+                        let expected = (0u8..8).any(|bits| {
+                            [first, second].into_iter().enumerate().all(|(i, mask)| {
+                                (bits & mask).count_ones() & 1 == u32::from(rhs >> i & 1)
+                            }) && clause.iter().any(|&lit| {
+                                let bit = bits & (1 << var_of(lit)) != 0;
+                                if lit < 0 {
+                                    !bit
+                                } else {
+                                    bit
+                                }
+                            })
+                        });
+                        let answer = solver.solve();
+                        assert_eq!(
+                            answer == SolveResult::Sat,
+                            expected,
+                            "{first} {second} {rhs} {clause:?}"
+                        );
+                        if answer == SolveResult::Sat {
+                            let model = solver.model();
+                            assert!(solver.check_xors(&model));
+                            assert!(check_model(&solver.clauses, &model));
+                        }
+                    }
+                }
+            }
+        }
+
+        let mut solver = Solver::new(3);
+        solver.add_xor(&[1, 2, 3], true);
+        solver.add_clause(vec![1, 2]);
+        solver.set_xor_local_propagation();
+        let mut observed = HashSet::new();
+        loop {
+            match solver.solve() {
+                SolveResult::Sat => {
+                    let model = solver.model();
+                    assert!(solver.check_xors(&model));
+                    assert!(observed.insert(model.clone()));
+                    solver.reset_search();
+                    solver.add_clause(
+                        model
+                            .iter()
+                            .enumerate()
+                            .map(|(i, bit)| {
+                                if *bit {
+                                    -((i + 1) as i32)
+                                } else {
+                                    (i + 1) as i32
+                                }
+                            })
+                            .collect(),
+                    );
+                }
+                SolveResult::Unsat => break,
+                SolveResult::Unknown => panic!("uncapped small formula returned unknown"),
+            }
+        }
+        assert_eq!(observed.len(), 3);
+    }
+
+    #[test]
+    fn telemetry_preserves_sat_and_unsat_answers() {
+        for contradiction in [false, true] {
+            let fixture = |telemetry: bool| {
+                let mut solver = Solver::new(3);
+                solver.add_xor(&[1, 2, 3], true);
+                solver.add_clause(vec![1]);
+                solver.add_clause(vec![-2]);
+                if contradiction {
+                    solver.add_clause(vec![3]);
+                }
+                if telemetry {
+                    solver.enable_telemetry(std::time::Duration::from_millis(1));
+                }
+                (solver.solve(), solver.model())
+            };
+            let baseline = fixture(false);
+            let instrumented = fixture(true);
+            assert_eq!(instrumented, baseline);
+            assert_eq!(
+                baseline.0,
+                if contradiction {
+                    SolveResult::Unsat
+                } else {
+                    SolveResult::Sat
+                }
+            );
+        }
+    }
+
+    #[test]
+    fn batched_xor_checks_parity_before_sat_and_matches_eager_answers() {
+        for rhs in [false, true] {
+            for units in [false, true] {
+                let solve = |batch| {
+                    let mut solver = Solver::new(3);
+                    solver.add_xor(&[1, 2, 3], rhs);
+                    if units {
+                        for lit in [1, 2, 3] {
+                            solver.add_clause(vec![lit]);
+                        }
+                    }
+                    solver.set_xor_decision_batch(batch);
+                    let result = solver.solve();
+                    if result == SolveResult::Sat {
+                        let model = solver.model();
+                        assert!(solver.check_xors(&model));
+                        assert!(check_model(&solver.clauses, &model));
+                    }
+                    (result, solver.stats)
+                };
+                let eager = solve(1);
+                let batched = solve(32);
+                assert_eq!(batched.0, eager.0, "rhs={rhs} units={units}");
+                if !rhs && !units {
+                    assert!(
+                        batched.1.xor_conflicts > 0,
+                        "final parity check was bypassed"
+                    );
+                    assert!(batched.1.decisions >= 3);
+                }
+            }
+        }
+    }
+
     /// Distinct seeds must scramble to distinct phase vectors; in particular
     /// `2k` and `2k + 1` (the pair the old `seed | 1` start collapsed).
     #[test]
@@ -1970,7 +2484,12 @@ mod tests {
         let p1 = phases(1);
         assert_eq!(p1, phases(1), "same seed must be deterministic");
         for seed in [2u64, 4, 100] {
-            assert_ne!(phases(seed), phases(seed + 1), "seeds {seed} and {}", seed + 1);
+            assert_ne!(
+                phases(seed),
+                phases(seed + 1),
+                "seeds {seed} and {}",
+                seed + 1
+            );
         }
         assert_ne!(p1, phases(2));
     }
@@ -2276,12 +2795,51 @@ mod tests {
     }
 
     #[test]
+    fn short_xor_lowering_matches_all_three_and_four_bit_assignments() {
+        for arity in [3u32, 4] {
+            let vars: Vec<u32> = (1..=arity).collect();
+            for rhs in [false, true] {
+                for assignment in 0..(1u32 << arity) {
+                    let mut solver = Solver::new(arity);
+                    assert!(solver.add_xor(&vars, rhs));
+                    assert_eq!(
+                        solver.lower_short_xors_to_cnf(4).unwrap(),
+                        (1, 1usize << (arity - 1))
+                    );
+                    assert_eq!(solver.n_xors(), 0);
+                    for var in 1..=arity {
+                        let lit = if assignment & (1 << (var - 1)) != 0 {
+                            var as Lit
+                        } else {
+                            -(var as Lit)
+                        };
+                        solver.add_clause(vec![lit]);
+                    }
+                    let expected = (assignment.count_ones() & 1 == 1) == rhs;
+                    assert_eq!(
+                        solver.solve() == SolveResult::Sat,
+                        expected,
+                        "arity={arity} rhs={rhs} assignment={assignment}"
+                    );
+                }
+            }
+        }
+        let mut long = Solver::new(5);
+        assert!(long.add_xor(&[1, 2, 3, 4, 5], true));
+        assert_eq!(long.lower_short_xors_to_cnf(4).unwrap(), (0, 0));
+        assert_eq!(long.n_xors(), 1);
+    }
+
+    #[test]
     fn extended_dimacs_export_round_trips_xors_and_root_unsat() {
         let mut original = Solver::new(4);
         assert!(original.add_clause(vec![1, -4]));
         assert!(original.add_xor(&[1, 2, 3], true));
         assert!(original.add_xor(&[2, 4], false));
         let encoded = to_dimacs_xor(&original);
+        let mut streamed = Vec::new();
+        write_dimacs_xor(&original, &mut streamed).expect("stream XOR DIMACS");
+        assert_eq!(streamed, encoded.as_bytes());
         let mut reparsed = parse_dimacs_xor(&encoded).expect("parse exported XOR DIMACS");
         assert_eq!(reparsed.n_xors(), 2);
         assert_eq!(reparsed.solve(), SolveResult::Sat);
@@ -2322,6 +2880,48 @@ mod tests {
         let model = solver.model();
         assert_eq!(model[2], model[0] ^ model[1]);
         assert!(!seen.is_empty());
+    }
+
+    #[test]
+    fn branch_priority_tiers_order_free_variables_and_preserve_xor_answers() {
+        let mut order = Solver::new(6);
+        order.set_branch_priority_tiers(&[&[2], &[3, 4], &[6]]);
+        assert_eq!(order.pick_branching_variable(), Some(5)); // variable 6, zero indexed
+        let middle = [
+            order.pick_branching_variable(),
+            order.pick_branching_variable(),
+        ];
+        assert!(middle.contains(&Some(2)) && middle.contains(&Some(3)));
+        assert_eq!(order.pick_branching_variable(), Some(1));
+        let rest = [
+            order.pick_branching_variable(),
+            order.pick_branching_variable(),
+        ];
+        assert!(rest.contains(&Some(0)) && rest.contains(&Some(4)));
+
+        for unsat in [false, true] {
+            let make = || {
+                let mut solver = Solver::new(4);
+                assert!(solver.add_xor(&[1, 2, 3], true));
+                assert!(solver.add_clause(vec![1, 4]));
+                if unsat {
+                    assert!(solver.add_clause(vec![-1]));
+                    assert!(solver.add_clause(vec![-2]));
+                    assert!(solver.add_clause(vec![-3]));
+                }
+                solver
+            };
+            let mut old = make();
+            old.set_branch_priority(&[3, 2, 1]);
+            let old_answer = old.solve();
+            let mut tiered = make();
+            tiered.set_branch_priority_tiers(&[&[1], &[2], &[3]]);
+            let tiered_answer = tiered.solve();
+            assert_eq!(old_answer, tiered_answer);
+            if tiered_answer == SolveResult::Sat {
+                assert!(tiered.check_xors(&tiered.model()));
+            }
+        }
     }
 
     #[test]

@@ -1,0 +1,25 @@
+{
+  "schema": "ecc2k130.s4_circuit_quality/v1",
+  "rust_toolchain": "1.88.0",
+  "ca_icx_release_build": {
+    "exit_code": 0,
+    "cargo_reported": "5m 42s",
+    "stderr_sha256": "ca6a15bad75cb9bafb0e34c7f731dcddd0056cf64a4b280f86b90f378704df01"
+  },
+  "required_whole_suite_clippy": {
+    "exit_code": 101,
+    "library_diagnostics": 167,
+    "stderr_sha256": "c0ef27bad9803b85e2c69a17871422ca05da2b781a59888a8cf2b44657075b2e",
+    "changed_file_name_occurrences": {
+      "full_width_s4_sat.rs": 0
+    },
+    "stderr_gzip_file": "required-clippy.stderr.gz",
+    "gzip_sha256": "0b3bf7602f6cbc5a1a966625cc31b246d5a144938d22831d4b9dc54f8c9a43f3"
+  },
+  "touched_file_rustfmt_check": "passed",
+  "python_runner_py_compile": "passed",
+  "result_pcc_lint_findings": 0,
+  "git_diff_check": "passed",
+  "artifact_gate": "passed",
+  "prepush_research_gate": "passed"
+}

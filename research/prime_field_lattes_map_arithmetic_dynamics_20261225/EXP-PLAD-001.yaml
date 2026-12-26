@@ -1,0 +1,192 @@
+schema: crypto.experiment/v1
+id: EXP-PLAD-001
+version: 1
+title: Arithmetic dynamics of elliptic Lattes rational maps f_2 and f_3 on P^1(F_p) vs even-order trees, random deg-4 maps, and Lattes-mixed Pollard rho
+status: draft
+owner: antigravity-wave82a
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - lattes-map
+  - arithmetic-dynamics
+  - pollard-rho
+  - arboreal-preimages
+  - lean4
+links:
+  protocol: research/prime_field_lattes_map_arithmetic_dynamics_20261225/PROTOCOL.md
+  results: research/prime_field_lattes_map_arithmetic_dynamics_20261225/REPORT.md
+question:
+  summary: >-
+    Audit the exact arithmetic dynamics of elliptic Lattes maps f_2(x) (deg 4) and
+    f_3(x) (deg 9) on P^1(F_p) across prime-order E(F_p), matched even-order curves
+    and twists, random degree-4 rational maps, small-ord_N(2) Mersenne/Fermat-factor
+    controls, 2-adic arboreal preimage trees, and live Lattes-mixed W=16 Pollard rho,
+    backed by >= 80 zero-dep Lean 4 v4.34.1 theorems [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does the exact Lattes doubling map f_2(x) cleanly separate prime-order E(F_p)
+        (100% pure bijection, mu = 0, uniform cycle length L_2) from matched same-prime
+        even-order curves/twists (exact e-depth binary preperiodic trees) and random
+        degree-4 rational maps (Flajolet-Odlyzko rho-tail, > 50 sigma) [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On prime-order curves with small projective doubling order L_2 <= 33 (Mersenne
+        and Fermat factors), does planted on-orbit Q = [+-2^t]G recovery achieve O(L_2)
+        speedups (>= 50x..1000x over rho) while cold targets hit G's orbit with exact
+        probability 2*L_2/(N-1) and leak zero bits (AUC in [0.49, 0.51], MI_bc = 0) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On cold 12b..18b prime-order E(F_p), does pure f_2 iteration exhibit 0 collisions,
+        exact unique 2-adic preimage collapse (0 branching across depths 1..16), and does
+        lattes_mixed_rho_w16 preserve alpha_gops ~ 0.50 while paying extra fmul overhead
+        over standard W=16 <-1>-Pollard rho [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can the Lattes f_2 derivation, projective non-vanishing, odd-prime pure
+        periodicity (mu = 0), uniform cycle length L_2, orbit-partition counting,
+        quadratic-twist parity conservation, even-order e-depth preperiodic trees, and
+        mixed-walk overhead be certified in >= 80 zero-dep Lean 4 v4.34.1 theorems [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Exact f_2 and f_3 match x([2]P) and x([3]P) on 24,000/24,000 points; prime-order
+        E(F_p) and its odd twist E'(F_p) have 0 tail nodes and uniform cycle length L_2;
+        even-order curves/twists exhibit exact e-depth binary trees; random deg-4 maps
+        separate by > 50 sigma [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Planted on-orbit Q = [+-2^t]G recovers 100% in O(L_2) steps (>= 50x rho at 19b,
+        >= 1000x at 31b), while cold targets satisfy (N-1)/2 = num_orbits * L_2 with
+        empirical hit rate matching 2*L_2/(N-1) and orbital observables yielding AUC in
+        [0.49, 0.51], MI_bc = 0.0000 bits, and pooled |Z| < 2 [pcc:unverified].
+      confidence: 0.97
+    - id: P3
+      about: [Q3]
+      text: >-
+        Pure f_2 yields 0 collisions across 448 cold trajectories; quartic preimage
+        inversion yields 1 unique F_p-rational root at all 1,792 steps (0 branching);
+        lattes_mixed_rho_w16 achieves 448/448 verified solves at alpha_gops ~ 0.50 with
+        strictly higher fmul cost than standard W=16 <-1>-Pollard rho [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q4]
+      text: >-
+        Zero-dep Lean 4 v4.34.1 formalization builds in < 15 s with >= 80 constructive
+        theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-lattes-map-arithmetic-dynamics-20261225
+paths:
+  root: research/prime_field_lattes_map_arithmetic_dynamics_20261225
+  out: research/prime_field_lattes_map_arithmetic_dynamics_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_lattes_map_arithmetic_dynamics_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_lattes_map_arithmetic_dynamics_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_lattes_map_arithmetic_dynamics_20261225/native/target/release/prime_lattes_dynamics
+      - --seeds
+      - research/prime_field_lattes_map_arithmetic_dynamics_20261225/SEEDS.json
+      - --out
+      - research/prime_field_lattes_map_arithmetic_dynamics_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_lattes_map_arithmetic_dynamics_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        f_2 and f_3 match 100.0% of points, prime-order curves have 0 tail nodes and
+        uniform cycle length L_2, even-order controls show exact e-depth trees, and
+        random deg-4 maps separate by > 50 sigma [pcc:unverified].
+      verdict: >-
+        Lattes functional-graph signature cleanly certifies prime-order pure periodicity
+        (mu = 0) vs even-order 2-Sylow preperiodic trees and random deg-4 rho-tails [pcc:unverified].
+    - id: R2
+      about: [Q2, Q3]
+      when: >-
+        Planted on-orbit recovery beats rho by >= 50x..1000x while cold targets obey
+        2*L_2/(N-1) hit rate with zero orbital leakage, pure f_2 has 0 collisions,
+        2-adic preimages have 0 branching, and lattes_mixed_rho_w16 retains alpha ~ 0.50
+        with strictly higher fmul overhead [pcc:unverified].
+      verdict: >-
+        Negative cold-ECDLP obstruction verdict: Lattes pure periodicity prevents
+        collisions, small ord_N(2) partitions X(E) into (N-1)/(2*L_2) disjoint orbits
+        with vanishing cold hit probability, and mixing f_2 into W=16 <-1>-rho yields
+        no asymptotic or constant-factor gain [pcc:unverified].
+    - id: R3
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds in < 15 s with >= 80 theorems, 0 sorry, standard axioms only [pcc:unverified].
+      verdict: >-
+        Formal Lattes arithmetic-dynamics and obstruction theorems certified [pcc:unverified].
+  invalidation:
+    - Any f_2(x(P)) != x([2]P) or f_3(x(P)) != x([3]P) mismatch across 24,000 points.
+    - Any nonzero tail node on a prime-order E(F_p) functional graph.
+    - Random degree-4 rational map separation <= 50 sigma or even-order tree depth mismatch.
+    - Any reported ECDLP recovery in Panel 2 or Panel 3 failing [k_rec]G == Q verification.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_lattes_map_arithmetic_dynamics_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_lattes_map_arithmetic_dynamics_20261225/REPORT.md
+    - research/prime_field_lattes_map_arithmetic_dynamics_20261225/REPORT.svg
+    - research/prime_field_lattes_map_arithmetic_dynamics_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-lattes-map-arithmetic-dynamics
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
