@@ -1,0 +1,68 @@
+{
+  "study_id": "PRIME-RANDOM-SELF-REDUCIBILITY-WORST-AVG-POCKET-WALL-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T09:55:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612258502,
+  "streams": {
+    "panel1_curve_gen": 202612258511,
+    "panel1_a1_trials": 202612258512,
+    "panel1_a2_trials": 202612258513,
+    "panel1_rho_baseline": 202612258514,
+    "panel2_composite_curves": 202612258521,
+    "panel2_composite_trials": 202612258522,
+    "panel2_prime_curves": 202612258523,
+    "panel2_prime_chisq": 202612258524,
+    "panel3_curve_gen": 202612258531,
+    "panel3a_kangaroo": 202612258532,
+    "panel3b_pockets": 202612258533,
+    "panel4_e2e_targets": 202612258541,
+    "panel4_e2e_solvers": 202612258542,
+    "panel4_bootstrap": 202612258543
+  },
+  "panel1_curve_bits": [
+    12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17,
+    18, 18, 19, 19, 20, 20, 20, 21, 21, 22, 22, 22
+  ],
+  "panel1_params": {
+    "a1_inv_deltas": [4, 8, 16, 32],
+    "a1_solves_per_cell": 40,
+    "a2_solves_per_curve": 4,
+    "rho_walk_width": 16,
+    "rho_solves_per_curve": 4
+  },
+  "panel2_params": {
+    "composite_curve_count": 20,
+    "composite_curve_bits": [
+      12, 12, 12, 12, 13, 13, 13, 13, 14, 14,
+      14, 14, 15, 15, 15, 15, 16, 16, 16, 16
+    ],
+    "composite_small_factors": [3, 5, 7, 11, 13],
+    "composite_trials_per_curve": 100,
+    "prime_curve_count": 20,
+    "prime_curve_bits": [
+      7, 7, 7, 7, 8, 8, 8, 8, 8, 8,
+      9, 9, 9, 9, 9, 9, 9, 9, 9, 9
+    ],
+    "prime_samples_per_order_mult": 30
+  },
+  "panel3_curve_bits": [
+    12, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14, 15, 15, 15, 15,
+    16, 16, 16, 16, 17, 17, 17, 17, 18, 18, 18, 18
+  ],
+  "panel3_params": {
+    "panel3a_curve_count": 20,
+    "panel3a_inv_deltas": [1, 4, 16, 64],
+    "panel3a_solves_per_cell": 4,
+    "panel3a_step_cap_mult": 4.0,
+    "panel3b_inv_deltas": [4, 8, 16],
+    "panel3b_points_per_curve": 1000
+  },
+  "panel4_params": {
+    "rho_walk_width": 16,
+    "rho_seeds_per_curve": 4,
+    "small_x_inv_delta": 16,
+    "kangaroo_inv_delta": 16,
+    "bootstrap_resamples": 2000
+  }
+}
