@@ -1,0 +1,195 @@
+{
+  "branch": "research/prime-m6-plucker-incidence-20261221",
+  "closed_utc": "2026-12-21T23:43:28+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/bin/zsh",
+        "-c",
+        "/usr/bin/time -l .resume/prime_m6_plucker_incidence > research/prime_m6_plucker_incidence_20261221/raw.csv 2> research/prime_m6_plucker_incidence_20261221/raw.stderr"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T23:36:12+00:00",
+      "wall_s": 1.605
+    },
+    {
+      "argv": [
+        "/bin/zsh",
+        "-c",
+        "/usr/bin/time -l .resume/prime_m6_plucker_incidence > research/prime_m6_plucker_incidence_20261221/raw.csv 2> research/prime_m6_plucker_incidence_20261221/raw.stderr"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T23:37:38+00:00",
+      "wall_s": 1.611
+    },
+    {
+      "argv": [
+        "/bin/zsh",
+        "-c",
+        "/usr/bin/time -l .resume/prime_m6_plucker_incidence > research/prime_m6_plucker_incidence_20261221/raw.csv 2> research/prime_m6_plucker_incidence_20261221/raw.stderr"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T23:42:12+00:00",
+      "wall_s": 1.606
+    }
+  ],
+  "commit": "2dc9ebf178f1f02b2d26b54ba6bf6c59f91a5cc6",
+  "commit_dirty": true,
+  "created_utc": "2026-12-21T23:36:03+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261221T2336Z-prime-m6-plucker-incidence",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 524497,
+      "name": "holdout_exact_support",
+      "note": "Full-point distinct six-subset support; toy component diagnostic, no attack claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 26007.0
+    }
+  ],
+  "problem": "prime-m6-six-summand-plucker",
+  "raw": [
+    {
+      "bytes": 1385,
+      "path": "research/prime_m6_plucker_incidence_20261221/raw_preverify.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/50/5073ef952b7416181be1b02e2bc912227ccc1d2aabc1916b30f737880c8c20ad",
+      "sha256": "5073ef952b7416181be1b02e2bc912227ccc1d2aabc1916b30f737880c8c20ad",
+      "uploaded": false
+    },
+    {
+      "bytes": 37622,
+      "path": "research/prime_m6_plucker_incidence_20261221/raw_rows_preverify.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/af/af6697a67f8f996fe70a9c9d6cc3e26c7a145681e796ceb49962a834265b31e1",
+      "sha256": "af6697a67f8f996fe70a9c9d6cc3e26c7a145681e796ceb49962a834265b31e1",
+      "uploaded": false
+    },
+    {
+      "bytes": 1329,
+      "path": "research/prime_m6_plucker_incidence_20261221/raw_preverify.stderr",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/8e/8e1be288dcb6a2c8719b5ccda963ccfbe9f2d06ec3d7f9fdde0945499bf4748b",
+      "sha256": "8e1be288dcb6a2c8719b5ccda963ccfbe9f2d06ec3d7f9fdde0945499bf4748b",
+      "uploaded": false
+    },
+    {
+      "bytes": 1385,
+      "path": "research/prime_m6_plucker_incidence_20261221/raw_verifier.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/50/5073ef952b7416181be1b02e2bc912227ccc1d2aabc1916b30f737880c8c20ad",
+      "sha256": "5073ef952b7416181be1b02e2bc912227ccc1d2aabc1916b30f737880c8c20ad",
+      "uploaded": false
+    },
+    {
+      "bytes": 37622,
+      "path": "research/prime_m6_plucker_incidence_20261221/raw_rows_verifier.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/af/af6697a67f8f996fe70a9c9d6cc3e26c7a145681e796ceb49962a834265b31e1",
+      "sha256": "af6697a67f8f996fe70a9c9d6cc3e26c7a145681e796ceb49962a834265b31e1",
+      "uploaded": false
+    },
+    {
+      "bytes": 1329,
+      "path": "research/prime_m6_plucker_incidence_20261221/raw_verifier.stderr",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/7b/7b4ea2bdfb236ea5fc77cc5bc11b1117530ad4c3b7bc8f1f1f2fcdd67a37716e",
+      "sha256": "7b4ea2bdfb236ea5fc77cc5bc11b1117530ad4c3b7bc8f1f1f2fcdd67a37716e",
+      "uploaded": false
+    },
+    {
+      "bytes": 1385,
+      "path": "research/prime_m6_plucker_incidence_20261221/raw.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/50/5073ef952b7416181be1b02e2bc912227ccc1d2aabc1916b30f737880c8c20ad",
+      "sha256": "5073ef952b7416181be1b02e2bc912227ccc1d2aabc1916b30f737880c8c20ad",
+      "uploaded": false
+    },
+    {
+      "bytes": 37622,
+      "path": "research/prime_m6_plucker_incidence_20261221/raw_rows.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/af/af6697a67f8f996fe70a9c9d6cc3e26c7a145681e796ceb49962a834265b31e1",
+      "sha256": "af6697a67f8f996fe70a9c9d6cc3e26c7a145681e796ceb49962a834265b31e1",
+      "uploaded": false
+    },
+    {
+      "bytes": 1329,
+      "path": "research/prime_m6_plucker_incidence_20261221/raw.stderr",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/a8/a808dafcd7db30ad9be6044f7665bd1d35c069d5ec1ea091ca16e8fdf84e6d03",
+      "sha256": "a808dafcd7db30ad9be6044f7665bd1d35c069d5ec1ea091ca16e8fdf84e6d03",
+      "uploaded": false
+    },
+    {
+      "bytes": 2349,
+      "path": "research/prime_m6_plucker_incidence_20261221/cost_ledger.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/c0/c00eba5d0050e6de0698c17c079fb249e3d4a3c7da1f390b455e818fd9156b35",
+      "sha256": "c00eba5d0050e6de0698c17c079fb249e3d4a3c7da1f390b455e818fd9156b35",
+      "uploaded": false
+    },
+    {
+      "bytes": 847,
+      "path": "research/prime_m6_plucker_incidence_20261221/analysis.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/6d/6dead4cbe8f927d62db9e45bf30c2b081117535b05433d3c56db10299577ffb7",
+      "sha256": "6dead4cbe8f927d62db9e45bf30c2b081117535b05433d3c56db10299577ffb7",
+      "uploaded": false
+    },
+    {
+      "bytes": 355,
+      "path": "research/prime_m6_plucker_incidence_20261221/rank_cost.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/7d/7d0c7430b9292992340a6a359e0be71adb3badba4a5360439c750fed9bcae7f6",
+      "sha256": "7d0c7430b9292992340a6a359e0be71adb3badba4a5360439c750fed9bcae7f6",
+      "uploaded": false
+    },
+    {
+      "bytes": 243,
+      "path": "research/prime_m6_plucker_incidence_20261221/tests.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/5c/5c6fa49ee63930460fa1ff0bca3811f0440e56e9fe6321f4c20f33a454100f26",
+      "sha256": "5c6fa49ee63930460fa1ff0bca3811f0440e56e9fe6321f4c20f33a454100f26",
+      "uploaded": false
+    },
+    {
+      "bytes": 28538,
+      "path": "research/prime_m6_plucker_incidence_20261221/PANEL.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/95/9588b2c3db944ebbd83611c8749363537460df8d4c187ec3f5d8d223aa355227",
+      "sha256": "9588b2c3db944ebbd83611c8749363537460df8d4c187ec3f5d8d223aa355227",
+      "uploaded": false
+    },
+    {
+      "bytes": 4680,
+      "path": "research/prime_m6_plucker_incidence_20261221/panel_selection.log",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/45/4520c68e49e32344966cb5d18a0d1cdea16230f2cf7ff734b2bd7ed05e733a22",
+      "sha256": "4520c68e49e32344966cb5d18a0d1cdea16230f2cf7ff734b2bd7ed05e733a22",
+      "uploaded": false
+    },
+    {
+      "bytes": 456,
+      "path": "research/prime_m6_plucker_incidence_20261221/panel_selection_failures.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/8e/8e18e741bd87e3f453b73dd212e54d048d5e310e25e2cf390363a2498120ed11",
+      "sha256": "8e18e741bd87e3f453b73dd212e54d048d5e310e25e2cf390363a2498120ed11",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_plucker_incidence_20261221/report.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_plucker_incidence_20261221/cost.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-plucker-incidence",
+  "status": "measured",
+  "summary": "Fresh toy Plucker-incidence scan: exact algebra, but Omega(Nr) cold relation term; no ECDLP attack claim",
+  "validation": "research/prime_m6_plucker_incidence_20261221/tests.txt"
+}

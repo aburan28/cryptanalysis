@@ -1,0 +1,50 @@
+{
+  "algorithm_claimed": false,
+  "arm": "positive",
+  "direction": [
+    1,
+    1
+  ],
+  "equation_max_degree": 2,
+  "equations": 32,
+  "gate_variables": 28,
+  "input_sha256": {
+    "unique_thinning_directional_empty_single.json": "f64f36b65a8aab23e1a5dc59da5eaee0e52458ba76de16646eed305940ee994a",
+    "unique_thinning_directional_single.json": "229ecdce39994dae9b4bd4d85a3510441ccaa8c29893dd4865cd0a79463277eb",
+    "unique_thinning_elimination.json": "6698551be8101f2546665d7b99d4ceaf4b0c5194a0554f4bc5ef0a64e13ab78f"
+  },
+  "length": 4,
+  "macaulay": [
+    {
+      "basis_total_nnz": 823,
+      "censored": false,
+      "degree": 2,
+      "max_basis_row_nnz": 9,
+      "max_input_row_nnz": 7,
+      "rank": 326,
+      "rows_processed": 392,
+      "unit_in_span": false
+    },
+    {
+      "basis_total_nnz": 12555,
+      "censored": false,
+      "degree": 3,
+      "max_basis_row_nnz": 21,
+      "max_input_row_nnz": 7,
+      "rank": 4496,
+      "rows_processed": 6572,
+      "unit_in_span": false
+    }
+  ],
+  "pool_size": 9,
+  "prime": 31,
+  "protocol": "unique_thinning_gate_degree_protocol.md",
+  "regular_grid_zeros": [
+    [
+      6,
+      10
+    ]
+  ],
+  "support_cap": 2000000,
+  "variables": 30
+}

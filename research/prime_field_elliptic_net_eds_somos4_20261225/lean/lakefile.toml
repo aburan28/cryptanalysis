@@ -1,0 +1,6 @@
+name = "ellipticNetEdsSomos4"
+version = "0.1.0"
+defaultTargets = ["EllipticNetEdsSomos4"]
+
+[[lean_lib]]
+name = "EllipticNetEdsSomos4"

@@ -1,0 +1,6 @@
+name = "isogenyUnionFactorBase"
+version = "0.1.0"
+defaultTargets = ["IsogenyUnionFactorBase"]
+
+[[lean_lib]]
+name = "IsogenyUnionFactorBase"

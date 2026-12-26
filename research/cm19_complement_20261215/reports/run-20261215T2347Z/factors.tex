@@ -1,0 +1,25 @@
+\input{factors-common}
+\begin{document}
+\heading{RESIDUAL CHAINS / EA--EF}{When does a second map preserve the traces?}
+For $H=E(\mathbf F_{7^{11}})$ the trace $T$ lands in $E(\mathbf F_7)$ of order eleven. A second trace kills the result. Apply the trace once and the \evidence{ef/tests.stdout}{residual action} $(x,y)\mapsto(y,x+y)$ has order ten on rational pairs.
+\subhead{One shift connects the two minima}
+Let $M$ denote the \evidence{ea/tests.stdout}{unique minimum residual}. Its adjoint is $I-M$, so $M^2=M-21I$. Consequently
+\[
+ M=\begin{pmatrix}1-\pi&\pi\\10+2\pi&\pi\end{pmatrix},
+ \qquad h(M+11tI)=21+11t+121t^2.
+\]
+The shift $t=1$ gives the least separable residual admitting a \evidence{ec/tests.stdout}{proper factorization} through either form. A \evidence{ed/tests.stdout}{second search} checked 56,464 matrices through 153. All 24 signed pairs at 153 give this same product. The first multiplier is 3 or 17 through the mixed form and 9 or 51 through the split form.
+\subhead{Composing can raise the arithmetic cost}
+The \evidence{eb/tests.stdout}{shortest cubic path} has five steps. Each determinant is $\pm3$, so reaching $-1$ modulo eleven requires a multiple of five steps. The \evidence{ee/tests.stdout}{coordinate counts} include trace extraction, setup and verification on 121 pairs.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Base products & Literal & Composed\\
+\midrule
+Split, 51 then 3 & 18,528,433 & 13,589,523\\
+Mixed, 3 then 51 & 22,887,663 & 13,589,523\\
+Five cubics & 18,970,723 & 23,175,733\\
+\bottomrule\end{tabular}
+\end{center}
+Direct traces and addition take 8,195,893. Translating the inputs adds 71,808 to every count.
+\finishreport
+\end{document}

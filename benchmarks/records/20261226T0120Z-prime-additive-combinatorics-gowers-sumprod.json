@@ -1,0 +1,180 @@
+{
+  "branch": "research/prime-additive-combinatorics-gowers-sumprod-20261225",
+  "closed_utc": "2026-12-26T01:23:11+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_additive_combinatorics_gowers_sumprod_20261225/native/target/release/prime_gowers_sumprod",
+        "--seeds",
+        "research/prime_field_additive_combinatorics_gowers_sumprod_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-additive-combinatorics-gowers-sumprod/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T01:20:08+00:00",
+      "wall_s": 6.876
+    }
+  ],
+  "commit": "17a4c0032509ae565f7df2c229a10c6d61c766a4",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T01:20:07+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-additive-combinatorics-gowers-sumprod"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0120Z-prime-additive-combinatorics-gowers-sumprod",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 16,
+      "name": "ctrl1b_u2_ratio",
+      "note": "Control 1B S_quad linear U^2/null ratio (pooled Z=-0.47, U^2-blind)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.9984
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 4,
+      "name": "ctrl1b_11b_u3_8_ratio",
+      "note": "Control 1B S_quad 11b Gowers U^3^8/null explosion (pooled Z=+4478.7)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 28.4189
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 3,
+      "name": "ctrl1c_16b_smooth_gain",
+      "note": "Control 1C F_p* P_L smoothness over random m=2 density at 16b (24.6% mean)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 30.2723
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p2_max_abs_pooled_z",
+      "note": "Panel 2 max |pooled Z| across all 8 (signal, U^2/U^3) channels on 24 E(F_p) curves 8..11b",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.5765
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 24,
+      "name": "p3_s_int_bday_ratio",
+      "note": "Panel 3 S_int |B+_E B|/E_birthday across 24 curves 12..16b (K_Fp=1.98 -> K_E=27.5)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.008
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 24,
+      "name": "p3_s_ap_bday_ratio",
+      "note": "Panel 3 S_ap |B+_E B|/E_birthday across 24 curves 12..16b (K_Fp=1.98 -> K_E=27.9)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0061
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 24,
+      "name": "p3_s_mul_bday_ratio",
+      "note": "Panel 3 S_mul |B+_E B|/E_birthday across 24 curves 12..16b (K_mul=1.00 -> K_E=26.6)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0046
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p3_max_abs_pooled_z_energy",
+      "note": "Panel 3 max |pooled Z(E_E(B))| across S_int, S_ap, S_mul on 24 curves 12..16b",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.3504
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "lean_theorems",
+      "note": "Zero-dep core Lean 4 v4.34.1 constructive theorems (0 sorry, [propext, Quot.sound])",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 87.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1+2+3)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 6.874
+    }
+  ],
+  "problem": "ecdlp:prime-additive-combinatorics-gowers-sumprod",
+  "raw": [
+    {
+      "bytes": 64917,
+      "path": "benchmarks/20261225-prime-additive-combinatorics-gowers-sumprod/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/1a/1ad0b3624b465578eb619c1de115e7a38df416f84f5a213706a635d396925a44",
+      "sha256": "1ad0b3624b465578eb619c1de115e7a38df416f84f5a213706a635d396925a44",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_additive_combinatorics_gowers_sumprod_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_additive_combinatorics_gowers_sumprod_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-additive-combinatorics-gowers-sumprod",
+  "status": "measured",
+  "summary": "Wave 61B E(F_p) additive combinatorics obstruction: P1 Ctrl 1A exact 0.0 formula err (K=1.988, E/L^3=0.6667, Z_U3>=138.8), Ctrl 1B U^2-blind (0.9984x, Z=-0.47, max|Z|=1.39) & U^3-detected (11b U^3^8=28.42x, pooled Z=+4478.7), Ctrl 1C F_p* smoothness 24.6% (30.3x random m=2 at 16b); P2 24 prime-order curves 8..11b exact Bluestein U^2/U^3 across S_int/S_ap/S_mul/cont_x all null (max|pooled Z|=1.5765<2.0); P3 24 curves 12..16b (768/768 affine checks) K_Fp=1.98/K_mul=1.00 decouple to K_E=26.6..27.9 (|B+_E B|/E_bday=1.005..1.008, max|pooled Z_E|=0.3504); P4 87 Lean 4 theorems (0 sorry)",
+  "validation": null
+}

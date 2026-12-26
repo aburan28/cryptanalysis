@@ -1,0 +1,71 @@
+   Compiling cryptanalysis-suite v0.1.0 (/home/adamburan/work/wt-radon-tomography-20261223/suite)
+    Finished `release` profile [optimized] target(s) in 2m 42s
+   Compiling cryptanalysis-suite v0.1.0 (/home/adamburan/work/wt-radon-tomography-20261223/suite)
+warning: function `bi` is never used
+    --> src/cryptanalysis/ic_framework/plane_curve_relations.rs:1563:8
+     |
+1563 |     fn bi(v: i64) -> BigRational {
+     |        ^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `detector_debug_primitive` is never used
+    --> src/cryptanalysis/sym_ir/primitives/mars.rs:1227:8
+     |
+1227 |     fn detector_debug_primitive() -> Primitive {
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: variable `A` should have a snake case name
+   --> src/cryptanalysis/cheon_tail_screen.rs:547:13
+    |
+547 |         let A = a_coeff.rem_euclid(ell as i64) as u64;
+    |             ^ help: convert the identifier to snake case: `a`
+    |
+    = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: variable `B` should have a snake case name
+   --> src/cryptanalysis/cheon_tail_screen.rs:548:13
+    |
+548 |         let B = b_coeff.rem_euclid(ell as i64) as u64;
+    |             ^ help: convert the identifier to snake case: `b`
+
+warning: `cryptanalysis-suite` (lib test) generated 4 warnings
+    Finished `release` profile [optimized] target(s) in 4m 33s
+     Running unittests src/lib.rs (target/release/deps/cryptanalysis_suite-f77b6f1daeb711d0)
+
+running 9 tests
+test cryptanalysis::radon_tomography::tests::actual_line_sampling_matches_the_public_xline ... ok
+test cryptanalysis::radon_tomography::tests::finite_radon_matches_fourier_slices ... ok
+test cryptanalysis::radon_tomography::tests::sparse_dft_recovers_planted_tone_and_parseval ... ok
+test cryptanalysis::radon_tomography::tests::frozen_child_seeds_are_stable_and_distinct ... ok
+test cryptanalysis::radon_tomography::tests::direct_references_replay_same_target_at_growing_orders ... ok
+test cryptanalysis::radon_tomography::tests::negation_matched_null_preserves_symmetry_and_multiset ... ok
+test cryptanalysis::radon_tomography::tests::planted_2d_tone_has_exact_sparse_direction ... ok
+test cryptanalysis::radon_tomography::tests::coordinate_extractor_recovers_curve_and_matched_random_permutation ... ok
+test cryptanalysis::radon_tomography::tests::planted_cosine_and_permutation_controls_recover_exact_direction ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 4593 filtered out; finished in 0.00s
+
+Diff in /home/adamburan/work/wt-radon-tomography-20261223/suite/src/cli/tools/icx/isogeny_class.rs:177:
+         "decomposable_m3": if m3_ok { json!(dec0_m3.iter().filter(|&&b| b).count()) } else { json!(null) },
+     }));
+     let ramified: Vec<&ici::PrimeCensus> = if args.include_ramified {
+-        census.ramified_primes().filter(|c| c.ell <= args.ramified_max_ell).take(args.neighbours).collect()
++        census
++            .ramified_primes()
++            .filter(|c| c.ell <= args.ramified_max_ell)
++            .take(args.neighbours)
++            .collect()
+     } else {
+         Vec::new()
+     };
+Diff in /home/adamburan/work/wt-radon-tomography-20261223/suite/src/cli/tools/icx/isogeny_class.rs:184:
+-    for pc in census.horizontal_primes().take(args.neighbours).chain(ramified) {
++    for pc in census
++        .horizontal_primes()
++        .take(args.neighbours)
++        .chain(ramified)
++    {
+         for (eigen_index, &lam) in pc.eigenvalues.iter().enumerate() {
+             let mut cur = e0;
+             let mut g = g0;

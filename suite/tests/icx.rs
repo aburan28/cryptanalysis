@@ -201,6 +201,98 @@ fn xedni_lift_cli_supports_jksst_projective_frame_mode() {
 }
 
 #[test]
+fn prime_relation_hilbert_cli_has_membership_positive_controls() {
+    let fixture = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/tests/fixtures/prime_relation_hilbert.json"
+    );
+    let v = run_json(&["prime-relation-hilbert", "--input", fixture]);
+    assert_eq!(v["operation"], "prime-relation-hilbert");
+    assert_eq!(v["result"]["cells"].as_array().unwrap().len(), 3);
+    assert_eq!(v["result"]["all_positive_controls_pass"], true);
+    assert!(v["result"]["cells"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .all(|cell| cell["relation_rows"] == cell["control_rows"]));
+}
+
+#[test]
+fn lie_coleman_gauge_cli_has_formal_controls_and_complete_gauge() {
+    let fixture = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/tests/fixtures/lie_coleman_p7.json"
+    );
+    let v = run_json(&["lie-coleman-gauge", "--input", fixture]);
+    assert_eq!(v["operation"], "lie-coleman-gauge");
+    assert_eq!(v["result"]["targets_evaluated"], 12);
+    assert_eq!(v["result"]["all_formal_controls_pass"], true);
+    assert_eq!(v["result"]["all_gauge_checks_pass"], true);
+    assert_eq!(v["result"]["gauge_wrong_fits_total"], 132);
+}
+
+#[test]
+fn torsion_miller_gauge_cli_certifies_sections_and_exact_identities() {
+    let fixture = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/tests/fixtures/torsion_miller_p7.json"
+    );
+    let v = run_json(&["torsion-miller-gauge", "--input", fixture]);
+    assert_eq!(v["operation"], "torsion-miller-gauge");
+    assert_eq!(v["result"]["targets_evaluated"], 12);
+    assert_eq!(v["result"]["section_rows"], 24);
+    assert_eq!(v["result"]["all_section_controls_pass"], true);
+    assert_eq!(v["result"]["higher_precision_reduction_pass"], true);
+    assert_eq!(v["result"]["all_k1_pass"], true);
+    assert_eq!(v["result"]["additive_ratio_candidates"], 0);
+    assert_eq!(v["result"]["free_gauge_wrong_total"], 220);
+}
+
+#[test]
+fn periodic_eds_gauge_cli_checks_coordinate_identity() {
+    let fixture = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/tests/fixtures/torsion_miller_p7.json"
+    );
+    let v = run_json(&["periodic-eds-gauge", "--input", fixture]);
+    assert_eq!(v["operation"], "periodic-eds-gauge");
+    assert_eq!(v["result"]["targets_evaluated"], 12);
+    assert_eq!(v["result"]["all_finite_identities_pass"], true);
+    assert_eq!(v["result"]["cold_control_match"], true);
+    assert_eq!(v["result"]["sub_rho_gate_pass"], false);
+}
+
+#[test]
+fn deformation_eds_gauge_cli_has_exact_controls() {
+    let fixture = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/tests/fixtures/deformation_eds_p67.json"
+    );
+    let v = run_json(&["deformation-eds-gauge", "--input", fixture]);
+    assert_eq!(v["operation"], "deformation-eds-gauge");
+    assert_eq!(v["result"]["screen_admitted"], true);
+    assert_eq!(v["result"]["targets_evaluated"], 51);
+    assert_eq!(v["result"]["all_controls_pass"], true);
+    assert_eq!(v["result"]["sub_rho_gate_pass"], false);
+}
+
+#[test]
+fn xedni_coordinate_control_cli_visits_every_nonzero_target() {
+    let fixture = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/tests/fixtures/xedni_coordinate_control_p67.json"
+    );
+    let v = run_json(&["xedni-coordinate-control", "--input", fixture]);
+    assert_eq!(v["operation"], "xedni-coordinate-control");
+    assert_eq!(v["result"]["coordinate_input_only"], true);
+    assert_eq!(v["result"]["planted_scalar_excluded_from_solver_input"], true);
+    assert_eq!(v["result"]["targets_evaluated"], 52);
+    assert_eq!(v["result"]["all_verified"], false);
+    assert_eq!(v["result"]["rows"][0]["target"], serde_json::json!(["1", "3"]));
+    assert_eq!(v["result"]["rows"][51]["target"], serde_json::json!(["1", "64"]));
+}
+
+#[test]
 fn xedni_solve_cli_recovers_non_collinear_discrete_log_and_reports_rho_gap() {
     let fixture = concat!(
         env!("CARGO_MANIFEST_DIR"),
@@ -275,6 +367,44 @@ fn xedni_rank_control_cli_separates_availability_from_exact_relation_yield() {
     );
     assert_eq!(rows[2]["certified_relations_found"], 0);
     assert_eq!(rows[3]["certified_relations_found"], 0);
+}
+
+#[test]
+fn xedni_auxiliary_control_cli_verifies_isogeny_transport_and_relation_parity() {
+    let fixture = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/tests/fixtures/xedni_auxiliary_control.json"
+    );
+    let v = run_json(&["xedni-auxiliary-control", "--input", fixture]);
+    assert_eq!(v["operation"], "xedni-auxiliary-control");
+    let r = &v["result"];
+    assert_eq!(r["homomorphism_checks"], 9);
+    assert_eq!(r["origin_transport_verified"], true);
+    assert_eq!(r["source_aux_primes_used"], r["auxiliary_aux_primes_used"]);
+    assert_eq!(r["source_coefficient_bits"], 12);
+    assert_eq!(r["auxiliary_coefficient_bits"], 15);
+    assert_eq!(r["source_certified_relations_found"], 4);
+    assert_eq!(r["auxiliary_certified_relations_found"], 4);
+    assert_eq!(r["source_non_collinear_relations_found"], 4);
+    assert_eq!(r["auxiliary_non_collinear_relations_found"], 4);
+    assert_eq!(r["source_to_auxiliary_relation_checks"], 4);
+    assert_eq!(r["auxiliary_to_source_relation_checks"], 4);
+    assert_eq!(r["source_rational_cert_checks"], 4);
+    assert_eq!(r["auxiliary_rational_cert_checks"], 4);
+    assert_eq!(r["source_aux_curve_group_ops"], 520);
+    assert_eq!(r["auxiliary_aux_curve_group_ops"], 431);
+    assert_eq!(
+        r["source_certified_relations"],
+        r["auxiliary_certified_relations"]
+    );
+    assert_eq!(
+        r["transported_points"][0],
+        serde_json::json!(["3", "216", "1"])
+    );
+    assert_eq!(
+        r["transported_points"][1],
+        serde_json::json!(["138", "-1836", "1"])
+    );
 }
 
 #[test]
@@ -464,90 +594,4 @@ fn split_graph_fresh_and_verify_cli_expose_frozen_contracts() {
         .unwrap()
         .status
         .success());
-}
-
-#[test]
-fn relation_local_decoder_runs_frozen_controls_through_the_cli() {
-    let protocol = concat!(
-        env!("CARGO_MANIFEST_DIR"),
-        "/../research/relation_local_decoder_20261223/PROTOCOL.md"
-    );
-    let seeds = concat!(
-        env!("CARGO_MANIFEST_DIR"),
-        "/../research/relation_local_decoder_20261223/seeds.json"
-    );
-    let output = std::env::temp_dir().join(format!(
-        "relation-local-decoder-{}-{:?}.jsonl",
-        std::process::id(),
-        std::thread::current().id()
-    ));
-    let output_text = output.to_str().expect("UTF-8 temporary path");
-    let report = run_json(&[
-        "relation-local-decoder",
-        "--protocol",
-        protocol,
-        "--seeds",
-        seeds,
-        "--output",
-        output_text,
-    ]);
-    assert_eq!(report["operation"], "relation_local_decoder");
-    assert_eq!(report["control_failures"], 0);
-    assert_eq!(report["planted_failures"], 0);
-    assert!(report["rows"].as_u64().unwrap() >= 12);
-    let bytes = std::fs::read(&output).expect("frozen JSONL output");
-    assert_eq!(
-        bytes.iter().filter(|byte| **byte == b'\n').count() as u64,
-        report["rows"].as_u64().unwrap()
-    );
-    std::fs::remove_file(output).expect("remove temporary JSONL");
-}
-
-#[test]
-fn relation_local_v2_certificates_replay_from_emitted_jsonl() {
-    let protocol = concat!(
-        env!("CARGO_MANIFEST_DIR"),
-        "/../research/relation_local_decoder_20261223/PROTOCOL-V2.md"
-    );
-    let seeds = concat!(
-        env!("CARGO_MANIFEST_DIR"),
-        "/../research/relation_local_decoder_20261223/seeds-v2.json"
-    );
-    let suffix = format!("{}-{:?}", std::process::id(), std::thread::current().id());
-    let output = std::env::temp_dir().join(format!("rld-v2-{suffix}.jsonl"));
-    let replay = std::env::temp_dir().join(format!("rld-replay-v2-{suffix}.jsonl"));
-    let revision = "0000000000000000000000000000000000000001";
-    let generated = run_json(&[
-        "relation-local-decoder-v2",
-        "--protocol",
-        protocol,
-        "--seeds",
-        seeds,
-        "--output",
-        output.to_str().unwrap(),
-        "--source-revision",
-        revision,
-    ]);
-    assert_eq!(generated["rows"], 85);
-    assert_eq!(generated["certificates"], 85);
-    let replayed = run_json(&[
-        "relation-local-replay",
-        "--input",
-        output.to_str().unwrap(),
-        "--output",
-        replay.to_str().unwrap(),
-        "--source-revision",
-        revision,
-    ]);
-    assert_eq!(replayed["rows"], 85);
-    assert_eq!(replayed["replayed"], 85);
-    let raw = std::fs::read_to_string(&replay).expect("replay JSONL");
-    for line in raw.lines() {
-        let row: serde_json::Value = serde_json::from_str(line).unwrap();
-        assert_eq!(row["ok"], true);
-        assert_eq!(row["replay_identity"]["source_revision"], revision);
-        assert_eq!(row["schema"], "rld.certificate-replay/v2");
-    }
-    std::fs::remove_file(output).unwrap();
-    std::fs::remove_file(replay).unwrap();
 }

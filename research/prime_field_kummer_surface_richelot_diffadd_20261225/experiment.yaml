@@ -1,0 +1,221 @@
+schema: crypto.experiment/v1
+id: EXP-PKSR-001
+version: 1
+title: Prime-field E(F_p) (2,2)-Richelot gluing, Kummer quartic surface K(C) in P^3, and differential-addition audit
+status: draft
+owner: antigravity-wave66d
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - kummer-surface
+  - richelot-isogeny
+  - genus-2-jacobian
+  - gaudry-index-calculus
+  - differential-addition
+  - lean4
+links:
+  protocol: research/prime_field_kummer_surface_richelot_diffadd_20261225/PROTOCOL.md
+  results: research/prime_field_kummer_surface_richelot_diffadd_20261225/REPORT.md
+question:
+  summary: >-
+    Test whether (2,2)-Richelot gluing of prime-field E_1(F_p) into a genus-2 Jacobian
+    Jac(C)(F_p) and projecting onto the explicit Kummer quartic surface K(C) in P^3 with
+    16-node/16-trope symmetry and fast Gaudry xDBL/xADD yields any smoothness, symmetry, or
+    sub-rho speedup for coordinate-only E_1(F_p) ECDLP, contrasted with the genuine
+    O(p)->O(p^{1/2}) forward split-Jacobian positive control and >= 65 core Lean 4 theorems
+    [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do explicit (2,2)-Richelot-split genus-2 curves (14..22b) verify 100% exact forward
+        and dual gluing identities, Cassels-Flynn and Gaudry Kummer P^3 quartics, 16_6
+        node-trope incidence, and Gaudry xDBL/xADD parity, while delivering a genuine
+        O(p)->O(p^{1/2}) forward split-Jacobian DLP speedup on 30/30 instances (12..20b)
+        [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Under reverse embedding E_1 -> Jac(C) -> K(C), does g=2 Mumford smoothness match
+        (B/p)^2/2, does the 16-trope 2-descent subgroup bias leak zero bits of k, and does
+        live reverse-gluing Gaudry g=2 index calculus degrade strictly to Omega(p^{2/3})..O(p^{4/3})
+        against matched cold E_1(F_p) Pollard rho across 12..18b [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Does odd prime-order gcd(2,r)=1 collapse the 32-element Kummer symmetry group
+        (Z/2Z)^4 x {+-1} strictly to {+-1} (sqrt(2) only, zero 2-torsion overlap), and is
+        projective Gaudry Kummer xDBLADD strictly slower per step than native Montgomery E_1
+        xDBLADD and Jacobian r-adding walks [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can (2,2)-Richelot Phi o hat{Phi}=[2] order preservation, gcd(2,r)=1 2-torsion
+        disjointness, Kummer {+-1} symmetry collapse, g=2 Mumford smoothness lower bounds
+        (B + p^2/B^2 >= c*p^{2/3}, B + p^2/B >= 2p, B^2 + 2p^2/B >= 3p^{4/3}) vs O(p^{1/2})
+        rho, and forward split-Jacobian asymmetry be proved in zero-dep core Lean 4 v4.34.1
+        with >= 65 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        15/15 split curves (14..22b, 3,840 checks) verify 100% exact Richelot dual/forward
+        identities, Cassels-Flynn & Gaudry quartics, 16_6 node-trope incidence, and Gaudry
+        xDBL/xADD vs Cantor arithmetic [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: >-
+        30/30 live hard Jac(C) DLP solves (12..20b) verify [k_rec]D==Q under both forward
+        split-Jacobian (OLS slope [0.38, 0.62]) and generic Jac(C) rho (OLS slope [0.85,
+        1.15]), with >= 40x group-op speedup at 20b [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q2]
+      text: >-
+        Companion-randomized reverse-glued Mumford smoothness matches (B/p)^2/2 within
+        [0.90, 1.10]; all 15 non-trivial tropes show 100% constant +1 Legendre symbol on
+        hat{Phi}(<G_1>, O) vs ~50% on uniform Jac(C), while all 8 Kummer features leak zero
+        k-bits (AUC in [0.46, 0.54], R^2 < 0.01) [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q2]
+      text: >-
+        72/72 live cold E_1 solves (24 targets x 3 solvers, 12..18b) verify [k_rec]G_1==Q_1;
+        cold E_1 Pollard rho (slope [0.38, 0.62]) strictly beats rev_gaudry_opt_fb (slope
+        [0.85, 1.15], >= 20x penalty at 18b) and rev_gaudry_classic_fb (slope [1.15, 1.50],
+        >= 100x penalty at 18b) [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q3]
+      text: >-
+        15/15 split curves confirm hat{Phi}(<G_1>) intersect Jac(C)[2] = {O} and 0/15
+        nonzero 2-torsion translates preserve the subgroup; projective Gaudry Kummer xDBLADD
+        (28 mul+sq) costs >= 2.2x Montgomery E_1 xDBLADD (10 mul+sq) with 1,000/1,000 exact
+        parity [pcc:unverified].
+      confidence: 0.99
+    - id: P6
+      about: [Q4]
+      text: >-
+        lean/KummerSurfaceRichelotDiffAdd.lean compiles under leanprover/lean4:v4.34.1 in
+        < 15 s with >= 65 theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-kummer-surface-richelot-diffadd-20261225
+paths:
+  root: research/prime_field_kummer_surface_richelot_diffadd_20261225
+  out: research/prime_field_kummer_surface_richelot_diffadd_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep Richelot/Kummer/Gaudry engine and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_kummer_surface_richelot_diffadd_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_kummer_surface_richelot_diffadd_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_kummer_surface_richelot_diffadd_20261225/native/target/release/prime_kummer_richelot
+      - --seeds
+      - research/prime_field_kummer_surface_richelot_diffadd_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-kummer-surface-richelot-diffadd/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-kummer-surface-richelot-diffadd/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        15/15 split curves verify 100% exact Richelot, Cassels-Flynn, Gaudry Kummer, and
+        16_6 incidence identities, and 30/30 live forward split-Jacobian solves verify
+        [k_rec]D==Q with OLS slope in [0.38, 0.62] vs generic Jac(C) rho [0.85, 1.15]
+        [pcc:unverified].
+      verdict: >-
+        Exact (2,2)-Richelot gluing, Kummer quartic arithmetic, and genuine O(p)->O(p^{1/2})
+        forward split-Jacobian speedup confirmed [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Companion-randomized Mumford smoothness matches (B/p)^2/2 within [0.90, 1.10],
+        15-trope 2-descent subgroup bias leaks zero k-bits (AUC in [0.46, 0.54]), and 72/72
+        live cold solves confirm cold E_1 Pollard rho beats both reverse-gluing Gaudry g=2
+        solvers with Omega(p^{2/3})..Theta(p^{4/3}) degradation [pcc:unverified].
+      verdict: >-
+        Reverse gluing E_1 -> Jac(C) -> K(C) strictly degrades coordinate-only E_1(F_p)
+        index calculus and exposes zero scalar-correlated Kummer bits [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        15/15 split curves confirm zero non-identity 2-torsion intersection with
+        hat{Phi}(<G_1>), collapsing Kummer symmetry strictly to {+-1}, and projective
+        Gaudry Kummer xDBLADD costs >= 2.2x Montgomery E_1 xDBLADD with 1,000/1,000 parity
+        [pcc:unverified].
+      verdict: >-
+        Kummer 16-element 2-torsion symmetry is unreachable by odd prime-order E_1
+        subgroups and projective Kummer walks are strictly slower per step [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 65 theorems, 0 sorry, and standard
+        axioms only [pcc:unverified].
+      verdict: >-
+        Richelot algebra, gcd(2,r)=1 2-torsion disjointness, {+-1} symmetry collapse, g=2
+        Mumford smoothness lower bounds, and forward/reverse asymmetry certified in core
+        Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Richelot, Cassels-Flynn quartic, Gaudry Kummer xDBL/xADD, or 16_6 incidence mismatch occurs.
+    - Any live forward or reverse DLP solve fails [k_rec]D==Q or [k_rec]G==Q verification.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_kummer_surface_richelot_diffadd_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_kummer_surface_richelot_diffadd_20261225/REPORT.md
+    - research/prime_field_kummer_surface_richelot_diffadd_20261225/REPORT.svg
+    - research/prime_field_kummer_surface_richelot_diffadd_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-kummer-surface-richelot-diffadd
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

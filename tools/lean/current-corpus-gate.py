@@ -1013,6 +1013,10 @@ def check_new_hasse() -> str:
 # change here is a gate change (AGENTS.md, "Mathematical results should
 # include Lean proofs").
 CORE_LEAN_PROJECTS = {
+    "research/cm19_complement_20261215/formal": {
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "library": "CM19",
+    },
     "research/handbook-ff-ic-ideas-20261103/formal": {
         "toolchain": "leanprover/lean4:v4.34.1",
         "library": "HandbookIC",
@@ -1140,21 +1144,12 @@ def check_core_lean_projects(paths: set[str]) -> dict[str, str]:
 # research/xedni_lift_optimizer_20261101 landed with #1376 (2026-11-02) under
 # its own workflow and left this gate red on main until it was admitted here.
 RECEIPT_BOUND_SOURCES = {
-    "research/multipair_cover_20261215/Capacity.lean": {
-        "sha256": "f6766d0cd63897d00999c822e1b5702f1ac7265cdd0718c6af4b720b68638501",
-        "checker": "research/multipair_cover_20261215/verify_capacity.py",
-        "checker_sha256": "b77d846ab7360eb439a14c835e30efc79aa6926879f384f43a48a889760b4c01",
-        "namespace": "Capacity",
-        "theorems": frozenset({"budget", "batch", "construction", "nineteen", "twentySeven",
-                               "splitLists", "saturated", "missing", "noNine", "thirteen"}),
-    },
-    "research/multipair_cover_20261215/MultiPair.lean": {
-        "sha256": "d9c78f8a4c19a2db3fdb0629a2c2db49de067805740870fc179cc93454815713",
-        "checker": "research/multipair_cover_20261215/verify_lean.py",
-        "checker_sha256": "4a4f6ab72fa03755bbdc285bfd9cee83c0615e1dc09d97568a6b5dcca297bef9",
-        "namespace": "MultiPair",
-        "theorems": frozenset({"mem_grid", "distinct", "packed", "sumRows", "count",
-                               "unique", "lower", "valid", "dispersed", "upper", "expanded", "attained"}),
+    "research/prime-pdp-cdclt-membership-20261213/PairCover.lean": {
+        "sha256": "3f1be1123743272ef655a51d92c9a69cfba0e9a52203a582cfb558af1360075f",
+        "checker": "research/prime-pdp-cdclt-membership-20261213/check_pair_cover.py",
+        "checker_sha256": "9ea2113c9ffb78b63fbd0921de8bf2ba652053b7c8079a3ce534e9ba9b46b475",
+        "namespace": "PairCover",
+        "theorems": frozenset({"mem_grid", "distinct", "triangle", "fixed", "progressions", "adaptive"}),
     },
     # Pinned Mathlib project: check every identity, and compile its exact Lake
     # configuration through the same native checker. No frozen corpus pin changes.

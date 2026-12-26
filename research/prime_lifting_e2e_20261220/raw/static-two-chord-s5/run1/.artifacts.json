@@ -1,0 +1,22 @@
+{
+ "schema": "artifacts.manifest/v1",
+ "files": {
+  "planted.full-theory.blocked.cnf": {"sha256": "a0fd873ad22ea52b0b08aad9350c51ef3c73c5298f3f667b58789284fede247b", "bytes": 143819},
+  "planted.full-theory.cnf": {"sha256": "c136e797554e84b55628125916c8431192cda8a9e290e82e3edc67c2505b6e0d", "bytes": 143758},
+  "planted.full-theory.drat": {"sha256": "3e22f78ad12ce08ce0e91e4bab180f434ffe4e82b203b896032b27d645233468", "bytes": 73744},
+  "planted.full-theory.emit.log": {"sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "bytes": 0},
+  "planted.full-theory.replay.json": {"sha256": "e7996e967a7fafad905ce283aaa82a88c03146a51fb84a3ffb18161c85c4e788", "bytes": 596},
+  "planted.full-theory.replay.log": {"sha256": "43bd7283cd8f971daf7f819d954baf147170464d3d5ce058b5bf678dd071137b", "bytes": 53},
+  "planted.full-theory.solution": {"sha256": "1324bee35fb852a41e0b7c2f044049c484514973611025f018fb7d6da281cba2", "bytes": 67},
+  "planted.full-theory.solver.log": {"sha256": "5737e815f94f6d04a0966526d864008ef7deacad13ecdabf39cd356f37a0baf6", "bytes": 14715},
+  "planted.full-theory.unique.drat": {"sha256": "d1ce494e86f9c3b97b20770ded7ebe9b20232ebe2a0c331e797394d3f8d0b3b1", "bytes": 458441},
+  "planted.full-theory.unique.drat-check.log": {"sha256": "a4e5711f245ddbc00430901d3c16ff0572424b039874914daf08c40d301de9b6", "bytes": 376},
+  "planted.full-theory.unique.solution": {"sha256": "bde6e1eede96772c07c8ce29fd18088863815bd043aa59a06f11f5838cf8a162", "bytes": 16},
+  "planted.full-theory.unique.solver.log": {"sha256": "883e54c8899139d70dc9277d62e4afeaabc7bd0e99a6b95fb03d1ea99add0f6b", "bytes": 15744},
+  "planted.two-chord.cnf": {"sha256": "ef323feecb049a41c71e13c8e515e31242cf8eb3a81e775ce5d21b55db8d49e5", "bytes": 3835785},
+  "planted.two-chord.drat.gz": {"sha256": "caa47fcdc8520578ee300d856d955bd09282b9ba7710a0dacc0f2df15de7f670", "bytes": 321485872},
+  "planted.two-chord.emit.log": {"sha256": "365d13bbe2ceafce3b4d1551c2302941d4706fb6c194099833cd6a2b9b1e1119", "bytes": 26},
+  "planted.two-chord.solution": {"sha256": "8fba55cea0f98be36fab7b65349dda867a58aabfcf974a46098f5123830ac5cb", "bytes": 10},
+  "planted.two-chord.solver.log": {"sha256": "be7a9f051bd3a4c63e4922a7ec77b65eb6eb68bcb12a2afdb58c556e0c7c797d", "bytes": 55926}
+ }
+}

@@ -1,0 +1,24 @@
+\input{norm-common}
+\begin{document}
+\heading{THE FULL SPLIT / DM--DQ}{Eight additions, then a check}
+With signs and Frobenius shifts free, splitting an input into both primary components requires exactly eight point additions before recomposition.
+\subhead{Why seven cannot suffice}
+The primary projection $e$ already needs seven additions. If the complementary projection $1-e$ took five, subtracting it from the input would give $e$ in six. The \evidence{dm/tests.stdout}{six-addition search} ruled out the complement across 834,888,384 normalized prefixes. Both outputs therefore require at least seven additions individually. They have distinct kernels and cannot be signed shifts of a single result.
+\subhead{Reducing the cost of each operation}
+The \evidence{dn/tests.stdout}{linear Frobenius map} uses a matrix built with nine extension products. For inversion multiply the ten other conjugates of $x$ to obtain $t$. Since $xt$ is a nonzero base element, $x^{-1}=(xt)^5t$. This \evidence{dp/tests.stdout}{norm formula} saves 5,121 coefficient products and 5,135 accumulations per inversion once the matrix is available.
+\subhead{A different order for the last two sums}
+Of the \evidence{do/tests.stdout}{eighteen sampled words}, one gives the primary output in twelve shifts. Form $Y=\pi X_5+X_4$ and $Z=\pi Y-X_5$. Then $Z$ is the negative of the original seventh sum. The desired output is $\pi^3 Z$. This saves one shift without changing the map.
+\par
+The \evidence{dq/tests.stdout}{matched counts} below include setup, 363 inputs, both output components and a recomposition check. They count polynomial-basis operations before compiler simplifications.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Method & Base products & Accumulations\\
+\midrule
+Powering & 43,508,107 & 43,616,369\\
+Linear Frobenius & 36,679,876 & 36,788,138\\
+Also use norm inversion & 17,066,446 & 17,121,088\\
+Also reorder the sums & 16,710,739 & 16,769,341\\
+\bottomrule\end{tabular}
+\end{center}
+\finishreport
+\end{document}

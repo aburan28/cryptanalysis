@@ -1,0 +1,8 @@
+
+running 1 test
+test eleven::cm19_large_component ... {"generator":[[0,4,4,0,3,5,1,5,2,3,6],[2,6,3,0,4,0,6,5,3,2,0]],"index":9,"primes":[23,710491],"w_generator":[[0,6,0,0,1,4,4,0,6,3,2],[5,2,5,3,2,1,3,0,2,2,1]]}
+{"bit":0,"i":2,"j":1196,"lambda":130625,"line_det":262667,"matrix":[444635,352933,401094,527106],"period":710490,"periods":[5,11,710490],"power":130730160,"u":[92650,340631,420867,617843],"v":[382274,271851,552110,328219]}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.07s
+

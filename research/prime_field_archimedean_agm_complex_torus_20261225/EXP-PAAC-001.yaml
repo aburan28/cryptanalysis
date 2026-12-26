@@ -1,0 +1,201 @@
+schema: crypto.experiment/v1
+id: EXP-PAAC-001
+version: 1
+title: Prime-field E(F_p) Archimedean real/complex torus lifting via Gauss AGM and Carlson R_F elliptic logarithms vs mod-p slope-wraparound destruction
+status: draft
+owner: antigravity-wave63a
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - archimedean-lift
+  - gauss-agm
+  - carlson-rf
+  - elliptic-logarithm
+  - slope-wraparound
+  - lean4
+links:
+  protocol: research/prime_field_archimedean_agm_complex_torus_20261225/PROTOCOL.md
+  results: research/prime_field_archimedean_agm_complex_torus_20261225/REPORT.md
+question:
+  summary: >-
+    Test rigorously whether lifting prime-order E(F_p) to E_R / R and evaluating Gauss AGM
+    and Carlson R_F elliptic logarithms z_R(P)/omega_1 preserves any additive homomorphism,
+    circular harmonic/discrete-log correlation, or small-arc smoothness vs mod-p slope-wraparound
+    destruction [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do positive controls confirm 100.0% exact E(R) homomorphism (<1e-11 across 4,800 pairs),
+        60/60 O(1) E(Q) scalar recovery on 37a1/43a1/53a1, and exact 0.000 vs O(1) integral-to-rational
+        mod-p decoupling on 37a1 [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 24 prime-order E(F_p) curves (12..20b) and 3 real-lift schemes (centered, positive,
+        normalized), does mod-p lifting destroy additive homomorphism (~0.00% preservation) and
+        eliminate all circular correlation, MI, and 512-pt FWHT signal (max |pooled Z| < 2.0) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 16 prime-order curves (12..18b), does an Archimedean small-arc factor base u(P) < tau
+        give zero m=2 relation-yield boost (|pooled Z| < 2.0) and lose strictly to matched W=16
+        Pollard rho across 64/64 verified cold solves [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can torus O(1) recovery soundness, rational denominator-inversion jump, chord-slope wraparound
+        destruction, and small-arc birthday Omega(sqrt(N)) preservation be proved in zero-dep core
+        Lean 4 v4.34.1 with >= 55 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Control 1A hits 4800/4800 (<1e-11), Control 1B hits 60/60 exact O(1) recovery on 37a1/43a1/53a1,
+        and Control 1C hits exact 0.000 error on all integral points vs O(1) jump for d([m]P_0) > 1 [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Homomorphism preservation collapses to < 0.05% across all 24 curves and 3 lift schemes, with
+        |pooled Z| < 2.0 on circular homomorphism correlation and rank-uniformized Rayleigh uniformity [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q2]
+      text: >-
+        Discrete-log circular correlation, MI(u([k]G), k), and 512-pt FWHT peak match 200-perm nulls
+        with max |pooled Z| < 2.0 across all 9 metric-scheme combinations [pcc:unverified].
+      confidence: 0.97
+    - id: P4
+      about: [Q3]
+      text: >-
+        Small-arc factor base B_agm gives m=2 relation yield indistinguishable from matched random
+        factor base (|pooled Z| < 2.0 across 65,536 trials) [pcc:unverified].
+      confidence: 0.97
+    - id: P5
+      about: [Q3]
+      text: >-
+        Across 64/64 verified cold solves (16 curves 12..18b), both agm_arc_m2_ic and pollard_rho_w16
+        scale in [0.45, 0.56], and agm_arc_m2_ic loses strictly in ops30 and wall_ms on 16/16 curves [pcc:unverified].
+      confidence: 0.99
+    - id: P6
+      about: [Q4]
+      text: >-
+        lean/ArchimedeanAgmTorus.lean compiles cleanly under leanprover/lean4:v4.34.1 in < 15 s with
+        >= 55 theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-archimedean-agm-complex-torus-20261225
+paths:
+  root: research/prime_field_archimedean_agm_complex_torus_20261225
+  out: research/prime_field_archimedean_agm_complex_torus_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep Gauss AGM and Carlson R_F crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_archimedean_agm_complex_torus_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_archimedean_agm_complex_torus_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_archimedean_agm_complex_torus_20261225/native/target/release/prime_agm_torus
+      - --seeds
+      - research/prime_field_archimedean_agm_complex_torus_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-archimedean-agm-complex-torus/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-archimedean-agm-complex-torus/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        Control 1A verifies 4800/4800 (<1e-11), Control 1B verifies 60/60 O(1) recovery, and
+        Control 1C shows exact 0.000 error on all integral points vs O(1) jump for d([m]P_0) > 1 [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: Gauss AGM + Carlson R_F realizes exact O(1) real-analytic
+        discrete logarithm on E(R) and E(Q) until denominator wraparound mod p strikes [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Homomorphism preservation < 0.05% across all 24 curves and 3 schemes, and max |pooled Z| < 2.0
+        across circular homomorphism correlation, Rayleigh uniformity, DLog circular correlation,
+        MI, and 512-pt FWHT [pcc:unverified].
+      verdict: >-
+        Negative E(F_p) torus-lift result confirmed: mod-p chord-slope wraparound completely destroys
+        Archimedean homomorphism and circular harmonic structure across all 3 lift schemes [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Small-arc B_agm m=2 relation yield has |pooled Z| < 2.0 across 65,536 trials, and across
+        64/64 verified cold solves agm_arc_m2_ic scales in [0.45, 0.56] and loses strictly to
+        matched W=16 Pollard rho on 16/16 curves [pcc:unverified].
+      verdict: >-
+        Small-arc smoothness refuted: Archimedean arc filtering yields no factor-base advantage
+        and preserves strict Omega(sqrt(N)) complexity [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 55 theorems, 0 sorry, and standard
+        axioms only [pcc:unverified].
+      verdict: >-
+        Torus O(1) recovery, denominator-inversion jump, chord-slope wraparound destruction,
+        and small-arc Omega(sqrt(N)) preservation certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Control 1A error >= 1e-11, Control 1B recovery failure, or Control 1C integral error >= 1e-11.
+    - Any prime-order curve failing primality or [N]G == O verification.
+    - Any Panel 3B solve failing [k_rec]G == Q verification.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_archimedean_agm_complex_torus_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_archimedean_agm_complex_torus_20261225/REPORT.md
+    - research/prime_field_archimedean_agm_complex_torus_20261225/REPORT.svg
+    - research/prime_field_archimedean_agm_complex_torus_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-archimedean-agm-complex-torus
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

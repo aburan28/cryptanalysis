@@ -1,0 +1,12 @@
+Scoped clippy result
+====================
+
+Command:
+  cargo clippy --release --lib --example zhang_binary_net -- -D warnings
+
+Full output: clippy.txt
+Outcome: nonzero exit caused by 40-41 pre-existing errors in unrelated modules.
+No diagnostic in clippy.txt references zhang_binary_net.rs,
+zhang_binary_sphere.rs, or examples/zhang_binary_net.rs after the local
+let-else correction. The full log is retained rather than hiding the unrelated
+failures or modifying their files.

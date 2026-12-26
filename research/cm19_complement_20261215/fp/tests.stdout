@@ -1,0 +1,9 @@
+
+running 1 test
+test kernels::cm19_source_minima ... {"center":67722959,"full":247477182,"hits":[[-7389,-568]],"norm":44264833,"scalar":67722959}
+{"center":-3442849,"full":1254836712,"hits":[[-4822,-1330]],"norm":16394204,"scalar":176311374}
+{"literal_full":1146248297,"product":[30341678,10299946],"product_full":1258279562,"quotient":[-1538,-919]}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 165 filtered out; finished in 0.00s
+

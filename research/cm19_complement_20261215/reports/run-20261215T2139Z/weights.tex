@@ -1,0 +1,38 @@
+\input{weights-common}
+\begin{document}
+\heading{WEIGHTED PROGRAMS / CK--CM}{What is the cheapest shared sum program?}
+The first shared programs lose to cached scalar multiples on 88 of the 1,320 rational matrices. Optimizing signs alone removes those losses. On four of the seven selected matrices, changing the dependency graph saves more.
+\subhead{Stronger controls}
+The \evidence{ck/tests.stdout}{cached control} skips zero terms, reuses multiples across rows and chooses a fixed route for five on each input. The \evidence{cl/tests.stdout}{sign search} tries both orientations of each sum and stores each negation on demand. On all 121 inputs, negating a nonzero form costs 110 field multiplications.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Against cached multiples & Wins & Ties & Losses\\
+\midrule
+First shared program & 1,144 & 88 & 88\\
+Optimized signs & 1,162 & 158 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subhead{Exact minima for the seven split actions}
+Entries count base-field multiplications summed over all input pairs. Add 743,427 for the fixed divisor conversions in each case.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Rows & Cached multiples & Optimized signs & Best graph\\
+\midrule
+$(1,0),(4,1)$ & 52,490 & 49,870 & 49,870\\
+$(1,0),(7,1)$ & 52,600 & 49,980 & 49,980\\
+$(4,6),(4,9)$ & 121,810 & 99,850 & 94,720\\
+$(4,5),(7,9)$ & 121,810 & 99,850 & 94,500\\
+$(9,6),(4,4)$ & 122,690 & 102,580 & 94,720\\
+$(9,5),(7,4)$ & 122,690 & 102,470 & 94,500\\
+$(8,6),(7,4)$ & 140,290 & 78,970 & 78,970\\
+\bottomrule
+\end{tabular}
+\end{center}
+The \evidence{cm/tests.stdout}{graph search} charges 15,750 for independent operands, 18,370 for doubling and 17,490 for other useful proportional operands. Seven additions exceed every initial witness. Removing unused values and repeated sign classes leaves a finite search through six additions.
+\par
+These minima assume fixed affine addition, negation, copies and unlimited storage. They exclude input-dependent tables, alternative coordinate systems and optimization of the conversions.
+\finishreport
+\end{document}

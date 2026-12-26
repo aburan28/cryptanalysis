@@ -1,0 +1,51 @@
+{
+  "study_id": "PRIME-ELLIPTIC-NET-EDS-SOMOS4-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T01:12:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612256103,
+  "streams": {
+    "panel1_linear_net": 202612256111,
+    "panel2_curve_gen": 202612256121,
+    "panel2_ladder_sample": 202612256122,
+    "panel2_div_null": 202612256123,
+    "panel3_curve_gen": 202612256131,
+    "panel3_planted_k": 202612256132,
+    "panel3_rank_targets": 202612256133,
+    "panel3_search_targets": 202612256134,
+    "panel3_rho_walks": 202612256135
+  },
+  "panel1_params": {
+    "char0_curves": ["37a1", "43a1", "53a1"],
+    "n_max_div": 24,
+    "n_max_asymp": 48,
+    "k_recover_min": 5,
+    "k_recover_max": 24,
+    "height_window_radius": 4,
+    "lucas_seq_len": 256,
+    "linear_net_ranks": [8, 16, 32, 64]
+  },
+  "panel2_curve_bits": [
+    8, 8, 8, 9, 9, 9, 10, 10, 10, 11, 11, 11,
+    12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14, 14
+  ],
+  "panel2_params": {
+    "bm_half_lengths": [64, 128, 256, 512],
+    "full_period_max_bits": 10,
+    "ladder_checks_per_curve": 32,
+    "divisibility_max_n": 512
+  },
+  "panel3_curve_bits": [
+    10, 10, 10, 11, 11, 11, 12, 12, 12, 13, 13, 13,
+    14, 14, 15, 15, 16, 16, 16, 17, 17, 18, 18, 18
+  ],
+  "panel3_params": {
+    "planted_grid_size": 24,
+    "full_random_grid_max_bits": 12,
+    "matrix_ranks": [8, 16, 32, 64],
+    "search_curve_indices": [0, 3, 6, 9, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23],
+    "search_targets_per_curve": 4,
+    "rho_walk_width": 16,
+    "near_zero_max_dist": 5
+  }
+}

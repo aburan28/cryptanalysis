@@ -1,0 +1,35 @@
+{
+  "study_id": "PRIME-REAL-INFRASTRUCTURE-CF-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T20:30:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612255601,
+  "streams": {
+    "panel1_curve_gen_exhaustive": 202612255611,
+    "panel1_curve_gen_bounded": 202612255612,
+    "panel1_birational_points": 202612255613,
+    "panel2_g3_curves": 202612255621,
+    "panel2_e2e_targets": 202612255631,
+    "panel2_rho_walks": 202612255632
+  },
+  "panel1_bit_schedule": {
+    "exhaustive_10_14b": [10, 10, 11, 11, 12, 12, 12, 13, 13, 13, 14, 14],
+    "bounded_15_18b": [15, 15, 15, 16, 16, 16, 17, 17, 17, 18, 18, 18]
+  },
+  "panel1_params": {
+    "birational_checks_per_curve": 500,
+    "bounded_cf_steps_per_curve": 5000,
+    "uniformity_histogram_bins": 16
+  },
+  "panel2_g3_params": {
+    "primes": [31, 61, 101, 251],
+    "curves_per_prime": 4,
+    "cf_steps_per_curve": 2000
+  },
+  "panel2_e2e_params": {
+    "bit_schedule": [12, 12, 13, 13, 14, 14, 15, 15, 15, 16, 16, 16, 17, 17, 18, 18],
+    "targets_per_curve": 8,
+    "rho_walk_width": 16,
+    "max_rho_steps_multiplier": 64
+  }
+}

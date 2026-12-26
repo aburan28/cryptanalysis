@@ -1,0 +1,20 @@
+# Pre-Registered Predictions (`PRIME-COPPERSMITH-HOWGRAVE-GRAHAM-SMALL-ROOTS-LLL-EC-WALL-20261225`)
+
+All thresholds and expected ranges below are frozen before implementation and measurement (`[pcc:unverified]`).
+
+- **P1 (Positive Control A — Live `e = 3` Stereotyped RSA Univariate Coppersmith):** Across all `24` synthetic RSA moduli (`36..54b`, `|x_0| < M^{1/3 - 0.08}`), our zero-dependency `BigInt` + `LLL` Howgrave-Graham solver (`m = 3, t = 3, w = 12`) satisfies the exact Howgrave-Graham norm bound `||h(xX)||_2 < M^m / sqrt(w)` on `24/24` (`100.0%`) instances, recovers exact `x_rec == x_0` over `Z` on `24/24` (`100.0%`) instances, and exhibits polynomial-time OLS scaling in `log2(M)` strictly `<< 0.50` (specifically `<= 0.15` in LLL ops / wall time), exponentially outperforming brute force `[pcc:unverified]`.
+  - *Instrument failure threshold:* Any failed root recovery (`< 24/24`), any Howgrave-Graham norm failure, or OLS scaling slope `>= 0.25` `[pcc:unverified]`.
+
+- **P2 (Positive Control B — Partial-Factor RSA & Bivariate Small-Root Recovery):** Across `24` RSA moduli (`36..54b`, `|x_0| < M^{1/4 - 0.05}`), Howgrave-Graham (`m = 5, t = 5, w = 10`) factors `24/24` (`100.0%`) moduli exactly with `24/24` Howgrave-Graham norm satisfaction and OLS slope `<< 0.50` (`<= 0.15`). Across `24` planted bivariate modular congruences `a*x + b*y + c == 0 mod p` (`36..54b`, `|x_0|, |y_0| < p^{1/3}`), bivariate Howgrave-Graham `LLL` recovers `24/24` (`100.0%`) exact `(x_0, y_0)` pairs `[pcc:unverified]`.
+  - *Instrument failure threshold:* Any failed factorization (`< 24/24`) or failed bivariate recovery (`< 24/24`) `[pcc:unverified]`.
+
+- **P3 (Panel 3A — Univariate `P_{DLP}` Degree Wall & Bivariate `S_3` Contradiction Wall):**
+  1. On `16/16` small prime-order curves (`p in [101, 509]`, `N < p`), exact Lagrange interpolation `P_Q(k) == x([k]G) - x(Q) mod p` achieves `100%` evaluation parity with degree `d >= N - 4` (`d / (N - 1) >= 0.96`), collapsing Coppersmith's root bound `N^{1/d} < 2` (`0/16` curves yield any recoverable root `X >= 2`) `[pcc:unverified]`.
+  2. On `28/28` cold prime-order curves (`12..18b`), live `S_3(x_1, x_2; x_Q)` bivariate Howgrave-Graham lattices at `B = ceil(p^{1/3})` violate the Howgrave-Graham norm bound (`0/28` valid short vectors, min norm ratio `>> 1.0`). At `B = ceil(p^{1/4})`, exact smoothness density matches `B^2 / (2p)` (`mean obs/exp` in `[0.80, 1.25]`), and optimistic relation-harvesting work `W_rel = |S| / p_exact(B)` scales at OLS slope `>= 0.72` (expected `[0.72, 0.86]`, strictly `>> 0.50`) `[pcc:unverified]`.
+  - *Falsification of obstruction / positive lead:* If any curve achieved `deg(P_Q) <= log2(N)`, or `>= 1` cold curve satisfied the `S_3` Howgrave-Graham norm at `B = ceil(p^{1/3})`, or `W_rel` scaled at OLS slope `< 0.50` `[pcc:unverified]`.
+
+- **P4 (Panel 3B — Cold Residual Independence Wall):** Across `28` cold curves (`12..18b`, `28,000` cold targets `Q = [k]G`), `0/28` curves show small-coordinate `x(Q) < p^{1/3}` excess above uniform `p^{-2/3}` (`max |Z| < 3.5`), and across `5,600` live `S_3` LLL short-vector norms (`200`/curve), `0/28` curves leak scalar bits (`mean AUC` in `[0.48, 0.52]`, `mean MI_bc <= 0.02` bits, `max |Z| < 3.5`) `[pcc:unverified]`.
+
+- **P5 (Panel 4 — Head-to-Head Dominance of `W = 16` Negation Pollard $\rho$):** Across `28` cold curves (`12..18b`), `W = 16` negation Pollard $\rho$ verifies `112/112` (`100.0%`) exact `[k_rec]G == Q` solves with OLS `ops30` slope in `[0.44, 0.56]` and `O(1)` working memory (`< 2 KiB`), strictly beating cold `S_3` bivariate Coppersmith on `28/28` cold curves `[pcc:unverified]`.
+
+- **P6 (Panel 5 — Zero-Dependency Core Lean 4 Formalization):** `lean/CoppersmithHowgraveGrahamEcWall.lean` compiles cleanly under `leanprover/lean4:v4.34.1` in `< 15 s` with `>= 150` public constructive theorems, `0 sorry`, and standard axioms `[propext, Quot.sound]` only, certifying the constructive Howgrave-Graham lemma, univariate high-degree collapse, bivariate `S_3` `W^4 >= p^3` / `W^6 >= p^5` contradiction walls, and `secp256k1` `W >= 2^{192}` (`+64` bits worse than Pollard $\rho$) `[pcc:unverified]`.

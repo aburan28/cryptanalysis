@@ -1,0 +1,24 @@
+\input{prime-common}
+\begin{document}
+\heading{PRIME TRANSITIONS / GQ--HB}{Degree 23 connects 95,920 polarized classes}
+For the CM19 trace kernel over $\mathbf F_7$, one repeated isogeny rule visits every class in the exceptional graph family from all full-order principal sources. Each step preserves rational points bijectively. Degree 23 is the smallest possible bound on the degree of each step within the family.
+\subhead{Where the count comes from}
+The \evidence{gu/tests.stdout}{odd character product} gives relative class number 55. The unit \evidence{gs/tests.stdout}{signature rank} is nine. The narrow class norm argument gives 55 rational principal sources. The \evidence{gv/tests.stdout}{ideal search} proves independence from the first five sources. Each source contributes \evidence{gt/tests.stdout}{1,744 polarized classes} for the chosen pair of exceptional primes.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Transition & Degree & Polarized cycles\\
+\midrule
+\evidence{hb/tests.stdout}{Corrected step at eleven} & 11 & 11\\
+\evidence{gx/tests.stdout}{Ten factors above 23} & $23^{10}$ & 8\\
+\evidence{gy/tests.stdout}{Composite} & $11\cdot23^{10}$ & 1\\
+\evidence{ha/tests.stdout}{Prime with $(\pi,\sigma)=(11,9)$} & 23 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subhead{The prime transition}
+Multiply by $S_3^5 S_5^5$ and take the indicated prime quotient. The correction has component ratio 4175. Of ten \evidence{gz/tests.stdout}{real primes}, two admit a correction. Three orientations retain the full rational group. Only one yields a single cycle. For smaller degrees the underlying source class cannot move between the eleven cosets of the order-five subgroup.
+\par
+The \evidence{gq/tests.stdout}{union test} and \evidence{gr/tests.stdout}{specified-graph test} use finite torsion arithmetic. The class and polarization arguments are written proofs. Smooth Jacobian models, evaluation at arbitrary intermediate points and any discrete logarithm advantage remain open.
+\finishreport
+\end{document}

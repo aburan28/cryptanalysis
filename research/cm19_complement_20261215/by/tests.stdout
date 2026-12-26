@@ -1,0 +1,32 @@
+
+running 1 test
+test kernels::cm19_full_lifts ... {"depth":0,"early":1,"first":[null,null,null,null,null,null,null,null,null,null],"hits":[],"late":68}
+{"depth":1,"early":24,"first":[null,null,null,null,null,null,null,null,null,null],"hits":[],"late":68}
+{"depth":2,"early":24,"first":[null,null,null,null,null,null,null,null,null,null],"hits":[],"late":312}
+{"depth":3,"early":68,"first":[null,null,null,null,null,null,null,null,null,null],"hits":[],"late":312}
+{"depth":4,"early":68,"first":[null,null,null,null,null,null,null,null,null,null],"hits":[],"late":964}
+{"depth":5,"early":208,"first":[null,null,null,null,null,null,null,null,null,null],"hits":[],"late":964}
+{"depth":6,"early":208,"first":[null,null,null,null,null,null,null,null,null,null],"hits":[],"late":2960}
+{"depth":7,"early":660,"first":[null,null,null,null,null,null,null,null,null,null],"hits":[],"late":2960}
+{"depth":8,"early":660,"first":[null,null,null,null,null,null,null,null,null,null],"hits":[],"late":9108}
+{"depth":9,"early":1928,"first":[null,null,null,null,null,null,null,null,null,null],"hits":[],"late":9108}
+{"depth":10,"early":1928,"first":[null,null,null,null,null,null,null,null,null,null],"hits":[],"late":26968}
+{"depth":11,"k":2,"matrix":[[-3558,-345],[-2112,-1155],[-1011,-1308],[2820,-147]],"steps":[34,30,1,17,6,25,10,34,20,3,34,167]}
+{"depth":11,"k":9,"matrix":[[-1303,183],[-1012,-803],[-3102,-1296],[1866,-183]],"steps":[29,14,17,0,17,5,36,38,38,18,0,167]}
+{"depth":11,"early":5812,"first":[null,11,null,null,null,null,null,null,11,null],"hits":[2,9],"late":26968}
+{"depth":12,"k":5,"matrix":[[-247,579],[704,385],[-2508,288],[-3876,-579]],"steps":[29,8,33,23,6,37,29,10,23,9,18,0,167]}
+{"depth":12,"k":6,"matrix":[[523,-1280],[4928,638],[6964,1486],[1115,2372]],"steps":[32,16,3,39,34,23,1,25,8,20,4,34,167]}
+{"depth":12,"early":5812,"first":[null,11,null,null,12,12,null,null,11,null],"hits":[5,6],"late":79356}
+{"depth":13,"k":4,"matrix":[[-225,-774],[4884,1650],[4356,2862],[-6945,774]],"steps":[25,10,38,39,20,5,25,11,20,3,32,19,13,167]}
+{"depth":13,"k":7,"matrix":[[-4416,513],[-6864,-2937],[-2265,-780],[4470,-477]],"steps":[29,2,35,18,10,38,16,8,28,14,35,19,13,167]}
+{"depth":13,"early":17568,"first":[null,11,null,13,12,12,13,null,11,null],"hits":[4,7],"late":79356}
+{"depth":14,"k":1,"matrix":[[-13227,1701],[-14762,-4719],[-8448,-7929],[7927,-1701]],"steps":[25,10,25,6,28,1,31,11,24,11,32,16,4,34,167]}
+{"depth":14,"k":10,"matrix":[[6,1173],[-9812,-1925],[-7809,1134],[-5430,-4789]],"steps":[25,4,25,6,38,39,24,8,38,33,25,5,25,13,167]}
+{"depth":14,"early":17568,"first":[14,11,null,13,12,12,13,null,11,14],"hits":[1,10],"late":231280}
+{"depth":15,"k":3,"matrix":[[2701,898],[-4972,-3982],[-15400,-6422],[18421,-898]],"steps":[32,18,13,35,33,16,11,17,12,29,3,38,21,4,36,167]}
+{"depth":15,"k":8,"matrix":[[10005,1701],[-8976,1111],[-11010,5787],[-21699,-9497]],"steps":[25,4,38,23,11,35,38,31,12,33,24,8,37,34,34,167]}
+{"depth":15,"early":52388,"first":[14,11,15,13,12,12,13,15,11,14],"hits":[3,8],"late":231280}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 69 filtered out; finished in 1.05s
+

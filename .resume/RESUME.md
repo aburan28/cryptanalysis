@@ -1,219 +1,180 @@
-# Resume: cryptanalysis @ opencode/curve125-wide-rho-20261219
+# Resume: fixed-genus prime-field inversion research
 
 ## Goal
-Break the ecdlp.live **curve125** daily challenge (p = 2^125 - 9, 123-bit
-prime-order subgroup, cofactor 4) with this repo's tooling: wide prime-order
-Pollard rho (q < 2^256), the curve125 public-challenge fixture, and a CUDA
-Blackwell (sm_120) two-limb device Montgomery rho kernel; recover d for the
-round-34945012 target Q and verify [d]G = Q. Worktree
-`/home/adamburan/work/wt-curve125-wide-rho-20261219`, branch
-`opencode/curve125-wide-rho-20261219`, draft PR
-https://github.com/isogeny-labs/cryptanalysis/pull/3093, Conductor task
-`T-806`.
+Establish a classical generic fixed-genus g>=2 prime-field DLP/index-calculus algorithm with expected p^{o(1)} total work, including setup, relation collection, linear algebra and verification. Keep the goal active until a full proof or user stop. No such proof exists.
 
 ## Lead / hypothesis
-No structural shortcut exists (checked 2026-12-19): embedding degree > 24
-(no MOV), Frobenius discriminant ~ 2^125 (no efficient CM endomorphism, no
-GLV), not anomalous, n prime. Generic Pollard rho at ~2^61 group operations
-is the only known path — matching the site's "~2^61 ops". The challenge is
-public (ecdlp.live API: curve params, daily drand-derived Q, proof rules),
-so it is inside the repo's authorized target scope.
+Latest bounded-digit Wagner follow-on: an oversupplied digit box with t=2^a=Theta(sqrt(log p)), B=t^2 and digit bound D nearest exp(g log p/(t(a+1))) supplies t explicit leaf lists of size N^(1/(a+1)+o(1))=p^o, while its mean target occupancy tends to infinity. The existing character second-moment argument yields average empty-target fraction o(1), but no search. A deterministic filter gate now says that any bucket A of size M=N/H_0 with |A+A|<=C M has some nontrivial normalized group-character coefficient of squared magnitude at least (H_0/C-1)/(H_0-1); if every nontrivial coefficient is <=epsilon and epsilon^2 H_0=o(1), then |A+A|=(1-o(1))N. Thus Fourier-flat coordinate buckets cannot supply constant-carry Wagner filtering. A twisted character-sum bound for rational-coordinate interval buckets is a separate unproved obligation. Both additions are prose-marked unverified. Next: seek an explicit coordinate bucket with constant Fourier bias and a computable nested target-steering law, or prove a uniform twisted character-sum bound for the proposed bucket family. Do not infer a DLP algorithm from leaf supply alone.
 
-## Current state (all committed and pushed on the branch)
+Hyperelliptic leading-Mumford-coordinate follow-on: on odd-degree C:y^2=f(x), the negative X^(g-1) coefficient of the full-degree reduced u-polynomial is the sum of support abscissae. For any nontrivial J(F_p) character chi and additive parameter t, its weighted sum over full-degree reduced classes equals a degree-g effective-divisor coefficient of the rank-one curve L-function for the Lang character sheaf times Artin--Schreier(t*x), up to O_g(p^(g-1)) exceptional effective divisors. Standard fixed-conductor curve RH bounds the coefficient by O_g(p^(g/2)), hence the total by O_g(p^(g-1)) for g>=2. Ordinary intervals of this Mumford coordinate with H_0=p^o buckets therefore have normalized nontrivial group Fourier coefficients O_g(H_0 log p/p). The cross-energy identity then shows their sum with any comparably sized partner occupies (1-o(1))N classes. This screens that specific coordinate-interval Wagner bucket; it does not construct a filter or a DLP algorithm. The sheaf argument is prose-marked unverified and has not been Lean-formalized. Next test: examine nonlinear or high-degree coordinate buckets that might have constant character bias and a certified nested addition law.
 
-0. **PR #3093 status (2026-12-20)**: owner marked it ready-for-review at
-   00:58Z. The pushed branch did NOT compile (6440a2b6f's gpu_rho.c calls
-   wrho_tab_*/cw_rho_resolve_collision whose definitions/declarations the
-   previous session left uncommitted); fix commit c3f066891f exports the
-   shared helper layer — clean CUDA 13.5 rebuild + ctest 25/25 pass.
-   Merge of origin/main resolved (ACTIVE.md auto; 2026-12-19 session log
-   kept both sections). Merge is BLOCKED by a repo ruleset: "3 of 3
-   required status checks are failing" — every check on main and here fails
-   with "The job was not started because an Actions budget is preventing
-   further use" (org Actions budget exhausted since ~21:26Z Dec 19; last
-   green commit 85b616e3d2). Evidence comment on the PR
-   (#issuecomment-7879124188). Needs the owner to raise/reset the Actions
-   budget (or relax the ruleset), then `gh pr merge 3093 --merge
-   --match-head-commit <head>`. The 2026-12-20 session log
-   (docs/session-logs/2026-12-20.md) is written but UNTRACKED — the
-   non-draft freeze blocks adding .md files to the ready PR; it goes in a
-   follow-up PR after #3093 merges.
-1. `ca_wrho_solve_u256` (C wide layer): wide rho for prime subgroup orders
-   q < 2^256 — commit ec138a30d. `ca wide rho --q <256-bit>` CLI + FFI
-   `caw_rho_u256`. Tests: fp-j0-b80 known-log solve (0x13da recovered),
-   curve125 capped walk. Full C suite 25/25.
-2. Wide two-limb CUDA rho (p < 2^128, q < 2^128): commit 6440a2b6f —
-   `cuda/ca_device.cuh` (2-limb Montgomery CIOS + wide walk body), wide
-   driver with checkpoint/resume (`src/gpu_rho.c`), CUDA + emulator
-   backends, `ca wide gpu-rho` CLI with `--checkpoint/--progress-secs/
-   --checkpoint-secs`, `ca_gpu_wrho_solve[_checkpointed]`. CMake: sm_120
-   added (CUDA 13 dropped sm_70) + CUDA include path fix for gpu_cuda.c.
-   Verified: device arithmetic parity vs ca_u256 (3 two-limb primes),
-   walk invariant with negation map, known-log end-to-end solve on
-   fp-j0-b80 through emulator AND CUDA on RTX PRO 6000 Blackwell (sm_120).
-3. curve125 corpus fixture: commit c9b059fdc — `challenges/ecc/generate.py`
-   `build_published()` + regenerated corpus (264 curves; validate.py passes
-   all 97 prime-field records) + session log.
-4. Throughput record: commit 30a2d529f —
-   `benchmarks/records/20261219T2332Z-curve125-wide-gpu-rho-throughput.json`
-   (censored by max_ops by design): ~9.8e8 walk steps/s on one RTX PRO 6000
-   Blackwell co-tenanting with vLLM; ~6.2e8 on RTX PRO 4500 with the
-   ECC2K-130 GPU walk. CA_GPU_W sweep: W=8 default (W=4 slower 6.6e8; W=16
-   ~13% faster on free VRAM but OOMs on the vLLM-loaded device; W=32 n/a).
+Generic-curve trace-coordinate extension: on any fixed-genus smooth C with rational P0, choose nonconstant f in L((g+1)P0). The Abel map Sym^g(C)->Pic^g(C) is birational, so outside O_g(p^(g-1)) special divisors and those containing P0, each class has a unique effective D_A of degree g and a computable candidate label s_f(A)=sum_(P in D_A)f(P). The same Lang-character times Artin--Schreier(t*f) L-function has fixed conductor and degree-g coefficient O_g(p^(g/2)); exceptional correction O_g(p^(g-1)) yields the same Fourier-flat interval bucket and almost-full cross-sumsets. This includes nonhyperelliptic curves, but only this trace-coordinate filter family. Uniform exceptional-locus complexity, efficient evaluation, and sheaf details remain prose-marked unverified; no Lean proof or inverter. Next: look for coordinate buckets outside additive trace-coordinate functions that have constant group-character bias and a nested addition law, or test the generic-curve sheaf/exception argument with a separately frozen deterministic control.
 
-## Key commands
-- Build (CPU): `cmake -B /tmp/ca-build-cpu -DCA_CUDA=OFF && cmake --build /tmp/ca-build-cpu -j 8`
-- Build (CUDA): `PATH=/usr/local/cuda-13.5/bin:$PATH cmake -B /tmp/ca-build-cuda -DCA_CUDA=ON -DCMAKE_CUDA_COMPILER=/usr/local/cuda-13.5/bin/nvcc && cmake --build /tmp/ca-build-cuda -j 8`
-- Known-log check (fast, any machine):
-  `/tmp/ca-build-cuda/ca wide gpu-rho --group ec --p 0x80000000000000e7e4ef --a 0 --b 1 --order 0xd45d87bf --g 0x2d63e96ced26c67e4fc4,0xd3692280f3b60fba508 --h 0x7e28c808c27f1f1075a9,0x7303ff317da8f25e2c15 --backend cuda --seed 1`
-  → expect x = 5082.
-- curve125 run (durable):
-  `/tmp/ca-build-cuda/ca wide gpu-rho --group ec --p 0x1ffffffffffffffffffffffffffffff7 --a 0x15555555555555555555555341571e0f --b 0x0f684bda12f684bda1308f79f3c0fd9b --order 0x07fffffffffffffff86372349fbba0eb --g 0x15555555555555555555555555562a79,0x0b976324a6df18ef4c6bca2f90249a7e --h <Qx>,<Qy> --backend cuda --device 0 --seed <S> --checkpoint <path> --checkpoint-secs 3600`
-- Target Q (round 34945012, 2026-12-19): x = 0x1419a442bac286d44546ce4d1f9dde63, y = 0x0b6d4720701f57fb2195f9915db5d7e8 (also in challenges/ecc/curves/curve125.json). A fresh daily Q comes from https://ecdlp.live/api/curve/curve125 (round + randomness in the response).
-- Verify a recovered d: `ca wide rho`-style scalar replay — the solvers already verify [d]G == Q before returning; for the record, re-run the C library's verify or the suite's checker.
+Second elementary-coordinate follow-on: for the same generic divisor set s1=sum_D f, s2=sum_D f^2, e2=(s1^2-s2)/2. For t!=0, a quadratic Gauss expansion of psi(t s1^2/2) has p coefficients of magnitude p^-1/2. Apply it to the full degree-g effective-divisor sum before subtracting exceptional divisors. Each inner phase is an additive trace of v f - t f^2/2, whose rank-one curve L-function has fixed conductor and coefficient O_g(p^(g/2)); total O_g(p^((g+1)/2)), plus O_g(p^(g-1)) exceptional correction. Thus an H_0=p^o interval bucket of e2 has normalized group Fourier bias O_g(H_0 log p (p^(-(g-1)/2)+p^-1)), enough for almost-full cross-sumsets. On odd-degree hyperelliptic curves this is u_(g-2), so both u coefficients in genus 2 are screened. Prose-marked unverified, no algorithm. Next: assess higher elementary symmetric coefficients or a genuinely non-Fourier-flat coordinate bucket with a nested addition law; avoid repeating the trace-coordinate filter family.
 
-## wrx90 runner farm (diagnosed + restored 2026-12-20 ~04:45Z)
-- 12 org-level runners on this box (~/actions-runner/*, systemd units
-  actions-runner-{crypto,wrx90-2..12}.service, 1 CPU / 8 GB slice cap on
-  actions-runner.slice).
-- wrx90-9..12 were stopped+disabled at 03:28Z by an interactive shell on
-  this machine; wrx90-8 stopped ~04:27Z (clean stop: NRestarts=0 with
-  Restart=always). The farm slice had hit its 8 GB cap (5.6 GB of it
-  reclaimable page cache; 22 OOM kills on record) — the downsizing was
-  capacity management.
-- All five restored (enable --now); 12 online at 04:44Z, immediately
-  picking up backlog jobs. Repo queue: 656 queued runs incl. wrx90-label
-  jobs back to 2026-10-10 — the curve125 CI job (run 50577626636) waits
-  behind that backlog; it is the demo layer, not the solve.
-- If OOM kills resume in the slice, downsize again or raise the slice cap
-  (owner decision; the resource rule is to shrink footprints first).
+All-elementary-coordinate extension: Newton identities give e_k=(-1)^(k-1)s_k/k+R_k(s1,...,s_(k-1)) for 1<=k<=g. At p>g(g+1), Fourier expand psi(t R_k) on F_p^(k-1); Parseval bounds the coefficient l1 norm by p^((k-1)/2). Each inner effective-divisor sum is a rank-one curve L-function coefficient for h=(-1)^(k-1)t f^k/k+sum_(j<k)v_j f^j with leading pole kd<p, hence O_g(p^(g/2)). Charge O_g(p^(g-1)) exceptional divisors only after the full expansion. The twisted sum is O_g(p^((g+k-1)/2)+p^(g-1))<=O_g(p^(g-1/2)); interval buckets of e_k with H_0=p^o have Fourier bias O_g(H_0 log p/sqrt p), and nearly full cross-sumsets. For odd-degree hyperelliptic f=x, this screens ordinary intervals of every Mumford u coefficient in any fixed genus, including 2-7. Unverified prose, no Lean proof, no inverter. Next: focus on v coordinates or genuinely nonlinear target-conditioned filters and, more importantly, the compact positive/empty inverter; do not repeat u-coordinate interval buckets.
 
-## eccp-109 Runpod fleet (launched 2026-12-20 ~05:30Z; 20/20 solving ~07:50Z)
-- Owner approved: solve eccp-109 (Certicom 1997 Level I, re-run daily by
-  ecdlp.live; p = 0x1bd579792b380b5b521e6d9fb599, 109-bit prime subgroup,
-  work ~2^54 ops) on Runpod while wrx90 keeps grinding curve125.
-- Driver: /var/tmp/opencode/eccp109-fleet/fleet.py (launch|status|stop,
-  state.json beside it). 30 pods, RTX 5090 preferred / 4090 fallback with
-  capacity retry; each pod gets a unique seed (0x9ECC109000000000+i), a
-  slim 9.3MB build tree shipped over ssh, and a detached script: CUDA
-  12.8 toolkit -> build ca at W=16 -> checkpointed solve
-  (/root/eccp109.ckpt, hourly) until collision -> /root/result.json.
-  Pod cap 192h (stopAt); budget guard $2000 (expected ~$1200).
-- Target: round 34973812's Q (x = 0x160edbefdc86983c2e7e59467494,
-  y = 0x12511a730529d62b0879ac923c36). Rounds rotate daily; the Dec-8
-  all-time record (Hatted_Magi, round 34628212) shows past-round solves
-  are recorded.
-- On solve: verify [d]G == Q with an independent Python point-multiplication
-  (not the solver binary), then submission message
-  `ecdlp.live|v1|eccp-109|<round>|<handle>` ECDSA-SHA256 P1363 low-s —
-  OWNER HANDLE STILL NEEDED (also for curve125).
-- Pilot pod eccp109-pilot deleted before the fleet launch; ssh verified
-  direct+proxy on a test pod (account key registration works).
-- Slim build tree verified: /var/tmp/slim (CMakeLists+cmake+src+include+
-  cuda+tools) configures and builds `ca` standalone; git optional.
-- **Fleet state (~08:20Z)**: 6 pods WALKING — 3x RTX 5090 at
-  **3.87e9 ops/s** and 3x RTX 4090 at **~2.9e9 ops/s** (steady state,
-  W=16; the 4090s are near-parity at half the price — best $/op so far),
-  ~$3.09/hr combined, ~2.0e10 ops/s total. 14 pods died with
-  `cudaGetDeviceCount` -> 999: their hosts ship a broken nvidia-uvm
-  (/dev/nvidia-uvm open returns EIO while nvidia-smi looks fine; kernel
-  module == userland version, so not a skew) — terminated. A background
-  `fleet.py replace` watcher (pid in replace.log) keeps trying up to 14
-  replacements; each new pod is cuInit health-probed BEFORE shipping, so
-  broken hosts are rejected in seconds.
-- ETA at 6 pods: mean ~10-12 days (work 1.8-2.0e16), median ~7 days,
-  cost ~$750-900; if the replacements land (~20 pods total) it drops to
-  ~1-2 days at similar cost.
-- Driver bugs found and fixed en route: urllib 403 (site blocks the
-  default UA — send a User-Agent); 12 MB base64 ship argument exceeded
-  the per-arg limit (pipe the tarball over ssh stdin); the adopted-pod
-  probe `pgrep -f 'wide gpu-rho'` matched the probe's own shell (bracket
-  trick `ca[ ]wide` + HAVE_LOG file check now); launch records kept pod
-  ids through failures.
+- E2E evaluator recovered and replayed 52/52 coordinate-only targets with zero errors, complete work and
+  byte-identical repeats. Aggregate 94 lifts, 55 certified relations, 52 non-collinear; work/rho
+  795.4537786774625. This is machinery validation only. `[pcc:unverified]`
+- Both N=8 and N=12 reports passed all nine degree-N membership positive controls and had
+  signal_count=0. N=8 raw SHA-256 `c6694c40e6fa4c690e3cbaa73540cb18d2862f97172c876bbb0ccfdc8eaf9cfe`;
+  N=12 raw SHA-256 `2b92124eac00d4e9c7f3d71ae9c2b7c3929c4912febff2843aed74dad5768d1f`.
+  Raw objects are verified in `/mnt/nas-data/artifacts/store` with committed/staged manifests.
+  `[pcc:unverified]`
+- Cayley--Bacharach is a previously explored route (merged cryptanalysis#1846), with 960/960 forced
+  hyperplane relations and no scaling benefit; do not repeat it. `[pcc:unverified]`
+- The registered XEDNI-FF-DEG2 proposal was not run: its admission rule asks for a derived exponent
+  below1/2 before measurement, while its registered prediction is at least1. No such derivation is
+  available. This is an unmet premise, not an empirical null.
+- Final source cleanup rebuilt ca-icx as
+  `34dfbf021d49655414b82ae1063eed59f07e07923065a0646179f080c64eb680`; focused tests pass13/13 Xedni
+  library,2/2 rank library,9/9 Xedni CLI and1/1 rank CLI. Full Clippy retains41 unrelated pre-existing
+  diagnostics, with none in the new rank module. Build/test and Clippy logs are NAS-backed under
+  `raw/qualification/`. `[pcc:unverified]`
+- Combined `REPORT.md`, inspected SVG/PDF/PNG and `render_report.py` are complete. Prose lint has0
+  findings; all8 raw report/log objects and the rendered PDF/PNG verify on NAS. `[pcc:unverified]`
+- Hashed-tensor coordinate machinery is implemented in `coordinate.rs` with `coordinate-control` and
+  `verify-coordinate`. Complete tensor package tests pass194/194, strict Clippy and format pass, and the
+  declared Rust1.85 all-target build passes. Strict Rustdoc retains four pre-existing broken links in
+  binary.rs/reduction.rs/structured.rs. Qualification logs are NAS-backed. `[pcc:unverified]`
+- Tensor release binary SHA-256 `cfab2b173a2f338ce3cdae26f70ea6b1012b4e2db78c38959c2369e62c985de2`.
+  Frozen protocol SHA-256 `5501bb5138a4cfc04b2bdd94b0f34e692c5ff246bb651426640ec1f100e613ed`;
+  input SHA-256 `0ed4d83a4d8c4e9ea5cae4f42311d7d67c8e88af14f7f06e8a8256a490317f57`.
+- Frozen F5 tensor control completed6/6 with zero solver/replay errors, byte-identical reports and separate
+  replay of both. Raw SHA-256 `fcae09192ddccdb71851f1d109ebd72532c6d2384ff044f110eeae1fa5f14270`.
+  Aggregate solver/replay work872816/6437;78 relations; all rows used Functional backend with zero public
+  contractions and zero recursive calls. This is finite machinery evidence only. `[pcc:unverified]`
+- Frozen F67 tensor control completed52/52 with zero solver/replay errors, byte-identical reports and
+  separate replay of both. Raw SHA-256 `276f6ceaddc4158b87674e3bc1bc1f55dfbcb7f542e212f74ee9e3bc4713f634`.
+  Aggregate solver/replay work212169737/184214;2136 relations; all52 rows used Functional backend with zero
+  recursive calls. `[pcc:unverified]`
+- F67 protocol/input/instrument are complete and raw files are NAS-backed. Both tensor panels are finite
+  correctness controls; neither exercises the Recursive backend or validates a speedup.
+- Static two-chord native replay is implemented and qualified:14 Rust crate tests and4 existing Python
+  emitter tests pass; full planted circuit witness replay passes and a corrupted auxiliary assignment is
+  rejected. Rust1.78 all-target check passes. Strict Clippy retains five pre-existing library findings and
+  none in the new replay binary. Qualification preceded any SAT solver run. `[pcc:unverified]`
+- First static invocation baseline planted returned SAT with selector0x2eddf, native4101-clause/group replay
+  passed, and the blocked-selector continuation was UNSAT with independent DRAT verification. Baseline
+  counters decisions403, conflicts1070, propagations781. Compact planted hit the300-second limit with
+  decisions8215419, conflicts2526635 and propagations1254444688, returning UNKNOWN; invocation1 is unresolved.
+  `[pcc:unverified]`
+- Run2 also returned UNKNOWN with8160310 decisions,2474377 conflicts and1227726963 propagations. Independent
+  Kissat4.0.3-2 returned UNKNOWN at300 seconds with5475994 decisions,1762310 conflicts and622144702
+  propagations. All37 solver-run evidence objects are NAS-verified, including compressed incomplete DRAT
+  artifacts. The compact solver-admission lead is unresolved; no null cases were reached. `[pcc:unverified]`
+- Baseline binary SHA-256 `fc852a5e663e2aa897bd961d74b9c4e7f86cb9ddc10d8555570eb1cf8cdd5f08`;
+  replay binary `a80878067c8416fb8613195a1fbb339c6ac479562a6d5ea65644b25c1d773eeb`; CaDiCaL2.1.3
+  binary `4acf586001aa286dff6e1a390a273023c3160f0175aba2693e3e6a0065089e70`; drat-trim binary
+  `e0be57a73addb80cd2e9321c7c42c17e2d52065fad7ca4c0799e63584101a1a6`.
+- Functional modular-reduction emitter is implemented and qualified. All17 native crate tests and4 existing
+  emitter tests pass, including all25 F5 pairs per operation, production auxiliary definedness and complete
+  planted clause replay. Final CNF has101381 variables,358310 clauses and SHA-256
+  `20ba269b5dd0febc8a80ff00b00b61f2a3ce437867cebfb0eabaa22d85aafcf1`; full native group replay passes and
+  corrupted auxiliary input is rejected. `[pcc:unverified]`
+- Functional emitter binary SHA-256 `fc92d0d99a57f1d26567969e30db2066979b14a4e575d81f2fc6a4f681ce210a`;
+  replay binary `ab0a1754d97b300c53d3cd6aee34c4060fe661ad76566e409cdf2dbf9e5de10e`. Rust1.78 all-target
+  check passes; strict Clippy retains five pre-existing library findings and none in the new emitter. No
+  functional solver run has occurred. `[pcc:unverified]`
+- Frozen Lie/Coleman F67 reports are byte-identical with SHA-256
+  `7b09cf704a9c05d20e260d23c36e63e805d6423595ba02255c71c9d9d0b4646e`. All52 targets and formal controls
+  completed with zero errors. Linear/quadratic replay hit4/52 and6/52 rows, while all2652 wrong-candidate
+  gauge checks fit. No all-target recovery or sub-rho algorithm resulted. `[pcc:unverified]`
+- `tools/benchrec.py gate` is blocked by the pre-existing integrity exclusion on
+  `benchmarks/records/20261104T0352Z-descent-walks-k0n53.json`; HEAD and origin/main have the same blob
+  and this branch changes no benchmark files. Do not repair that unrelated record in this branch.
+- Use `CHECKPOINT_TRANSPORT=git` and `ARTIFACTS_REMOTE=file:///mnt/nas-data/artifacts/store`. Cargo
+  targets stay local; obsolete prime-field Cargo caches were removed to recover root disk space.
 
-## Runs in flight
-- **wrx90 durable runs**: `curve125-wrx90-d0` ACTIVE on device 0 (RTX
-  PRO 6000 Max-Q, vLLM co-tenant, ~1.17e9 steps/s measured), seed
-  34945012, checkpoint ~/curve125-runs/d0.ckpt (hourly), log d0.log.
-  Manage: `exp status/logs/stop curve125-wrx90-d0`.
-- `curve125-wrx90-d1` STOPPED 2026-12-20 ~08:35Z on owner instruction
-  ("my local rtx 4500 should run ecc2k130"): the RTX PRO 4500 is reserved
-  for the ECC2K-130 walk (pid 2844917); d1 was co-tenanting there.
-  Boot-resume disabled for d1. Its 226 MB checkpoint (DP table + progress,
-  seed 34945013, round-34945012 target) is kept at
-  ~/curve125-runs/d1.ckpt — resumable later on any W=8 binary with the
-  same seed/target if the owner wants it back on a different device.
-  d0 survives reboot (enabled unit, auto-resume); binary
-  ~/curve125-runs/ca built from branch head 586b41e199 (CUDA 13.5, W=8).
-  d0 confirmed walking at 1.166e9 ops/s; ETA ~55-88 years for
-  2.3e18-4.1e18 ops on the one remaining local GPU — wrx90 is the free
-  baseline layer under the Runpod fleets and the kernel-restructuring
-  target. If the owner re-targets to a later round's Q, `exp stop` d0,
-  edit the --h args, restart (the checkpoint identity includes the
-  target, so old checkpoints are simply rejected; only minutes of
-  progress are lost).
-- CI: workflow run 50577626636 (`curve125 wrx90 solve`, push-triggered
-  from test/curve125-wrx90) was queued at 03:50Z behind the busy wrx90
-  runner farm.
-- Runpod: 6 eccp-109 fleet pods walking (see the eccp-109 section);
-  the user's ecc2k130-contrib worker qvv79x4cb86xg9 keeps running —
-  not ours.
+Heavy-Fourier correction and broader oracle: compute interval Dirichlet kernel K_I(z) by its geometric-series quotient in poly(log N,log theta^-1) bit work, not by summing |I| terms; use O(log N+log theta^-1) precision and cap interval nodes per run. The importance-sampling estimate uses O(theta^-4 polylog N) oracle calls per interval, O(theta^-2 log N) intervals, so O(theta^-6 polylog N) overall. More generally any p^o-evaluable bounded coordinate statistic whose restriction to kG has one nonzero Fourier coefficient theta=p^-o suffices for the same prime-cyclic DLP reduction; small doubling merely certifies such a coefficient. No such statistic is known for generic Jacobian coordinates, and all recent trace-coordinate interval buckets have only p^(-Omega(1)) bias by the unverified sheaf argument.
 
-## Runpod v2 migration + pilot facts (2026-12-20)
-- REST v1 retired 2026-11-15. `cloud/runpod_pod.py` migrated to
-  https://api.runpod.io/v2 (commits ca314c8b6, 781cb1207): wrapped list,
-  PodStatus field, nested create body (single gpu.id — catalog
-  availability is stale, create() falls through the --gpu preference list
-  on capacity 400s), ssh.direct with ssh.proxy fallback, platform `stopAt`
-  lifetime cap (no API key inside the pod). `POST /v2/pods/{id}/exec`
-  (argv, timeoutSeconds <= 25) is the reliable control path.
-- **Proxy ssh now works**: our ed25519 key was appended to the account's
-  registered keys via `PUT /v2/account/ssh-keys` (existing keys preserved;
-  9 total). Proxy username = <podId>-<hash>@ssh.runpod.io.
-- **Measured, dedicated RTX 5090 community ($0.69/hr, driver 570/CUDA
-  12.8, W-sweep 2^34 ops)**: W=8 2.68e9 steps/s, W=16 **2.91e9** (+8%),
-  W=32 2.50e9 (revert). Known-log x=5082 end-to-end on the pod.
-  Checkpoint write/resume/identity-rejection all validated on the pod.
-- Cost model: expected work 2.3e18 (site estimate) to 4.1e18 (1.25*sqrt n)
-  ops; at 2.91e9/s and $0.69/hr a full solve is **$152k-$271k of GPU
-  time**, independent of fleet size/wall time (pods x hours invariant).
-  Rounds drop daily; totalCurveSolves = 0; past-round submittability is an
-  open owner question.
-- Pod health lessons: community hosts vary — some give direct ssh, some
-  are proxy-only; one host produced a pod that was RUNNING but 502 on exec
-  and "container not found" on the proxy even after restart (terminated).
-  Capacity is volatile on the minute scale (4090 in-stock then 400 within
-  minutes). The fleet launcher needs: create-retry loop, per-pod health
-  probe (exec `nvidia-smi`), replace-on-unhealthy, and a baked worker image
-  (the ecc2k130-contrib pattern) or a cheap checkout ship per pod.
-- `cloud/fleet.py` and `cloud/cairn_queue.py` still target REST v1 —
-  broken the same way; migration is mechanical (shapes recorded above).
+1. Commit/push the Lie/Coleman F67 results, raw manifests and combined visual on stacked PR#3145. Preserve
+   parent PR#3108 and the selector-propagation work already on this branch.
+2. Continue only with an explicit gauge-breaking global dependent lift, compatible torsion-point lift or
+   other geometric relation that constrains the formal discrepancy. Require a charged construction and a new
+   coordinate-only full-cost protocol. Do not rerun or tune local single/iterated ratios without that input.
 
-## Next steps
-1. Owner actions needed (blocking):
-   a. **GitHub Actions budget** — exhausted since ~21:26Z Dec 19; every
-      workflow fails with "Actions budget is preventing further use" on
-      main and on this branch. Raise/reset it (org Settings → Billing),
-      then merge PR #3093 (`gh pr merge 3093 --merge --match-head-commit
-      <head>`; ruleset requires 3 checks, all budget-blocked).
-   b. Submission handle for ecdlp.live (needed when d is found).
-   c. Whether past rounds' Q are submittable (rounds drop daily; the API
-      exposes no history route) — decides whether we grind one fixed round.
-   d. Budget / fleet size for the solve: $152k-$271k GPU time at the
-      current kernel speed (5090 W=16, 2.91e9 steps/s); a 2x kernel
-      improvement halves it. Kernel restructuring (register-resident walk
-      state) is the open lever; the unroll attempt was negative.
-2. After #3093 merges: follow-up PR with docs/session-logs/2026-12-20.md
-   (written, untracked in this worktree), the fleet launcher (create-retry
-   + health probe + baked worker image), and the v1→v2 migration of
-   fleet.py / cairn_queue.py.
-3. When d is found: sign `ecdlp.live|v1|curve125|<round>|<handle>` ECDSA-
-   SHA256 P1363 low-s with the curve125 parameters; POST /api/submissions
-   (>= 2^60 work → 202 pending_validation + offline bundle).
-4. Tick the ACTIVE.md line when the challenge is actually broken.
+Small-torsion control: on odd-degree hyperelliptic C with rational branch root alpha, div(x-alpha)=2(W-infinity), W=(alpha,0). The two-Tate pairing gives an exact order-two character chi_W of J(F_p), equal on disjoint reduced Mumford divisors to the quadratic character of (-1)^deg(u)*u(alpha), with exceptional classes handled by a moved divisor. This is p^o coordinate-evaluable and has constant global Fourier bias, yet it is trivial on every odd prime-order target subgroup K, so shifted restrictions have no nonzero heavy frequency. A helpful character for ell-order K must have order divisible by ell. This control is prose-marked unverified and does not improve large-prime DLP. Next: seek a high-order coordinate statistic, not another bounded-torsion pairing or u-coefficient interval bucket.
 
-## Stop / success conditions
-- Success = recovered d with [d]G == Q verified by the library's scalar
-  multiplication, plus (optionally) an accepted ecdlp.live submission.
-- Stop = owner stops/pauses, or a GPU co-tenant job finishes and the run
-  is re-planned around it.
+Lang-preimage explicit-screen follow-on: if a in J(F_p) has prime order ell and Q satisfies Frob(Q)-Q=a, then Frob^n(Q)=Q+n a. Thus Q has exact field-of-definition degree ell; explicit F_(p^ell) coordinates cost Omega(ell log p) bits. The full Lang fiber has N/ell Frobenius cycles of length ell for every nonzero a in that prime-order subgroup, so unweighted traces and characteristic polynomials of Frobenius see the order but not log_G(a). A useful implicit fiber computation needs a marked high-order character eigenspace or different selector. This screens explicit Lang-preimage materialization and unlabelled orbit invariants only, not compact circuits. Prose-marked unverified. Next: examine whether a target-sensitive character projector can be described and evaluated in p^o without constructing the degree-ell field or N-state fiber.
+
+Genus-two v-coordinate sheaf gate: for generic full-degree Mumford divisor P1+P2-2infinity, v1=(y1-y2)/(x1-x2) and v0=(x1*y2-x2*y1)/(x1-x2). As P2 approaches infinity, x2~t^-2 and y2~t^-5, so both v coefficients have generic pole order 3 along theta. For p>3, Artin--Schreier(a*v_i) with a!=0 has wild monodromy there, not cancelled by a lisse Lang-character sheaf; top compact cohomology vanishes. If a uniform total-Betti bound B_p=p^o for all group-character twists and a is proved, Deligne gives O(B_p p^(3/2)) twisted sums and v-coordinate interval-bucket Fourier bias O(B_p H_0 log p/sqrt p) for H_0=p^o. That would screen constant-carry v intervals by cross energy. The uniform Betti bound is not proved, and a genuinely large twisted sum could instead reveal a high-order character candidate. Prose-marked unverified; no inverter. Next: verify the precise Betti theorem with varying Lang characters or seek a nonlinear coordinate statistic outside interval buckets.
+
+Split-divisor audit of the v shortcut: fixing rational P1, v_i(P1,P2) has bounded pole divisor on C in P2, a pole of order three at infinity for generic P1, and Lang characters are unramified. The curve Weil bound gives O(sqrt p) inner and O(p^(3/2)) total over split ordered rational pairs. But the nonsplit degree-two Frobenius pairs number p^2/2+O(p), the same main order as split pairs. Substitution P2=Frob(P1) creates apparent p-growing degree on C; the bounded-degree model is a two-dimensional restriction of scalars and still needs the uniform surface Betti bound. Do not claim the full v interval screen from the split calculation. Prose-marked unverified; no inverter. Next: prove a character-uniform Betti bound on the surface or find a different control for nonsplit pairs.
+
+None. Both frozen Lie/Coleman F67 reports completed with formal controls and all gauge checks. Raw objects
+are NAS-verified. No paid job, solver process or external pod is active.
+
+Alternative fixed-line pencil route, conditional and prose-marked unverified: fix slope t=v1 and map C->P1 by b=y-tx, degree5. If all but O(1) t have eight simple finite branch points at distinct values, the monodromy is S5 and its two-subset cover D_t has degree10 and genus7, parametrizing both split and nonsplit pairs with slope t. A character chi geometrically trivial on D_t would give trivial pair products of the five labelled Abel sheaves; all five then coincide with a sheaf L satisfying L^2=L^5=1, hence L=1. The S5 Galois closure maps to C via any one point with degree24, so norm implies chi^24=1. Thus a character of order not dividing24 has O(sqrt p) fiber sum by curve RH. For p/H_0 slopes this predicts normalized high-order Fourier bias O(p^-1/2+H_0/p). Fixing intercept b=v0 instead uses (y-b)/x, generic pole pattern 3+1+1, ten simple finite branch points, S5 pair cover genus9, and the same character argument. Generic branching, bad-parameter count, exceptional points, and sheaf norm need independent proof; small-order characters and any index-calculus inverter remain open. Next: verify simple-branching uniformity and the pair-cover/character argument on a fixed public genus-two family, then see whether the argument extends beyond genus two.
+
+All-genus conditional pencil extension: fix k<g and all Mumford v_j except v_k=t. For each a in F_p^(g-1), phi_a(P)=(y-R_a(x))/x^k has generic degree n=2g+1, and the g-subset cover D_a of its fibers has degree binom(n,g), geometrically connected and bounded genus when phi_a has simple branching and S_n monodromy. If all but O_g(p^(g-2)) parameter choices are good, then any Jacobian character geometrically trivial on D_a has order dividing (n-1)!: pairwise comparison of the g-subset sheaf products makes all n labelled Abel sheaves equal L with L^g=L^n=1, hence L=1, and the labelled Galois closure->C has degree (n-1)!. For characters of order not dividing (2g)!, curve RH on D_a twisted by AS(s*t) plus interval Fourier L1 gives O_g(sqrt p log p) per a and normalized v_k interval bias O_g(H_0 log p/sqrt p+H_0/p). This would cover high-order modes of every v coefficient in fixed genus 2-7, but branching uniformity, bad-parameter geometry, norm step, and low-order modes remain open. No DLP inverter. Next: establish generic simple branching for each k on a fixed model and audit the norm implication independently.
+
+Deterministic symbolic control for genus two, SymPy 1.14.0: for f=x^5-x+1, disc_x(f-z^2)=3125z^8-12500z^6+18750z^4-12500z^2+2869 and disc_x(f-z^2*x^2)=-108z^10-27z^8-2250z^4-1600z^2+2869; each has gcd one with its z derivative over Q. Thus fixed-slope t=0 and fixed-intercept b=0 pencils have respectively eight and ten simple distinct finite branch values in characteristic zero, and the bad-parameter condition is a nonzero bounded-degree polynomial for this model over all sufficiently large primes. This does not prove branching on every curve, the character-norm argument, or an inverter. Next: independently audit the g-subset character restriction and quantify its exceptional geometry.
+
+All-genus k=0 branching witness: for f=x^(2g+1)-x+1 and all fixed v_j=0 for j>0, phi=y has n=2g+1 degree. Finite critical x satisfy n*x^(n-1)=1, n-1 distinct roots; their f(x)=1-(n-1)*x/n values are distinct and nonzero, hence the 2(n-1)=4g values y=+/-sqrt(f(x)) are distinct simple branch values. This proves nonvacuity of the generic-branching discriminant for the intercept v0 pencil on this model in every fixed genus over characteristic zero and all sufficiently large primes. It does not settle arbitrary curves or k>0.
+
+Deterministic finite-field control now frozen before execution: experiments/prime-field-subexponential/v_pencil_branch_control.py checks all 27 (g,k), g=2..7 and k=0..g-1, on f=x^(2g+1)-x+1 over F_257 with all other v coefficients zero. It interpolates disc_x(f-z^2*x^(2k)) from 4n-3 field values, verifies three extra points, and reports smoothness and gcd degree against the derivative. No PRNG or challenge scalar. Run after checkpoint gate with python3 experiments/prime-field-subexponential/v_pencil_branch_control.py --out experiments/prime-field-subexponential/v_pencil_branch_control_257.json; retain all failures. The finite control only tests one model at one prime, not uniform branching or DLP.
+
+Nonlinear orbit-product control frozen before run: experiments/prime-field-subexponential/orbit_product_spectral_control.py and orbit_product_seeds.json, with protocol in unique_thinned_longsum_representation.md. On p31/order179 and p53/order2719 public genus-two subgroups, h0(P)=Legendre(u0(P)+1) in {-1,0,+1}; h_L(P)=product of h0(P+[2^j]G) for j<L, L=1,2,4,8,16. Candidate evaluator uses only point coordinates and public shifts; exhaustive scalar enumeration tests all nonzero d. Two SHA-256 histogram-preserving controls have keys orbit-product-control-0 and -1 and matched scalar index inputs; no PRNG. Retain a length only if candidate max nonzero Fourier magnitude is at least 4x both controls on both fixtures. Run after checkpoint gate: python3 experiments/prime-field-subexponential/orbit_product_spectral_control.py --out experiments/prime-field-subexponential/orbit_product_spectral_control.json. Retain all outcomes; toy signal does not prove asymptotics or DLP.
+
+Frozen orbit-product result: both complete prime-subgroup controls evaluated every scalar using the coordinate-only h_L point evaluator. For L=1,2,4,8,16, candidate/max-control Fourier ratios were (1.189,1.178,0.828,1.093,0.836) at p31/order179 and (1.162,1.058,0.777,0.867,0.924) at p53/order2719. No length cleared the preregistered 4x criterion, so this particular toy nonlinear orbit family is not retained. Raw JSON orbit_product_spectral_control.json SHA-256 6517dc7b40d555c27c18dfed9a0d479562971c1b905980a5592f684d4b2ee75d; script SHA-256 da3118a19f67d1cf8049bc6b9fe41109e5ae8ab00b4e5f4ef00f6455bccf426b; NumPy 2.3.5. This is no asymptotic rejection. The exact affine Fourier invariance lemma rules out linear orbit averaging and invertible scalar precomposition as amplifiers. Next: seek a genuinely target-conditioned compact positive/empty inverter, or a nonlinear statistic with a mathematical mechanism for high-order bias; do not repeat this unchanged toy family.
+
+Conditional asymptotic screen for the orbit-product candidate: on each good bounded-genus g-subset pencil D_a, the pullback of a large odd prime-order Lang character remains nontrivial. Each translated Legendre factor eta(u0(P+R_j)+1) is a quadratic Kummer trace with O_g(1) zeros/poles on D_a if the uniform intersection bound is proved; L factors have conductor O_g(L) and cannot cancel the odd-order character. Curve RH then gives O_g((L+1)sqrt p) per pencil, hence normalized global Fourier coefficient O_g((L+1)/sqrt p+L/p) after p^(g-1) pencils and chart exceptions. Thus L=p^o would be p^(-1/2+o), below the heavy-frequency threshold, conditional on branching, character restriction and intersection geometry. This matches the toy negative result but does not rule out other nonlinear statistics or solve the index-calculus inverter. Next: audit the uniform intersection bound, then refocus on the positive/empty target coefficient oracle.
+
+Doubling-orbit positive lead frozen before run: q_L(P)=product_(j<L) Legendre(u0([2^j]P)+1), L=1,2,4,8,16. Unlike translated products, [2^j]^*Theta has numerical degree 4^j, so conductor can grow as 4^L while coordinate evaluation uses O(L) doublings; no heavy Fourier signal is implied. Protocol in unique_thinned_longsum_representation.md, script doubling_orbit_spectral_control.py, seeds doubling_orbit_seeds.json with two SHA-256 histogram-preserving controls on p31/order179 and p53/order2719. No PRNG; candidate coordinate evaluator checked on every subgroup scalar. Predeclared retention: same L>1 has candidate max nonzero Fourier magnitude >=4x both controls on both fixtures. Run after checkpoint gate: python3 experiments/prime-field-subexponential/doubling_orbit_spectral_control.py --out experiments/prime-field-subexponential/doubling_orbit_spectral_control.json. Retain all outcomes; no asymptotic or DLP claim from the toy.
+
+Frozen doubling-orbit result: on L=1,2,4,8,16 the candidate/max-control Fourier ratios were (1.026,0.841,1.190,1.060,1.230) at p31/order179 and (1.158,1.257,1.165,1.107,1.389) at p53/order2719. No L passed the preregistered 4x-on-both rule. The coordinate-only evaluator was checked against scalar-indexed multiplication-orbit values on every subgroup point. Raw JSON doubling_orbit_spectral_control.json SHA-256 76aaa25781eb70c9be4310c81779e31d056213b4aa1205978e22c02659dd67a9; script SHA-256 3feed099c9cfd0cc060c925fa73c720395bb84536cf3656c5b79aef5acd0bf46; NumPy 2.3.5. The 4^L conductor upper bound remains only a potential escape and this finite candidate showed no qualifying toy signal. Do not repeat unchanged. Next: seek a compact high-order trace/character mechanism with a theoretical bias or return to the positive/empty target coefficient oracle.
+
+Exact full-doubling-cycle screen: for prime subgroup order ell, t=ord_ell(2), q_t(P)=product_(j<t) h0([2^j]P) satisfies q_t([2]P)=q_t(P). Thus its scalar Fourier coefficients are constant over each nonzero frequency orbit of length t; Parseval and |q_t|<=1 give max nonzero coefficient <=t^-1/2. If t=p^Omega(1), this misses the heavy p^-o threshold. Deterministic orders on public controls: ord_179(2)=178 and ord_2719(2)=1359, giving bounds about 0.075 and 0.027. This does not bound shorter orbit products or small-t orders. Next: prioritize the target-conditioned positive/empty coefficient oracle rather than more unchanged orbit-product toys.
+
+Finite-control result: the frozen F_257 script returned all_squarefree=true on all 27 genus/index pairs, with smooth models and all three extra interpolation checks true. Discriminant degrees were 4g for k=0 and 4g+2 for each k>0; every gcd degree was zero. Raw JSON experiments/prime-field-subexponential/v_pencil_branch_control_257.json has SHA-256 bfd73d9ed4cadf012d93f8b942c9f823fe4774751d9a65c54574f4362afc106f; script SHA-256 790c7bdd4b85bac4c1a5c7c47e763aeb8441ab46d5544004fd57445025145fbc; SymPy 1.14.0. This is one public model at one prime, not a uniform theorem or a DLP speedup. Next: audit the character restriction and exceptional-locus count; seek the actual p^o positive/empty inverter.
+
+Characteristic-zero lift for the 27 controls: with c=-z^2 and m=2k, disc_x(x^n-x+1+c x^m) has degree n-1 in c for m=0 (derivative independent of c) and n for 2<=m<n (n-m large critical roots contribute total c^n; m-1 small roots contribute constants). The F_257 interpolants attain z degrees 2n-2 and 2n, so reduction preserved degree; their squarefreeness implies the corresponding integer discriminants are squarefree over Q. Therefore on the fixed model f=x^(2g+1)-x+1, g=2..7 and all k<g, the bad-parameter polynomial is nonzero and all but O_g(p^(g-2)) a are simply branched for all sufficiently large primes. This is still prose-marked unverified pending independent audit and does not cover arbitrary curves, character restriction, or the p^o inverter.
+
+The target-conditioned AG evaluation code in experiments/prime-field-subexponential/unique_thinned_longsum_representation.md has a rare rank-deficient m-subset exactly when the thinned base represents the target. Random extension-field weights and O_g(log p) prime-field signed panels classify ranks, but do not search. The planted-model second moment gives p^(g-1-a+o(1)) false rank drops at every proper level s=d+a. The penultimate residual-point map has Theta(p*m/K)=p^(1-o(1)) distinct points on random unique positive inputs. A new conditional positive reduction isolates a scalar leave-one-out residual norm value: if this large product can be evaluated modulo a linear factor in p^o(1) work for arbitrary restricted bases, O(K^2) calls solve positive and empty instances. No such norm evaluator exists yet.
+
+The current follow-on adds ten concrete compact-residual-norm leads and the exact equivalence between a norm zero query and a degree-(m-1) target coefficient in the integral Jacobian group algebra. An explicit group-algebra array costs p^(g+o(1)); the identity is not an evaluator. A separate Lean draft PR #58 now contains an Init-only proof of the finite Boolean cube support bound used for prime-field sign panels, with no curve geometry or inverter formalized.
+
+A subsequent conditional reduction uses the same Boolean support bound at degree m: if one can compute the degree-m target coefficient in F_p[J(F_p)] for arbitrary masked subbases in p^o(1) work, t=O(2^m*(K+log N))=p^o(1) random masks simultaneously detect every positive target and every restricted subbase with probability 1-p^-c. Greedy deletion then extracts and verifies a witness with O(K*t) coefficient calls. The proof works over any coefficient field; F_2 gives a one-bit parity variant, while F_p stays in the curve's prime field. On a fixed base with constant unique-target density, no masks are needed: K+1 coefficient calls recover every unique witness and other targets may be skipped for conditional relation collection. The coefficient oracle is missing; explicit group-algebra storage costs p^(g+o(1)). The general masked reduction has a rare false-empty preprocessing event and no independent empty certificate.
+
+For an exact conditional empty certificate, take a single coefficient modulo M+1 where M=binom(K,m), or over F_ell for one prime ell>M. Counts are in [0,M], and this modulus has O_g(log p) bits; K+1 coefficient calls then decide and extract exactly. This is the same hard coefficient task in an auxiliary characteristic, not an implemented evaluator. Extensions of F_p do not prevent count cancellation modulo p.
+
+New all-fixed-genus high-moment derivation supersedes the genus-two case: for any fixed r, partition an ordered r-tuple of m-subsets by its 2^r-1 nonzero membership-pattern cells, thresholding cells at h=2g+2. If the large pattern vectors have rank q over Q, q independent cell sums are pointwise near-uniform on J and their map into r subset sums has bounded kernel via a nonzero q-by-q integer minor. Hence each tuple has target-hit probability O_(g,r)(N^-q). All large cells lie in a union of q selected subset rows plus O_(g,r)(1) small-cell indices, so only M^q*p^o such tuples exist when m=o(log p), K=p^o, M=binom(K,m). Summing q gives E_(B,T)[(X_B(T))_r]=p^o for every fixed r when M/N=O(1). Markov at r=g+1 gives Pr_B(max_T X_B(T)>=p)=p^(-1+o) conditional on typical K; choosing larger fixed r shows max_T X_B(T)=p^o_p(1). Thus the missing F_p coefficient oracle, if constructed, would give exact positive/empty and deletion on typical bases for every fixed genus without masks. This is prose-marked unverified and is not an oracle construction.
+
+An explicit overcounting bound now records the pattern argument's constants: with H=(2^r-1)(2g+1), A_q=2^(qm)*sum_(j<=H)binom(K,j), delta=O_g(p^-1/2), beta=1+N*delta^(2g+2), the rth moment is at most sum_(q=1)^r binom(r,q)*M^q*A_q^(r-q)*(r!)^(2gq)*(beta/N)^q for p>r!. This exposes the exact finite place to audit the tuple cover and bounded torsion kernel.
+
+By taking any fixed r>g+A, the high-multiplicity event max_T X_B(T)>=p has probability p^(-A+o(1)) conditional on an observed retained K with M/N=O(1), for arbitrary fixed A. The Weil bound gives a computable cap M<=C*p^g, and duplicate points are detectable; rejecting and resampling bases outside those checked conditions costs expected p^o under the schedule. The residual event remains uncheckable, so this is high-confidence modular noncancellation, not an exact certificate for every base.
+
+The same pointwise curve-character mixing sharpens the original first/second-moment supply theorem: for each prescribed fixed target T, not only a uniform target, a fresh random sampled/thinned base has exactly one m-subset with probability at least lambda_0-lambda_0^2-o(1), hence >=1/4-o(1) at lambda_0=1/2. For pair difference k, if overlap h=m-k>=2g+2, condition on the common sum to get (1+o)c_k/N; otherwise k>=2g+2 and the independent unique sums give (1+o)/N^2. This is still a supply result without an inverter. The high-moment bound itself also holds uniformly for each fixed target.
+
+The overlap proof's actual condition is eta=(q^-1-1)m^2/(B-m+1)->0, weaker than qB/m^2->infinity when q tends to one. With L=log p, B=ceil(L*f(L)), f->infinity and log f=o(sqrt L), choose the least m with binom(B,m)>=p^g and q=(p^g/(2 binom(B,m)))^(1/m). Then m=(g+o(1))L/log f=o(L), -log q=O_g((log f)^2/L), eta=O_g(1/f), and the unique-witness probability remains >=1/4-o(1) for every fixed target. In particular B=L^(1+epsilon), 0<epsilon<1, gives eta=O_g(L^-epsilon), while B=L log L gives eta=O_g(1/log L). For K retained indices, Y=binom(K,m) obeys E[Y]=p^g/2 and E[Y^2]/E[Y]^2<=exp(eta), so the typical-base M/N=O(1) high-moment premise remains valid. If B=O(L) and m=o(L), binom(B,m)=exp(o(L)) cannot give constant supply, so the slowly diverging factor is sharp for this subset construction. This is a supply-only parameter improvement; no coefficient evaluator or inversion algorithm follows. Prose-marked unverified.
+
+1. Commit/push the Lie/Coleman F67 results, raw manifests and combined visual on stacked PR#3145. Preserve
+   parent PR#3108 and the selector-propagation work already on this branch.
+2. Continue only with an explicit gauge-breaking global dependent lift, compatible torsion-point lift or
+   other geometric relation that constrains the formal discrepancy. Require a charged construction and a new
+   coordinate-only full-cost protocol. Do not rerun or tune local single/iterated ratios without that input.
+
+New bounded-digit supply route: put L=log p, take any B->infinity with B=o(L/log L), and choose H nearest to (p^g/2)^(1/B)=p^o(1), so M=H^B~N/2. The earlier concrete B=floor(gL/(2log L)), H=L^(2+o(1)) also works. Count positive digit vectors a in {1,...,H}^B with sum a_i[P_i-P_0]=T. For uniform T, E X=M/N~1/2 and E X(X-1)<=1/4+o(1), hence Pr(X=1)>=1/4-o(1), while B may diverge arbitrarily slowly. Fourier proof: F_chi=sum_(a,b)hat(nu)(chi^(a-b)); E X(X-1)=N^-2 sum_chi F_chi^B-M/N. Characters of order>H have F_chi=H(1+O(Hp^-1/2)), and their contribution cancels diagonal M/N. For order t<=H, F_chi/H^2<=1/t+1/H+delta; summing exact orders via #chi(order=t)<=t^(2g) gives sum_(t=2)^H t^(2g)*(1/t+1/H+delta)^B=o(1). The t=2,3 terms decay and t>=4 is O_g((3/4)^B). Positive digits give E X_T=M/N+o(1) uniformly for every fixed T, but an unshifted fixed-target second moment is not proved. A known random shift U made from 2g+2 fresh curve point classes has total-variation distance O_g(p^-1) from uniform J, so U+sum a_i Q_i=T has unique-witness probability >=1/4-o(1) for every prescribed T, with only constant many extra base columns. Five follow-on leads in the main note cover multi-jet localization, hyperelliptic multiplicity norms, digit-transfer circuits, unshifted fixed-target pair counting and relation rank. Direct meet-in-middle remains p^(g/2+o(1)). This is supply, not an inverter or DLP speedup. Prose-marked unverified; no randomized experiment.
+
+Shared-shift improvement: draw C=ceil((1+epsilon)B) additional curve points once and use independent H-ary digits on this fixed pool. The expected nontrivial Fourier squared mass of its shift distribution is sum_chi!=1(F_chi/H^2)^C; high-order characters contribute N/H^C=p^(-epsilon*g+o(1)), and the order-wise low-character sum is o(1). Hence its total-variation distance from uniform J is o_p(1). A constant fraction of random digit bases have constant unique-hit density over shifts for every fixed target, so relation candidates can use the same B+C columns instead of private shift columns. On a good base, successful shift vectors of density c span F_ell^C after C accepted samples with probability 1-O(C/(cH)) for any prime ell>H: a proper hyperplane contains at most H^(C-1) digit vectors. This proves only the shift-column projection. Full coefficient rank is open; zero-target homogeneous rows have rank at most B+C-1 in a prime-order component and require an anchor. No inverter, rank proof or DLP speedup. Prose-marked unverified.
+
+Stronger pointwise shift mixing: with C=ceil((2+epsilon)B), Jensen gives E_R sum_chi!=1|hat(mu_R)(chi)| <= sum_chi!=1(F_chi/H^2)^(C/2)=o(1). High-order characters contribute N/H^(C/2)=p^(-epsilon*g/2+o(1)); low-order sum still vanishes. Thus sup_x|N*mu_R(x)-1|=o_p(1). On any digit base with unique-target fraction rho>=c, its rho*N uniquely representing digit vectors form a constant fraction of the H^B box, and an accepted random shift samples them within 1+o(1) of uniformly. For prime ell>H, B accepted rows span the original-digit projection with probability 1-O(B/(cH)); together with the C shift-projection result, both projections span after O(B+C) rows. This does not imply full joint row rank or solve scale anchoring. Prose-marked unverified.
+
+Restricted full-rank case: if J(F_p)=<G> has prime order ell=N>H and a fast F_p coefficient oracle supplies verified witnesses on nonzero coefficients, draw known scalar r uniformly mod ell and shift digits b uniformly. Conditional on a unique hit, (a,b) is uniform on A_unique x {1,...,H}^C, where A_unique has density rho*N/M=Theta(1) in the original digit box on a good base. Every proper F_ell subspace meets this product in O(1/H) fraction by fixing a coordinate of a nonzero hyperplane. Thus B+C hidden unique-hit rows have full coefficient rank with probability 1-O((B+C)/H). A large constant times B+C trials contains that many unique hits with high probability; the algorithm need not identify them, because all other extracted rows are verified and cannot lower rank. Known r right sides determine factor-base logs. This is a conditional prime-cyclic rank theorem, not generic-J rank; the F_p coefficient evaluator is missing. Prose-marked unverified.
+
+None. Both frozen Lie/Coleman F67 reports completed with formal controls and all gauge checks. Raw objects
+are NAS-verified. No paid job, solver process or external pod is active.
+
+Genus-one control: on an elliptic curve C=J with uniform sampled points, the nontrivial character bound has delta=0, so bounded-digit supply, rank and conditional inversion reductions all persist. This shows the small-base supply result itself is a generic dense-knapsack reformulation, not a genus>=2-specific DLP breakthrough. A viable speedup must be an actual coordinate-aware coefficient or confluent-jet solver including empty calls and setup. Prose-marked unverified.
+
+Conditional bounded-digit inverter: in F_p[J], F_I=prod_i(sum_(a in I_i)e_(aQ_i)) for arbitrary digit intervals I_i. Its target coefficient at T-U counts restricted digit representations modulo p. A p^o total-work coefficient evaluator for arbitrary interval boxes and positive/empty calls would let one full query and O(B log H)=O_g(log p) interval splits recover a witness whenever the initial coefficient is nonzero; unique shifted trials occur with constant probability for each fixed target, and every output is verified. Such an evaluator does not exist. Writing a factor as a geometric-series quotient fails as an algorithm because 1-e_Q is a zero divisor in the finite group algebra; direct arrays have N=p^(g+o(1)) positions. Shared-base relation rank remains a separate gate. Prose-marked unverified.
+
+Balanced Wagner supply screen for the digit route: splitting B coordinates into t=2^a blocks gives only M=H^B=Theta(N) total tuple choices, while the ideal t-list tree requires leaf product N^(t/(a+1)); for a>=2, t>a+1, so that exceeds the supply. Equal blocks have N^(1/t+o(1)) choices, short of N^(1/(a+1)); t=2 is ordinary N^1/2 meet-in-the-middle. This only screens the standard balanced filter, not coordinate-aware merges. Prose-marked unverified.
+
+Rational-digit locator screen: for a nonconstant rational target function f:J-->P^1 of theta degree d=p^o, the numerator of prod_(a=1)^H(f-a) is nonzero of degree O_g(Hd); the Jacobian point-degree bound makes Pr_T(f(T) in {1,...,H})=O_g(Hd/p). A fixed rational B-digit output formula with constant target success must therefore have only constant coordinates and can hit one target. A menu of q=p^o formulas covers O_g(qBHd/p+q/N)=p^(-1+o) uniform targets. This excludes one-shot bounded-degree rational formulas and small fixed menus only, not branching, auxiliary roots, high degree or adaptive coefficient extraction. Prose-marked unverified.
+
+Can an explicit global dependent lift or compatible torsion-point lift constrain the formal discrepancy in
+charged sub-rho time? Local single/iterated Coleman ratios left every wrong F67 candidate gauge-consistent.
+The next algorithm requires that missing geometric relation; no local ratio-only continuation is admitted.

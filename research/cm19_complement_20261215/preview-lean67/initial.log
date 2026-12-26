@@ -1,0 +1,3 @@
+FAIL_build                0 thm   0 trusted  research/cm19_complement_20261215/formal
+    /tmp/tmp.nZGh6499hm/research_cm19_complement_20261215_formal/build.log:error: CM19.lean:1:0: import CM19.Boundary failed, environment already contains 'CM19.mixedInverse._proof_1_1' from CM19.Mixed
+    /tmp/tmp.nZGh6499hm/research_cm19_complement_20261215_formal/build.log:error: build failed

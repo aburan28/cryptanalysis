@@ -1,0 +1,29 @@
+\input{isolated-common}
+\begin{document}
+\heading{THREE COMPONENTS / AP--AU}{Two seeds cover every nonzero shear}
+On the stable subgroup in degree eleven, a word acts on three pairs of coordinates. Its length fixes the determinant on all three components. The \evidence{ap/tests.stdout}{largest prime} is $710491$, where three has order $L=710490$. The two smaller orders divide $L$.
+\subhead{One period is enough for a shear}
+The \evidence{aq/tests.stdout}{first construction} isolated each direction by conjugation. After \evidence{ar/tests.stdout}{run reduction}, a shear still used four or five periods. A \evidence{as/tests.stdout}{column search} instead fixed the first column and filled the remainder of one period with copies of the first letter. Rotating those final copies to the front multiplies the upper entry by successive powers of three.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Seed} & \textbf{First exponent} & \textbf{Last exponent} & \textbf{After wrapping}\\
+\midrule
+Long arc & 326089 & 975804 & 0 to 265314\\
+Short arc & 242433 & 667088 & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+The intervals overlap on both sides of the gap. Exchanging the letters gives the lower direction. The determinant rules out any shorter positive length for a shear.
+\subhead{How the three components fit together}
+\begin{center}
+\fbox{\strut Small actions, at least 32}
+$\longrightarrow$ \fbox{\strut Three shears, $3L$}
+$\longrightarrow$ \fbox{\strut One of two tails, 10}
+\end{center}
+The tails agree on both small components. Their first columns on the large component span distinct lines, so one tail always permits a nonzero pivot. The \evidence{at/tests.stdout}{254 test products} used the second tail 27 times. Every matching determinant triple is attainable from length 2,131,512 onward. The first full length remains open.
+\subhead{Cost on normalized points}
+Across ten actions on the same nine point pairs, the \evidence{au2/tests.stdout}{direct lift} used 18,801 to 22,014 field multiplications per action. Evaluating the runs used 153,522 to 158,832. Collapsing the word recovers the direct lift. These counts exclude integer preparation and admission of unknown points.
+\finishreport
+\end{document}

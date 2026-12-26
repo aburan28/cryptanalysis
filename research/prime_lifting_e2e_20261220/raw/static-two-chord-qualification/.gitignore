@@ -1,0 +1,9 @@
+# >>> artifacts: managed by tools/artifacts; bytes live in the store (see .artifacts.json)
+!.artifacts.json
+/corrupted.replay.log
+/corrupted.solution
+/planted.cnf
+/planted.replay.json
+/planted.replay.log
+/planted.solution
+# <<< artifacts

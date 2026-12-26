@@ -1,0 +1,19 @@
+{
+  "schema": "prime-m6-coset-multirow-panel/v1",
+  "source_pr": "https://github.com/isogeny-labs/cryptanalysis/pull/3243",
+  "conditional_oracle_pr": "https://github.com/isogeny-labs/workspace/pull/354",
+  "factordb_fetched_utc": "2026-12-22",
+  "source_law": "uniform full point in prime-order E(Fp); exact support probability",
+  "target_panel": "first 32 even-y points in upper x third, coordinate-only; correctness and cost only",
+  "seed_rule": "first H even-y points from low x third, excluding first even-y generator G",
+  "offset_rule": "F={H_j+[i]G:0<=i<L}; require all HL labels give distinct full points",
+  "flat_control": "first HL even-y low-third points excluding G; different column space",
+  "curves": [
+    {"p":4099,"a":3368,"b":1303,"r":4073,"h":3,"l":3,"p_fid":4099,"r_fid":4073,"p_status":"P","r_status":"P"},
+    {"p":65519,"a":35217,"b":65113,"r":65831,"h":4,"l":4,"p_fid":65519,"r_fid":65831,"p_status":"P","r_status":"P"},
+    {"p":131071,"a":35095,"b":108302,"r":131009,"h":4,"l":4,"p_fid":131071,"r_fid":131009,"p_status":"P","r_status":"P"},
+    {"p":524287,"a":45093,"b":323012,"r":524497,"h":5,"l":4,"p_fid":524287,"r_fid":524497,"p_status":"P","r_status":"P"}
+  ],
+  "arms": ["translated seed-coset","same-N flat coordinate control"],
+  "no_rng": true
+}

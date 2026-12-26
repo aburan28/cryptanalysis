@@ -1,0 +1,10 @@
+{
+  "schema": "prime-relation-hilbert-input/v1",
+  "base_size": 8,
+  "seed": 20261220,
+  "instances": [
+    {"modulus": 67, "a": 3, "b": 5},
+    {"modulus": 127, "a": 3, "b": 2},
+    {"modulus": 251, "a": 3, "b": 12}
+  ]
+}

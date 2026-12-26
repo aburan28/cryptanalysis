@@ -1,0 +1,214 @@
+schema: crypto.experiment/v1
+id: EXP-NPSC-001
+version: 1
+title: Algebraic Proof Complexity (Nullstellensatz d_NS, PC d_PC, SoS) on Prime-Field E(F_p) S_3 Ideals vs F_{p^3} Weil-Descent & Controls
+status: draft
+owner: antigravity-wave77d
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - nullstellensatz
+  - polynomial-calculus
+  - sum-of-squares
+  - sherali-adams
+  - semaev-s3
+  - weil-descent
+  - lean4
+links:
+  protocol: research/prime_field_nullstellensatz_pc_sos_refutation_20261225/PROTOCOL.md
+  results: research/prime_field_nullstellensatz_pc_sos_refutation_20261225/REPORT.md
+question:
+  summary: >-
+    Measure exact Hilbert Nullstellensatz refutation degree d_NS, Polynomial Calculus
+    refutation degree d_PC, and degree-2 SoS/Sherali-Adams pseudo-expectation relaxations
+    on unsatisfiable prime-field E(F_p) Semaev S_3 relation ideals versus live F_{p^3}
+    Weil-descent, Pigeonhole Principle PHP_n^{n+1}, linear, and planted SoS controls [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does our zero-dep Rust Nullstellensatz and Polynomial Calculus oracle emit 100%
+        exact verified certificates sum a_i f_i == 1 with d_NS = d_PC = 1 on linear systems,
+        growing d_NS = n + 1 and Razborov-consistent d_PC >= ceil(n/2) + 1 on PHP_n^{n+1}
+        (n = 2, 3, 4), and constant d_NS <= 4 and d_PC <= 3 independent of p on F_{p^3}
+        Weil-descent S_3 ideals [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Do Sherali-Adams/SoS relaxations achieve 100% exact O(1) recovery on planted linear
+        modular and 2-bit/3-bit constrained ECDLP controls while collapsing to uniform
+        pseudo-marginals (~0.500, max |Z| < 2, 0/32 exact recovery) on cold 12b..18b
+        prime-order E(F_p) bit-encoded [k]G = Q [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 32 cold prime-order E(F_p) curves (12b..20b) and |B| = 3..12, do both direct
+        (x_1, x_2) and symmetric (e_1, e_2) unsatisfiable Semaev S_3 relation ideals exhibit
+        strictly linear refutation-degree growth d_NS = Omega(|B|) and d_PC = Omega(|B|)
+        with zero O(1) refutations and super-sqrt(p) end-to-end ECDLP blowup relative to
+        matched <-1>-rho (W=16) and live F_{p^3} Weil-descent [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can Nullstellensatz soundness, Polynomial Calculus inference soundness, factor-base
+        refutation-degree lower bounds, SoS non-negativity, and the Refutation-Dominated
+        Harvest Barrier be proved in zero-dep core Lean 4 v4.34.1 with >= 80 constructive
+        0-sorry theorems [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        100% verified exact certificates sum a_i f_i == 1 on 12/12 linear systems (d_NS =
+        d_PC = 1), 3/3 PHP_n^{n+1} (n = 2, 3, 4; d_NS = n + 1, d_PC >= ceil(n/2) + 1), and
+        24/24 F_{p^3} Weil-descent S_3 ideals (constant d_NS <= 4, d_PC <= 3 independent of
+        p) [pcc:unverified].
+      confidence: 0.98
+    - id: P2
+      about: [Q2]
+      text: >-
+        100% exact recovery on 32/32 planted linear modular and 64/64 2-bit/3-bit constrained
+        ECDLP controls vs uniform ~0.500 degree-2 SoS pseudo-marginals, max |Z| < 2.0, and
+        0/32 exact recovery on cold 12b..18b E(F_p) curves [pcc:unverified].
+      confidence: 0.97
+    - id: P3
+      about: [Q3]
+      text: >-
+        Across 320 direct and 320 symmetric cold prime-field S_3 ideals (32 curves, |B|=3..12),
+        100% verified certificates show d_NS >= |B| + 1 and d_PC >= |B| on direct ideals,
+        strictly linear OLS slopes >= 0.90 vs |B|, and zero O(1) refutations [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q3]
+      text: >-
+        End-to-end 12b..18b ECDLP (100% verified [k_rec]G == Q) shows pollard_rho_w16 scaling
+        in [0.44, 0.56], direct_s3_eval_fp_ic >= 0.65, ns_refute_s3_fp_ic >= 1.10 (>100x
+        slower at 18b), and F_{p^3} Weil-descent single-target S_3 splitting scaling sub-rho
+        in [0.25, 0.42] with constant d_NS <= 4 [pcc:unverified].
+      confidence: 0.97
+    - id: P5
+      about: [Q4]
+      text: >-
+        lean/NullstellensatzPcSosRefutation.lean compiles in < 15 s under lean4 v4.34.1 with
+        >= 80 constructive 0-sorry theorems, zero external dependencies, and standard axioms
+        only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-nullstellensatz-pc-sos-refutation-20261225
+paths:
+  root: research/prime_field_nullstellensatz_pc_sos_refutation_20261225
+  out: research/prime_field_nullstellensatz_pc_sos_refutation_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust Nullstellensatz/PC/SoS crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_nullstellensatz_pc_sos_refutation_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_nullstellensatz_pc_sos_refutation_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_nullstellensatz_pc_sos_refutation_20261225/native/target/release/prime_ns_pc_sos
+      - --seeds
+      - research/prime_field_nullstellensatz_pc_sos_refutation_20261225/SEEDS.json
+      - --out
+      - research/prime_field_nullstellensatz_pc_sos_refutation_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_nullstellensatz_pc_sos_refutation_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        12/12 linear (d_NS=d_PC=1), 3/3 PHP_n^{n+1} (d_NS=n+1, d_PC>=ceil(n/2)+1), and
+        24/24 F_{p^3} Weil-descent S_3 ideals (d_NS<=4, d_PC<=3 constant in p) verify 100%
+        exact polynomial certificates [pcc:unverified].
+      verdict: >-
+        Positive Control A confirmed: exact Macaulay Nullstellensatz and Polynomial Calculus
+        oracles separate constant-degree F_{p^3} Weil-descent from growing PHP refutations
+        [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        32/32 planted linear and 64/64 2-bit/3-bit ECDLP controls achieve 100% recovery
+        while 32 cold 12b..18b E(F_p) curves yield uniform ~0.500 degree-2 SoS marginals,
+        max |Z| < 2.0, and 0/32 exact solves [pcc:unverified].
+      verdict: >-
+        Positive Control B confirmed: degree-2 SoS/Sherali-Adams is completely blind to
+        cold prime-order E(F_p) discrete logs [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        640/640 cold prime-field S_3 ideals verify exact refutations with d_NS >= |B|+1
+        and d_PC >= |B| on direct ideals, linear OLS slopes >= 0.90 vs |B|, zero O(1)
+        refutations, and end-to-end ns_refute_s3_fp_ic losing to pollard_rho_w16 by >100x
+        at 18b while F_{p^3} Weil-descent target splitting scales sub-rho [pcc:unverified].
+      verdict: >-
+        Negative prime-field obstruction confirmed: algebraic proof systems hit the linear
+        refutation-degree barrier d_NS, d_PC = Omega(|B|) and super-sqrt(p) harvest cost
+        [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 80 constructive 0-sorry theorems
+        and standard axioms only [pcc:unverified].
+      verdict: >-
+        Nullstellensatz soundness, PC inference soundness, factor-base degree lower bounds,
+        SoS non-negativity, and Refutation-Dominated Harvest Barrier certified in core Lean 4
+        [pcc:unverified].
+  invalidation:
+    - Any Nullstellensatz certificate fails exact polynomial identity sum a_i f_i == 1.
+    - Any Polynomial Calculus derivation fails degree-bounded replay or violates d_PC <= d_NS.
+    - Any ECDLP solve fails [k_rec]G == Q verification.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_nullstellensatz_pc_sos_refutation_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_nullstellensatz_pc_sos_refutation_20261225/REPORT.md
+    - research/prime_field_nullstellensatz_pc_sos_refutation_20261225/REPORT.svg
+    - research/prime_field_nullstellensatz_pc_sos_refutation_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-nullstellensatz-pc-sos-refutation
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

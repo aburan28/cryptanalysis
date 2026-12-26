@@ -1,0 +1,11 @@
+retained command evidence: /tmp/cm19-core-evidence-44/command-9bdoagfr
+building core Lean project: research/cm19_complement_20261215/formal
+retained command evidence: /tmp/cm19-core-evidence-44/command-ymijg11a
+compiling core Lean source: research/cm19_complement_20261215/formal/CM19/Alternate.lean
+retained command evidence: /tmp/cm19-core-evidence-44/command-h9he42xo
+verified native axiom outputs: research/cm19_complement_20261215/formal/CM19/Alternate.lean
+'CM19.alternatingFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.alternatingDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.alternatingUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.alternatingElimination' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling core Lean source: research/cm19_complement_20261215/formal/CM19/Boundary.lean

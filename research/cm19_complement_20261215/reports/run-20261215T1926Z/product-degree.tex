@@ -1,0 +1,14 @@
+\input{product-common}
+\begin{document}
+\heading{STABLE PROJECTION / AF--AH}{A lower degree with a higher calculation cost}
+On the elliptic product, mixing two coordinates gives a smaller isogeny degree in eight of ten residue classes. Both constructions agree on every admitted point. Evaluating the mixed matrix literally takes more arithmetic in the degree-eleven control.
+\plot{product}
+\small Multipliers exclude the shared squared degree of the unnormalized quotient. These are geometric quantities. The test counts field operations separately.\normalsize
+\subhead{Normalize the determinant}
+For extension degree $u11^v$ with $u$ prime to eleven, divide Frobenius raised to that degree minus one by $(\pi-1)^{v+1}$. The quotient acts on rational points by $u6^v$ modulo eleven. Let $r$ be the inverse of this residue. The \evidence{af/tests.stdout}{35 module cases} include degree 121, where dividing trace just once loses the rational generator.
+
+For one curve, let $m(r)$ be the \evidence{ag/tests.stdout}{least norm} of a factor reducing to $r$. Two separate normalizations cost degree multiplier $m(r)^2$. A matrix reducing to $rI$ only needs its determinant to reduce to $r^2$. The \evidence{formal/CM19/Trace.lean}{explicit lift} attains $m(r^2)$.
+\subhead{Degree eleven gives the second pair of bars}
+The multiplier falls from 16 to 7. On \evidence{ah2/tests.stdout}{484 pairs} the common preparation took 42,797 extension multiplications. Two doublings added 52,800 and the literal matrix added 1,040,600. The \record{suite/tests/cm19/eleven.rs}{test} used affine arithmetic and no reuse between matrix entries. The \evidence{ah/compile.stderr}{initial compilation} required an integer type correction. Both direct runs used one worker, 120 seconds and 2 GiB.
+\finishreport
+\end{document}

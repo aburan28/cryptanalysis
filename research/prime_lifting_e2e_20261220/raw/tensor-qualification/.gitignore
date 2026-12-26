@@ -1,0 +1,8 @@
+# >>> artifacts: managed by tools/artifacts; bytes live in the store (see .artifacts.json)
+!.artifacts.json
+/build.log
+/clippy.log
+/msrv.log
+/rustdoc.log
+/tests.log
+# <<< artifacts

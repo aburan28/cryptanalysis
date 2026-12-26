@@ -1,0 +1,22 @@
+# >>> artifacts: managed by tools/artifacts; bytes live in the store (see .artifacts.json)
+!.artifacts.json
+/build.log
+/clippy.log
+/corrupted.replay.log
+/corrupted.solution
+/default-selector.cnf
+/emitter-tests.log
+/final-corrupted.replay.log
+/final-corrupted.solution
+/final-default.cnf
+/final-planted.cnf
+/final-planted.replay.json
+/final-planted.replay.log
+/final-planted.solution
+/msrv.log
+/planted.cnf
+/planted.replay.json
+/planted.replay.log
+/planted.solution
+/tests.log
+# <<< artifacts

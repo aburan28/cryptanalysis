@@ -1,0 +1,6 @@
+name = "coppersmithBivariateSemaevSmallRoot"
+version = "0.1.0"
+defaultTargets = ["CoppersmithBivariateSemaevSmallRoot"]
+
+[[lean_lib]]
+name = "CoppersmithBivariateSemaevSmallRoot"

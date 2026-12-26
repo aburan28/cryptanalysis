@@ -1,0 +1,144 @@
+{
+  "branch": "research/prime-additive-comb-bsg-sumproduct-20261225",
+  "closed_utc": "2026-12-26T07:22:41+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_additive_comb_bsg_sumproduct_20261225/native/target/release/prime_additive_comb_bsg",
+        "--seeds",
+        "research/prime_field_additive_comb_bsg_sumproduct_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-additive-comb-bsg-sumproduct/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T07:19:37+00:00",
+      "wall_s": 6.099
+    }
+  ],
+  "commit": "ac657d263ad6fb5e8c0a4ab5d62e8b88bf4b4d6d",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T07:19:37+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-additive-comb-bsg-sumproduct"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0719Z-prime-additive-comb-bsg-sumproduct",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 14,
+      "name": "p1_ap_energy_ratio_max",
+      "note": "Max E(B_AP)/E_rand on 12..18b positive controls (14/14 exact, BSG core 100%/100%)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 21.010987
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 14,
+      "name": "p1_fp_sub_energy_ratio_max",
+      "note": "Max E_*(H)/E_{*,rand} on F_p^* subgroup controls (doubling exact 1.0000)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 64.047464
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 42,
+      "name": "p2_dir1_max_abs_z_energy",
+      "note": "Max |Z| of E(B)/E_rand across 4 coordinate FB families x 2 regimes on 42 curves",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.481572
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 42,
+      "name": "p2_dir2_max_abs_z",
+      "note": "Max |Z| of x(B_AP) sum-product expansion in (F_p,+) and (F_p*,*) across 42 curves",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.200031
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 21,
+      "name": "p3_ic_interval_ops_slope",
+      "note": "Live m=2 S_3 IC fb_interval OLS group_ops slope (all 5 IC slopes 0.636..0.677)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.64353
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 21,
+      "name": "p3_neg_rho_w16_fmul_slope",
+      "note": "Matched cold <-1>-rho (W=16) OLS fmul slope (wins 21/21 curves in ops & fmul; 126/126 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.484427
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "p4_lean_theorem_count",
+      "note": "Zero-dep Core Lean 4 v4.34.1 constructive theorems (0 sorry, 1.935 s)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 127.0
+    }
+  ],
+  "problem": "ecdlp:prime_additive_comb_bsg_sumproduct",
+  "raw": [
+    {
+      "bytes": 41057,
+      "path": "benchmarks/20261225-prime-additive-comb-bsg-sumproduct/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/0b/0b4891eae0152095d277d36e51cf51440d658faa8f1588ca8f30050a9f0c5ebd",
+      "sha256": "0b4891eae0152095d277d36e51cf51440d658faa8f1588ca8f30050a9f0c5ebd",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_additive_comb_bsg_sumproduct_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_additive_comb_bsg_sumproduct_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-additive-comb-bsg-sumproduct",
+  "status": "measured",
+  "summary": "Wave 76B CLOSED_OBSTRUCTED: 14/14 P1 exact controls (BSG core 100%/100%), 42-curve P2 bidirectional decoupling (420/420 parity, dir1 max|Z|=1.48/2.02, dir2 max|Z|=1.20), 126/126 P3 solves (<-1>-rho wins 21/21, IC slopes 0.636..0.677), 127 zero-sorry Lean 4 theorems [pcc:unverified]",
+  "validation": null
+}

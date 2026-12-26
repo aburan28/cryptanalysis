@@ -1,0 +1,6 @@
+name = "dixonResultantSemaev"
+version = "0.1.0"
+defaultTargets = ["DixonResultantSemaev"]
+
+[[lean_lib]]
+name = "DixonResultantSemaev"

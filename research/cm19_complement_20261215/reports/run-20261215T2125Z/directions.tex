@@ -1,0 +1,43 @@
+\input{directions-common}
+\begin{document}
+\heading{RATIONAL DIRECTIONS / CE--CG}{What degree realizes two directions at once?}
+A \evidence{ce/tests.stdout}{single prescribed direction} needs degree at most seven. Prescribing both the pullback column and the push row on one primitive cover can require degree 33.
+\subhead{Minimum cover degree on the rational plane}
+Rows give the slope of the column, columns the slope of the row. Teal entries mark the twelve pairs where the row kills the column. The \evidence{cf/tests.stdout}{joint enumeration} tested 1,824 primitive covers up to sign through degree 66.
+\begin{center}
+\begin{tabular}{@{}r|rrrrrrrrrrrr@{}}
+\toprule
+ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & $\infty$\\
+\midrule
+0 & 23 & 3 & 12 & 24 & 13 & 17 & 6 & 12 & 10 & 21 & 6 & \textcolor{sea}{\textbf{22}}\\
+1 & 2 & 23 & 17 & 15 & 17 & 6 & 10 & 23 & 10 & 15 & \textcolor{sea}{\textbf{33}} & 6\\
+2 & 23 & 12 & 13 & 21 & 12 & \textcolor{sea}{\textbf{22}} & 10 & 3 & 6 & 24 & 6 & 17\\
+3 & 9 & 5 & 20 & 4 & 18 & 3 & 15 & \textcolor{sea}{\textbf{22}} & 24 & 18 & 23 & 12\\
+4 & 24 & 15 & 8 & 14 & 12 & 6 & 23 & 24 & \textcolor{sea}{\textbf{11}} & 9 & 10 & 10\\
+5 & 8 & 18 & \textcolor{sea}{\textbf{22}} & 7 & 7 & 13 & 12 & 20 & 8 & 15 & 17 & 12\\
+6 & 14 & 4 & 15 & 4 & 7 & 24 & 14 & 18 & 9 & \textcolor{sea}{\textbf{22}} & 15 & 21\\
+7 & 14 & 18 & 7 & \textcolor{sea}{\textbf{22}} & 15 & 21 & 9 & 4 & 14 & 4 & 15 & 24\\
+8 & 8 & 20 & 7 & 15 & \textcolor{sea}{\textbf{22}} & 12 & 8 & 18 & 12 & 7 & 17 & 13\\
+9 & 24 & 24 & 12 & 9 & 8 & 10 & \textcolor{sea}{\textbf{11}} & 15 & 23 & 14 & 10 & 6\\
+10 & 9 & \textcolor{sea}{\textbf{22}} & 18 & 18 & 20 & 12 & 24 & 5 & 15 & 4 & 23 & 3\\
+$\infty$ & \textcolor{sea}{\textbf{11}} & 9 & 8 & 14 & 8 & 23 & 24 & 9 & 24 & 14 & 2 & 23\\
+\bottomrule
+\end{tabular}
+\end{center}
+The adjoint row $r$ and column $v$ satisfy $rv=h$, the degree. Rotating $r$ gives the reciprocal column of equal degree. Its adjoint is the rotation of $v$. This exchanges the directions after taking perpendiculars.
+\subhead{A short generating set}
+If eleven divides $h$, the rational action of $I+vr$ is a transvection. The \evidence{cg/tests.stdout}{word search} reached every determinant-one matrix on the rational plane using just the six degree-eleven letters.
+\begin{center}
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+Degree cap & Letters & Diameter & Counts at successive distances\\
+\midrule
+11 & 6 & 6 & 1, 6, 30, 142, 483, 590, 68\\
+22 & 22 & 3 & 1, 22, 390, 907\\
+33 & 48 & 3 & 1, 48, 972, 299\\
+\bottomrule
+\end{tabular}
+\end{center}
+On the surface, $I+vr$ has degree $(1+h)^2$. A degree-one lift with the same rational action exists for every letter. Word lengths alone give no arithmetic cost comparison.
+\finishreport
+\end{document}

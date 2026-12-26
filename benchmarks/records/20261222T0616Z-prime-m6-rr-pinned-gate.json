@@ -1,0 +1,77 @@
+{
+  "branch": "research/prime-m6-rr-pinned-20261222",
+  "closed_utc": "2026-12-22T06:17:09+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/bin/sh",
+        "-c",
+        "python3 research/prime_m6_rr_pinned_20261222/harness.py > research/prime_m6_rr_pinned_20261222/results.jsonl"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T06:16:55+00:00",
+      "wall_s": 1.264
+    }
+  ],
+  "commit": "9bddcd2f00ce4af1499814bf9d579933f8a1dd96",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T06:16:36+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_m6_rr_pinned_20261222"
+  ],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T0616Z-prime-m6-rr-pinned-gate",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 30,
+      "name": "largest-rung-k5-exact-p-rel",
+      "note": "Exact full-group natural-source relation probability, not attack success",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 4.76639924891593e-05
+    }
+  ],
+  "problem": "kernel:prime_m6_rr_pinned",
+  "raw": [
+    {
+      "bytes": 20576,
+      "path": "research/prime_m6_rr_pinned_20261222/results.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/17/17f7a4402ff1bb379354db5cb0b70f6743a042ad9a8f813c7ad7c6d6ade53638",
+      "sha256": "17f7a4402ff1bb379354db5cb0b70f6743a042ad9a8f813c7ad7c6d6ade53638",
+      "uploaded": false
+    },
+    {
+      "bytes": 3931,
+      "path": "research/prime_m6_rr_pinned_20261222/sage_audit.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/68/6883ea5066bedac247411b7a84bbf8faa85c3840106b74f902735b0e714d6abd",
+      "sha256": "6883ea5066bedac247411b7a84bbf8faa85c3840106b74f902735b0e714d6abd",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_rr_pinned_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_rr_pinned_20261222/yield_gate.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-rr-pinned-gate",
+  "status": "measured",
+  "summary": "Uniform partial RR pinning fails exact cold relation-yield gate",
+  "validation": "research/prime_m6_rr_pinned_20261222/sage_audit.jsonl"
+}

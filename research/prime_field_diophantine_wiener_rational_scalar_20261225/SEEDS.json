@@ -1,0 +1,69 @@
+{
+  "study_id": "PRIME-DIOPHANTINE-WIENER-RATIONAL-SCALAR-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T04:25:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612257004,
+  "streams": {
+    "panel1a_legendre_instances": 202612257011,
+    "panel1a_rsa_wiener_instances": 202612257012,
+    "panel1b_curve_gen": 202612257013,
+    "panel1b_planted_scalars": 202612257014,
+    "panel1b_rho_walks": 202612257015,
+    "panel2_curve_gen": 202612257021,
+    "panel2a_cold_scalars": 202612257022,
+    "panel2b_cf_targets": 202612257023,
+    "panel3_curve_gen": 202612257031,
+    "panel3_cold_targets": 202612257032,
+    "panel3_rho_walks": 202612257033
+  },
+  "panel1a_bit_schedule": [20, 24, 28, 32, 40, 48],
+  "panel1a_params": {
+    "legendre_instances_per_bits": 10,
+    "rsa_wiener_instances_per_bits": 10
+  },
+  "panel1b_bit_schedule": [
+    16, 16,
+    18, 18,
+    20, 20,
+    22, 22,
+    24, 24,
+    26, 26,
+    28, 28,
+    30, 30,
+    32, 32
+  ],
+  "panel1b_params": {
+    "planted_targets_per_curve": 4,
+    "rho_walk_width": 16
+  },
+  "panel2_bit_schedule": [
+    16, 16, 16,
+    18, 18, 18,
+    20, 20, 20, 20,
+    22, 22, 22, 22,
+    24, 24, 24, 24,
+    26, 26, 26,
+    28, 28, 28
+  ],
+  "panel2_params": {
+    "dirichlet_scalars_per_curve": 1000,
+    "cdf_thresholds_c": [0.05, 0.10, 0.25, 0.50, 0.75, 1.00],
+    "cf_targets_per_curve": 500
+  },
+  "panel3_bit_schedule": [
+    14, 14,
+    15, 15,
+    16, 16,
+    17, 17,
+    18, 18,
+    19, 19,
+    20, 20,
+    21, 21,
+    22, 22
+  ],
+  "panel3_params": {
+    "cold_targets_per_curve": 4,
+    "rho_walk_width": 16
+  }
+}

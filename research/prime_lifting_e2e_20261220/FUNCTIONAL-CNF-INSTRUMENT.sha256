@@ -1,0 +1,4 @@
+fc92d0d99a57f1d26567969e30db2066979b14a4e575d81f2fc6a4f681ce210a  crates/prime-field-m3-cdclt/target/release/m3-functional-cnf
+ab0a1754d97b300c53d3cd6aee34c4060fe661ad76566e409cdf2dbf9e5de10e  crates/prime-field-m3-cdclt/target/release/m3-cnf-replay
+4acf586001aa286dff6e1a390a273023c3160f0175aba2693e3e6a0065089e70  /usr/bin/cadical
+e0be57a73addb80cd2e9321c7c42c17e2d52065fad7ca4c0799e63584101a1a6  /usr/bin/drat-trim

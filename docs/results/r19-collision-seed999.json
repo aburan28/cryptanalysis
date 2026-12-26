@@ -1,0 +1,78 @@
+{
+  "diff_weight": 102,
+  "diff_words": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    11
+  ],
+  "m1": [
+    "af1f9763",
+    "a452108d",
+    "045737ec",
+    "6a7db353",
+    "4215f186",
+    "aa177be5",
+    "8d450c52",
+    "5f02d2ca",
+    "508f25ef",
+    "2f92a064",
+    "2f211c24",
+    "e884d71c",
+    "c3e799b2",
+    "42b27a01",
+    "aa83beb5",
+    "8bffb488",
+    "133a87e9",
+    "15e421a5",
+    "c7390bf6"
+  ],
+  "m2": [
+    "af1f9763",
+    "a452108d",
+    "045737ec",
+    "6a7e4b2c",
+    "5ff22d67",
+    "47276479",
+    "491c9cc3",
+    "5e813b60",
+    "9f922d54",
+    "2f92a064",
+    "2f211c24",
+    "e8843f43",
+    "c3e799b2",
+    "42b27a01",
+    "aa83beb5",
+    "8bffb488",
+    "133a87e9",
+    "15e421a5",
+    "c7390bf6"
+  ],
+  "r": 19,
+  "stats": {
+    "n_clauses": 163674,
+    "n_observed": 3648,
+    "n_vars": 36677,
+    "r": 19,
+    "seed": 999,
+    "solver": "cadical-sys (programmatic SAT)",
+    "status": "SAT",
+    "time_s": 1.5024292
+  },
+  "status": "SAT",
+  "time_s": 1.5024292,
+  "verified": true
+}
+{
+  "n_clauses": 163674,
+  "n_observed": 3648,
+  "n_vars": 36677,
+  "r": 19,
+  "seed": 999,
+  "solver": "cadical-sys (programmatic SAT)",
+  "status": "SAT",
+  "time_s": 1.5024292
+}

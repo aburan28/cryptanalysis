@@ -1,0 +1,21 @@
+{
+  "schema": "prime-m3-static-two-chord-input/v1",
+  "solver": {
+    "binary": "cadical",
+    "version": "2.1.3",
+    "arguments": ["--default", "--seed=0", "--stats", "--no-colors", "--no-binary", "-t", "300", "-c", "5000000", "-d", "10000000"],
+    "proof_checker": "drat-trim",
+    "timeout_seconds": 300,
+    "conflict_limit": 5000000,
+    "decision_limit": 10000000,
+    "repeat_invocations": 2
+  },
+  "cases": [
+    {"name": "planted", "ir": "crates/prime-field-m3-cdclt/fixtures/s5/lead2b-s5-planted.ir", "ir_sha256": "1dd4ef93b48499871e822f38e693f7d4d18a8c5cf4942e9345d3d866f8705a36", "expected_models": 1},
+    {"name": "natural", "ir": "crates/prime-field-m3-cdclt/fixtures/s5/lead2b-s5-natural.ir", "ir_sha256": "701972399e5849cabebcb35df5538990e335038e32a068a9185cdb89e7f45216", "expected_models": 0},
+    {"name": "exact-unsat", "ir": "crates/prime-field-m3-cdclt/fixtures/s5/lead2b-s5-exact-unsat.ir", "ir_sha256": "53fa0069d6b5a4f5bee30f001904d31b7d96f05c76e6da3834fc29a935d1552f", "expected_models": 0}
+  ],
+  "arms": ["full-theory", "two-chord"],
+  "metrics": ["decisions", "conflicts", "propagations", "restarts", "cnf_variables", "cnf_clauses", "cnf_bytes"],
+  "wall_time_comparison": false
+}

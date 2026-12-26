@@ -1,0 +1,20 @@
+id=blind-3 setup_s=2.785976 vars=228178 clauses=647955 xors=12599
+id=blind-3 lowered_xors=4287 added_clauses=18846 conversion_s=0.157721
+sat_telemetry elapsed_s=0.004 phase=cnf phase_s=0.000 progress=0/20 decisions=0 conflicts=0 clause_visits=0 xor_passes=0 xor_row_ops=0 xor_row_scans=0 cnf_ns=0 xor_ns=0
+sat_telemetry elapsed_s=1.005 phase=xor-pivot phase_s=0.395 progress=3871989/158734801 decisions=0 conflicts=0 clause_visits=0 xor_passes=1 xor_row_ops=28423 xor_row_scans=0 cnf_ns=6160 xor_ns=0
+sat_telemetry elapsed_s=2.005 phase=xor-pivot phase_s=1.396 progress=42853295/158734801 decisions=0 conflicts=0 clause_visits=0 xor_passes=1 xor_row_ops=97576 xor_row_scans=0 cnf_ns=6160 xor_ns=0
+sat_telemetry elapsed_s=3.005 phase=xor-pivot phase_s=2.396 progress=73989520/158734801 decisions=0 conflicts=0 clause_visits=0 xor_passes=1 xor_row_ops=165991 xor_row_scans=0 cnf_ns=6160 xor_ns=0
+sat_telemetry elapsed_s=4.006 phase=xor-pivot phase_s=3.397 progress=106788813/158734801 decisions=0 conflicts=0 clause_visits=0 xor_passes=1 xor_row_ops=242397 xor_row_scans=0 cnf_ns=6160 xor_ns=0
+sat_telemetry elapsed_s=5.007 phase=xor-pivot phase_s=4.397 progress=158398724/158734801 decisions=0 conflicts=0 clause_visits=0 xor_passes=1 xor_row_ops=289474 xor_row_scans=0 cnf_ns=6160 xor_ns=0
+lazy_three_leaf activation=1 roots=4 guard=16 clauses=516
+sat_telemetry elapsed_s=6.014 phase=xor-pivot phase_s=0.957 progress=51853077/158734801 decisions=32 conflicts=0 clause_visits=7184 xor_passes=2 xor_row_ops=401692 xor_row_scans=12599 cnf_ns=1362244 xor_ns=5049534236
+sat_telemetry elapsed_s=7.116 phase=xor-pivot phase_s=2.059 progress=103567876/158734801 decisions=32 conflicts=0 clause_visits=7184 xor_passes=2 xor_row_ops=509343 xor_row_scans=12599 cnf_ns=1362244 xor_ns=5049534236
+sat_telemetry elapsed_s=8.117 phase=xor-scan phase_s=0.023 progress=7168/12599 decisions=32 conflicts=0 clause_visits=92629 xor_passes=3 xor_row_ops=567629 xor_row_scans=30771 cnf_ns=26937559 xor_ns=7696086889
+sat_telemetry elapsed_s=9.118 phase=xor-scan phase_s=0.017 progress=1024/12599 decisions=224 conflicts=0 clause_visits=166869 xor_passes=13 xor_row_ops=574492 xor_row_scans=99640 cnf_ns=51607107 xor_ns=8895167771
+sat_telemetry elapsed_s=10.118 phase=xor-pivot phase_s=0.011 progress=1024/12599 decisions=320 conflicts=0 clause_visits=180821 xor_passes=25 xor_row_ops=582665 xor_row_scans=183457 cnf_ns=56355546 xor_ns=10044749657
+sat_telemetry elapsed_s=11.121 phase=xor-pivot phase_s=0.003 progress=512/12599 decisions=320 conflicts=0 clause_visits=187751 xor_passes=39 xor_row_ops=586589 xor_row_scans=279560 cnf_ns=59214032 xor_ns=11051871035
+sat_telemetry elapsed_s=12.121 phase=xor-pivot phase_s=0.041 progress=135334051/158734801 decisions=320 conflicts=0 clause_visits=194186 xor_passes=52 xor_row_ops=590969 xor_row_scans=368623 cnf_ns=61224062 xor_ns=12011811038
+sat_telemetry elapsed_s=13.123 phase=xor-pivot phase_s=0.011 progress=1024/12599 decisions=1088 conflicts=25 clause_visits=287232 xor_passes=77 xor_row_ops=597713 xor_row_scans=382310 cnf_ns=84982686 xor_ns=12994008759
+sat_telemetry elapsed_s=14.123 phase=xor-pivot phase_s=0.001 progress=256/12599 decisions=2112 conflicts=57 clause_visits=392512 xor_passes=109 xor_row_ops=597713 xor_row_scans=382310 cnf_ns=105810964 xor_ns=13954455587
+sat_telemetry elapsed_s=15.139 phase=xor-pivot phase_s=0.059 progress=768/12599 decisions=3168 conflicts=90 clause_visits=501082 xor_passes=142 xor_row_ops=597713 xor_row_scans=382310 cnf_ns=128447496 xor_ns=14865273542
+id=blind-3 solver_stats=SolverStats { decisions: 3456, conflicts: 100, restarts: 0, propagations: 458108, xor_passes: 151, xor_propagations: 5756, xor_conflicts: 98, xor_repivots: 820004, learnt_clauses: 99, xor_row_ops: 597713, xor_row_scans: 382310, xor_reason_lits: 581630, clause_visits: 530692, clause_lit_visits: 219672, analyze_lit_visits: 65806, learnt_lits_raw: 65776, learnt_lits_kept: 65776, ns_propagate_clauses: 135300238, ns_propagate_xors: 15351870809, ns_analyze: 77503868, ns_minimize: 72721355, ns_reduce_db: 0, conflict_level_sum: 37725, max_level: 378 }

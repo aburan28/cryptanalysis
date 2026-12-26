@@ -1,0 +1,11 @@
+
+running 1 test
+test kernels::cm19_graph_gluing ... {"gluing_index":367987489,"represented":872,"square_class":1,"target":4745,"underlying":1744}
+{"gluing_index":367987489,"represented":872,"square_class":1,"target":13946,"underlying":1744}
+{"gluing_index":367987489,"represented":872,"square_class":1,"target":11165,"underlying":1744}
+{"gluing_index":367987489,"represented":872,"square_class":1,"target":1160,"underlying":1744}
+{"gluing_index":367987489,"represented":872,"square_class":1,"target":18307,"underlying":1744}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 195 filtered out; finished in 0.07s
+

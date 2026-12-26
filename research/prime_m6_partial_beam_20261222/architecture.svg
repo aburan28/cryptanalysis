@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="270" viewBox="0 0 1100 270">
+<style>text{font-family:Arial,sans-serif;fill:#173044} .h{font-size:19px;font-weight:bold}.s{font-size:14px}.box{fill:#edf5f7;stroke:#126c8a;stroke-width:2}.shared{fill:#fff0e6;stroke:#b35c34;stroke-width:2}</style>
+<rect width="1100" height="270" fill="white"/><text x="22" y="32" class="h">Corrected six-summand component: both arms share exact pair completion</text>
+<rect x="24" y="72" width="205" height="90" rx="12" class="box"/><text x="44" y="106" class="h">Natural source</text><text x="44" y="135" class="s">S = Q + [u]G, Q coordinates</text>
+<path d="M229 117 H270" stroke="#173044" stroke-width="3" marker-end="url(#a)"/>
+<rect x="270" y="72" width="195" height="90" rx="12" class="box"/><text x="288" y="106" class="h">Beam depths 1-3</text><text x="288" y="135" class="s">score or SHA; width 1 / N</text>
+<path d="M465 117 H505" stroke="#173044" stroke-width="3" marker-end="url(#a)"/>
+<rect x="505" y="72" width="240" height="90" rx="12" class="shared"/><text x="523" y="105" class="h">Depth-4 lookup</text><text x="523" y="134" class="s">all retained 3-set children</text>
+<path d="M745 117 H785" stroke="#173044" stroke-width="3" marker-end="url(#a)"/>
+<rect x="785" y="72" width="286" height="90" rx="12" class="shared"/><text x="802" y="105" class="h">Shared pair multimap</text><text x="802" y="134" class="s">all B_i+B_j, i&lt;j; verify 6 points</text>
+<text x="24" y="210" class="s">Cold cost charges base/target/source construction, every rejected draw, pair-table build, every group addition and inversion, SHA/comparisons, verification and memory.</text>
+<text x="24" y="237" class="s">Width N enumerates all C(N,2) second-layer pairs per source. One useful row per hit is an optimistic assumption; rank and target logs were not measured.</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#173044"/></marker></defs></svg>

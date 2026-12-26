@@ -1,0 +1,5 @@
+name = "schnorr_sumcheck_asymmetry"
+defaultTargets = ["SchnorrSumcheckAsymmetry"]
+
+[[lean_lib]]
+name = "SchnorrSumcheckAsymmetry"

@@ -1,0 +1,18 @@
+\input{direct-source-common}
+\begin{document}
+\heading{DIRECT PRINCIPAL SOURCE / FJ--FT}{Removing the preliminary degree-eleven quotient}
+The trace kernel $A$ admits a principal polarization over $\mathbf F_7$. Starting directly on $A$ gives a second family of principally polarized targets at the sharp degree $19,183^2$, retaining every rational point.
+\subhead{Dividing the original polarization}
+Let $G$ be the quadratic Gauss sum of the eleventh roots of unity and let $S_n$ sum the $n$ consecutive powers of the shift $\sigma$ centered at zero. The \evidence{fr/tests.stdout}{imaginary unit} $u=35(2\pi+3)+46G$ has inverse $35(2\pi+3)-46G$. The real element
+\[
+ \delta_0=-(\sigma-\sigma^{-1})u S_3 S_5 S_7
+\]
+is \evidence{fs2/tests.stdout}{totally positive} with norm eleven. Its kernel equals the diagonal eleven-torsion. Dividing the restricted product polarization by $\delta_0$ gives a positive integral form of determinant one over the CM order.
+\subhead{Two disjoint families}
+The \evidence{ft/tests.stdout}{direct pairing} gives 19,184 rational planes. Each shift orbit has length eleven. A polarized identification with an earlier target would give a degree-eleven endomorphism of $A$, excluded by the residue of its relative norm. The \evidence{fj/tests.stdout}{orbit count} and \evidence{fl/tests.stdout}{geometric descent} give 3,488 distinct geometric polarized classes across both families.
+\par
+The targets are \evidence{fk/tests.stdout}{indecomposable}, with only the \evidence{fn/tests.stdout}{two signs} as geometric polarized automorphisms. Two-torsion excludes hyperelliptic Jacobians. A smooth curve would have \evidence{fm/tests.stdout}{trivial automorphisms}. Existence remains open.
+\subhead{What can be measured on the source?}
+The \evidence{fo/tests.stdout}{quotient followed by its dual} acts by $67,722,959$ on the group of order $179,754,223$. The \evidence{fp/tests.stdout}{least norm} forward and inverse representatives took \evidence{fq/tests.stdout}{23,744,442 base products} on the first panel versus 32,574,356 for centered integers. These counts exclude intermediate quotient coordinates.
+\finishreport
+\end{document}

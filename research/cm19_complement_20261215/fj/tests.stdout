@@ -1,0 +1,7 @@
+
+running 1 test
+test kernels::cm19_rational_classes ... {"first":[0,3068],"odd_orders_totients":[[1,1],[11,10],[19,18],[209,180]],"orbit_count":1744,"ratio":[14799,18598]}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 159 filtered out; finished in 0.01s
+

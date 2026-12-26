@@ -59,10 +59,18 @@ WALK  ?= sigma
 BATCH ?= 16
 
 ifeq ($(WALK),sigma)
-# The campaign fleet's preset (github.com/aburan28/crypto ecc2k130/aws/build.sh):
-# two 256-thread blocks per SM, the Frobenius masks in shared memory.
-THREADS   ?= 256
-MINBLOCKS ?= 2
+# The campaign's walk.  Geometry: one block of 512 threads per SM.  Measured
+# 2026-12-25 on this node (RTX PRO 6000 Max-Q + RTX PRO 4500, both devices
+# under identical load): +3.97% median over the fleet's 2x256 preset across
+# 3 interleaved bench pairs (2454.0 -> 2551.5 M it/s; per-pair +4.02/+4.30/
+# +3.21%).  Points identical (sorted DP-record set hash over both devices),
+# and a 60 s health run on each device checked 10.2M reports fault-free with
+# 88/88 golden-model re-walks.  The campaign fleet's preset (github.com/
+# aburan28/crypto ecc2k130/aws/build.sh) is two 256-thread blocks per SM;
+# fleet builds that pass THREADS/MINBLOCKS explicitly are unaffected.  The
+# Frobenius masks stay in shared memory.
+THREADS   ?= 512
+MINBLOCKS ?= 1
 WALKDEFS  := -DECC_WALK_TABLE=0 -DECC_PACKED_SHARED_SIGMA=1
 else ifeq ($(WALK),table)
 # One block of 512 threads keeps one copy of the 48.7 KB walk table in shared
@@ -98,7 +106,8 @@ DEFS := -DECC_BATCH=$(BATCH) -DECC_THREADS=$(THREADS) -DECC_MINBLOCKS=$(MINBLOCK
         -DECC_PACKED_WEIGHTED_PREFIX=2 -DECC_PACKED_COMPACT_STATE=1 $(WALKDEFS)
 
 .PHONY: all test gpu bench verify health cpu cpu-bench cpu-verify metal metal-test metal-bench \
-        metal-verify ecdlp-test ecdlp-bench ecdlp-gate ecdlp-rr131 ecdlp-net131 ecdlp-gauss131 clean
+        metal-verify ecdlp-test ecdlp-bench ecdlp-gate ecdlp-rr131 ecdlp-net131 ecdlp-gauss131 \
+        ecdlp-e2e clean
 
 all: test
 
@@ -312,6 +321,21 @@ $(ECDLPGAUSS131): src/ecdlp_gauss131.cu include/ecdlp_gauss131.cuh $(HDRS) | $(B
 
 ecdlp-gauss131: $(ECDLPGAUSS131)
 	$(ECDLPGAUSS131) --verify --device $(ECDLP_DEVICE)
+
+# Unified Section 7 reduced-period slab + Gauss-Legendre + lattice-Gaussian
+# batch evaluator (f64 and 256-bit Q64.192 dyadic) for the Rust e2e driver.
+ECDLPE2E := $(BUILD)/ecdlp/ecdlp-e2e
+
+$(ECDLPE2E): src/ecdlp_e2e.cu include/ecdlp_e2e.cuh include/ecdlp_dyadic256.cuh include/ca_gate.cuh $(HDRS) | $(BUILD)/ecdlp
+	$(check-ptxas)
+	$(NVCC) -O3 -std=c++17 $(ARCH) -Xptxas -v -lineinfo -Xcompiler -O3,-pthread \
+	    -Iinclude src/ecdlp_e2e.cu -o $@.tmp 2>&1 \
+	    | grep -E "Compiling entry|Used|spill|error" | grep -v "0 bytes spill" || true
+	mv -f $@.tmp $@
+	@test -x $@
+
+ecdlp-e2e: $(ECDLPE2E)
+	$(ECDLPE2E) --verify --device $(ECDLP_DEVICE)
 
 # dp-weight 46 makes a point appear about once in 2^13 steps, so six launches
 # of 96 steps report hundreds of thousands of points; the first 300 are

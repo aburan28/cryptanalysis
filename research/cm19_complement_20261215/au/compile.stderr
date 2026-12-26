@@ -1,0 +1,24 @@
+error[E0308]: mismatched types
+    --> suite/tests/cm19/eleven.rs:2145:18
+     |
+2145 |             for (&mut pair, &expected) in panel.iter().zip(&actual) {
+     |                  ^^^^^^^^^                ------------------------- this is an iterator with items of type `(&[Option<([i64; 11], [i64; 11])>; 2], &[Option<([i64; 11], [i64; 11])>; 2])`
+     |                  |
+     |                  types differ in mutability
+     |
+     = note:      expected reference `&[Option<([i64; 11], [i64; 11])>; 2]`
+             found mutable reference `&mut _`
+note: to declare a mutable binding use: `mut pair`
+    --> suite/tests/cm19/eleven.rs:2145:18
+     |
+2145 |             for (&mut pair, &expected) in panel.iter().zip(&actual) {
+     |                  ^^^^^^^^^
+help: consider removing `&mut` from the pattern
+     |
+2145 -             for (&mut pair, &expected) in panel.iter().zip(&actual) {
+2145 +             for (pair, &expected) in panel.iter().zip(&actual) {
+     |
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0308`.

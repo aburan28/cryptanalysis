@@ -1,0 +1,9 @@
+    Finished `release` profile [optimized] target(s) in 0.34s
+     Running `target/release/examples/zhang_binary_net --curve ecc2-131`
+curve=ecc2-131 a=1361129467683753853898082827025389846147 b=0
+W_v=0x0
+W_(v+e)=0x43fa1aef5402da9b5e28169247f44d10a
+W_(v-e)=0x32570a6f7ff0a5bcb9bd74c9152a440b3
+X_v=0x522b18ac559db9d52e15716901c2ca0a2
+Omega=0x1501d5e30a8d6e5156e81055e07ead182
+relation=true

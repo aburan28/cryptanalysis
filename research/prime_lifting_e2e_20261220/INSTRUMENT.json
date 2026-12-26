@@ -1,0 +1,28 @@
+{
+  "schema": "prime-lifting-e2e-instrument/v1",
+  "source": {
+    "repository": "isogeny-labs/cryptanalysis",
+    "commit": "ecf2228b0ecc96b0f669e31c88638fb9f4642c07"
+  },
+  "toolchain": {
+    "rustc": "1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "binary": {
+    "path": "suite/target/release/ca-icx",
+    "sha256": "98fe75c9de2dd1013a7e9f6d5754134b876f30b7f784257fa5de61c39f985702",
+    "build": "cd suite && cargo build --release --bin ca-icx"
+  },
+  "inputs": {
+    "protocol_sha256": "0678590b60d6ec20a3174bfe6d501f43163c7c175e187ce0dba1f127ba25907c",
+    "seed_manifest_sha256": "e133517774e8162d49cfa3754b2e6ad8d5621520efd778ad603701abc6f8d7b3",
+    "input_sha256": "84f7b096903e0ab741130405cde238393acc881b6ddf2653bdceb83d5f6f4757",
+    "targets": 52,
+    "repeat_invocations": 2
+  },
+  "qualification": {
+    "library_tests": "13/13 Xedni tests pass",
+    "cli_tests": "9/9 Xedni CLI tests pass",
+    "existing_non_collinear_e2e": "d=29 positive control passes",
+    "pre_run": true
+  }
+}

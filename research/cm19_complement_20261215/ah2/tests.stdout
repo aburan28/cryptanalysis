@@ -1,0 +1,17 @@
+
+running 1 test
+test eleven::cm19_product_normalization ... {"diagonal":1,"matrix":[[1,0],[0,0],[0,0],[1,0]],"mixed":1,"mutations":110,"residue":1}
+{"diagonal":16,"matrix":[[2,0],[11,0],[-33,-11],[-180,-60]],"mixed":7,"mutations":110,"residue":2}
+{"common":[42797,5740,4267,838],"doubling":[52800,7040,5280,968],"literal":[1040600,140360,104720,24684],"pairs":484}
+{"diagonal":25,"matrix":[[3,0],[11,0],[22,0],[80,0]],"mixed":4,"mutations":110,"residue":3}
+{"diagonal":49,"matrix":[[4,0],[11,0],[-44,-11],[-120,-30]],"mixed":11,"mutations":110,"residue":4}
+{"diagonal":121,"matrix":[[5,0],[44,0],[-88,-44],[-774,-387]],"mixed":5,"mutations":110,"residue":5}
+{"diagonal":121,"matrix":[[6,0],[11,0],[-22,-11],[-40,-20]],"mixed":5,"mutations":110,"residue":6}
+{"diagonal":49,"matrix":[[7,0],[55,0],[-220,-55],[-1728,-432]],"mixed":11,"mutations":110,"residue":7}
+{"diagonal":25,"matrix":[[8,0],[55,0],[110,0],[756,0]],"mixed":4,"mutations":110,"residue":8}
+{"diagonal":16,"matrix":[[9,0],[44,0],[-132,-44],[-645,-215]],"mixed":7,"mutations":110,"residue":9}
+{"diagonal":1,"matrix":[[10,0],[99,0],[-99,0],[-980,0]],"mixed":1,"mutations":110,"residue":10}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 26 filtered out; finished in 0.14s
+

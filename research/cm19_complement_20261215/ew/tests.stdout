@@ -1,0 +1,8 @@
+
+running 1 test
+test kernels::cm19_least_relation_loops ... {"back":[[0,-1],[0,1],[10,2],[-1,1]],"entry":[-21,0],"forward":[[1,-1],[0,1],[10,2],[0,1]],"h":21,"identity":false,"primitive":21,"scalar":1977296432,"signed":null,"total":441}
+{"back":[[10,0],[-10,0],[4,-3],[14,-3]],"entry":[-180,60],"forward":[[-14,3],[-10,0],[4,-3],[-10,0]],"h":300,"identity":false,"primitive":60,"scalar":1742284193,"signed":null,"total":90000}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 146 filtered out; finished in 0.08s
+

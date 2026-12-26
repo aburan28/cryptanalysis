@@ -1,0 +1,158 @@
+{
+  "branch": "research/prime-isd-prange-stern-syndrome-ec-20261225",
+  "closed_utc": "2026-12-26T12:52:24+00:00",
+  "commands": [
+    {
+      "argv": [
+        "timeout",
+        "30",
+        "research/prime_field_isd_prange_stern_syndrome_ec_20261225/native/target/release/prime_isd_ec_wall",
+        "--seeds",
+        "research/prime_field_isd_prange_stern_syndrome_ec_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-isd-prange-stern-syndrome-ec/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T12:49:55+00:00",
+      "wall_s": 0.2
+    }
+  ],
+  "commit": "3222937f4af9356103e1eb82692d62f0ca7d41df",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T12:49:54+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-isd-prange-stern-syndrome-ec"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1249Z-prime-isd-prange-stern-syndrome-ec",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "p1_stern_42_6_speedup",
+      "note": "Panel 1 F_2 Stern ISD ops speedup vs exhaustive C(42,6) (48/48 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 7485.0692
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "p1_stern_vs_prange_42_6",
+      "note": "Panel 1 F_2 Stern vs Prange ISD ops speedup at n=42, w=6",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 17.9639
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p2_w4_stern_slope",
+      "note": "Panel 2 w=4 EC Stern split-MITM OLS exponent (96/96 verified, 14..26b, 37.6x faster than rho at 26b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.152859
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 2800,
+      "name": "p3_cold_gauss_solves",
+      "note": "Panel 3A F_p coordinate Gaussian elimination cold solves across 28 curves (2800 random info sets)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28000,
+      "name": "p3_cold_auc",
+      "note": "Panel 3B ROC AUC of x(Q) predicting wt(k)>=ceil(m/2) across 28,000 cold keys (MI_bc=0.000294 bits)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.500492
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28000,
+      "name": "p3_oracle_table_slope",
+      "note": "Panel 3B weight-oracle balanced Stern table OLS exponent (full rand-partition ops slope 0.4952)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.454958
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_cold_rho_ops30",
+      "note": "Panel 4 cold W=16 Pollard rho ops30 (112/112, 0 restarts, 20 RAM) vs cold weight-oracle Stern (28/28, exp RAM 0.4357)",
+      "reference": 49659.14,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "gae",
+      "value": 41731.37
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end Rust zero-dep probe wall time (Panels 1-4)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.2
+    }
+  ],
+  "problem": "ecdlp:prime-isd-prange-stern-syndrome-ec",
+  "raw": [
+    {
+      "bytes": 17285,
+      "path": "benchmarks/20261225-prime-isd-prange-stern-syndrome-ec/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/b6/b69377575e0b9e46a380f9e22075ef9aad006ff64bd842a1c042336f566da8a9",
+      "sha256": "b69377575e0b9e46a380f9e22075ef9aad006ff64bd842a1c042336f566da8a9",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_isd_prange_stern_syndrome_ec_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_isd_prange_stern_syndrome_ec_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-isd-prange-stern-syndrome-ec",
+  "status": "measured",
+  "summary": "Wave 94A Prange & Stern ISD vs prime-order E(F_p): P1 F_2 ISD 48/48 (7485x vs C(42,6), 18x vs Prange); P2 w=4 EC Stern 96/96 (OLS 0.1529, 37.6x at 26b); P3 cold 0/28 Gauss (99.986% nonlin), 28k cold keys wt/m=0.4907, AUC=0.5005, MI_bc=0.00029b, oracle table 0.4550 & full ops 0.4952, secp256k1 C(128,64)=2^124.17 RAM & 2^128.50 ops; P4 112/112 rho beats 28/28 w-oracle Stern; 157 constructive Lean 4 theorems (0 sorry)",
+  "validation": null
+}

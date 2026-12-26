@@ -1,0 +1,45 @@
+{
+  "schema": "radon-xline-execution/v1",
+  "captured_utc": "2026-12-23T06:25:57Z",
+  "host": "wrx90",
+  "cpu": {
+    "vendor": "AuthenticAMD",
+    "model": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "architecture": "x86_64",
+    "sockets": 1,
+    "physical_cores": 32,
+    "logical_cpus": 64,
+    "threads_per_core": 2,
+    "numa_nodes": 1,
+    "numa_node0_cpus": "0-63",
+    "l1d": "1.5 MiB total",
+    "l1i": "1 MiB total",
+    "l2": "32 MiB total",
+    "l3": "128 MiB total (4 instances)"
+  },
+  "os": "Linux wrx90 7.0.0-48-generic #48-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec 2 13:12:37 UTC 2026 x86_64",
+  "virtualization": "AMD-V exposed; container status not established",
+  "memory": {
+    "total": "136 GiB",
+    "technology": "unknown",
+    "speed": "unknown",
+    "channels": "unknown",
+    "observed_shared_host_pressure": "88 GiB used, 36 GiB swap used at capture; not a timing isolation tier"
+  },
+  "placement": {
+    "shell_affinity": "0-3,32-35",
+    "cpuset_effective": "0-63",
+    "selected_affinity": "none",
+    "numa_memory_policy": "default; one exposed NUMA node",
+    "cgroup": "0::/user.slice/user-1000.slice/session-150.scope; /sys/fs/cgroup/cpu.max and memory.max absent",
+    "cpu_limit": "unknown (cgroup v2 cpu.max absent)",
+    "memory_limit": "unknown (cgroup v2 memory.max absent)"
+  },
+  "toolchain": {
+    "rustc": "1.99.1 (58cf8f9c3 2026-10-13)",
+    "cargo": "1.99.1 (5f94df478 2026-08-27)",
+    "rust_edition": "2021",
+    "release_profile": "optimized"
+  },
+  "measurement_scope": "counted operations and deterministic replay; shared-host wall time is diagnostic only and no performance isolation tier is claimed"
+}

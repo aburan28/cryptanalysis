@@ -1,0 +1,17 @@
+{
+  "command": [
+    "timeout",
+    "1200s",
+    "/workspace/scratch/cryptanalysis/suite/target/release/examples/ecc2k130_adjacent_union_census",
+    "/workspace/scratch/cryptanalysis/.resume/weight5-census",
+    "/workspace/scratch/cryptanalysis/.resume/adjacent-union/result.json"
+  ],
+  "returncode": 0,
+  "result_exists": true,
+  "wall_s": 450.55469928399907,
+  "child_user_s": 448.38379100000003,
+  "child_sys_s": 1.5536249999999998,
+  "peak_child_rss_kb": 280488,
+  "address_space_cap_bytes": 2147483648,
+  "wall_cap_s": 1200
+}

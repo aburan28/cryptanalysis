@@ -1,0 +1,6 @@
+name = "ecLcgDualEcBarrier"
+version = "0.1.0"
+defaultTargets = ["EcLcgDualEcBarrier"]
+
+[[lean_lib]]
+name = "EcLcgDualEcBarrier"

@@ -1,0 +1,12 @@
+# >>> artifacts: managed by tools/artifacts; bytes live in the store (see .artifacts.json)
+!.artifacts.json
+/exact-unsat.cnf
+/exact-unsat.emit.log
+/natural.cnf
+/natural.emit.log
+/planted.cnf
+/planted.drat.gz
+/planted.emit.log
+/planted.solution
+/planted.solver.log
+# <<< artifacts

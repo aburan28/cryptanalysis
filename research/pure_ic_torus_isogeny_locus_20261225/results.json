@@ -1,0 +1,27 @@
+{
+  "sumset_audits": [
+    {"curve":"ord2iso_L14","bits":14,"locus":"Interval","locus_size":24,"distinct_sum_x":526,"expected_random_x":516.08,"expansion_ratio":1.019228},
+    {"curve":"ord2iso_L14","bits":14,"locus":"MultSubgroup_xd1","locus_size":24,"distinct_sum_x":522,"expected_random_x":516.08,"expansion_ratio":1.011477},
+    {"curve":"ord2iso_L14","bits":14,"locus":"Velu2IsoPullback","locus_size":24,"distinct_sum_x":526,"expected_random_x":516.08,"expansion_ratio":1.019228},
+    {"curve":"ord2iso_L16","bits":16,"locus":"Interval","locus_size":53,"distinct_sum_x":2565,"expected_random_x":2536.87,"expansion_ratio":1.011087},
+    {"curve":"ord2iso_L16","bits":16,"locus":"MultSubgroup_xd1","locus_size":53,"distinct_sum_x":2530,"expected_random_x":2536.87,"expansion_ratio":0.997291},
+    {"curve":"ord2iso_L16","bits":16,"locus":"Velu2IsoPullback","locus_size":53,"distinct_sum_x":2547,"expected_random_x":2536.87,"expansion_ratio":1.003992},
+    {"curve":"ord2iso_L18","bits":18,"locus":"Interval","locus_size":105,"distinct_sum_x":10072,"expected_random_x":10058.70,"expansion_ratio":1.001322},
+    {"curve":"ord2iso_L18","bits":18,"locus":"MultSubgroup_xd1","locus_size":105,"distinct_sum_x":10027,"expected_random_x":10058.70,"expansion_ratio":0.996848},
+    {"curve":"ord2iso_L18","bits":18,"locus":"Velu2IsoPullback","locus_size":105,"distinct_sum_x":10000,"expected_random_x":10058.70,"expansion_ratio":0.994164}
+  ],
+  "paired_solves": [
+    {"curve":"ord2iso_L14","bits":14,"p":16381,"n":8111,"reps":10,"locus":"Interval","param":73,"locus_size":24,"med_probes":520.0,"probe_ratio_vs_interval":1.0000,"med_s3_muls":37670.0,"med_total_muls":37670.0,"total_mul_ratio_vs_interval":1.0000},
+    {"curve":"ord2iso_L14","bits":14,"p":16381,"n":8111,"reps":10,"locus":"MultSubgroup_xd1","param":91,"locus_size":24,"med_probes":368.0,"probe_ratio_vs_interval":0.7077,"med_s3_muls":27568.5,"med_total_muls":76144.5,"total_mul_ratio_vs_interval":2.0214},
+    {"curve":"ord2iso_L14","bits":14,"p":16381,"n":8111,"reps":10,"locus":"Velu2IsoPullback","param":101,"locus_size":24,"med_probes":420.0,"probe_ratio_vs_interval":0.8077,"med_s3_muls":31100.0,"med_total_muls":51260.0,"total_mul_ratio_vs_interval":1.3608},
+    {"curve":"ord2iso_L16","bits":16,"p":65521,"n":32801,"reps":10,"locus":"Interval","param":167,"locus_size":53,"med_probes":920.0,"probe_ratio_vs_interval":1.0000,"med_s3_muls":83111.5,"med_total_muls":83111.5,"total_mul_ratio_vs_interval":1.0000},
+    {"curve":"ord2iso_L16","bits":16,"p":65521,"n":32801,"reps":10,"locus":"MultSubgroup_xd1","param":195,"locus_size":53,"med_probes":904.0,"probe_ratio_vs_interval":0.9826,"med_s3_muls":81401.5,"med_total_muls":239801.5,"total_mul_ratio_vs_interval":2.8853},
+    {"curve":"ord2iso_L16","bits":16,"p":65521,"n":32801,"reps":10,"locus":"Velu2IsoPullback","param":200,"locus_size":53,"med_probes":988.0,"probe_ratio_vs_interval":1.0739,"med_s3_muls":89020.0,"med_total_muls":152252.0,"total_mul_ratio_vs_interval":1.8319},
+    {"curve":"ord2iso_L18","bits":18,"p":261601,"n":131071,"reps":10,"locus":"Interval","param":381,"locus_size":105,"med_probes":2300.0,"probe_ratio_vs_interval":1.0000,"med_s3_muls":205750.0,"med_total_muls":205750.0,"total_mul_ratio_vs_interval":1.0000},
+    {"curve":"ord2iso_L18","bits":18,"p":261601,"n":131071,"reps":10,"locus":"MultSubgroup_xd1","param":400,"locus_size":105,"med_probes":2648.0,"probe_ratio_vs_interval":1.1513,"med_s3_muls":236793.0,"med_total_muls":702841.0,"total_mul_ratio_vs_interval":3.4160},
+    {"curve":"ord2iso_L18","bits":18,"p":261601,"n":131071,"reps":10,"locus":"Velu2IsoPullback","param":415,"locus_size":105,"med_probes":2660.0,"probe_ratio_vs_interval":1.1565,"med_s3_muls":237889.5,"med_total_muls":408129.5,"total_mul_ratio_vs_interval":1.9836},
+    {"curve":"ord2iso_L20","bits":20,"p":1047841,"n":523681,"reps":10,"locus":"Interval","param":613,"locus_size":177,"med_probes":7648.0,"probe_ratio_vs_interval":1.0000,"med_s3_muls":686008.5,"med_total_muls":686008.5,"total_mul_ratio_vs_interval":1.0000},
+    {"curve":"ord2iso_L20","bits":20,"p":1047841,"n":523681,"reps":10,"locus":"MultSubgroup_xd1","param":740,"locus_size":177,"med_probes":8056.0,"probe_ratio_vs_interval":1.0533,"med_s3_muls":722456.0,"med_total_muls":2527000.0,"total_mul_ratio_vs_interval":3.6836},
+    {"curve":"ord2iso_L20","bits":20,"p":1047841,"n":523681,"reps":10,"locus":"Velu2IsoPullback","param":684,"locus_size":177,"med_probes":7360.0,"probe_ratio_vs_interval":0.9623,"med_s3_muls":660306.0,"med_total_muls":1131346.0,"total_mul_ratio_vs_interval":1.6492}
+  ]
+}

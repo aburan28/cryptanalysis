@@ -1,0 +1,87 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 3556 >>
+stream
+BT
+/F2 12 Tf
+1 0 0 1 38 758.0 Tm (PRIME-GLV-SECP256K1-MU6-MU4-ORBIT-IC-20261225 \(EXP-PGLV-001\) [pcc:unverified]) Tj
+/F1 8.5 Tf
+1 0 0 1 38 739.8 Tm (Wave 75B Audit | End-to-end Rust zero-dep wall time: 0.883 s | Lean 4 v4.34.1: 119 theorems \(0 sorry\) [pcc:unverified]) Tj
+/F2 10 Tf
+1 0 0 1 38 725.1 Tm (1. Panel 1: Exact mu_6/mu_4 Algebra & Orbit-Quotient W=16 Pollard Rho \(12b..20b, 60 curves\) [pcc:unverified]) Tj
+/F1 8.5 Tf
+1 0 0 1 38 708.9 Tm (   Algebra: 3840/3840 exact phi/psi=[lambda]P, 3840/3840 exact 6/4/2-orbits, 3840/3840 u=x^3/v=x^2 inv.) Tj
+/F1 8.5 Tf
+1 0 0 1 38 694.2 Tm (   Rho solves: 2880/2880 verified [k_rec]G == Q \(O\(1\) RAM\).) Tj
+/F1 8.5 Tf
+1 0 0 1 38 679.5 Tm (   j=0 mu_6 speedup: 2.218x vs raw \(~sqrt\(6\)=2.449\), 1.898x vs mu_2 \(~sqrt\(3\)=1.732\), alpha=0.499 \(R^2=0.983\).) Tj
+/F1 8.5 Tf
+1 0 0 1 38 664.8 Tm (   j=1728 mu_4 speedup: 2.049x vs raw \(~2.000\), 1.632x vs mu_2 \(~1.414\), alpha=0.480 \(R^2=0.984\).) Tj
+/F2 10 Tf
+1 0 0 1 38 650.1 Tm (2. Panel 2: Exact 2D GLV Gauss Decomposition & Short-Box O\(N^{1/4}\) vs Cold Uniform \(12b..32b\) [pcc:unverified]) Tj
+/F1 8.5 Tf
+1 0 0 1 38 633.9 Tm (   Gauss exactness: 13312/13312 verified k == k1+k2*lambda mod N, 13312/13312 within sqrt\(N\) \(fill 0.339/0.342\).) Tj
+/F1 8.5 Tf
+1 0 0 1 38 619.2 Tm (   Planted short-box \(|k1|,|k2|<=N^{1/4}\): 200/200 BSGS & 200/200 rho verified.) Tj
+/F1 8.5 Tf
+1 0 0 1 38 604.5 Tm (   Short-box 2D-BSGS slope: j=0 0.266 \(859.7x faster than mu_6-rho at 32b\), j=1728 0.282 \(192.1x at 32b\).) Tj
+/F1 8.5 Tf
+1 0 0 1 38 589.8 Tm (   Cold uniform 2D-BSGS \(12b..20b\): 160/160 verified, slope j=0 0.488 / j=1728 0.485 \(Theta\(sqrt\(N\)\) RAM\).) Tj
+/F2 10 Tf
+1 0 0 1 38 575.1 Tm (3. Panel 3A: Semaev S_3 Invariant-Descent Audit \(u=x^3 for j=0, v=x^2 for j=1728\) [pcc:unverified]) Tj
+/F1 8.5 Tf
+1 0 0 1 38 558.9 Tm (   j=0 diagonal mu_3-covariance S_3\(bx\)=b*S_3\(x\): 10000/10000 exact; independent non-invariance: 9998/10000 \(99.98%\).) Tj
+/F1 8.5 Tf
+1 0 0 1 38 544.2 Tm (   j=0 mu_3^2-norm resultant exact in u=x^3: True \(deg_x=18 -> deg_u=6 vs 2, tot_u=12 vs 4, tot_x=36: 3x inflation\).) Tj
+/F1 8.5 Tf
+1 0 0 1 38 529.5 Tm (   j=1728 diagonal mu_2-invariance: 10000/10000 exact; independent non-inv: 9998/10000; deg_v=4 \(2x inflation\): True.) Tj
+/F2 10 Tf
+1 0 0 1 38 514.8 Tm (4. Panel 3B: Live Orbit-Quotient S_3 IC vs Matched Orbit Rho \(12b..18b, 48 curves\) [pcc:unverified]) Tj
+/F1 8.5 Tf
+1 0 0 1 38 498.6 Tm (   Solves: 192/192 orb-IC, 192/192 unq-IC, 192/192 rho verified; S_3=0 on 14876/14876 relations.) Tj
+/F1 8.5 Tf
+1 0 0 1 38 483.9 Tm (   Orbit IC compression: j=0 mu_6 2.914x \(~3x\), j=1728 mu_4 1.977x \(~2x\).) Tj
+/F1 8.5 Tf
+1 0 0 1 38 469.2 Tm (   OLS exponents: j=0 mu_6-IC 0.638 / unq 0.663; j=1728 mu_4-IC 0.640; generic 0.664 \(~2/3\).) Tj
+/F1 8.5 Tf
+1 0 0 1 38 454.5 Tm (   Head-to-head: orbit-IC loses to matched orbit-rho on 48/48 curves \(min ratio 2.34x, all_lose=True\).) Tj
+/F2 10 Tf
+1 0 0 1 38 439.8 Tm (5. secp256k1 \(256-bit\) Projection & Certified Obstruction Verdict [pcc:unverified]) Tj
+/F1 8.5 Tf
+1 0 0 1 38 423.6 Tm (   secp256k1 W=16 mu_6-rho: 2^127.21 ops \(O\(1\) RAM\) vs raw 2^128.33 \(saves < 1.3b\) / mu_2 2^127.83 \(saves < 0.80b\).) Tj
+/F1 8.5 Tf
+1 0 0 1 38 408.9 Tm (   secp256k1 idealized m=2 mu_6-IC AM-GM lower bound: >= 2^169.86 ops \(deficit +42.65 bits vs mu_6-rho\).) Tj
+/F1 8.5 Tf
+1 0 0 1 38 394.2 Tm (   Verdict: CM automorphisms \(mu_6, mu_4\) provide strictly O\(1\) compression in prime-field rho and S_3 IC; zero sub-sqrt speedup on cold uniform keys.) Tj
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+4004
+%%EOF

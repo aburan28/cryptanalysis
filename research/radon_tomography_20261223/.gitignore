@@ -1,0 +1,7 @@
+results*
+replay*
+!replay.log
+fmt-check.log
+*.aux
+*.out
+*.toc

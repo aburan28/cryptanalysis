@@ -1,0 +1,54 @@
+{
+  "study_id": "PRIME-ZETA-BASECHANGE-GAUDRY-DIEM-SUBFIELD-COLLAPSE-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T08:30:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612258104,
+  "streams": {
+    "panel1a_small_curves": 202612258111,
+    "panel1b_cold_curves": 202612258112,
+    "panel1b_ext_points": 202612258113,
+    "panel2_native_fp3_curves": 202612258121,
+    "panel2_native_targets": 202612258122,
+    "panel2_gaudry_s4_walks": 202612258123,
+    "panel2_rho_walks": 202612258124,
+    "panel3_abscissa_samples": 202612258131,
+    "panel3_e2e_targets": 202612258132,
+    "panel3_e2e_walks": 202612258133
+  },
+  "panel1a_small_primes": [
+    11, 13, 17, 19, 23, 29, 31, 37,
+    41, 43, 47, 53, 59, 61, 67, 71,
+    79, 89, 101, 127, 151, 181, 211, 251
+  ],
+  "panel1b_cold_curve_bits": [
+    12, 12, 12, 13, 13, 13, 14, 14, 14, 14,
+    15, 15, 15, 15, 16, 16, 16, 16, 17, 17,
+    17, 17, 18, 18, 18, 18, 19, 19, 19, 20,
+    20, 20
+  ],
+  "panel1b_params": {
+    "tower_max_degree": 6,
+    "ext_scalar_mul_degrees": [2, 3, 4],
+    "ext_points_per_curve_degree": 4
+  },
+  "panel2_native_fp3_primes": [
+    11, 13, 17, 19, 23, 29, 31, 37, 43, 53, 61, 67
+  ],
+  "panel2_params": {
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4,
+    "gaudry_extra_relations": 4,
+    "macaulay_degree": 10
+  },
+  "panel3_params": {
+    "abscissa_lift_samples_per_parity": 64,
+    "abscissa_lift_degrees": [2, 3, 4],
+    "e2e_max_bits": 18,
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4,
+    "s3_ic_targets_per_curve": 1,
+    "inversion_degrees": [2, 3, 4, 5, 6, 7, 8],
+    "target_prime_bits": 256
+  }
+}

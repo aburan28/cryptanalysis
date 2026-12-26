@@ -309,9 +309,9 @@ fn run_prime_analogue(
         points.push(inst.curve.mul(&mut ops, g0, k));
     }
     let mut calib = Calibration::default();
-    calibrate_group(&inst.curve, &points, &mut calib);
+    calibrate_group(&inst.curve, &points, &mut calib, true, 512);
     calibrate_row_ops(inst.r, &mut calib);
-    calib.ns_per_word_xor = Some(calibrate_word_xor());
+    calib.ns_per_word_xor = Some(calibrate_word_xor(16));
     let _ = calib.pin("prime", &inst.name);
 
     let rho = rho_ref_for(&inst.curve, g0, inst.r, cfg.seed, cfg.repeats, cfg.rho_runs);
@@ -365,8 +365,12 @@ fn run_binary_analogue(
     cfg: &RunConfig,
     progress: &mut ProgressReporter,
 ) -> Result<(Vec<RunReport>, Option<RhoRef>, String), String> {
-    let mut calib = calibrate_binary_instance(inst);
-    calibrate_row_ops(inst.r, &mut calib);
+    let mut calib = calibrate_binary_instance(inst, family_regime(family));
+    // Increment 40: `calibrate_binary_instance` already calibrates the
+    // row-op rate internally (`calibrate_binary` calls `calibrate_row_ops`);
+    // the second call here only overwrote an equivalent measurement and
+    // cost a full 2048-column window per run — a larger share of the
+    // degree-13 run than of degree 23.
     let _ = calib.pin(family_regime(family), &inst.name);
 
     let g = BinaryGroup(&inst.fast);

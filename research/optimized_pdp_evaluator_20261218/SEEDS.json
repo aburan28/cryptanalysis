@@ -1,0 +1,14 @@
+{
+  "experiment-seeds/v2": {
+    "study": "optimized_pdp_evaluator_20261218",
+    "created": "2026-12-18T22:28:08Z",
+    "frozen_before_outcomes": true,
+    "status": "frozen_design_implementation_blocked",
+    "master": "1789bee8e02a499e028335f27a6021c5c6546f2c574f256f7192a43499cb9bb8",
+    "derivation": "key=BLAKE3::derive_key('experiment-seeds/v2/'||ctx, master); nonce=first 12 bytes of BLAKE3(key||'nonce'); ChaCha20(key,nonce)",
+    "contexts": ["curve/b/i", "logs/b/i", "targets/b/i", "rho/walk/b/i/thread", "planted/b/i", "dev/...", "holdout/v2/..."],
+    "target_rule": "Uniform nonzero scalars on [1,N-1] by rejection; identical target sequence for every arm. Natural-yield T is fixed independently of outcomes and never the adaptive rank-stopping time.",
+    "holdout_rule": "Publish holdout context hash before freeze; reveal holdout/v2 only after commit, Lean build, and protocol hashes. Any post-freeze change creates holdout/v3.",
+    "execution_gate": "No holdout until toy-oracle set equality, 100% planted recall, fuzz pass, exact Ops table, byte-identical dev outputs, baseline floor, and Lean build all pass. Otherwise report BLOCKED."
+  }
+}

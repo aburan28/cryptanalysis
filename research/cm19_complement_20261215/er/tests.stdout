@@ -1,0 +1,8 @@
+
+running 1 test
+test kernels::cm19_reverse_separable ... separable candidates 5734
+{"pairs":[[11280,223847940,[[-126,-50],[-48,-28],[78,22],[-48,-28]],[[-5406,-3956],[5406,3956],[-10470,-3521],[-15876,-7477]]],[223847940,11280,[[15876,7477],[5406,3956],[-10470,-3521],[5406,3956]],[[48,28],[-48,-28],[78,22],[126,50]]]]}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 141 filtered out; finished in 6.94s
+

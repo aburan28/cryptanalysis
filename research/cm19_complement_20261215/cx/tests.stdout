@@ -1,0 +1,32 @@
+
+running 1 test
+test eleven::cm19_shared_ten ... {"accepted":[41520,5565,4155,693],"arm":"Quotient","coeff":[4535,388,2],"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[398970,53460,39930,6600],"setup":[51,0,0,0],"total":[474408,63607,47519,7877]}
+{"accepted":[41520,5565,4155,693],"arm":"Quotient","coeff":[4535,388,2],"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[398970,53460,39930,6600],"setup":[51,0,0,0],"total":[474408,63607,47519,7877]}
+{"accepted":[41520,5565,4155,693],"arm":"Quotient","coeff":[4535,388,2],"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[398970,53460,39930,6600],"setup":[51,0,0,0],"total":[474408,63607,47519,7877]}
+{"accepted":[19062,2487,1893,231],"arm":"CachedSeven","coeff":null,"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[192390,25080,19140,2310],"setup":[51,0,0,0],"total":[245370,32149,24467,3125]}
+{"accepted":[19062,2487,1893,231],"arm":"CachedSeven","coeff":null,"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[192390,25080,19140,2310],"setup":[51,0,0,0],"total":[245370,32149,24467,3125]}
+{"accepted":[54357,7215,5277,825],"arm":"EqualQuotient","coeff":null,"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[133980,17160,11550,1320],"setup":[51,0,0,0],"total":[222255,28957,20261,2729]}
+{"accepted":[54357,7215,5277,825],"arm":"EqualQuotient","coeff":null,"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[133980,17160,11550,1320],"setup":[51,0,0,0],"total":[222255,28957,20261,2729]}
+{"accepted":[31899,4137,3015,363],"arm":"EqualSeven","coeff":null,"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[133980,17160,11550,1320],"setup":[51,0,0,0],"total":[199797,25879,17999,2267]}
+{"accepted":[31899,4137,3015,363],"arm":"EqualSeven","coeff":null,"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[133980,17160,11550,1320],"setup":[51,0,0,0],"total":[199797,25879,17999,2267]}
+{"accepted":[28269,3675,2685,330],"arm":"SharedSeven","coeff":null,"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[139590,17820,11550,1320],"setup":[51,0,0,0],"total":[201777,26077,17669,2234]}
+{"accepted":[28269,3675,2685,330],"arm":"SharedSeven","coeff":null,"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[139590,17820,11550,1320],"setup":[51,0,0,0],"total":[201777,26077,17669,2234]}
+{"accepted":[27708,3609,2718,330],"arm":"SharedTen","coeff":null,"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[133980,17160,11880,1320],"setup":[51,0,0,0],"total":[195606,25351,18032,2234]}
+{"accepted":[27708,3609,2718,330],"arm":"SharedTen","coeff":null,"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[133980,17160,11880,1320],"setup":[51,0,0,0],"total":[195606,25351,18032,2234]}
+{"accepted":[27740,3715,2775,550],"arm":"Quotient","coeff":[4535,388,2],"counts":[220,22],"fixture":[19169,2590,1940,451],"fresh":false,"k":16341293,"rejected":[265980,35640,26620,4840],"setup":[51,0,0,0],"total":[312940,41945,31335,5841]}
+{"accepted":[27740,3715,2775,550],"arm":"Quotient","coeff":[4535,388,2],"counts":[220,22],"fixture":[19169,2590,1940,451],"fresh":false,"k":16341293,"rejected":[265980,35640,26620,4840],"setup":[51,0,0,0],"total":[312940,41945,31335,5841]}
+{"accepted":[27740,3715,2775,550],"arm":"Quotient","coeff":[4535,388,2],"counts":[220,22],"fixture":[19169,2590,1940,451],"fresh":false,"k":16341293,"rejected":[265980,35640,26620,4840],"setup":[51,0,0,0],"total":[312940,41945,31335,5841]}
+{"accepted":[11024,1439,1091,154],"arm":"CachedSeven","coeff":null,"counts":[220,22],"fixture":[19169,2590,1940,451],"fresh":false,"k":16341293,"rejected":[128260,16720,12760,1540],"setup":[51,0,0,0],"total":[158504,20749,15791,2145]}
+{"accepted":[11024,1439,1091,154],"arm":"CachedSeven","coeff":null,"counts":[220,22],"fixture":[19169,2590,1940,451],"fresh":false,"k":16341293,"rejected":[128260,16720,12760,1540],"setup":[51,0,0,0],"total":[158504,20749,15791,2145]}
+{"accepted":[34739,4605,3369,550],"arm":"EqualQuotient","coeff":null,"counts":[220,22],"fixture":[19169,2590,1940,451],"fresh":false,"k":16341293,"rejected":[89320,11440,7700,880],"setup":[51,0,0,0],"total":[143279,18635,13009,1881]}
+{"accepted":[34739,4605,3369,550],"arm":"EqualQuotient","coeff":null,"counts":[220,22],"fixture":[19169,2590,1940,451],"fresh":false,"k":16341293,"rejected":[89320,11440,7700,880],"setup":[51,0,0,0],"total":[143279,18635,13009,1881]}
+{"accepted":[19223,2489,1805,242],"arm":"EqualSeven","coeff":null,"counts":[220,22],"fixture":[19169,2590,1940,451],"fresh":false,"k":16341293,"rejected":[89320,11440,7700,880],"setup":[51,0,0,0],"total":[127763,16519,11445,1573]}
+{"accepted":[19223,2489,1805,242],"arm":"EqualSeven","coeff":null,"counts":[220,22],"fixture":[19169,2590,1940,451],"fresh":false,"k":16341293,"rejected":[89320,11440,7700,880],"setup":[51,0,0,0],"total":[127763,16519,11445,1573]}
+{"accepted":[16903,2195,1595,220],"arm":"SharedSeven","coeff":null,"counts":[220,22],"fixture":[19169,2590,1940,451],"fresh":false,"k":16341293,"rejected":[93060,11880,7700,880],"setup":[51,0,0,0],"total":[129183,16665,11235,1551]}
+{"accepted":[16903,2195,1595,220],"arm":"SharedSeven","coeff":null,"counts":[220,22],"fixture":[19169,2590,1940,451],"fresh":false,"k":16341293,"rejected":[93060,11880,7700,880],"setup":[51,0,0,0],"total":[129183,16665,11235,1551]}
+{"accepted":[16536,2153,1616,220],"arm":"SharedTen","coeff":null,"counts":[220,22],"fixture":[19169,2590,1940,451],"fresh":false,"k":16341293,"rejected":[89320,11440,7920,880],"setup":[51,0,0,0],"total":[125076,16183,11476,1551]}
+{"accepted":[16536,2153,1616,220],"arm":"SharedTen","coeff":null,"counts":[220,22],"fixture":[19169,2590,1940,451],"fresh":false,"k":16341293,"rejected":[89320,11440,7920,880],"setup":[51,0,0,0],"total":[125076,16183,11476,1551]}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 94 filtered out; finished in 0.47s
+

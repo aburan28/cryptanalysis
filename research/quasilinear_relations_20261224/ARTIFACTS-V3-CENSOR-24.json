@@ -1,0 +1,1488 @@
+{
+  "artifacts": [
+    {
+      "bytes": 11013,
+      "kind": "source",
+      "path": "research/quasilinear_relations_20261224/PROTOCOL.md",
+      "remote_uri": null,
+      "sha256": "f3d7e089daccc48186eae45e15469245398ed995de246e6fdcd91c12279f4045"
+    },
+    {
+      "bytes": 6293,
+      "kind": "source",
+      "path": "research/quasilinear_relations_20261224/PROTOCOL-V3.md",
+      "remote_uri": null,
+      "sha256": "ef7018005ca9ecf642ae05da0ea46e1eb57ffd187ab4f8ad65986fac143d3f2b"
+    },
+    {
+      "bytes": 3994,
+      "kind": "source",
+      "path": "research/quasilinear_relations_20261224/HISTORY-V3.json",
+      "remote_uri": null,
+      "sha256": "af8de2f4d6c106552fc35d17a7284a24703a25ba54646803baa1f324d764bfab"
+    },
+    {
+      "bytes": 722,
+      "kind": "source",
+      "path": "research/quasilinear_relations_20261224/SEEDS.json",
+      "remote_uri": null,
+      "sha256": "48a387fe80fb954a81056feb61611c7b7918b0b84219f58eead3e29d0980859a"
+    },
+    {
+      "bytes": 841,
+      "kind": "source",
+      "path": "research/quasilinear_relations_20261224/S3Discriminant.lean",
+      "remote_uri": null,
+      "sha256": "e102606fd761d3c8ff6f9d2be3f8861f767fca62537025a88c648a1bf2bbaed1"
+    },
+    {
+      "bytes": 11175,
+      "kind": "source",
+      "path": "research/quasilinear_relations_20261224/run_ladder.py",
+      "remote_uri": null,
+      "sha256": "0ccc82241ebcfdbae3e6d07e7b896c4d6d83800a5d12a200ee9c949e348791a9"
+    },
+    {
+      "bytes": 10046,
+      "kind": "source",
+      "path": "research/quasilinear_relations_20261224/combine_runs.py",
+      "remote_uri": null,
+      "sha256": "3a37708b3b4124c8cf4788be4a33358c970b5eaa4280e444f2f2567cacbfa241"
+    },
+    {
+      "bytes": 21821,
+      "kind": "source",
+      "path": "research/quasilinear_relations_20261224/fit_results.py",
+      "remote_uri": null,
+      "sha256": "3bbbbd25af5f0fdc67b5efbaff9f1b47be0813d678184f64f0d5c7de0b5f2740"
+    },
+    {
+      "bytes": 3592,
+      "kind": "source",
+      "path": "research/quasilinear_relations_20261224/test_analysis.py",
+      "remote_uri": null,
+      "sha256": "322fff2832edc78cd41e35ac4b3d7ead57b8431e5829d763fe37ecd2d83e2ebe"
+    },
+    {
+      "bytes": 841,
+      "kind": "source",
+      "path": "research/quasilinear_relations_20261224/S3Discriminant.lean",
+      "remote_uri": null,
+      "sha256": "e102606fd761d3c8ff6f9d2be3f8861f767fca62537025a88c648a1bf2bbaed1"
+    },
+    {
+      "bytes": 415,
+      "kind": "source",
+      "path": "research/quasilinear_relations_20261224/S3-LEAN.txt",
+      "remote_uri": null,
+      "sha256": "acefea16e9997330fe9552825d28f61903dbdc4eef687b28c212bb4096a2f577"
+    },
+    {
+      "bytes": 43088,
+      "kind": "source",
+      "path": "suite/src/cryptanalysis/quasilinear_relations.rs",
+      "remote_uri": null,
+      "sha256": "95debc0395292084813c15bc2d182b42895ddfdf179d70f104ecf87e014fa869"
+    },
+    {
+      "bytes": 65819,
+      "kind": "source",
+      "path": "suite/examples/quasilinear_relations.rs",
+      "remote_uri": null,
+      "sha256": "7e59682c7baa9ffaf7f2df467ed2cad654a63e975e46e57554281b5f529a6620"
+    },
+    {
+      "bytes": 617,
+      "kind": "run",
+      "path": "ORCHESTRATOR-CENSOR.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/ORCHESTRATOR-CENSOR.json",
+      "sha256": "4913521c9a36e0b4e42d5d6ef8c533d18c23034d71839cc8419f5f65b96a0f6d"
+    },
+    {
+      "bytes": 420,
+      "kind": "run",
+      "path": "b24-s11-beta0.25000000-multipoint.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.25000000-multipoint.log",
+      "sha256": "33b6d530263387bd8ebba0c6a8969df2acba76a7f3b90837133ea1debc6b3daf"
+    },
+    {
+      "bytes": 417,
+      "kind": "run",
+      "path": "b24-s11-beta0.25000000-multipoint.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.25000000-multipoint.repeat.log",
+      "sha256": "4ad850e7e0c48f8aab49fe4e42fe09e3cdab554956611f2139623c67fd6a5508"
+    },
+    {
+      "bytes": 2051,
+      "kind": "run",
+      "path": "b24-s11-beta0.25000000-pair.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.25000000-pair.log",
+      "sha256": "049d2ac3dc16294b9d237a6d25027e7ad912beb3d244c9d8d0b71a7799fc59e5"
+    },
+    {
+      "bytes": 2057,
+      "kind": "run",
+      "path": "b24-s11-beta0.25000000-pair.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.25000000-pair.repeat.log",
+      "sha256": "a2d9e005c0477a0c66c485392243c91e8610c65f5c5d188c566e8d0ea769c42e"
+    },
+    {
+      "bytes": 19653,
+      "kind": "run",
+      "path": "b24-s11-beta0.25000000-pair.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.25000000-pair.repeat.replay.json",
+      "sha256": "909a7055436602de7233eba0ab8a46fda365a51a143ec62b4d54eac18be5e544"
+    },
+    {
+      "bytes": 19653,
+      "kind": "run",
+      "path": "b24-s11-beta0.25000000-pair.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.25000000-pair.replay.json",
+      "sha256": "909a7055436602de7233eba0ab8a46fda365a51a143ec62b4d54eac18be5e544"
+    },
+    {
+      "bytes": 2022,
+      "kind": "run",
+      "path": "b24-s11-beta0.25000000-partial.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.25000000-partial.log",
+      "sha256": "3c9744fe17d0714f0ee519a6a42546318d2f4e6259c686a487fc182bf37c6936"
+    },
+    {
+      "bytes": 2030,
+      "kind": "run",
+      "path": "b24-s11-beta0.25000000-partial.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.25000000-partial.repeat.log",
+      "sha256": "6fd5d748b9559e77cc67985ee34a43d00b6f537628ff285178f13a3f05b88af3"
+    },
+    {
+      "bytes": 99244,
+      "kind": "run",
+      "path": "b24-s11-beta0.25000000-partial.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.25000000-partial.repeat.replay.json",
+      "sha256": "6846a11014b1fc89be4108fcb874b58d6706522a7e6565b7fcf5b9c496f8588b"
+    },
+    {
+      "bytes": 99244,
+      "kind": "run",
+      "path": "b24-s11-beta0.25000000-partial.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.25000000-partial.replay.json",
+      "sha256": "6846a11014b1fc89be4108fcb874b58d6706522a7e6565b7fcf5b9c496f8588b"
+    },
+    {
+      "bytes": 2279,
+      "kind": "run",
+      "path": "b24-s11-beta0.25000000-semaev.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.25000000-semaev.log",
+      "sha256": "21f0b08030914b9bf64c77d34570b350909ba7f21abd939965b6eeac7e57cbb0"
+    },
+    {
+      "bytes": 2272,
+      "kind": "run",
+      "path": "b24-s11-beta0.25000000-semaev.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.25000000-semaev.repeat.log",
+      "sha256": "aeb4f285f752d9ce205e6a951707281f6397ab2d4adf8993693d2d5b3e82a81e"
+    },
+    {
+      "bytes": 108483,
+      "kind": "run",
+      "path": "b24-s11-beta0.25000000-semaev.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.25000000-semaev.repeat.replay.json",
+      "sha256": "74b0a8e3a06baa110458316b5ca5e42ea55337f5113c7372c288cfe60e498f96"
+    },
+    {
+      "bytes": 108483,
+      "kind": "run",
+      "path": "b24-s11-beta0.25000000-semaev.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.25000000-semaev.replay.json",
+      "sha256": "74b0a8e3a06baa110458316b5ca5e42ea55337f5113c7372c288cfe60e498f96"
+    },
+    {
+      "bytes": 2056,
+      "kind": "run",
+      "path": "b24-s11-beta0.33333333-multipoint.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.33333333-multipoint.log",
+      "sha256": "e2ebac8953eae5cecd506c977a6bc4bcd30e2c1d22e8c0df6172b516b20bffe5"
+    },
+    {
+      "bytes": 2063,
+      "kind": "run",
+      "path": "b24-s11-beta0.33333333-multipoint.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.33333333-multipoint.repeat.log",
+      "sha256": "e79a24b5a5ed3cbdf7f1fe343909057337f4c6c247f5479aa4c05dbe03820567"
+    },
+    {
+      "bytes": 26335,
+      "kind": "run",
+      "path": "b24-s11-beta0.33333333-multipoint.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.33333333-multipoint.repeat.replay.json",
+      "sha256": "05eb426e7cd5973f2f4b9cb7700f3af74bf4237d75525c8b7a3e99bb9baa0350"
+    },
+    {
+      "bytes": 26335,
+      "kind": "run",
+      "path": "b24-s11-beta0.33333333-multipoint.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.33333333-multipoint.replay.json",
+      "sha256": "05eb426e7cd5973f2f4b9cb7700f3af74bf4237d75525c8b7a3e99bb9baa0350"
+    },
+    {
+      "bytes": 2091,
+      "kind": "run",
+      "path": "b24-s11-beta0.33333333-pair.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.33333333-pair.log",
+      "sha256": "4e37b6e7126114b60c5e93f7c047b4d63797ee63a105bf75b8301651d6ce822c"
+    },
+    {
+      "bytes": 2097,
+      "kind": "run",
+      "path": "b24-s11-beta0.33333333-pair.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.33333333-pair.repeat.log",
+      "sha256": "316287fe6bcb5c31c145e2f2af6538e45a7596b0a12c8483708908c9279b3db3"
+    },
+    {
+      "bytes": 141634,
+      "kind": "run",
+      "path": "b24-s11-beta0.33333333-pair.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.33333333-pair.repeat.replay.json",
+      "sha256": "a8b94785436e0f6e60087d22a9a1c46eb4d32799c58e04beac9b94eb989f81ad"
+    },
+    {
+      "bytes": 141634,
+      "kind": "run",
+      "path": "b24-s11-beta0.33333333-pair.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.33333333-pair.replay.json",
+      "sha256": "a8b94785436e0f6e60087d22a9a1c46eb4d32799c58e04beac9b94eb989f81ad"
+    },
+    {
+      "bytes": 2063,
+      "kind": "run",
+      "path": "b24-s11-beta0.33333333-partial.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.33333333-partial.log",
+      "sha256": "46c56f1b2b36ff0c88d5809af7cd47f8abc7027695905ea7e94c5ef14a224115"
+    },
+    {
+      "bytes": 2071,
+      "kind": "run",
+      "path": "b24-s11-beta0.33333333-partial.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.33333333-partial.repeat.log",
+      "sha256": "4591e6407070a05e232dc8f184bc5af21f9978df84aebf386f34c66de82bc16f"
+    },
+    {
+      "bytes": 419103,
+      "kind": "run",
+      "path": "b24-s11-beta0.33333333-partial.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.33333333-partial.repeat.replay.json",
+      "sha256": "308e7b5d5883c95b4300394110721447b64a4cd9e1fd4b0bf9572b334736d52d"
+    },
+    {
+      "bytes": 419103,
+      "kind": "run",
+      "path": "b24-s11-beta0.33333333-partial.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.33333333-partial.replay.json",
+      "sha256": "308e7b5d5883c95b4300394110721447b64a4cd9e1fd4b0bf9572b334736d52d"
+    },
+    {
+      "bytes": 2329,
+      "kind": "run",
+      "path": "b24-s11-beta0.33333333-semaev.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.33333333-semaev.log",
+      "sha256": "1550deae9fe001406d38329a4913b14b64a2ee505e83b1099d5f0a6d74a17806"
+    },
+    {
+      "bytes": 2336,
+      "kind": "run",
+      "path": "b24-s11-beta0.33333333-semaev.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.33333333-semaev.repeat.log",
+      "sha256": "22689e241d01def336fef2235e9e2565d556b97e8a40d60449134f025763edb8"
+    },
+    {
+      "bytes": 418900,
+      "kind": "run",
+      "path": "b24-s11-beta0.33333333-semaev.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.33333333-semaev.repeat.replay.json",
+      "sha256": "9f2d9ef015855f2dcd8eaeb62e9353acda6fd544c2940675dbd8a9b8befa20e6"
+    },
+    {
+      "bytes": 418900,
+      "kind": "run",
+      "path": "b24-s11-beta0.33333333-semaev.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.33333333-semaev.replay.json",
+      "sha256": "9f2d9ef015855f2dcd8eaeb62e9353acda6fd544c2940675dbd8a9b8befa20e6"
+    },
+    {
+      "bytes": 2032,
+      "kind": "run",
+      "path": "b24-s11-beta0.40000000-multipoint.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.40000000-multipoint.log",
+      "sha256": "6979b09fcdcc9c319ee3d2a5047f0de90a50f5945a68707d281694fc7d25b5bf"
+    },
+    {
+      "bytes": 2039,
+      "kind": "run",
+      "path": "b24-s11-beta0.40000000-multipoint.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.40000000-multipoint.repeat.log",
+      "sha256": "3a5f40e3cf46fae5a059407d369e95a0e4a181d1e6afa20bb7b262569ce41992"
+    },
+    {
+      "bytes": 60495,
+      "kind": "run",
+      "path": "b24-s11-beta0.40000000-multipoint.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.40000000-multipoint.repeat.replay.json",
+      "sha256": "f8b8051912273738dd229af0f9f6874afe17faf3c2718f850c014943d34b7297"
+    },
+    {
+      "bytes": 60495,
+      "kind": "run",
+      "path": "b24-s11-beta0.40000000-multipoint.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.40000000-multipoint.replay.json",
+      "sha256": "f8b8051912273738dd229af0f9f6874afe17faf3c2718f850c014943d34b7297"
+    },
+    {
+      "bytes": 2268,
+      "kind": "run",
+      "path": "b24-s11-beta0.40000000-pair.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.40000000-pair.log",
+      "sha256": "41f1322872ff73e860aca5d9f5d1518ad0187ebd00550aa66695abadf71d5a21"
+    },
+    {
+      "bytes": 2274,
+      "kind": "run",
+      "path": "b24-s11-beta0.40000000-pair.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.40000000-pair.repeat.log",
+      "sha256": "0939b51c5b59b7ce73ed38fcc9eab6353e444b5a41ee48957f36a954c3d17b98"
+    },
+    {
+      "bytes": 4327570,
+      "kind": "run",
+      "path": "b24-s11-beta0.40000000-pair.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.40000000-pair.repeat.replay.json",
+      "sha256": "0a84ece96a07fbedd2fe2eb2a63e980374aea7723ede063c45905cb02a12dd42"
+    },
+    {
+      "bytes": 4327570,
+      "kind": "run",
+      "path": "b24-s11-beta0.40000000-pair.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.40000000-pair.replay.json",
+      "sha256": "0a84ece96a07fbedd2fe2eb2a63e980374aea7723ede063c45905cb02a12dd42"
+    },
+    {
+      "bytes": 2022,
+      "kind": "run",
+      "path": "b24-s11-beta0.40000000-partial.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.40000000-partial.log",
+      "sha256": "b6323845f5f5c8a638933aae7b5421c610e525b48bceb51c59d65633d1e50a17"
+    },
+    {
+      "bytes": 2042,
+      "kind": "run",
+      "path": "b24-s11-beta0.40000000-partial.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.40000000-partial.repeat.log",
+      "sha256": "af65f5c999c52edc65ca677b3f642b4ee11eb597e952b51791ecb44b69e16df8"
+    },
+    {
+      "bytes": 1340972,
+      "kind": "run",
+      "path": "b24-s11-beta0.40000000-partial.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.40000000-partial.repeat.replay.json",
+      "sha256": "744e5b5ce68a653c068eafcd2f00acd8dbc5cf4c9583891945cd255d07d882c9"
+    },
+    {
+      "bytes": 1340972,
+      "kind": "run",
+      "path": "b24-s11-beta0.40000000-partial.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.40000000-partial.replay.json",
+      "sha256": "744e5b5ce68a653c068eafcd2f00acd8dbc5cf4c9583891945cd255d07d882c9"
+    },
+    {
+      "bytes": 2316,
+      "kind": "run",
+      "path": "b24-s11-beta0.40000000-semaev.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.40000000-semaev.log",
+      "sha256": "16752f617c8f28dba8a60e4a5136a52e85ffc1dd365fab457531d1f9d88e828b"
+    },
+    {
+      "bytes": 2322,
+      "kind": "run",
+      "path": "b24-s11-beta0.40000000-semaev.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.40000000-semaev.repeat.log",
+      "sha256": "c0c5a9fa0c16cf4fa7ea222b16e9b12d7e97417ae039eee1156b925aa40dbc17"
+    },
+    {
+      "bytes": 2539283,
+      "kind": "run",
+      "path": "b24-s11-beta0.40000000-semaev.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.40000000-semaev.repeat.replay.json",
+      "sha256": "75992bf9b7f80301ba0ee523231af8e60768177c657da0ae15ef981200a500e8"
+    },
+    {
+      "bytes": 2539283,
+      "kind": "run",
+      "path": "b24-s11-beta0.40000000-semaev.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.40000000-semaev.replay.json",
+      "sha256": "75992bf9b7f80301ba0ee523231af8e60768177c657da0ae15ef981200a500e8"
+    },
+    {
+      "bytes": 2034,
+      "kind": "run",
+      "path": "b24-s11-beta0.45000000-multipoint.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.45000000-multipoint.log",
+      "sha256": "c960ed3ac56c0a22298d5cd8beb3fefc5caeeeef80c99f55d7d02ebb9de6d0ef"
+    },
+    {
+      "bytes": 2041,
+      "kind": "run",
+      "path": "b24-s11-beta0.45000000-multipoint.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.45000000-multipoint.repeat.log",
+      "sha256": "fb5e5eef7bc1b3622e814bc90637c3551ffc5869d55f882b48f2ba6879c8eacb"
+    },
+    {
+      "bytes": 120754,
+      "kind": "run",
+      "path": "b24-s11-beta0.45000000-multipoint.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.45000000-multipoint.repeat.replay.json",
+      "sha256": "054d8b408e19c2f1d2750c4a579cd9df349d88954d0a68c9d75f0c4e7ab7a988"
+    },
+    {
+      "bytes": 120754,
+      "kind": "run",
+      "path": "b24-s11-beta0.45000000-multipoint.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.45000000-multipoint.replay.json",
+      "sha256": "054d8b408e19c2f1d2750c4a579cd9df349d88954d0a68c9d75f0c4e7ab7a988"
+    },
+    {
+      "bytes": 2069,
+      "kind": "run",
+      "path": "b24-s11-beta0.45000000-pair.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.45000000-pair.log",
+      "sha256": "b7c9e4907f9576f07e9de5cd23d7dd078334895efe6ba90962d9053c8c4fc553"
+    },
+    {
+      "bytes": 2077,
+      "kind": "run",
+      "path": "b24-s11-beta0.45000000-pair.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.45000000-pair.repeat.log",
+      "sha256": "10a67423f22422725746edc26a40b22ddda1998c22af6d5a828996aaa50cd386"
+    },
+    {
+      "bytes": 97662401,
+      "kind": "run",
+      "path": "b24-s11-beta0.45000000-pair.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.45000000-pair.repeat.replay.json",
+      "sha256": "719b3302153b135aa7e8cc2a1bfffa859322553d73e40f8e1a8e5737d2c9fe02"
+    },
+    {
+      "bytes": 97662401,
+      "kind": "run",
+      "path": "b24-s11-beta0.45000000-pair.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.45000000-pair.replay.json",
+      "sha256": "719b3302153b135aa7e8cc2a1bfffa859322553d73e40f8e1a8e5737d2c9fe02"
+    },
+    {
+      "bytes": 2051,
+      "kind": "run",
+      "path": "b24-s11-beta0.45000000-partial.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.45000000-partial.log",
+      "sha256": "76d51f024283faee8d8dbd0ed2f51a39c66d286c83a579931bcbf85308b3e55e"
+    },
+    {
+      "bytes": 2056,
+      "kind": "run",
+      "path": "b24-s11-beta0.45000000-partial.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.45000000-partial.repeat.log",
+      "sha256": "19c7266a966de2ed32385e47f01ff4b1ae5b5e887d5d2ecd631a4d1569845458"
+    },
+    {
+      "bytes": 3279905,
+      "kind": "run",
+      "path": "b24-s11-beta0.45000000-partial.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.45000000-partial.repeat.replay.json",
+      "sha256": "03fdb2d702a7c5968ff8f3cff6c7f1c577da8b644cee32a6cf629b8abddb18f0"
+    },
+    {
+      "bytes": 3279905,
+      "kind": "run",
+      "path": "b24-s11-beta0.45000000-partial.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.45000000-partial.replay.json",
+      "sha256": "03fdb2d702a7c5968ff8f3cff6c7f1c577da8b644cee32a6cf629b8abddb18f0"
+    },
+    {
+      "bytes": 2335,
+      "kind": "run",
+      "path": "b24-s11-beta0.45000000-semaev.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.45000000-semaev.log",
+      "sha256": "c891c1938cb2eec7bee27f2700519d63187e141207ccdf8c5e09b7aff3243425"
+    },
+    {
+      "bytes": 2342,
+      "kind": "run",
+      "path": "b24-s11-beta0.45000000-semaev.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.45000000-semaev.repeat.log",
+      "sha256": "3015edf5180a1fa4ae436d8f0ef62803e8e43985689696357ba196581513c4f3"
+    },
+    {
+      "bytes": 4487003,
+      "kind": "run",
+      "path": "b24-s11-beta0.45000000-semaev.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.45000000-semaev.repeat.replay.json",
+      "sha256": "561bd778c2a523226fa7da6c8cb7ed73e9cebb5f1acd4f5535cdac34f1955ac6"
+    },
+    {
+      "bytes": 4487003,
+      "kind": "run",
+      "path": "b24-s11-beta0.45000000-semaev.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s11-beta0.45000000-semaev.replay.json",
+      "sha256": "561bd778c2a523226fa7da6c8cb7ed73e9cebb5f1acd4f5535cdac34f1955ac6"
+    },
+    {
+      "bytes": 2028,
+      "kind": "run",
+      "path": "b24-s23-beta0.25000000-multipoint.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.25000000-multipoint.log",
+      "sha256": "65f97f3ca8493b367f995f3886b89d9762397541f5f3964e0ce530b17a67d2c1"
+    },
+    {
+      "bytes": 2035,
+      "kind": "run",
+      "path": "b24-s23-beta0.25000000-multipoint.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.25000000-multipoint.repeat.log",
+      "sha256": "cd37ba6217e2cd51802b6510a6333029f384d925e266273d646f53f89dc08949"
+    },
+    {
+      "bytes": 10066,
+      "kind": "run",
+      "path": "b24-s23-beta0.25000000-multipoint.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.25000000-multipoint.repeat.replay.json",
+      "sha256": "513f612e19d6de7b529d6a00d30849d34837d481e480c807efa4f054ee03d1ff"
+    },
+    {
+      "bytes": 10066,
+      "kind": "run",
+      "path": "b24-s23-beta0.25000000-multipoint.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.25000000-multipoint.replay.json",
+      "sha256": "513f612e19d6de7b529d6a00d30849d34837d481e480c807efa4f054ee03d1ff"
+    },
+    {
+      "bytes": 2054,
+      "kind": "run",
+      "path": "b24-s23-beta0.25000000-pair.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.25000000-pair.log",
+      "sha256": "5e81b61930db38aac006d4df4282824b38798b4f1a72ac8f3c204d72d1319a33"
+    },
+    {
+      "bytes": 2061,
+      "kind": "run",
+      "path": "b24-s23-beta0.25000000-pair.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.25000000-pair.repeat.log",
+      "sha256": "44fc112415e480906715a8130366b5e89b2fcecbb5c742f1bcf3409d6855d5dd"
+    },
+    {
+      "bytes": 16317,
+      "kind": "run",
+      "path": "b24-s23-beta0.25000000-pair.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.25000000-pair.repeat.replay.json",
+      "sha256": "14bfb1cb9b6e80f5ba6a95e0d4bac67a9a53fa41db032cf178946d19e4cf7670"
+    },
+    {
+      "bytes": 16317,
+      "kind": "run",
+      "path": "b24-s23-beta0.25000000-pair.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.25000000-pair.replay.json",
+      "sha256": "14bfb1cb9b6e80f5ba6a95e0d4bac67a9a53fa41db032cf178946d19e4cf7670"
+    },
+    {
+      "bytes": 2024,
+      "kind": "run",
+      "path": "b24-s23-beta0.25000000-partial.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.25000000-partial.log",
+      "sha256": "f57d84df046da39543c85c8b98b4fe518cd391f863ca92111e57c03889467e87"
+    },
+    {
+      "bytes": 2032,
+      "kind": "run",
+      "path": "b24-s23-beta0.25000000-partial.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.25000000-partial.repeat.log",
+      "sha256": "330e9f5a8b52fdaa6509228aadc6ce5fff28ef23d89e0cb28e1e15d898f6d577"
+    },
+    {
+      "bytes": 61170,
+      "kind": "run",
+      "path": "b24-s23-beta0.25000000-partial.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.25000000-partial.repeat.replay.json",
+      "sha256": "28292d5a105fffa0ad1e6d0d57a5287727cdf33a5f19f98cdee5394882a20550"
+    },
+    {
+      "bytes": 61170,
+      "kind": "run",
+      "path": "b24-s23-beta0.25000000-partial.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.25000000-partial.replay.json",
+      "sha256": "28292d5a105fffa0ad1e6d0d57a5287727cdf33a5f19f98cdee5394882a20550"
+    },
+    {
+      "bytes": 2280,
+      "kind": "run",
+      "path": "b24-s23-beta0.25000000-semaev.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.25000000-semaev.log",
+      "sha256": "6c5634c20b20ba1f48ab4ff9a4efa8575a694ec7e160f4be1397375455dbfb7c"
+    },
+    {
+      "bytes": 2285,
+      "kind": "run",
+      "path": "b24-s23-beta0.25000000-semaev.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.25000000-semaev.repeat.log",
+      "sha256": "3802a6ca2dbd875baeefe0641a1c54015ad5d1c6024bbb216aea4d0f51372241"
+    },
+    {
+      "bytes": 61478,
+      "kind": "run",
+      "path": "b24-s23-beta0.25000000-semaev.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.25000000-semaev.repeat.replay.json",
+      "sha256": "f291149a04329f5dc539fd788f34db8efac13617a68adb2d085cbfdf97672ebe"
+    },
+    {
+      "bytes": 61478,
+      "kind": "run",
+      "path": "b24-s23-beta0.25000000-semaev.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.25000000-semaev.replay.json",
+      "sha256": "f291149a04329f5dc539fd788f34db8efac13617a68adb2d085cbfdf97672ebe"
+    },
+    {
+      "bytes": 2055,
+      "kind": "run",
+      "path": "b24-s23-beta0.33333333-multipoint.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.33333333-multipoint.log",
+      "sha256": "408a9914a2b8addddac74c4605f305b75b77c8544f8cf926282fbd11723a1ec0"
+    },
+    {
+      "bytes": 2063,
+      "kind": "run",
+      "path": "b24-s23-beta0.33333333-multipoint.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.33333333-multipoint.repeat.log",
+      "sha256": "74d8ddb6bd370736e85168438a88080c5969dd91c8857bb02955236f0674434a"
+    },
+    {
+      "bytes": 25057,
+      "kind": "run",
+      "path": "b24-s23-beta0.33333333-multipoint.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.33333333-multipoint.repeat.replay.json",
+      "sha256": "d14156f1323f3d893eb20585fd2e74502ef4a8dd8e65f042e646ccffc24259bf"
+    },
+    {
+      "bytes": 25057,
+      "kind": "run",
+      "path": "b24-s23-beta0.33333333-multipoint.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.33333333-multipoint.replay.json",
+      "sha256": "d14156f1323f3d893eb20585fd2e74502ef4a8dd8e65f042e646ccffc24259bf"
+    },
+    {
+      "bytes": 2089,
+      "kind": "run",
+      "path": "b24-s23-beta0.33333333-pair.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.33333333-pair.log",
+      "sha256": "b637c8bc32d2f3c4e6662dabb06a79724e725769a66469e06c398d67962442c4"
+    },
+    {
+      "bytes": 2096,
+      "kind": "run",
+      "path": "b24-s23-beta0.33333333-pair.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.33333333-pair.repeat.log",
+      "sha256": "07ca0f6d41e33fb080e73a6ac0a5ce836e5f9c02a8323679d04def8b06e6cc29"
+    },
+    {
+      "bytes": 122958,
+      "kind": "run",
+      "path": "b24-s23-beta0.33333333-pair.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.33333333-pair.repeat.replay.json",
+      "sha256": "03cbf4475d896d8feb2b1c29e98bb6c8e5b615b3c901e44e68e5c6830b756ff7"
+    },
+    {
+      "bytes": 122958,
+      "kind": "run",
+      "path": "b24-s23-beta0.33333333-pair.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.33333333-pair.replay.json",
+      "sha256": "03cbf4475d896d8feb2b1c29e98bb6c8e5b615b3c901e44e68e5c6830b756ff7"
+    },
+    {
+      "bytes": 2065,
+      "kind": "run",
+      "path": "b24-s23-beta0.33333333-partial.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.33333333-partial.log",
+      "sha256": "34d7474fd14168de94427c234c956411241479f7670db2575bf989123348229c"
+    },
+    {
+      "bytes": 2072,
+      "kind": "run",
+      "path": "b24-s23-beta0.33333333-partial.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.33333333-partial.repeat.log",
+      "sha256": "50caa42ae304502cddf13890077425cd88b7785f70819b8f2cf8fd861e4aefc5"
+    },
+    {
+      "bytes": 272617,
+      "kind": "run",
+      "path": "b24-s23-beta0.33333333-partial.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.33333333-partial.repeat.replay.json",
+      "sha256": "bf9ca1c50530687a359f4c6f7340b46e1446d8c59c83d206c813bf92164d5e9e"
+    },
+    {
+      "bytes": 272617,
+      "kind": "run",
+      "path": "b24-s23-beta0.33333333-partial.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.33333333-partial.replay.json",
+      "sha256": "bf9ca1c50530687a359f4c6f7340b46e1446d8c59c83d206c813bf92164d5e9e"
+    },
+    {
+      "bytes": 2333,
+      "kind": "run",
+      "path": "b24-s23-beta0.33333333-semaev.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.33333333-semaev.log",
+      "sha256": "ef77cfdf698955ce2a13796fff5fab45f08d30d7a738a428880d15ad4f9098ea"
+    },
+    {
+      "bytes": 2340,
+      "kind": "run",
+      "path": "b24-s23-beta0.33333333-semaev.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.33333333-semaev.repeat.log",
+      "sha256": "d32a32bf5041f925376834b1b11d220c88e3937b185631e230d3dc2434916704"
+    },
+    {
+      "bytes": 498380,
+      "kind": "run",
+      "path": "b24-s23-beta0.33333333-semaev.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.33333333-semaev.repeat.replay.json",
+      "sha256": "a0e95c38a70a07802b06e3c2724c40fb74bb8322da3aa7ec47907f98df05253b"
+    },
+    {
+      "bytes": 498380,
+      "kind": "run",
+      "path": "b24-s23-beta0.33333333-semaev.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.33333333-semaev.replay.json",
+      "sha256": "a0e95c38a70a07802b06e3c2724c40fb74bb8322da3aa7ec47907f98df05253b"
+    },
+    {
+      "bytes": 2025,
+      "kind": "run",
+      "path": "b24-s23-beta0.40000000-multipoint.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.40000000-multipoint.log",
+      "sha256": "444eafa45290b9f91c16d7e068fd2eb2e9974165c0af42ef36cbd6698ebe1672"
+    },
+    {
+      "bytes": 2030,
+      "kind": "run",
+      "path": "b24-s23-beta0.40000000-multipoint.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.40000000-multipoint.repeat.log",
+      "sha256": "5fc159db0e49fdc108cdf860a27f47d15164a69ddc85efc19cb178ae853604a6"
+    },
+    {
+      "bytes": 63295,
+      "kind": "run",
+      "path": "b24-s23-beta0.40000000-multipoint.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.40000000-multipoint.repeat.replay.json",
+      "sha256": "f107f021fa8a883b400a370c5f665286def25dc71f79f11827753e102e98e7d6"
+    },
+    {
+      "bytes": 63295,
+      "kind": "run",
+      "path": "b24-s23-beta0.40000000-multipoint.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.40000000-multipoint.replay.json",
+      "sha256": "f107f021fa8a883b400a370c5f665286def25dc71f79f11827753e102e98e7d6"
+    },
+    {
+      "bytes": 2271,
+      "kind": "run",
+      "path": "b24-s23-beta0.40000000-pair.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.40000000-pair.log",
+      "sha256": "e4caf9d454adfa3ac87768f66c989bf1597868b4a9c8a2e65a4dc98a0c9f65ae"
+    },
+    {
+      "bytes": 2278,
+      "kind": "run",
+      "path": "b24-s23-beta0.40000000-pair.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.40000000-pair.repeat.log",
+      "sha256": "3fea32de3e1f2e68f83b987f5a2da0cf13c10952f2bd8b932f3d071f7e9b399a"
+    },
+    {
+      "bytes": 5556064,
+      "kind": "run",
+      "path": "b24-s23-beta0.40000000-pair.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.40000000-pair.repeat.replay.json",
+      "sha256": "beee2177565d71f18f7e4a3dbb6af7334021990e0d6c6266d009d2029656945c"
+    },
+    {
+      "bytes": 5556064,
+      "kind": "run",
+      "path": "b24-s23-beta0.40000000-pair.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.40000000-pair.replay.json",
+      "sha256": "beee2177565d71f18f7e4a3dbb6af7334021990e0d6c6266d009d2029656945c"
+    },
+    {
+      "bytes": 2037,
+      "kind": "run",
+      "path": "b24-s23-beta0.40000000-partial.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.40000000-partial.log",
+      "sha256": "c5253c548f9187c9f4c81469adc8b3685eb7586cccbfa1462d162792528187f8"
+    },
+    {
+      "bytes": 2044,
+      "kind": "run",
+      "path": "b24-s23-beta0.40000000-partial.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.40000000-partial.repeat.log",
+      "sha256": "48cd3e01174c0218a74dcf8273241755f62e45f789084e871feaa68a8342fe55"
+    },
+    {
+      "bytes": 935192,
+      "kind": "run",
+      "path": "b24-s23-beta0.40000000-partial.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.40000000-partial.repeat.replay.json",
+      "sha256": "7d5f7e828cbea65e283ec240237df610517f653e98809268226289ee4741fa6e"
+    },
+    {
+      "bytes": 935192,
+      "kind": "run",
+      "path": "b24-s23-beta0.40000000-partial.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.40000000-partial.replay.json",
+      "sha256": "7d5f7e828cbea65e283ec240237df610517f653e98809268226289ee4741fa6e"
+    },
+    {
+      "bytes": 2318,
+      "kind": "run",
+      "path": "b24-s23-beta0.40000000-semaev.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.40000000-semaev.log",
+      "sha256": "dc6b73e6876d178a1e27c77ce9600f84d59c5a973104652fbd7506694de6c5ee"
+    },
+    {
+      "bytes": 2325,
+      "kind": "run",
+      "path": "b24-s23-beta0.40000000-semaev.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.40000000-semaev.repeat.log",
+      "sha256": "f33974451a87cbd4732b5a8a119be20774d6225a66814e34416af840c688d778"
+    },
+    {
+      "bytes": 2612216,
+      "kind": "run",
+      "path": "b24-s23-beta0.40000000-semaev.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.40000000-semaev.repeat.replay.json",
+      "sha256": "2f638513ed8578f648964bb415611be1964ffe48b7a727a118f5c00eaac234c3"
+    },
+    {
+      "bytes": 2612216,
+      "kind": "run",
+      "path": "b24-s23-beta0.40000000-semaev.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.40000000-semaev.replay.json",
+      "sha256": "2f638513ed8578f648964bb415611be1964ffe48b7a727a118f5c00eaac234c3"
+    },
+    {
+      "bytes": 2028,
+      "kind": "run",
+      "path": "b24-s23-beta0.45000000-multipoint.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.45000000-multipoint.log",
+      "sha256": "8b6a41cf5cdeb245bc6b52fbd030b8aa715caf3c888012ec6f1e34a314f714c4"
+    },
+    {
+      "bytes": 2034,
+      "kind": "run",
+      "path": "b24-s23-beta0.45000000-multipoint.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.45000000-multipoint.repeat.log",
+      "sha256": "545c2d9a20ba4c69cfc00c35f32fd2ef0c49c7cd1a6ba63170b8d4c4c2568fb5"
+    },
+    {
+      "bytes": 132902,
+      "kind": "run",
+      "path": "b24-s23-beta0.45000000-multipoint.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.45000000-multipoint.repeat.replay.json",
+      "sha256": "60c625a41b665ce124277aa4d6e175cb71ed1b73ff48b28357d3822fb9769fb5"
+    },
+    {
+      "bytes": 132902,
+      "kind": "run",
+      "path": "b24-s23-beta0.45000000-multipoint.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.45000000-multipoint.replay.json",
+      "sha256": "60c625a41b665ce124277aa4d6e175cb71ed1b73ff48b28357d3822fb9769fb5"
+    },
+    {
+      "bytes": 2074,
+      "kind": "run",
+      "path": "b24-s23-beta0.45000000-pair.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.45000000-pair.log",
+      "sha256": "303826918033ce6c901b3d4ba2d14cd2e49d0de3926e24511d306da49b5a2f48"
+    },
+    {
+      "bytes": 2080,
+      "kind": "run",
+      "path": "b24-s23-beta0.45000000-pair.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.45000000-pair.repeat.log",
+      "sha256": "c701381be2cd48b1c24a8586df6973d4d7719fd88d2a3fb4466f0e45090ada46"
+    },
+    {
+      "bytes": 138308531,
+      "kind": "run",
+      "path": "b24-s23-beta0.45000000-pair.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.45000000-pair.repeat.replay.json",
+      "sha256": "a7867d5703fdddd2e831d5dbab705db495af135c3849217c62b0c1568d8e2687"
+    },
+    {
+      "bytes": 138308531,
+      "kind": "run",
+      "path": "b24-s23-beta0.45000000-pair.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.45000000-pair.replay.json",
+      "sha256": "a7867d5703fdddd2e831d5dbab705db495af135c3849217c62b0c1568d8e2687"
+    },
+    {
+      "bytes": 2051,
+      "kind": "run",
+      "path": "b24-s23-beta0.45000000-partial.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.45000000-partial.log",
+      "sha256": "e1f9157d67f5409839ee087ea59e06b9826ea96b59713845542218da3ea6d843"
+    },
+    {
+      "bytes": 2058,
+      "kind": "run",
+      "path": "b24-s23-beta0.45000000-partial.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.45000000-partial.repeat.log",
+      "sha256": "83ab9358ae7d770a5bc692699dad04cf86608848eeb3cc37d5e0ccf30c265184"
+    },
+    {
+      "bytes": 2271940,
+      "kind": "run",
+      "path": "b24-s23-beta0.45000000-partial.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.45000000-partial.repeat.replay.json",
+      "sha256": "8ea25905e894a38e7ed235b30936593da92c11e137ce3d984b087e14dcfcdcc8"
+    },
+    {
+      "bytes": 2271940,
+      "kind": "run",
+      "path": "b24-s23-beta0.45000000-partial.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.45000000-partial.replay.json",
+      "sha256": "8ea25905e894a38e7ed235b30936593da92c11e137ce3d984b087e14dcfcdcc8"
+    },
+    {
+      "bytes": 2115,
+      "kind": "run",
+      "path": "b24-s23-beta0.45000000-semaev.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.45000000-semaev.log",
+      "sha256": "804001215f8f2ba134b0136faaf0f5ec3c22afeab652792c708f0c0a8f004051"
+    },
+    {
+      "bytes": 2124,
+      "kind": "run",
+      "path": "b24-s23-beta0.45000000-semaev.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.45000000-semaev.repeat.log",
+      "sha256": "201892ae5e80295be2a9fc8471608ba2cc4a4612fc20f35ffa1191c93a582133"
+    },
+    {
+      "bytes": 7224937,
+      "kind": "run",
+      "path": "b24-s23-beta0.45000000-semaev.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.45000000-semaev.repeat.replay.json",
+      "sha256": "1f5df04d2bf97bd41f0f8f14ca1628950b2a1d0d2462d04a2499894f9bb8f68f"
+    },
+    {
+      "bytes": 7224937,
+      "kind": "run",
+      "path": "b24-s23-beta0.45000000-semaev.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s23-beta0.45000000-semaev.replay.json",
+      "sha256": "1f5df04d2bf97bd41f0f8f14ca1628950b2a1d0d2462d04a2499894f9bb8f68f"
+    },
+    {
+      "bytes": 422,
+      "kind": "run",
+      "path": "b24-s37-beta0.25000000-multipoint.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.25000000-multipoint.log",
+      "sha256": "8ab4fd5d2327bc66233b5cbc72295985c676dc62529debeb41136de2f5b11fa4"
+    },
+    {
+      "bytes": 429,
+      "kind": "run",
+      "path": "b24-s37-beta0.25000000-multipoint.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.25000000-multipoint.repeat.log",
+      "sha256": "0b2086e1ff39954f330a319d8080ba1b507537bebebf2b705543a8a21f0bc5bf"
+    },
+    {
+      "bytes": 2252,
+      "kind": "run",
+      "path": "b24-s37-beta0.25000000-pair.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.25000000-pair.log",
+      "sha256": "49517266e38a95b544fa1eb3f621b660eb6763a14788590dd544d6548172de2d"
+    },
+    {
+      "bytes": 2258,
+      "kind": "run",
+      "path": "b24-s37-beta0.25000000-pair.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.25000000-pair.repeat.log",
+      "sha256": "1843e98dc7ab6d46ab4d81024c5006b671490d9448b36e97923e0114c5e5d5e9"
+    },
+    {
+      "bytes": 25055,
+      "kind": "run",
+      "path": "b24-s37-beta0.25000000-pair.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.25000000-pair.repeat.replay.json",
+      "sha256": "acce1779bcabce144192d6190bad194a93e8652348019cbe2d4cb014ad13fafb"
+    },
+    {
+      "bytes": 25055,
+      "kind": "run",
+      "path": "b24-s37-beta0.25000000-pair.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.25000000-pair.replay.json",
+      "sha256": "acce1779bcabce144192d6190bad194a93e8652348019cbe2d4cb014ad13fafb"
+    },
+    {
+      "bytes": 2024,
+      "kind": "run",
+      "path": "b24-s37-beta0.25000000-partial.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.25000000-partial.log",
+      "sha256": "cd12b428c733bb90107f272b3e26dc0123f42e98be2a4b5029c5a9f44d11e5eb"
+    },
+    {
+      "bytes": 2031,
+      "kind": "run",
+      "path": "b24-s37-beta0.25000000-partial.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.25000000-partial.repeat.log",
+      "sha256": "7b45a4f40fb6bb6ab9a4b928ee5cdc13204791350d4b1531577431827d08fd2d"
+    },
+    {
+      "bytes": 90975,
+      "kind": "run",
+      "path": "b24-s37-beta0.25000000-partial.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.25000000-partial.repeat.replay.json",
+      "sha256": "c19f412d678997c53ff4d2fad27a5d5e7279a5425424fb1ce0b5fab058def09a"
+    },
+    {
+      "bytes": 90975,
+      "kind": "run",
+      "path": "b24-s37-beta0.25000000-partial.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.25000000-partial.replay.json",
+      "sha256": "c19f412d678997c53ff4d2fad27a5d5e7279a5425424fb1ce0b5fab058def09a"
+    },
+    {
+      "bytes": 2276,
+      "kind": "run",
+      "path": "b24-s37-beta0.25000000-semaev.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.25000000-semaev.log",
+      "sha256": "a8d7f1eef6f5d1b0107ec90cb5a0116822915df8f608036d956c9acb401a8211"
+    },
+    {
+      "bytes": 2283,
+      "kind": "run",
+      "path": "b24-s37-beta0.25000000-semaev.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.25000000-semaev.repeat.log",
+      "sha256": "19544ecd52007628e51fd9077a14956067dc3460ef5d469b4bc5e89adb267f3b"
+    },
+    {
+      "bytes": 96687,
+      "kind": "run",
+      "path": "b24-s37-beta0.25000000-semaev.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.25000000-semaev.repeat.replay.json",
+      "sha256": "77b15e36af5d567f8543face995aa08e1de80dc2ad6b80f02b6b61712ab9181c"
+    },
+    {
+      "bytes": 96687,
+      "kind": "run",
+      "path": "b24-s37-beta0.25000000-semaev.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.25000000-semaev.replay.json",
+      "sha256": "77b15e36af5d567f8543face995aa08e1de80dc2ad6b80f02b6b61712ab9181c"
+    },
+    {
+      "bytes": 2056,
+      "kind": "run",
+      "path": "b24-s37-beta0.33333333-multipoint.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.33333333-multipoint.log",
+      "sha256": "12b466cf23c4448fc3cdf3a045b3d2d9e99877556290be289caf2234cd7e51dd"
+    },
+    {
+      "bytes": 2063,
+      "kind": "run",
+      "path": "b24-s37-beta0.33333333-multipoint.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.33333333-multipoint.repeat.log",
+      "sha256": "e2ed92b752be0d4fc944fb4ac2f8e9a3e152c86bb00632ef0d7f479ceb602167"
+    },
+    {
+      "bytes": 23546,
+      "kind": "run",
+      "path": "b24-s37-beta0.33333333-multipoint.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.33333333-multipoint.repeat.replay.json",
+      "sha256": "ea0c8c5ba61469272a174930f034f2dc1098d360a231e43ac98f43ad56b24885"
+    },
+    {
+      "bytes": 23546,
+      "kind": "run",
+      "path": "b24-s37-beta0.33333333-multipoint.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.33333333-multipoint.replay.json",
+      "sha256": "ea0c8c5ba61469272a174930f034f2dc1098d360a231e43ac98f43ad56b24885"
+    },
+    {
+      "bytes": 2295,
+      "kind": "run",
+      "path": "b24-s37-beta0.33333333-pair.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.33333333-pair.log",
+      "sha256": "4d297c2f16a5cd7fcec6d0713f4646c01d2d6dfd0c9620371a5e93116f66540b"
+    },
+    {
+      "bytes": 2304,
+      "kind": "run",
+      "path": "b24-s37-beta0.33333333-pair.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.33333333-pair.repeat.log",
+      "sha256": "8682f4953fcc45024ede9a53b055b6cb82ab200ec861922d8858500b075689bc"
+    },
+    {
+      "bytes": 173100,
+      "kind": "run",
+      "path": "b24-s37-beta0.33333333-pair.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.33333333-pair.repeat.replay.json",
+      "sha256": "7f1427a52de3d7c155dbe33f0644f489d922b262bdb907adec35d4bbc63500e2"
+    },
+    {
+      "bytes": 173100,
+      "kind": "run",
+      "path": "b24-s37-beta0.33333333-pair.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.33333333-pair.replay.json",
+      "sha256": "7f1427a52de3d7c155dbe33f0644f489d922b262bdb907adec35d4bbc63500e2"
+    },
+    {
+      "bytes": 2064,
+      "kind": "run",
+      "path": "b24-s37-beta0.33333333-partial.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.33333333-partial.log",
+      "sha256": "683229bb18c914beb9e4756304a3d3b5de68a263dc5f5b6a8aa33242f083fa82"
+    },
+    {
+      "bytes": 2072,
+      "kind": "run",
+      "path": "b24-s37-beta0.33333333-partial.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.33333333-partial.repeat.log",
+      "sha256": "b3e2897d264eefa2e6b147adfcf0f98219d665eacad5da3e63278fc5f825c759"
+    },
+    {
+      "bytes": 356319,
+      "kind": "run",
+      "path": "b24-s37-beta0.33333333-partial.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.33333333-partial.repeat.replay.json",
+      "sha256": "e7cebf3bb883efb775af161149465104bc466016407ae5b84c9c57e73bf40fee"
+    },
+    {
+      "bytes": 356319,
+      "kind": "run",
+      "path": "b24-s37-beta0.33333333-partial.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.33333333-partial.replay.json",
+      "sha256": "e7cebf3bb883efb775af161149465104bc466016407ae5b84c9c57e73bf40fee"
+    },
+    {
+      "bytes": 2322,
+      "kind": "run",
+      "path": "b24-s37-beta0.33333333-semaev.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.33333333-semaev.log",
+      "sha256": "85706086781c0aa3eb905dbd9ada653041369af74608d89956dd6a6843ec607f"
+    },
+    {
+      "bytes": 2329,
+      "kind": "run",
+      "path": "b24-s37-beta0.33333333-semaev.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.33333333-semaev.repeat.log",
+      "sha256": "296a3bcd752a0c6662c8655714820adda0a58ceb0a6a1392b2bf2baee72adbd2"
+    },
+    {
+      "bytes": 282853,
+      "kind": "run",
+      "path": "b24-s37-beta0.33333333-semaev.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.33333333-semaev.repeat.replay.json",
+      "sha256": "dfe3d97b21c94a496cac1831077cb38a8630cf9da9f55bbb5240e658d72687d6"
+    },
+    {
+      "bytes": 282853,
+      "kind": "run",
+      "path": "b24-s37-beta0.33333333-semaev.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.33333333-semaev.replay.json",
+      "sha256": "dfe3d97b21c94a496cac1831077cb38a8630cf9da9f55bbb5240e658d72687d6"
+    },
+    {
+      "bytes": 2024,
+      "kind": "run",
+      "path": "b24-s37-beta0.40000000-multipoint.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.40000000-multipoint.log",
+      "sha256": "779569dc44ce317cbab81643b5b9146300eaef63c800d6849867f37c341c8167"
+    },
+    {
+      "bytes": 2030,
+      "kind": "run",
+      "path": "b24-s37-beta0.40000000-multipoint.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.40000000-multipoint.repeat.log",
+      "sha256": "1a5bc764dfbbe0f30b46303f88da07b1217cc49bb96bf743b1538a0c1d7dc284"
+    },
+    {
+      "bytes": 59099,
+      "kind": "run",
+      "path": "b24-s37-beta0.40000000-multipoint.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.40000000-multipoint.repeat.replay.json",
+      "sha256": "c02d0424e280f116cdbc13acd48cc5466bd51cd2dae686699af9f60a9ca09157"
+    },
+    {
+      "bytes": 59099,
+      "kind": "run",
+      "path": "b24-s37-beta0.40000000-multipoint.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.40000000-multipoint.replay.json",
+      "sha256": "c02d0424e280f116cdbc13acd48cc5466bd51cd2dae686699af9f60a9ca09157"
+    },
+    {
+      "bytes": 2250,
+      "kind": "run",
+      "path": "b24-s37-beta0.40000000-pair.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.40000000-pair.log",
+      "sha256": "da0b3a5b630c1dc2760395a0920a928c30930f442af634d958c302dc5caf6c6f"
+    },
+    {
+      "bytes": 2258,
+      "kind": "run",
+      "path": "b24-s37-beta0.40000000-pair.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.40000000-pair.repeat.log",
+      "sha256": "b0808e757561e5653408b653e7dccace2ce8506d7a3e2dbedc26cf66c9941c97"
+    },
+    {
+      "bytes": 4547098,
+      "kind": "run",
+      "path": "b24-s37-beta0.40000000-pair.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.40000000-pair.repeat.replay.json",
+      "sha256": "3f9b237b389377f685392898be73c884744cb5252186a3dd64c3953c7ae96462"
+    },
+    {
+      "bytes": 4547098,
+      "kind": "run",
+      "path": "b24-s37-beta0.40000000-pair.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.40000000-pair.replay.json",
+      "sha256": "3f9b237b389377f685392898be73c884744cb5252186a3dd64c3953c7ae96462"
+    },
+    {
+      "bytes": 2037,
+      "kind": "run",
+      "path": "b24-s37-beta0.40000000-partial.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.40000000-partial.log",
+      "sha256": "d8f52dcdffa4b74b75007d9ba77bd4303843d2a17bcfc1d6ddfdc547314135a6"
+    },
+    {
+      "bytes": 2043,
+      "kind": "run",
+      "path": "b24-s37-beta0.40000000-partial.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.40000000-partial.repeat.log",
+      "sha256": "c70f8de6b5baea4358e41aca3ca949b14b5bf4c641bc678a3d90a9e0d83f2492"
+    },
+    {
+      "bytes": 1175326,
+      "kind": "run",
+      "path": "b24-s37-beta0.40000000-partial.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.40000000-partial.repeat.replay.json",
+      "sha256": "c3897dc779eef3c363274a5e1cbec0acee11eeb0cab2703aa1e4988abe2bfa4d"
+    },
+    {
+      "bytes": 1175326,
+      "kind": "run",
+      "path": "b24-s37-beta0.40000000-partial.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.40000000-partial.replay.json",
+      "sha256": "c3897dc779eef3c363274a5e1cbec0acee11eeb0cab2703aa1e4988abe2bfa4d"
+    },
+    {
+      "bytes": 2313,
+      "kind": "run",
+      "path": "b24-s37-beta0.40000000-semaev.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.40000000-semaev.log",
+      "sha256": "bb876ea93e4d978450cf7481ab062054de803cc7630b54dfd71fe6748d0779ac"
+    },
+    {
+      "bytes": 2320,
+      "kind": "run",
+      "path": "b24-s37-beta0.40000000-semaev.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.40000000-semaev.repeat.log",
+      "sha256": "6facafe0f11d0f4747b719add31ab0fb42602939f81c0ad6a4930f0dd5558ee7"
+    },
+    {
+      "bytes": 1841618,
+      "kind": "run",
+      "path": "b24-s37-beta0.40000000-semaev.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.40000000-semaev.repeat.replay.json",
+      "sha256": "7d39c6af3bd068ccf353f770378fb16af4e280a8936ad30d9b64feb025208161"
+    },
+    {
+      "bytes": 1841618,
+      "kind": "run",
+      "path": "b24-s37-beta0.40000000-semaev.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.40000000-semaev.replay.json",
+      "sha256": "7d39c6af3bd068ccf353f770378fb16af4e280a8936ad30d9b64feb025208161"
+    },
+    {
+      "bytes": 2033,
+      "kind": "run",
+      "path": "b24-s37-beta0.45000000-multipoint.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.45000000-multipoint.log",
+      "sha256": "57f477efad4f778e87c789152cc87a3bef24bb78ee99320facab115f8a0128d9"
+    },
+    {
+      "bytes": 2039,
+      "kind": "run",
+      "path": "b24-s37-beta0.45000000-multipoint.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.45000000-multipoint.repeat.log",
+      "sha256": "79781f000a3029ccd358d8d6545023e22ce3a31eb398cd32a2b136c7bcf6d6d0"
+    },
+    {
+      "bytes": 119898,
+      "kind": "run",
+      "path": "b24-s37-beta0.45000000-multipoint.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.45000000-multipoint.repeat.replay.json",
+      "sha256": "95c0bd07ca7ab76819f097e76866d295c7f4645a4579fc6485ae5110ba27618e"
+    },
+    {
+      "bytes": 119898,
+      "kind": "run",
+      "path": "b24-s37-beta0.45000000-multipoint.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.45000000-multipoint.replay.json",
+      "sha256": "95c0bd07ca7ab76819f097e76866d295c7f4645a4579fc6485ae5110ba27618e"
+    },
+    {
+      "bytes": 2054,
+      "kind": "run",
+      "path": "b24-s37-beta0.45000000-pair.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.45000000-pair.log",
+      "sha256": "8c5971468b8b0f5a0d7934936745ec2c6c4d857cac3fe5c26f078a72a8dcc379"
+    },
+    {
+      "bytes": 2062,
+      "kind": "run",
+      "path": "b24-s37-beta0.45000000-pair.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.45000000-pair.repeat.log",
+      "sha256": "f3d9d62fdf9be47813299100fb70982aa5169440cf6e3fae785d4dc666e83d61"
+    },
+    {
+      "bytes": 109680775,
+      "kind": "run",
+      "path": "b24-s37-beta0.45000000-pair.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.45000000-pair.repeat.replay.json",
+      "sha256": "f4b9c18521794a0da8d3c99992767f5a4ed04f53fbeb16ccab6b23c30da3f4f9"
+    },
+    {
+      "bytes": 109680775,
+      "kind": "run",
+      "path": "b24-s37-beta0.45000000-pair.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.45000000-pair.replay.json",
+      "sha256": "f4b9c18521794a0da8d3c99992767f5a4ed04f53fbeb16ccab6b23c30da3f4f9"
+    },
+    {
+      "bytes": 2050,
+      "kind": "run",
+      "path": "b24-s37-beta0.45000000-partial.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.45000000-partial.log",
+      "sha256": "85a0e109247300ee69b373c9edb30c18ef2e3256772a744b37120793f45f3ad5"
+    },
+    {
+      "bytes": 2056,
+      "kind": "run",
+      "path": "b24-s37-beta0.45000000-partial.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.45000000-partial.repeat.log",
+      "sha256": "dd9631bf19587adb0bec1ac04e3b2cc03f26e6d45c029fc732f7d7fc64cb6a43"
+    },
+    {
+      "bytes": 2982422,
+      "kind": "run",
+      "path": "b24-s37-beta0.45000000-partial.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.45000000-partial.repeat.replay.json",
+      "sha256": "f132e9761643117d05d156e03da88796211ca26c611d6375c35f91086bc4b0b8"
+    },
+    {
+      "bytes": 2982422,
+      "kind": "run",
+      "path": "b24-s37-beta0.45000000-partial.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.45000000-partial.replay.json",
+      "sha256": "f132e9761643117d05d156e03da88796211ca26c611d6375c35f91086bc4b0b8"
+    },
+    {
+      "bytes": 2333,
+      "kind": "run",
+      "path": "b24-s37-beta0.45000000-semaev.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.45000000-semaev.log",
+      "sha256": "80cd6c739cbad3082ff5dbaec0f6a785664f366a47dcdc6c1c8cdcd00e8276ad"
+    },
+    {
+      "bytes": 2340,
+      "kind": "run",
+      "path": "b24-s37-beta0.45000000-semaev.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.45000000-semaev.repeat.log",
+      "sha256": "8c098ebf998a131c0f62e34a548b8681a50037892a704c8ed27e6dbc517704a7"
+    },
+    {
+      "bytes": 3898035,
+      "kind": "run",
+      "path": "b24-s37-beta0.45000000-semaev.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.45000000-semaev.repeat.replay.json",
+      "sha256": "9ba617ecf5bddc566bd7560c6876f20ded761522bb49246fad4a8f948e1a8bb8"
+    },
+    {
+      "bytes": 3898035,
+      "kind": "run",
+      "path": "b24-s37-beta0.45000000-semaev.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s37-beta0.45000000-semaev.replay.json",
+      "sha256": "9ba617ecf5bddc566bd7560c6876f20ded761522bb49246fad4a8f948e1a8bb8"
+    },
+    {
+      "bytes": 436,
+      "kind": "run",
+      "path": "b24-s53-beta0.33333333-multipoint.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s53-beta0.33333333-multipoint.log",
+      "sha256": "65f09c9bc583f5aadc13312eb9b2dd6ad411dbc69ab4c3a946c4afaeea7dc103"
+    },
+    {
+      "bytes": 2089,
+      "kind": "run",
+      "path": "b24-s53-beta0.33333333-pair.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s53-beta0.33333333-pair.log",
+      "sha256": "194c10358d1186f7d5c1467bcb8df7eb2add85e75835b073d09172049042bea0"
+    },
+    {
+      "bytes": 2096,
+      "kind": "run",
+      "path": "b24-s53-beta0.33333333-pair.repeat.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s53-beta0.33333333-pair.repeat.log",
+      "sha256": "ddaf8f8ff5d9e3534922bb34a3b4ed264851d817222299717e6d891f25e0d845"
+    },
+    {
+      "bytes": 143028,
+      "kind": "run",
+      "path": "b24-s53-beta0.33333333-pair.repeat.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s53-beta0.33333333-pair.repeat.replay.json",
+      "sha256": "4226230f50650b01442cdbc465410d6ed4f9f66da5e71450356b3225d13185e0"
+    },
+    {
+      "bytes": 143028,
+      "kind": "run",
+      "path": "b24-s53-beta0.33333333-pair.replay.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/b24-s53-beta0.33333333-pair.replay.json",
+      "sha256": "4226230f50650b01442cdbc465410d6ed4f9f66da5e71450356b3225d13185e0"
+    },
+    {
+      "bytes": 309,
+      "kind": "run",
+      "path": "controls.log",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/controls.log",
+      "sha256": "237160e81c35ce14827ce4f3e5f5d442e73103a560bad87d8849815f602aab9b"
+    },
+    {
+      "bytes": 1367,
+      "kind": "run",
+      "path": "manifest.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/manifest.json",
+      "sha256": "f3d228d8cc5be326f0b48c8c97993edd28d1e1d98b6f38802a599a871fd34ec7"
+    },
+    {
+      "bytes": 248472,
+      "kind": "run",
+      "path": "rows.jsonl",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-24-20261225T1441Z/rows.jsonl",
+      "sha256": "71774a2d6b572c95ba79beaac332b8b71d969eaca60d6ff165a8959cfa998216"
+    },
+    {
+      "bytes": 3385856,
+      "kind": "binary",
+      "path": "/home/adamburan/work/wt-quasilinear-relations-20261224/suite/target/release/examples/quasilinear_relations",
+      "remote_uri": null,
+      "sha256": "922e017f91fb53c5b68afae99d5750ffa68b1bb51ec6aa109b51a9f18c5836cb"
+    }
+  ],
+  "claim_status": "[pcc:unverified]",
+  "hash": "SHA-256",
+  "historical_manifests_preserved": true,
+  "protocol": "research/quasilinear_relations_20261224/PROTOCOL-V3.md",
+  "run": "v3-24-20261225T1441Z",
+  "schema": "quasilinear-relations-artifacts/v3",
+  "study": "QUASILINEAR-RELATIONS-20261224"
+}

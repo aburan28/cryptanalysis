@@ -1,0 +1,198 @@
+{
+  "branch": "research/prime-valiant-circuit-det-perm-ec-20261225",
+  "closed_utc": "2026-12-26T14:34:00+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_valiant_circuit_det_perm_ec_wall_20261225/native/target/release/prime_valiant_ec_wall",
+        "--seeds",
+        "research/prime_field_valiant_circuit_det_perm_ec_wall_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261226-prime-valiant-circuit-det-perm-ec/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T14:31:21+00:00",
+      "wall_s": 0.222
+    }
+  ],
+  "commit": "58c4e1a9965f541b419a8f9e1a3be3f608bee9a4",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T14:31:21+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261226-prime-valiant-circuit-det-perm-ec"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1431Z-prime-valiant-circuit-det-perm-ec",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 8,
+      "name": "p1_det_poly_deg",
+      "note": "Panel 1 Gaussian Det log2(fmul) vs log2(n) slope (R^2=0.999911)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        2.9059,
+        2.9579
+      ],
+      "unit": "ratio",
+      "value": 2.9319
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 6,
+      "name": "p1_perm_exp_tail_slope",
+      "note": "Panel 1 Gray-code Ryser Perm log2(fmul) vs n tail slope (n>=8, R^2=0.999779)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        1.1076,
+        1.1462
+      ],
+      "unit": "ratio",
+      "value": 1.1269
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 3,
+      "name": "p1_n14_gray_ratio",
+      "note": "Panel 1 n=14 Gray Ryser Perm / Gaussian Det fmul ratio (1044.99x direct Ryser ops)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 230.4968
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 1,
+      "name": "p1_n18_gray_ratio",
+      "note": "Panel 1 n=18 Gray Ryser Perm / Gaussian Det fmul ratio",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2278.339
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p2_fwd_daa_ols",
+      "note": "Panel 2 O(log N) forward DAA SLP ops30 slope across 24 curves 12..22b (2400/2400 match)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.0959,
+        0.1055
+      ],
+      "unit": "ratio",
+      "value": 0.1007
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p2_fwd_mont_ols",
+      "note": "Panel 2 O(log N) forward Brier-Joye Montgomery SLP ops30 slope across 24 curves 12..22b",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.0877,
+        0.096
+      ],
+      "unit": "ratio",
+      "value": 0.0919
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "p3a_interp_deg_ols",
+      "note": "Panel 3A exhaustive inverse DLP_G interpolation degree OLS slope (16/16 exact M-1, R^2=0.999996)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        1.0083,
+        1.0106
+      ],
+      "unit": "ratio",
+      "value": 1.0095
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28000,
+      "name": "p3b_cold_mean_auc",
+      "note": "Panel 3B mean MSB(k) ROC-AUC across 9 cold algebraic predictors on 28 curves (0/112 solves, max|StoufferZ|=1.212)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.5015
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_rho_w16_ols",
+      "note": "Panel 4 W=16 cycle-free negation Pollard rho ops30 OLS slope (112/112 verified, 720 B RAM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4317,
+        0.5735
+      ],
+      "unit": "ratio",
+      "value": 0.5026
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1-4)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.222
+    }
+  ],
+  "problem": "ecdlp:prime-valiant-circuit-det-perm-ec",
+  "raw": [
+    {
+      "bytes": 68557,
+      "path": "benchmarks/20261226-prime-valiant-circuit-det-perm-ec/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/3d/3d9eaa24d6576e749ef5bb9cb29eddab03168757755ff7246ea315a5178b8975",
+      "sha256": "3d9eaa24d6576e749ef5bb9cb29eddab03168757755ff7246ea315a5178b8975",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_valiant_circuit_det_perm_ec_wall_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_valiant_circuit_det_perm_ec_wall_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-valiant-circuit-det-perm-ec",
+  "status": "measured",
+  "summary": "Wave 99D Valiant circuit Det/Perm & E(F_p) forward-inverse wall (CLOSED_OBSTRUCTED): P1 Det O(n^3) (deg 2.93) vs Ryser Perm O(n 2^n) (230.5x Gray / 1045x direct at n=14, 2278x Gray at n=18, 70/70 F_2); P2 2400/2400 O(log N) SLP (OLS 0.1007/0.0919) & 2400/2400 O(1) Mobius/linear controls; P3A 256/256 deg=k^2 div-polys, 16/16 exact deg=M-1 & full Hankel rank; P3B 0/112 cold solves (AUC 0.5015, MI 0.00129b, max|StoufferZ|=1.212); P4 112/112 W=16 rho (OLS 0.5026, 720 B); 219 Lean 4 theorems (0 sorry)",
+  "validation": null
+}

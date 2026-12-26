@@ -1,0 +1,37 @@
+{
+  "study_id": "PRIME-ISOGENY-VOLCANO-SMALL-DISCRIMINANT-20261225",
+  "spec_id": "EXP-PIVS-001",
+  "prng": "splitmix64",
+  "master_seed": "0x68B0_2026_1225_9001",
+  "panel1": {
+    "phi_bits": [12, 14, 16, 18, 20],
+    "phi_curves_per_bit": 5,
+    "volcano_ell2_heights": [1, 1, 2, 2, 2, 3, 3, 3],
+    "volcano_ell3_heights": [1, 1, 1, 1, 2, 2, 2, 2],
+    "volcano_seed": "0x68B1_0000_0001_0001",
+    "cm_discriminants": [3, 4, 7, 8, 11, 15, 19],
+    "cm_bits": [14, 16, 18],
+    "cm_test_points_per_curve": 10,
+    "cm_babai_scalars_per_curve": 20,
+    "cm_seed": "0x68B1_0000_0002_0002"
+  },
+  "panel2": {
+    "relation_bits": [14, 16],
+    "relation_discriminants": [3, 4, 7, 8, 11, 15, 19],
+    "relation_fb_size_14b": 48,
+    "relation_fb_size_16b": 84,
+    "relation_targets_m2": 4000,
+    "relation_targets_m3": 300,
+    "relation_seed": "0x68B2_0000_0001_0001",
+    "ecdlp_bits": [14, 16, 18, 20, 22],
+    "ecdlp_discriminants": [3, 4, 7, 8, 11],
+    "ecdlp_targets_per_curve": 32,
+    "ecdlp_rho_walks": 16,
+    "ecdlp_seed": "0x68B2_0000_0002_0002"
+  },
+  "panel3": {
+    "census_bits": [12, 14, 16, 18, 20, 22, 24],
+    "curves_per_bit": 50,
+    "census_seed": "0x68B3_0000_0001_0001"
+  }
+}

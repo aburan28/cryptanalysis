@@ -1,0 +1,14 @@
+
+running 1 test
+test eleven::cm19_splitting_fields ... {"degree":11,"splitting":[11,33,44,33,110,110,33,44,33,11]}
+{"degree":22,"splitting":[22,66,44,66,110,110,66,44,66,22]}
+{"degree":33,"splitting":[33,66,132,231,330,330,231,132,66,33]}
+{"degree":44,"splitting":[44,132,220,132,220,220,132,220,132,44]}
+{"degree":55,"splitting":[55,165,220,165,110,110,165,220,165,55]}
+{"degree":66,"splitting":[66,132,132,462,330,330,462,132,132,66]}
+{"degree":110,"splitting":[110,330,220,330,1210,1210,330,220,330,110]}
+{"degree":121,"splitting":[121,363,484,363,1210,1210,363,484,363,121]}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 49 filtered out; finished in 0.01s
+

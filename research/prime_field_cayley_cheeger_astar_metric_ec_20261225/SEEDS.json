@@ -1,0 +1,52 @@
+{
+  "study_id": "PRIME-CAYLEY-GRAPH-CHEEGER-MINCUT-ASTAR-METRIC-EC-WALL-20261225",
+  "experiment_id": "EXP-PCAY-001",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T23:00:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612259701,
+  "streams": {
+    "panel1_torus_queries": 202612259711,
+    "panel2_curves": 202612259721,
+    "panel2_targets": 202612259722,
+    "panel3a_curves": 202612259731,
+    "panel3a_rand_gens": 202612259732,
+    "panel3b_cold_curves": 202612259741,
+    "panel3b_pairs": 202612259742,
+    "panel3b_landmarks": 202612259743,
+    "panel3c_targets": 202612259751,
+    "panel4_pollard_rho": 202612259761
+  },
+  "panel1_params": {
+    "torus_m_schedule": [16, 20, 24, 30, 36, 44, 52, 64, 80, 96, 112, 128, 160, 192, 224, 256],
+    "queries_per_torus": 4
+  },
+  "panel2_params": {
+    "bit_schedule": [8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 12, 13, 13, 14, 14, 14],
+    "targets_per_curve": 4
+  },
+  "panel3a_params": {
+    "bit_schedule": [8, 8, 8, 8, 9, 9, 9, 9, 10, 10, 10, 10, 11, 11, 11, 11]
+  },
+  "panel3b_params": {
+    "bit_schedule": [
+      12, 12, 12, 12,
+      13, 13, 13, 13,
+      14, 14, 14, 14,
+      15, 15, 15, 15,
+      16, 16, 16, 16,
+      17, 17, 17, 17,
+      18, 18, 18, 18
+    ],
+    "pairs_per_curve": 1000,
+    "num_landmarks": 16
+  },
+  "panel3c_params": {
+    "targets_per_curve": 4,
+    "expansion_cap_sqrt_mult": 4
+  },
+  "panel4_params": {
+    "rho_walk_width": 16,
+    "rho_seeds_per_curve": 4
+  }
+}

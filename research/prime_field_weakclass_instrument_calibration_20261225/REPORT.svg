@@ -1,0 +1,285 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 820" width="1280" height="820">
+<style>
+  text { font-family: DejaVu Sans, Arial, sans-serif; fill: #0f172a; }
+  .title { font-size: 16px; font-weight: 700; }
+  .sub { font-size: 11px; fill: #475569; }
+  .ptitle { font-size: 13px; font-weight: 700; fill: #1e293b; }
+  .lbl { font-size: 10.5px; fill: #334155; }
+  .tick { font-size: 9.5px; fill: #475569; }
+  .note { font-size: 9.5px; fill: #334155; }
+  .cell { font-size: 9.5px; font-weight: 700; }
+  .grid { stroke: #e2e8f0; stroke-width: 1; }
+  .axis { stroke: #334155; stroke-width: 1.2; }
+</style>
+<rect width="1280" height="820" fill="#f8fafc"/>
+<text x="24" y="28" class="title">Wave 58C: High-Power Prime-Order Weak-Class Instrument Calibration &amp; Detect-or-Blind Table [pcc:unverified]</text>
+<text x="24" y="45" class="sub">240 strictly prime-order 12..16b curves (48/class: A Anomalous, B MNT k in {3,4,6}, C j=0 CM, D Generic, D_AA Null) | 6 instruments | 65 Lean 4 theorems (0 sorry)</text>
+<rect x="20" y="60" width="610" height="360" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="650" y="60" width="610" height="360" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="20" y="440" width="610" height="360" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="650" y="440" width="610" height="360" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="34" y="82" class="ptitle">A. I1 Non-Saturated QTT SVD Effective Rank (L=12, chi_max=64)</text>
+<line x1="76" y1="362.0" x2="608" y2="362.0" class="grid"/>
+<text x="68" y="365.0" text-anchor="end" class="tick">0</text>
+<line x1="76" y1="300.4" x2="608" y2="300.4" class="grid"/>
+<text x="68" y="303.4" text-anchor="end" class="tick">16</text>
+<line x1="76" y1="238.7" x2="608" y2="238.7" class="grid"/>
+<text x="68" y="241.7" text-anchor="end" class="tick">32</text>
+<line x1="76" y1="177.1" x2="608" y2="177.1" class="grid"/>
+<text x="68" y="180.1" text-anchor="end" class="tick">48</text>
+<line x1="76" y1="115.4" x2="608" y2="115.4" class="grid"/>
+<text x="68" y="118.4" text-anchor="end" class="tick">64</text>
+<line x1="76" y1="100" x2="76" y2="362" class="axis"/>
+<line x1="76" y1="362" x2="608" y2="362" class="axis"/>
+<line x1="76" y1="115.4" x2="608" y2="115.4" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5,3"/>
+<text x="604" y="111.4" text-anchor="end" class="note" style="fill:#b91c1c;font-weight:700">Bond saturation cap chi_max = 64 (strictly non-saturated)</text>
+<rect x="90.6" y="358.1" width="37.2" height="3.9" fill="#10b981" rx="2"/>
+<text x="109.2" y="353.1" text-anchor="middle" class="tick">1.0</text>
+<text x="109.2" y="376" text-anchor="middle" class="tick">Per4</text>
+<rect x="157.1" y="346.6" width="37.2" height="15.4" fill="#059669" rx="2"/>
+<text x="175.8" y="341.6" text-anchor="middle" class="tick">4.0</text>
+<text x="175.8" y="376" text-anchor="middle" class="tick">Rank4</text>
+<rect x="223.6" y="211.8" width="37.2" height="150.2" fill="#64748b" rx="2"/>
+<line x1="242.2" y1="210.9" x2="242.2" y2="212.6" stroke="#0f172a" stroke-width="1.3"/>
+<text x="242.2" y="206.8" text-anchor="middle" class="tick">39.0</text>
+<text x="242.2" y="376" text-anchor="middle" class="tick">Null</text>
+<rect x="290.1" y="211.9" width="37.2" height="150.1" fill="#2563eb" rx="2"/>
+<line x1="308.8" y1="209.9" x2="308.8" y2="214.0" stroke="#0f172a" stroke-width="1.3"/>
+<text x="308.8" y="206.9" text-anchor="middle" class="tick">38.9</text>
+<text x="308.8" y="376" text-anchor="middle" class="tick">Cls A</text>
+<rect x="356.6" y="211.7" width="37.2" height="150.3" fill="#7c3aed" rx="2"/>
+<line x1="375.2" y1="210.0" x2="375.2" y2="213.3" stroke="#0f172a" stroke-width="1.3"/>
+<text x="375.2" y="206.7" text-anchor="middle" class="tick">39.0</text>
+<text x="375.2" y="376" text-anchor="middle" class="tick">Cls B</text>
+<rect x="423.1" y="211.3" width="37.2" height="150.7" fill="#d97706" rx="2"/>
+<line x1="441.8" y1="209.7" x2="441.8" y2="213.0" stroke="#0f172a" stroke-width="1.3"/>
+<text x="441.8" y="206.3" text-anchor="middle" class="tick">39.1</text>
+<text x="441.8" y="376" text-anchor="middle" class="tick">Cls C</text>
+<rect x="489.6" y="211.6" width="37.2" height="150.4" fill="#0f766e" rx="2"/>
+<line x1="508.2" y1="209.8" x2="508.2" y2="213.4" stroke="#0f172a" stroke-width="1.3"/>
+<text x="508.2" y="206.6" text-anchor="middle" class="tick">39.0</text>
+<text x="508.2" y="376" text-anchor="middle" class="tick">Cls D</text>
+<rect x="556.1" y="211.9" width="37.2" height="150.1" fill="#94a3b8" rx="2"/>
+<line x1="574.8" y1="210.1" x2="574.8" y2="213.7" stroke="#0f172a" stroke-width="1.3"/>
+<text x="574.8" y="206.9" text-anchor="middle" class="tick">39.0</text>
+<text x="574.8" y="376" text-anchor="middle" class="tick">D_AA</text>
+<text x="342.0" y="408" text-anchor="middle" class="lbl">Controls (Per4, Rank4) vs 40/class Zero-Wrap 13..16b Curves (160.7 sigma sep, natural p &gt;= 0.44)</text>
+<text x="36" y="231.0" text-anchor="middle" class="lbl" transform="rotate(-90 36 231.0)">Effective Rank r_eff = exp(S_vN)</text>
+<text x="664" y="82" class="ptitle">B. I2 Character-Sum Max |C_E(a)|/sqrt(p) &amp; zeta_3 Correlation (48/class)</text>
+<line x1="706" y1="362.0" x2="1238" y2="362.0" class="grid"/>
+<text x="698" y="365.0" text-anchor="end" class="tick">1.4</text>
+<line x1="706" y1="303.8" x2="1238" y2="303.8" class="grid"/>
+<text x="698" y="306.8" text-anchor="end" class="tick">1.6</text>
+<line x1="706" y1="245.6" x2="1238" y2="245.6" class="grid"/>
+<text x="698" y="248.6" text-anchor="end" class="tick">1.8</text>
+<line x1="706" y1="187.3" x2="1238" y2="187.3" class="grid"/>
+<text x="698" y="190.3" text-anchor="end" class="tick">2.0</text>
+<line x1="706" y1="129.1" x2="1238" y2="129.1" class="grid"/>
+<text x="698" y="132.1" text-anchor="end" class="tick">2.2</text>
+<line x1="706" y1="100" x2="706" y2="362" class="axis"/>
+<line x1="706" y1="362" x2="1238" y2="362" class="axis"/>
+<line x1="744.0" y1="174.7" x2="744.0" y2="263.3" stroke="#2563eb" stroke-width="2.2"/>
+<line x1="738.0" y1="174.7" x2="750.0" y2="174.7" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="738.0" y1="263.3" x2="750.0" y2="263.3" stroke="#2563eb" stroke-width="1.6"/>
+<circle cx="744.0" cy="219.0" r="5.0" fill="#2563eb" stroke="#fff" stroke-width="1.2"/>
+<text x="744.0" y="169.7" text-anchor="middle" class="tick">1.891</text>
+<text x="744.0" y="376" text-anchor="middle" class="tick">Cls A</text>
+<line x1="820.0" y1="179.7" x2="820.0" y2="266.9" stroke="#7c3aed" stroke-width="2.2"/>
+<line x1="814.0" y1="179.7" x2="826.0" y2="179.7" stroke="#7c3aed" stroke-width="1.6"/>
+<line x1="814.0" y1="266.9" x2="826.0" y2="266.9" stroke="#7c3aed" stroke-width="1.6"/>
+<circle cx="820.0" cy="223.3" r="5.0" fill="#7c3aed" stroke="#fff" stroke-width="1.2"/>
+<text x="820.0" y="174.7" text-anchor="middle" class="tick">1.876</text>
+<text x="820.0" y="376" text-anchor="middle" class="tick">Cls B</text>
+<line x1="896.0" y1="190.6" x2="896.0" y2="267.0" stroke="#f59e0b" stroke-width="2.2"/>
+<line x1="890.0" y1="190.6" x2="902.0" y2="190.6" stroke="#f59e0b" stroke-width="1.6"/>
+<line x1="890.0" y1="267.0" x2="902.0" y2="267.0" stroke="#f59e0b" stroke-width="1.6"/>
+<circle cx="896.0" cy="228.8" r="5.0" fill="#f59e0b" stroke="#fff" stroke-width="1.2"/>
+<text x="896.0" y="185.6" text-anchor="middle" class="tick">1.857</text>
+<text x="896.0" y="376" text-anchor="middle" class="tick">C (B_int)</text>
+<line x1="972.0" y1="170.0" x2="972.0" y2="299.2" stroke="#dc2626" stroke-width="2.2"/>
+<line x1="966.0" y1="170.0" x2="978.0" y2="170.0" stroke="#dc2626" stroke-width="1.6"/>
+<line x1="966.0" y1="299.2" x2="978.0" y2="299.2" stroke="#dc2626" stroke-width="1.6"/>
+<circle cx="972.0" cy="234.6" r="5.0" fill="#dc2626" stroke="#fff" stroke-width="1.2"/>
+<text x="972.0" y="165.0" text-anchor="middle" class="tick">1.838</text>
+<text x="972.0" y="376" text-anchor="middle" class="tick">C (B_zeta)</text>
+<line x1="1048.0" y1="163.3" x2="1048.0" y2="245.5" stroke="#64748b" stroke-width="2.2"/>
+<line x1="1042.0" y1="163.3" x2="1054.0" y2="163.3" stroke="#64748b" stroke-width="1.6"/>
+<line x1="1042.0" y1="245.5" x2="1054.0" y2="245.5" stroke="#64748b" stroke-width="1.6"/>
+<circle cx="1048.0" cy="204.4" r="5.0" fill="#64748b" stroke="#fff" stroke-width="1.2"/>
+<text x="1048.0" y="158.3" text-anchor="middle" class="tick">1.941</text>
+<text x="1048.0" y="376" text-anchor="middle" class="tick">C (B_rand)</text>
+<line x1="1124.0" y1="166.9" x2="1124.0" y2="260.8" stroke="#0f766e" stroke-width="2.2"/>
+<line x1="1118.0" y1="166.9" x2="1130.0" y2="166.9" stroke="#0f766e" stroke-width="1.6"/>
+<line x1="1118.0" y1="260.8" x2="1130.0" y2="260.8" stroke="#0f766e" stroke-width="1.6"/>
+<circle cx="1124.0" cy="213.8" r="5.0" fill="#0f766e" stroke="#fff" stroke-width="1.2"/>
+<text x="1124.0" y="161.9" text-anchor="middle" class="tick">1.909</text>
+<text x="1124.0" y="376" text-anchor="middle" class="tick">Cls D</text>
+<line x1="1200.0" y1="172.3" x2="1200.0" y2="263.9" stroke="#94a3b8" stroke-width="2.2"/>
+<line x1="1194.0" y1="172.3" x2="1206.0" y2="172.3" stroke="#94a3b8" stroke-width="1.6"/>
+<line x1="1194.0" y1="263.9" x2="1206.0" y2="263.9" stroke="#94a3b8" stroke-width="1.6"/>
+<circle cx="1200.0" cy="218.1" r="5.0" fill="#94a3b8" stroke="#fff" stroke-width="1.2"/>
+<text x="1200.0" y="167.3" text-anchor="middle" class="tick">1.894</text>
+<text x="1200.0" y="376" text-anchor="middle" class="tick">D_AA</text>
+<rect x="716" y="106" width="375" height="44" fill="#fef2f2" stroke="#fca5a5" rx="4"/>
+<text x="724" y="122" class="note" style="fill:#991b1b;font-weight:700">Class C B_zeta exact 3-fold degeneracy: corr_3 = 1.000000 (48/48)</text>
+<text x="724" y="138" class="note" style="fill:#7f1d1d">vs B_int 0.0009 (t=+718, p=1.31e-96); max|C_E| vs B_rand p=0.0078</text>
+<text x="972.0" y="408" text-anchor="middle" class="lbl">Curve Class &amp; Factor Base (mean +/- 1 SD, Bluestein max err 1.13e-9)</text>
+<text x="666" y="231.0" text-anchor="middle" class="lbl" transform="rotate(-90 666 231.0)">max_{a != 0} |C_E(a)| / sqrt(p)</text>
+<text x="34" y="462" class="ptitle">C. I4 m=2 Sumset Self-Decomposition Yield Y_self / Y_rand (48/class)</text>
+<line x1="76" y1="742.0" x2="608" y2="742.0" class="grid"/>
+<text x="68" y="745.0" text-anchor="end" class="tick">0.6x</text>
+<line x1="76" y1="696.4" x2="608" y2="696.4" class="grid"/>
+<text x="68" y="699.4" text-anchor="end" class="tick">0.8x</text>
+<line x1="76" y1="650.9" x2="608" y2="650.9" class="grid"/>
+<text x="68" y="653.9" text-anchor="end" class="tick">1.0x</text>
+<line x1="76" y1="605.3" x2="608" y2="605.3" class="grid"/>
+<text x="68" y="608.3" text-anchor="end" class="tick">1.2x</text>
+<line x1="76" y1="559.7" x2="608" y2="559.7" class="grid"/>
+<text x="68" y="562.7" text-anchor="end" class="tick">1.4x</text>
+<line x1="76" y1="514.2" x2="608" y2="514.2" class="grid"/>
+<text x="68" y="517.2" text-anchor="end" class="tick">1.6x</text>
+<line x1="76" y1="650.9" x2="608" y2="650.9" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="5,3"/>
+<line x1="76" y1="480" x2="76" y2="742" class="axis"/>
+<line x1="76" y1="742" x2="608" y2="742" class="axis"/>
+<rect x="92.7" y="642.8" width="42.6" height="99.2" fill="#2563eb" rx="2"/>
+<line x1="114.0" y1="610.4" x2="114.0" y2="675.1" stroke="#0f172a" stroke-width="1.3"/>
+<text x="114.0" y="606.4" text-anchor="middle" class="tick">1.036x</text>
+<text x="114.0" y="756" text-anchor="middle" class="tick">Cls A</text>
+<rect x="168.7" y="643.4" width="42.6" height="98.6" fill="#7c3aed" rx="2"/>
+<line x1="190.0" y1="608.4" x2="190.0" y2="678.5" stroke="#0f172a" stroke-width="1.3"/>
+<text x="190.0" y="604.4" text-anchor="middle" class="tick">1.033x</text>
+<text x="190.0" y="756" text-anchor="middle" class="tick">Cls B</text>
+<rect x="244.7" y="642.4" width="42.6" height="99.6" fill="#f59e0b" rx="2"/>
+<line x1="266.0" y1="612.2" x2="266.0" y2="672.7" stroke="#0f172a" stroke-width="1.3"/>
+<text x="266.0" y="608.2" text-anchor="middle" class="tick">1.037x</text>
+<text x="266.0" y="756" text-anchor="middle" class="tick">C (B_x)</text>
+<rect x="320.7" y="555.9" width="42.6" height="186.1" fill="#dc2626" rx="2"/>
+<line x1="342.0" y1="506.9" x2="342.0" y2="605.0" stroke="#0f172a" stroke-width="1.3"/>
+<text x="342.0" y="502.9" text-anchor="middle" class="tick">1.417x</text>
+<text x="342.0" y="756" text-anchor="middle" class="tick">C B_zeta</text>
+<rect x="396.7" y="671.0" width="42.6" height="71.0" fill="#059669" rx="2"/>
+<line x1="418.0" y1="623.2" x2="418.0" y2="718.8" stroke="#0f172a" stroke-width="1.3"/>
+<text x="418.0" y="619.2" text-anchor="middle" class="tick">0.912x</text>
+<text x="418.0" y="756" text-anchor="middle" class="tick">C NT</text>
+<rect x="472.7" y="647.8" width="42.6" height="94.2" fill="#0f766e" rx="2"/>
+<line x1="494.0" y1="623.7" x2="494.0" y2="672.0" stroke="#0f172a" stroke-width="1.3"/>
+<text x="494.0" y="619.7" text-anchor="middle" class="tick">1.013x</text>
+<text x="494.0" y="756" text-anchor="middle" class="tick">Cls D</text>
+<rect x="548.7" y="636.6" width="42.6" height="105.4" fill="#94a3b8" rx="2"/>
+<line x1="570.0" y1="600.3" x2="570.0" y2="673.0" stroke="#0f172a" stroke-width="1.3"/>
+<text x="570.0" y="596.3" text-anchor="middle" class="tick">1.062x</text>
+<text x="570.0" y="756" text-anchor="middle" class="tick">D_AA</text>
+<rect x="84" y="486" width="318" height="36" fill="#ecfdf5" stroke="#6ee7b7" rx="4"/>
+<text x="90" y="500" class="note" style="fill:#065f46;font-weight:700">B_zeta raw: 1.417x (t=+11.65, p=6.79e-18, AUC=0.948)</text>
+<text x="90" y="514" class="note" style="fill:#047857">Minus 4|B| trivial P+phi(P)+phi^2(P)=O -&gt; NT = 0.912x (16b: 0.976x)</text>
+<text x="342.0" y="788" text-anchor="middle" class="lbl">Factor Base &amp; Class (|B| ~ sqrt(p), exact integer m=2 convolution)</text>
+<text x="36" y="611.0" text-anchor="middle" class="lbl" transform="rotate(-90 36 611.0)">Yield Ratio Y_self(B) / Y_self(B_rand)</text>
+<text x="664" y="462" class="ptitle">D. Definitive 6-Instrument Detect-or-Blind Matrix (192 + 48 A/A Curves)</text>
+<text x="800.0" y="482" text-anchor="middle" class="cell">Cls A</text>
+<text x="800.0" y="495" text-anchor="middle" class="tick">Anom</text>
+<text x="896.0" y="482" text-anchor="middle" class="cell">Cls B</text>
+<text x="896.0" y="495" text-anchor="middle" class="tick">MNT k</text>
+<text x="992.0" y="482" text-anchor="middle" class="cell">Cls C</text>
+<text x="992.0" y="495" text-anchor="middle" class="tick">j=0 B_x</text>
+<text x="1088.0" y="482" text-anchor="middle" class="cell">Cls C</text>
+<text x="1088.0" y="495" text-anchor="middle" class="tick">j=0 B_z</text>
+<text x="1184.0" y="482" text-anchor="middle" class="cell">D_AA</text>
+<text x="1184.0" y="495" text-anchor="middle" class="tick">Null</text>
+<text x="744" y="525" text-anchor="end" class="cell">I1 QTT L12</text>
+<rect x="754" y="504" width="92" height="36" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="800.0" y="519" text-anchor="middle" class="cell" style="fill:#475569">BLIND</text>
+<text x="800.0" y="532" text-anchor="middle" class="tick" style="fill:#475569">p=0.44</text>
+<rect x="850" y="504" width="92" height="36" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="896.0" y="519" text-anchor="middle" class="cell" style="fill:#475569">BLIND</text>
+<text x="896.0" y="532" text-anchor="middle" class="tick" style="fill:#475569">p=0.84</text>
+<rect x="946" y="504" width="92" height="36" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="992.0" y="519" text-anchor="middle" class="cell" style="fill:#475569">BLIND</text>
+<text x="992.0" y="532" text-anchor="middle" class="tick" style="fill:#475569">p=0.52</text>
+<rect x="1042" y="504" width="92" height="36" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+<text x="1088.0" y="519" text-anchor="middle" class="cell" style="fill:#1e40af">N/A</text>
+<text x="1088.0" y="532" text-anchor="middle" class="tick" style="fill:#1e40af">x&lt;p/2</text>
+<rect x="1138" y="504" width="92" height="36" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+<text x="1184.0" y="519" text-anchor="middle" class="cell" style="fill:#1e40af">CLEAN</text>
+<text x="1184.0" y="532" text-anchor="middle" class="tick" style="fill:#1e40af">p=0.48</text>
+<text x="744" y="565" text-anchor="end" class="cell">I2 CharSum</text>
+<rect x="754" y="544" width="92" height="36" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="800.0" y="559" text-anchor="middle" class="cell" style="fill:#475569">BLIND</text>
+<text x="800.0" y="572" text-anchor="middle" class="tick" style="fill:#475569">p=0.58</text>
+<rect x="850" y="544" width="92" height="36" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="896.0" y="559" text-anchor="middle" class="cell" style="fill:#475569">BLIND</text>
+<text x="896.0" y="572" text-anchor="middle" class="tick" style="fill:#475569">p=0.31</text>
+<rect x="946" y="544" width="92" height="36" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="992.0" y="559" text-anchor="middle" class="cell" style="fill:#475569">BLIND</text>
+<text x="992.0" y="572" text-anchor="middle" class="tick" style="fill:#475569">p=0.09</text>
+<rect x="1042" y="544" width="92" height="36" rx="4" fill="#dcfce7" stroke="#86efac" stroke-width="1"/>
+<text x="1088.0" y="559" text-anchor="middle" class="cell" style="fill:#166534">DETECT</text>
+<text x="1088.0" y="572" text-anchor="middle" class="tick" style="fill:#166534">p=1e-96</text>
+<rect x="1138" y="544" width="92" height="36" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+<text x="1184.0" y="559" text-anchor="middle" class="cell" style="fill:#1e40af">CLEAN</text>
+<text x="1184.0" y="572" text-anchor="middle" class="tick" style="fill:#1e40af">p=0.65</text>
+<text x="744" y="605" text-anchor="end" class="cell">I3 PolyRk</text>
+<rect x="754" y="584" width="92" height="36" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="800.0" y="599" text-anchor="middle" class="cell" style="fill:#475569">BLIND</text>
+<text x="800.0" y="612" text-anchor="middle" class="tick" style="fill:#475569">48/48</text>
+<rect x="850" y="584" width="92" height="36" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="896.0" y="599" text-anchor="middle" class="cell" style="fill:#475569">BLIND</text>
+<text x="896.0" y="612" text-anchor="middle" class="tick" style="fill:#475569">48/48</text>
+<rect x="946" y="584" width="92" height="36" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="992.0" y="599" text-anchor="middle" class="cell" style="fill:#475569">BLIND</text>
+<text x="992.0" y="612" text-anchor="middle" class="tick" style="fill:#475569">47/48*</text>
+<rect x="1042" y="584" width="92" height="36" rx="4" fill="#dcfce7" stroke="#86efac" stroke-width="1"/>
+<text x="1088.0" y="599" text-anchor="middle" class="cell" style="fill:#166534">CTRL</text>
+<text x="1088.0" y="612" text-anchor="middle" class="tick" style="fill:#166534">lam:6/21</text>
+<rect x="1138" y="584" width="92" height="36" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+<text x="1184.0" y="599" text-anchor="middle" class="cell" style="fill:#1e40af">CLEAN</text>
+<text x="1184.0" y="612" text-anchor="middle" class="tick" style="fill:#1e40af">48/48</text>
+<text x="744" y="645" text-anchor="end" class="cell">I4 m=2 Sum</text>
+<rect x="754" y="624" width="92" height="36" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="800.0" y="639" text-anchor="middle" class="cell" style="fill:#475569">BLIND</text>
+<text x="800.0" y="652" text-anchor="middle" class="tick" style="fill:#475569">p=0.39</text>
+<rect x="850" y="624" width="92" height="36" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="896.0" y="639" text-anchor="middle" class="cell" style="fill:#475569">BLIND</text>
+<text x="896.0" y="652" text-anchor="middle" class="tick" style="fill:#475569">p=0.47</text>
+<rect x="946" y="624" width="92" height="36" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="992.0" y="639" text-anchor="middle" class="cell" style="fill:#475569">BLIND</text>
+<text x="992.0" y="652" text-anchor="middle" class="tick" style="fill:#475569">p=0.34</text>
+<rect x="1042" y="624" width="92" height="36" rx="4" fill="#dcfce7" stroke="#86efac" stroke-width="1"/>
+<text x="1088.0" y="639" text-anchor="middle" class="cell" style="fill:#166534">DETECT</text>
+<text x="1088.0" y="652" text-anchor="middle" class="tick" style="fill:#166534">p=7e-18</text>
+<rect x="1138" y="624" width="92" height="36" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+<text x="1184.0" y="639" text-anchor="middle" class="cell" style="fill:#1e40af">CLEAN</text>
+<text x="1184.0" y="652" text-anchor="middle" class="tick" style="fill:#1e40af">p=0.08</text>
+<text x="744" y="685" text-anchor="end" class="cell">I5 Smart</text>
+<rect x="754" y="664" width="92" height="36" rx="4" fill="#dcfce7" stroke="#86efac" stroke-width="1"/>
+<text x="800.0" y="679" text-anchor="middle" class="cell" style="fill:#166534">DETECT</text>
+<text x="800.0" y="692" text-anchor="middle" class="tick" style="fill:#166534">48/48</text>
+<rect x="850" y="664" width="92" height="36" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+<text x="896.0" y="679" text-anchor="middle" class="cell" style="fill:#1e40af">0 FP</text>
+<text x="896.0" y="692" text-anchor="middle" class="tick" style="fill:#1e40af">0/48</text>
+<rect x="946" y="664" width="92" height="36" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+<text x="992.0" y="679" text-anchor="middle" class="cell" style="fill:#1e40af">0 FP</text>
+<text x="992.0" y="692" text-anchor="middle" class="tick" style="fill:#1e40af">0/48</text>
+<rect x="1042" y="664" width="92" height="36" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+<text x="1088.0" y="679" text-anchor="middle" class="cell" style="fill:#1e40af">0 FP</text>
+<text x="1088.0" y="692" text-anchor="middle" class="tick" style="fill:#1e40af">0/48</text>
+<rect x="1138" y="664" width="92" height="36" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+<text x="1184.0" y="679" text-anchor="middle" class="cell" style="fill:#1e40af">0 FP</text>
+<text x="1184.0" y="692" text-anchor="middle" class="tick" style="fill:#1e40af">0/48</text>
+<text x="744" y="725" text-anchor="end" class="cell">I6 MOV</text>
+<rect x="754" y="704" width="92" height="36" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+<text x="800.0" y="719" text-anchor="middle" class="cell" style="fill:#1e40af">0 FP</text>
+<text x="800.0" y="732" text-anchor="middle" class="tick" style="fill:#1e40af">0/48</text>
+<rect x="850" y="704" width="92" height="36" rx="4" fill="#dcfce7" stroke="#86efac" stroke-width="1"/>
+<text x="896.0" y="719" text-anchor="middle" class="cell" style="fill:#166534">DETECT</text>
+<text x="896.0" y="732" text-anchor="middle" class="tick" style="fill:#166534">48/48</text>
+<rect x="946" y="704" width="92" height="36" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+<text x="992.0" y="719" text-anchor="middle" class="cell" style="fill:#1e40af">0 FP</text>
+<text x="992.0" y="732" text-anchor="middle" class="tick" style="fill:#1e40af">0/48</text>
+<rect x="1042" y="704" width="92" height="36" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+<text x="1088.0" y="719" text-anchor="middle" class="cell" style="fill:#1e40af">0 FP</text>
+<text x="1088.0" y="732" text-anchor="middle" class="tick" style="fill:#1e40af">0/48</text>
+<rect x="1138" y="704" width="92" height="36" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+<text x="1184.0" y="719" text-anchor="middle" class="cell" style="fill:#1e40af">0 FP</text>
+<text x="1184.0" y="732" text-anchor="middle" class="tick" style="fill:#1e40af">0/48</text>
+<text x="955.0" y="786" text-anchor="middle" class="note">*1/48 Class C curve hit norm-3 CM endomorphism scalar (rank 18); 100% of I3 controls &amp; I5/I6 solves verified.</text>
+</svg>

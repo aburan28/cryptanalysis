@@ -1,0 +1,28 @@
+
+running 1 test
+test eleven::cm19_ten_trees ... {"accepted":[27708,3609,2718,330],"arm":"SharedTen","coeff":null,"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[133980,17160,11880,1320],"setup":[51,0,0,0],"total":[195606,25351,18032,2234]}
+{"accepted":[19062,2487,1893,231],"arm":"CachedSeven","coeff":null,"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[192390,25080,19140,2310],"setup":[51,0,0,0],"total":[245370,32149,24467,3125]}
+{"accepted":[19062,2487,1893,231],"arm":"CachedSeven","coeff":null,"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[192390,25080,19140,2310],"setup":[51,0,0,0],"total":[245370,32149,24467,3125]}
+{"accepted":[27708,3609,2718,330],"arm":"SharedTen","coeff":null,"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[133980,17160,11880,1320],"setup":[51,0,0,0],"total":[195606,25351,18032,2234]}
+{"accepted":[27708,3609,2718,330],"arm":"SharedTen","coeff":null,"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[133980,17160,11880,1320],"setup":[51,0,0,0],"total":[195606,25351,18032,2234]}
+{"accepted":[28566,3675,2523,297],"arm":"TreeNine","coeff":null,"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[150810,19140,12540,1320],"setup":[51,0,0,0],"total":[213294,27397,18497,2201]}
+{"accepted":[28566,3675,2523,297],"arm":"TreeNine","coeff":null,"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[150810,19140,12540,1320],"setup":[51,0,0,0],"total":[213294,27397,18497,2201]}
+{"accepted":[26883,3477,2490,297],"arm":"TenFirst","coeff":null,"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[133980,17160,11550,1320],"setup":[51,0,0,0],"total":[194781,25219,17474,2201]}
+{"accepted":[26883,3477,2490,297],"arm":"TenFirst","coeff":null,"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[133980,17160,11550,1320],"setup":[51,0,0,0],"total":[194781,25219,17474,2201]}
+{"accepted":[28005,3609,2523,297],"arm":"TenSecond","coeff":null,"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[133980,17160,11550,1320],"setup":[51,0,0,0],"total":[195903,25351,17507,2201]}
+{"accepted":[28005,3609,2523,297],"arm":"TenSecond","coeff":null,"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[133980,17160,11550,1320],"setup":[51,0,0,0],"total":[195903,25351,17507,2201]}
+{"accepted":[16536,2153,1616,220],"arm":"SharedTen","coeff":null,"counts":[220,22],"fixture":[19169,2590,1940,451],"fresh":false,"k":16341293,"rejected":[89320,11440,7920,880],"setup":[51,0,0,0],"total":[125076,16183,11476,1551]}
+{"accepted":[11024,1439,1091,154],"arm":"CachedSeven","coeff":null,"counts":[220,22],"fixture":[19169,2590,1940,451],"fresh":false,"k":16341293,"rejected":[128260,16720,12760,1540],"setup":[51,0,0,0],"total":[158504,20749,15791,2145]}
+{"accepted":[11024,1439,1091,154],"arm":"CachedSeven","coeff":null,"counts":[220,22],"fixture":[19169,2590,1940,451],"fresh":false,"k":16341293,"rejected":[128260,16720,12760,1540],"setup":[51,0,0,0],"total":[158504,20749,15791,2145]}
+{"accepted":[16536,2153,1616,220],"arm":"SharedTen","coeff":null,"counts":[220,22],"fixture":[19169,2590,1940,451],"fresh":false,"k":16341293,"rejected":[89320,11440,7920,880],"setup":[51,0,0,0],"total":[125076,16183,11476,1551]}
+{"accepted":[16536,2153,1616,220],"arm":"SharedTen","coeff":null,"counts":[220,22],"fixture":[19169,2590,1940,451],"fresh":false,"k":16341293,"rejected":[89320,11440,7920,880],"setup":[51,0,0,0],"total":[125076,16183,11476,1551]}
+{"accepted":[17072,2195,1481,198],"arm":"TreeNine","coeff":null,"counts":[220,22],"fixture":[19169,2590,1940,451],"fresh":false,"k":16341293,"rejected":[100540,12760,8360,880],"setup":[51,0,0,0],"total":[136832,17545,11781,1529]}
+{"accepted":[17072,2195,1481,198],"arm":"TreeNine","coeff":null,"counts":[220,22],"fixture":[19169,2590,1940,451],"fresh":false,"k":16341293,"rejected":[100540,12760,8360,880],"setup":[51,0,0,0],"total":[136832,17545,11781,1529]}
+{"accepted":[17171,2219,1590,198],"arm":"TenFirst","coeff":null,"counts":[220,22],"fixture":[19169,2590,1940,451],"fresh":false,"k":16341293,"rejected":[89320,11440,7700,880],"setup":[51,0,0,0],"total":[125711,16249,11230,1529]}
+{"accepted":[17171,2219,1590,198],"arm":"TenFirst","coeff":null,"counts":[220,22],"fixture":[19169,2590,1940,451],"fresh":false,"k":16341293,"rejected":[89320,11440,7700,880],"setup":[51,0,0,0],"total":[125711,16249,11230,1529]}
+{"accepted":[17905,2303,1611,198],"arm":"TenSecond","coeff":null,"counts":[220,22],"fixture":[19169,2590,1940,451],"fresh":false,"k":16341293,"rejected":[89320,11440,7700,880],"setup":[51,0,0,0],"total":[126445,16333,11251,1529]}
+{"accepted":[17905,2303,1611,198],"arm":"TenSecond","coeff":null,"counts":[220,22],"fixture":[19169,2590,1940,451],"fresh":false,"k":16341293,"rejected":[89320,11440,7700,880],"setup":[51,0,0,0],"total":[126445,16333,11251,1529]}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 104 filtered out; finished in 0.32s
+

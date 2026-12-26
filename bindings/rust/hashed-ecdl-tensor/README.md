@@ -61,7 +61,7 @@ A failed attempt falls back to AKS; caller resource exhaustion remains an error.
 harder factorizations; this is not a general fast ECPP implementation.
 `Curve::with_cofactor_and_certificates` verifies every supplied proof node and
 the existing curve/order/cofactor conditions; a missing proof uses the original
-exact fallback. The runner includes proof data in its receipt for replay.
+exact fallback. The runner includes proof data in its receipt for replay. `[pcc:unverified]`
 
 ```sh
 cargo run --locked --release -- validate examples/eccp131-certified.json
@@ -97,8 +97,29 @@ not calibrated work units or an end-to-end performance result.
 Correctness controls compare complete seeded certificates and retain forged
 proof, UNSAT, alias/pin, derived-interface and resource-limit cases. See the
 paired optimization report for actual checks and open benchmark requirements;
-these changes alone do not establish a runtime or end-to-end speedup.
+these changes alone do not establish a runtime or end-to-end speedup. `[pcc:unverified]`
 
+
+## Exhaustive coordinate-only E2E control
+
+`coordinate-control` generates every nonidentity subgroup point inside the evaluator, passes only its
+coordinates to the original `reduction::solve` tensor path, and independently replays each returned
+certificate with fresh work accounting. The expected scalar remains evaluator metadata. Every certificate
+or error, actual backend and solve/replay/fixture-generation counter is retained. `target_limit` rejects a
+subgroup before solving when its complete panel exceeds the caller's admission bound; partial output has
+`all_verified=false` and `work_complete=false`.
+
+`verify-coordinate` replays a complete coordinate report in a separate invocation, reconstructs every target
+from evaluator metadata and checks the full target sequence without tensor hints. A frozen `fixture_seed`
+is required for repeatable reports; the separate replay seed is recorded in the report.
+
+```sh
+cargo run --locked --release -- coordinate-control examples/fixture.json /tmp/coordinate-report.json
+cargo run --locked --release -- verify-coordinate /tmp/coordinate-report.json
+```
+
+This is a finite machinery control. Functional or Direct fallback and zero recursive calls do not validate
+the source paper's asymptotic recursive bound or establish a performance result.
 
 ## Certicom ECCp-131 input
 

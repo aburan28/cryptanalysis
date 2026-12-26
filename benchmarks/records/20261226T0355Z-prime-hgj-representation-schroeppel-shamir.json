@@ -1,0 +1,228 @@
+{
+  "branch": "research/prime-hgj-representation-schroeppel-shamir-20261225",
+  "closed_utc": "2026-12-26T03:57:34+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_hgj_representation_schroeppel_shamir_20261225/native/target/release/prime_hgj_ss",
+        "--seeds",
+        "research/prime_field_hgj_representation_schroeppel_shamir_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-hgj-representation-schroeppel-shamir/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T03:55:14+00:00",
+      "wall_s": 0.877
+    }
+  ],
+  "commit": "0e1a888d8b73fe718fd00186369f56bdacd525ed",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T03:55:14+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-hgj-representation-schroeppel-shamir"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0355Z-prime-hgj-representation-schroeppel-shamir",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 42,
+      "name": "p1a_hgj_ops_slope",
+      "note": "Panel 1A HGJ 4-list OLS ops slope across 42 instances (16..28b, 6.88x vs MITM at 28b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.355,
+        0.4158
+      ],
+      "unit": "ratio",
+      "value": 0.3854
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 42,
+      "name": "p1a_wagner_ops_slope",
+      "note": "Panel 1A Wagner 4-list OLS ops slope across 42 instances (16..28b, 3.86x vs MITM at 28b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.3305,
+        0.3405
+      ],
+      "unit": "ratio",
+      "value": 0.3355
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 42,
+      "name": "p1a_mitm_ops_slope",
+      "note": "Panel 1A MITM-2 baseline OLS ops slope across 42 instances (16..28b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4643,
+        0.5066
+      ],
+      "unit": "ratio",
+      "value": 0.4855
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 3,
+      "name": "p1b_32b_h4_speedup",
+      "note": "Panel 1B 32b low-HW h=4 balanced MITM speedup over W=16 <-1>-quotient Pollard rho (306.3 vs 77547.3 gops)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 253.15
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 49152,
+      "name": "p2a_ec_max_abs_z",
+      "note": "Panel 2A max pooled |Z| across 10 (filter,r) cells on 24 cold E(F_p) curves (49,152 4-tuples; MI_corr <= 0.0057b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.2292
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "p2b_h50_gops_slope",
+      "note": "Panel 2B full-entropy h/b=0.50 split-list MITM gops slope (14..20b; 254,432 NAFs 0 collisions)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4458,
+        0.5393
+      ],
+      "unit": "ratio",
+      "value": 0.4925
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 18,
+      "name": "p3_ss_ec_ram_slope",
+      "note": "Panel 3 Schroeppel-Shamir E(F_p) 4-list peak RAM slope (12..20b, O(N^(1/4)) confirmed)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.2239,
+        0.2435
+      ],
+      "unit": "ratio",
+      "value": 0.2337
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 18,
+      "name": "p3_ss_ec_gops_slope",
+      "note": "Panel 3 Schroeppel-Shamir E(F_p) 4-list gops slope (12..20b, loses to O(1)-RAM rho 10/10 at 16..20b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.5831,
+        0.8185
+      ],
+      "unit": "ratio",
+      "value": 0.7008
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 18,
+      "name": "p3_ss_zmod_ops_slope",
+      "note": "Panel 3 Schroeppel-Shamir Z/NZ min-heap ops slope (RAM slope 0.2394, ops locked >= 0.50)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.5258,
+        0.6242
+      ],
+      "unit": "ratio",
+      "value": 0.575
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 18,
+      "name": "p3_bsgs_ram_slope",
+      "note": "Panel 3 2-list BSGS peak RAM slope (gops slope 0.4896)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4975,
+        0.4994
+      ],
+      "unit": "ratio",
+      "value": 0.4985
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 72,
+      "name": "p3_rho_ram_bytes",
+      "note": "Panel 3 W=16 <-1>-quotient Pollard rho constant O(1) RAM (gops slope 0.4545, 72/72 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "bytes",
+      "value": 480.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1+2+3)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.877
+    }
+  ],
+  "problem": "ecdlp:prime-hgj-representation-schroeppel-shamir",
+  "raw": [
+    {
+      "bytes": 34329,
+      "path": "benchmarks/20261225-prime-hgj-representation-schroeppel-shamir/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/1e/1e2e5b141d2896636342d4a2b471e2eb0f302b6344f668650079a4bdb9b4a285",
+      "sha256": "1e2e5b141d2896636342d4a2b471e2eb0f302b6344f668650079a4bdb9b4a285",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_hgj_representation_schroeppel_shamir_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_hgj_representation_schroeppel_shamir_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-hgj-representation-schroeppel-shamir",
+  "status": "measured",
+  "summary": "Wave 68C HGJ/Wagner/Low-HW/Schroeppel-Shamir obstruction: P1A 126/126 (HGJ 0.3854 6.88x, Wagner 0.3355 3.86x vs MITM 0.4855); P1B 60/60 (h=4 253.2x @32b); P2A 49,152 4-tuples (E(F_p) max|Z|=1.23, MI<=0.0057b vs 100% Z/2^bZ); P2B 64/64 + 254,432 NAFs (0 coll); P3 288/288 (SS RAM 0.2337/0.2394 vs BSGS 0.4985 & rho 480B, ops 0.7008/0.5750 >= 0.50, loses 10/10 vs rho); 96 Lean 4 thms (0 sorry)",
+  "validation": null
+}

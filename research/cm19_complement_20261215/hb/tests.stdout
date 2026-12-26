@@ -1,0 +1,7 @@
+
+running 1 test
+test kernels::cm19_sharp_transition ... {"blocks":{"0":8720,"1":8720,"10":8720,"2":8720,"3":8720,"4":8720,"5":8720,"6":8720,"7":8720,"8":8720,"9":8720},"degrees":[[2,10],[3,5],[5,5],[7,10],[13,10],[17,10],[19,10]],"periods":[95920],"ratio":4175,"word":[5,5,0,0]}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 203 filtered out; finished in 0.05s
+

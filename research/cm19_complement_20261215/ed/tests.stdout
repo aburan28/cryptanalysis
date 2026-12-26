@@ -1,0 +1,21 @@
+
+running 1 test
+test kernels::cm19_join_trace ... {"first":3,"h":21,"mixed":false,"paths":8,"products":1}
+{"first":3,"h":21,"mixed":true,"paths":0,"products":0}
+{"first":7,"h":21,"mixed":false,"paths":0,"products":0}
+{"first":7,"h":21,"mixed":true,"paths":4,"products":1}
+{"distinct":1,"eligible":[[[1,-1],[0,1],[10,2],[0,1]]],"h":21}
+{"first":3,"h":153,"mixed":false,"paths":0,"products":0}
+{"first":3,"h":153,"mixed":true,"paths":4,"products":1}
+{"first":9,"h":153,"mixed":false,"paths":8,"products":1}
+{"first":9,"h":153,"mixed":true,"paths":0,"products":0}
+{"first":17,"h":153,"mixed":false,"paths":0,"products":0}
+{"first":17,"h":153,"mixed":true,"paths":4,"products":1}
+{"first":51,"h":153,"mixed":false,"paths":8,"products":1}
+{"first":51,"h":153,"mixed":true,"paths":0,"products":0}
+{"distinct":1,"eligible":[[[12,-1],[0,1],[10,2],[11,1]]],"h":153}
+{"checked":56464,"minima":[153,153]}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 127 filtered out; finished in 0.02s
+

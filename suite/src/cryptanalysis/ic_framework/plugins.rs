@@ -2112,8 +2112,7 @@ impl FactorBaseBuilder<PrimeCurve> for IsogenyPullbackBase<'_> {
         for (i, pt) in fb.points.iter().enumerate() {
             fb.point_index.insert(curve.key(pt), i);
         }
-        fb.abscissa_list = fb.x_index.keys().copied().collect();
-        fb.abscissa_list.sort_unstable();
+        fb.abscissa_list = fb.x_index.sorted_keys();
         fb.cost = inner.cost.clone();
         fb.cost.wall_ns = start.elapsed().as_nanos() as u64;
         fb.cost.count("fp_muls", fp_muls);

@@ -1,0 +1,14 @@
+\input{order-common}
+\begin{document}
+\heading{CHAIN ORDER / AI--AJ}{Projection can hide a difference}
+The degree-eleven projection commutes with either cubic step. Moving it to the start of a chain preserves the admission decision and both projected outputs. Different chains may still become indistinguishable.
+\plot{order}
+\small Each group represents 121 inputs. R is rational and T translates both coordinates by points of order prime to eleven. X and Y fail admission in one or both input slots. Only admitted panels enter the comparison of 01010 with 10101 on the right.\normalsize
+\subhead{Why the order can change}
+Both step matrices have entries in the commutative Frobenius ring and determinant three. On the trace outputs, multiplication by three is invertible modulo eleven. The \evidence{formal/CM19/Boundary.lean}{formal argument} handles arbitrary finite words. On rejected pairs, projecting first avoids evaluating the chain. The fast variant also skips projection on rational inputs and uses Frobenius as the identity after projection.
+\subhead{What the projection erases}
+The alternating maps differ by eleven times a matrix whose square is nine times the identity. Nine is invertible on this extension group. The \evidence{aj/tests.stdout}{coordinate test} found no raw agreements on T, yet all 121 pairs agreed after projection. The two rejected panels contributed none.
+\subhead{Measurement scope}
+The \evidence{ai2/tests.stdout}{six histories} used one worker with 120 seconds and 2 GiB per isolated test. Each arm also charged 51 setup and 42,037 fixture multiplications once. The \record{suite/tests/cm19/eleven.rs}{Rust test} retained curve checks and repeated the first arm. The \evidence{ai/compile.stderr}{first build} needed an explicit pair type.
+\finishreport
+\end{document}

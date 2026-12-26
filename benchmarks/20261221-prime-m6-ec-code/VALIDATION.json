@@ -1,0 +1,10 @@
+{
+  "status": "pass",
+  "protocol_commit": "4b238eb660",
+  "independent_replay": "sage -python experiments/prime-m6-ec-code-interpolation-20261221/verify.sage benchmarks/20261221-prime-m6-ec-code/raw.json experiments/prime-m6-ec-code-interpolation-20261221/SEEDS.json",
+  "replayed_rungs": 4,
+  "complete_direct_relations": 363,
+  "sampled_tuple_tests": 65536,
+  "sampled_hits": 9,
+  "scope": "component correctness and cost only; no cold held-out logarithm recovery or matched rho"
+}

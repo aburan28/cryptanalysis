@@ -1,0 +1,20 @@
+# Pre-Registered Predictions (`PRIME-ECLCG-DUALEC-BARRIER-20261225`)
+
+All thresholds and expected ranges below are frozen in Commit 1 prior to implementation and measurement (`[pcc:unverified]`).
+
+- **P1 (Live `EC-LCG` LLL State-Recovery Positive Control):** Across all `24` prime-order curves (`20..32b`), the exact `15 x 15` Riemann–Roch multilinear kernel LLL lattice achieves **`100.0%` (`24/24`) exact hidden-LSB and exact point $P_0 = (x_0, y_0)$ recovery at both $\ell = 2$ and $\ell = 4$**, and exhibits a sharp phase transition at $\ell = 6$ crossing the theoretical Minkowski boundary $\ell = b / 4 + 1$ (rising from `0%` at `20..22b` to `>= 80%` at `27..32b`) (`[pcc:unverified]`).
+  - *Instrument failure threshold:* Any recovery failure at $\ell = 2$ or $\ell = 4$, or failure to verify exact reconstructed $P_0 + [i]G$ coordinates (`[pcc:unverified]`).
+
+- **P2 (ECDLP Trajectory Lattice Null Equivalence):** Across all `32` prime-order curves (`14..22b`) and window lengths $m \in \{4, 8, 12\}$, both the simultaneous-Diophantine trajectory lattice $\Lambda_{\text{traj}}(Q, m)$ and the $S_3$ consecutive-difference lattice $\Lambda_{\text{diff}}(Q, m)$ match `random_fp_vector_null` in normalized shortest-vector norm $\|v_1\|_2 / p^{1/m}$ with pooled $|Z| < 2.5$ at every $m$ and geometric-mean ratio in `[0.95, 1.05]` (`[pcc:unverified]`).
+  - *Falsification of null / positive lead:* If trajectory or $S_3$-difference lattices systematically produce shortest vectors `< 0.85x` of `random_fp_vector_null` or pooled $Z < -3.5$ (`[pcc:unverified]`).
+
+- **P3 (Exact Translation Invariance & Zero Mutual Information):** On `100%` of shifted pairs $(Q, Q + [\Delta]G)$ across all `32` curves, the `EC-LCG` Riemann–Roch recurrence ideal is identically invariant (`0.000000` bits exact algebraic MI with $k$), and empirical Miller–Madow bias-corrected mutual information between shortest trajectory lattice vector features and $k = \log_G(Q)$ across `2048` targets equals `0.000000` bits (with raw plug-in MI matching permutation null within $|Z| < 2.5$) (`[pcc:unverified]`).
+  - *Falsification of null / positive lead:* If bias-corrected MI exceeds `0.02` bits or permutation-null Z-score exceeds `3.5` (`[pcc:unverified]`).
+
+- **P4 (Live Dual_EC_DRBG Trapdoor Positive Control):** Across all `24` prime-order curves (`14..22b`) and all `4` truncation widths $t \in \{0, 2, 4, 6\}$, the $[e^{-1} \bmod N]$ trapdoor achieves **`100.0%` (`96/96`) exact internal state $s_2$ recovery and exact next-output $r_4$ prediction** using strictly `<= 2^t` trapdoor scalar multiplications on every instance (`[pcc:unverified]`).
+  - *Instrument failure threshold:* Any failed recovery, wrong next-output prediction, or trapdoor scalar multiplication count exceeding `2^t` (`[pcc:unverified]`).
+
+- **P5 (Trapdoor-Free Dual_EC Stream Indistinguishability & Pollard $\rho$ / State-Exhaustion Floor):** Across all `24` curves (`14..22b`, `L = 64` blocks at `t = 2`), Dual_EC output streams match `random_stream_null` on monobit bit-bias, lag-1 cross-block autocorrelation, and 6-bit collision rate with pooled $|Z| < 2.5$ across all three metrics; matched $W = 16$ cycle-free Pollard $\rho$ verifies **`100.0%` (`96/96`) solves** (including all `24/24` unknown backdoors $e = \log_P(Q)$) with mean $S_\rho = \text{ops}/\sqrt{N} \in [1.2, 2.5]$; and live trapdoor-free state exhaustion on `14b` curves requires $\Theta(N)$ scalar multiplications (strictly $> 20\times$ slower than Pollard $\rho$ and $> 500\times$ slower than the $t = 2$ trapdoor) (`[pcc:unverified]`).
+  - *Falsification of null / positive lead:* If any trapdoor-free stream metric yields pooled $|Z| > 3.5$ or if any trapdoor-free method recovers $e$ or $s_2$ below the $\Omega(\sqrt{N})$ Pollard-$\rho$ floor (`[pcc:unverified]`).
+
+- **P6 (Core Lean 4 Formalization):** `lean/EcLcgDualEcBarrier.lean` builds cleanly in `< 5 s` under `leanprover/lean4:v4.34.1` with zero external dependencies, `>= 35` theorems, `0 sorry`, `0 axiom`, `0 native_decide`, and standard Lean core axioms only (`[pcc:unverified]`).

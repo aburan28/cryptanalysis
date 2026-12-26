@@ -1,0 +1,180 @@
+{
+  "branch": "research/prime-cayley-expander-spectral-gap-20261225",
+  "closed_utc": "2026-12-26T04:07:37+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_cayley_expander_spectral_gap_20261225/native/target/release/prime_cayley_expander_spectral_gap",
+        "--seeds",
+        "research/prime_field_cayley_expander_spectral_gap_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-cayley-expander-spectral-gap/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T04:04:27+00:00",
+      "wall_s": 11.337
+    }
+  ],
+  "commit": "e3317f442648fb49ff73a58cb5307d7af2924c5e",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T04:04:27+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-cayley-expander-spectral-gap"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0404Z-prime-cayley-expander-spectral-gap",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 3,
+      "name": "p1_cycle_circular_corr",
+      "note": "Panel 1A min |circular_corr| across 3 scrambled Z/NZ cycles (9..11b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 4,
+      "name": "p1_coset_recovery_acc",
+      "note": "Panel 1B min coset accuracy across 4 composite-order E(F_p) subgroup graphs (c in {2,3})",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 16,
+      "name": "p2_cayley_r32_spectral_gap",
+      "note": "Panel 2A mean spectral gap 1-lambda_2 at r=32 across 16 prime-order E(F_p) curves (vs 0.0083 at r=2)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.6518
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 8,
+      "name": "p2_max_abs_cohort_z",
+      "note": "Panel 2B/2C max |Z_cohort| across S3 spectral null and G_S3/G_x Fiedler scalar-leakage predicates (< 2.0 gate)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.722176
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 12288,
+      "name": "p3_eml_verified_pairs",
+      "note": "Panel 3A exact Expander Mixing Lemma subset pairs checked with 0 std and 0 tight violations",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 12288.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 384,
+      "name": "p3_rho_r2_teske_ratio",
+      "note": "Panel 3B r=2 Pollard rho mean T_coll / sqrt(pi*N/2) across 8 curves 12..18b (gap=0.0003, slope=0.6603)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 5.117851
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 384,
+      "name": "p3_rho_r32_teske_ratio",
+      "note": "Panel 3B r=32 Pollard rho mean T_coll / sqrt(pi*N/2) across 8 curves 12..18b (gap=0.5074, slope=0.5144)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.011789
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 8,
+      "name": "p3_rho_r32_ols_slope",
+      "note": "Panel 3B r=32 OLS log2(steps)/log2(N) slope across 12..18b confirming Omega(sqrt(N)) floor",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.514383
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 114,
+      "name": "lean4_theorems",
+      "note": "Zero-dep Lean 4 v4.34.1 kernel-checked constructive theorems (0 sorry, axioms [propext, Quot.sound])",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 114.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_time_s",
+      "note": "Clean-tree wall time for full 3-panel spectral, EML, and 1,920-solve Pollard rho sweep",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 11.337
+    }
+  ],
+  "problem": "ecdlp:prime_cayley_expander_spectral_gap_9_18b",
+  "raw": [
+    {
+      "bytes": 60948,
+      "path": "benchmarks/20261225-prime-cayley-expander-spectral-gap/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/a6/a6a21f150102ec03f9fe7b1934fa3ed7c4e53a110facd3bfb019dff2cea56e46",
+      "sha256": "a6a21f150102ec03f9fe7b1934fa3ed7c4e53a110facd3bfb019dff2cea56e46",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_cayley_expander_spectral_gap_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_cayley_expander_spectral_gap_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-cayley-expander-spectral-gap",
+  "status": "measured",
+  "summary": "Wave 69A CLOSED_OBSTRUCTED: P1 3/3 cycles corr=1.0000 & 4/4 cosets 100%; P2 16 curves Cayley lam2 0.992->0.348 tmix 1189.5->5.12 & G_S3/G_x Fiedler max|Z|=1.722; P3 EML 12,288/12,288 (0 viol) & 1,920/1,920 verified 12..18b rho (r=2 5.118x -> r=32 1.012x, slope 0.5144); 114 Lean 4 theorems (0 sorry).",
+  "validation": null
+}

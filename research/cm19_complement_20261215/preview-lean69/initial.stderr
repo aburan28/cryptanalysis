@@ -1,0 +1,13 @@
+/tmp/preview69.lean:36:21: error(lean.unknownIdentifier): Unknown identifier `pow_succ`
+'CM19.defectSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.residueDeterminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.linearKernelCount' does not depend on any axioms
+'CM19.signatureKernelSize' does not depend on any axioms
+'CM19.relativeNormCount' does not depend on any axioms
+'CM19.deviationPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.classCounts' does not depend on any axioms
+'CM19.normProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.compositeDegree' does not depend on any axioms
+'CM19.unitRatioCancellation' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CM19.cycleParity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.smallerSteps' does not depend on any axioms

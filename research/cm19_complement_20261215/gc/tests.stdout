@@ -1,0 +1,7 @@
+
+running 1 test
+test kernels::cm19_shared_coordinate ... {"action":144232842,"degree":"21808687676139631262171","inverse":24748583,"literal":[-4161699,-1125731],"orders":[10,5,5,10],"period":710490,"reduced":[[-12021,-6783],[-10489,-3127]]}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 178 filtered out; finished in 0.01s
+

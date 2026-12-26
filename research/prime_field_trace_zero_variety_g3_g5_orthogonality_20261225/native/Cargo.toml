@@ -1,0 +1,6 @@
+[package]
+name = "prime_trace_zero_orthogonality"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]

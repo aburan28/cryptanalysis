@@ -1,0 +1,5 @@
+union_short_xor_lowering rows=4287 clauses=18846 conversion_s=0.077
+union_circuit vars=228178 clauses=647955 xors=12599 build_s=4.582
+lazy_three_leaf activation=1 roots=4 guard=16 clauses=516
+lazy_bridge_positive_stats=LazyBridgeStats { activations: 1, blocked_pairs: 0, guarded_clauses: 516, group_ns: 2259393 }
+batch32_positive_solver_stats=SolverStats { decisions: 0, conflicts: 0, restarts: 0, propagations: 228178, xor_passes: 4, xor_propagations: 8470, xor_conflicts: 0, xor_repivots: 49893, learnt_clauses: 0, xor_row_ops: 33815, xor_row_scans: 9641, xor_reason_lits: 932545, clause_visits: 275911, clause_lit_visits: 116888, analyze_lit_visits: 0, learnt_lits_raw: 0, learnt_lits_kept: 0, ns_propagate_clauses: 54412981, ns_propagate_xors: 3144416063, ns_analyze: 0, ns_minimize: 0, ns_reduce_db: 0, conflict_level_sum: 0, max_level: 0 }

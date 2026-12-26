@@ -1,0 +1,25 @@
+{
+  "stage": "python_sat",
+  "command": [
+    "timeout",
+    "120s",
+    "/workspace/scratch/cryptanalysis/.resume/external-xor-venv/bin/python",
+    "/workspace/scratch/cryptanalysis/tools/ecc2k130_external_xor_control.py",
+    "sat"
+  ],
+  "returncode": 0,
+  "wall_cap_s": 120,
+  "address_space_cap_bytes": 4294967296,
+  "wall_s": 0.03159231699828524,
+  "child_user_s": 0.017204999999999998,
+  "child_sys_s": 0.011441,
+  "peak_child_rss_kb": 9264,
+  "stdout_sha256": "90abe8cbd2700d1d9df04c46235eb19a2a17fde4e577faacbb3d6d99470127d0",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "panel_sha256": "1b3fa05ba1d71702c1ff939efa11a84fdb708f3a9125002cc585db63a21cd27a",
+  "xcnf_sha256": null,
+  "metadata_sha256": null,
+  "model_sha256": null,
+  "replay_sha256": null,
+  "control_passed": true
+}
