@@ -1,0 +1,37 @@
+{
+  "study_id": "EXP-PMCH-001",
+  "wave": "74D",
+  "slug": "prime-modular-curve-param-heegner-lift",
+  "master_seed": 202612257404,
+  "panel1_cremona": {
+    "max_prime_q": 250,
+    "q_expansion_terms": 600,
+    "eta_crosscheck_terms": 250,
+    "heegner_discriminant": -7,
+    "planted_control_rungs": [12, 14, 16, 18],
+    "planted_seed": 2026122501
+  },
+  "panel2_x0_velu": {
+    "ells": [2, 3, 5],
+    "curves_per_ell": 12,
+    "prime_bits": [12, 14, 16],
+    "seed": 2026122502
+  },
+  "panel3_serre_galois": {
+    "ells": [2, 3, 5],
+    "single_ell_curves_per_ell": 4,
+    "composite_smooth_curves": 12,
+    "unrestricted_random_curves": 1200,
+    "seed": 2026122503
+  },
+  "panel4_cold_audit": {
+    "lift_wall_rungs": [12, 14, 16, 18, 20],
+    "e2e_rungs": [12, 14, 16, 18],
+    "curves_per_rung": 12,
+    "rho_walks": 16,
+    "cold_cohort_seed": 2026122504,
+    "rho_seed": 2026122505,
+    "rho_aa_seed": 2026122506,
+    "x0_ic_seed": 2026122507
+  }
+}
