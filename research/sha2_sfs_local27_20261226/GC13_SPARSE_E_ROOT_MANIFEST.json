@@ -1,0 +1,18 @@
+{
+  "schema": "sha2-sfs-gc13-sparse-e-root-panel/v1",
+  "status": "source-and-binary-frozen-before-search",
+  "study_base_commit": "b1de2d6d3b8c82b835af6dd78cef1a0d6bc2246d",
+  "protocol_and_source_commit": "a79a657c0973bd92f9c7536f47a5a72539d79587",
+  "hashes_sha256": {
+    "driver_source_and_copied_source": "c2a3f5faab0d094ca3ce5a6c7594cdefb84eed5c1c1981d1f37767129f9ee28d",
+    "characteristic_search_source_and_copied_source": "2248d9b4c3c565df9595a5ae598866924dd57e87213613fba21447d9167088b5",
+    "binary": "7c2538b1971eaae15c02ecd15953ddfd6ea0f59fe8521c89c8f210a7ff12623c"
+  },
+  "cargo_locked": true,
+  "cargo_profile": "release",
+  "randomized": false,
+  "masks": "0..15 ascending; E4_equal,E5_equal,E6_equal,dE7_2",
+  "external_wall_cap_seconds": 30,
+  "workers": 1,
+  "run_command": "timeout 30 /workspace/cryptanalysis_study/suite/target/release/examples/sha2_sfs_gc13_sparse_e_root_panel > research/sha2_sfs_local27_20261226/runs/gc13_sparse_e_root/stdout.jsonl 2> research/sha2_sfs_local27_20261226/runs/gc13_sparse_e_root/stderr.log"
+}
