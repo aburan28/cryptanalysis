@@ -1,0 +1,120 @@
+{
+  "branch": "research/prime-hensel-newton-padic-lifting-ec-20261225",
+  "closed_utc": "2026-12-26T16:52:00+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_hensel_newton_padic_lifting_ec_wall_20261225/native/target/release/prime_hensel_newton_ec_wall",
+        "--seeds",
+        "research/prime_field_hensel_newton_padic_lifting_ec_wall_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-hensel-newton-padic-lifting-ec-wall/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T16:48:47+00:00",
+      "wall_s": 2.224
+    }
+  ],
+  "commit": "9c0bc4f1051b71d946fb318f6fd7472fe4d7b618",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T16:48:47+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-hensel-newton-padic-lifting-ec-wall"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1648Z-prime-hensel-newton-padic-lifting-ec-wall",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "ring_ecdlp_hensel_ols_slope",
+      "note": "Panel 1B E(Z/q^m Z) Hensel O(m log q) OLS slope (24/24) vs matched ring Pollard rho 0.5052 [pcc:unverified]",
+      "reference": 0.505229,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.087131
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 4,
+      "name": "ring_ecdlp_speedup_22_23b",
+      "note": "Panel 1B mean speedup of Hensel formal-group solver over matched ring Pollard rho at 22..23b (max 56.20x) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 49.6783
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28000,
+      "name": "cold_upward_hensel_mean_auc",
+      "note": "Panel 3A upward-Hensel E_1(Z/p^2 Z) ROC AUC on 28 cold curves (0/28 leaks, MI_bc=0.00387 bits, max|Z|=2.202) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.503063
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28000,
+      "name": "cold_aux_q_semaev_obs_over_exp",
+      "note": "Panel 3B aux-q S_3 mod p hits / random 1/p expectation (2 vs 2.58, null 1, 0/28 boosted) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.7749
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "cold_w16_neg_rho_ols_slope",
+      "note": "Panel 4 W=16 cycle-free negation Pollard rho OLS slope (112/112 verified, S_rho=1.4815) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.456299
+    }
+  ],
+  "problem": "prime-field-ecdlp",
+  "raw": [
+    {
+      "bytes": 30795,
+      "path": "benchmarks/20261225-prime-hensel-newton-padic-lifting-ec-wall/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/74/7479e5a42cf7ce5b30495fa4793043bb7d94b6121d13a068b3e70b7b9dd10498",
+      "sha256": "7479e5a42cf7ce5b30495fa4793043bb7d94b6121d13a068b3e70b7b9dd10498",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_hensel_newton_padic_lifting_ec_wall_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_hensel_newton_padic_lifting_ec_wall_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-hensel-newton-padic-lifting-ec-wall",
+  "status": "measured",
+  "summary": "Wave 106B (EXP-PHEN-001): 24/24 Hensel q^16, 24/24 E(Z/q^m Z) O(m log q) break (OLS 0.0871 vs 0.5052, 49.7x at 22-23b), 1600/1600 E(Z/p^3 Z) direct-product splits, 28/28 cold prime non-factorability & coprimality, 0/28 upward-Hensel leaks (AUC 0.5031, MI 0.00387, max|Z| 2.202), 0/28 aux-q S_3 boosts (2 vs 2.58, obs/exp 0.77), 112/112 W=16 negation Pollard rho (OLS 0.4563, S_rho 1.4815), 189 Core Lean 4 theorems (0 sorry) [pcc:unverified]",
+  "validation": null
+}
