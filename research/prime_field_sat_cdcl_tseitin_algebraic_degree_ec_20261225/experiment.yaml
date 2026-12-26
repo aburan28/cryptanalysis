@@ -1,0 +1,202 @@
+schema: crypto.experiment/v1
+id: EXP-PSAT-001
+version: 1
+title: Boolean SAT/CDCL Tseitin bit-blasting and algebraic-degree wall on cold prime-order E(F_p) ECDLP
+status: draft
+owner: antigravity-wave98d
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - sat-cdcl
+  - tseitin-cnf
+  - xor-sat
+  - boolean-anf
+  - walsh-hadamard
+  - lean4
+links:
+  protocol: research/prime_field_sat_cdcl_tseitin_algebraic_degree_ec_20261225/PROTOCOL.md
+  results: research/prime_field_sat_cdcl_tseitin_algebraic_degree_ec_20261225/REPORT.md
+question:
+  summary: >-
+    Test whether Boolean SAT/CDCL (Tseitin CNF bit-blasting of [k]G=Q, 2-watched literals,
+    1-UIP conflict learning, and GF(2) Gaussian-XOR elimination) or low-degree Boolean ANF /
+    Walsh-Hadamard bit-correlation shortcuts yield any sub-rho (< O(N^(1/2))) algorithm on
+    cold, coordinate-only, prime-order E(F_p) ECDLP [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do positive controls confirm polynomial O(n^3) GF(2) XOR-SAT solving (48/48 exact,
+        slope << 0.50 vs 2^n), 100% exact tiny-bitwidth Tseitin EC-DLP recovery (16/16 on
+        4..7b), and O(2^r) partial-bit leaky-key collapse (72/72 on 8..12b, r in {2,3,4})
+        [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On cold prime-order E(F_p) curves, do exact Tseitin CNFs force 0 secret k-bits via
+        root unit propagation and suffer exponential CDCL conflict scaling (OLS slope >> 0.50)
+        plus zero Bonferroni-significant degree-1/degree-2 bit correlations across 28,000
+        cold targets (28 curves, 12..18b) while losing decisively to W=16 Pollard rho
+        [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Can CNF/CDCL soundness, Tseitin gate equisatisfiability, GF(2) Gaussian invariance vs
+        non-linear carry degree growth, bijection decision-tree/refutation lower bounds, and
+        concrete secp256k1 Tseitin vs Pollard-rho gaps be formalized in zero-dep Core Lean 4
+        v4.34.1 with >= 120 constructive theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        GF(2) Gaussian-XOR solves 48/48 systems (n in {16,24,32,48}) with OLS log2(ops) slope
+        < 0.25 vs n, and exact Tseitin-CDCL solves 16/16 tiny prime-order E(F_p) targets
+        (4..7b) with 100% gate-by-gate parity on 4..5b [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: >-
+        Supplying (b-r) fixed bits of k (r in {2,3,4}) collapses Tseitin-CDCL to 72/72 exact
+        recoveries in <= 2^r conflicts with OLS slope vs log2(N) < 0.15 across 24 curves
+        (8..12b) [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q2]
+      text: >-
+        Cold prime-order Tseitin CNFs yield 0 forced secret k-bits from root unit propagation
+        and exponential CDCL conflict scaling with OLS slope >= 0.70 (expected [0.80, 1.05])
+        across 21 exact cold curves (4..10b) [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q2]
+      text: >-
+        Across 28 cold curves (12..18b, 28,000 targets), 0/28 exhibit Bonferroni-significant
+        (alpha=0.01) degree-1 or degree-2 bit correlations (|MI_bc| < 0.002, holdout |AUC-0.5|
+        < 0.05) vs 28/28 detection on matched GF(2) shift-XOR affine controls [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q2]
+      text: >-
+        W=16 negation Pollard rho solves 112/112 cold 12..18b targets with OLS slope in
+        [0.44, 0.56] and O(1) RAM (< 2 KiB), whereas Tseitin-CDCL solves 0/28 cold 12..18b
+        targets under its deterministic budget [pcc:unverified].
+      confidence: 0.99
+    - id: P6
+      about: [Q3]
+      text: >-
+        lean/SatCdclTseitinEcWall.lean compiles cleanly under leanprover/lean4:v4.34.1 in
+        < 15 s with >= 120 public constructive theorems, 0 sorry, and [propext, Quot.sound]
+        only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-sat-cdcl-tseitin-ec-20261225
+paths:
+  root: research/prime_field_sat_cdcl_tseitin_algebraic_degree_ec_20261225
+  out: research/prime_field_sat_cdcl_tseitin_algebraic_degree_ec_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust CDCL/Tseitin/ANF/Rho crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_sat_cdcl_tseitin_algebraic_degree_ec_20261225/native/Cargo.toml
+    timeout_s: 60
+  - id: build-lean
+    title: Verify zero-dep Core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_sat_cdcl_tseitin_algebraic_degree_ec_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_sat_cdcl_tseitin_algebraic_degree_ec_20261225/native/target/release/prime_sat_cdcl_ec
+      - --seeds
+      - research/prime_field_sat_cdcl_tseitin_algebraic_degree_ec_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-sat-cdcl-tseitin-ec/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-sat-cdcl-tseitin-ec/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        48/48 GF(2) XOR-SAT solves succeed with slope < 0.25 vs n, 16/16 tiny Tseitin EC-DLP
+        solves verify [k_rec]G==Q, and 72/72 leaky-bit solves succeed in <= 2^r conflicts with
+        fixed-r slope < 0.15 [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: our Tseitin-CDCL and GF(2) XOR-SAT engines exploit linear
+        algebraic structure and bit-level leakage cleanly whenever present [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Cold Tseitin CNFs force 0 secret k-bits at root, unconstrained cold CDCL conflict slope
+        is >= 0.70, 0/28 cold 12..18b curves show Bonferroni-significant degree-1/degree-2 bit
+        shortcuts (vs 28/28 controls), and W=16 Pollard rho solves 112/112 while Tseitin-CDCL
+        solves 0/28 [pcc:unverified].
+      verdict: >-
+        Obstruction confirmed: Boolean SAT/CDCL Tseitin bit-blasting and low-degree Boolean
+        ANF/Walsh correlations yield zero sub-rho advantage on cold prime-order E(F_p) ECDLP
+        [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        lean/SatCdclTseitinEcWall.lean builds cleanly in < 15 s with >= 120 constructive
+        theorems, 0 sorry, and [propext, Quot.sound] only [pcc:unverified].
+      verdict: >-
+        CDCL/Tseitin soundness, GF(2) linearity vs carry-bit degree growth, bijection
+        refutation lower bounds, and secp256k1 gap certified in Core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1 XOR-SAT solve or tiny Tseitin EC-DLP solve fails exact verification.
+    - Any Panel 2 partial-bit solve fails exact recovery or exceeds 2^r conflicts.
+    - Any Panel 3B positive-control GF(2) shift-XOR map fails Bonferroni detection.
+    - Any Panel 4 Pollard rho solve fails [k_rec]G==Q verification.
+    - Any sorry, custom axiom, or native_decide appears in lean/SatCdclTseitinEcWall.lean.
+  censoring:
+    - Capped CDCL probes (Panel 3A 11..12b and Panel 4 12..18b) record exact conflict-budget
+      censoring flags and are never silently dropped.
+reporting:
+  results_file: research/prime_field_sat_cdcl_tseitin_algebraic_degree_ec_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_sat_cdcl_tseitin_algebraic_degree_ec_20261225/REPORT.md
+    - research/prime_field_sat_cdcl_tseitin_algebraic_degree_ec_20261225/REPORT.svg
+    - research/prime_field_sat_cdcl_tseitin_algebraic_degree_ec_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-sat-cdcl-tseitin-ec
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never
