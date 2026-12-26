@@ -1,0 +1,209 @@
+schema: crypto.experiment/v1
+id: EXP-PGRB-001
+version: 1
+title: Prime-field E(F_p) Groebner F4/F5 Macaulay degree-of-regularity wall for Semaev S_3/S_4 + Phi_B vs F_2 multilinear collapse and W=16 Pollard rho
+status: draft
+owner: antigravity-wave102d
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - groebner-basis
+  - f4-f5-macaulay
+  - degree-of-regularity
+  - semaev-s3-s4
+  - lean4
+links:
+  protocol: research/prime_field_groebner_f4_f5_macaulay_dreg_semaev_ec_20261225/PROTOCOL.md
+  results: research/prime_field_groebner_f4_f5_macaulay_dreg_semaev_ec_20261225/REPORT.md
+question:
+  summary: >-
+    Test empirically and prove formally why F4/F5 and XL Macaulay-matrix Groebner basis
+    solvers collapse d_reg on low-degree F_p systems and F_2 systems with x_i^2-x_i=0 yet
+    hit an insurmountable d_reg >= B and Macaulay column/LA explosion wall on prime-field
+    E(F_p) Semaev S_3/S_4 + Phi_B(x_i)=0 systems [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does our zero-dep Rust grevlex F4/Macaulay linearization engine recover 48/48 exact
+        roots on low-degree 2- and 3-variable F_p systems (12..20b, OLS slope ~ 0.00) and
+        32/32 exact roots on n=3..6 F_2 systems with x_i^2-x_i=0 at D <= 3 and multilinear
+        cols <= 2^n [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 16 small prime-order E(F_p) curves (p in [41, 251], B in {3..7}), does the live
+        Macaulay matrix M_D for S_3(x_1,x_2,x_Q) + Phi_B(x_1) + Phi_B(x_2) exhibit 0 degree
+        drops for D < B, exact solving degree D_sol = 2B + 1 > 2B, exact columns
+        (2B+3)(B+1) > 2B^2, and super-quartic/sextic fmuls scaling [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 cold prime-order E(F_p) curves (12..18b, 28,000 cold targets), are 28,000/28,000
+        S_3 polynomials full-degree absolutely irreducible, 28/28 Phi_B minimal degree B, and
+        all m in {3,4,5} Macaulay bounds strictly beaten by 112/112 W=16 Pollard rho solves
+        [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can the Macaulay column counts, Phi_B degree minimality, universal m >= 3 exponent
+        wall, S_3 discriminant non-squareness, and secp256k1 certification (m=3 sparse F4
+        >= 2^346 vs 2^128 rho) be proved in zero-dep core Lean 4 v4.34.1 with >= 150
+        theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Panel 1 recovers 48/48 exact roots over 16 primes (12..20b) at D in {3, 4} with OLS
+        log2(sparse_fmuls) vs log2(p) slope in [-0.05, 0.05] [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: >-
+        Panel 2 recovers 32/32 exact F_2 roots (n in {3,4,5,6}) at D <= 3 in both explicit
+        and multilinear-quotient M_D with multilinear cols <= 2^n [pcc:unverified].
+      confidence: 0.99
+    - id: P3A
+      about: [Q2]
+      text: >-
+        Panel 3A verifies 16/16 curves have 0 degree drops for D < B, first degree drop at
+        D = 2B - 1, exact solving degree D_sol = 2B + 1 > 2B, cols = (2B+3)(B+1), and live
+        sparse_fmuls OLS slope in log2(B) in [3.70, 4.40] [pcc:unverified].
+      confidence: 0.98
+    - id: P3B
+      about: [Q3]
+      text: >-
+        Panel 3B verifies 28,000/28,000 absolutely irreducible S_3 polynomials, 28/28 minimal
+        deg(Phi_B) == B, m=3..5 Macaulay column slopes > 0.58 and sparse_la slopes > 1.16,
+        and 0/28 cold curves beating W=16 Pollard rho [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q3]
+      text: >-
+        Panel 4 verifies 112/112 W=16 negation Pollard rho solves (12..18b) with OLS ops30
+        slope in [0.44, 0.56] and O(1) RAM (< 2 KiB), beating F4/Macaulay on 28/28 curves
+        by > 1000x at 18b [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q4]
+      text: >-
+        lean/GroebnerF4F5MacaulayDregSemaevEcWall.lean compiles cleanly under
+        leanprover/lean4:v4.34.1 in < 15 s with >= 150 theorems, 0 sorry, and standard
+        axioms [propext, Quot.sound] only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-groebner-f4-f5-macaulay-dreg-semaev-ec-20261225
+paths:
+  root: research/prime_field_groebner_f4_f5_macaulay_dreg_semaev_ec_20261225
+  out: benchmarks/20261225-prime-groebner-f4-f5-macaulay-dreg-semaev-ec
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep F4/Macaulay + Pollard rho crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_groebner_f4_f5_macaulay_dreg_semaev_ec_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_groebner_f4_f5_macaulay_dreg_semaev_ec_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1 through 4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_groebner_f4_f5_macaulay_dreg_semaev_ec_20261225/native/target/release/prime_groebner_macaulay_ec
+      - --seeds
+      - research/prime_field_groebner_f4_f5_macaulay_dreg_semaev_ec_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-groebner-f4-f5-macaulay-dreg-semaev-ec/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-groebner-f4-f5-macaulay-dreg-semaev-ec/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        Panel 1 recovers 48/48 exact roots (OLS slope in [-0.05, 0.05]) and Panel 2 recovers
+        32/32 F_2 roots at D <= 3 with multilinear cols <= 2^n [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: our F4/Macaulay engine solves low-degree F_p systems
+        in O(1) ops wrt p and reproduces the F_2 x_i^2-x_i=0 multilinear d_reg collapse
+        [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        16/16 small prime-order curves have 0 degree drops for D < B, exact D_sol = 2B + 1 > 2B,
+        cols = (2B+3)(B+1), and live sparse_fmuls OLS slope in log2(B) >= 3.70 [pcc:unverified].
+      verdict: >-
+        Live S_3 + Phi_B Macaulay wall confirmed: zero low-degree regularity collapse occurs
+        over prime fields F_p [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        28,000/28,000 cold S_3 targets are absolutely irreducible, 28/28 Phi_B have exact
+        degree B, 112/112 W=16 Pollard rho solves verify [k_rec]G==Q with slope ~ 0.50 and
+        O(1) RAM, and 0/28 cold curves beat Pollard rho under F4/Macaulay [pcc:unverified].
+      verdict: >-
+        Universal prime-field F4/F5/XL Semaev obstruction confirmed: Macaulay columns alone
+        scale >= Omega(N^(2/3)) and sparse F4 LA scales >= Omega(N^(4/3)) >> O(N^(1/2))
+        [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 150 theorems, 0 sorry, and standard
+        axioms [propext, Quot.sound] only [pcc:unverified].
+      verdict: >-
+        Macaulay column bounds, Phi_B minimality, universal m >= 3 exponent wall, and
+        secp256k1 security certification formally verified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1 or Panel 2 positive control fails exact root recovery or zero residual.
+    - Any Panel 3A curve exhibits a factor-base row for D < B or fails root recovery at D_sol.
+    - Any Panel 3B S_3 target fails exact discriminant identity or any Panel 4 rho solve fails [k_rec]G==Q.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_groebner_f4_f5_macaulay_dreg_semaev_ec_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_groebner_f4_f5_macaulay_dreg_semaev_ec_20261225/REPORT.md
+    - research/prime_field_groebner_f4_f5_macaulay_dreg_semaev_ec_20261225/REPORT.svg
+    - research/prime_field_groebner_f4_f5_macaulay_dreg_semaev_ec_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-groebner-f4-f5-macaulay-dreg-semaev-ec
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never
