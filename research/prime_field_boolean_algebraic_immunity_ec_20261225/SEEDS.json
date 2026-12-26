@@ -1,0 +1,54 @@
+{
+  "study_id": "PRIME-BOOLEAN-ALGEBRAIC-IMMUNITY-ANNIHILATOR-EC-WALL-20261225",
+  "experiment_id": "EXP-PAIB-001",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T21:00:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612258901,
+  "streams": {
+    "panel1_planted_affine": 202612258911,
+    "panel1_planted_quad": 202612258912,
+    "panel1_planted_high_ai": 202612258913,
+    "panel2_even_curves": 202612258921,
+    "panel2_even_points": 202612258922,
+    "panel3a_small_curves": 202612258931,
+    "panel3a_matched_nulls": 202612258932,
+    "panel3b_cold_curves": 202612258941,
+    "panel3b_train_test_splits": 202612258942,
+    "panel3b_planted_ai2": 202612258943,
+    "panel4_pollard_rho": 202612258951
+  },
+  "panel1_params": {
+    "n_schedule_affine": [8, 8, 8, 9, 9, 9, 10, 10],
+    "n_schedule_quad": [8, 8, 8, 9, 9, 9, 10, 10],
+    "n_schedule_high_ai": [8, 8, 8, 9, 9, 9, 10, 10],
+    "high_ai_modes": ["majority", "random", "majority", "majority", "random", "random", "majority", "random"]
+  },
+  "panel2_params": {
+    "bit_schedule": [9, 9, 9, 9, 10, 10, 10, 10, 11, 11, 11, 11, 12, 12, 12, 12],
+    "points_per_curve": 1000
+  },
+  "panel3a_params": {
+    "bit_schedule": [7, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9, 9, 10, 10, 10, 10],
+    "matched_random_replicates": 16,
+    "max_annihilator_degree": 4
+  },
+  "panel3b_params": {
+    "bit_schedule": [
+      12, 12, 12, 12,
+      13, 13, 13, 13,
+      14, 14, 14, 14,
+      15, 15, 15, 15,
+      16, 16, 16, 16,
+      17, 17, 17, 17,
+      18, 18, 18, 18
+    ],
+    "train_samples_per_curve": 500,
+    "test_samples_per_curve": 500,
+    "deg3_top_bits": 8
+  },
+  "panel4_params": {
+    "rho_walk_width": 16,
+    "rho_seeds_per_curve": 4
+  }
+}
