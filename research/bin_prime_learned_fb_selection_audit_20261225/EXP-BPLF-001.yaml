@@ -1,0 +1,210 @@
+schema: crypto.experiment/v1
+id: EXP-BPLF-001
+version: 1
+title: Gated log-linear and ridge cost-model factor-base selection vs hand-rule, pair-table, and Pollard rho on binary Koblitz E_a(F_{2^n}) and prime-field E(F_p)
+status: draft
+owner: antigravity-wave61a
+created: "2026-12-25"
+tags:
+  - binary-ecdlp
+  - prime-field-ecdlp
+  - koblitz-curves
+  - factor-base-selection
+  - cost-model
+  - index-calculus
+  - lean4
+links:
+  protocol: research/bin_prime_learned_fb_selection_audit_20261225/PROTOCOL.md
+  results: research/bin_prime_learned_fb_selection_audit_20261225/REPORT.md
+question:
+  summary: >-
+    Resolve and close LEAD-ICB-learned-cost-model-factor-base-selection by testing whether a
+    gated log-linear / ridge cost model (ic-ridge) trained on structural features and pilot yield
+    recovers planted subfields on composite F_{2^{2k}} yet fails to yield any non-vanishing or
+    asymptotic gain on prime-degree binary/Koblitz E_a(F_{2^n}) and prime-order E(F_p) curves
+    relative to random selection, hand-rules, pair-table lookup (pt), and matched Pollard rho
+    [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        In the composite positive control (n in {12, 14, 16}, M=32 pool mixing the true subfield
+        F_{2^k} with random k-subspaces), does ic-ridge select F_{2^k} with 100.0% (30/30 seeds)
+        top-1 accuracy and recover the real >10x subfield per-relation cost drop [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On prime-degree binary and Koblitz curves E_a(F_{2^n}) (n in {13, 17, 19, 23}, k in {5,6,7},
+        M=64, strict out-of-curve and out-of-seed holdout), does separating trivial |V cap E_a|
+        cardinality fluctuation from fixed-cardinality yield collapse structural ic-ridge to
+        OOS R^2 ~ 0 and top-1/mean ~ 1.00, while pt strictly beats algebraic ic-ridge and both
+        remain dominated by <-1, tau> Koblitz Pollard rho [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On 24 prime-order E(F_p) curves (12..18b, M=64 matched-cardinality bases mixing x-intervals,
+        AP flats, residue sets, and random subsets), does ic-ridge collapse to OOS R^2 ~ 0 and
+        top-1/mean ~ 1.00 +/- O(1/sqrt(|B|)), with 96/96 live verified solves confirming zero
+        meaningful speedup over random bases and strict dominance by W=16 Pollard rho
+        (transfers_to_prime_field_fp: false) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can the Finite-Pool Selection Ceiling, Selection-Overhead Charging Theorem, Prime-Degree
+        dim(V cap V^2) <= k - 1 Rigidity, and Omega(sqrt(N / |Aut|)) Invariance be proved
+        constructively in zero-dependency core Lean 4 v4.34.1 with >= 55 theorems and 0 sorry
+        [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        ic-ridge achieves 30/30 (100.0%) top-1 subfield accuracy on n in {12, 14, 16} with real
+        subfield cost drop > 10x (expected 60x..256x) vs ~1/32 for A/A permutation null
+        [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        On prime-degree E_a(F_{2^n}), 100% of subspaces satisfy dim(V cap V^2) <= k - 1 and
+        dim(V*V) >= k + 1; structural-only / cardinality-normalized ic-ridge collapses to
+        OOS R^2 <= 0.05 and top-1/mean in [0.97, 1.03] matching A/A null, while raw-cost
+        ic-ridge-full merely matches max |V cap E_a| and loses once M=64 overhead is charged
+        [pcc:unverified].
+      confidence: 0.97
+    - id: P3
+      about: [Q2]
+      text: >-
+        On prime-degree Koblitz E2E solves (100% verified [k_rec]G==Q), exact pair-table (pt)
+        strictly beats algebraic S_3 ic-ridge on 100% of solves, and <-1, tau> Koblitz Pollard
+        rho strictly dominates both pt and ic-ridge across all n in {13, 17, 19, 23}
+        [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q3]
+      text: >-
+        On 12 held-out prime-order E(F_p) curves, ic-ridge yields OOS R^2 <= 0.05 and top-1/mean
+        in [0.97, 1.03]; across 96/96 verified solves, ic_ridge_m2 gives no meaningful speedup
+        over random_fb_m2 and loses strictly to W=16 Pollard rho on 24/24 curves
+        [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q4]
+      text: >-
+        lean/LearnedFbSelectionAudit.lean builds cleanly under leanprover/lean4:v4.34.1 in
+        < 15 s with >= 55 proved theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/bin-prime-learned-fb-selection-audit-20261225
+paths:
+  root: research/bin_prime_learned_fb_selection_audit_20261225
+  out: research/bin_prime_learned_fb_selection_audit_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust learned factor-base selection crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/bin_prime_learned_fb_selection_audit_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/bin_prime_learned_fb_selection_audit_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/bin_prime_learned_fb_selection_audit_20261225/native/target/release/learned_fb_selection_audit
+      - --seeds
+      - research/bin_prime_learned_fb_selection_audit_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-bin-prime-learned-fb-selection-audit/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-bin-prime-learned-fb-selection-audit/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        30/30 composite pools select the planted subfield F_{2^k} as top-1 and recover > 10x
+        real per-relation cost reduction [pcc:unverified].
+      verdict: >-
+        Positive control confirmed: gated log-linear / ridge cost modeling detects true
+        algebraic subfield structure with 100% accuracy when present [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Prime-degree structural/normalized OOS R^2 <= 0.05, top-1/mean in [0.97, 1.03] matching
+        A/A null, raw-cost ic-ridge matches max |V cap E_a| and loses under M=64 overhead,
+        pt beats algebraic ic-ridge on 100% of verified solves, and <-1, tau> Pollard rho
+        strictly dominates both [pcc:unverified].
+      verdict: >-
+        LEAD-ICB-learned-cost-model-factor-base-selection closed as obstructed on prime-degree
+        binary and Koblitz curves [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Held-out prime-order E(F_p) OOS R^2 <= 0.05, top-1/mean in [0.97, 1.03], and 96/96
+        verified solves confirm zero meaningful speedup over random bases and strict dominance
+        by W=16 Pollard rho [pcc:unverified].
+      verdict: >-
+        No transfer to prime-field E(F_p) (transfers_to_prime_field_fp: false) [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Core Lean 4 v4.34.1 builds in < 15 s with >= 55 theorems, 0 sorry, and standard axioms
+        only [pcc:unverified].
+      verdict: >-
+        Finite-pool selection ceiling, overhead charging threshold, prime-degree rigidity, and
+        Omega(sqrt(N / |Aut|)) invariance machine-checked in Lean 4 [pcc:unverified].
+  invalidation:
+    - Any irreducible polynomial or subfield check fails.
+    - Any E2E binary or prime-field ECDLP solve fails [k_rec]G == Q verification.
+    - Any Panel 1 positive-control seed fails top-1 subfield recovery.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/bin_prime_learned_fb_selection_audit_20261225/REPORT.md
+  required_artifacts:
+    - research/bin_prime_learned_fb_selection_audit_20261225/REPORT.md
+    - research/bin_prime_learned_fb_selection_audit_20261225/REPORT.svg
+    - research/bin_prime_learned_fb_selection_audit_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-bin-prime-learned-fb-selection-audit
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never
