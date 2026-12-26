@@ -1,0 +1,61 @@
+{
+  "study_id": "PRIME-CHEON-SDH-AUXILIARY-POWER-SMOOTH-NM1-WALL-20261225",
+  "experiment_id": "EXP-PCHN-001",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T21:00:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612258801,
+  "streams": {
+    "panel1_curves": 202612258811,
+    "panel1_targets": 202612258812,
+    "panel1_rho": 202612258813,
+    "panel2a_curves": 202612258821,
+    "panel2a_targets": 202612258822,
+    "panel2b_curves": 202612258823,
+    "panel2b_targets": 202612258824,
+    "panel3_cohort_u": 202612258831,
+    "panel3_cohort_s": 202612258832,
+    "panel3a_targets": 202612258833,
+    "panel3b_targets": 202612258834,
+    "panel4_targets": 202612258841,
+    "panel4_rho": 202612258842
+  },
+  "panel1_params": {
+    "bit_schedule": [14, 16, 18, 20, 22, 24],
+    "curves_per_rung": 4,
+    "total_curves": 24,
+    "max_lpf_nm1": 47,
+    "rho_walk_width": 16
+  },
+  "panel2_params": {
+    "sweep_bit_schedule": [16, 18, 20],
+    "sweep_curves_per_rung": 4,
+    "sweep_total_curves": 12,
+    "sweep_max_lpf_nm1": 29,
+    "sweep_target_exponents": [0.0, 0.1666666667, 0.3333333333, 0.5, 0.6666666667, 1.0],
+    "np1_bit_schedule": [14, 16, 18],
+    "np1_curves_per_rung": 4,
+    "np1_total_curves": 12,
+    "np1_max_lpf_np1": 47
+  },
+  "panel3_params": {
+    "bit_schedule": [12, 13, 14, 15, 16, 17, 18],
+    "curves_per_rung": 4,
+    "cohort_u_curves": 28,
+    "cohort_s_curves": 28,
+    "cohort_u_max_lpf_nm1": 37,
+    "panel3a_targets_per_curve": 1000,
+    "panel3a_total_targets": 28000,
+    "panel3a_mi_bins": 4,
+    "panel3b_train_per_curve": 10,
+    "panel3b_test_per_curve": 200,
+    "panel3b_total_targets": 5600
+  },
+  "panel4_params": {
+    "rho_targets_per_curve": 4,
+    "rho_total_per_cohort": 112,
+    "cheon_targets_per_curve": 1,
+    "cheon_total_per_cohort": 28,
+    "rho_walk_width": 16
+  }
+}
