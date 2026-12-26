@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] ECDLP structural screening report (crax ecc-safety validated on the labeled challenges/elliptic corpus + ECCp-131) and empirical distinguished-point precomputation time-memory tradeoff measurement at toy scale (Claude Code, started 2026-12-26, branch research/certicom-screen-precompute-20261226)
 - [x] Study elliptic-net and divisibility-sequence representations of summation polynomials (Codex, started and completed 2026-12-25, branch research/eds-summation-20261225, PR #3459). RESULT: a source-backed net sign-norm equivalence and an independently formulated toy `S3` addition-law control; the exact normalized rank-3 prefactor and coordinate-only net evaluator remain open [pcc:unverified].
 - [x] Check positive-genus quotients in characteristic three (Codex, 2026-12-19, branch codex/trace-orbit-examples, draft #3010, review pending)
 - [x] Exclude both wild characteristic-seven rows for periods 3 and 5 (Codex, 2026-12-18, branch codex/trace-orbit-examples, draft #3010, review pending)
