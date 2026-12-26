@@ -1,0 +1,217 @@
+schema: crypto.experiment/v1
+id: EXP-PHEC-001
+version: 1
+title: Prime-field E(F_p) Hecke operators T_ell and modular correspondence Tate-isogeny and scalar-commutativity wall
+status: draft
+owner: antigravity-wave106c
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - hecke-operators
+  - modular-correspondence
+  - brandt-matrices
+  - velu-isogeny
+  - tate-isogeny-wall
+  - lean4
+links:
+  protocol: research/prime_field_hecke_operators_modular_correspondence_ec_20261225/PROTOCOL.md
+  results: research/prime_field_hecke_operators_modular_correspondence_ec_20261225/REPORT.md
+question:
+  summary: >-
+    Test rigorously whether Hecke operators T_ell and modular correspondences (on S_2(Gamma_0(M)),
+    supersingular Brandt matrices B(ell), and geometric ell-isogeny correspondences on E(F_p))
+    can accelerate prime-order E(F_p) ECDLP below Pollard rho, or whether they hit a Tate-Isogeny
+    and Scalar-Commutativity Wall where T_ell acts purely as a global scalar endomorphism
+    independent of the unknown discrete logarithm k [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do positive controls confirm 100% exact Hecke eigenform/commutativity/Ramanujan identities
+        on 12 classical Cremona curves (11a1..37a1) and 100% exact Eichler-Deuring mass, row-sums,
+        and B(2)B(3)=B(3)B(2) commutativity on 12 supersingular primes (37..107) [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Do geometric Velu ell-isogeny controls confirm 2,400/2,400 exact homomorphism and dual
+        composition hat(phi)(phi(P))=[ell]P across 24 ordinary curves (ell in {2,3,5}), and does
+        CM/GLV 6-orbit rho on 12 j=0 curves yield only an O(1) constant-factor (~sqrt(6)) speedup
+        preserving OLS ~ 0.50 scaling [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 cold prime-order E(F_p) curves (12..18b, 28,000 targets), do rational Elkies
+        isogenies and 3-hop chains satisfy exact order/DLP invariance, exact scalar commutativity
+        T_ell^rat(P)=[c_ell*ell]P, zero LSB(k)/MI/smoothness leakage (0/28 curves), and zero
+        sub-rho solves [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Across 112 E2E targets (28 curves x 4 targets), does W=16 negation Pollard rho achieve
+        112/112 exact solves on both E_0 and Hecke-isogenous E_1 with < 1 KiB RAM, OLS ~ 0.50,
+        and statistically indistinguishable step counts (|Welch Z| < 2.5) [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can Hecke algebra, Brandt matrices, Tate isogeny DLP/order preservation, scalar-commutativity
+        zero-information wall, CM orbit Omega(sqrt(N/r)) lower bound, and concrete secp256k1 bounds
+        be proved in pure core Lean 4 v4.34.1 with >= 165 theorems, 0 sorry, and [propext, Quot.sound]
+        only [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Panel 1A hits 100% Hecke eigenform, commutativity, and Ramanujan bounds across 12 Cremona
+        curves; Panel 1B hits 12/12 exact Eichler-Deuring mass, row-sums, and B(2)B(3)=B(3)B(2)
+        [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Panel 2A hits 2,400/2,400 exact homomorphism and dual composition plus 24/24 order preservation;
+        Panel 2B hits 1,200/1,200 CM checks, 96/96 solves/mode, O(1) ~sqrt(3)/~sqrt(6) speedup, and
+        OLS in [0.44, 0.56] [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        Panel 3A hits 28,000/28,000 exact phi([k]G)=[k]phi(G) and hat(phi)(phi(P))=[ell]P, 28/28
+        order preservation, 0/28 leaking curves (max |Z| < 3.5), and 0/28 sub-rho solves [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q3]
+      text: >-
+        Panel 3B 3-hop chains hit 28,000/28,000 exact Phi_3 homomorphism, 84/84 order preservation,
+        and 0/28 curves with B-smoothness or LSB(k) enrichment (|Welch Z| < 3.0) [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q4]
+      text: >-
+        Panel 4 W=16 negation rho verifies 112/112 solves on E_0 and 112/112 on E_1, < 1 KiB RAM,
+        OLS in [0.44, 0.56], and |Welch Z| < 2.5 between E_0 and E_1 step counts [pcc:unverified].
+      confidence: 0.99
+    - id: P6
+      about: [Q5]
+      text: >-
+        lean/HeckeOperatorsModularCorrespondenceEcWall.lean compiles under leanprover/lean4:v4.34.1
+        in < 15 s with >= 165 public theorems, 0 sorry, and axioms strictly within [propext, Quot.sound]
+        [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-hecke-operators-modular-correspondence-ec-20261225
+paths:
+  root: research/prime_field_hecke_operators_modular_correspondence_ec_20261225
+  out: research/prime_field_hecke_operators_modular_correspondence_ec_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust Hecke/Brandt/Velu/Rho crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_hecke_operators_modular_correspondence_ec_20261225/native/Cargo.toml
+    timeout_s: 60
+  - id: build-lean
+    title: Verify pure core Lean 4 v4.34.1 formalization (>= 165 theorems)
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_hecke_operators_modular_correspondence_ec_20261225/lean
+    timeout_s: 60
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_hecke_operators_modular_correspondence_ec_20261225/native/target/release/prime_hecke_ec_wall
+      - --seeds
+      - research/prime_field_hecke_operators_modular_correspondence_ec_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-hecke-operators-modular-correspondence-ec/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-hecke-operators-modular-correspondence-ec/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        Panel 1A hits 100% Hecke eigenform/commutativity/Ramanujan across 12 Cremona curves and
+        Panel 1B hits 12/12 exact Eichler-Deuring mass, row-sums, and B(2)B(3)=B(3)B(2) [pcc:unverified].
+      verdict: >-
+        Positive Control A confirmed: exact Hecke eigenform and Brandt matrix algebra verified [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Panel 2A verifies 2,400/2,400 homomorphism/dual and 24/24 order preservation; Panel 2B
+        verifies 1,200/1,200 CM checks, 96/96 solves/mode, O(1) speedup, and OLS ~ 0.50 [pcc:unverified].
+      verdict: >-
+        Positive Control B confirmed: exact Velu duality holds and CM orbit reduction is strictly O(1)
+        [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Panel 3A hits 28,000/28,000 exact homomorphism/dual/Hecke-scalar, 28/28 order preservation,
+        0/28 leaking curves (max |Z| < 3.5), 0/28 sub-rho solves; Panel 3B hits 84/84 order preservation
+        and 0/28 smoothness/LSB enrichment (|Welch Z| < 3.0) [pcc:unverified].
+      verdict: >-
+        Tate-Isogeny and Scalar-Commutativity Wall confirmed on prime-order E(F_p) [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Panel 4 verifies 112/112 solves on E_0 and 112/112 on E_1, < 1 KiB RAM, OLS ~ 0.50, and
+        |Welch Z| < 2.5 between E_0 and E_1 step counts [pcc:unverified].
+      verdict: >-
+        Hecke-isogenous transport yields zero E2E ECDLP speedup over Pollard rho [pcc:unverified].
+    - id: R5
+      about: [Q5]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 165 public theorems, 0 sorry, and
+        [propext, Quot.sound] only [pcc:unverified].
+      verdict: >-
+        Tate-Isogeny, Scalar-Commutativity Wall, and CM/secp256k1 orbit bounds certified in core Lean 4
+        [pcc:unverified].
+  invalidation:
+    - Any Panel 1A/1B identity failure or Panel 2A/2B verification failure.
+    - Any cold curve failing primality, [N]G == O, or rational isogeny self-verification.
+    - Any Panel 4 solve failing [k_rec]G == Q verification.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_hecke_operators_modular_correspondence_ec_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_hecke_operators_modular_correspondence_ec_20261225/REPORT.md
+    - research/prime_field_hecke_operators_modular_correspondence_ec_20261225/REPORT.svg
+    - research/prime_field_hecke_operators_modular_correspondence_ec_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-hecke-operators-modular-correspondence-ec
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never
