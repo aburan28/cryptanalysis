@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Screen zero-word elliptic-code interpolation for prime-field six-summand decomposition at N near r^(1/6) (Codex, started 2026-12-21, branch codex/prime-m6-ec-code-20261221, PR #3231)
 - [x] Screen bounded-height rational reconstruction of prime-field pair sums for six-summand relations at N near r^(1/6): 396 complete toy relations, 8 rational and 4 equal-size random survivors; explicit hash retrieval has an optimistic Omega(r^(7/12)) cold floor (Codex, started and completed 2026-12-21, branch codex/prime-m6-rational-pair-20261221, PR #3227)
 - [x] Screen L(7O) exterior-algebra incidence for prime-field six-summand decomposition at N near r^(1/6): 360 exact toy relations independently replayed; explicit feature materialization has an Omega(r^(1/2)) cold floor, so this mechanism is scoped negative (Codex, started and completed 2026-12-21, branch codex/prime-m6-wedge-incidence-20261221, PR #3226)
 - [x] Screen coordinate-prefix collision trees for prime-field six-summand relations against matched random thinning and exact cold cost (Codex, completed 2026-12-21, branch codex/prime-m6-coordinate-prefix-20261221, PR #3224). RESULT: exact x-bucket hit density matched equal-length random thinning on three ordinary toy curves; independent replay verified 17,426 full six-point hits; explicit `3B²` pair construction leaves an `Omega(r^(2/3))` cold relation-work floor. Scoped negative, no cold ECDLP speed claim [pcc:unverified].

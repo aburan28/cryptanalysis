@@ -173,8 +173,8 @@ research/prime_m6_streaming_tree_20261222/REPORT.pdf binary
 
 experiments/chained-transfer-lp-presentation-01/evidence/portable-runtime-source-primary-review-03/installed-sparse-checkout-help.txt -whitespace
 
-# Generated visuals for the bounded-height rational pair-sum screen.
-benchmarks/20261221-prime-m6-rational-pair/*.pdf binary
-benchmarks/20261221-prime-m6-rational-pair/*.svg -whitespace
-research/prime_m6_rational_pair_filter_20261221/reports/run-20261221T2124Z/*.pdf binary
-research/prime_m6_rational_pair_filter_20261221/reports/run-20261221T2124Z/*.svg -whitespace
+# Generated elliptic-code screen visual artifacts.
+research/prime_m6_ec_code_interpolation_20261221/reports/run-20261221T2147Z/*.pdf binary
+research/prime_m6_ec_code_interpolation_20261221/reports/run-20261221T2147Z/*.svg -whitespace
+benchmarks/20261221-prime-m6-ec-code/*.pdf binary
+benchmarks/20261221-prime-m6-ec-code/*.svg -whitespace
