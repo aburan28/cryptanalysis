@@ -81,3 +81,25 @@ Markdown/SVG/PDF and obtain independent review. Retain all failures/caps.
 - `problems/collision-relation-harvest-birthday-bound.md`; this remains a representation-dependent
   residual-table candidate, not plain generic collision harvesting.
 No novelty claim is made for step budgeting itself.
+
+## Post-selection confirmatory extension 2026-12-26: B8 at 20–26 bits
+
+The original 36-cell panel is complete and independently audited. B8 was selected after those
+outcomes because its aggregate work ratio to D0 was `8855907/10411573=0.8505830002824741`
+and its finite 12-cell OLS slope was below 2. B4 is not selected. This amendment freezes new,
+previously unmeasured rungs before any extension invocation.
+
+Run only D0 and B8 at bits 20,22,24,26 with seeds 11,23,37, unchanged B/L schedules, streams,
+budget 8, accounting, replay, caps, and two clean raw repeats. This adds exactly 24 cells and
+48 invocation slots. Do not tune B8, select seeds, or rerun for a better outcome. Every capped
+cell remains non-admitted.
+
+The confirmatory aggregate gate is extension B8 total complete work / D0 total complete work <1
+over mutually admitted paired cells. Also report the paired median/range/sign test and per-cell
+ratios. Fit D0 and B8 over the combined original+extension admitted rows and separately report
+extension-only fits where identifiable. A finite slope below 2 remains a toy screen, not an
+asymptotic result. At least 20/22/24-bit admitted rungs are required before any growing-slope
+interpretation; 26-bit caps cannot support a slope. No matched rho result or sub-rho claim is added.
+
+Archive extension raw and analysis under a distinct prefix. Preserve the original results hash
+`b0d1c45a30bc2db579fe5b9e1ea28247ab789854749f25f14ab12d22db510391` and never overwrite its rows.
