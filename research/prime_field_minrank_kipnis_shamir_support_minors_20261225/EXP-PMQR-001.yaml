@@ -1,0 +1,202 @@
+schema: crypto.experiment/v1
+id: EXP-PMQR-001
+version: 1
+title: Prime-field E(F_p) Multivariate MinRank, Kipnis-Shamir Kernel Linearization, and Support-Minors Obstruction
+status: draft
+owner: antigravity-wave92c
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - minrank
+  - kipnis-shamir
+  - support-minors
+  - hfe-control
+  - semaev-s3
+  - hankel-rank
+  - lean4
+links:
+  protocol: research/prime_field_minrank_kipnis_shamir_support_minors_20261225/PROTOCOL.md
+  results: research/prime_field_minrank_kipnis_shamir_support_minors_20261225/REPORT.md
+question:
+  summary: >-
+    Test rigorously whether encoding prime-order E(F_p) scalar multiplication [k]G = Q via
+    Semaev S_3 symmetric quadratic-form pencils, coordinate Hankel/moment pencils H_m(k),
+    or target-coupled coordinate pencils drops matrix rank below full rank to enable a
+    Kipnis-Shamir or Support-Minors sub-rho attack, or whether cold prime-order E(F_p)
+    preserves full rank with exponential C(n,r) Support-Minors blowup [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do Support-Minors (r=1, n=5, K=4; r=2, n=6, K=4) and Kipnis-Shamir kernel
+        verification recover 24/24 + 24/24 exact planted secrets in O(1) across 12b..20b
+        primes [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Do the F_p^+ additive-DLP rank-1 pencil and HFE-style symmetric rank-2 quadratic-form
+        pencil achieve 24/24 + 24/24 exact O(1) recovery via Support-Minors [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 cold prime-order E(F_p) curves (12b..18b), do 28,000 Semaev S_3 4x4
+        symmetric pencils show zero k-specific rank drops (AUC ~ 0.50, MI_bc ~ 0.000),
+        84/84 Hankel pencils H_m(k) (m in {6,8,12}) preserve full rank m with 0/28 SM r<=2
+        kernels, and SM dimensions exhibit exponential 2^n blowup [pcc:unverified]?
+    - id: Q4
+      text: >-
+        In live benchmarks comparing SM/HFE controls, cold EC SM/Hankel probes, and W=16
+        negated Pollard rho (112/112 solves), do controls solve in O(1), cold EC MinRank
+        probes solve 0/28, and Pollard rho maintain O(sqrt(N)) ops and O(1) RAM [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can >= 120 constructive zero-dep Lean 4 v4.34.1 theorems (0 sorry, [propext, Quot.sound]
+        only) certify 2x2/3x3 multilinear determinants, rank-1 vanishing, 3x3 Laplace/SM
+        syzygy, Kipnis-Shamir singularity vs full-rank wall, F_p^+ collapse, 4^m <= (2m+1)C(2m,m)
+        blowup, Omega(sqrt(N)) wall, and 2^256 secp256k1 certification [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Support-Minors recovers 24/24 rank-1 (50x25) and 24/24 rank-2 (120x75) planted
+        secrets with 48/48 Kipnis-Shamir kernel checks and |OLS ops30 slope| <= 0.05 [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        F_p^+ additive-DLP rank-1 (24/24) and HFE symmetric rank-2 (24/24) achieve 100.0%
+        exact O(1) Support-Minors recovery with |OLS ops30 slope| <= 0.05 [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        All 28,000 Semaev S_3 4x4 pencils verify exact quadratic-form parity with 0 secret
+        k-specific rank drops, |AUC - 0.50| < 0.015, and MI_bc < 0.005 bits [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q3]
+      text: >-
+        All 84/84 cold Hankel pencils H_m(k) (m in {6,8,12}) attain exact full rank m,
+        0/28 target-coupled EC pencils have any non-trivial SM r<=2 kernel, and log2(cols)
+        scales exponentially in n (OLS slope in [0.95, 1.15]) [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q4]
+      text: >-
+        W=16 Pollard rho verifies 112/112 cold solves with OLS ops30 slope in [0.42, 0.58]
+        and < 2 KiB RAM, while both cold EC MinRank probes record 0/28 solves [pcc:unverified].
+      confidence: 0.98
+    - id: P6
+      about: [Q5]
+      text: >-
+        lean/MinRankKipnisShamirSupportMinorsEcWall.lean compiles in < 15 s with >= 120
+        public constructive theorems, 0 sorry, and [propext, Quot.sound] only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-minrank-kipnis-shamir-support-minors-20261225
+paths:
+  root: research/prime_field_minrank_kipnis_shamir_support_minors_20261225
+  out: research/prime_field_minrank_kipnis_shamir_support_minors_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust MinRank/SM/KS/EC crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_minrank_kipnis_shamir_support_minors_20261225/native/Cargo.toml
+    timeout_s: 30
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization (>= 120 theorems)
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_minrank_kipnis_shamir_support_minors_20261225/lean
+    timeout_s: 30
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_minrank_kipnis_shamir_support_minors_20261225/native/target/release/prime_minrank_ks_sm
+      - --seeds
+      - research/prime_field_minrank_kipnis_shamir_support_minors_20261225/SEEDS.json
+      - --out
+      - research/prime_field_minrank_kipnis_shamir_support_minors_20261225/out/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - research/prime_field_minrank_kipnis_shamir_support_minors_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        All 96 positive-control instances (24 SM r=1, 24 SM r=2, 24 F_p^+ additive DLP,
+        24 HFE symmetric r=2) recover exact secrets with 100.0% KS verification and
+        |OLS ops30 slope| <= 0.05 [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: Support-Minors and Kipnis-Shamir break genuine
+        low-rank pencils, F_p^+ additive DLP, and HFE symmetric forms in O(1) [pcc:unverified].
+    - id: R2
+      about: [Q3, Q4]
+      when: >-
+        All 28,000 Semaev S_3 pencils show 0 secret k-specific rank drops (|AUC-0.50|<0.015,
+        MI_bc<0.005), 84/84 cold Hankel pencils preserve full rank m, 0/28 cold EC pencils
+        admit SM r<=2 kernels, 112/112 W=16 Pollard rho solves verify at O(sqrt(N)), and
+        SM dimensions explode exponentially in n [pcc:unverified].
+      verdict: >-
+        Full-rank MinRank obstruction confirmed on cold prime-order E(F_p): neither
+        Kipnis-Shamir nor Support-Minors obtains sub-rho leverage [pcc:unverified].
+    - id: R3
+      about: [Q5]
+      when: >-
+        Lean 4 v4.34.1 compiles cleanly in < 15 s with >= 120 public constructive theorems,
+        0 sorry, and [propext, Quot.sound] only [pcc:unverified].
+      verdict: >-
+        Exact MinRank algebraic mechanism, full-rank non-singularity wall, constructive
+        4^m <= (2m+1)C(2m,m) blowup, and secp256k1 bounds certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any positive control fails exact secret recovery or KS kernel verification.
+    - Any Semaev S_3 quadratic-form parity check or Pollard rho solve fails [k_rec]G==Q.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_minrank_kipnis_shamir_support_minors_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_minrank_kipnis_shamir_support_minors_20261225/REPORT.md
+    - research/prime_field_minrank_kipnis_shamir_support_minors_20261225/REPORT.svg
+    - research/prime_field_minrank_kipnis_shamir_support_minors_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-minrank-kipnis-shamir-support-minors
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never
