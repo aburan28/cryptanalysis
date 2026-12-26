@@ -1,0 +1,202 @@
+schema: crypto.experiment/v1
+id: EXP-PQPF-001
+version: 1
+title: Prime-field E(F_p) quantum period finding (Shor 2D-QFT & Simon H^n) vs classical simulation collision and entanglement-rank walls
+status: draft
+owner: antigravity-wave100c
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - quantum-period-finding
+  - shor-qft
+  - simon-algorithm
+  - tensor-network-mps
+  - schmidt-rank
+  - lean4
+links:
+  protocol: research/prime_field_quantum_period_finding_classical_sim_ec_20261225/PROTOCOL.md
+  results: research/prime_field_quantum_period_finding_classical_sim_ec_20261225/REPORT.md
+question:
+  summary: >-
+    Test and formally separate why exact state-vector 2D-QFT, classical sub-birthday
+    Monte-Carlo Fourier sampling, and low-rank MPS/tensor-network bipartite Schmidt
+    compression all hit an exact classical Omega(sqrt(N)) collision wall or Omega(N)
+    entanglement-rank wall on cold prime-order E(F_p), calibrated against live exact
+    state-vector Simon/Shor solvers, O(N^2) full-table 2D-DFT, O(1) linear-phase
+    controls, W=16 Pollard rho, and >= 150 Core Lean 4 theorems [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do live exact complex state-vector simulators of Simon's H^{\otimes n}
+        (32 instances, n in {4,6,8,10}) and 2D Shor QFT_{N x N} (16 real prime-order
+        E(F_p) curves, p in [11, 67], N <= 73) achieve 100.0% exact secret recovery
+        with exact constructive/destructive interference (< 1e-12 off-ridge) in
+        O(n) queries and 1 quantum measurement respectively [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Do classical positive controls recover the secret 100.0% of the time at
+        Theta(N^2) oracle cost via full-table 2D-DFT (16 curves, OLS ~ 2.00) and
+        O(1) cost via an F_p^+ additive phase-known signal (24 primes, 12..20b,
+        OLS ~ 0.00) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Does sub-birthday classical Monte-Carlo Fourier sampling (M = floor(N^{0.35})
+        across 28 cold 12..18b prime-order E(F_p) curves) yield an exact flat
+        spectrum (|SNR - 1.0| < 1e-12, 0.000000 bits) on every collision-free fiber
+        and 0/28 solves (AUC ~ 0.50, MI_bc ~ 0.000 bits) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Does the pre-measurement Shor bipartite amplitude matrix M_{(a,b),P} on
+        16 real prime-order E(F_p) curves saturate exact maximal Schmidt rank
+        chi = N, maximal von Neumann entropy S_vN = log2(N) bits, and exact
+        Eckart-Young truncation fidelity ceiling F(chi) = chi / N [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Does W=16 negation Pollard rho (112/112 verified cold solves across 28
+        curves 12..18b, O(1) RAM, OLS ~ 0.50) dominate classical full-DFT (OLS 2.00),
+        sub-birthday MC-QFT (0/28), and MPS bond-dimension floor chi = N (OLS 1.00),
+        and can all core algebraic/entanglement/secp256k1 theorems be certified in
+        zero-dep Lean 4 v4.34.1 with >= 150 public theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Simon H^{\otimes n} recovers 32/32 (100.0%) secrets with query OLS in n
+        < 0.30 << 0.50; 2D Shor QFT_{N x N} recovers 16/16 (100.0%) real E(F_p)
+        ECDLP keys in 1 quantum measurement (v != 0) with P_ridge = 1/N and
+        max P_offridge < 1e-12 [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Classical full-table 2D-DFT recovers 16/16 (100.0%) curves at OLS = 2.00
+        oracle ops; F_p^+ additive linear-phase control recovers 24/24 (100.0%)
+        primes in O(1) (2 queries, OLS = 0.00) [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        Every collision-free fiber across 28 cold 12..18b curves yields exact
+        flat Fourier power 1.000000 (max |SNR - 1.0| < 1e-12) and 0/28 cold
+        solves (AUC ~ 0.50, MI_bc ~ 0.000 bits) [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: >-
+        All 16/16 small prime-order curves saturate exact Schmidt rank chi = N,
+        S_vN / log2(N) = 1.000000, and F(chi) = chi / N (0/16 exceed chi / N),
+        while chi = 1 and chi = 4 controls match exact low-rank values [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q5]
+      text: >-
+        W=16 negation Pollard rho solves 112/112 targets at OLS ~ 0.50 and O(1)
+        RAM; zero-dep Lean 4 v4.34.1 compiles in < 15 s with >= 150 public
+        theorems, 0 sorry, and [propext, Quot.sound] only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-quantum-period-finding-classical-sim-ec-20261225
+paths:
+  root: research/prime_field_quantum_period_finding_classical_sim_ec_20261225
+  out: research/prime_field_quantum_period_finding_classical_sim_ec_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_quantum_period_finding_classical_sim_ec_20261225/native/Cargo.toml
+    timeout_s: 15
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization (>= 150 theorems, 0 sorry)
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_quantum_period_finding_classical_sim_ec_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_quantum_period_finding_classical_sim_ec_20261225/native/target/release/prime_quantum_period_finding_sim
+      - --seeds
+      - research/prime_field_quantum_period_finding_classical_sim_ec_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-quantum-period-finding-classical-sim-ec/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-quantum-period-finding-classical-sim-ec/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        Simon H^{\otimes n} solves 32/32 (query OLS << 0.50), 2D Shor QFT_{N x N}
+        solves 16/16 with max P_offridge < 1e-12, full-table 2D-DFT solves 16/16
+        at OLS = 2.00, and F_p^+ linear-phase control solves 24/24 at OLS = 0.00 [pcc:unverified].
+      verdict: >-
+        Positive controls calibrated: quantum period finding and classical phase/table
+        controls behave identically to theory [pcc:unverified].
+    - id: R2
+      about: [Q3, Q4, Q5]
+      when: >-
+        Every collision-free fiber has max |SNR - 1.0| < 1e-12 (0/28 solves),
+        16/16 small curves saturate exact Schmidt rank chi = N and S_vN = log2(N),
+        W=16 Pollard rho solves 112/112 at OLS ~ 0.50, and Lean 4 builds cleanly
+        with >= 150 theorems and 0 sorry [pcc:unverified].
+      verdict: >-
+        Classical simulation of quantum period finding on cold prime-order E(F_p)
+        is formally and empirically obstructed by the exact Omega(sqrt(N))
+        collisionless flatness wall and Omega(N) maximal bipartite Schmidt-rank wall [pcc:unverified].
+  invalidation:
+    - Any Simon or 2D Shor recovery mismatch or off-ridge probability >= 1e-12.
+    - Any collision-free fiber with |SNR - 1.0| >= 1e-12.
+    - Any dense Gram matrix eigenvalue deviating from 1/N by >= 1e-12 or low-rank control failure.
+    - Any failed [k_rec]G == Q verification in Panel 4 Pollard rho.
+    - Any sorry, custom axiom, native_decide, or < 150 public theorems in Lean 4.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_quantum_period_finding_classical_sim_ec_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_quantum_period_finding_classical_sim_ec_20261225/REPORT.md
+    - research/prime_field_quantum_period_finding_classical_sim_ec_20261225/REPORT.svg
+    - research/prime_field_quantum_period_finding_classical_sim_ec_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-quantum-period-finding-classical-sim-ec
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
