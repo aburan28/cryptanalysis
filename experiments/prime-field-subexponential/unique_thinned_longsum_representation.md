@@ -3076,6 +3076,57 @@ logs, so a Jacobian implementation must obtain its
 characters from coordinates without that assumption.
 [pcc:unverified]
 
+### Normalized Haar projection across both characteristics
+
+The ordinary trace, the prime-to-`p` character average,
+and the cyclic residue are instances of one exact
+functional on `R=O(H)=F_p[G]`. Write its group basis as
+`e_a`, with `Delta(e_a)=e_a tensor e_a`, and define
+
+`lambda(sum_a c_a*e_a)=c_0`.
+
+It is the unique normalized invariant functional:
+`lambda(1)=1` and
+`(id tensor lambda)Delta(f)=lambda(f)*1`. Indeed,
+invariance on `e_a` forces `lambda(e_a)=0` for every
+`a!=0`. The pairing
+`(f,g) |-> lambda(f*g)` is nondegenerate in **every**
+characteristic, since its matrix on the group basis is
+the permutation matrix `1_(a+b=0)`. Thus
+
+`lambda(e_(-T)*[u^m]prod_i(1+u*e_(a_i)))=f(T) mod p`
+
+also when `p` divides `N`. For `p` prime to `N`,
+`lambda=Tr(multiplication)/N`; for `p|N`, the ordinary
+trace vanishes but `lambda` does not. The preceding
+cyclic `p`-power residue realizes this same `lambda` as
+a high local Hasse coefficient. [pcc:unverified]
+
+This distinction matters for proposed pointwise
+localizations. When `G=Z/p^e`, its dual
+`H=mu_(p^e)` has only **one** geometric point over
+an algebraic closure, and every basis character `z^d`
+evaluates to `1` there. Values at reduced geometric
+points alone cannot distinguish `lambda(z^0)=1` from
+`lambda(z^1)=0`; nilpotent local data are necessary.
+The residue accesses that data at order `p^e-1`.
+The precise remaining algorithmic question is whether
+the normalized Haar projection of the compact
+curve-derived product can be evaluated in `p^o(1)`
+total work from Jacobian coordinates, including
+subbases and empty cases, without constructing the
+rank-`N` coordinate algebra or its high jets. This
+reformulation supplies no evaluator by itself.
+[pcc:unverified]
+
+Sources checked for this projection lead: the preceding
+trace and residue sections; the local
+`crypto-autoresearcher:knowledge/leads/ecdlp/` atlas at
+`HEAD` had no text match for Haar integral, Reynolds
+operator, or identity-weight projection. The shared
+`research-kb` executable remained unavailable. No
+novelty conclusion follows. [pcc:unverified]
+
 The **proper-principal-minor filtration** of this additive
 matrix has no forced early zero at a regular unique witness.
 For its `m x d` evaluation submatrix `E_S`, suppose
