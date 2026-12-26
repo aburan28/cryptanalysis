@@ -1,0 +1,147 @@
+{
+  "branch": "research/prime-monsky-washnitzer-kedlaya-cohomology-ec-20261225",
+  "closed_utc": "2026-12-26T15:03:41+00:00",
+  "commands": [
+    {
+      "argv": [
+        "timeout",
+        "30",
+        "/home/adamburan/work/wt-prime-monsky-washnitzer-kedlaya-cohomology-ec-20261225/research/prime_field_monsky_washnitzer_kedlaya_cohomology_ec_20261225/native/target/release/prime_mw_kedlaya",
+        "--seeds",
+        "/home/adamburan/work/wt-prime-monsky-washnitzer-kedlaya-cohomology-ec-20261225/research/prime_field_monsky_washnitzer_kedlaya_cohomology_ec_20261225/SEEDS.json",
+        "--out",
+        "/home/adamburan/work/wt-prime-monsky-washnitzer-kedlaya-cohomology-ec-20261225/benchmarks/20261225-prime-monsky-washnitzer-kedlaya-cohomology-ec/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T15:00:15+00:00",
+      "wall_s": 0.297
+    }
+  ],
+  "commit": "23428cf8649556ebf6784ddc3510dabdb839ad98",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T15:00:15+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-monsky-washnitzer-kedlaya-cohomology-ec",
+    "research/prime_field_monsky_washnitzer_kedlaya_cohomology_ec_20261225"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1500Z-prime-monsky-washnitzer-kedlaya-cohomology-ec",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end Rust zero-dep probe wall time (Panels 1-4)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.297
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "smart_anom_ols_slope",
+      "note": "Panel 2 anomalous Smart Z/p^2Z Coleman log OLS slope vs W=16 rho (64/64 verified)",
+      "reference": 0.433661,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.090482
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "anom_20b_speedup",
+      "note": "Panel 2 20b anomalous Smart Coleman speedup over W=16 negation Pollard rho",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 15.66379
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 28000,
+      "name": "cold_teich_annihilation_rate",
+      "note": "Panel 3A exact N-torsion Teichmuller Coleman annihilation (28000/28000 == 0 mod p)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28000,
+      "name": "cold_mw_1form_mean_auc",
+      "note": "Panel 3B cold MW basis 1-forms (u0,u1,u2) mean ROC AUC across 28 curves (max |Z|=2.52)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.500284
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "cold_rho_ols_slope",
+      "note": "Panel 4 cold W=16 negation Pollard rho OLS ops slope (112/112 verified, 896B walk state)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.457464
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "lean_theorem_count",
+      "note": "Panel 5 pure Core Lean 4 v4.34.1 constructive theorems (0 sorry, [propext, Quot.sound])",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 204.0
+    }
+  ],
+  "problem": "ecdlp:prime-monsky-washnitzer-kedlaya",
+  "raw": [
+    {
+      "bytes": 39397,
+      "path": "benchmarks/20261225-prime-monsky-washnitzer-kedlaya-cohomology-ec/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/bb/bb57792814c729a6cefe7aa6fde5b4fd2009b1c59ffa045c3768731c05046ec5",
+      "sha256": "bb57792814c729a6cefe7aa6fde5b4fd2009b1c59ffa045c3768731c05046ec5",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_monsky_washnitzer_kedlaya_cohomology_ec_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_monsky_washnitzer_kedlaya_cohomology_ec_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-monsky-washnitzer-kedlaya-cohomology-ec",
+  "status": "measured",
+  "summary": "Wave 102A CLOSED_OBSTRUCTED: P1A Hasse A_p==t 24/24 (5/5 SS, 5/5 anom, 0 FP), P1B Kedlaya Z/p^2Z MW 2x2 M_F 16/16 exact Tr & det, P2 anomalous Smart Coleman 64/64 (OLS=0.0905, 15.66x at 20b), P3A cold 28 curves 28,000/28,000 exact Teichmuller=0 & 0/28 lift solves, P3B MW 1-forms AUC=0.5003 max|Z|=2.52 0/28 solves, P4 W=16 neg-rho 112/112 (OLS=0.4575, 896B) vs 0/28 MW/Smart, P5 204 Lean 4 theorems (0 sorry), 0.297s",
+  "validation": null
+}
