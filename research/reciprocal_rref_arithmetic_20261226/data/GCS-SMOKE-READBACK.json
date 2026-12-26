@@ -1,0 +1,12 @@
+{
+  "artifact_manifest_sha256": "d7159f87157e006c6a4249576867cbe0e2bf706b00af9e45e6e17b28463addb2",
+  "created_utc": "2026-12-26T12:58:30.208146+00:00",
+  "failures": [],
+  "objects_checked": 23,
+  "raw_bytes": 395977,
+  "raw_objects": 22,
+  "remote": "gs://clyde-frog/artifacts/reciprocal-rref-arithmetic-20261226/v1",
+  "run": "smoke-v1-20261226T125718Z",
+  "schema": "reciprocal-rref-arithmetic-gcs-readback/v1",
+  "status": "PASS"
+}
