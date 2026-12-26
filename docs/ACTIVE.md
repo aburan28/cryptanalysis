@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Select factor-base points by Semaev root links and compare full charged recovery against the batched D0BT/P8BT incumbent (Kimi Code, started 2026-12-26, branch research/semaev-root-linked-base-20261226)
 - [x] Batch affine inversions across dense 2-LP pair-table construction while preserving exact points, documents, and replay, and compare against the reciprocal D0BR/P8BR incumbent (Kimi Code, started 2026-12-26, branch research/batched-pair-table-20261226, PR #3721)
 - [x] Assign exact one to the pivot entry during RREF normalization instead of computing the reciprocal self-product, and compare against the cancelling D0BC/P8BC incumbent (Kimi Code, started 2026-12-26, branch research/reciprocal-rref-arithmetic-20261226, PR #3699)
 - [x] Return zero directly for equal-operand subtraction during RREF and compare against the signed D0BN/P8BN incumbent (Kimi Code, started 2026-12-26, branch research/cancelling-rref-arithmetic-20261226, PR #3687)
