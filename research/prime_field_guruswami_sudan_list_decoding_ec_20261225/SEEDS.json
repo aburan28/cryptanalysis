@@ -1,0 +1,71 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study": "PRIME-GURUSWAMI-SUDAN-LIST-DECODING-JOHNSON-EC-WALL-20261225",
+  "exp_id": "EXP-PGRS-001",
+  "created": "2026-12-25",
+  "master_seed": "0x47535f4a4f484e53",
+  "prng": {
+    "algorithm": "SplitMix64",
+    "implementation": "zero-dependency Rust SplitMix64 (state += 0x9e3779b97f4a7c15; z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9; z = (z ^ (z >> 27)) * 0x94d049bb133111eb; z ^ (z >> 31))",
+    "domain_separation": "master_seed XOR (panel_tag << 48) XOR (bits << 32) XOR (param_tag << 16) XOR trial_index"
+  },
+  "panel_1_rs_controls": {
+    "bit_sizes": [12, 14, 16, 18],
+    "primes_per_bit": 2,
+    "geometries": [
+      {"n": 24, "k": 2, "t_unique": 10, "t_sudan": 17, "t_gs2": 18},
+      {"n": 32, "k": 2, "t_unique": 14, "t_sudan": 24, "t_gs2": 25},
+      {"n": 32, "k": 3, "t_unique": 13, "t_sudan": 21, "t_gs2": 22},
+      {"n": 32, "k": 4, "t_unique": 13, "t_sudan": 19, "t_gs2": 20},
+      {"n": 40, "k": 3, "t_unique": 17, "t_sudan": 28, "t_gs2": 29},
+      {"n": 40, "k": 4, "t_unique": 17, "t_sudan": 25, "t_gs2": 27}
+    ],
+    "total_instances": 48,
+    "seed_tag": 1000003
+  },
+  "panel_2_noisy_fp_controls": {
+    "bit_sizes": [12, 14, 16, 18],
+    "primes_per_bit": 6,
+    "total_primes": 24,
+    "n_queries": 32,
+    "t_corrupt": 21,
+    "tau_valid": 11,
+    "seed_tag": 2000003
+  },
+  "panel_3_cold_ec_wall": {
+    "rate_sweep_n": 100,
+    "rate_sweep_k": [10, 25, 50, 75, 90, 99],
+    "exhaustive_pdlp_bit_sizes": [8, 9, 10],
+    "exhaustive_pdlp_curves_per_bit": [5, 6, 5],
+    "exhaustive_pdlp_total": 16,
+    "cold_ec_bit_sizes": [12, 14, 16, 18],
+    "cold_ec_curves_per_bit": 7,
+    "cold_ec_total": 28,
+    "gs_probe_n": 32,
+    "gs_probe_k_values": [2, 3, 4],
+    "gs_probe_trials_per_curve": 10,
+    "gs_probe_total_runs": 280,
+    "heldout_eval_per_curve": 2000,
+    "ag_split_weights_w": [2, 3],
+    "ag_fixed_fb_size": 32,
+    "seed_tag": 3000017
+  },
+  "panel_4_e2e_benchmarks": {
+    "cold_ec_rho_seeds_per_curve": 4,
+    "cold_ec_rho_total_solves": 112,
+    "rho_partitions_w": 16,
+    "rho_step_cap": 200000,
+    "seed_tag": 4000037
+  },
+  "bootstrap": {
+    "resamples": 1000,
+    "seed": 9000011,
+    "ci_level": 0.95
+  },
+  "replay_check": {
+    "panel_1_instance_idx": 15,
+    "panel_3_curve_idx": 10,
+    "requirement": "bit-identical non-timing JSON fields across independent invocations"
+  },
+  "privacy": "Public synthetic toy prime-order E(F_p) curves and synthetic F_p polynomial instances only. Zero private keys or external targets."
+}
