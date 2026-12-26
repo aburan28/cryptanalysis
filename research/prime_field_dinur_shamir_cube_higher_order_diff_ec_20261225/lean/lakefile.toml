@@ -1,0 +1,5 @@
+name = "dinur_shamir_cube_higher_order_diff_ec_wall"
+defaultTargets = ["DinurShamirCubeHigherOrderDiffEcWall"]
+
+[[lean_lib]]
+name = "DinurShamirCubeHigherOrderDiffEcWall"
