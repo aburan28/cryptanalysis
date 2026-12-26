@@ -1,0 +1,71 @@
+{
+  "study_id": "PRIME-RESIDUE-NUMBER-SYSTEM-CRT-GARNER-DECOMPOSITION-EC-WALL-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T16:50:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 2026122510701,
+  "streams": {
+    "panel1_smooth_curves": 2026122510711,
+    "panel1_smooth_targets": 2026122510712,
+    "panel1_rho_walks": 2026122510713,
+    "panel2_rns_curves": 2026122510721,
+    "panel2_rns_pairs": 2026122510722,
+    "panel2_rns_ec_ops": 2026122510723,
+    "panel3_cold_curves": 2026122510731,
+    "panel3a_targets": 2026122510732,
+    "panel3b_targets": 2026122510733,
+    "panel4_rho_targets": 2026122510741,
+    "panel4_rho_walks": 2026122510742
+  },
+  "panel1_smooth_bits": [
+    12, 12, 12,
+    13, 13, 13,
+    14, 14, 14,
+    15, 15, 15,
+    16, 16, 16,
+    17, 17, 17,
+    18, 18, 18,
+    20, 20, 20
+  ],
+  "panel1_params": {
+    "q_max": 37,
+    "min_distinct_prime_factors": 3,
+    "rho_walk_width": 16
+  },
+  "panel2_rns_bits": [
+    12, 12, 12, 12,
+    13, 13, 13,
+    14, 14, 14, 14,
+    15, 15, 15,
+    16, 16, 16,
+    17, 17, 17,
+    18, 18, 18, 18
+  ],
+  "panel2_params": {
+    "field_pairs_per_prime": 1000,
+    "ec_ops_per_prime": 100,
+    "rns_modulus_pool": [251, 257, 263, 269, 271, 277, 281, 283]
+  },
+  "panel3_cold_bits": [
+    12, 12, 12, 12,
+    13, 13, 13, 13,
+    14, 14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16,
+    17, 17, 17, 17,
+    18, 18, 18, 18
+  ],
+  "panel3a_params": {
+    "small_order_primes": [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47],
+    "targets_per_curve": 1000,
+    "rns_channels": [3, 5, 7, 11, 13, 17]
+  },
+  "panel3b_params": {
+    "lift_moduli": [5, 7, 11, 13, 17],
+    "targets_per_curve": 1000
+  },
+  "panel4_params": {
+    "rho_targets_per_curve": 4,
+    "rho_walk_width": 16
+  }
+}
