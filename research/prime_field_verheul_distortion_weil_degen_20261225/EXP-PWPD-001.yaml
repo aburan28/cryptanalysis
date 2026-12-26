@@ -1,0 +1,221 @@
+schema: crypto.experiment/v1
+id: EXP-PWPD-001
+version: 1
+title: Prime-field Weil/Tate self-pairing degeneracy, Verheul distortion-map non-existence, and ordinary k=2 impossibility wall on E(F_p)
+status: draft
+owner: antigravity-wave94c
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - weil-pairing
+  - tate-pairing
+  - verheul-theorem
+  - distortion-map
+  - mov-attack
+  - embedding-degree
+  - secp256k1
+  - lean4
+links:
+  protocol: research/prime_field_verheul_distortion_weil_degen_20261225/PROTOCOL.md
+  results: research/prime_field_verheul_distortion_weil_degen_20261225/REPORT.md
+question:
+  summary: >-
+    Verify empirically and constructively in Lean 4 the exact Type-1 vs Type-3 /
+    Verheul distortion-map wall: supersingular k=2 curves admit the non-F_p-rational
+    distortion map psi(x,y)=(-x, i*y) anti-commuting with Frobenius pi (yielding
+    e_N(G, psi(G)) != 1 and sub-rho T_2(F_p) MOV index calculus), whereas on ordinary
+    prime-order E(F_p) — including j=0 and j=1728 GLV curves and even ordinary k=3
+    pairing-friendly curves — Verheul's Theorem forces pi(phi(P)) == phi(pi(P)) and
+    e_N(P, phi(P)) == 1 identically, while k=2 is algebraically impossible for N > 2*sqrt(p)
+    [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        On 16 supersingular k=2 curves (y^2 = x^3 + x, p = 3 mod 4, 12b..20b, 1,600 points),
+        do exact Miller Weil and reduced Tate pairings confirm 100.0% alternation
+        (e_N(P,P)==1, e_N(P,[k]P)==1), 100.0% Frobenius anti-commutation pi(psi(P))==-psi(P),
+        exact order-N non-degeneracy e_N(G,psi(G))!=1, 100.0% bilinearity, and 64/64
+        live T_2(F_p) Z[i] index-calculus recoveries at strictly sub-rho OLS < 0.35 << 0.50
+        [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 12 genuine ordinary k=3 curves (6 prime-order MNT + 6 j=0 ordinary k=3 curves
+        with nontrivial GLV phi(x,y)=(beta*x, y), 1,200 targets), does exact F_{p^3} Miller
+        Weil pairing confirm 100.0% Type-3 non-degeneracy e_N(G_1,G_2)!=1 and bilinearity
+        while simultaneously confirming 100.0% Verheul self-pairing collapse
+        pi(phi(G_1))==phi(G_1) and e_N(G_1,phi(G_1))==1 [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On 28 cold ordinary curves (12b..18b: 10 j=0, 10 j=1728, 8 generic, 28,000 cold
+        points), do exact arithmetic and pairing probes confirm 0/28 k=2 and 0/28 k=3
+        with linear OLS ~ 1.0 embedding degree k=ord_N(p), 28,000/28,000 Frobenius
+        commutation and e_N(G,[k]G)==e_N(G,phi(G))==1, zero unreduced Miller leakage
+        (AUC ~ 0.50, MI_bc <= 0.010 bits), and 0/28 F_{p^2} distortion maps with
+        E(F_{p^2})[N]==E(F_p)[N] [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can the bilinear alternation theorem, Verheul Frobenius-eigenspace commutation
+        theorem and distortion contrapositive, ordinary k=2 Hasse impossibility theorem
+        (p >= 17), E(F_{p^2})[N] rank-1 wall, MNT k=3 algebraic identity, Omega(sqrt(N))
+        generic wall, and exact secp256k1 2^{256} certifications be proved in zero-dep
+        core Lean 4 v4.34.1 with >= 120 public theorems and 0 sorry in < 15 s [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Panel 1 verifies 1,600/1,600 alternation, anti-commutation, and bilinearity,
+        16/16 order-N distortion non-degeneracy, and 64/64 live T_2(F_p) Z[i] IC solves
+        at OLS slope < 0.35 << 0.50 vs 64/64 matched W=16 Pollard rho [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Panel 2 verifies 12/12 ordinary k=3 Type-3 non-degenerate pairings (1,200/1,200
+        bilinear) alongside 1,200/1,200 Verheul self-pairing collapses e_N(G_1,phi(G_1))==1
+        including all 6 j=0 GLV curves [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        Panel 3 confirms 0/28 k=2, 0/28 k=3, OLS(log2 k vs log2 N) in [0.80, 1.20],
+        28,000/28,000 commutation and self-pairing collapse, AUC in [0.47, 0.53],
+        MI_bc <= 0.010 bits, and 0/28 F_{p^2} distortion maps [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q1, Q2, Q3]
+      text: >-
+        Panel 4 confirms 64/64 supersingular sub-rho solves, 12/12 ordinary k=3 Type-3
+        vs Verheul checks, 112/112 cold W=16 negation Pollard rho solves (OLS in
+        [0.42, 0.58], O(1) RAM), 0/28 cold Weil self-pairing solves, 0/28 cold
+        distortion-search solves, and exact live secp256k1 256-bit verification
+        [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q4]
+      text: >-
+        lean/VerheulDistortionWeilDegenEcWall.lean builds in < 15 s under
+        leanprover/lean4:v4.34.1 with >= 120 public theorems, 0 sorry, and standard
+        axioms [propext, Quot.sound] only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-verheul-distortion-weil-degen-20261225
+paths:
+  root: research/prime_field_verheul_distortion_weil_degen_20261225
+  out: research/prime_field_verheul_distortion_weil_degen_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust Weil/Tate & Verheul distortion engine and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_verheul_distortion_weil_degen_20261225/native/Cargo.toml
+    timeout_s: 60
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization (>= 120 theorems, 0 sorry)
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_verheul_distortion_weil_degen_20261225/lean
+    timeout_s: 60
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_verheul_distortion_weil_degen_20261225/native/target/release/prime_verheul_distortion_weil
+      - --seeds
+      - research/prime_field_verheul_distortion_weil_degen_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-verheul-distortion-weil-degen/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-verheul-distortion-weil-degen/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        Panel 1 verifies 1,600/1,600 alternation, anti-commutation, and bilinearity,
+        16/16 order-N distortion non-degeneracy, and 64/64 T_2(F_p) Z[i] IC solves at
+        OLS slope < 0.35 << 0.50 [pcc:unverified].
+      verdict: >-
+        Positive control A confirmed: supersingular k=2 distortion maps escape the pi=1
+        eigenspace and collapse ECDLP to sub-rho T_2(F_p) index calculus [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Panel 2 verifies 12/12 ordinary k=3 Type-3 non-degenerate pairings (1,200/1,200
+        bilinear) alongside 1,200/1,200 Verheul self-pairing collapses e_N(G_1,phi(G_1))==1
+        [pcc:unverified].
+      verdict: >-
+        Positive control B + Verheul obstruction confirmed: even on ordinary k=3
+        pairing-friendly curves with GLV endomorphisms, End(E) commutes with Frobenius
+        and collapses every self-pairing identically to 1 [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Panel 3 confirms 0/28 k=2, 0/28 k=3, linear OLS ~ 1.0 embedding degree,
+        28,000/28,000 commutation and self-pairing collapse, AUC in [0.47, 0.53],
+        MI_bc <= 0.010 bits, and 0/28 F_{p^2} distortion maps [pcc:unverified].
+      verdict: >-
+        Core obstruction confirmed: cold ordinary prime-order E(F_p) faces both Verheul
+        distortion non-existence and exponential embedding degree k = Theta(N),
+        preserving Omega(sqrt(N)) hardness [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        lean/VerheulDistortionWeilDegenEcWall.lean builds in < 15 s under v4.34.1 with
+        >= 120 public theorems, 0 sorry, and standard axioms [propext, Quot.sound] only
+        [pcc:unverified].
+      verdict: >-
+        Formal alternation, Verheul commutation, ordinary k=2 impossibility, and
+        secp256k1 2^{256} walls machine-checked in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any recovered discrete logarithm fails [k_rec]G == Q verification.
+    - Any Miller Weil/Tate bilinearity, alternation, or order-N check fails on controls.
+    - Any sorry, custom axiom, or native_decide appears in the Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_verheul_distortion_weil_degen_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_verheul_distortion_weil_degen_20261225/REPORT.md
+    - research/prime_field_verheul_distortion_weil_degen_20261225/REPORT.svg
+    - research/prime_field_verheul_distortion_weil_degen_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-verheul-distortion-weil-degen
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never
