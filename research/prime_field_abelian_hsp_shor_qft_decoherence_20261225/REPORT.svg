@@ -1,0 +1,286 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760">
+<style>
+  text { font-family: DejaVu Sans, Arial, Helvetica, sans-serif; fill: #18212b; }
+  .title { font-size: 16.0px; font-weight: 700; }
+  .subtitle { font-size: 9.6px; fill: #475569; }
+  .ptitle { font-size: 12.0px; font-weight: 700; fill: #0f172a; }
+  .axis { stroke: #334155; stroke-width: 1.1; }
+  .grid { stroke: #e2e8f0; stroke-width: 0.8; stroke-dasharray: 3,3; }
+  .tick { font-size: 9.0px; fill: #475569; }
+  .lbl { font-size: 9.6px; font-weight: 600; fill: #334155; }
+  .note { font-size: 8.6px; fill: #334155; }
+  .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+</style>
+<rect x="0" y="0" width="1120" height="760" fill="#f8fafc"/>
+<text x="24" y="28" class="title">Wave 88C: Abelian HSP Shor QFT Interference, Phase Decoherence Collapse, &amp; Classical Omega(N^2) Wall on E(F_p)</text>
+<text x="24" y="45" class="subtitle">PRIME-ABELIAN-HSP-SHOR-QFT-DECOHERENCE-VS-CLASSICAL-20261225 | P1/P2: 16/16 exact &amp; pow-2 QFT+CF verified | P3A: 96/96 dephasing err &lt; 1e-15 | P3B: 28 cold curves 0/28 rec | P4: 176/176 rho | P5: 144 Lean 4 thms (0 sorry) [pcc:unverified]</text>
+<rect x="20" y="58" width="530" height="326" class="card"/>
+<rect x="570" y="58" width="530" height="326" class="card"/>
+<rect x="20" y="404" width="530" height="336" class="card"/>
+<rect x="570" y="404" width="530" height="336" class="card"/>
+<text x="34" y="80" class="ptitle">A. Quantum Positive Controls: 1-Shot Key Recovery (16 Curves, N in [17,127])</text>
+<line x1="76" y1="318.5" x2="530" y2="318.5" class="grid"/>
+<text x="69" y="321.5" text-anchor="end" class="tick">0.4</text>
+<line x1="76" y1="283.5" x2="530" y2="283.5" class="grid"/>
+<text x="69" y="286.5" text-anchor="end" class="tick">0.5</text>
+<line x1="76" y1="248.5" x2="530" y2="248.5" class="grid"/>
+<text x="69" y="251.5" text-anchor="end" class="tick">0.6</text>
+<line x1="76" y1="213.5" x2="530" y2="213.5" class="grid"/>
+<text x="69" y="216.5" text-anchor="end" class="tick">0.7</text>
+<line x1="76" y1="178.5" x2="530" y2="178.5" class="grid"/>
+<text x="69" y="181.5" text-anchor="end" class="tick">0.8</text>
+<line x1="76" y1="143.5" x2="530" y2="143.5" class="grid"/>
+<text x="69" y="146.5" text-anchor="end" class="tick">0.9</text>
+<line x1="76" y1="108.5" x2="530" y2="108.5" class="grid"/>
+<text x="69" y="111.5" text-anchor="end" class="tick">1.0</text>
+<line x1="106.3" y1="98" x2="106.3" y2="336" class="grid"/>
+<text x="106.3" y="350" text-anchor="middle" class="tick">20</text>
+<line x1="181.9" y1="98" x2="181.9" y2="336" class="grid"/>
+<text x="181.9" y="350" text-anchor="middle" class="tick">40</text>
+<line x1="257.6" y1="98" x2="257.6" y2="336" class="grid"/>
+<text x="257.6" y="350" text-anchor="middle" class="tick">60</text>
+<line x1="333.3" y1="98" x2="333.3" y2="336" class="grid"/>
+<text x="333.3" y="350" text-anchor="middle" class="tick">80</text>
+<line x1="408.9" y1="98" x2="408.9" y2="336" class="grid"/>
+<text x="408.9" y="350" text-anchor="middle" class="tick">100</text>
+<line x1="484.6" y1="98" x2="484.6" y2="336" class="grid"/>
+<text x="484.6" y="350" text-anchor="middle" class="tick">120</text>
+<line x1="76" y1="98" x2="76" y2="336" class="axis"/>
+<line x1="76" y1="336" x2="530" y2="336" class="axis"/>
+<line x1="76" y1="174.8" x2="530" y2="174.8" stroke="#b45309" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="526" y="170.8" text-anchor="end" class="note" style="fill:#b45309">8/pi^2 = 0.811</text>
+<line x1="76" y1="316.7" x2="530" y2="316.7" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="526" y="312.7" text-anchor="end" class="note" style="fill:#94a3b8">4/pi^2 = 0.405</text>
+<path d="M94.9,129.1 L102.5,126.9 L117.6,123.7 L140.3,120.6 L147.9,119.8 L170.6,118.0 L185.7,117.0 L193.3,116.6 L208.4,115.9 L231.1,115.1 L261.4,114.2 L284.1,113.7 L306.8,113.3 L367.3,112.4 L412.7,112.0 L511.1,111.3" fill="none" stroke="#059669" stroke-width="2.0"/>
+<path d="M94.9,146.7 L102.5,148.5 L117.6,147.2 L140.3,153.6 L147.9,153.7 L170.6,138.5 L185.7,140.0 L193.3,139.8 L208.4,140.1 L231.1,145.0 L261.4,148.0 L284.1,131.4 L306.8,133.3 L367.3,135.7 L412.7,139.2 L511.1,145.4" fill="none" stroke="#2563eb" stroke-width="1.7"/>
+<path d="M94.9,135.1 L102.5,143.0 L117.6,127.5 L140.3,125.5 L147.9,157.0 L170.6,138.5 L185.7,158.7 L193.3,109.5 L208.4,128.7 L231.1,125.6 L261.4,158.0 L284.1,135.4 L306.8,118.5 L367.3,172.5 L412.7,136.0 L511.1,109.9" fill="none" stroke="#7c3aed" stroke-width="1.7"/>
+<circle cx="94.9" cy="129.1" r="3.0" fill="#059669" stroke="#fff" stroke-width="0.5"/>
+<circle cx="102.5" cy="126.9" r="3.0" fill="#059669" stroke="#fff" stroke-width="0.5"/>
+<circle cx="117.6" cy="123.7" r="3.0" fill="#059669" stroke="#fff" stroke-width="0.5"/>
+<circle cx="140.3" cy="120.6" r="3.0" fill="#059669" stroke="#fff" stroke-width="0.5"/>
+<circle cx="147.9" cy="119.8" r="3.0" fill="#059669" stroke="#fff" stroke-width="0.5"/>
+<circle cx="170.6" cy="118.0" r="3.0" fill="#059669" stroke="#fff" stroke-width="0.5"/>
+<circle cx="185.7" cy="117.0" r="3.0" fill="#059669" stroke="#fff" stroke-width="0.5"/>
+<circle cx="193.3" cy="116.6" r="3.0" fill="#059669" stroke="#fff" stroke-width="0.5"/>
+<circle cx="208.4" cy="115.9" r="3.0" fill="#059669" stroke="#fff" stroke-width="0.5"/>
+<circle cx="231.1" cy="115.1" r="3.0" fill="#059669" stroke="#fff" stroke-width="0.5"/>
+<circle cx="261.4" cy="114.2" r="3.0" fill="#059669" stroke="#fff" stroke-width="0.5"/>
+<circle cx="284.1" cy="113.7" r="3.0" fill="#059669" stroke="#fff" stroke-width="0.5"/>
+<circle cx="306.8" cy="113.3" r="3.0" fill="#059669" stroke="#fff" stroke-width="0.5"/>
+<circle cx="367.3" cy="112.4" r="3.0" fill="#059669" stroke="#fff" stroke-width="0.5"/>
+<circle cx="412.7" cy="112.0" r="3.0" fill="#059669" stroke="#fff" stroke-width="0.5"/>
+<circle cx="511.1" cy="111.3" r="3.0" fill="#059669" stroke="#fff" stroke-width="0.5"/>
+<rect x="92.3" y="144.1" width="5.2" height="5.2" fill="#2563eb" stroke="#fff" stroke-width="0.4"/>
+<rect x="99.9" y="145.9" width="5.2" height="5.2" fill="#2563eb" stroke="#fff" stroke-width="0.4"/>
+<rect x="115.0" y="144.6" width="5.2" height="5.2" fill="#2563eb" stroke="#fff" stroke-width="0.4"/>
+<rect x="137.7" y="151.0" width="5.2" height="5.2" fill="#2563eb" stroke="#fff" stroke-width="0.4"/>
+<rect x="145.3" y="151.1" width="5.2" height="5.2" fill="#2563eb" stroke="#fff" stroke-width="0.4"/>
+<rect x="168.0" y="135.9" width="5.2" height="5.2" fill="#2563eb" stroke="#fff" stroke-width="0.4"/>
+<rect x="183.1" y="137.4" width="5.2" height="5.2" fill="#2563eb" stroke="#fff" stroke-width="0.4"/>
+<rect x="190.7" y="137.2" width="5.2" height="5.2" fill="#2563eb" stroke="#fff" stroke-width="0.4"/>
+<rect x="205.8" y="137.5" width="5.2" height="5.2" fill="#2563eb" stroke="#fff" stroke-width="0.4"/>
+<rect x="228.5" y="142.4" width="5.2" height="5.2" fill="#2563eb" stroke="#fff" stroke-width="0.4"/>
+<rect x="258.8" y="145.4" width="5.2" height="5.2" fill="#2563eb" stroke="#fff" stroke-width="0.4"/>
+<rect x="281.5" y="128.8" width="5.2" height="5.2" fill="#2563eb" stroke="#fff" stroke-width="0.4"/>
+<rect x="304.2" y="130.7" width="5.2" height="5.2" fill="#2563eb" stroke="#fff" stroke-width="0.4"/>
+<rect x="364.7" y="133.1" width="5.2" height="5.2" fill="#2563eb" stroke="#fff" stroke-width="0.4"/>
+<rect x="410.1" y="136.6" width="5.2" height="5.2" fill="#2563eb" stroke="#fff" stroke-width="0.4"/>
+<rect x="508.5" y="142.8" width="5.2" height="5.2" fill="#2563eb" stroke="#fff" stroke-width="0.4"/>
+<circle cx="94.9" cy="135.1" r="2.7" fill="#7c3aed" stroke="#fff" stroke-width="0.4"/>
+<circle cx="102.5" cy="143.0" r="2.7" fill="#7c3aed" stroke="#fff" stroke-width="0.4"/>
+<circle cx="117.6" cy="127.5" r="2.7" fill="#7c3aed" stroke="#fff" stroke-width="0.4"/>
+<circle cx="140.3" cy="125.5" r="2.7" fill="#7c3aed" stroke="#fff" stroke-width="0.4"/>
+<circle cx="147.9" cy="157.0" r="2.7" fill="#7c3aed" stroke="#fff" stroke-width="0.4"/>
+<circle cx="170.6" cy="138.5" r="2.7" fill="#7c3aed" stroke="#fff" stroke-width="0.4"/>
+<circle cx="185.7" cy="158.7" r="2.7" fill="#7c3aed" stroke="#fff" stroke-width="0.4"/>
+<circle cx="193.3" cy="109.5" r="2.7" fill="#7c3aed" stroke="#fff" stroke-width="0.4"/>
+<circle cx="208.4" cy="128.7" r="2.7" fill="#7c3aed" stroke="#fff" stroke-width="0.4"/>
+<circle cx="231.1" cy="125.6" r="2.7" fill="#7c3aed" stroke="#fff" stroke-width="0.4"/>
+<circle cx="261.4" cy="158.0" r="2.7" fill="#7c3aed" stroke="#fff" stroke-width="0.4"/>
+<circle cx="284.1" cy="135.4" r="2.7" fill="#7c3aed" stroke="#fff" stroke-width="0.4"/>
+<circle cx="306.8" cy="118.5" r="2.7" fill="#7c3aed" stroke="#fff" stroke-width="0.4"/>
+<circle cx="367.3" cy="172.5" r="2.7" fill="#7c3aed" stroke="#fff" stroke-width="0.4"/>
+<circle cx="412.7" cy="136.0" r="2.7" fill="#7c3aed" stroke="#fff" stroke-width="0.4"/>
+<circle cx="511.1" cy="109.9" r="2.7" fill="#7c3aed" stroke="#fff" stroke-width="0.4"/>
+<rect x="84" y="204" width="252" height="56" fill="#ffffff" fill-opacity="0.94" stroke="#e2e8f0" rx="4"/>
+<line x1="90" y1="215" x2="103" y2="215" stroke="#059669" stroke-width="2.2"/>
+<text x="108" y="218" class="note">Exact QFT_(N x N): (N-1)/N (16/16, off &lt; 1e-32)</text>
+<line x1="90" y1="230" x2="103" y2="230" stroke="#2563eb" stroke-width="2.2"/>
+<text x="108" y="233" class="note">Pow-2 QFT_(2^m x 2^m): mean 0.902 (16/16)</text>
+<line x1="90" y1="245" x2="103" y2="245" stroke="#7c3aed" stroke-width="2.2"/>
+<text x="108" y="248" class="note">1D QFT_(2^m) + Legendre CF: mean 0.921 (16/16)</text>
+<text x="303.0" y="372" text-anchor="middle" class="lbl">Prime curve order N</text>
+<text x="35" y="217.0" text-anchor="middle" class="lbl" transform="rotate(-90 35 217.0)">Single-shot recovery probability</text>
+<text x="584" y="80" class="ptitle">B. Phase Decoherence Collapse: P_dual(gamma) = (1 - gamma) + gamma/N</text>
+<line x1="626" y1="336.0" x2="1080" y2="336.0" class="grid"/>
+<text x="619" y="339.0" text-anchor="end" class="tick">0.0</text>
+<line x1="626" y1="288.4" x2="1080" y2="288.4" class="grid"/>
+<text x="619" y="291.4" text-anchor="end" class="tick">0.2</text>
+<line x1="626" y1="240.8" x2="1080" y2="240.8" class="grid"/>
+<text x="619" y="243.8" text-anchor="end" class="tick">0.4</text>
+<line x1="626" y1="193.2" x2="1080" y2="193.2" class="grid"/>
+<text x="619" y="196.2" text-anchor="end" class="tick">0.6</text>
+<line x1="626" y1="145.6" x2="1080" y2="145.6" class="grid"/>
+<text x="619" y="148.6" text-anchor="end" class="tick">0.8</text>
+<line x1="626" y1="98.0" x2="1080" y2="98.0" class="grid"/>
+<text x="619" y="101.0" text-anchor="end" class="tick">1.0</text>
+<line x1="626.0" y1="98" x2="626.0" y2="336" class="grid"/>
+<text x="626.0" y="350" text-anchor="middle" class="tick">0.0</text>
+<line x1="716.8" y1="98" x2="716.8" y2="336" class="grid"/>
+<text x="716.8" y="350" text-anchor="middle" class="tick">0.2</text>
+<line x1="807.6" y1="98" x2="807.6" y2="336" class="grid"/>
+<text x="807.6" y="350" text-anchor="middle" class="tick">0.4</text>
+<line x1="898.4" y1="98" x2="898.4" y2="336" class="grid"/>
+<text x="898.4" y="350" text-anchor="middle" class="tick">0.6</text>
+<line x1="989.2" y1="98" x2="989.2" y2="336" class="grid"/>
+<text x="989.2" y="350" text-anchor="middle" class="tick">0.8</text>
+<line x1="1080.0" y1="98" x2="1080.0" y2="336" class="grid"/>
+<text x="1080.0" y="350" text-anchor="middle" class="tick">1.0</text>
+<line x1="626" y1="98" x2="626" y2="336" class="axis"/>
+<line x1="626" y1="336" x2="1080" y2="336" class="axis"/>
+<path d="M626.0,98.0 L716.8,142.8 L807.6,187.6 L898.4,232.4 L989.2,277.2 L1080.0,322.0" fill="none" stroke="#d97706" stroke-width="2.0" stroke-dasharray="4,2"/>
+<path d="M626.0,98.0 L716.8,144.4 L807.6,190.8 L898.4,237.1 L989.2,283.5 L1080.0,329.9" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+<path d="M626.0,98.0 L716.8,145.2 L807.6,192.5 L898.4,239.7 L989.2,286.9 L1080.0,334.1" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+<circle cx="626.0" cy="98.0" r="3.2" fill="#d97706" stroke="#fff" stroke-width="0.6"/>
+<circle cx="716.8" cy="142.8" r="3.2" fill="#d97706" stroke="#fff" stroke-width="0.6"/>
+<circle cx="807.6" cy="187.6" r="3.2" fill="#d97706" stroke="#fff" stroke-width="0.6"/>
+<circle cx="898.4" cy="232.4" r="3.2" fill="#d97706" stroke="#fff" stroke-width="0.6"/>
+<circle cx="989.2" cy="277.2" r="3.2" fill="#d97706" stroke="#fff" stroke-width="0.6"/>
+<circle cx="1080.0" cy="322.0" r="3.2" fill="#d97706" stroke="#fff" stroke-width="0.6"/>
+<circle cx="626.0" cy="98.0" r="3.4" fill="#2563eb" stroke="#fff" stroke-width="0.6"/>
+<circle cx="716.8" cy="144.4" r="3.4" fill="#2563eb" stroke="#fff" stroke-width="0.6"/>
+<circle cx="807.6" cy="190.8" r="3.4" fill="#2563eb" stroke="#fff" stroke-width="0.6"/>
+<circle cx="898.4" cy="237.1" r="3.4" fill="#2563eb" stroke="#fff" stroke-width="0.6"/>
+<circle cx="989.2" cy="283.5" r="3.4" fill="#2563eb" stroke="#fff" stroke-width="0.6"/>
+<circle cx="1080.0" cy="329.9" r="3.4" fill="#2563eb" stroke="#fff" stroke-width="0.6"/>
+<rect x="623.0" y="95.0" width="6.0" height="6.0" fill="#dc2626" stroke="#fff" stroke-width="0.5"/>
+<rect x="713.8" y="142.2" width="6.0" height="6.0" fill="#dc2626" stroke="#fff" stroke-width="0.5"/>
+<rect x="804.6" y="189.5" width="6.0" height="6.0" fill="#dc2626" stroke="#fff" stroke-width="0.5"/>
+<rect x="895.4" y="236.7" width="6.0" height="6.0" fill="#dc2626" stroke="#fff" stroke-width="0.5"/>
+<rect x="986.2" y="283.9" width="6.0" height="6.0" fill="#dc2626" stroke="#fff" stroke-width="0.5"/>
+<rect x="1077.0" y="331.1" width="6.0" height="6.0" fill="#dc2626" stroke="#fff" stroke-width="0.5"/>
+<text x="636.0" y="112.0" class="note" style="fill:#047857;font-weight:700">gamma=0 (Pure Quantum): P_dual = 1.0000</text>
+<text x="1074.0" y="320.1" text-anchor="end" class="note" style="fill:#b91c1c;font-weight:700">gamma=1 (Classical): 1/127 = 0.0079</text>
+<rect x="800" y="108" width="250" height="58" fill="#ffffff" fill-opacity="0.94" stroke="#e2e8f0" rx="4"/>
+<line x1="806" y1="119" x2="819" y2="119" stroke="#d97706" stroke-width="2.2"/>
+<text x="824" y="122" class="note">N = 17: collapses 1.000 -&gt; 0.0588 (1/17)</text>
+<line x1="806" y1="134" x2="819" y2="134" stroke="#2563eb" stroke-width="2.2"/>
+<text x="824" y="137" class="note">16-curve mean: 1.000 -&gt; 0.0257 (err &lt; 1e-15)</text>
+<line x1="806" y1="149" x2="819" y2="149" stroke="#dc2626" stroke-width="2.2"/>
+<text x="824" y="152" class="note">N = 127: collapses 1.000 -&gt; 0.0079 (1/127)</text>
+<text x="853.0" y="372" text-anchor="middle" class="lbl">Dephasing strength gamma (0 = coherent quantum, 1 = classical mixture)</text>
+<text x="585" y="217.0" text-anchor="middle" class="lbl" transform="rotate(-90 585 217.0)">Dual-line mass P_dual(gamma)</text>
+<text x="34" y="426" class="ptitle">C. 28 Cold Curves (12b..18b): Collision-Free K-Query Classical QFT Probe</text>
+<rect x="80" y="525.3" width="446" height="85.4" fill="#dcfce7" fill-opacity="0.55"/>
+<text x="522" y="536.3" text-anchor="end" class="note" style="fill:#166534">Preregistered null band [0.493, 0.507]</text>
+<line x1="80" y1="690.0" x2="526" y2="690.0" stroke="#e2e8f0" stroke-width="1.0" stroke-dasharray="2,3"/>
+<text x="73" y="693.0" text-anchor="end" class="tick">0.480</text>
+<line x1="80" y1="629.0" x2="526" y2="629.0" stroke="#e2e8f0" stroke-width="1.0" stroke-dasharray="2,3"/>
+<text x="73" y="632.0" text-anchor="end" class="tick">0.490</text>
+<line x1="80" y1="568.0" x2="526" y2="568.0" stroke="#dc2626" stroke-width="1.0" stroke-dasharray="4,3"/>
+<text x="73" y="571.0" text-anchor="end" class="tick">0.500</text>
+<line x1="80" y1="507.0" x2="526" y2="507.0" stroke="#e2e8f0" stroke-width="1.0" stroke-dasharray="2,3"/>
+<text x="73" y="510.0" text-anchor="end" class="tick">0.510</text>
+<line x1="80" y1="446.0" x2="526" y2="446.0" stroke="#e2e8f0" stroke-width="1.0" stroke-dasharray="2,3"/>
+<text x="73" y="449.0" text-anchor="end" class="tick">0.520</text>
+<line x1="80" y1="446" x2="80" y2="690" class="axis"/>
+<line x1="80" y1="690" x2="526" y2="690" class="axis"/>
+<line x1="135.8" y1="605.6" x2="135.8" y2="564.8" stroke="#2563eb" stroke-width="2.2"/>
+<line x1="130.8" y1="605.6" x2="140.8" y2="605.6" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="130.8" y1="564.8" x2="140.8" y2="564.8" stroke="#2563eb" stroke-width="1.5"/>
+<circle cx="135.8" cy="585.2" r="4.5" fill="#2563eb" stroke="#fff" stroke-width="0.8"/>
+<text x="135.8" y="704" text-anchor="middle" class="tick">K=32</text>
+<text x="135.8" y="557.8" text-anchor="middle" class="note" style="font-weight:600">0.4972</text>
+<text x="135.8" y="618.6" text-anchor="middle" class="note">MI=4.5e-05</text>
+<text x="135.8" y="717" text-anchor="middle" class="note" style="fill:#b91c1c">0/28 rec</text>
+<line x1="247.2" y1="576.0" x2="247.2" y2="535.2" stroke="#2563eb" stroke-width="2.2"/>
+<line x1="242.2" y1="576.0" x2="252.2" y2="576.0" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="242.2" y1="535.2" x2="252.2" y2="535.2" stroke="#2563eb" stroke-width="1.5"/>
+<circle cx="247.2" cy="555.6" r="4.5" fill="#2563eb" stroke="#fff" stroke-width="0.8"/>
+<text x="247.2" y="704" text-anchor="middle" class="tick">K=64</text>
+<text x="247.2" y="528.2" text-anchor="middle" class="note" style="font-weight:600">0.5020</text>
+<text x="247.2" y="589.0" text-anchor="middle" class="note">MI=0.0e+00</text>
+<text x="247.2" y="717" text-anchor="middle" class="note" style="fill:#b91c1c">0/28 rec</text>
+<line x1="358.8" y1="570.5" x2="358.8" y2="529.8" stroke="#2563eb" stroke-width="2.2"/>
+<line x1="353.8" y1="570.5" x2="363.8" y2="570.5" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="353.8" y1="529.8" x2="363.8" y2="529.8" stroke="#2563eb" stroke-width="1.5"/>
+<circle cx="358.8" cy="550.1" r="4.5" fill="#2563eb" stroke="#fff" stroke-width="0.8"/>
+<text x="358.8" y="704" text-anchor="middle" class="tick">K=128</text>
+<text x="358.8" y="522.8" text-anchor="middle" class="note" style="font-weight:600">0.5029</text>
+<text x="358.8" y="583.5" text-anchor="middle" class="note">MI=0.0e+00</text>
+<text x="358.8" y="717" text-anchor="middle" class="note" style="fill:#b91c1c">0/28 rec</text>
+<line x1="470.2" y1="582.3" x2="470.2" y2="541.5" stroke="#2563eb" stroke-width="2.2"/>
+<line x1="465.2" y1="582.3" x2="475.2" y2="582.3" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="465.2" y1="541.5" x2="475.2" y2="541.5" stroke="#2563eb" stroke-width="1.5"/>
+<circle cx="470.2" cy="561.9" r="4.5" fill="#2563eb" stroke="#fff" stroke-width="0.8"/>
+<text x="470.2" y="704" text-anchor="middle" class="tick">K=256</text>
+<text x="470.2" y="534.5" text-anchor="middle" class="note" style="font-weight:600">0.5010</text>
+<text x="470.2" y="595.3" text-anchor="middle" class="note">MI=0.0e+00</text>
+<text x="470.2" y="717" text-anchor="middle" class="note" style="fill:#b91c1c">0/28 rec</text>
+<text x="303.0" y="730" text-anchor="middle" class="lbl">Classical collision-free oracle queries K (28,672 pos + 28,672 neg / K)</text>
+<text x="35" y="568.0" text-anchor="middle" class="lbl" transform="rotate(-90 35 568.0)">Dual-line vs off-line AUC (95% CI)</text>
+<text x="584" y="426" class="ptitle">D. Resource Wall (n = 12..256b): Classical QFT vs Rho vs Quantum Shor</text>
+<line x1="628" y1="690.0" x2="1078" y2="690.0" class="grid"/>
+<text x="621" y="693.0" text-anchor="end" class="tick">2^0</text>
+<line x1="628" y1="646.4" x2="1078" y2="646.4" class="grid"/>
+<text x="621" y="649.4" text-anchor="end" class="tick">2^100</text>
+<line x1="628" y1="602.9" x2="1078" y2="602.9" class="grid"/>
+<text x="621" y="605.9" text-anchor="end" class="tick">2^200</text>
+<line x1="628" y1="559.3" x2="1078" y2="559.3" class="grid"/>
+<text x="621" y="562.3" text-anchor="end" class="tick">2^300</text>
+<line x1="628" y1="515.7" x2="1078" y2="515.7" class="grid"/>
+<text x="621" y="518.7" text-anchor="end" class="tick">2^400</text>
+<line x1="628" y1="472.1" x2="1078" y2="472.1" class="grid"/>
+<text x="621" y="475.1" text-anchor="end" class="tick">2^500</text>
+<line x1="628.0" y1="446" x2="628.0" y2="690" class="grid"/>
+<text x="628.0" y="704" text-anchor="middle" class="tick">0b</text>
+<line x1="736.3" y1="446" x2="736.3" y2="690" class="grid"/>
+<text x="736.3" y="704" text-anchor="middle" class="tick">64b</text>
+<line x1="844.5" y1="446" x2="844.5" y2="690" class="grid"/>
+<text x="844.5" y="704" text-anchor="middle" class="tick">128b</text>
+<line x1="952.8" y1="446" x2="952.8" y2="690" class="grid"/>
+<text x="952.8" y="704" text-anchor="middle" class="tick">192b</text>
+<line x1="1061.1" y1="446" x2="1061.1" y2="690" class="grid"/>
+<text x="1061.1" y="704" text-anchor="middle" class="tick">256b</text>
+<line x1="628" y1="446" x2="628" y2="690" class="axis"/>
+<line x1="628" y1="690" x2="1078" y2="690" class="axis"/>
+<path d="M648.3,677.1 L658.5,671.6 L682.1,659.1 L736.3,630.7 L844.5,574.5 L952.8,518.5 L1006.9,490.5 L1061.1,462.6" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+<path d="M648.3,687.5 L658.5,686.2 L682.1,683.1 L736.3,676.1 L844.5,662.2 L952.8,648.2 L1006.9,641.3 L1061.1,634.3" fill="none" stroke="#059669" stroke-width="2.2"/>
+<path d="M648.3,679.9 L658.5,679.1 L682.1,678.0 L736.3,676.6 L844.5,675.3 L952.8,674.5 L1006.9,674.2 L1061.1,673.9" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="5,3"/>
+<circle cx="648.3" cy="677.1" r="3.2" fill="#dc2626" stroke="#fff" stroke-width="0.5"/>
+<circle cx="658.5" cy="671.6" r="3.2" fill="#dc2626" stroke="#fff" stroke-width="0.5"/>
+<circle cx="682.1" cy="659.1" r="3.2" fill="#dc2626" stroke="#fff" stroke-width="0.5"/>
+<circle cx="736.3" cy="630.7" r="3.2" fill="#dc2626" stroke="#fff" stroke-width="0.5"/>
+<circle cx="844.5" cy="574.5" r="3.2" fill="#dc2626" stroke="#fff" stroke-width="0.5"/>
+<circle cx="952.8" cy="518.5" r="3.2" fill="#dc2626" stroke="#fff" stroke-width="0.5"/>
+<circle cx="1006.9" cy="490.5" r="3.2" fill="#dc2626" stroke="#fff" stroke-width="0.5"/>
+<circle cx="1061.1" cy="462.6" r="3.2" fill="#dc2626" stroke="#fff" stroke-width="0.5"/>
+<rect x="645.5" y="684.7" width="5.6" height="5.6" fill="#059669" stroke="#fff" stroke-width="0.5"/>
+<rect x="655.7" y="683.4" width="5.6" height="5.6" fill="#059669" stroke="#fff" stroke-width="0.5"/>
+<rect x="679.3" y="680.3" width="5.6" height="5.6" fill="#059669" stroke="#fff" stroke-width="0.5"/>
+<rect x="733.5" y="673.3" width="5.6" height="5.6" fill="#059669" stroke="#fff" stroke-width="0.5"/>
+<rect x="841.7" y="659.4" width="5.6" height="5.6" fill="#059669" stroke="#fff" stroke-width="0.5"/>
+<rect x="950.0" y="645.4" width="5.6" height="5.6" fill="#059669" stroke="#fff" stroke-width="0.5"/>
+<rect x="1004.1" y="638.5" width="5.6" height="5.6" fill="#059669" stroke="#fff" stroke-width="0.5"/>
+<rect x="1058.3" y="631.5" width="5.6" height="5.6" fill="#059669" stroke="#fff" stroke-width="0.5"/>
+<circle cx="648.3" cy="679.9" r="3.0" fill="#7c3aed" stroke="#fff" stroke-width="0.5"/>
+<circle cx="658.5" cy="679.1" r="3.0" fill="#7c3aed" stroke="#fff" stroke-width="0.5"/>
+<circle cx="682.1" cy="678.0" r="3.0" fill="#7c3aed" stroke="#fff" stroke-width="0.5"/>
+<circle cx="736.3" cy="676.6" r="3.0" fill="#7c3aed" stroke="#fff" stroke-width="0.5"/>
+<circle cx="844.5" cy="675.3" r="3.0" fill="#7c3aed" stroke="#fff" stroke-width="0.5"/>
+<circle cx="952.8" cy="674.5" r="3.0" fill="#7c3aed" stroke="#fff" stroke-width="0.5"/>
+<circle cx="1006.9" cy="674.2" r="3.0" fill="#7c3aed" stroke="#fff" stroke-width="0.5"/>
+<circle cx="1061.1" cy="673.9" r="3.0" fill="#7c3aed" stroke="#fff" stroke-width="0.5"/>
+<text x="1055.1" y="476.6" text-anchor="end" class="note" style="fill:#b91c1c;font-weight:700">2^522 (Classical QFT)</text>
+<text x="1055.1" y="627.3" text-anchor="end" class="note" style="fill:#047857;font-weight:700">2^127.8 (Pollard rho)</text>
+<text x="1055.1" y="666.9" text-anchor="end" class="note" style="fill:#6d28d9;font-weight:700">2^36.9 Toffoli (2330 q)</text>
+<rect x="636" y="452" width="268" height="62" fill="#ffffff" fill-opacity="0.94" stroke="#e2e8f0" rx="4"/>
+<line x1="642" y1="463" x2="655" y2="463" stroke="#dc2626" stroke-width="2.2"/>
+<text x="660" y="466" class="note">Classical QFT sim: 2^(2n) (live OLS 3.00 ops)</text>
+<line x1="642" y1="479" x2="655" y2="479" stroke="#059669" stroke-width="2.2"/>
+<text x="660" y="482" class="note">Classical Pollard rho: 2^(n/2) (cold OLS 0.56)</text>
+<line x1="642" y1="495" x2="655" y2="495" stroke="#7c3aed" stroke-width="2.2"/>
+<text x="660" y="498" class="note">Quantum Shor (Roetteler 2017): 448 n^3 log2 n</text>
+<text x="853.0" y="730" text-anchor="middle" class="lbl">Prime-order curve bit-length n = log2(N)</text>
+<text x="585" y="568.0" text-anchor="middle" class="lbl" transform="rotate(-90 585 568.0)">Work complexity (log2 ops)</text>
+</svg>
