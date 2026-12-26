@@ -76,3 +76,13 @@ Package the result in `isogeny-labs/artifacts` with a scoped verifier.
 Run differential arithmetic controls and a 12-bit four-arm smoke. Independent review must verify the
 batch formulas, exceptional cases, exact counter coverage, and baseline reproduction before the full
 96-cell ladder. Do not infer outcomes from operation-count estimates alone.
+
+## Pre-outcome instrumentation amendment
+
+The report includes `candidate_batches`, incremented once for each non-infinity walk state sent to
+`sub_points_batch`; it is zero in D0/P8. The one-inverse bound applies to the shared nonzero-denominator
+batch. Equal-abscissa exceptional cases remain on the existing `sub_point` path, so subtraction of an
+inverse point can additionally perform the existing affine doubling inversion. The differential control
+therefore allows one shared inverse plus one for each such doubling exception and checks exact points for
+every scalar on the control subgroup. This amendment adds diagnostics only and changes no arm, cap,
+admission rule, or endpoint.

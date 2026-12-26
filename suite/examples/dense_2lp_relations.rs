@@ -36,6 +36,8 @@ enum DenseArm {
     P8w,
     D0x,
     P8x,
+    D0b,
+    P8b,
 }
 
 #[derive(Clone, Debug, Default, Serialize)]
@@ -95,6 +97,7 @@ struct Report {
     natural_partials: usize,
     total_extra_terms: usize,
     max_extra_terms: usize,
+    candidate_batches: usize,
 }
 
 #[derive(Clone)]
@@ -478,6 +481,7 @@ struct MultiBaseStats {
     natural_partials: usize,
     total_extra_terms: usize,
     max_extra_terms: usize,
+    candidate_batches: usize,
 }
 
 fn dense_arm(
@@ -489,6 +493,7 @@ fn dense_arm(
     base_period: usize,
     base_budget: usize,
     priming: usize,
+    batch_candidates: bool,
 ) -> (Dense2lpCollector, usize, MultiBaseStats) {
     let base = FactorBase::build(&public.curve, b).expect("frozen factor base");
     let pool = build_disjoint_pool(&public.curve, &base, pool_size).expect("frozen pool");
@@ -540,12 +545,23 @@ fn dense_arm(
         if walk.walk.point.inf {
             continue;
         }
-        for i in 0..b {
-            let residual = collector
+        let residuals = batch_candidates.then(|| {
+            stats.candidate_batches += 1;
+            collector
                 .base
                 .public
                 .curve
-                .sub_point(&walk.walk.point, &collector.base.base.points[i]);
+                .sub_points_batch(&walk.walk.point, &collector.base.base.points)
+        });
+        for i in 0..b {
+            let residual = match &residuals {
+                Some(points) => points[i],
+                None => collector
+                    .base
+                    .public
+                    .curve
+                    .sub_point(&walk.walk.point, &collector.base.base.points[i]),
+            };
             if residual.inf {
                 continue;
             }
@@ -1219,7 +1235,9 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
         | DenseArm::D0w
         | DenseArm::P8w
         | DenseArm::D0x
-        | DenseArm::P8x => {
+        | DenseArm::P8x
+        | DenseArm::D0b
+        | DenseArm::P8b => {
             base_period = match arm {
                 DenseArm::M2 | DenseArm::B4 | DenseArm::B8 => 2,
                 DenseArm::M4 => 4,
@@ -1232,7 +1250,8 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
                 | DenseArm::P8c
                 | DenseArm::P8j
                 | DenseArm::P8w
-                | DenseArm::P8x => 8,
+                | DenseArm::P8x
+                | DenseArm::P8b => 8,
                 DenseArm::M2 | DenseArm::M4 | DenseArm::Dense2lp => usize::MAX,
                 _ => 0,
             };
@@ -1250,9 +1269,11 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
                     | DenseArm::P8c
                     | DenseArm::P8j
                     | DenseArm::P8w
-                    | DenseArm::P8x => 8,
+                    | DenseArm::P8x
+                    | DenseArm::P8b => 8,
                     _ => 0,
                 },
+                matches!(arm, DenseArm::D0b | DenseArm::P8b),
             );
             multi_stats = stats;
             let (graph_summary, nulls, null_work) = null_analysis(&dense, bits, seed);
@@ -1322,7 +1343,9 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
         && replay_outcome.target_replayed;
     let unique_edges = graph.as_ref().map(|summary| summary.edges).unwrap_or(0);
     let report = Report {
-        schema: if matches!(arm, DenseArm::D0x | DenseArm::P8x) {
+        schema: if matches!(arm, DenseArm::D0b | DenseArm::P8b) {
+            "batched-residuals-row/v1"
+        } else if matches!(arm, DenseArm::D0x | DenseArm::P8x) {
             "wide-window-replay-row/v1"
         } else if matches!(arm, DenseArm::D0w | DenseArm::P8w) {
             "windowed-replay-row/v1"
@@ -1380,6 +1403,7 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
         natural_partials: multi_stats.natural_partials,
         total_extra_terms: multi_stats.total_extra_terms,
         max_extra_terms: multi_stats.max_extra_terms,
+        candidate_batches: multi_stats.candidate_batches,
     };
     (report, replay)
 }
@@ -1404,6 +1428,8 @@ fn parse_arm(value: &str) -> DenseArm {
         "p8w" => DenseArm::P8w,
         "d0x" => DenseArm::D0x,
         "p8x" => DenseArm::P8x,
+        "d0b" => DenseArm::D0b,
+        "p8b" => DenseArm::P8b,
         _ => panic!("unknown arm"),
     }
 }
@@ -1757,6 +1783,31 @@ mod multibase_tests {
                 .failed
                 > 0
         );
+    }
+
+    #[test]
+    fn batched_candidate_cell_preserves_documents_and_replay() {
+        let (baseline, baseline_document) = run_cell(12, 11, DenseArm::D0);
+        let (batched, batched_document) = run_cell(12, 11, DenseArm::D0b);
+        assert!(baseline.complete, "baseline not admitted: {baseline:?}");
+        assert!(batched.complete, "batched not admitted: {batched:?}");
+        assert_eq!(baseline.candidate_batches, 0);
+        assert!(batched.candidate_batches > 0);
+        assert!(batched.candidate_batches <= batched.total_steps);
+        assert_eq!(
+            serde_json::to_vec(&baseline_document).unwrap(),
+            serde_json::to_vec(&batched_document).unwrap()
+        );
+        assert_eq!(
+            baseline.independent_replay_work,
+            batched.independent_replay_work
+        );
+        assert!(batched.producer_work.fp_inv < baseline.producer_work.fp_inv);
+        assert!(batched.complete_work < baseline.complete_work);
+        let outcome = batched_document.verify();
+        assert_eq!(outcome.replayed, outcome.relations);
+        assert_eq!(outcome.partials_replayed, outcome.partials);
+        assert!(outcome.target_replayed);
     }
 
     #[test]

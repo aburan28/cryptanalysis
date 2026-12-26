@@ -464,6 +464,32 @@ impl CountedCurve {
         self.add_point(u, &self.neg(v))
     }
 
+    pub fn sub_points_batch(&self, u: &Pt, points: &[Pt]) -> Vec<Pt> {
+        let mut output = Vec::with_capacity(points.len());
+        let mut denominators = Vec::new();
+        let mut batched_indices = Vec::new();
+        for (index, point) in points.iter().enumerate() {
+            if u.inf || point.inf || u.x == point.x {
+                output.push((index, self.sub_point(u, point)));
+                continue;
+            }
+            self.work.filter();
+            self.work.filter();
+            denominators.push(self.sub_f(u.x, point.x));
+            batched_indices.push((index, point));
+        }
+        let inverses =
+            batch_invert(self, &denominators).expect("distinct abscissas are invertible");
+        for ((index, point), inverse) in batched_indices.into_iter().zip(inverses) {
+            let lambda = self.mul_f(self.add_f(u.y, point.y), inverse);
+            let x = self.sub_f(self.sub_f(self.sqr_f(lambda), u.x), point.x);
+            let y = self.sub_f(self.mul_f(lambda, self.sub_f(u.x, x)), u.y);
+            output.push((index, Pt::affine(x, y)));
+        }
+        output.sort_unstable_by_key(|(index, _)| *index);
+        output.into_iter().map(|(_, point)| point).collect()
+    }
+
     pub fn mul_point(&self, point: &Pt, scalar: u64) -> Pt {
         let mut acc = Pt::INFINITY;
         if scalar == 0 || point.inf {
@@ -1402,6 +1428,37 @@ mod tests {
         for (&value, &inverse) in values.iter().zip(&batched) {
             assert_eq!(mul_raw(value, inverse, curve.p), 1);
             assert_eq!(inverse, curve.inv_f(value).unwrap());
+        }
+    }
+
+    #[test]
+    fn batched_residuals_match_individual_and_share_one_inverse() {
+        let raw = generate_instance(12, 11);
+        let curve = CountedCurve::from_raw(&raw.curve);
+        let points: Vec<_> = (0..=16)
+            .map(|scalar| curve.mul_point(&curve.g, scalar))
+            .collect();
+        for scalar in 0..curve.r {
+            let point = curve.mul_point(&curve.g, scalar);
+            let expected: Vec<_> = points
+                .iter()
+                .map(|other| curve.sub_point(&point, other))
+                .collect();
+            let doubling_exceptions = points
+                .iter()
+                .filter(|other| {
+                    !point.inf && !other.inf && point.x == other.x && point.y != other.y
+                })
+                .count() as u64;
+            let before = curve.work.snapshot();
+            let actual = curve.sub_points_batch(&point, &points);
+            let after = curve.work.snapshot();
+            assert_eq!(actual, expected);
+            assert!(
+                after.fp_inv - before.fp_inv <= 1 + doubling_exceptions,
+                "scalar={scalar}, inverses={}, doubling_exceptions={doubling_exceptions}",
+                after.fp_inv - before.fp_inv
+            );
         }
     }
 
