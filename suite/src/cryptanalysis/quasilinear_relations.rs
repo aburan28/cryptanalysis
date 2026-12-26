@@ -801,19 +801,23 @@ impl RankSystem {
     }
 
     pub fn insert(&mut self, work: &Work, row: Vec<u64>, rhs: u64) -> bool {
-        self.insert_impl(work, row, rhs, false, false, false)
+        self.insert_impl(work, row, rhs, false, false, false, false)
     }
 
     pub fn insert_sparse_normalized(&mut self, work: &Work, row: Vec<u64>, rhs: u64) -> bool {
-        self.insert_impl(work, row, rhs, true, false, false)
+        self.insert_impl(work, row, rhs, true, false, false, false)
     }
 
     pub fn insert_reduced(&mut self, work: &Work, row: Vec<u64>, rhs: u64) -> bool {
-        self.insert_impl(work, row, rhs, true, true, false)
+        self.insert_impl(work, row, rhs, true, true, false, false)
     }
 
     pub fn insert_signed(&mut self, work: &Work, row: Vec<u64>, rhs: u64) -> bool {
-        self.insert_impl(work, row, rhs, true, true, true)
+        self.insert_impl(work, row, rhs, true, true, true, false)
+    }
+
+    pub fn insert_cancelling(&mut self, work: &Work, row: Vec<u64>, rhs: u64) -> bool {
+        self.insert_impl(work, row, rhs, true, true, true, true)
     }
 
     fn mul_reduced(&self, work: &Work, a: u64, b: u64, reduced: bool, signed: bool) -> u64 {
@@ -837,7 +841,10 @@ impl RankSystem {
         self.mul(work, a, b)
     }
 
-    fn sub_reduced(&self, work: &Work, a: u64, b: u64, reduced: bool) -> u64 {
+    fn sub_reduced(&self, work: &Work, a: u64, b: u64, reduced: bool, cancel: bool) -> u64 {
+        if cancel && a == b {
+            return 0;
+        }
         if reduced && b == 0 {
             return a;
         }
@@ -852,6 +859,7 @@ impl RankSystem {
         sparse: bool,
         reduced: bool,
         signed: bool,
+        cancel: bool,
     ) -> bool {
         work.sge_la();
         assert_eq!(row.len(), self.columns);
@@ -861,11 +869,11 @@ impl RankSystem {
                 for (value, &pivot_value) in row.iter_mut().zip(pivot.iter()) {
                     if pivot_value != 0 {
                         let product = self.mul_reduced(work, factor, pivot_value, reduced, signed);
-                        *value = self.sub_reduced(work, *value, product, reduced);
+                        *value = self.sub_reduced(work, *value, product, reduced, cancel);
                     }
                 }
                 let product = self.mul_reduced(work, factor, *pivot_rhs, reduced, signed);
-                rhs = self.sub_reduced(work, rhs, product, reduced);
+                rhs = self.sub_reduced(work, rhs, product, reduced, cancel);
             }
         }
         let Some(column) = row.iter().position(|&value| value != 0) else {
@@ -890,10 +898,11 @@ impl RankSystem {
             if factor != 0 {
                 for &(index, value) in &support {
                     let product = scalar_mul_reduced(work, r, factor, value, reduced, signed);
-                    pivot[index] = scalar_sub_reduced(work, r, pivot[index], product, reduced);
+                    pivot[index] =
+                        scalar_sub_reduced(work, r, pivot[index], product, reduced, cancel);
                 }
                 let product = scalar_mul_reduced(work, r, factor, rhs, reduced, signed);
-                *pivot_rhs = scalar_sub_reduced(work, r, *pivot_rhs, product, reduced);
+                *pivot_rhs = scalar_sub_reduced(work, r, *pivot_rhs, product, reduced, cancel);
             }
         }
         self.pivots.push((column, row, rhs));
@@ -1029,7 +1038,10 @@ fn scalar_mul_reduced(work: &Work, r: u64, a: u64, b: u64, reduced: bool, signed
     scalar_mul(work, r, a, b)
 }
 
-fn scalar_sub_reduced(work: &Work, r: u64, a: u64, b: u64, reduced: bool) -> u64 {
+fn scalar_sub_reduced(work: &Work, r: u64, a: u64, b: u64, reduced: bool, cancel: bool) -> u64 {
+    if cancel && a == b {
+        return 0;
+    }
     if reduced && b == 0 {
         return a;
     }
@@ -1556,10 +1568,10 @@ mod tests {
         assert_eq!(system.mul_reduced(&work, 37, 0, true, false), 0);
         assert_eq!(system.mul_reduced(&work, 1, 37, true, false), 37);
         assert_eq!(system.mul_reduced(&work, 37, 1, true, false), 37);
-        assert_eq!(system.sub_reduced(&work, 37, 0, true), 37);
+        assert_eq!(system.sub_reduced(&work, 37, 0, true, false), 37);
         assert_eq!(work.snapshot().scalar_ops, before.scalar_ops);
         assert_eq!(system.mul_reduced(&work, 7, 8, true, false), 56);
-        assert_eq!(system.sub_reduced(&work, 7, 8, true), 100);
+        assert_eq!(system.sub_reduced(&work, 7, 8, true, false), 100);
         assert_eq!(work.snapshot().scalar_ops, before.scalar_ops + 2);
     }
 
@@ -1579,15 +1591,31 @@ mod tests {
     }
 
     #[test]
+    fn cancelling_subtraction_is_exact_zero_without_work() {
+        let work = Work::default();
+        let system = RankSystem::new(101, 1);
+        let before = work.snapshot();
+        assert_eq!(system.sub_reduced(&work, 0, 0, true, true), 0);
+        assert_eq!(system.sub_reduced(&work, 1, 1, true, true), 0);
+        assert_eq!(system.sub_reduced(&work, 100, 100, true, true), 0);
+        assert_eq!(system.sub_reduced(&work, 37, 37, true, true), 0);
+        assert_eq!(work.snapshot().scalar_ops, before.scalar_ops);
+        assert_eq!(system.sub_reduced(&work, 7, 8, true, true), 100);
+        assert_eq!(work.snapshot().scalar_ops, before.scalar_ops + 1);
+    }
+
+    #[test]
     fn sparse_normalization_preserves_rref_and_skips_only_zero_work() {
         let work = Work::default();
         let mut baseline = RankSystem::new(101, 6);
         let mut sparse = RankSystem::new(101, 6);
         let mut reduced = RankSystem::new(101, 6);
         let mut signed = RankSystem::new(101, 6);
+        let mut cancelling = RankSystem::new(101, 6);
         let mut saved = 0u64;
         let mut reduced_saved = 0u64;
         let mut signed_saved = 0u64;
+        let mut cancelling_saved = 0u64;
         for row_index in 0..16 {
             let mut row = Vec::new();
             let mut state = (row_index + 1) as u64;
@@ -1621,35 +1649,46 @@ mod tests {
             let reduced_independent = reduced.insert_reduced(&work, row.clone(), rhs);
             let after_reduced = work.snapshot();
             let before_signed = work.snapshot();
-            let signed_independent = signed.insert_signed(&work, row, rhs);
+            let signed_independent = signed.insert_signed(&work, row.clone(), rhs);
             let after_signed = work.snapshot();
+            let before_cancelling = work.snapshot();
+            let cancelling_independent = cancelling.insert_cancelling(&work, row, rhs);
+            let after_cancelling = work.snapshot();
             assert_eq!(baseline_independent, sparse_independent);
             assert_eq!(baseline_independent, reduced_independent);
             assert_eq!(baseline_independent, signed_independent);
+            assert_eq!(baseline_independent, cancelling_independent);
             assert_eq!(baseline.pivots, sparse.pivots);
             assert_eq!(baseline.pivots, reduced.pivots);
             assert_eq!(baseline.pivots, signed.pivots);
+            assert_eq!(baseline.pivots, cancelling.pivots);
             assert_eq!(baseline.solution(), sparse.solution());
             assert_eq!(baseline.solution(), reduced.solution());
             assert_eq!(baseline.solution(), signed.solution());
+            assert_eq!(baseline.solution(), cancelling.solution());
             let baseline_cost = after_baseline.scalar_ops - before_baseline.scalar_ops;
             let sparse_cost = after_sparse.scalar_ops - before_sparse.scalar_ops;
             let reduced_cost = after_reduced.scalar_ops - before_reduced.scalar_ops;
             let signed_cost = after_signed.scalar_ops - before_signed.scalar_ops;
+            let cancelling_cost = after_cancelling.scalar_ops - before_cancelling.scalar_ops;
             assert!(sparse_cost <= baseline_cost);
             assert!(reduced_cost <= sparse_cost);
             assert!(signed_cost <= reduced_cost);
+            assert!(cancelling_cost <= signed_cost);
             saved += baseline_cost - sparse_cost;
             reduced_saved += sparse_cost - reduced_cost;
             signed_saved += reduced_cost - signed_cost;
+            cancelling_saved += signed_cost - cancelling_cost;
         }
         assert!(saved > 0);
         assert!(reduced_saved > 0);
         assert!(signed_saved > 0);
+        assert!(cancelling_saved > 0);
         assert_eq!(baseline.rank(), 6);
         assert_eq!(baseline.solution(), sparse.solution());
         assert_eq!(baseline.solution(), reduced.solution());
         assert_eq!(baseline.solution(), signed.solution());
+        assert_eq!(baseline.solution(), cancelling.solution());
     }
 
     #[test]
