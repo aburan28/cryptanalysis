@@ -1,0 +1,6 @@
+name = "tateModuleGl2TorsionDegree"
+version = "0.1.0"
+defaultTargets = ["TateModuleGl2TorsionDegree"]
+
+[[lean_lib]]
+name = "TateModuleGl2TorsionDegree"

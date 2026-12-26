@@ -1,0 +1,209 @@
+schema: crypto.experiment/v1
+id: EXP-PKSW-001
+version: 1
+title: Character sums, Kohel-Shparlinski / Bombieri-Weil square-root cancellation, and spectral L_2 flatness on cold prime-order E(F_p)
+status: draft
+owner: antigravity-wave84c
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - exponential-sums
+  - kloosterman-sums
+  - gauss-sums
+  - weil-bound
+  - spectral-flatness
+  - parseval
+  - lean4
+links:
+  protocol: research/prime_field_exponential_sum_weil_flatness_20261225/PROTOCOL.md
+  results: research/prime_field_exponential_sum_weil_flatness_20261225/REPORT.md
+question:
+  summary: >-
+    Test rigorously whether discrete Fourier analysis, Walsh-Hadamard transforms, or
+    additive/multiplicative character sums expose any macroscopic spectral peak on cold
+    prime-order E(F_p) sequences k -> x([k]G), or whether Kohel-Shparlinski square-root
+    cancellation enforces Parseval flatness that collapses sub-sqrt(N) spectral SNR and
+    forces Omega(N) query complexity [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does Panel 1 verify 24/24 exact quadratic Gauss sums |G(p)|^2==p (<1e-9), 2400/2400
+        Kloosterman Weil bounds |Kl(a,b;p)|<=2*sqrt(p) with Sato-Tate semicircular law, and
+        20/20 exact F_p^+ additive Fourier Dirac spikes (amplitude 1.0000, >30 sigma, 20/20
+        exact k recovery) [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does Panel 2 verify 16/16 composite-order subgroup d|#E(F_p) periodic harmonic spikes
+        at c=j*(#E/d) (>15 sigma), 16/16 exact k mod d recovery, and AUC=1.0000 [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On cold prime-order E(F_p) curves (16 exhaustive 9..12b + 28 curves 12..18b with 28000
+        targets), do exact exponential and Legendre sums satisfy exact Parseval (<1e-7),
+        Kohel-Shparlinski max|S|/sqrt(N) in [2.0,4.5] with ~-0.50 normalized peak decay,
+        AUC in [0.493,0.507], MI_bc<=0.0002 bits, and M=128 SNR->0 collapse [pcc:unverified]?
+    - id: Q4
+      text: >-
+        In live benchmarks across 28 cold curves (12..18b), do pollard_rho_w16_neg (112/112)
+        and character_partition_rho_w16 (112/112) both scale ~0.50 with >1.5x fmul overhead
+        for character partitioning, while spectral_correlator_scan (28/28) scales ~1.00 and
+        loses on 28/28 curves (>100x at 18b) [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can Walsh-Hadamard orthogonality, Parseval/Plancherel, Pigeonhole L_inf flat-spectrum
+        Omega(N) query complexity, bijective permutation L_2 conservation, and Kloosterman
+        symmetry & scaling invariance be proved in zero-dep core Lean 4 v4.34.1 with >=105
+        theorems and 0 sorry in <15 s [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        24/24 Gauss sums verify |G(p)|^2==p (<1e-9), 2400/2400 Kloosterman sums satisfy
+        |Kl|<=2*sqrt(p) (0 violations) with semicircular moments, and 20/20 F_p^+ instances
+        yield exact Dirac amplitude 1.0000 (>30 sigma) and 20/20 recovery [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        16/16 composite-order curves (d in {3,5,7,11}) show harmonic spikes >15 sigma at
+        c=j*(#E/d), 16/16 exact k mod d recovery, and AUC=1.0000 [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        16 cold curves (9..12b) satisfy 100% Parseval (<1e-7), max|S|/sqrt(N) in [2.0,4.5]
+        with 0 macroscopic spikes, and normalized peak OLS slope in [-0.55,-0.38] [pcc:unverified].
+      confidence: 0.97
+    - id: P4
+      about: [Q3]
+      text: >-
+        28000 cold targets (12..18b) yield AUC in [0.493,0.507], MI_bc<=0.0002 bits across
+        all 4 character/Fourier observables, and M=128 variance ~1/M with SNR slope ~-1.0
+        [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q4]
+      text: >-
+        pollard_rho_w16_neg and character_partition_rho_w16 verify 112/112 solves each at
+        slope ~0.50 with >1.5x fmul overhead for character partitioning; spectral_correlator_scan
+        verifies 28/28 at slope ~1.00 and loses on 28/28 curves (>100x at 18b) [pcc:unverified].
+      confidence: 0.99
+    - id: P6
+      about: [Q5]
+      text: >-
+        lean/ExponentialSumWeilFlatness.lean builds cleanly under leanprover/lean4:v4.34.1 in
+        <15 s with >=105 public theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-exponential-sum-weil-flatness-20261225
+paths:
+  root: research/prime_field_exponential_sum_weil_flatness_20261225
+  out: research/prime_field_exponential_sum_weil_flatness_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust character-sum and spectral probe crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_exponential_sum_weil_flatness_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_exponential_sum_weil_flatness_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1 through 4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_exponential_sum_weil_flatness_20261225/native/target/release/prime_expsum_weil_flatness
+      - --seeds
+      - research/prime_field_exponential_sum_weil_flatness_20261225/SEEDS.json
+      - --out
+      - research/prime_field_exponential_sum_weil_flatness_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_exponential_sum_weil_flatness_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        24/24 Gauss sums verify |G|^2==p, 2400/2400 Kloosterman sums satisfy Weil bound,
+        20/20 F_p^+ additive Dirac spikes recover k (>30 sigma), and 16/16 composite subgroup
+        curves show >15 sigma harmonic spikes with 16/16 recovery and AUC=1.0000 [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: exact character-sum and Bluestein FFT instruments detect
+        both additive Dirac peaks and periodic subgroup harmonics with 100% fidelity [pcc:unverified].
+    - id: R2
+      about: [Q3, Q4]
+      when: >-
+        Cold prime-order curves satisfy 100% exact Parseval (<1e-7), max|S|/sqrt(N) in [2.0,4.5],
+        AUC in [0.493,0.507], MI_bc<=0.0002 bits across 28000 targets, M=128 SNR collapses to 0,
+        character_partition_rho_w16 incurs >1.5x fmul overhead at slope ~0.50, and
+        spectral_correlator_scan scales ~1.00 losing 28/28 (>100x at 18b) [pcc:unverified].
+      verdict: >-
+        Negative spectral obstruction confirmed: Kohel-Shparlinski / Bombieri-Weil square-root
+        cancellation enforces Parseval L_2 flatness on cold prime-order E(F_p), driving
+        sub-sqrt(N) spectral SNR to zero and forcing Omega(N) spectral query complexity [pcc:unverified].
+    - id: R3
+      about: [Q5]
+      when: >-
+        lean/ExponentialSumWeilFlatness.lean builds cleanly in <15 s with >=105 public theorems,
+        0 sorry, and standard axioms only [pcc:unverified].
+      verdict: >-
+        Walsh-Hadamard orthogonality, Parseval, Pigeonhole flat-spectrum Omega(N) query barrier,
+        bijective L_2 conservation, and Kloosterman symmetries certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1 Gauss sum error >= 1e-9, Kloosterman Weil violation, or F_p^+ recovery miss.
+    - Any Panel 2 composite harmonic recovery miss or AUC < 0.999.
+    - Any Bluestein FFT vs direct DFT mismatch >= 1e-8 or Parseval relative error >= 1e-7.
+    - Any Panel 4 solver failing [k_rec]G == Q verification.
+    - Any sorry, custom axiom, or native_decide in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_exponential_sum_weil_flatness_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_exponential_sum_weil_flatness_20261225/REPORT.md
+    - research/prime_field_exponential_sum_weil_flatness_20261225/REPORT.svg
+    - research/prime_field_exponential_sum_weil_flatness_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-exponential-sum-weil-flatness
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

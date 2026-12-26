@@ -1,0 +1,278 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="820" viewBox="0 0 1220 820">
+<style>
+text { font-family: 'DejaVu Sans', Arial, sans-serif; fill: #182230; }
+.title { font-size: 17px; font-weight: 700; }
+.sub { font-size: 11px; fill: #4a5568; }
+.ptitle { font-size: 13px; font-weight: 700; fill: #102a43; }
+.lbl { font-size: 10.5px; fill: #334e68; }
+.tick { font-size: 9.5px; fill: #486581; }
+.note { font-size: 9.5px; fill: #1f2933; }
+.axis { stroke: #334e68; stroke-width: 1.2; }
+.grid { stroke: #e2e8f0; stroke-width: 0.8; stroke-dasharray: 3,3; }
+.box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.1; rx: 6; }
+</style>
+<rect width="1220" height="820" fill="#f8fafc"/>
+<text x="24" y="30" class="title">Wave 83C: Schoof / SEA Frobenius Trace (t mod ell) vs Prime-Order E(F_p) k mod ell Wall</text>
+<text x="24" y="48" class="sub">PRIME-SCHOOF-SEA-FROBENIUS-TRACE-VS-ECDLP-20261225 (EXP-PSEA-001) | Zero-dep Rust + 192-theorem Core Lean 4 (0 sorry) | [pcc:unverified]</text>
+<rect x="24" y="64" width="576" height="355" class="box"/>
+<text x="38" y="86" class="ptitle">A. Point Counting (12..30b): Schoof O~(log^4 p) vs O(p^(1/2)) Scan &amp; BSGS</text>
+<line x1="84" y1="348.0" x2="578" y2="348.0" class="grid"/>
+<text x="77" y="351.0" text-anchor="end" class="tick">2^12</text>
+<line x1="84" y1="305.9" x2="578" y2="305.9" class="grid"/>
+<text x="77" y="308.9" text-anchor="end" class="tick">2^14</text>
+<line x1="84" y1="263.8" x2="578" y2="263.8" class="grid"/>
+<text x="77" y="266.8" text-anchor="end" class="tick">2^16</text>
+<line x1="84" y1="221.7" x2="578" y2="221.7" class="grid"/>
+<text x="77" y="224.7" text-anchor="end" class="tick">2^18</text>
+<line x1="84" y1="179.6" x2="578" y2="179.6" class="grid"/>
+<text x="77" y="182.6" text-anchor="end" class="tick">2^20</text>
+<line x1="84" y1="137.6" x2="578" y2="137.6" class="grid"/>
+<text x="77" y="140.6" text-anchor="end" class="tick">2^22</text>
+<line x1="97.0" y1="106" x2="97.0" y2="369" class="grid"/>
+<text x="97.0" y="383" text-anchor="middle" class="tick">12b</text>
+<line x1="201.0" y1="106" x2="201.0" y2="369" class="grid"/>
+<text x="201.0" y="383" text-anchor="middle" class="tick">16b</text>
+<line x1="305.0" y1="106" x2="305.0" y2="369" class="grid"/>
+<text x="305.0" y="383" text-anchor="middle" class="tick">20b</text>
+<line x1="409.0" y1="106" x2="409.0" y2="369" class="grid"/>
+<text x="409.0" y="383" text-anchor="middle" class="tick">24b</text>
+<line x1="513.0" y1="106" x2="513.0" y2="369" class="grid"/>
+<text x="513.0" y="383" text-anchor="middle" class="tick">28b</text>
+<line x1="565.0" y1="106" x2="565.0" y2="369" class="grid"/>
+<text x="565.0" y="383" text-anchor="middle" class="tick">30b</text>
+<line x1="84" y1="106" x2="84" y2="369" class="axis"/>
+<line x1="84" y1="369" x2="578" y2="369" class="axis"/>
+<polyline fill="none" stroke="#0b6e4f" stroke-width="2.1" points="97.0,264.5 123.0,206.2 149.0,208.0 175.0,203.9 201.0,208.1 227.0,198.9 253.0,200.2 279.0,176.3 305.0,169.8 331.0,166.9 357.0,166.4 409.0,164.8 461.0,135.3 513.0,129.0 565.0,129.2"/>
+<circle cx="97.0" cy="264.5" r="3.0" fill="#0b6e4f"/>
+<circle cx="123.0" cy="206.2" r="3.0" fill="#0b6e4f"/>
+<circle cx="149.0" cy="208.0" r="3.0" fill="#0b6e4f"/>
+<circle cx="175.0" cy="203.9" r="3.0" fill="#0b6e4f"/>
+<circle cx="201.0" cy="208.1" r="3.0" fill="#0b6e4f"/>
+<circle cx="227.0" cy="198.9" r="3.0" fill="#0b6e4f"/>
+<circle cx="253.0" cy="200.2" r="3.0" fill="#0b6e4f"/>
+<circle cx="279.0" cy="176.3" r="3.0" fill="#0b6e4f"/>
+<circle cx="305.0" cy="169.8" r="3.0" fill="#0b6e4f"/>
+<circle cx="331.0" cy="166.9" r="3.0" fill="#0b6e4f"/>
+<circle cx="357.0" cy="166.4" r="3.0" fill="#0b6e4f"/>
+<circle cx="409.0" cy="164.8" r="3.0" fill="#0b6e4f"/>
+<circle cx="461.0" cy="135.3" r="3.0" fill="#0b6e4f"/>
+<circle cx="513.0" cy="129.0" r="3.0" fill="#0b6e4f"/>
+<circle cx="565.0" cy="129.2" r="3.0" fill="#0b6e4f"/>
+<polyline fill="none" stroke="#c53030" stroke-width="2.1" points="97.0,351.1 123.0,352.2 149.0,334.3 175.0,354.7 201.0,303.4 227.0,300.6 253.0,292.3 279.0,277.2 305.0,282.0 331.0,279.9 357.0,251.2 409.0,229.1 461.0,183.5 513.0,191.6 565.0,164.4"/>
+<circle cx="97.0" cy="351.1" r="3.0" fill="#c53030"/>
+<circle cx="123.0" cy="352.2" r="3.0" fill="#c53030"/>
+<circle cx="149.0" cy="334.3" r="3.0" fill="#c53030"/>
+<circle cx="175.0" cy="354.7" r="3.0" fill="#c53030"/>
+<circle cx="201.0" cy="303.4" r="3.0" fill="#c53030"/>
+<circle cx="227.0" cy="300.6" r="3.0" fill="#c53030"/>
+<circle cx="253.0" cy="292.3" r="3.0" fill="#c53030"/>
+<circle cx="279.0" cy="277.2" r="3.0" fill="#c53030"/>
+<circle cx="305.0" cy="282.0" r="3.0" fill="#c53030"/>
+<circle cx="331.0" cy="279.9" r="3.0" fill="#c53030"/>
+<circle cx="357.0" cy="251.2" r="3.0" fill="#c53030"/>
+<circle cx="409.0" cy="229.1" r="3.0" fill="#c53030"/>
+<circle cx="461.0" cy="183.5" r="3.0" fill="#c53030"/>
+<circle cx="513.0" cy="191.6" r="3.0" fill="#c53030"/>
+<circle cx="565.0" cy="164.4" r="3.0" fill="#c53030"/>
+<polyline fill="none" stroke="#dd6b20" stroke-width="2.1" points="97.0,353.7 123.0,345.4 149.0,338.7 175.0,326.8 201.0,316.6 227.0,305.2 253.0,293.6 279.0,284.9 305.0,273.8 331.0,265.1 357.0,254.5 409.0,229.4 461.0,209.7 513.0,194.0 565.0,167.2"/>
+<circle cx="97.0" cy="353.7" r="3.0" fill="#dd6b20"/>
+<circle cx="123.0" cy="345.4" r="3.0" fill="#dd6b20"/>
+<circle cx="149.0" cy="338.7" r="3.0" fill="#dd6b20"/>
+<circle cx="175.0" cy="326.8" r="3.0" fill="#dd6b20"/>
+<circle cx="201.0" cy="316.6" r="3.0" fill="#dd6b20"/>
+<circle cx="227.0" cy="305.2" r="3.0" fill="#dd6b20"/>
+<circle cx="253.0" cy="293.6" r="3.0" fill="#dd6b20"/>
+<circle cx="279.0" cy="284.9" r="3.0" fill="#dd6b20"/>
+<circle cx="305.0" cy="273.8" r="3.0" fill="#dd6b20"/>
+<circle cx="331.0" cy="265.1" r="3.0" fill="#dd6b20"/>
+<circle cx="357.0" cy="254.5" r="3.0" fill="#dd6b20"/>
+<circle cx="409.0" cy="229.4" r="3.0" fill="#dd6b20"/>
+<circle cx="461.0" cy="209.7" r="3.0" fill="#dd6b20"/>
+<circle cx="513.0" cy="194.0" r="3.0" fill="#dd6b20"/>
+<circle cx="565.0" cy="167.2" r="3.0" fill="#dd6b20"/>
+<polyline fill="none" stroke="#3182ce" stroke-width="2.1" points="97.0,356.1 123.0,347.6 149.0,352.0 175.0,348.3 201.0,343.9 227.0,339.8 253.0,336.7 279.0,334.4 305.0,330.5 331.0,328.8 357.0,324.8 409.0,316.6 461.0,309.6 513.0,303.8 565.0,293.8"/>
+<circle cx="97.0" cy="356.1" r="3.0" fill="#3182ce"/>
+<circle cx="123.0" cy="347.6" r="3.0" fill="#3182ce"/>
+<circle cx="149.0" cy="352.0" r="3.0" fill="#3182ce"/>
+<circle cx="175.0" cy="348.3" r="3.0" fill="#3182ce"/>
+<circle cx="201.0" cy="343.9" r="3.0" fill="#3182ce"/>
+<circle cx="227.0" cy="339.8" r="3.0" fill="#3182ce"/>
+<circle cx="253.0" cy="336.7" r="3.0" fill="#3182ce"/>
+<circle cx="279.0" cy="334.4" r="3.0" fill="#3182ce"/>
+<circle cx="305.0" cy="330.5" r="3.0" fill="#3182ce"/>
+<circle cx="331.0" cy="328.8" r="3.0" fill="#3182ce"/>
+<circle cx="357.0" cy="324.8" r="3.0" fill="#3182ce"/>
+<circle cx="409.0" cy="316.6" r="3.0" fill="#3182ce"/>
+<circle cx="461.0" cy="309.6" r="3.0" fill="#3182ce"/>
+<circle cx="513.0" cy="303.8" r="3.0" fill="#3182ce"/>
+<circle cx="565.0" cy="293.8" r="3.0" fill="#3182ce"/>
+<rect x="350" y="295" width="222" height="68" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" rx="4"/>
+<line x1="358" y1="306" x2="374" y2="306" stroke="#0b6e4f" stroke-width="2.2"/>
+<text x="380" y="309" class="tick">Schoof psi_ell CRT (slope 0.287)</text>
+<line x1="358" y1="321" x2="374" y2="321" stroke="#c53030" stroke-width="2.2"/>
+<text x="380" y="324" class="tick">Hasse Scan O(p^1/2) (slope 0.517)</text>
+<line x1="358" y1="336" x2="374" y2="336" stroke="#dd6b20" stroke-width="2.2"/>
+<text x="380" y="339" class="tick">Full BSGS O(p^1/2) (slope 0.480)</text>
+<line x1="358" y1="351" x2="374" y2="351" stroke="#3182ce" stroke-width="2.2"/>
+<text x="380" y="354" class="tick">Hasse BSGS O(p^1/4) (slope 0.154)</text>
+<text x="331.0" y="407" text-anchor="middle" class="lbl">Prime bit-length | 36/36 exact; SEA Elkies kernel speedup 82.2x; xover ~40b</text>
+<rect x="618" y="64" width="578" height="355" class="box"/>
+<text x="632" y="86" class="ptitle">B. Live ECDLP: Composite PH (ell|#E) vs Cold Prime-Order Rho Arms</text>
+<line x1="678" y1="333.9" x2="1174" y2="333.9" class="grid"/>
+<text x="671" y="336.9" text-anchor="end" class="tick">2^11</text>
+<line x1="678" y1="298.9" x2="1174" y2="298.9" class="grid"/>
+<text x="671" y="301.9" text-anchor="end" class="tick">2^12</text>
+<line x1="678" y1="263.8" x2="1174" y2="263.8" class="grid"/>
+<text x="671" y="266.8" text-anchor="end" class="tick">2^13</text>
+<line x1="678" y1="228.7" x2="1174" y2="228.7" class="grid"/>
+<text x="671" y="231.7" text-anchor="end" class="tick">2^14</text>
+<line x1="678" y1="193.7" x2="1174" y2="193.7" class="grid"/>
+<text x="671" y="196.7" text-anchor="end" class="tick">2^15</text>
+<line x1="678" y1="158.6" x2="1174" y2="158.6" class="grid"/>
+<text x="671" y="161.6" text-anchor="end" class="tick">2^16</text>
+<line x1="678" y1="123.5" x2="1174" y2="123.5" class="grid"/>
+<text x="671" y="126.5" text-anchor="end" class="tick">2^17</text>
+<line x1="705.6" y1="106" x2="705.6" y2="369" class="grid"/>
+<text x="705.6" y="383" text-anchor="middle" class="tick">12b</text>
+<line x1="815.8" y1="106" x2="815.8" y2="369" class="grid"/>
+<text x="815.8" y="383" text-anchor="middle" class="tick">14b</text>
+<line x1="926.0" y1="106" x2="926.0" y2="369" class="grid"/>
+<text x="926.0" y="383" text-anchor="middle" class="tick">16b</text>
+<line x1="1036.2" y1="106" x2="1036.2" y2="369" class="grid"/>
+<text x="1036.2" y="383" text-anchor="middle" class="tick">18b</text>
+<line x1="1146.4" y1="106" x2="1146.4" y2="369" class="grid"/>
+<text x="1146.4" y="383" text-anchor="middle" class="tick">20b</text>
+<line x1="678" y1="106" x2="678" y2="369" class="axis"/>
+<line x1="678" y1="369" x2="1174" y2="369" class="axis"/>
+<polyline fill="none" stroke="#0b6e4f" stroke-width="2.1" points="705.6,302.9 815.8,305.2 870.9,293.2 926.0,291.4 981.1,275.0 1036.2,270.6 1091.3,275.0 1146.4,272.1"/>
+<circle cx="705.6" cy="302.9" r="3.0" fill="#0b6e4f"/>
+<circle cx="815.8" cy="305.2" r="3.0" fill="#0b6e4f"/>
+<circle cx="870.9" cy="293.2" r="3.0" fill="#0b6e4f"/>
+<circle cx="926.0" cy="291.4" r="3.0" fill="#0b6e4f"/>
+<circle cx="981.1" cy="275.0" r="3.0" fill="#0b6e4f"/>
+<circle cx="1036.2" cy="270.6" r="3.0" fill="#0b6e4f"/>
+<circle cx="1091.3" cy="275.0" r="3.0" fill="#0b6e4f"/>
+<circle cx="1146.4" cy="272.1" r="3.0" fill="#0b6e4f"/>
+<polyline fill="none" stroke="#718096" stroke-width="2.1" stroke-dasharray="4,3" points="705.6,338.3 815.8,247.6 870.9,248.7 926.0,258.0 981.1,249.8 1036.2,228.0 1091.3,159.2 1146.4,156.5"/>
+<circle cx="705.6" cy="338.3" r="3.0" fill="#718096"/>
+<circle cx="815.8" cy="247.6" r="3.0" fill="#718096"/>
+<circle cx="870.9" cy="248.7" r="3.0" fill="#718096"/>
+<circle cx="926.0" cy="258.0" r="3.0" fill="#718096"/>
+<circle cx="981.1" cy="249.8" r="3.0" fill="#718096"/>
+<circle cx="1036.2" cy="228.0" r="3.0" fill="#718096"/>
+<circle cx="1091.3" cy="159.2" r="3.0" fill="#718096"/>
+<circle cx="1146.4" cy="156.5" r="3.0" fill="#718096"/>
+<polyline fill="none" stroke="#2b6cb0" stroke-width="2.1" points="705.6,293.3 760.7,279.2 815.8,260.9 870.9,245.7 926.0,222.7 981.1,200.9 1036.2,163.9"/>
+<circle cx="705.6" cy="293.3" r="3.0" fill="#2b6cb0"/>
+<circle cx="760.7" cy="279.2" r="3.0" fill="#2b6cb0"/>
+<circle cx="815.8" cy="260.9" r="3.0" fill="#2b6cb0"/>
+<circle cx="870.9" cy="245.7" r="3.0" fill="#2b6cb0"/>
+<circle cx="926.0" cy="222.7" r="3.0" fill="#2b6cb0"/>
+<circle cx="981.1" cy="200.9" r="3.0" fill="#2b6cb0"/>
+<circle cx="1036.2" cy="163.9" r="3.0" fill="#2b6cb0"/>
+<polyline fill="none" stroke="#805ad5" stroke-width="2.1" points="705.6,239.4 760.7,236.0 815.8,222.4 870.9,225.3 926.0,207.1 981.1,191.2 1036.2,164.7"/>
+<circle cx="705.6" cy="239.4" r="3.0" fill="#805ad5"/>
+<circle cx="760.7" cy="236.0" r="3.0" fill="#805ad5"/>
+<circle cx="815.8" cy="222.4" r="3.0" fill="#805ad5"/>
+<circle cx="870.9" cy="225.3" r="3.0" fill="#805ad5"/>
+<circle cx="926.0" cy="207.1" r="3.0" fill="#805ad5"/>
+<circle cx="981.1" cy="191.2" r="3.0" fill="#805ad5"/>
+<circle cx="1036.2" cy="164.7" r="3.0" fill="#805ad5"/>
+<polyline fill="none" stroke="#c53030" stroke-width="2.1" points="705.6,282.1 760.7,257.9 815.8,248.6 870.9,240.2 926.0,204.2 981.1,202.0 1036.2,161.1"/>
+<circle cx="705.6" cy="282.1" r="3.0" fill="#c53030"/>
+<circle cx="760.7" cy="257.9" r="3.0" fill="#c53030"/>
+<circle cx="815.8" cy="248.6" r="3.0" fill="#c53030"/>
+<circle cx="870.9" cy="240.2" r="3.0" fill="#c53030"/>
+<circle cx="926.0" cy="204.2" r="3.0" fill="#c53030"/>
+<circle cx="981.1" cy="202.0" r="3.0" fill="#c53030"/>
+<circle cx="1036.2" cy="161.1" r="3.0" fill="#c53030"/>
+<rect x="686" y="110" width="268" height="82" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" rx="4"/>
+<line x1="694" y1="121" x2="708" y2="121" stroke="#0b6e4f" stroke-width="2.2"/>
+<text x="714" y="124" class="tick">Composite PH (slope 0.130, 10.5x at 20b)</text>
+<line x1="694" y1="136" x2="708" y2="136" stroke="#2b6cb0" stroke-width="2.2"/>
+<text x="714" y="139" class="tick">Cold W=16 &lt;-1&gt;-rho (slope 0.587)</text>
+<line x1="694" y1="151" x2="708" y2="151" stroke="#805ad5" stroke-width="2.2"/>
+<text x="714" y="154" class="tick">Elkies pushforward rho (1.88x total, walk 0.506)</text>
+<line x1="694" y1="166" x2="708" y2="166" stroke="#c53030" stroke-width="2.2"/>
+<text x="714" y="169" class="tick">Divpoly-guided rho (5.86x fmul, slope 0.541)</text>
+<line x1="694" y1="181" x2="708" y2="181" stroke="#718096" stroke-width="2.2"/>
+<text x="714" y="184" class="tick">Composite matched rho (slope 0.551)</text>
+<text x="926.0" y="407" text-anchor="middle" class="lbl">Group order bit-length | 336/336 cold + 48/48 composite solves verified [k_rec]G==Q</text>
+<rect x="24" y="437" width="576" height="360" class="box"/>
+<text x="38" y="459" class="ptitle">C. Cold Prime-Order Leakage Audit (28,000 Targets): ROC AUC vs Composite Control</text>
+<rect x="171.0" y="481" width="10.4" height="264" fill="#fed7d7" fill-opacity="0.65"/>
+<line x1="176.2" y1="481" x2="176.2" y2="745" stroke="#c53030" stroke-width="1.2" stroke-dasharray="3,2"/>
+<line x1="176.2" y1="481" x2="176.2" y2="745" class="grid"/>
+<text x="176.2" y="759" text-anchor="middle" class="tick">0.50</text>
+<line x1="250.5" y1="481" x2="250.5" y2="745" class="grid"/>
+<text x="250.5" y="759" text-anchor="middle" class="tick">0.60</text>
+<line x1="324.8" y1="481" x2="324.8" y2="745" class="grid"/>
+<text x="324.8" y="759" text-anchor="middle" class="tick">0.70</text>
+<line x1="399.1" y1="481" x2="399.1" y2="745" class="grid"/>
+<text x="399.1" y="759" text-anchor="middle" class="tick">0.80</text>
+<line x1="473.4" y1="481" x2="473.4" y2="745" class="grid"/>
+<text x="473.4" y="759" text-anchor="middle" class="tick">0.90</text>
+<line x1="547.7" y1="481" x2="547.7" y2="745" class="grid"/>
+<text x="547.7" y="759" text-anchor="middle" class="tick">1.00</text>
+<line x1="139" y1="481" x2="139" y2="745" class="axis"/>
+<line x1="139" y1="745" x2="570" y2="745" class="axis"/>
+<text x="133" y="494.2" text-anchor="end" class="tick">Composite cofactor</text>
+<rect x="176.2" y="485.2" width="371.6" height="12" fill="#0b6e4f" rx="2"/>
+<text x="543.7" y="494.2" text-anchor="end" style="font-size:9px;fill:#fff;font-weight:700">1.0000 (MI_norm=1.000)</text>
+<text x="133" y="514.5" text-anchor="end" class="tick">ell=2 psi_leg</text>
+<circle cx="176.2" cy="511.5" r="3.6" fill="#2b6cb0"/>
+<text x="205.9" y="514.5" class="tick">AUC=0.5000, MI_bc=0.00000</text>
+<text x="133" y="534.8" text-anchor="end" class="tick">ell=2 psi_val</text>
+<circle cx="174.9" cy="531.8" r="3.6" fill="#2b6cb0"/>
+<text x="205.9" y="534.8" class="tick">AUC=0.4983, MI_bc=0.00000</text>
+<text x="133" y="555.1" text-anchor="end" class="tick">ell=3 psi_leg</text>
+<circle cx="174.0" cy="552.1" r="3.6" fill="#2b6cb0"/>
+<text x="205.9" y="555.1" class="tick">AUC=0.4971, MI_bc=0.00000</text>
+<text x="133" y="575.4" text-anchor="end" class="tick">ell=3 psi_val</text>
+<circle cx="171.5" cy="572.4" r="3.6" fill="#2b6cb0"/>
+<text x="205.9" y="575.4" class="tick">AUC=0.4938, MI_bc=0.00000</text>
+<text x="133" y="595.7" text-anchor="end" class="tick">ell=5 h_leg</text>
+<circle cx="171.3" cy="592.7" r="3.6" fill="#2b6cb0"/>
+<text x="205.9" y="595.7" class="tick">AUC=0.4935, MI_bc=0.00010</text>
+<text x="133" y="616.0" text-anchor="end" class="tick">ell=5 h_val</text>
+<circle cx="180.1" cy="613.0" r="3.6" fill="#2b6cb0"/>
+<text x="205.9" y="616.0" class="tick">AUC=0.5053, MI_bc=0.00004</text>
+<text x="133" y="636.3" text-anchor="end" class="tick">ell=5 psi_leg</text>
+<circle cx="178.6" cy="633.3" r="3.6" fill="#2b6cb0"/>
+<text x="205.9" y="636.3" class="tick">AUC=0.5032, MI_bc=0.00000</text>
+<text x="133" y="656.6" text-anchor="end" class="tick">ell=5 psi_val</text>
+<circle cx="173.2" cy="653.6" r="3.6" fill="#2b6cb0"/>
+<text x="205.9" y="656.6" class="tick">AUC=0.4961, MI_bc=0.00000</text>
+<text x="133" y="676.9" text-anchor="end" class="tick">ell=7 h_leg</text>
+<circle cx="173.4" cy="673.9" r="3.6" fill="#2b6cb0"/>
+<text x="205.9" y="676.9" class="tick">AUC=0.4963, MI_bc=0.00005</text>
+<text x="133" y="697.2" text-anchor="end" class="tick">ell=7 h_val</text>
+<circle cx="174.3" cy="694.2" r="3.6" fill="#2b6cb0"/>
+<text x="205.9" y="697.2" class="tick">AUC=0.4975, MI_bc=0.00000</text>
+<text x="133" y="717.5" text-anchor="end" class="tick">ell=7 psi_leg</text>
+<circle cx="178.4" cy="714.5" r="3.6" fill="#2b6cb0"/>
+<text x="205.9" y="717.5" class="tick">AUC=0.5030, MI_bc=0.00000</text>
+<text x="133" y="737.8" text-anchor="end" class="tick">ell=7 psi_val</text>
+<circle cx="178.8" cy="734.8" r="3.6" fill="#2b6cb0"/>
+<text x="205.9" y="737.8" class="tick">AUC=0.5035, MI_bc=0.00000</text>
+<text x="354.5" y="785" text-anchor="middle" class="lbl">Cold AUC in [0.4935, 0.5053] (band [0.493,0.507]); max MI_bc=0.000096 bits</text>
+<rect x="618" y="437" width="578" height="360" class="box"/>
+<text x="632" y="459" class="ptitle">D. Structural Separation: Why Schoof Works While Prime-Order k mod ell Fails</text>
+<rect x="634" y="475" width="546" height="104" fill="#e6fffa" stroke="#0b6e4f" stroke-width="1.2" rx="5"/>
+<text x="644" y="493" style="font-size:11px;font-weight:700;fill:#0b6e4f">Positive Control A — Schoof / SEA Point Counting</text>
+<text x="646" y="511" class="note">• 28/28 (12..22b) &amp; 36/36 (12..30b) exact #E_schoof == #E_exact (0 errors)</text>
+<text x="646" y="529" class="note">• OLS ops30 slope 0.2870 [0.246, 0.328] &lt;&lt; 0.50 vs Hasse Scan 0.5174</text>
+<text x="646" y="547" class="note">• 20/20 Elkies + 49/49 Atkin 100% CZ verified; SEA h_ell speedup 82.2x</text>
+<text x="646" y="565" class="note">• Trace t lives in bounded [-2 sqrt(p), 2 sqrt(p)]: CRT prod ell &gt; 4 sqrt(p) unique</text>
+<rect x="634" y="589" width="546" height="86" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="1.2" rx="5"/>
+<text x="644" y="607" style="font-size:11px;font-weight:700;fill:#2b6cb0">Positive Control B — Composite ell | #E Pohlig-Hellman</text>
+<text x="646" y="625" class="note">• 24/24 composite 13-smooth curves (12..20b): 69,000/69,000 exact k mod ell</text>
+<text x="646" y="643" class="note">• Cofactor projection [#E/ell]Q gives MI_norm = 1.0000, AUC = 1.0000</text>
+<text x="646" y="661" class="note">• Live PH OLS slope 0.1299 &lt;&lt; 0.5505 rho (10.5x mean at 20b, up to 17.7x)</text>
+<rect x="634" y="685" width="546" height="104" fill="#fff5f5" stroke="#c53030" stroke-width="1.2" rx="5"/>
+<text x="644" y="703" style="font-size:11px;font-weight:700;fill:#c53030">Cold Prime-Order Wall &amp; 192-Theorem Lean 4 Proof</text>
+<text x="646" y="721" class="note">• 168/168 pairs E(F_p)[ell]={O} (0 roots on E; 75 F_p-roots on twist E^d)</text>
+<text x="646" y="739" class="note">• 63 Elkies pairs (119 Velu isogenies): 2,380/2,380 exact #E'==#E &amp; phi([k]G)==[k]phi(G)</text>
+<text x="646" y="757" class="note">• 0/28 ell=3 Elkies (Lean theorem: ell=3 Elkies =&gt; 3 | #E, impossible for prime N&gt;3)</text>
+<text x="646" y="775" class="note">• Lean 4 v4.34.1: 192 theorems, 0 sorry, [propext, Quot.sound] only (3.03s build)</text>
+</svg>

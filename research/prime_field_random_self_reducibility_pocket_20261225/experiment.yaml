@@ -1,0 +1,205 @@
+schema: crypto.experiment/v1
+id: EXP-PRSR-001
+version: 1
+title: Prime-field E(F_p) Random Self-Reducibility (RSR) worst-to-average amplification and weak-pocket obstruction wall
+status: draft
+owner: antigravity-wave85b
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - random-self-reducibility
+  - worst-to-average
+  - weak-pockets
+  - pollard-kangaroo
+  - pollard-rho
+  - lean4
+links:
+  protocol: research/prime_field_random_self_reducibility_pocket_20261225/PROTOCOL.md
+  results: research/prime_field_random_self_reducibility_pocket_20261225/REPORT.md
+question:
+  summary: >-
+    Test rigorously why Random Self-Reducibility (RSR, Q'=[a]Q+[b]G) on prime-order
+    E(F_p) amplifies a genuine O(1) delta-pocket oracle into a live sub-rho worst-case
+    solver (T_eff = T_pocket / delta), yet strictly blocks every cold coordinate-defined
+    pocket (small-x, B-smooth-x, low-Hamming-x) and every short-interval rerandomization
+    pocket (W = delta * N -> T_eff = sqrt(N / delta) > sqrt(N)) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        On 24 prime-order E(F_p) curves (12b..22b) with worst-case keys outside the pocket,
+        does exact RSR achieve 100% recovery with 1/delta scaling (delta in {1/4..1/32})
+        and live sub-rho OLS slope ~0.25 beating W=16 <-1>-Pollard rho by 10x..100x+ at
+        20b..22b for a planted delta=N^(-1/4) O(1)-pocket oracle [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 20 composite-order curves (#E = d*r) vs 20 prime-order curves (#E = N), does
+        [a]Q preserve ord(Q) with 0/2,000 crossings into E[d] on composite curves while
+        Q'=[a]Q+[b]G hits every target point uniformly (1/N, chi^2/df ~ 1.0) on prime-order
+        curves [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 cold prime-order curves (12b..18b), does short-interval rerandomization
+        Kangaroo scale as O(sqrt(N/delta)) (slope ~+0.50 in 1/delta, ~8x worse at delta=1/64),
+        and do 28,000 coordinate-pocket points (small-x, smooth-x, low-HW) show AUC in
+        [0.493, 0.507], MI_bc <= 0.0002 bits, and uniform KS pass [pcc:unverified]?
+    - id: Q4
+      text: >-
+        In head-to-head cold E2E benchmarks across 28 curves (12b..18b, 100% verified
+        [k_rec]G==Q), does W=16 <-1>-Pollard rho (112/112) beat both small-x pocket-then-rho
+        (112/112) and delta=1/16 short-interval Kangaroo (28/28, ~4x..8x worse) while the
+        planted O(1)-pocket control (28/28) achieves live sub-rho ~0.25 [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can RSR affine bijectivity, worst-case-to-uniform invariance, prime transitivity vs
+        composite subgroup obstruction, Kangaroo penalty, coordinate pre-filter wall, and
+        RSR sub-rho equivalence be proved in zero-dep core Lean 4 v4.34.1 with >= 105
+        theorems and 0 sorry in < 15 s [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        A1 achieves 3,840/3,840 exact worst-case recoveries with obs/(1/delta) in [0.90, 1.10]
+        and OLS slope ~+1.00; A2 achieves 24/24 (96/96) exact recoveries at live sub-rho
+        slope ~0.25 << 0.50 beating W=16 <-1>-Pollard rho by 10x..100x+ at 20b..22b [pcc:unverified].
+      confidence: 0.98
+    - id: P2
+      about: [Q2]
+      text: >-
+        Composite-order [a]Q yields 0/2,000 crossings into E[d] and 2,000/2,000 order
+        preservations, while prime-order Q'=[a]Q+[b]G passes 20/20 chi-squared uniformity
+        tests with mean chi^2/df in [0.90, 1.10] [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        Short-interval rerandomization Kangaroo (20 curves 12b..16b, 320/320 verified)
+        scales with OLS slope in [0.42, 0.58] in 1/delta (~8x worse at delta=1/64 than
+        delta=1), and 28,000 coordinate-pocket points satisfy obs/delta ~ 1.00, AUC in
+        [0.493, 0.507], MI_bc <= 0.0002 bits, and uniform KS pass [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q4]
+      text: >-
+        Across 28 cold curves (12b..18b), W=16 <-1>-Pollard rho (112/112, OLS ~0.50) beats
+        rsr_small_x_pocket_then_rho (112/112, strict >1.0x overhead, zero walk speedup) and
+        rsr_short_interval_kangaroo_d16 (28/28, ~4x..8x worse), while planted O(1)-pocket
+        control (28/28) hits live sub-rho ~0.25 [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q5]
+      text: >-
+        lean/RandomSelfReducibilityPocketWall.lean compiles under leanprover/lean4:v4.34.1
+        in < 15 s with >= 105 public theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-random-self-reducibility-pocket-20261225
+paths:
+  root: research/prime_field_random_self_reducibility_pocket_20261225
+  out: research/prime_field_random_self_reducibility_pocket_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep RSR & pocket-wall probe crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_random_self_reducibility_pocket_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization (>= 105 theorems, 0 sorry)
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_random_self_reducibility_pocket_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_random_self_reducibility_pocket_20261225/native/target/release/prime_rsr_pocket_wall
+      - --seeds
+      - research/prime_field_random_self_reducibility_pocket_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-random-self-reducibility-pocket/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-random-self-reducibility-pocket/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        A1 achieves 100% worst-case recovery with exact 1/delta scaling, A2 achieves 24/24
+        sub-rho solves (~0.25) beating W=16 <-1>-Pollard rho by 10x..100x+ at 20b..22b,
+        composite curves show 0/2,000 crossings into E[d], and prime-order curves pass
+        20/20 chi-squared uniformity [pcc:unverified].
+      verdict: >-
+        Both positive controls calibrated: RSR genuinely amplifies dense O(1) pockets to
+        sub-rho worst-case solves and relies strictly on prime-order F_N^* transitivity [pcc:unverified].
+    - id: R2
+      about: [Q3, Q4]
+      when: >-
+        Short-interval rerandomization Kangaroo scales as O(sqrt(N/delta)) (slope ~+0.50,
+        ~8x worse at delta=1/64), 28,000 coordinate-pocket points leak zero scalar bias
+        (AUC in [0.493, 0.507], MI_bc <= 0.0002 bits, KS pass), and W=16 <-1>-Pollard rho
+        beats both cold RSR pocket arms across 28 cold curves [pcc:unverified].
+      verdict: >-
+        Negative cold-pocket obstruction confirmed: neither coordinate-defined pockets nor
+        short-interval rerandomization can break Omega(sqrt(N)) on prime-order E(F_p) [pcc:unverified].
+    - id: R3
+      about: [Q5]
+      when: >-
+        Lean 4 v4.34.1 compiles cleanly in < 15 s with >= 105 public theorems, 0 sorry,
+        and standard axioms only [pcc:unverified].
+      verdict: >-
+        RSR bijection, subgroup obstruction, Kangaroo penalty, and contrapositive weak-pocket
+        wall certified in zero-dep core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any failed [k_rec]G==Q verification in Panels 1, 3A, or 4.
+    - Any composite-order crossing into E[d] (> 0/2,000) or prime-order uniformity failure.
+    - Any sorry, custom axiom, or native_decide in Lean 4 formalization.
+  censoring:
+    - Any trial loop hitting its cap without solving is recorded censored and not dropped.
+reporting:
+  results_file: research/prime_field_random_self_reducibility_pocket_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_random_self_reducibility_pocket_20261225/REPORT.md
+    - research/prime_field_random_self_reducibility_pocket_20261225/REPORT.svg
+    - research/prime_field_random_self_reducibility_pocket_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-random-self-reducibility-pocket
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

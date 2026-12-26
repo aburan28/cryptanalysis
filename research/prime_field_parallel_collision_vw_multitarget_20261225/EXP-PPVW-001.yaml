@@ -1,0 +1,206 @@
+schema: crypto.experiment/v1
+id: EXP-PPVW-001
+version: 1
+title: VW P-processor DP rho, multi-target (1-of-M and M-of-M) speedup dichotomy, fake re-randomization cancellation, and total-work conservation on E(F_p)
+status: draft
+owner: antigravity-wave84d
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - van-oorschot-wiener
+  - parallel-collision-search
+  - distinguished-points
+  - multi-target-ecdlp
+  - kuhn-struik
+  - lean4
+links:
+  protocol: research/prime_field_parallel_collision_vw_multitarget_20261225/PROTOCOL.md
+  results: research/prime_field_parallel_collision_vw_multitarget_20261225/REPORT.md
+question:
+  summary: >-
+    Test rigorously why van Oorschot-Wiener (VW) P-processor distinguished-point parallel
+    collision search achieves linear P-fold wall-time speedup and genuine O(sqrt(N/M))
+    per-target/online multi-target speedup across M independent keys, yet conserves
+    total work W = P * T_wall >= Omega(sqrt(N)) on a single cold target Q = [k]G even
+    under synthetic re-randomization Q_j = Q + [r_j]G [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does exact P-processor VW DP rho (<-1>-negation W=16, bounded cycle escape) across
+        P in {1,2,4,8,16,32} on 20 prime-order E(F_p) curves (14..18b) achieve 20x..30x
+        wall-depth speedup at P=32 (slope ~ -0.95..-1.00) while matching E[W_total] =
+        sqrt(pi*N/4) + P/theta with R^2 > 0.95 [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 20 prime-order curves (14..18b) with M in {1,4,16,64} independent targets,
+        does M-of-M recover all M keys in O(sqrt(M*N)) total work (O(sqrt(N/M)) per target,
+        ~5..8x win at M=64) and precomputed-table 1-of-M achieve O(sqrt(N/M)) online work,
+        while cold zero-precomp 1-of-M stays locked at Theta(sqrt(N)) total work [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 cold prime-order curves (12..18b), does the (P, theta) sweep confirm 0
+        sub-sqrt(N) total-work violations and the exact DP tail-vs-table Pareto wall, and
+        does fake shifted re-randomization Q_j = Q + [r_j]G (M=64) suffer ~97..100%
+        cross-target k-cancellation with >= 1.00x total work vs M=1 [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can Fake-Multi-Target k-Cancellation, Parallel Total-Work Conservation & Birthday
+        Pair-Count Invariance, VW Tail-vs-Communication Pareto AM-GM, and Kuhn-Struik
+        Multi-Target Work Dichotomy be proved in zero-dep core Lean 4 v4.34.1 with
+        >= 105 public theorems and 0 sorry in < 15 s [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Panel 1 verifies 100% of solves across P in {1,2,4,8,16,32} on 20 curves (14..18b),
+        achieves 20x..30x wall-depth speedup at P=32 (d=1, OLS slope in [-1.00, -0.88]),
+        and matches E[W_total] = sqrt(pi*N/4) + P/theta with R^2 > 0.95 [pcc:unverified].
+      confidence: 0.97
+    - id: P2
+      about: [Q2]
+      text: >-
+        Panel 2 verifies 100% of M-of-M keys with O(sqrt(M*N)) total work and O(sqrt(N/M))
+        amortized per-target work (5..8x win at M=64), precomputed-table 1-of-M achieves
+        6..9x online win (total >= 2*sqrt(N)), and cold 1-of-M stays Theta(sqrt(N)) [pcc:unverified].
+      confidence: 0.97
+    - id: P3
+      about: [Q3]
+      text: >-
+        Panel 3A (28 curves x 9 (P,d) cells = 1,008 solves) has 0 sub-sqrt(N) total-work
+        violations and exact DP tail-vs-table Pareto conservation; Panel 3B confirms 100%
+        cross-target k-cancellation (~97% of all collisions under uniform seeding) and
+        >= 1.00x total work vs single-target M=1 [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q3]
+      text: >-
+        Panel 4 (28 curves 12..18b, 100% verified) confirms P=16 gives ~11..15x wall-depth
+        speedup at >= 1.00x total work (OLS ~ 0.50), fake M=64 stays >= 1.00x total work,
+        and genuine M-of-M 64 amortized achieves ~6..7x per-target win [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q4]
+      text: >-
+        lean/ParallelCollisionVwMultiTarget.lean compiles cleanly under leanprover/lean4:v4.34.1
+        in < 15 s with >= 105 public theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-parallel-collision-vw-multitarget-20261225
+paths:
+  root: research/prime_field_parallel_collision_vw_multitarget_20261225
+  out: research/prime_field_parallel_collision_vw_multitarget_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust VW parallel DP & multi-target crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_parallel_collision_vw_multitarget_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization (>= 105 theorems, 0 sorry)
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_parallel_collision_vw_multitarget_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_parallel_collision_vw_multitarget_20261225/native/target/release/prime_vw_multitarget
+      - --seeds
+      - research/prime_field_parallel_collision_vw_multitarget_20261225/SEEDS.json
+      - --out
+      - research/prime_field_parallel_collision_vw_multitarget_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_parallel_collision_vw_multitarget_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        Panel 1 verifies 100% of solves, P=32 beats P=1 by 20x..30x in wall depth with
+        OLS slope in [-1.00, -0.88], and total work matches sqrt(pi*N/4) + P/theta with
+        R^2 > 0.95 [pcc:unverified].
+      verdict: >-
+        Positive control A confirmed: VW DP parallel collision search achieves linear
+        wall-depth speedup while conserving total work P * T_wall >= Omega(sqrt(N)) [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Panel 2 verifies 100% of keys with M-of-M amortized per-target slope in [-0.58, -0.42]
+        (5..8x win at M=64), precomp 1-of-M online slope in [-0.58, -0.42], and cold 1-of-M
+        total work staying Theta(sqrt(N)) [pcc:unverified].
+      verdict: >-
+        Positive control B confirmed with exact multi-target dichotomy: O(sqrt(N/M))
+        speedup holds genuinely for M-of-M per-target amortization and precomputed-table
+        1-of-M online work, whereas cold zero-precomp 1-of-M total work obeys Omega(sqrt(N)) [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Panel 3A shows 0 sub-sqrt(N) total-work violations and Pareto conservation across all
+        9 (P,d) cells on 28 curves, and Panel 3B shows 100% cross-target k-cancellation
+        with >= 1.00x useful-collision total work on fake Q_j = Q + [r_j]G [pcc:unverified].
+      verdict: >-
+        Core cold single-target M=1 obstruction confirmed: neither P-processor parallelism,
+        DP density tuning, nor fake shifted multi-target expansion breaks Omega(sqrt(N))
+        total work on prime-order E(F_p) [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        lean/ParallelCollisionVwMultiTarget.lean builds in < 15 s under v4.34.1 with
+        >= 105 public theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      verdict: >-
+        Formal obstruction and multi-target dichotomy machine-checked in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any recovered discrete logarithm fails [k_rec]G == Q or [k_j]G == Q_j verification.
+    - Any walk loops unboundedly without hitting the deterministic 20/theta cycle-escape reseed.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_parallel_collision_vw_multitarget_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_parallel_collision_vw_multitarget_20261225/REPORT.md
+    - research/prime_field_parallel_collision_vw_multitarget_20261225/REPORT.svg
+    - research/prime_field_parallel_collision_vw_multitarget_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-parallel-collision-vw-multitarget
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

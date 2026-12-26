@@ -1,0 +1,6 @@
+name = "randomSelfReducibilityPocketWall"
+version = "0.1.0"
+defaultTargets = ["RandomSelfReducibilityPocketWall"]
+
+[[lean_lib]]
+name = "RandomSelfReducibilityPocketWall"
