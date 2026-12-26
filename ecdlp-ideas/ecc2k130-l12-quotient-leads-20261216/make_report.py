@@ -46,7 +46,7 @@ def footer(canvas, document):
     canvas.saveState()
     canvas.setFont("DejaVuSans", 7.5)
     canvas.setFillColor(colors.HexColor("#64748b"))
-    canvas.drawString(18 * mm, 10 * mm, "Implementation controls • PR #2963 • finite validation only")
+    canvas.drawString(18 * mm, 10 * mm, "Proposal-only review • PR #2963 baseline • no experiments")
     canvas.drawRightString(192 * mm, 10 * mm, f"Page {document.page}")
     canvas.restoreState()
 
@@ -143,7 +143,7 @@ def main():
                 drawing.scale(scale, scale)
                 story.append(Spacer(1, 4 * mm))
                 story.append(drawing)
-                story.append(Paragraph("Figure 1. Implementation dependency and lead ordering; analytic stages remain gated.", caption))
+                story.append(Paragraph("Figure 1. Proposed dependency and lead ordering; no canonical graph data changed.", caption))
                 story.append(PageBreak())
                 inserted_diagram = True
 
@@ -209,7 +209,7 @@ def main():
         topMargin=16 * mm,
         bottomMargin=17 * mm,
         title="Build Quotient Controls Before Analytic Acceleration",
-        author="Implementation research synthesis",
+        author="Proposal-only research synthesis",
         subject="ECC2K-130 Zhang elliptic-net sphere-sum implementation leads",
     )
     document.build(story, onFirstPage=footer, onLaterPages=footer)

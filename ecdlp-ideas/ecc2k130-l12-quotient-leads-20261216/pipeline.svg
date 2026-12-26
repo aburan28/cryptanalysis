@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1120" viewBox="0 0 1400 1120" role="img" aria-labelledby="title desc">
   <title id="title">ECC2K-130 quotient leads dependency pipeline</title>
-  <desc id="desc">Implementation status: normalization, coordinate-to-net regularized weights, independent and weighted brute-force sphere controls, exact-curve parity, then analytic evaluation and gated GPU work.</desc>
+  <desc id="desc">Proposal-only lead ordering from PR 2963 normalization through coordinate-to-net, independent sphere controls, weighted Section 4 search, exact-curve parity, analytic evaluation, and gated GPU work.</desc>
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker>
     <style>
@@ -12,7 +12,7 @@
   </defs>
   <rect width="1400" height="1120" fill="#ffffff"/>
   <text x="700" y="44" text-anchor="middle" class="title">ECC2K-130: falsify semantics before accelerating analytics</text>
-  <text x="700" y="72" text-anchor="middle" class="sub">Implementation status • finite correctness controls only • no performance or challenge-recovery claim</text>
+  <text x="700" y="72" text-anchor="middle" class="sub">Proposal-only dependency diagram • PR #2963 / T-906 baseline • no performance or recovery claim</text>
 
   <rect x="60" y="105" width="380" height="115" class="box present"/>
   <text x="82" y="137" class="h">Observed / present: normalization only</text>
@@ -20,21 +20,21 @@
   <text x="82" y="190" class="t">Reusable field arithmetic + Rust/CUDA plumbing.</text>
   <text x="82" y="211" class="small">No points, neighbors, net recurrence, X/C/Omega, or search.</text>
 
-  <rect x="520" y="105" width="820" height="115" class="box present"/>
-  <text x="542" y="137" class="h">Implemented: public coordinates → regularized net</text>
-  <text x="542" y="165" class="t">Signed big indices → W_v and X_v through zeros, then C_b,v and Omega.</text>
-  <text x="542" y="190" class="t">GF(16) identities and both public subgroup-zero fixtures pass.</text>
-  <text x="542" y="211" class="small">Odd subgroup excludes off-relation x=0; Omega remains the required weight.</text>
+  <rect x="520" y="105" width="820" height="115" class="box missing"/>
+  <text x="542" y="137" class="h">First real gap: public coordinates → regularized net</text>
+  <text x="542" y="165" class="t">A. CPU eval_wx(E,P,Q,v): signed big indices → W_v, X_v through zeros.</text>
+  <text x="542" y="190" class="t">Then C_b,v and solution-supported Omega; X_v alone is NOT an indicator.</text>
+  <text x="542" y="211" class="small">Independent R_v controls • off-relation x(R_v)=0 • no target scalar access.</text>
   <path d="M440 162 L510 162" class="arrow"/>
 
-  <rect x="60" y="285" width="380" height="150" class="box present"/>
+  <rect x="60" y="285" width="380" height="150" class="box proposed"/>
   <text x="82" y="317" class="h">1. Independent indicator oracle</text>
   <text x="82" y="345" class="t">No net dependency: exact integer spheres,</text>
   <text x="82" y="369" class="t">point-relation indicator, isolation, digits,</text>
   <text x="82" y="393" class="t">least residue + independent [i]P=Q replay.</text>
   <text x="82" y="419" class="small">Frozen shell counts; empty/failed branches retained.</text>
 
-  <rect x="520" y="285" width="820" height="150" class="box present"/>
+  <rect x="520" y="285" width="820" height="150" class="box proposed"/>
   <text x="542" y="317" class="h">2. Direct regularized weighted sphere sums</text>
   <text x="542" y="345" class="t">Reuse priority 1 vectors and support; enumerate every Omega term.</text>
   <text x="542" y="369" class="t">Product = telescoped gate; support = independent relation indicator;</text>
@@ -50,7 +50,7 @@
   <text x="82" y="584" class="t">least witness, absence semantics, scoped primary blocks.</text>
   <text x="82" y="610" class="small">Coordinate-input targets; no planted-center substitution.</text>
 
-  <rect x="750" y="500" width="590" height="135" class="box present"/>
+  <rect x="750" y="500" width="590" height="135" class="box proposed"/>
   <text x="772" y="532" class="h">4. Exact-curve bounded parity</text>
   <text x="772" y="560" class="t">ECC2K-130 and ECC2-131: shared challenge pentanomial,</text>
   <text x="772" y="584" class="t">not SECG sect131. Full-width zeros (r,0),(0,r),(r,r).</text>
