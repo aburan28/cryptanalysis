@@ -148,3 +148,10 @@ verified through the IR, the crate `u32` reference and a standalone SHA-256.
   all delta-one paths. See `DELTA_ROOTS_REPORT.md`, `GC14_DELTA1_REPORT.md`,
   `GC14_DELTA1_TRACE_REPORT.md`, and `GC14_DELTA1_PHASE3_REPORT.md` in
   `research/sha2_sfs_local27_20261226/`.
+- 2026-12-26: a second frozen delta root panel selected `delta=2` by fewest
+  open primary bits. Its 14-step follow-up passed the 9-step control but
+  stopped `Budget` after 120 seconds and 266,877 decisions, reaching phase 2
+  without a pair. Lower root openness did not yield a deeper phase than the
+  delta-one probe. The route remains open; root census alone is not a useful
+  selection criterion for another sweep. See `DELTA_PANEL2_REPORT.md` and
+  `GC14_DELTA2_REPORT.md` in `research/sha2_sfs_local27_20261226/`.
