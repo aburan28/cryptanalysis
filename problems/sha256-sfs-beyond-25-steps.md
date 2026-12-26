@@ -155,3 +155,10 @@ verified through the IR, the crate `u32` reference and a standalone SHA-256.
   delta-one probe. The route remains open; root census alone is not a useful
   selection criterion for another sweep. See `DELTA_PANEL2_REPORT.md` and
   `GC14_DELTA2_REPORT.md` in `research/sha2_sfs_local27_20261226/`.
+- 2026-12-26: deterministic root-level singleton probes of A5/E9 low bits,
+  then all bits of seven constrained words, found no refuted pair value for
+  either `delta=1` or `delta=2`. The complete panels tested 760 and 748
+  allowed values. This exact root probe does not strengthen propagation;
+  the next method needs phase-specific or joint register/carry constraints.
+  See `GC14_PROBE_REPORT.md` and `GC14_PROBE_FULL_REPORT.md` in
+  `research/sha2_sfs_local27_20261226/`.
