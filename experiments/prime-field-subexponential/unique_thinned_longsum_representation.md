@@ -5082,7 +5082,7 @@ Thus all `L_i` would be the same `L` with `L^2=1`.
 The five points form a principal divisor of
 `y-t*x-b`, so `L^5=1` as well, forcing `L=1`.
 The labelled Galois closure maps to `C` through any
-one point with degree `4!=24`; a norm argument then
+one point with degree `4!=24`; the index argument below
 forces `chi^24=1`, because Abel images of `C` generate
 `J`. Consequently characters whose order does not
 divide `24`, in particular those nontrivial on a large
@@ -5098,7 +5098,7 @@ the `O(1)` bad slopes cost `O(p)`. This would screen
 the **high-order Fourier part** of ordinary `v_1`
 interval buckets without a surface Betti theorem. The
 uniform simple-branching condition, exceptional-point
-count, and norm/sheaf argument need independent proof;
+count, and character-sheaf argument need independent proof;
 small-order characters are not covered, so this is not
 yet a full small-doubling screen or an inverter.
 [pcc:unverified]
@@ -5118,7 +5118,7 @@ genus is then determined by
 
 The five points in each fiber also lie on
 `y=t*x+b`, whose divisor is their sum minus
-`5*infinity`; hence the same degree-24 norm argument
+`5*infinity`; hence the same degree-24 index argument
 excludes geometric triviality for characters of order
 not dividing `24`. Under the generic-branching and
 bounded-bad-parameter hypotheses, the `v_0` interval
@@ -5187,7 +5187,12 @@ The complete intersection divisor of `y-v(x)` is
 `sum_i P_i-n*infinity`, so `L^n=1` as well. Since
 `gcd(g,2g+1)=1`, `L=1`. The Galois closure maps to
 `C` through one labelled point with degree `(n-1)!`;
-norm and the Abel map force `chi^((n-1)!)=1`.
+on the étale locus, trivial pullback means the kernel
+of the character contains an index-`(n-1)!` subgroup
+of the curve fundamental group. Its cyclic image
+therefore has order dividing `(n-1)!`. The Abel map
+`C -> J` surjects on the relevant abelian geometric
+fundamental group, so `chi^((n-1)!)=1`.
 Thus every character whose order does not divide
 `(2g)!` stays geometrically nontrivial on good `D_a`.
 
@@ -5209,9 +5214,30 @@ character bias
 This covers each Mumford `v` coefficient in fixed genus,
 including `2` through `7`, **conditional** on uniform
 generic branching, bounded bad-parameter geometry, and
-the stated character-sheaf norm step. It does not
+the stated character-sheaf restriction step. It does not
 control low-order Fourier modes or construct an
 index-calculus inverter. [pcc:unverified]
+
+There is a **prime-order Jacobian corollary** under the
+same hypotheses. If `J(F_p)` has prime order larger
+than `(2g)!`, every nontrivial group character is in
+the high-order range above. For a `v_k` interval bucket
+`A` with `|A|=N/H_0` up to `1+o(1)`, let
+`epsilon=O_g(H_0*log(p)/sqrt(p)+H_0/p)` bound every
+nontrivial `|hat(1_A)(chi)|/|A|`. For any bucket `B`
+with `|B|>=N/H_B`, Fourier variance and Cauchy--Schwarz
+give
+
+`1-|A+B|/N <= epsilon^2*H_B`.
+
+Thus `H_0,H_B=p^o(1)` would force
+`|A+B|=(1-o(1))*N`, ruling out constant-carry
+Wagner merging with these ordinary `v_k` interval
+buckets on prime-order Jacobians. For composite-order
+Jacobians, the uncovered bounded-order characters can
+still affect the full-group sumset. This remains a
+conditional filter screen, not a DLP algorithm.
+[pcc:unverified]
 
 For `k=0`, the generic-branching hypothesis has a simple
 all-genus witness in characteristic zero. Set
@@ -5231,6 +5257,66 @@ primes for it. This proves nonvacuity of the branching
 condition for every fixed `g`, while the uniform claim
 for arbitrary curves and `k>0` remains open.
 [pcc:unverified]
+
+The deterministic branch-control protocol for the
+remaining indices is fixed before execution. For
+`g=2,...,7`, `n=2g+1`, `k=0,...,g-1`, take the public
+model `f=x^n-x+1` over `F_257` and set every fixed
+coefficient `a_j=0`. For each of the `27` cases,
+compute in `F_257[z]` the discriminant in `x` of
+`f-z^2*x^(2k)` (`k=0` included), its degree, and
+the gcd degree with its `z` derivative. Degree zero
+of that gcd supports simple distinct finite branch
+values for that one pencil; a positive degree or zero
+discriminant is retained as a failure. The script
+`v_pencil_branch_control.py` evaluates the discriminant
+at enough field elements for the coefficient-degree
+bound `4n-4`, interpolates, and checks extra points.
+This is a deterministic algebraic control with no PRNG,
+no challenge scalar, and no DLP measurement; it does
+not establish uniformity across curves or primes.
+[pcc:unverified]
+
+The [frozen control](v_pencil_branch_control.py) returned
+`27/27` smooth curves and squarefree branch
+discriminants at `p=257`; every interpolant matched its
+three extra evaluations. For each `g`, the discriminant
+degree was `4g` at `k=0` and `4g+2` at every `k>0`:
+the respective degree pairs for `g=2,...,7` were
+`(8,10)`, `(12,14)`, `(16,18)`, `(20,22)`, `(24,26)`,
+and `(28,30)`. All gcd degrees were zero. The complete
+[JSON report](v_pencil_branch_control_257.json) has
+SHA-256
+`bfd73d9ed4cadf012d93f8b942c9f823fe4774751d9a65c54574f4362afc106f`;
+the script has SHA-256
+`790c7bdd4b85bac4c1a5c7c47e763aeb8441ab46d5544004fd57445025145fbc`.
+These are exact finite checks on one model and one prime.
+They do not prove the all-primes bad-parameter bound,
+the character restriction, or an inversion algorithm.
+[pcc:unverified]
+
+There is a limited **characteristic-zero lift** of this
+control. Write `c=-z^2` and `m=2k`. For `m=0`, the
+derivative of `x^n-x+1+c` is independent of `c`, so
+its discriminant has degree exactly `n-1` in `c`.
+For `2<=m<n`, examine the `n-1` critical roots as
+`c` tends to infinity. Exactly `n-m` roots satisfy
+`x^(n-m)~-(m/n)c`; at each, the polynomial value
+has order `c^(n/(n-m))`. The other `m-1` roots tend
+to zero and have polynomial value tending to one.
+The resultant product therefore has degree exactly
+`n` in `c`. Thus the characteristic-zero discriminant
+degrees in `z` are `2n-2` and `2n`, respectively.
+The `F_257` interpolants have those full degrees,
+so reduction did not drop degree. Their squarefreeness
+then implies the corresponding integer discriminants
+are squarefree over `Q`. Hence the bad-parameter
+polynomial is nonzero for **this fixed model** for
+every `g=2,...,7` and every `k<g`; outside finitely
+many primes, only `O_g(p^(g-2))` parameter tuples fail
+simple branching. The lift does not cover arbitrary
+hyperelliptic curves, and the character restriction
+and inversion gaps remain. [pcc:unverified]
 
 The [frozen additive-energy companion](wagner_ambiguity_limit.md)
 tests the already studied eight-bucket Mumford labels on prime-order
