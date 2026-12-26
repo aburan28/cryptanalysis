@@ -1,0 +1,6 @@
+name = "galoisCohomologyTwistInvariance"
+version = "0.1.0"
+defaultTargets = ["GaloisCohomologyTwistInvariance"]
+
+[[lean_lib]]
+name = "GaloisCohomologyTwistInvariance"
