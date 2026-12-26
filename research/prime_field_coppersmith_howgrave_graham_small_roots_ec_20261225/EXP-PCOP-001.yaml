@@ -1,0 +1,205 @@
+schema: crypto.experiment/v1
+id: EXP-PCOP-001
+version: 1
+title: Coppersmith and Howgrave-Graham Small-Roots LLL Wall on Prime-Order E(F_p)
+status: draft
+owner: antigravity-wave103a
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - coppersmith
+  - howgrave-graham
+  - lll-lattice
+  - semaev-s3
+  - small-roots
+  - lean4
+links:
+  protocol: research/prime_field_coppersmith_howgrave_graham_small_roots_ec_20261225/PROTOCOL.md
+  results: research/prime_field_coppersmith_howgrave_graham_small_roots_ec_20261225/REPORT.md
+question:
+  summary: >-
+    Test methodically and prove formally why Coppersmith / Howgrave-Graham small-roots LLL
+    breaks stereotyped e=3 RSA, partial-factor RSA, and bivariate small-root congruences in
+    polynomial time yet fails to yield any sub-rho (< O(sqrt(N))) shortcut on cold prime-order
+    E(F_p) via univariate P_DLP or bivariate Semaev S_3 [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does our zero-dep Rust BigInt + LLL Howgrave-Graham solver break 24/24 stereotyped e=3
+        RSA moduli (36..54b, |x_0| < M^(1/3 - 0.08)) with 24/24 norm satisfaction and OLS slope
+        << 0.50 [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does the same Howgrave-Graham LLL engine factor 24/24 partial-factor RSA moduli
+        (|x_0| < M^(1/4 - 0.05)) and recover 24/24 planted small-root bivariate congruences
+        a*x + b*y + c == 0 mod p (|x|, |y| < p^(1/3)) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On prime-order E(F_p), does exact P_DLP interpolation collapse N^(1/d) < 2 on 16/16
+        small curves (p in [101, 509]), and on 28 cold curves (12..18b) does S_3 bivariate
+        Howgrave-Graham violate its norm threshold on 28/28 curves at B=p^(1/3) while forcing
+        relation-harvesting work OLS >= 0.75 at B=p^(1/4) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Across 28 cold curves (28,000 cold targets + 5,600 live S_3 LLL reductions), are
+        small-coordinate hits and LLL short-vector norms independent of k (AUC ~ 0.50,
+        MI_bc ~ 0.000, max |Z| < 3.5), and does W=16 negation Pollard rho (112/112 solves,
+        OLS ~ 0.50) dominate cold S_3 Coppersmith on 28/28 curves [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can the constructive Howgrave-Graham lemma, univariate high-degree collapse, bivariate
+        S_3 W^4 >= p^3 contradiction wall, and concrete secp256k1 (+64 bits worse than rho)
+        certification be proved in zero-dep Core Lean 4 v4.34.1 with >= 150 theorems and
+        0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Univariate Howgrave-Graham (m=3, t=3, w=12) achieves 24/24 exact norm satisfaction and
+        24/24 exact x_rec == x_0 recovery on 36..54b e=3 RSA with OLS slope <= 0.15 << 0.50
+        [pcc:unverified].
+      confidence: 0.98
+    - id: P2
+      about: [Q2]
+      text: >-
+        Partial-factor Howgrave-Graham (m=5, t=5, w=10) factors 24/24 RSA moduli (OLS <= 0.15)
+        and bivariate LLL recovers 24/24 small-root linear congruences mod p [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q3]
+      text: >-
+        16/16 small curves show deg(P_Q) >= N - 4 and N^(1/d) < 2; 0/28 cold curves satisfy
+        S_3 Howgrave-Graham norm at B=ceil(p^(1/3)); at B=ceil(p^(1/4)), exact smoothness
+        matches B^2/(2p) and optimistic relation work scales at OLS >= 0.72 [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q4]
+      text: >-
+        0/28 cold curves show small-coordinate excess or S_3 LLL norm leakage (mean AUC in
+        [0.48, 0.52], mean MI_bc <= 0.02, max |Z| < 3.5) [pcc:unverified].
+      confidence: 0.97
+    - id: P5
+      about: [Q4]
+      text: >-
+        W=16 negation Pollard rho verifies 112/112 cold solves (OLS in [0.44, 0.56], < 2 KiB
+        RAM) and strictly beats cold S_3 bivariate Coppersmith on 28/28 curves [pcc:unverified].
+      confidence: 0.99
+    - id: P6
+      about: [Q5]
+      text: >-
+        lean/CoppersmithHowgraveGrahamEcWall.lean compiles under leanprover/lean4:v4.34.1 in
+        < 15 s with >= 150 public theorems, 0 sorry, and [propext, Quot.sound] only
+        [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-coppersmith-howgrave-graham-small-roots-ec-20261225
+paths:
+  root: research/prime_field_coppersmith_howgrave_graham_small_roots_ec_20261225
+  out: research/prime_field_coppersmith_howgrave_graham_small_roots_ec_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust Coppersmith/Howgrave-Graham/EC crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_coppersmith_howgrave_graham_small_roots_ec_20261225/native/Cargo.toml
+    timeout_s: 60
+  - id: build-lean
+    title: Verify zero-dep Core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_coppersmith_howgrave_graham_small_roots_ec_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1 through 4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_coppersmith_howgrave_graham_small_roots_ec_20261225/native/target/release/prime_coppersmith_hg_ec
+      - --seeds
+      - research/prime_field_coppersmith_howgrave_graham_small_roots_ec_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-coppersmith-howgrave-graham-ec/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-coppersmith-howgrave-graham-ec/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        24/24 e=3 RSA, 24/24 partial-factor RSA, and 24/24 bivariate congruences recover
+        exact small roots with 100% Howgrave-Graham norm satisfaction and OLS << 0.50
+        [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: zero-dep Rust BigInt + LLL Howgrave-Graham engine
+        recovers univariate and bivariate small roots in polynomial time [pcc:unverified].
+    - id: R2
+      about: [Q3, Q4]
+      when: >-
+        16/16 small curves show N^(1/d) < 2; 0/28 cold curves satisfy S_3 Howgrave-Graham at
+        B=p^(1/3); optimistic B=p^(1/4) relation work scales at OLS >= 0.72; 0/28 curves leak
+        scalar info; W=16 Pollard rho verifies 112/112 solves and beats S_3 Coppersmith on
+        28/28 cold curves [pcc:unverified].
+      verdict: >-
+        Negative prime-field EC obstruction confirmed: Coppersmith/Howgrave-Graham cannot
+        yield any sub-rho shortcut on cold prime-order E(F_p) [pcc:unverified].
+    - id: R3
+      about: [Q5]
+      when: >-
+        Core Lean 4 v4.34.1 builds in < 15 s with >= 150 public theorems, 0 sorry, and
+        standard axioms [propext, Quot.sound] only [pcc:unverified].
+      verdict: >-
+        Howgrave-Graham lemma, high-degree collapse, bivariate S_3 W^4 >= p^3 wall, and
+        secp256k1 +64-bit gap certified in Core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any positive control fails exact root/factor recovery or exact BigInt norm verification.
+    - Any Lagrange interpolation parity error or S_3 algebraic mismatch occurs.
+    - Any W=16 Pollard rho solve fails [k_rec]G == Q verification.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding timeout is recorded censored and never silently dropped.
+reporting:
+  results_file: research/prime_field_coppersmith_howgrave_graham_small_roots_ec_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_coppersmith_howgrave_graham_small_roots_ec_20261225/REPORT.md
+    - research/prime_field_coppersmith_howgrave_graham_small_roots_ec_20261225/REPORT.svg
+    - research/prime_field_coppersmith_howgrave_graham_small_roots_ec_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-coppersmith-howgrave-graham-ec
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

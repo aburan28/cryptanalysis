@@ -1,0 +1,64 @@
+{
+  "study_id": "PRIME-COPPERSMITH-HOWGRAVE-GRAHAM-SMALL-ROOTS-LLL-EC-WALL-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T15:10:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 2026122510301,
+  "streams": {
+    "panel1_rsa_e3_gen": 2026122510311,
+    "panel2_rsa_factor_gen": 2026122510321,
+    "panel2_biv_gen": 2026122510322,
+    "panel3a_small_curves": 2026122510331,
+    "panel3_cold_curves": 2026122510332,
+    "panel3_cold_targets": 2026122510333,
+    "panel3b_lll_targets": 2026122510334,
+    "panel4_rho_targets": 2026122510341,
+    "panel4_rho_walks": 2026122510342
+  },
+  "panel1_rsa_bits": [
+    36, 36, 38, 38, 40, 40, 42, 42,
+    44, 44, 44, 46, 46, 46, 48, 48,
+    48, 50, 50, 50, 52, 52, 54, 54
+  ],
+  "panel1_params": {
+    "rsa_e": 3,
+    "eps_margin": 0.08,
+    "hg_m": 3,
+    "hg_t": 3,
+    "lll_delta": 0.99
+  },
+  "panel2_rsa_bits": [
+    36, 36, 38, 38, 40, 40, 42, 42,
+    44, 44, 44, 46, 46, 46, 48, 48,
+    48, 50, 50, 50, 52, 52, 54, 54
+  ],
+  "panel2_factor_params": {
+    "eps_margin": 0.05,
+    "hg_m": 5,
+    "hg_t": 5,
+    "lll_delta": 0.99
+  },
+  "panel2_biv_bits": [
+    36, 36, 38, 38, 40, 40, 42, 42,
+    44, 44, 44, 46, 46, 46, 48, 48,
+    48, 50, 50, 50, 52, 52, 54, 54
+  ],
+  "panel3a_small_curve_count": 16,
+  "panel3a_small_p_min": 101,
+  "panel3a_small_p_max": 509,
+  "panel3_cold_curve_bits": [
+    12, 12, 12, 12,
+    13, 13, 13, 13,
+    14, 14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16,
+    17, 17, 17, 17,
+    18, 18, 18, 18
+  ],
+  "panel3_params": {
+    "cold_targets_per_curve": 1000,
+    "lll_leakage_targets_per_curve": 200,
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4
+  }
+}
