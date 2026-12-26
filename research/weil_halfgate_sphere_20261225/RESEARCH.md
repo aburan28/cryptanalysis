@@ -134,6 +134,37 @@ don't exist on ordinary prime-field curves anyway."*
 All three variants of the lead are now closed. The only un-falsified
 core is the (cheap, well-known) Cornacchia split itself.
 
+## Update 2026-12-25 (3): chasing the Cornacchia split itself (`cornacchia_glv_chase.sage`, `glv_chase_results.txt`)
+
+What does r = ππ̄ actually buy? Chased on REAL j=0 curves (Sage, exact
+point counting, natural random targets), n = 18…26 bits.
+
+- **The split IS the GLV eigenvalue certificate (verified exactly).**
+  For π = u + vζ₃ with N(π) = r: λ = −u/v mod r satisfies λ²+λ+1 = 0,
+  the endomorphism ψ(x,y) = (ζx,y) acts as ψ(P) = λP on E[r], and the
+  annihilation identity **(u + vψ)(P) = O holds for every P ∈ E[r]** —
+  verified at all sizes. This is the rigorous content of the "2-half
+  gate": a 2-term scalar relation u·P = −v·ψ(P), i.e. standard GLV.
+- **π/π̄-mixed walks buy nothing (measured).** A walk enriched with
+  ψ- and ψ²-jump steps covers 0.000–0.001 new orbit-classes per step
+  vs 0.09–0.18 for the plain walk — ψ-jumps stay inside the 6-element
+  GLV orbit {±P, ±ψP, ±ψ²P} (they must: π annihilates E[r], so a
+  π-step is a zero-step group-side). The quotient cannot be enlarged
+  past 6.
+- **Benchmark (natural targets, same curve):** 6-orbit rho measured ops
+  converge to the GLV prediction √(πr/12) as n grows (measured/theory =
+  3.99 → 2.32 → **1.24** at n=18/22/26; excess is per-step canon cost at
+  toy sizes). Vanilla rho is 1.7–3.5× above √(πr/2) (our Teske-walk
+  implementation, not the theory). Net: the split buys **exactly the
+  known GLV constant factor ~√6 — a constant, not an exponent**.
+
+**Final disposition of the lead:** the Cornacchia split is correct,
+cheap, and its entire DLP content is the two-decades-old GLV √6
+constant-factor speedup on j=0 curves. Every attempt to extract more
+(sphere isolation, global sieve, d>2 reps, π-mixed walks) is falsified
+above. Ledger: *"r=ππ̄ split = GLV eigenvalue certificate; value = √6
+constant (known); no exponent content; lead closed."*
+
 ## Reproduce
 
     python3 sphere_isolation_toy.py     # prints results.txt content
