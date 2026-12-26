@@ -1,0 +1,25 @@
+{
+  "schema": "sha2-sfs-gc14-delta1-manifest/v1",
+  "status": "source-and-binary-frozen-before-search",
+  "study_base_commit": "b1de2d6d3b8c82b835af6dd78cef1a0d6bc2246d",
+  "protocol_and_source_commit": "a5e7b4ff651432a4c5aab8403094d563dfd5e724",
+  "selection_protocol": "research/sha2_sfs_local27_20261226/DELTA_ROOTS_PROTOCOL.md",
+  "selection_result": "research/sha2_sfs_local27_20261226/DELTA_ROOTS_REPORT.md",
+  "hashes_sha256": {
+    "driver_source_and_copied_source": "e8efc237a6b23b5a509c8761e1f99b88f1cc9dbe04b80ce87a4b2fa948c6baca",
+    "characteristic_search_source_and_copied_source": "2248d9b4c3c565df9595a5ae598866924dd57e87213613fba21447d9167088b5",
+    "binary": "8b56ad1763cadf86cdbd85360a74125eeebaa96cf1360ad50844c28c3fdd5e41"
+  },
+  "cargo_locked": true,
+  "cargo_profile": "release",
+  "master_seed_u64_hex": "0x0000000000000001",
+  "seed": 1,
+  "prng": "StdRng, rand 0.8.8, rand_chacha 0.3.1 (suite/Cargo.lock)",
+  "run_order": ["positive_9", "target_14_delta1"],
+  "max_decisions_per_run": 1000000,
+  "wall_seconds_per_run": 120,
+  "external_wall_cap_seconds": 300,
+  "workers": 1,
+  "decision_order": "StepOrder",
+  "run_command": "timeout 300 /workspace/cryptanalysis_study/suite/target/release/examples/sha2_sfs_gc14_delta1 > research/sha2_sfs_local27_20261226/runs/gc14_delta1/stdout.jsonl 2> research/sha2_sfs_local27_20261226/runs/gc14_delta1/stderr.log"
+}
