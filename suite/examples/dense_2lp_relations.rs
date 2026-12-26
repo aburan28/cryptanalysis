@@ -34,6 +34,8 @@ enum DenseArm {
     P8j,
     D0w,
     P8w,
+    D0x,
+    P8x,
 }
 
 #[derive(Clone, Debug, Default, Serialize)]
@@ -688,6 +690,7 @@ enum ReplayMode {
     ClosedRelations,
     JacobianClosedRelations,
     WindowedClosedRelations,
+    WideWindowedClosedRelations,
 }
 
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
@@ -900,18 +903,89 @@ impl WindowedReplay {
     }
 }
 
-fn verify_relation_windowed(
+trait WindowMultiply {
+    fn mul_g(&self, curve: &CountedCurve, scalar: u64) -> JacobianPoint;
+    fn mul_q(&self, curve: &CountedCurve, scalar: u64) -> JacobianPoint;
+}
+
+impl WindowMultiply for WindowedReplay {
+    fn mul_g(&self, curve: &CountedCurve, scalar: u64) -> JacobianPoint {
+        self.mul(curve, &self.g, scalar)
+    }
+
+    fn mul_q(&self, curve: &CountedCurve, scalar: u64) -> JacobianPoint {
+        self.mul(curve, &self.q, scalar)
+    }
+}
+
+struct WideWindowedReplay {
+    g: [JacobianPoint; 256],
+    q: [JacobianPoint; 256],
+    table_additions: usize,
+}
+
+impl WideWindowedReplay {
+    fn new(instance: &PublicInstance) -> Self {
+        fn table(curve: &CountedCurve, point: residual_walk::Pt) -> [JacobianPoint; 256] {
+            let mut table = [jacobian_from_affine(residual_walk::Pt::INFINITY); 256];
+            table[1] = jacobian_from_affine(point);
+            for index in 2..256 {
+                table[index] = jacobian_add(curve, table[index - 1], table[1]);
+            }
+            table
+        }
+        Self {
+            g: table(&instance.curve, instance.curve.g),
+            q: table(&instance.curve, instance.q),
+            table_additions: 510,
+        }
+    }
+}
+
+impl WideWindowedReplay {
+    fn mul(
+        &self,
+        curve: &CountedCurve,
+        table: &[JacobianPoint; 256],
+        scalar: u64,
+    ) -> JacobianPoint {
+        let mut acc = jacobian_from_affine(residual_walk::Pt::INFINITY);
+        if scalar == 0 {
+            return acc;
+        }
+        let top = (63 - scalar.leading_zeros()) / 8;
+        for i in (0..=top).rev() {
+            for _ in 0..8 {
+                acc = jacobian_double(curve, acc);
+            }
+            acc = jacobian_add(curve, acc, table[((scalar >> (8 * i)) & 0xff) as usize]);
+        }
+        acc
+    }
+}
+
+impl WindowMultiply for WideWindowedReplay {
+    fn mul_g(&self, curve: &CountedCurve, scalar: u64) -> JacobianPoint {
+        self.mul(curve, &self.g, scalar)
+    }
+
+    fn mul_q(&self, curve: &CountedCurve, scalar: u64) -> JacobianPoint {
+        self.mul(curve, &self.q, scalar)
+    }
+}
+
+fn verify_relation_windowed<W: WindowMultiply>(
     instance: &PublicInstance,
     base: &FactorBase,
     relation: &Relation,
-    tables: &WindowedReplay,
+    tables: &W,
 ) -> bool {
     instance.curve.work.replay();
     if !instance.curve.is_on_curve(&instance.q) {
         return false;
     }
-    let a = tables.mul(&instance.curve, &tables.g, relation.da);
-    let b = tables.mul(&instance.curve, &tables.q, relation.db);
+    let a = tables.mul_g(&instance.curve, relation.da);
+    let b = tables.mul_q(&instance.curve, relation.db);
     let mut acc = jacobian_add(&instance.curve, a, b);
     for &(index, coefficient) in &relation.coeffs {
         let Some(point) = base.points.get(index) else {
@@ -953,6 +1027,8 @@ impl ReplayDocument {
         assert_eq!(pool.points, expected);
         let windowed =
             (mode == ReplayMode::WindowedClosedRelations).then(|| WindowedReplay::new(&public));
+        let wide = (mode == ReplayMode::WideWindowedClosedRelations)
+            .then(|| WideWindowedReplay::new(&public));
         let mut outcome = ReplayOutcome {
             mode,
             relations: self.relations.len(),
@@ -974,6 +1050,8 @@ impl ReplayDocument {
                 verify_relation_jacobian(&public, &base, &relation)
             } else if mode == ReplayMode::WindowedClosedRelations {
                 verify_relation_windowed(&public, &base, &relation, windowed.as_ref().unwrap())
+            } else if mode == ReplayMode::WideWindowedClosedRelations {
+                verify_relation_windowed(&public, &base, &relation, wide.as_ref().unwrap())
             } else {
                 verify_relation(&public, &base, &relation)
             };
@@ -998,7 +1076,12 @@ impl ReplayDocument {
         outcome.target_replayed = self
             .recovered
             .map(|d| {
-                if mode == ReplayMode::WindowedClosedRelations {
+                if mode == ReplayMode::WideWindowedClosedRelations {
+                    let tables = wide.as_ref().unwrap();
+                    let left = tables.mul_g(&public.curve, d);
+                    let right = jacobian_neg(&public.curve, jacobian_from_affine(public.q));
+                    jacobian_add(&public.curve, left, right).z == 0
+                } else if mode == ReplayMode::WindowedClosedRelations {
                     let tables = windowed.as_ref().unwrap();
                     let left = tables.mul(&public.curve, &tables.g, d);
                     let right = jacobian_neg(&public.curve, jacobian_from_affine(public.q));
@@ -1015,6 +1098,7 @@ impl ReplayDocument {
         outcome.window_table_additions = windowed
             .as_ref()
             .map(|windowed| windowed.table_additions)
+            .or_else(|| wide.as_ref().map(|wide| wide.table_additions))
             .unwrap_or(0);
         outcome.independent_work = public.curve.work.snapshot();
         outcome
@@ -1129,7 +1213,9 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
         | DenseArm::D0j
         | DenseArm::P8j
         | DenseArm::D0w
-        | DenseArm::P8w => {
+        | DenseArm::P8w
+        | DenseArm::D0x
+        | DenseArm::P8x => {
             base_period = match arm {
                 DenseArm::M2 | DenseArm::B4 | DenseArm::B8 => 2,
                 DenseArm::M4 => 4,
@@ -1137,7 +1223,12 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
             };
             base_budget = match arm {
                 DenseArm::B4 | DenseArm::P4 => 4,
-                DenseArm::B8 | DenseArm::P8 | DenseArm::P8c | DenseArm::P8j | DenseArm::P8w => 8,
+                DenseArm::B8
+                | DenseArm::P8
+                | DenseArm::P8c
+                | DenseArm::P8j
+                | DenseArm::P8w
+                | DenseArm::P8x => 8,
                 DenseArm::M2 | DenseArm::M4 | DenseArm::Dense2lp => usize::MAX,
                 _ => 0,
             };
@@ -1151,7 +1242,11 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
                 base_budget,
                 match arm {
                     DenseArm::P4 => 4,
-                    DenseArm::P8 | DenseArm::P8c | DenseArm::P8j | DenseArm::P8w => 8,
+                    DenseArm::P8
+                    | DenseArm::P8c
+                    | DenseArm::P8j
+                    | DenseArm::P8w
+                    | DenseArm::P8x => 8,
                     _ => 0,
                 },
             );
@@ -1189,8 +1284,11 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
             | DenseArm::P8j
             | DenseArm::D0w
             | DenseArm::P8w
+            | DenseArm::D0x
+            | DenseArm::P8x
     );
     let replay_outcome = replay.verify_with_mode(match arm {
+        DenseArm::D0x | DenseArm::P8x => ReplayMode::WideWindowedClosedRelations,
         DenseArm::D0w | DenseArm::P8w => ReplayMode::WindowedClosedRelations,
         DenseArm::D0j | DenseArm::P8j => ReplayMode::JacobianClosedRelations,
         DenseArm::D0c | DenseArm::P8c => ReplayMode::ClosedRelations,
@@ -1220,7 +1318,9 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
         && replay_outcome.target_replayed;
     let unique_edges = graph.as_ref().map(|summary| summary.edges).unwrap_or(0);
     let report = Report {
-        schema: if matches!(arm, DenseArm::D0w | DenseArm::P8w) {
+        schema: if matches!(arm, DenseArm::D0x | DenseArm::P8x) {
+            "wide-window-replay-row/v1"
+        } else if matches!(arm, DenseArm::D0w | DenseArm::P8w) {
             "windowed-replay-row/v1"
         } else if matches!(arm, DenseArm::D0j | DenseArm::P8j) {
             "projective-replay-row/v1"
@@ -1298,6 +1398,8 @@ fn parse_arm(value: &str) -> DenseArm {
         "p8j" => DenseArm::P8j,
         "d0w" => DenseArm::D0w,
         "p8w" => DenseArm::P8w,
+        "d0x" => DenseArm::D0x,
+        "p8x" => DenseArm::P8x,
         _ => panic!("unknown arm"),
     }
 }
@@ -1324,7 +1426,8 @@ fn main() {
                 Some("closure") => replay.verify_with_mode(ReplayMode::ClosedRelations),
                 Some("jacobian") => replay.verify_with_mode(ReplayMode::JacobianClosedRelations),
                 Some("windowed") => replay.verify_with_mode(ReplayMode::WindowedClosedRelations),
-                _ => panic!("replay mode must be full, closure, jacobian, or windowed when present"),
+                Some("wide") => replay.verify_with_mode(ReplayMode::WideWindowedClosedRelations),
+                _ => panic!("replay mode must be full, closure, jacobian, windowed, or wide when present"),
             };
             println!("{}", serde_json::to_string(&outcome).unwrap());
         }
@@ -1332,7 +1435,7 @@ fn main() {
             println!("{{\"controls\":\"use focused Rust library tests\"}}");
         }
         _ => panic!(
-            "usage: cell BITS SEED ARM [REPLAY_JSON] | replay FILE [closure|jacobian|windowed] | controls"
+            "usage: cell BITS SEED ARM [REPLAY_JSON] | replay FILE [closure|jacobian|windowed|wide] | controls"
         ),
     }
 }
@@ -1647,6 +1750,49 @@ mod multibase_tests {
         assert!(
             mutated
                 .verify_with_mode(ReplayMode::WindowedClosedRelations)
+                .failed
+                > 0
+        );
+    }
+
+    #[test]
+    fn wide_windowed_replay_matches_width4_for_subgroup() {
+        let raw = generate_instance(12, 11);
+        let public = PublicInstance::from_raw(&raw);
+        let tables = WideWindowedReplay::new(&public);
+        assert_eq!(tables.table_additions, 510);
+        for scalar in 0..public.curve.r {
+            let expected_g = public.curve.mul_point(&public.curve.g, scalar);
+            let actual_g = tables.mul(&public.curve, &tables.g, scalar);
+            assert_eq!(affine_from_jacobian(&public.curve, actual_g), expected_g);
+            let expected_q = public.curve.mul_point(&public.q, scalar);
+            let actual_q = tables.mul(&public.curve, &tables.q, scalar);
+            assert_eq!(affine_from_jacobian(&public.curve, actual_q), expected_q);
+        }
+    }
+
+    #[test]
+    fn wide_windowed_replay_matches_width4_verdicts_and_charges_setup() {
+        let (windowed, windowed_document) = run_cell(12, 11, DenseArm::P8w);
+        let (wide, wide_document) = run_cell(12, 11, DenseArm::P8x);
+        assert!(windowed.complete && wide.complete);
+        assert_eq!(windowed.producer_work, wide.producer_work);
+        assert_eq!(
+            serde_json::to_vec(&windowed_document).unwrap(),
+            serde_json::to_vec(&wide_document).unwrap()
+        );
+        let outcome = wide_document.verify_with_mode(ReplayMode::WideWindowedClosedRelations);
+        assert_eq!(outcome.replayed, outcome.relations);
+        assert_eq!(outcome.failed, 0);
+        assert!(outcome.target_replayed);
+        assert_eq!(outcome.window_table_additions, 510);
+        assert_eq!(outcome.independent_work.fp_inv, 0);
+        assert!(wide.complete_work > 0);
+        let mut mutated = wide_document;
+        mutated.relations[0].da += 1;
+        assert!(
+            mutated
+                .verify_with_mode(ReplayMode::WideWindowedClosedRelations)
                 .failed
                 > 0
         );
