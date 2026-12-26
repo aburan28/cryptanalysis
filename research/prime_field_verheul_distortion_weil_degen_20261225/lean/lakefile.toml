@@ -1,0 +1,6 @@
+name = "verheulDistortionWeilDegenEcWall"
+version = "0.1.0"
+defaultTargets = ["VerheulDistortionWeilDegenEcWall"]
+
+[[lean_lib]]
+name = "VerheulDistortionWeilDegenEcWall"
