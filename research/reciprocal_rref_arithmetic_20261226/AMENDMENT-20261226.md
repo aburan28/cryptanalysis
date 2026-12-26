@@ -18,6 +18,8 @@ prescribed controls; no result or completed cell is changed or discarded.
 Independent review found that a missing first candidate report was excluded from the reproduction map and
 could abort all analysis instead of remaining a censored row. The analyzer now limits historical
 reproduction to baseline arms, retains all work-bearing rows separately for candidate parity, and admits
-remaining mutually admitted pairs when a candidate report is missing. A first-invocation timeout test was
-added. The corrected analyzer passes all six analysis tests and reproduces the smoke analysis byte-for-byte;
-the recorded smoke result is unchanged.
+remaining mutually admitted pairs when a candidate report is missing. Re-review identified the symmetric
+baseline-arm case; available baseline reports must reproduce exactly, while missing baseline reports also
+remain censored without suppressing unrelated admitted comparisons. First-invocation timeout tests now
+cover both candidate and baseline arms. The corrected analyzer passes all seven analysis tests and
+reproduces the smoke analysis byte-for-byte; the recorded smoke result is unchanged.
