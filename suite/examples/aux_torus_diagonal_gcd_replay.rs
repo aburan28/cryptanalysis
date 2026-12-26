@@ -570,6 +570,132 @@ fn polynomial_derivative(fp: Fp, poly: &[Field]) -> Vec<Field> {
     out
 }
 
+// --- F_{p^2} group-law verification of the secondary-collision relations ---
+// Elements are re + im*sqrt(DELTA2) with DELTA2=3 a non-residue mod 991.
+const DELTA2: u64 = 3;
+
+#[derive(Clone, Copy, PartialEq, Debug)]
+struct F2 {
+    re: u64,
+    im: u64,
+}
+
+fn f2_add(fp: Fp, x: F2, y: F2) -> F2 {
+    F2 {
+        re: fp.add(x.re, y.re),
+        im: fp.add(x.im, y.im),
+    }
+}
+fn f2_sub(fp: Fp, x: F2, y: F2) -> F2 {
+    F2 {
+        re: fp.sub(x.re, y.re),
+        im: fp.sub(x.im, y.im),
+    }
+}
+fn f2_mul(fp: Fp, x: F2, y: F2) -> F2 {
+    F2 {
+        re: fp.add(fp.mul(x.re, y.re), fp.mul(DELTA2, fp.mul(x.im, y.im))),
+        im: fp.add(fp.mul(x.re, y.im), fp.mul(x.im, y.re)),
+    }
+}
+fn f2_inv(fp: Fp, x: F2) -> F2 {
+    let norm = fp.sub(fp.mul(x.re, x.re), fp.mul(DELTA2, fp.mul(x.im, x.im)));
+    let ni = fp.inv(norm).expect("nonzero F2 element");
+    F2 {
+        re: fp.mul(x.re, ni),
+        im: fp.sub(0, fp.mul(x.im, ni)),
+    }
+}
+fn f2_neg(fp: Fp, x: F2) -> F2 {
+    F2 {
+        re: fp.sub(0, x.re),
+        im: fp.sub(0, x.im),
+    }
+}
+
+#[derive(Clone, Copy, PartialEq, Debug)]
+struct EcPoint {
+    x: F2,
+    y: F2,
+}
+
+fn ec_add(fp: Fp, a: u64, p1: Option<EcPoint>, p2: Option<EcPoint>) -> Option<EcPoint> {
+    let (p1, p2) = (p1?, p2?);
+    if p1.x == p2.x && f2_add(fp, p1.y, p2.y) == (F2 { re: 0, im: 0 }) {
+        return None;
+    }
+    let lambda = if p1 == p2 {
+        let three_x2 = f2_mul(fp, F2 { re: 3, im: 0 }, f2_mul(fp, p1.x, p1.x));
+        f2_mul(
+            fp,
+            f2_add(fp, three_x2, F2 { re: a, im: 0 }),
+            f2_inv(fp, f2_mul(fp, F2 { re: 2, im: 0 }, p1.y)),
+        )
+    } else {
+        f2_mul(
+            fp,
+            f2_sub(fp, p2.y, p1.y),
+            f2_inv(fp, f2_sub(fp, p2.x, p1.x)),
+        )
+    };
+    let x3 = f2_sub(fp, f2_sub(fp, f2_mul(fp, lambda, lambda), p1.x), p2.x);
+    let y3 = f2_sub(fp, f2_mul(fp, lambda, f2_sub(fp, p1.x, x3)), p1.y);
+    Some(EcPoint { x: x3, y: y3 })
+}
+
+fn ec_neg(fp: Fp, p1: Option<EcPoint>) -> Option<EcPoint> {
+    p1.map(|q| EcPoint {
+        x: q.x,
+        y: f2_neg(fp, q.y),
+    })
+}
+
+fn ec_double(fp: Fp, a: u64, p1: Option<EcPoint>) -> Option<EcPoint> {
+    ec_add(fp, a, p1, p1)
+}
+
+fn ec_q(fp: Fp, a: u64, b: u64, x: F2) -> F2 {
+    let x2 = f2_mul(fp, x, x);
+    let x3 = f2_mul(fp, x2, x);
+    f2_add(
+        fp,
+        f2_add(fp, x3, f2_mul(fp, F2 { re: a, im: 0 }, x)),
+        F2 { re: b, im: 0 },
+    )
+}
+
+fn assert_relation(
+    fp: Fp,
+    a: u64,
+    b: u64,
+    // (u, y_im, weight, sign) with y = im*sqrt(DELTA2); sum sign_i*w_i*P_i = O
+    terms: &[(u64, u64, i64, i64)],
+    label: &str,
+) {
+    let mut acc: Option<EcPoint> = None;
+    for &(u, y_im, w, s) in terms {
+        let pt = EcPoint {
+            x: F2 { re: u, im: 0 },
+            y: F2 { re: 0, im: y_im },
+        };
+        assert_eq!(
+            f2_mul(fp, pt.y, pt.y),
+            ec_q(fp, a, b, pt.x),
+            "{label}: y^2 = Q(x) at u={u}"
+        );
+        let mut term = Some(pt);
+        if w == 2 {
+            term = ec_double(fp, a, term);
+        }
+        if s == -1 {
+            term = ec_neg(fp, term);
+        }
+        acc = ec_add(fp, a, acc, term);
+    }
+    assert!(acc.is_none(), "{label}: weighted relation holds");
+    println!("{label}: relation verified over F_991^2");
+}
+
 fn assert_profile_n(
     label: &str,
     fp: Fp,
@@ -628,7 +754,7 @@ fn monic_scale(fp: Fp, polynomial: &[Field]) -> Vec<Field> {
 
 fn main() {
     println!("=== diagonal gcd replay (toy split moduli only) ===");
-    println!("schema=aux-torus-diagonal-gcd-replay/v3");
+    println!("schema=aux-torus-diagonal-gcd-replay/v4");
     println!("standing=repository-native independent replay; no PCC claim");
 
     let fp191 = Fp::new(191);
@@ -895,6 +1021,43 @@ fn main() {
         assert_eq!(extra, reconstructed, "N16 a=1 extra is a square");
         println!("p991 N16 endpoint u=1 a=1: secondary collision extra=cubic^2 gcd=288");
     }
+
+    // Secondary-collision relations behind the N=16 endpoint anomalies,
+    // verified over F_991^2 with delta=3.
+    let fp991g = Fp::new(991);
+    assert_relation(
+        fp991g,
+        1,
+        989, // b=-2
+        &[
+            (0, 923, 1, 1),
+            (58, 399, 1, 1),
+            (634, 918, 1, 1),
+            (990, 179, 1, -1),
+        ],
+        "a=1 rectangle P0+P58+P634-P(-1)=O",
+    );
+    assert_relation(
+        fp991g,
+        2,
+        988, // b=-3
+        &[(58, 923, 1, 1), (781, 555, 2, -1), (933, 179, 1, 1)],
+        "a=2 triangle P58-2P781+P933=O",
+    );
+    assert_relation(
+        fp991g,
+        4,
+        986, // b=-5
+        &[(0, 803, 1, 1), (357, 152, 2, -1), (634, 4, 1, 1)],
+        "a=4 triangle P0-2P357+P634=O",
+    );
+    assert_relation(
+        fp991g,
+        4,
+        986, // b=-5
+        &[(210, 77, 1, 1), (357, 152, 1, 1), (933, 322, 2, -1)],
+        "a=4 triangle P210+P357-2P933=O",
+    );
 
     println!("replay_status=pass");
     println!("scope=toy split moduli p=191,239,991; small-modulus extra cancellations excluded");
