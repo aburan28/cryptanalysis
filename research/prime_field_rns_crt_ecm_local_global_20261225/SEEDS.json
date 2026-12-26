@@ -1,0 +1,64 @@
+{
+  "study_id": "PRIME-CHINESE-REMAINDER-RNS-ECM-LOCAL-GLOBAL-EC-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T09:35:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612258402,
+  "streams": {
+    "panel1_ecm_moduli": 202612258411,
+    "panel1_ecm_curves": 202612258412,
+    "panel2_ezmz_curves": 202612258421,
+    "panel2_ezmz_targets": 202612258422,
+    "panel2_ezmz_walks": 202612258423,
+    "panel3_fp_curves": 202612258431,
+    "panel3_ecm_sweeps": 202612258432,
+    "panel3_aux_probes": 202612258433,
+    "panel4_fp_targets": 202612258441,
+    "panel4_rho_walks": 202612258442
+  },
+  "panel1_composite_bits": [
+    24, 24, 26, 26, 28, 28, 30, 30, 32, 32, 34, 34,
+    36, 36, 38, 38, 40, 40, 42, 42, 44, 44, 44, 44
+  ],
+  "panel1_params": {
+    "balanced_min_ratio_sqrt_m": 0.60,
+    "balanced_max_ratio_sqrt_m": 0.95,
+    "smooth_min_exp": 0.34,
+    "smooth_max_exp": 0.46,
+    "ecm_b1_min": 30,
+    "ecm_b1_max": 450,
+    "ecm_max_curves": 100
+  },
+  "panel2_prime_bit_triples": [
+    [7, 7, 7], [7, 7, 7], [7, 7, 7], [7, 7, 7],
+    [7, 8, 8], [7, 8, 8], [7, 8, 8], [7, 8, 8],
+    [8, 8, 9], [8, 8, 9], [8, 8, 9], [8, 8, 9],
+    [9, 9, 9], [9, 9, 9], [9, 9, 9], [9, 9, 9],
+    [9, 10, 10], [9, 10, 10], [9, 10, 10], [9, 10, 10],
+    [10, 11, 11], [10, 11, 11], [10, 11, 11], [10, 11, 11]
+  ],
+  "panel2_params": {
+    "rho_walk_width": 16
+  },
+  "panel3_curve_bits": [
+    12, 12, 12, 12,
+    13, 13, 13, 13,
+    14, 14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16,
+    17, 17, 17, 17,
+    18, 18, 18, 18
+  ],
+  "panel3_params": {
+    "ecm_sweep_b1": 100,
+    "ecm_sweep_curves_per_prime": 16,
+    "aux_primes": [11, 13, 17, 19, 23, 29, 31, 37, 41, 43],
+    "naive_points_per_pair": 100,
+    "crt_lift_trials_per_pair": 100
+  },
+  "panel4_params": {
+    "rho_walk_width": 16,
+    "seeds_per_curve": 4,
+    "rns_basis_primes": [1009, 1013, 1019, 1021]
+  }
+}
