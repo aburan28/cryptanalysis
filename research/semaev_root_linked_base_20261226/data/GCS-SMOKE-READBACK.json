@@ -1,0 +1,12 @@
+{
+  "artifact_manifest_sha256": "9ea3ea113690f4a3b3a96c95fa45a9a512e95d30d01fc6b98e9e5c8392d3f0a4",
+  "created_utc": "2026-12-26T15:24:53.748224+00:00",
+  "failures": [],
+  "objects_checked": 23,
+  "raw_bytes": 329682,
+  "raw_objects": 22,
+  "remote": "gs://clyde-frog/artifacts/semaev-root-linked-base-20261226/v1",
+  "run": "smoke-v1-20261226T152354Z",
+  "schema": "semaev-root-linked-base-gcs-readback/v1",
+  "status": "PASS"
+}
