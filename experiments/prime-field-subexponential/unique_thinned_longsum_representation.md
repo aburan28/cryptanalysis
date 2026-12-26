@@ -568,6 +568,34 @@ screens that standard filtering schedule only;
 coordinate-aware filters or a different merge
 invariant remain possible. [pcc:unverified]
 
+A one-shot bounded-degree **rational digit locator**
+also has a sharp limitation. Fix the sampled base and
+suppose one target-dependent digit coordinate is a
+nonconstant rational function `f:J --> P^1` of theta
+degree at most `d=p^o(1)`, defined on the queried
+targets. Let `A={1,...,H} subset F_p`, where
+`H=p^o(1)<p`. The numerator of
+`prod_(a in A)(f-a)` is a nonzero rational-function
+numerator of degree `O_g(H*d)`. The point-degree
+bound on the fixed-dimensional Jacobian, used again
+in the rational-locator screen below, gives
+
+`Pr_(T uniform J)(f(T) in A)=O_g(H*d/p)`
+
+apart from poles. Thus a fixed rational formula
+whose `B` output digits all lie in `A` on a
+constant fraction of targets must have every digit
+coordinate constant; that single fixed digit vector
+represents only one target class. Even a menu of
+`q=p^o(1)` such formulas covers at most
+`O_g(q*B*H*d/p+q/N)=p^(-1+o(1))` of uniform
+targets, assuming the same degree bound for each
+chart. This excludes only one-shot rational formulas
+and small fixed menus. Auxiliary-root branching,
+field-value tests, high-degree formulas, and
+adaptive coefficient extraction remain outside the
+screen. [pcc:unverified]
+
 Five bounded-digit inversion leads now have concrete
 acceptance tests:
 
