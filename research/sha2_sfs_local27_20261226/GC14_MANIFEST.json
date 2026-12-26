@@ -1,0 +1,23 @@
+{
+  "schema": "sha2-sfs-gc14-run-manifest/v1",
+  "status": "source-and-binary-frozen-before-search",
+  "study_base_commit": "b1de2d6d3b8c82b835af6dd78cef1a0d6bc2246d",
+  "protocol_commit": "300a6284f",
+  "hashes_sha256": {
+    "driver_source_and_copied_source": "61020179b2f00ee71ae51054e4e09d9585e2776b43cd6772da863f5197fb90b0",
+    "characteristic_search_source_and_copied_source": "43adf87d946cde9ab299a5cbfcebaf00388a73f4843135c9c6b81f705e577f76",
+    "binary": "d0575de701b6cd1765e8d9a70ef44168fcf4002d982434e5bf6bdbafb5b75970"
+  },
+  "cargo_locked": true,
+  "cargo_profile": "release",
+  "seed": 1,
+  "prng": "StdRng, rand 0.8.8, rand_chacha 0.3.1 (suite/Cargo.lock)",
+  "run_order": ["positive_9", "target_14"],
+  "max_decisions_per_run": 1000000,
+  "wall_seconds_per_run": 120,
+  "external_wall_cap_seconds": 300,
+  "workers": 1,
+  "decision_order": "StepOrder",
+  "build_command": "RUSTUP_HOME=/workspace/.rustup CARGO_HOME=/workspace/.cargo /workspace/.cargo/bin/cargo build --release --locked --example sha2_sfs_gc14 --manifest-path /workspace/cryptanalysis_study/suite/Cargo.toml after copying both pinned source files into the study checkout",
+  "run_command": "timeout 300 /workspace/cryptanalysis_study/suite/target/release/examples/sha2_sfs_gc14 > research/sha2_sfs_local27_20261226/runs/gc14/stdout.jsonl 2> research/sha2_sfs_local27_20261226/runs/gc14/stderr.log"
+}
