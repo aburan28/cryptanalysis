@@ -1,0 +1,140 @@
+schema: crypto.experiment/v1
+id: EXP-PPQD-001
+version: 1
+title: "Prime-field smooth non-hyperelliptic Ciani plane-quartic Diem O(p^{4/3}) cover and 3-quotient E_1(F_p) non-Semaev 4-relation ECDLP obstruction [pcc:unverified]"
+status: draft
+owner: wave-67a-research
+created: "2026-12-25"
+tags:
+  - prime-field
+  - plane-quartic
+  - diem-index-calculus
+  - ciani-quartic
+  - semaev-s4
+  - ecdlp
+links:
+  protocol: research/prime_field_plane_quartic_diem_cover_20261225/PROTOCOL.md
+  results: research/prime_field_plane_quartic_diem_cover_20261225/REPORT.md
+question:
+  summary: "Determine whether Diem's O(p^{4/3}) smooth-plane-quartic secant-line relation engine on explicit Ciani plane quartics C_4 -> E_1, E_2, E_3 yields a sub-rho (< O(p^{1/2})) solver on a prime-order quotient E_1(F_p), or hits a proven Omega(p^{4/3}) (free-LA Omega(p)) barrier losing to E_1(F_p) Pollard rho by Omega(p^{5/6}) [pcc:unverified]."
+  questions:
+    - id: Q1
+      text: "Do explicit smooth non-hyperelliptic Ciani plane quartics C_4 over F_p (10..15b) admit exact degree-2 quotient maps pi_1, pi_2, pi_3: C_4 -> E_1, E_2, E_3 with 100% exact 4-point canonical pushforward linearity and a live Diem O(p^{4/3}) positive control that beats Jac(C_4) Pollard rho O(p^{3/2}) [pcc:unverified]?"
+    - id: Q2
+      text: "Does the pushed-forward non-Semaev Ciani 4-relation solver on a large prime-order subgroup <G> of E_1(F_p) exhibit zero splitting enrichment above (1/2)(|B_C|/#C_4)^2 and strictly lose to matched cold W=16 Pollard rho by an Omega(p^{5/6}) power law across 10..13b live solves [pcc:unverified]?"
+    - id: Q3
+      text: "Do 100% of non-degenerate Ciani secant-line 4-relations vanish on Semaev's S_4(x_1, x_2, x_3, x_4) = 0 mod p (forming a 2D slice of the 3D S_4=0 locus), and do coprime E_2, E_3 quotients contribute strictly 0 extra rank mod r_1 to E_1 [pcc:unverified]?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "All 24 Ciani quartics (10..15b) pass exact smoothness over F_p-bar, 100% of C_4(F_p) points map onto valid short-Weierstrass E_i(F_p) points, and 100% of 6,144 splitting secant lines satisfy pi_i(P_1)+pi_i(P_2)+pi_i(P_3)+pi_i(P_4)=O_{E_i} [pcc:unverified]."
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: "Live Diem O(p^{4/3}) positive control on C_4(F_p) shows secant-line cost per relation OLS slope in [0.55, 0.80], total relation-search and sparse Wiedemann LA slopes in [1.20, 1.48], and strictly decreasing Diem/Jac-rho ratio slope in [-0.30, -0.05] [pcc:unverified]."
+      confidence: 0.98
+    - id: P3
+      about: [Q2]
+      text: "Across 10..14b for both x_smallest and c4_preimage_dense factor bases, pooled splitting enrichment ratio lies in [0.85, 1.15] with zero enrichment above random quadratic collision, and involution-pair lines occur at rate 1/(2 M_E - 1) collapsing 100% to 0=0 mod r_1 [pcc:unverified]."
+      confidence: 0.99
+    - id: P4
+      about: [Q2]
+      text: "Across 48/48 verified cold E_1(F_p) DLP solves (10..13b), the Ciani 4-relation solver scales with total-op slope in [1.10, 1.50] (relation-only >= 1.00) vs cold W=16 Pollard rho slope in [0.40, 0.65], losing monotonically with ratio slope >= 0.65 [pcc:unverified]."
+      confidence: 0.99
+    - id: P5
+      about: [Q3]
+      text: "100% of non-degenerate Ciani 4-relations vanish on S_4(x_1, x_2, x_3, x_4) = 0 mod p (while >99% of random 4-tuples are nonzero), 100% of points satisfy pi_1(P)+pi_1(iota_2(P))=O_{E_1} and pi_1(P)+pi_1(iota_3(P))=O_{E_1}, and coprime E_2/E_3 relations yield 0 extra rank mod r_1 [pcc:unverified]."
+      confidence: 0.99
+    - id: P6
+      about: [Q1, Q2, Q3]
+      text: "Zero-dep core Lean 4 (v4.34.1) proves >= 65 constructive theorems (0 sorry, 0 custom axioms) formalizing Ciani smoothness, 3-quotient pushforward linearity, coprime orthogonality, AM-GM Diem Omega(p^{4/3}) vs Jac(C_4) O(p^{3/2}) and E_1 O(p^{1/2}), free-LA Omega(p) floor, and S_4 resultant inclusion [pcc:unverified]."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-plane-quartic-diem-cover-20261225
+  frozen:
+    - path: research/prime_field_plane_quartic_diem_cover_20261225/PROTOCOL.md
+      sha256: ed458e8ac576d0f68a4b46af7e459168a943670f1d56e237089c0e6156593bb8
+    - path: research/prime_field_plane_quartic_diem_cover_20261225/PREDICTIONS.md
+      sha256: b1ccd9e4898b30d17af5b24a2d83ca296b899909261e3e504ecaf55a9e7f5d7c
+    - path: research/prime_field_plane_quartic_diem_cover_20261225/SEEDS.json
+      sha256: 87bd4d3a612b3a6bc6480357743c51f614202494af1184c1337e6f93192f2682
+paths:
+  root: research/prime_field_plane_quartic_diem_cover_20261225
+  out: research/prime_field_plane_quartic_diem_cover_20261225/results
+steps:
+  - id: build-rust
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - build
+      - --release
+      - --manifest-path
+      - research/prime_field_plane_quartic_diem_cover_20261225/native/Cargo.toml
+    timeout_s: 120
+    write_scope:
+      - research/prime_field_plane_quartic_diem_cover_20261225/native/target
+  - id: run-experiment
+    scope: once
+    runs_on: controller
+    needs: [build-rust]
+    evidence: true
+    argv:
+      - research/prime_field_plane_quartic_diem_cover_20261225/native/target/release/plane_quartic_diem_cover
+      - --seeds
+      - research/prime_field_plane_quartic_diem_cover_20261225/SEEDS.json
+      - --out
+      - research/prime_field_plane_quartic_diem_cover_20261225/results/measurements.json
+    timeout_s: 20
+    outputs:
+      - research/prime_field_plane_quartic_diem_cover_20261225/results/measurements.json
+  - id: build-lean
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_plane_quartic_diem_cover_20261225/lean
+    timeout_s: 60
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-cpu
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.1
+  max_attempts_per_step: 2
+outcome:
+  decision_rules:
+    - id: R-OBSTRUCTION-CONFIRMED
+      about: [Q1, Q2, Q3]
+      when: "100% smooth Ciani 3-quotient pushforward linearity, live Diem C_4 control beats Jac(C_4) rho, 48/48 live E_1 solves verify with Diem/rho ratio growing monotonically (slope >= 0.65), 100% S_4=0 inclusion, and 0 coprime cross-rank mod r_1 [pcc:unverified]"
+      verdict: "obstruction_confirmed_diem_beats_jac_c4_loses_e1_by_p56"
+  invalidation:
+    - "Any smoothness or pushforward identity failure on Panel 1, or live Diem C_4 control failing to beat Jac(C_4) rho [pcc:unverified]."
+    - "Any unverified DLP solve [k_rec]G != Q or replay mismatch on non-timing JSON fields [pcc:unverified]."
+  censoring:
+    - "Any curve/solve hitting a hard iteration cap is explicitly recorded as censored and retained in results/measurements.json [pcc:unverified]."
+reporting:
+  results_file: research/prime_field_plane_quartic_diem_cover_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_plane_quartic_diem_cover_20261225/REPORT.md
+    - research/prime_field_plane_quartic_diem_cover_20261225/REPORT.svg
+    - research/prime_field_plane_quartic_diem_cover_20261225/REPORT.pdf
+    - research/prime_field_plane_quartic_diem_cover_20261225/results/measurements.json
+  visuals: true
+agent:
+  executor_model: wave-67a-agent
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
