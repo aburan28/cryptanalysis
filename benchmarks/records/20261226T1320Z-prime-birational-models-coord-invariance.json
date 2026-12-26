@@ -1,0 +1,180 @@
+{
+  "branch": "research/prime-birational-models-coord-invariance-20261225",
+  "closed_utc": "2026-12-26T13:23:11+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_birational_models_coord_invariance_20261225/native/target/release/prime_birational_models",
+        "--seeds",
+        "research/prime_field_birational_models_coord_invariance_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-birational-models-coord-invariance/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T13:20:37+00:00",
+      "wall_s": 0.339
+    }
+  ],
+  "commit": "e7003e0a0740a739d308e805e640cdcb7a66e26a",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T13:20:37+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-birational-models-coord-invariance"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1320Z-prime-birational-models-coord-invariance",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 24000,
+      "name": "p1_roundtrip_hom_rate",
+      "note": "Exact 4-model birational round-trip and homomorphism parity (24,000/24,000 points across 24 curves)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 24000,
+      "name": "p2_cofactor_leak_rate",
+      "note": "Full-group O(1) cofactor extraction: 12,000/12,000 k mod 4 (4*N) + 12,000/12,000 k mod 3 (3*N)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p3a_cold_admissible_count",
+      "note": "0/28 cold prime-order E(F_p) curves admit Montgomery, Twisted Edwards, or Hessian models over F_p",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 128,
+      "name": "p3b_bm_mean_lc_over_n",
+      "note": "Saturated F_p-BM LC/N identical across W_x, M_u, Ed_x, Ed_y (16/16) and 64/64 Mobius transforms (OLS=1.0058, R^2=0.999998)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.496951
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 96,
+      "name": "p4_rho_ols_weierstrass",
+      "note": "Matched W=16 Pollard rho OLS on 4*N prime subgroups in Weierstrass coordinates",
+      "reference": 0.5,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.537053
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 96,
+      "name": "p4_rho_ols_montgomery",
+      "note": "Matched W=16 Pollard rho OLS on 4*N prime subgroups in Montgomery coordinates",
+      "reference": 0.5,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.460249
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 96,
+      "name": "p4_rho_ols_edwards",
+      "note": "Matched W=16 Pollard rho OLS on 4*N prime subgroups in complete Twisted Edwards coordinates",
+      "reference": 0.5,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.51987
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 96,
+      "name": "p4_rho_ols_hessian",
+      "note": "Matched W=16 Pollard rho OLS on 3*N prime subgroups in Hessian coordinates",
+      "reference": 0.5,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.46819
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 224,
+      "name": "p4_rho_ols_cold",
+      "note": "Cold 28 prime-order curves W=16 Pollard rho OLS (0/28 cold probes beat rho)",
+      "reference": 0.5,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.488189
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end Rust zero-dep probe wall time (Panels 1-4)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.339
+    }
+  ],
+  "problem": "ecdlp:prime-birational-models-coord-invariance",
+  "raw": [
+    {
+      "bytes": 7641,
+      "path": "benchmarks/20261225-prime-birational-models-coord-invariance/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/58/589f9080cf6d4333770c926addeb55d2d4f84255be9d3a8f92729c37352172ed",
+      "sha256": "589f9080cf6d4333770c926addeb55d2d4f84255be9d3a8f92729c37352172ed",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_birational_models_coord_invariance_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_birational_models_coord_invariance_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-birational-models-coord-invariance",
+  "status": "measured",
+  "summary": "Wave 95C prime-field E(F_p) birational models (W/M/Ed/H) & PGL_2(F_p) invariance wall: 24,000/24,000 RT/hom, 12,000/12,000 mod4 + 12,000/12,000 mod3 cofactor controls, 0/28 cold prime admissible, 16/16 + 64/64 Mobius BM LC/N=0.4970 (R^2=0.999998), 24k+14k smoothness/AUC/MI_bc invariant, 704/704 live W=16 rho locked at Theta(sqrt(N)), 154 constructive Lean 4 theorems (0 sorry)",
+  "validation": null
+}
