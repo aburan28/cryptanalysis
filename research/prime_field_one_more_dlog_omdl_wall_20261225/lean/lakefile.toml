@@ -1,0 +1,6 @@
+name = "oneMoreDlogRankRigidityWall"
+version = "0.1.0"
+defaultTargets = ["OneMoreDlogRankRigidityWall"]
+
+[[lean_lib]]
+name = "OneMoreDlogRankRigidityWall"

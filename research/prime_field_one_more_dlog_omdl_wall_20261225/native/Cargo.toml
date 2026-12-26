@@ -1,0 +1,12 @@
+[package]
+name = "prime_omdl_wall"
+version = "0.1.0"
+edition = "2021"
+description = "Wave 88B zero-dep prime-field E(F_p) One-More Discrete Logarithm (OMDL) rank-nullity rigidity wall and known-key invariance audit"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
