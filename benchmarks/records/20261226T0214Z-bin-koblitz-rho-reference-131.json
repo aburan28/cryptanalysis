@@ -1,0 +1,144 @@
+{
+  "branch": "research/bin-koblitz-rho-reference-131-20261225",
+  "closed_utc": "2026-12-26T02:17:57+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/bin_koblitz_rho_reference_131_20261225/native/target/release/bin_koblitz_rho_ref",
+        "--seeds",
+        "research/bin_koblitz_rho_reference_131_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-bin-koblitz-rho-reference-131/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T02:14:41+00:00",
+      "wall_s": 14.797
+    }
+  ],
+  "commit": "78d8edbd12ae78a31785118f88a40e41b3d90313",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T02:14:41+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-bin-koblitz-rho-reference-131"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0214Z-bin-koblitz-rho-reference-131",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 32,
+      "name": "koblitz_n43_plain_over_strong",
+      "note": "Panel 1 n=43 plain_parallel_rho / signed_frob_strong_rho (theory sqrt(86)=9.274x)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 10.503707
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 12,
+      "name": "ecc2k130_onb2_canon_speedup",
+      "note": "Panel 2 ECC2K-130 ONB-II vs Poly131 exact canonicalisation speedup (1267.7 -> 32.93 ns)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 38.501653
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_time_s",
+      "note": "Clean-tree total wall time for 512 P1 solves+replays, 524,288 live 131b steps, and 256 P3 solves",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 14.797
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 4,
+      "name": "koblitz_w32_eea180_fmul_per_step",
+      "note": "Panel 1 pooled W=32 canonical EEA-180 fmul/step",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "fmul",
+      "value": 10.53125
+    },
+    {
+      "baseline": 10.53125,
+      "better": "lower",
+      "n": 4,
+      "name": "koblitz_w1024_eea180_fmul_per_step",
+      "note": "Panel 1 pooled W=1024 canonical EEA-180 fmul/step (2.036x reduction)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "fmul",
+      "value": 5.172852
+    },
+    {
+      "baseline": 64.205641,
+      "better": "lower",
+      "n": null,
+      "name": "ecc2k130_projected_w1024_log2_fmul",
+      "note": "Panel 2 ECC2K-130 projected canonical W=1024 solve cost (2^60.81 steps x 5.173 fmul/step)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "log2_gae",
+      "value": 63.179996
+    },
+    {
+      "baseline": 7.6875,
+      "better": "lower",
+      "n": 64,
+      "name": "prime_fp_w1024_ops30_per_step",
+      "note": "Panel 3 prime-field E(Fp) W=1024 ops30/step (64/64 exact step invariance, OLS 0.5073)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "fmul",
+      "value": 6.026367
+    }
+  ],
+  "problem": "ecdlp:bin_koblitz_rho_reference_131",
+  "raw": [
+    {
+      "bytes": 14315,
+      "path": "benchmarks/20261225-bin-koblitz-rho-reference-131/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/44/444da27a136847715c0b28a21583357848cd92cafb68b9fe26119808978815ec",
+      "sha256": "444da27a136847715c0b28a21583357848cd92cafb68b9fe26119808978815ec",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/bin_koblitz_rho_reference_131_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/bin_koblitz_rho_reference_131_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "bin-koblitz-rho-reference-131",
+  "status": "measured",
+  "summary": "Wave 62B resolves and closes LEAD-ICB-koblitz-rho-reference: P1 512/512 Koblitz solves+replays (0.458% A/A drift, W32->W1024 10.531->5.173 fmul/step, 2.036x), P2 ECC2K-130 512/512 iso+equiv, 38.50x ONB-II canon speedup, 524,288 live steps (26/26 DPs replayed), P3 256/256 E(Fp) solves (64/64 exact step invariance, OLS 0.5073), 82 zero-sorry Lean 4 theorems.",
+  "validation": null
+}
