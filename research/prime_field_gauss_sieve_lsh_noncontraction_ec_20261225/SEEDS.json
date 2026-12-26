@@ -1,0 +1,77 @@
+{
+  "study_id": "PRIME-GAUSS-SIEVE-LSH-TRIANGLE-NONCONTRACTION-EC-WALL-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T16:15:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 2026122510502,
+  "streams": {
+    "panel1_lattice_gen": 2026122510511,
+    "panel1_klein_sample": 2026122510512,
+    "panel1_lsh_hyperplanes": 2026122510513,
+    "panel2_fp_add_primes": 2026122510521,
+    "panel2_fp_add_instances": 2026122510522,
+    "panel2_fp_add_pool": 2026122510523,
+    "panel3_ec_curve_gen": 2026122510531,
+    "panel3_ec_targets": 2026122510532,
+    "panel3_ec_bucket_pairs": 2026122510533,
+    "panel3_ec_random_pairs": 2026122510534,
+    "panel3_ec_gauss_sieve": 2026122510535,
+    "panel4_rho_targets": 2026122510541,
+    "panel4_rho_walks": 2026122510542
+  },
+  "panel1_lattice_dims": [
+    8, 8, 8, 8, 8, 8,
+    10, 10, 10, 10, 10, 10,
+    12, 12, 12, 12, 12, 12,
+    14, 14, 14, 14, 14, 14
+  ],
+  "panel1_params": {
+    "det_bits_per_dim": 3,
+    "unimodular_mix_steps": 24,
+    "lsh_num_tables": 4,
+    "lsh_bits_per_table": 6,
+    "max_collisions": 120,
+    "max_list_size": 1200,
+    "max_iters": 40000,
+    "gh_quality_threshold": 1.15
+  },
+  "panel2_fp_add_bits": [
+    12, 12, 12,
+    13, 13, 13,
+    14, 14, 14,
+    15, 15, 15,
+    16, 16, 16,
+    17, 17, 17,
+    18, 18, 18,
+    20, 20, 20
+  ],
+  "panel2_params": {
+    "num_buckets_k": 16,
+    "pool_size": 48,
+    "max_rounds_slack": 2,
+    "near_collision_bucket_div": 64,
+    "near_collision_pairs_per_prime": 500
+  },
+  "panel3_ec_curve_bits": [
+    12, 12,
+    13, 13, 13, 13,
+    14, 14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16, 16,
+    17, 17, 17, 17, 17,
+    18, 18, 18, 18
+  ],
+  "panel3_params": {
+    "bucket_divisor": 64,
+    "pairs_per_curve": 1000,
+    "ec_sieve_buckets_k": 16,
+    "ec_sieve_pool_size": 40,
+    "ec_sieve_rounds_slack": 2,
+    "mi_bins_x": 4,
+    "mi_bins_y": 4
+  },
+  "panel4_params": {
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4
+  }
+}

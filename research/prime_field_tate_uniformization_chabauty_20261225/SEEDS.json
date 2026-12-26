@@ -1,0 +1,57 @@
+{
+  "study_id": "PRIME-TATE-UNIFORMIZATION-CHABAUTY-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T20:48:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612255701,
+  "streams": {
+    "panel1_nodal_primes": 202612255711,
+    "panel1_nodal_pairs": 202612255712,
+    "panel1_nodal_targets": 202612255713,
+    "panel1_cuspidal_pairs": 202612255714,
+    "panel1_cuspidal_targets": 202612255715,
+    "panel1_tate_params": 202612255716,
+    "panel2_curve_gen": 202612255721,
+    "panel2_defect_pairs": 202612255722,
+    "panel2_smooth_null": 202612255723,
+    "panel2_mi_scalars": 202612255724,
+    "panel2_tseries": 202612255725,
+    "panel3_anomalous_gen": 202612255731,
+    "panel3_anomalous_targets": 202612255732,
+    "panel3_target_cm_curves": 202612255733,
+    "panel3_target_generic_curves": 202612255734,
+    "panel3_noncanon_lifts": 202612255735,
+    "panel3_perm_null": 202612255736
+  },
+  "panel1_params": {
+    "nodal_safe_prime_bits": [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 28],
+    "homomorphism_pairs_per_prime": 1000,
+    "dlp_targets_per_prime": 4,
+    "tate_primes": [11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53],
+    "tate_precisions": [4, 6],
+    "tate_targets_per_instance": 2
+  },
+  "panel2_params": {
+    "curve_bit_schedule": [14, 14, 14, 14, 14, 14, 16, 16, 16, 16, 16, 16, 18, 18, 18, 18, 18, 18, 20, 20, 20, 20, 20, 20, 22, 22, 22, 22, 22, 22, 24, 24, 24, 24, 24, 24],
+    "defect_pairs_per_curve": 1500,
+    "smoothness_bound": 64,
+    "mi_scalars_per_curve": 1000,
+    "mi_bins": 16,
+    "tseries_max_depth": 8,
+    "tseries_degree_k_max": 8
+  },
+  "panel3_params": {
+    "global_37a1_primes": [7, 11, 23, 29, 31, 41, 43, 47, 59, 61, 67, 71, 73, 79, 83, 89],
+    "global_37a1_precisions": [4, 5],
+    "global_37a1_m_max": 25,
+    "anomalous_bit_schedule": [14, 14, 15, 16, 16, 17, 18, 18, 19, 20, 21, 22],
+    "anomalous_targets_per_curve": 4,
+    "target_cm_bit_schedule": [10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 16],
+    "target_generic_bit_schedule": [10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 16],
+    "teichmuller_precisions": [3, 4],
+    "teichmuller_points_per_curve": 16,
+    "noncanon_scalars_per_curve": 256,
+    "noncanon_mi_bins": 16,
+    "noncanon_perm_replicates": 5
+  }
+}

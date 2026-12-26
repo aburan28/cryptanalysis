@@ -1,0 +1,200 @@
+schema: crypto.experiment/v1
+id: EXP-PARD-001
+version: 1
+title: Prime-field E(F_p) algebraic arithmetization, R1CS/PlonK msolve F4 inversion, Lange-Winterhof degree and MLE barrier
+status: draft
+owner: antigravity-wave57b
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - arithmetization
+  - r1cs
+  - groebner-f4
+  - lange-winterhof
+  - multilinear-extension
+  - lean4
+links:
+  protocol: research/prime_field_arithmetization_r1cs_degree_20261225/PROTOCOL.md
+  results: research/prime_field_arithmetization_r1cs_degree_20261225/REPORT.md
+question:
+  summary: >-
+    Test whether compact O(b) degree-2 R1CS scalar-multiplication circuits solved by
+    live msolve F4, exact univariate/bivariate polynomial interpolation of dlog_P, or
+    exact F_p/F_2 multilinear extensions (MLE/sumcheck) enable sub-rho discrete-log
+    recovery on prime-order E(F_p) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do positive controls (low-round MiMC r=2..4 over 16..24b primes, cuspidal cubic
+        y^2=x^3 degree-1 map, and known-witness 7b R1CS verification across b=4..16)
+        recover secrets at low degree and verify in linear O(b) operations [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Do exact univariate and bivariate interpolating polynomials of dlog_P across 28
+        strictly prime-order E(F_p) curves (7..13b) saturate the Lange-Winterhof Omega(N)
+        degree barrier with random-null monomial density 1 - 1/p [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Do exact F_p and F_2 multilinear extensions (b=6..15) saturate total degree b with
+        random-null density, and does live msolve 0.11.0 F4 R1CS inversion (b=3..8) scale
+        exponentially worse than matched BSGS and Pollard rho (alpha=0.50) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can the Lange-Winterhof functional-equation degree lower bound, F_p MLE Mobius
+        bijection, shifted R1CS completeness/exception-freedom, and Bezout-vs-birthday gap
+        be proved constructively in zero-dep Lean 4 v4.34.1 (>= 55 theorems, 0 sorry) [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Low-round MiMC (60 instances, r=2..4, 16..24b) achieves 100% key recovery at exact
+        degree 3^r via both univariate root-finding and live msolve F4 [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: >-
+        Cuspidal cubic interpolation has exact degree 1 across 28/28 primes, and known-witness
+        7b double-and-add R1CS verifies 52/52 instances (b=4..16) with alpha=1.00 [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q2]
+      text: >-
+        Exact univariate interpolants f, g and bivariate odd part h_1 saturate >= 98% of
+        max degree M-1 across 28 prime-order curves, while h_0(x) = N/2 mod p collapses to
+        degree 0 identically [pcc:unverified].
+      confidence: 0.97
+    - id: P4
+      about: [Q3]
+      text: >-
+        F_p MLE of x([k+1]P) (b=6..15) hits degree b on >= 90% of curves with random-null
+        density while affine positive control stays degree 1 [pcc:unverified].
+      confidence: 0.96
+    - id: P5
+      about: [Q3]
+      text: >-
+        Live msolve F4 R1CS inversion verifies 100% of solved instances with OLS exponent
+        alpha_R1CS > 1.0 >> 0.50 and censors by b=6..8 under 1000 ms timeout, while BSGS
+        and Pollard rho verify 96/96 instances with alpha in [0.45, 0.58] [pcc:unverified].
+      confidence: 0.95
+    - id: P6
+      about: [Q4]
+      text: >-
+        Core Lean 4 v4.34.1 builds in < 15 s with >= 55 constructive theorems, 0 sorry,
+        and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-arithmetization-r1cs-degree-20261225
+paths:
+  root: research/prime_field_arithmetization_r1cs_degree_20261225
+  out: benchmarks/20261225-prime-arithmetization-r1cs-degree
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate and run release unit tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_arithmetization_r1cs_degree_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_arithmetization_r1cs_degree_20261225/lean
+    timeout_s: 60
+  - id: run-probe
+    title: Run Panels 1, 2, 3A, 3B (with live msolve F4) under benchrec
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_arithmetization_r1cs_degree_20261225/native/target/release/prime_arith_r1cs
+      - --seeds
+      - research/prime_field_arithmetization_r1cs_degree_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-arithmetization-r1cs-degree/results.json
+    timeout_s: 45
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-arithmetization-r1cs-degree/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        MiMC recovers 60/60 at degree 3^r, cuspidal has exact degree 1 on 28/28 primes,
+        and 7b R1CS verifies 52/52 known witnesses with alpha=1.00 [pcc:unverified].
+      verdict: >-
+        Positive algebraic controls and linear R1CS verification calibrated [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        All 28 prime-order curves satisfy Lange-Winterhof degree >= (N-1)/8 with mean
+        deg/(M-1) >= 0.98 and random-null monomial density [pcc:unverified].
+      verdict: >-
+        Negative interpolation result: prime-field dlog_P saturates full Omega(N)
+        univariate and odd-bivariate polynomial degree [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        F_p/F_2 MLE saturates degree b with random-null density and live msolve F4 R1CS
+        inversion scales with alpha_R1CS > 0.50 behind BSGS and Pollard rho [pcc:unverified].
+      verdict: >-
+        Negative arithmetization/R1CS inversion result: O(b) ZK verification circuits do
+        not yield sub-rho discrete-log inversion [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 55 theorems, 0 sorry, standard axioms only [pcc:unverified].
+      verdict: >-
+        Formal algebraic-degree, MLE, and R1CS complexity bounds certified in Lean 4 [pcc:unverified].
+  invalidation:
+    - Any MiMC Control 1A recovery failure or degree != 3^r.
+    - Any cuspidal cubic Control 1B interpolation degree != 1.
+    - Any known-witness R1CS Control 1C constraint failure.
+    - Any Panel 2 interpolant evaluation mismatch on any affine point [k]P.
+    - Any Panel 3A Mobius round-trip mismatch or affine control MLE degree != 1.
+    - Any solved msolve, BSGS, or Pollard rho instance failing [k_rec]P == Q.
+  censoring:
+    - Any msolve R1CS call exceeding 1000 ms is explicitly recorded timeout_censored and never silently dropped.
+reporting:
+  results_file: research/prime_field_arithmetization_r1cs_degree_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_arithmetization_r1cs_degree_20261225/REPORT.md
+    - research/prime_field_arithmetization_r1cs_degree_20261225/REPORT.svg
+    - research/prime_field_arithmetization_r1cs_degree_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-arithmetization-r1cs-degree
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

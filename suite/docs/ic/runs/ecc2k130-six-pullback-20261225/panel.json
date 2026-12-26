@@ -1,0 +1,22 @@
+{
+  "generation_s": 0.007909989,
+  "generator": "SHA-256(tag/counter), low 131 bits little-endian, first rational canonical lift, [4] projection",
+  "schema": "ecc2k130.six_pullback_panel/v1",
+  "seed_manifest_sha256": "9ed83e42fa60bac47d7cf4ca79719294c6ab469e3c6be8b261536dca98498f65",
+  "targets": [
+    {
+      "hash_counter": 0,
+      "id": "blind-0",
+      "tag": "ecc2k130/six-pullback/v1/0",
+      "x_hex": "61214e1a4336a6db40c86ebc287e9a39b",
+      "y_hex": "d43413b84faf90d364a5c875f4ef529e"
+    },
+    {
+      "hash_counter": 3,
+      "id": "blind-1",
+      "tag": "ecc2k130/six-pullback/v1/1",
+      "x_hex": "5af2b74e820308f934fb4b43c0cbef5cc",
+      "y_hex": "507a262d8c60b278a5ad7597adf288ad2"
+    }
+  ]
+}

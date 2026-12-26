@@ -1,0 +1,21 @@
+# Pre-Registered Predictions (`PRIME-REAL-QUADRATIC-INFRASTRUCTURE-PELL-VS-EC-20261225`)
+
+All thresholds and expected ranges below are frozen before implementation and measurement (`[pcc:unverified]`).
+
+- **P1 (Positive Control A — Exact Shanks Infrastructure & Pell Units):** Across all `24` fundamental discriminants $\Delta = 4 D$ (`10b..18b`), the exact `BigInt` $\rho$-cycle convergent recovers **`24/24` (`100.0%`)** exact Pell fundamental units satisfying $x^2 - D y^2 = 1$ with $|R_{\text{cycle}} - \ln(x + y\sqrt{D})| < 10^{-8}$. Across all `2,400` random principal-form pairs, `compose_reduce(f_1, f_2)` achieves **`100.0%`** cycle membership, **`100.0%`** exact distance additivity modulo $R_\Delta$ (`< 10^{-8}`), bounded reduction drift $|\delta_{\text{red}}| \le \ln \Delta$, **`100.0%`** step monotonicity $d(\rho(f)) > d(f)$, lag-`1` autocorrelation `r_1 > 0.99`, and **`100.0%`** half-bit norm compression $|a| < \sqrt{\Delta}$ (`[pcc:unverified]`).
+  - *Instrument failure threshold:* Any failed Pell equation, regulator discrepancy `> 10^{-6}`, or composition additivity failure `[pcc:unverified]`.
+
+- **P2 (Positive Control B — Live $L_\Delta[1/2]$ Infrastructure Index Calculus vs $O(\sqrt{R_\Delta})$ Shanks BSGS):** Across all `20` real quadratic discriminants (`22b..52b`), both `real_quad_infra_ic_control` and `real_quad_infra_bsgs_control` achieve **`20/20` (`100.0%`)** exact target distance recovery verified by giant-step landing `f_near(d_rec) == I_target`. `real_quad_infra_ic_control` exhibits OLS `ideal_ops` scaling slope **`< 0.38`** (expected `[0.18, 0.36]`, decisively below `0.50`) versus `[0.45, 0.56]` for `real_quad_infra_bsgs_control`, and cleanly beats BSGS in both `ideal_ops` and wall time on the largest regulators (`48b..52b`) (`[pcc:unverified]`).
+  - *Instrument failure threshold:* Any failed target landing or IC `ideal_ops` slope `>= 0.38` `[pcc:unverified]`.
+
+- **P3 (Core Cold `E(F_p)` Obstruction — Zero Continuous Metric & Zero Multiplicative Norm Factorization):** Across `28` cold prime-order $E(\mathbb{F}_p)$ curves (`12b..18b`):
+  - **P3A:** On `28,000` consecutive pairs $(P, P+G)$, normalized coordinate step $|x(P+G) - x(P)| / p$ matches the uniform triangular distribution (`mean` in `[0.328, 0.339]`, pooled `|Z| < 2.0`), lag-`1` autocorrelation `|r_1| < 0.02`, ordering `AUC in [0.493, 0.507]`, and bias-corrected mutual information `MI_bc <= 0.0002b` (`[pcc:unverified]`).
+  - **P3B:** On `28,000` random point additions $(P, Q) \mapsto P + Q$, `0/28,000` satisfy exact integer multiplicative-norm equality $x(P+Q) g^2 = x(P) x(Q)$ or smooth-$x$ multiplicative ideal factorization relations, modular $x(P+Q) \equiv x(P) x(Q) \pmod p$ hits match the uniform $1/p$ baseline (`< 0.05%`), and mean $\log_2(x(P))/\log_2(p) > 0.85$ (zero half-bit norm compression) (`[pcc:unverified]`).
+  - *Falsification of obstruction / positive lead:* Pooled `|r_1| >= 0.05`, `|AUC - 0.5| >= 0.02`, `MI_bc >= 0.005b`, or `>= 5` exact multiplicative-norm hits `[pcc:unverified]`.
+
+- **P4 (End-to-End Benchmarks — Five-Arm Comparison):** On the `28` cold `E(F_p)` curves (`112` targets):
+  - `cold_ec_pollard_rho_w16_neg` (`112/112` verified, `O(1)` RAM `< 2 KiB`) and `ec_cfrac_step_rho_w16` (`112/112` verified) both exhibit OLS `ops30` scaling slopes in `[0.45, 0.56]`, with `ec_cfrac_step_rho_w16` incurring strict **`> 1.5x`** wall-time / division overhead over standard bitwise `cold_ec_pollard_rho_w16_neg` (`[pcc:unverified]`).
+  - `ec_smooth_x_norm_ic_probe` achieves **`0/28` (`0.0%`)** cold recoveries (`[pcc:unverified]`).
+  - *Falsification of obstruction / positive lead:* `ec_cfrac_step_rho_w16` OLS slope `< 0.44` or `>= 1/28` non-accidental `ec_smooth_x_norm_ic_probe` recovery `[pcc:unverified]`.
+
+- **P5 (Zero-Dependency Core Lean 4 Formalization):** `lean/RealQuadraticInfrastructureVsEc.lean` compiles cleanly under `leanprover/lean4:v4.34.1` in `< 15 s` with **`>= 105`** public theorems, **`0 sorry`**, and standard axioms only, certifying Brahmagupta–Fibonacci / Pell norm multiplicativity, indefinite BQF $\rho$-step discriminant preservation, exact `Nat` norm-half-bit compression, the Finite Cyclic Group Monotonic-Metric Impossibility Theorem, and the Elliptic Negation Non-Multiplicativity Theorem (`[pcc:unverified]`).

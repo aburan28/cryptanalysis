@@ -1,0 +1,6 @@
+name = "randomSelfReducibilitySchnorrHvzk"
+version = "0.1.0"
+defaultTargets = ["RandomSelfReducibilitySchnorrHvzk"]
+
+[[lean_lib]]
+name = "RandomSelfReducibilitySchnorrHvzk"

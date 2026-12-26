@@ -1,0 +1,130 @@
+{
+  "study_id": "WRRCP-AMLC-BEZOUTIAN-PURE-IC-20261225",
+  "pr_number": 3545,
+  "prng": "splitmix64-and-xorshift64-v1",
+  "frozen_at_utc": "2026-12-25T20:05:00Z",
+  "guardrails": {
+    "rule": "ecdlp-index-calculus-only",
+    "excluded_j_invariants": [
+      0,
+      1728
+    ],
+    "tate_non_isogenous_to_special_j": true,
+    "non_supersingular": true,
+    "non_anomalous": true,
+    "min_mov_embedding_degree": 25,
+    "max_fb_over_sqrt_n": 0.48,
+    "zero_bsgs_rho_mitm_inside_ic_solvers": true,
+    "target_custody": "coordinate_only_outer_evaluator"
+  },
+  "curves": {
+    "panel1_16bit": {
+      "p": 65521,
+      "a": 3,
+      "b": 53
+    },
+    "panel1_m31_31bit": {
+      "p": 2147483647,
+      "a": 3,
+      "b": 45,
+      "n": 2147512823,
+      "generator": [
+        1,
+        7
+      ],
+      "admission": "O(log n) Hasse uniqueness"
+    },
+    "panel1_60bit": {
+      "p": 576460752303424831,
+      "a": 3,
+      "b": 26,
+      "n": 576460752280335551,
+      "generator": [
+        2,
+        26032013860719085
+      ],
+      "admission": "PARI/GP SEA offline; O(log n) Hasse uniqueness online"
+    },
+    "panel3_e2e_curves": [
+      {
+        "label": "f4099_m3",
+        "p": 4099,
+        "a": 2,
+        "b": 13,
+        "arity_m": 3,
+        "B": 14,
+        "batch_T": 32,
+        "walk_seed": 411,
+        "evaluator_only_challenge_d": 2741
+      },
+      {
+        "label": "f2017_m4",
+        "p": 2017,
+        "a": 1,
+        "b": 21,
+        "arity_m": 4,
+        "B": 12,
+        "batch_T": 32,
+        "walk_seed": 522,
+        "evaluator_only_challenge_d": 1387
+      },
+      {
+        "label": "f4099_m4",
+        "p": 4099,
+        "a": 2,
+        "b": 13,
+        "arity_m": 4,
+        "B": 14,
+        "batch_T": 32,
+        "walk_seed": 855,
+        "evaluator_only_challenge_d": 3119
+      },
+      {
+        "label": "f1031_m5",
+        "p": 1031,
+        "a": 1,
+        "b": 17,
+        "arity_m": 5,
+        "B": 10,
+        "batch_T": 32,
+        "walk_seed": 633,
+        "evaluator_only_challenge_d": 883
+      },
+      {
+        "label": "f2017_m5",
+        "p": 2017,
+        "a": 1,
+        "b": 21,
+        "arity_m": 5,
+        "B": 12,
+        "batch_T": 16,
+        "walk_seed": 744,
+        "evaluator_only_challenge_d": 1511
+      }
+    ],
+    "panel2_lowrank_bezoutian_ctrl": {
+      "p": 65521,
+      "ranks": [
+        1,
+        2,
+        3
+      ],
+      "b_ladder": [
+        8,
+        16,
+        32,
+        64,
+        128,
+        256
+      ],
+      "instances_per_cell": 8,
+      "master_seed": 2026122502
+    }
+  },
+  "matched_rho_reference": {
+    "walks_W": 16,
+    "r_adding_branches": 16,
+    "seed": 2026122599,
+    "role": "distance_reference_only_disqualified_from_ic"
+  }
+}

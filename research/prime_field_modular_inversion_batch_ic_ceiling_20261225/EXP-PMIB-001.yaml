@@ -1,0 +1,199 @@
+schema: crypto.experiment/v1
+id: EXP-PMIB-001
+version: 1
+title: Prime-field Montgomery u64 REDC, 64-way batch inversion, 1LP/2-core/Wiedemann IC engineering vs matched 64-lane batched <-1>-quotient Pollard rho
+status: draft
+owner: antigravity-wave68a
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - index-calculus
+  - montgomery-redc
+  - batch-inversion
+  - large-prime-1lp
+  - two-core-peeling
+  - sparse-wiedemann
+  - pollard-rho
+  - lean4
+links:
+  protocol: research/prime_field_modular_inversion_batch_ic_ceiling_20261225/PROTOCOL.md
+  results: research/prime_field_modular_inversion_batch_ic_ceiling_20261225/REPORT.md
+question:
+  summary: >-
+    Audit LEAD-ICP-prime-ic-constant-engineering by testing whether stacking Montgomery u64
+    REDC, 64-way batch inversion, L1-bitset hash pair tables, 1LP merging, 2-core peeling,
+    and exact sparse Wiedemann mod N can beat a matched 64-lane batch-inverted <-1>-quotient
+    W=16 Pollard rho on cold prime-order E(F_p) curves, or whether constant-factor speedups
+    leave the Omega(N^alpha) vs O(N^(1/2)) exponent barrier intact [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do Montgomery u64 REDC and B-way simultaneous batch inversion achieve 100.0% bit-for-bit
+        parity with naive u128 arithmetic across 14..24b curves with exact 1 inv + 3(B-1) mul
+        cost, and does the fully engineered m=2 IC stack achieve >= 4x ops30 and wall speedup
+        over naive m=2 IC across 12..20b [pcc:unverified]?
+    - id: Q2
+      text: >-
+        In an apples-to-apples 5-solver shootout on cold 12..20b prime-order E(F_p) curves
+        (plus 22..24b rho scaling), do engineered_ic_m2 and engineered_ic_m3 remain strictly
+        super-0.50 (alpha >= 0.65) and lose monotonically to matched engineered_rho_batch64_neg
+        (alpha ~ 0.50, O(1) RAM) by an exponentially widening margin [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Under calibrated Panel-2 constants and a >= 65-theorem zero-dep core Lean 4 v4.34.1
+        formalization (0 sorry), does even a mythical 10^6x extra constant IC speedup still
+        lose to engineered_rho_batch64_neg above a finite crossover ceiling well below 256b
+        [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        100.0% Montgomery u64 REDC and B-way batch-inversion parity across 12 curves (14..24b),
+        exact 1 inv + 3(B-1) mul cost, and >= 5.0x B=64 wall speedup over B=1 u128 inversion
+        [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: >-
+        engineered_ic_m2 verifies 64/64 cold solves (12..20b) and beats naive_ic_m2 by >= 4.0x
+        in ops30 and wall time and >= 15.0x in finv at 18..20b [pcc:unverified].
+      confidence: 0.97
+    - id: P3
+      about: [Q2]
+      text: >-
+        engineered_rho_batch64_neg verifies 80/80 cold solves (12..24b) in constant O(1) RAM
+        (< 32 KiB), beats naive_rho_affine by >= 3.0x in ops30 and wall time on 16..24b, and
+        both rho solvers scale with OLS ops30 slope in [0.45, 0.56] [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q2]
+      text: >-
+        Both engineered_ic_m2 and engineered_ic_m3 verify 64/64 solves (12..20b) with OLS
+        ops30 and fmul slopes >= 0.65 and lose monotonically to engineered_rho_batch64_neg by
+        >= 8.0x in ops30, fmul, and wall time at 18..20b [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q3]
+      text: >-
+        At K=1, engineered IC never beats engineered rho at 32..256b (losing by > 2^40 for m=2
+        and > 2^60 for m=3 at 256b); even at K=10^6, crossover ceiling log2 N_0 <= 125b (alpha=2/3)
+        and <= 85b (alpha=3/4), losing by > 2^20 and > 2^40 at 256b [pcc:unverified].
+      confidence: 0.99
+    - id: P6
+      about: [Q3]
+      text: >-
+        lean/ModularInversionBatchIcCeiling.lean builds under leanprover/lean4:v4.34.1 in < 15 s
+        with >= 65 theorems, 0 sorry, 0 custom axioms, and 0 native_decide [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-modular-inversion-batch-ic-ceiling-20261225
+paths:
+  root: research/prime_field_modular_inversion_batch_ic_ceiling_20261225
+  out: research/prime_field_modular_inversion_batch_ic_ceiling_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust Montgomery/batch-inv/IC/rho crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_modular_inversion_batch_ic_ceiling_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_modular_inversion_batch_ic_ceiling_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_modular_inversion_batch_ic_ceiling_20261225/native/target/release/prime_batch_ic_ceiling
+      - --seeds
+      - research/prime_field_modular_inversion_batch_ic_ceiling_20261225/SEEDS.json
+      - --out
+      - research/prime_field_modular_inversion_batch_ic_ceiling_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_modular_inversion_batch_ic_ceiling_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        100.0% Montgomery REDC and B-way batch-inversion parity holds on 12 curves (14..24b)
+        with exact 1 inv + 3(B-1) mul cost, B=64 wall speedup >= 5.0x, and engineered_ic_m2
+        beats naive_ic_m2 by >= 4.0x in ops30 and wall time at 18..20b [pcc:unverified].
+      verdict: >-
+        Positive control confirmed: systems engineering delivers a genuine large constant-factor
+        speedup over naive prime-field IC [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        All 352 cold solves verify [k_rec]G==Q, engineered_rho_batch64_neg scales in [0.45, 0.56]
+        with O(1) RAM (< 32 KiB) and beats naive_rho_affine by >= 3.0x, while both engineered_ic_m2
+        and engineered_ic_m3 scale >= 0.65 and lose to engineered_rho_batch64_neg by >= 8.0x at
+        18..20b [pcc:unverified].
+      verdict: >-
+        Negative asymptotic ceiling confirmed: constant-factor IC engineering cannot overcome the
+        Omega(N^alpha) vs O(N^(1/2)) exponent barrier against matched engineered Pollard rho
+        [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Calibrated crossover ceiling puts K=10^6 log2 N_0 <= 125b (alpha=2/3) and <= 85b (alpha=3/4)
+        and Lean 4 v4.34.1 builds cleanly in < 15 s with >= 65 theorems and 0 sorry [pcc:unverified].
+      verdict: >-
+        Constant-vs-exponent crossover barrier formally and empirically certified across 16..256b
+        [pcc:unverified].
+  invalidation:
+    - Any Montgomery u64 REDC or B-way batch-inversion parity mismatch against naive u128 % p.
+    - Any cold ECDLP solve failing [k_rec]G == Q across Panels 1 and 2.
+    - Any sorry, custom axiom, or native_decide in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_modular_inversion_batch_ic_ceiling_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_modular_inversion_batch_ic_ceiling_20261225/REPORT.md
+    - research/prime_field_modular_inversion_batch_ic_ceiling_20261225/REPORT.svg
+    - research/prime_field_modular_inversion_batch_ic_ceiling_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-modular-inversion-batch-ic-ceiling
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

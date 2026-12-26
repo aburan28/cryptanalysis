@@ -1,0 +1,6 @@
+name = "learnedFbSelectionAudit"
+version = "0.1.0"
+defaultTargets = ["LearnedFbSelectionAudit"]
+
+[[lean_lib]]
+name = "LearnedFbSelectionAudit"

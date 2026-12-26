@@ -1,0 +1,22 @@
+{
+  "schema": "ecc2k130.six_target_root_stage/v1",
+  "stage": "control",
+  "command": [
+    "timeout",
+    "120s",
+    "/workspace/scratch/cryptanalysis/suite/target-six-target-root-cold/release/deps/cryptanalysis_suite-cf2329839714d407",
+    "--exact",
+    "cryptanalysis::cofactor_pullback_six_sat::tests::exact_six_target_root_fixed_witness_and_wrong_target",
+    "--nocapture"
+  ],
+  "returncode": 0,
+  "wall_cap_s": 120,
+  "address_space_cap_bytes": 4294967296,
+  "wall_s": 8.832313908991637,
+  "child_user_s": 5.328896,
+  "child_sys_s": 3.461003,
+  "peak_child_rss_kb": 994816,
+  "stdout_sha256": "397f8c0526f4711ec49830e3f9bc842ccca691a50539a4ab06cea65b7cb4d14c",
+  "stderr_sha256": "f6ae204962987cdca0f7ac50fb3e95e529388e25ed904d74a4e87b574223bfa8",
+  "binary_sha256": "c325de699e1ef4b30749b5dc1ad6bb606ae86eabcd97ef5cfe56e33dfc9e7e29"
+}

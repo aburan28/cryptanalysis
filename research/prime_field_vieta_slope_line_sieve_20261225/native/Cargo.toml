@@ -1,0 +1,8 @@
+[package]
+name = "prime_vieta_slope_sieve"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "prime_vieta_slope_sieve"
+path = "src/main.rs"

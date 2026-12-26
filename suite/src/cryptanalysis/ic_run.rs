@@ -309,7 +309,7 @@ fn run_prime_analogue(
         points.push(inst.curve.mul(&mut ops, g0, k));
     }
     let mut calib = Calibration::default();
-    calibrate_group(&inst.curve, &points, &mut calib);
+    calibrate_group(&inst.curve, &points, &mut calib, true, 512);
     calibrate_row_ops(inst.r, &mut calib);
     calib.ns_per_word_xor = Some(calibrate_word_xor(16));
     let _ = calib.pin("prime", &inst.name);
@@ -365,7 +365,7 @@ fn run_binary_analogue(
     cfg: &RunConfig,
     progress: &mut ProgressReporter,
 ) -> Result<(Vec<RunReport>, Option<RhoRef>, String), String> {
-    let mut calib = calibrate_binary_instance(inst);
+    let mut calib = calibrate_binary_instance(inst, family_regime(family));
     // Increment 40: `calibrate_binary_instance` already calibrates the
     // row-op rate internally (`calibrate_binary` calls `calibrate_row_ops`);
     // the second call here only overwrote an equivalent measurement and

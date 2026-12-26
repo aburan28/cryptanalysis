@@ -1,0 +1,6 @@
+Exit status: 0, but result invalid due discovered equation defect.
+Command: timeout 120s python3 experiments/prime-field-subexponential/genus5_pair_pencil_control.py > experiments/prime-field-subexponential/genus5_pair_pencil_control.json
+Source commit: eab5013365
+Observed output: curve_point_count 0, pairs 0, eligible_singular_quadrics 0.
+Defect: the k=1 and k=2 kernel equations incorrectly included the s0 term. No pair was evaluated.
+Raw output: genus5_pair_pencil_control_run2.invalid.json

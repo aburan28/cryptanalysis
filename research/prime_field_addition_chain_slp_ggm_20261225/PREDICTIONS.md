@@ -1,0 +1,24 @@
+# Pre-Registered Predictions (`PRIME-ADDITION-CHAIN-STRAIGHT-LINE-PROGRAM-GGM-20261225`)
+
+All thresholds and expected ranges below are frozen before implementation and measurement (`[pcc:unverified]`).
+
+- **P1 (Panel 1 — Exact Forward Addition-Chain & Pippenger MSM Compression):** Across `24` prime-order curves (`12..22b`), all four single-scalar engines (Binary, `w`-NAF $w \in \{2,3,4,5\}$, Brauer $2^w$-ary, Montgomery–Brier–Joye `x`-only Lucas chain with $y$-recovery) match `100.0%` (`2,400/2,400` checks), and signed-bucket Pippenger MSM matches naive independent scalar multiplication `100.0%` (`96/96` checks for $m \in \{4,16,64,256\}$). In the `256b` simulation (`1,000` scalars), `w`-NAF non-zero density matches $1/(w+1)$ within `0.005` (`~0.333` for `2`-NAF, `~0.200` for `4`-NAF, giving `~33%..60%` addition reduction vs binary), and Pippenger MSM achieves **`> 6x`** group-op speedup at $m = 256$ (`> 8x` at $m = 1024$, `> 11x` at $m = 4096$) (`[pcc:unverified]`).
+  - *Instrument failure threshold:* Any parity mismatch or `m = 256` Pippenger speedup `< 5.0x` `[pcc:unverified]`.
+
+- **P2 (Panel 2 — Planted `hw(k) = 4` Short-Chain Sub-Rho Recovery):** Across `24` prime-order curves (`14..24b`), exact Stinson–Coppersmith split-Hamming MITM recovers `24/24` (`100.0%`) planted `hw(k) = 4` keys (`[k_rec]G == Q`) with polylog-in-$N$ OLS `ops30` slope **`< 0.15`** (`<< 0.50`) on balanced split (and `< 0.20` on arbitrary-split Stinson fallback), strictly beating matched cold $W = 16$ `<-1>`-Pollard $\rho$ (`96/96` verified, OLS slope in `[0.45, 0.55]`) by **`> 10x`** at `20..24b` (reaching `25x..100x+` at `24b` and growing exponentially with $b$) (`[pcc:unverified]`).
+  - *Instrument failure threshold:* Any recovery failure or Stinson–Coppersmith OLS slope `>= 0.25` `[pcc:unverified]`.
+
+- **P3 (Panel 3 — Cold Typical-Set Concentration, Zero Coordinate Leakage, & Shoup–Nechaev `SLP` Bound):**
+  - **P3A:** Across `28,000` cold keys (`28` curves `12..18b`), mean `hw(k) / b` lies in `[0.495, 0.505]`, mean `hw_NAF(k) / b` lies in `[0.328, 0.338]`, and empirical `hw <= 2` / `hw <= 4` fractions match exact combinatorial expectations $\sum_{j \le t}\binom{b}{j}/N$ (`< 0.2%` for `hw <= 2` at `16..18b`, collapsing to `1.5e-69` for `hw <= 4` at `256b`) (`[pcc:unverified]`).
+  - **P3B:** Across `28,000` cold `(Q, k)` targets, all `8` coordinate-to-weight ROC AUCs (`x(Q)`, `y(Q)`, `Legendre(x(Q))`, `x([2]Q)` vs `hw(k)` and `hw_NAF(k)` above/below median) lie within `[0.490, 0.510]` (expected `[0.493, 0.507]`) with Miller–Madow bias-corrected `MI_bc <= 0.0002` bits (`[pcc:unverified]`).
+  - **P3C:** Across `14,000` live generic `q`-gate `SLP` trials ($q \in \{16,32,64,128,256\}$, `28` curves `12..18b`), `100%` of detected nontrivial collisions recover exact $k$ (`[k_rec]G == Q`), aggregate `obs / exact_birthday` lies in `[0.95, 1.05]` (`~1.00`), and observed collision rates respect the Shoup–Nechaev upper bound $q(q-1)/(2N)$ with `0` systematic violations (and `< 1%` collision rate for `q = 16` at `16..18b`) (`[pcc:unverified]`).
+  - *Falsification of obstruction / positive lead:* Any observable with `|AUC - 0.50| > 0.015` and `MI_bc > 0.002` bits, or generic `SLP` collision rate systematically exceeding `1.10 * q*(q-1)/(2*N)` `[pcc:unverified]`.
+
+- **P4 (Panel 4 — End-to-End Live Benchmarks on `28` Cold Curves `12..18b`):**
+  - `forward_4naf_eval` (`28/28` verified): OLS `ops30` slope **`< 0.10`** (`O(log N)`), yielding a growing exponential forward-to-inverse gap ratio vs `pollard_rho_w16_neg` (`> 100x` by `18b`) (`[pcc:unverified]`).
+  - `planted_hw4_stinson_mitm` (`28/28` verified): polylog OLS `ops30` slope **`< 0.18`** (`<< 0.50`, theoretical local slope `~0.14..0.17` on `12..18b`) (`[pcc:unverified]`).
+  - `pollard_rho_w16_neg` (`112/112` verified): OLS `ops30` slope in `[0.46, 0.55]`, `O(1)` RAM (`< 1 KiB`), winning all cold arms in combined memory and mean `ops30` (`[pcc:unverified]`).
+  - `cold_full_split_mitm` (`28/28` verified): OLS `ops30` slope in `[0.46, 0.55]`, `Theta(sqrt N)` RAM, strictly dominated on memory and mean `ops30` by `pollard_rho_w16_neg` (`[pcc:unverified]`).
+  - `short_chain_hw4_cold_probe`: near-zero cold recovery at `16..18b` (`<= 1/12`, expected `0/12`) (`[pcc:unverified]`).
+
+- **P5 (Panel 5 — Core Lean 4 Formalization):** `lean/AdditionChainSlpGgmWall.lean` compiles cleanly under `leanprover/lean4:v4.34.1` in `< 15 s` with `>= 105` constructive public theorems, `0 sorry`, `0 axiom`, `0 native_decide`, standard axioms only (`[propext, Quot.sound]` / `[propext, Classical.choice, Quot.sound]`), certifying binary/`w`-NAF/Lucas/Pippenger soundness, `k <= 2^L` addition-chain reachability, generic `SLP` affine invariance, Shoup–Nechaev `q^2 > N` lower bound, and the exponential forward-to-inverse gap `(2*b)^2 < 2^b` (`b >= 9`) (`[pcc:unverified]`).

@@ -1,0 +1,27 @@
+{
+  "schema": "ecc2k130.s4_residual_stage/v1",
+  "stage": "blind-0-branch-0",
+  "command": [
+    "timeout",
+    "60s",
+    "/workspace/scratch/cryptanalysis/suite/target-s4-residual-cold/release/examples/ecc2k130_s4_residual",
+    "query",
+    "/workspace/scratch/cryptanalysis/suite/docs/ic/runs/ecc2k130-s4-residual-20261225/panel.json",
+    "blind-0",
+    "0",
+    "/workspace/scratch/cryptanalysis/.resume/s4-residual/blind-0-branch-0.result.json"
+  ],
+  "returncode": 124,
+  "wall_cap_s": 60,
+  "address_space_cap_bytes": 4294967296,
+  "wall_s": 60.041119763991446,
+  "child_user_s": 58.423044,
+  "child_sys_s": 1.464126,
+  "peak_child_rss_kb": 372120,
+  "binary_sha256": "8edaa6b3cd9d51b20d4a0907d698fc79d61cd3e17bdb1cc520d431cb6972e75c",
+  "panel_sha256": "2d68cb3553dd66f039c3e8495d9f3b62ba7b11e26d7be7c14610e40313246f02",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "b9aca2e679ad7eba817de070e9b85fc47aa4c1382161b19fbfcfb77404ffa44b",
+  "result_sha256": null,
+  "result_bytes": null
+}

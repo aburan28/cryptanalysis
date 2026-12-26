@@ -1,0 +1,6 @@
+name = "shorQftDecoherenceSignProblem"
+version = "0.1.0"
+defaultTargets = ["ShorQftDecoherenceSignProblem"]
+
+[[lean_lib]]
+name = "ShorQftDecoherenceSignProblem"

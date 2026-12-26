@@ -1,0 +1,6 @@
+name = "sameFieldHigherGenusPrym"
+version = "0.1.0"
+defaultTargets = ["SameFieldHigherGenusPrym"]
+
+[[lean_lib]]
+name = "SameFieldHigherGenusPrym"

@@ -1,0 +1,56 @@
+{
+  "study_id": "PRIME-BASECHANGE-TRACEFIBER-DESCENT-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T20:35:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612255603,
+  "streams": {
+    "panel1_curve_gen_generic": 202612255611,
+    "panel1_curve_gen_j0": 202612255612,
+    "panel1_trace_id_points": 202612255621,
+    "panel1_conservation_line_fb": 202612255622,
+    "panel1_conservation_triples": 202612255623,
+    "panel1_conservation_targets": 202612255624,
+    "panel1_yield_random_fb": 202612255625,
+    "panel1_yield_targets": 202612255626,
+    "panel2_pos_control_curves": 202612255631,
+    "panel2_pos_control_targets": 202612255632,
+    "panel2_basechange_curves": 202612255633,
+    "panel2_basechange_targets": 202612255634,
+    "panel2_e2e_targets": 202612255641,
+    "panel2_e2e_walks": 202612255642
+  },
+  "panel1_bit_schedule": {
+    "generic": [12, 12, 12, 13, 13, 13, 14, 14, 14, 15, 15, 15, 16, 16, 17, 18],
+    "j0": [12, 13, 14, 15, 16, 16, 17, 18]
+  },
+  "panel1_params": {
+    "prime_mod3_residue": 1,
+    "trace_id_random_points_per_curve": 500,
+    "conservation_fb_size": 64,
+    "conservation_m3_triples_per_curve": 2500,
+    "conservation_planted_targets": 2,
+    "conservation_random_targets": 2,
+    "yield_fb_size_small": 96,
+    "yield_fb_size_large": 192,
+    "yield_targets_per_curve": 256
+  },
+  "panel2_params": {
+    "pos_control_primes": [11, 13, 17, 19],
+    "pos_control_targets_per_prime": 3,
+    "basechange_msolve_primes": [103, 307, 1009],
+    "basechange_msolve_fb_sizes": [4, 6, 8],
+    "e2e_curves_per_bit": {
+      "12": 3,
+      "13": 3,
+      "14": 2,
+      "15": 2,
+      "16": 2,
+      "17": 2,
+      "18": 2
+    },
+    "e2e_rho_walk_width": 16,
+    "e2e_ic_fb_scale": 1.2,
+    "e2e_ic_extra_relations": 6
+  }
+}

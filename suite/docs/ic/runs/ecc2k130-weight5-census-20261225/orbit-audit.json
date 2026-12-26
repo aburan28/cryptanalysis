@@ -1,0 +1,9 @@
+{
+  "summary_sha256": "3805f2ea32eb55bb513c26ce03e003769aadfb12d88767e24abb1423c5017ac1",
+  "checked_projected_records": 1181807,
+  "subfield_keys": 0,
+  "full_frobenius_orbit_length": 131,
+  "rational_signs_per_abscissa": 2,
+  "signed_orbit_columns": 1181807,
+  "signed_points": 309633434
+}

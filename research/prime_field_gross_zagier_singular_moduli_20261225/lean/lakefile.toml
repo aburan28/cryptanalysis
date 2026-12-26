@@ -1,0 +1,6 @@
+name = "gross_zagier_singular_moduli_ec_wall"
+version = "0.1.0"
+defaultTargets = ["GrossZagierSingularModuliEcWall"]
+
+[[lean_lib]]
+name = "GrossZagierSingularModuliEcWall"

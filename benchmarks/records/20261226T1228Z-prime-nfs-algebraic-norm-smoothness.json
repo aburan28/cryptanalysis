@@ -1,0 +1,167 @@
+{
+  "branch": "research/prime-nfs-algebraic-norm-smoothness-20261225",
+  "closed_utc": "2026-12-26T12:31:21+00:00",
+  "commands": [
+    {
+      "argv": [
+        "timeout",
+        "30",
+        "research/prime_field_nfs_algebraic_norm_smoothness_20261225/native/target/release/prime_nfs_ec_wall",
+        "--seeds",
+        "research/prime_field_nfs_algebraic_norm_smoothness_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-nfs-algebraic-norm-smoothness/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T12:28:48+00:00",
+      "wall_s": 0.5
+    }
+  ],
+  "commit": "c0df90128b0c65cc2693f34e8b2d649de85cce5a",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T12:28:47+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-nfs-algebraic-norm-smoothness"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1228Z-prime-nfs-algebraic-norm-smoothness",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 18,
+      "name": "p1_nfs_ops_slope",
+      "note": "Panel 1 live two-sided NFS + Schirokauer OLS ops slope across 18 F_p* primes 14..26b (18/18 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.2052,
+        0.4131
+      ],
+      "unit": "ratio",
+      "value": 0.3091
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 18,
+      "name": "p1_fp_rho_ops_slope",
+      "note": "Panel 1 matched F_p* W=16 Pollard rho OLS ops slope across 18 primes 14..26b (18/18 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4913,
+        0.6085
+      ],
+      "unit": "ratio",
+      "value": 0.5499
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p2_d2_alg_norm_ratio",
+      "note": "Panel 2 base-m d=2 algebraic norm bit-ratio across 24 primes 20..56b (60000/60000 q-strides)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.5105
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p2_d3_alg_norm_ratio",
+      "note": "Panel 2 base-m d=3 algebraic norm bit-ratio across 24 primes 20..56b (rat 0.3431)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.3848
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 56000,
+      "name": "p3_ec_stride_gap_z",
+      "note": "Panel 3B cold E(F_p) q-stride collapse Z-score below 100% NFS ideal persistence (10.734% vs 10.662% null, Z_null=+0.578)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 716.16
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28000,
+      "name": "p3_frob_norm_ratio",
+      "note": "Panel 3C E(F_p) Frobenius Z[pi] norm ratio across 28000 triples (100.0% pi(P)=P 1D collapse)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.0622
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_ec_rho_ops_slope",
+      "note": "Panel 4 cold_ec_pollard_rho_w16_neg OLS ops slope across 112 verified solves (736 B O(1) RAM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.39,
+        0.581
+      ],
+      "unit": "ratio",
+      "value": 0.4855
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1-4)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.5
+    }
+  ],
+  "problem": "ecdlp:prime-nfs-algebraic-norm-smoothness",
+  "raw": [
+    {
+      "bytes": 31091,
+      "path": "benchmarks/20261225-prime-nfs-algebraic-norm-smoothness/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/a1/a161ed17ec6db2fb20dc8c199dc516b33c0e9e5cd695cd12501bba3c926323db",
+      "sha256": "a161ed17ec6db2fb20dc8c199dc516b33c0e9e5cd695cd12501bba3c926323db",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_nfs_algebraic_norm_smoothness_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_nfs_algebraic_norm_smoothness_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-nfs-algebraic-norm-smoothness",
+  "status": "measured",
+  "summary": "Wave 92D NFS algebraic norm smoothness & Schirokauer obstruction vs E(F_p): P1 18/18 F_p* NFS (slope 0.3091 vs 0.5499 rho, 1800/1800 Schirokauer); P2 24 primes d2=0.5105 d3=0.3848 & 60000/60000 q-strides; P3 28 cold curves 99.99% non-hom, 0/28000 EC facs, 716.2 sigma stride collapse, 28000/28000 pi=id (norm ratio 2.0622); P4 112/112 W=16 rho (0.4855, 736 B) vs 0/28+0/28 probes; P5 137 Lean 4 theorems (0 sorry)",
+  "validation": null
+}

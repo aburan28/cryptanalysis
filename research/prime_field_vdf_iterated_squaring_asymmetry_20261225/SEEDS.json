@@ -1,0 +1,54 @@
+{
+  "study_id": "PRIME-VERIFIABLE-DELAY-VDF-ITERATED-SQUARING-VS-EC-20261225",
+  "experiment_id": "EXP-PVDF-001",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T23:55:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612259103,
+  "streams": {
+    "panel1_rsa_moduli": 202612259111,
+    "panel1_rsa_bases": 202612259112,
+    "panel1_miller_factor": 202612259113,
+    "panel2a_ec_curves": 202612259121,
+    "panel2b_short_doubling_curves": 202612259122,
+    "panel2b_short_doubling_targets": 202612259123,
+    "panel3_cold_curves": 202612259131,
+    "panel3_cold_targets": 202612259132,
+    "panel4_rho_targets": 202612259141,
+    "panel4_rho_walks": 202612259142,
+    "panel4_wesolowski_probes": 202612259143
+  },
+  "vdf_params": {
+    "delay_t": 16384,
+    "pietrzak_rounds": 14,
+    "challenge_prime_bits": 31,
+    "pietrzak_challenge_bits": 31
+  },
+  "panel1_rsa_bits": [
+    24, 24, 26, 28, 28, 30, 32, 32, 34, 36,
+    36, 38, 40, 40, 42, 44, 44, 46, 48, 48
+  ],
+  "panel2a_curve_bits": [
+    12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17,
+    18, 18, 19, 19, 20, 20, 21, 21, 22, 22, 22, 22
+  ],
+  "panel2b_curve_bits": [
+    12, 13, 14, 15, 16, 17, 18, 19,
+    20, 21, 22, 23, 24, 24, 26, 26
+  ],
+  "panel2b_targets_per_curve": 4,
+  "panel3_cold_curve_bits": [
+    12, 12, 12, 12,
+    13, 13, 13, 13,
+    14, 14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16,
+    17, 17, 17, 17,
+    18, 18, 18, 18
+  ],
+  "panel3_targets_per_curve": 1000,
+  "panel3_fast_forward_horizons": [1, 256, 16384, 1048576],
+  "panel4_rho_targets_per_curve": 4,
+  "panel4_rho_walk_width": 16,
+  "panel4_wesolowski_probe_challenges": 32
+}

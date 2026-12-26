@@ -1,0 +1,206 @@
+schema: crypto.experiment/v1
+id: EXP-PDRS-001
+version: 1
+title: Dixon / Bezout resultant matrix elimination and generalized eigenvalue-pencil root-finding for prime-field Semaev systems (S_3, S_4)
+status: draft
+owner: antigravity-wave55a
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - semaev
+  - dixon-resultant
+  - bezout-matrix
+  - msolve-f4
+  - pollard-rho
+  - lean4
+links:
+  protocol: research/prime_field_dixon_resultant_semaev_20261225/PROTOCOL.md
+  results: research/prime_field_dixon_resultant_semaev_20261225/REPORT.md
+question:
+  summary: >-
+    Test whether exact Dixon / Cayley-Bezout resultant matrix elimination and
+    generalized eigenvalue-pencil root-finding beat msolve 0.11.0 F4, direct
+    pair-table MITM, or matched W=16 Pollard rho on prime-field Semaev systems
+    (S_3, S_4) with unstructured degree-|B| membership polynomials f_B [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        On generic bidegree-(2,2) plane curve intersections over F_p (p in
+        {307, 1009, 4099, 16381}), do Cayley-Bezout (2x2), Sylvester (4x4), and
+        generalized eigenvalue-pencil (8x8) resultants recover 100% of F_p roots
+        faster and with smaller matrices than msolve 0.11.0 F4 [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On prime-field m=2 Semaev (S_3 + f_B, |B| in {4, 6, 8, 12, 16}), how does
+        the exact |B|x|B| Bezout/Dixon pencil compare in exact parity, matrix dim,
+        fmul, wall time, and scaling exponent against msolve 0.11.0 F4 and O(|B|)
+        direct quadratic MITM [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On prime-field m=3 Semaev (S_4 + f_B, |B| in {4, 6, 8}), how do raw
+        (|B|^2+16)x(|B|^2+16) and symmetric (e_1,e_2,e_3) trivariate Dixon matrices
+        compare against msolve 0.11.0 F4, O(|B|^2) MITM, and matched 12..18b W=16
+        Pollard rho [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can the Dixon/Bezout dimension identities, resultant degree bounds,
+        determinant-interpolation lower bounds, and unconditional E2E barrier
+        E_Dixon > 1 > 1/2 be proved in zero-dep Lean 4 v4.34.1 (>= 35 theorems,
+        0 sorry) [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Bidegree-(2,2) positive control achieves 100% determinant identity across
+        2x2 Bezout, 4x4 Sylvester, and 8x8 pencil, 100% root parity vs msolve F4,
+        and > 100x wall speedup over msolve subprocess [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        All 40 m=2 Semaev instances achieve 100% exact solution parity across
+        |B|x|B| Dixon/Bezout, msolve 0.11.0 F4, O(|B|) MITM, and exhaustive B^2
+        enumeration with exact resultant degree 2|B| [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q2]
+      text: >-
+        m=2 Dixon interpolation fmul scales with OLS exponent in [3.2, 4.3]
+        (theoretical |B|^4), strictly worse than O(|B|) MITM exponent in [0.8, 1.3]
+        and > 100x higher fmul at |B|=16 [pcc:unverified].
+      confidence: 0.96
+    - id: P4
+      about: [Q3]
+      text: >-
+        All 18 m=3 Semaev instances achieve 100% ordered parity for raw
+        (|B|^2+16)x(|B|^2+16) Dixon (exact degree-64 corner extraneous factor) and
+        100% distinct unordered parity for symmetric (e_1,e_2,e_3) Dixon (>= 3x
+        smaller dim vs raw Dixon, >= 100x fewer cells vs raw msolve F4 at |B|=8)
+        [pcc:unverified].
+      confidence: 0.96
+    - id: P5
+      about: [Q3]
+      text: >-
+        Both raw and symmetric m=3 Dixon fmul scale strictly worse than O(|B|^2)
+        MITM, and 112/112 matched W=16 Pollard rho solves (12..18b) verify with
+        S_rho in [1.0, 2.0], dominating end-to-end Dixon-Semaev collection
+        [pcc:unverified].
+      confidence: 0.97
+    - id: P6
+      about: [Q4]
+      text: >-
+        Lean 4 v4.34.1 builds cleanly in < 5 s with >= 35 theorems, 0 sorry,
+        and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-dixon-resultant-semaev-20261225
+paths:
+  root: research/prime_field_dixon_resultant_semaev_20261225
+  out: research/prime_field_dixon_resultant_semaev_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust Dixon/Bezout engine and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_dixon_resultant_semaev_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_dixon_resultant_semaev_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1 and 2 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_dixon_resultant_semaev_20261225/native/target/release/prime_dixon_semaev
+      - --seeds
+      - research/prime_field_dixon_resultant_semaev_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-dixon-resultant-semaev/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-dixon-resultant-semaev/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        Positive control achieves 100% determinant identity, 100% root parity vs
+        msolve F4, and > 100x wall speedup [pcc:unverified].
+      verdict: >-
+        Positive control calibrated: Dixon/Bezout beats generic F4 on fixed low
+        bidegree systems [pcc:unverified].
+    - id: R2
+      about: [Q2, Q3]
+      when: >-
+        100% exact solution parity holds across all 40 m=2 and 18 m=3 instances,
+        Dixon/Bezout shrinks matrix dimensions vs raw msolve F4, yet fmul scales
+        strictly worse than direct MITM and loses end-to-end to W=16 Pollard rho
+        [pcc:unverified].
+      verdict: >-
+        Negative ECDLP barrier confirmed: Dixon/Bezout eliminates Macaulay F4
+        overhead on structured Semaev equations, but unstructured degree-|B|
+        membership f_B forces dim = Theta(|B|^(m-1)) and E2E cost >> p^(1/2)
+        [pcc:unverified].
+    - id: R3
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly with >= 35 theorems, 0 sorry, standard
+        axioms only [pcc:unverified].
+      verdict: >-
+        Formal Dixon-Semaev complexity and E2E barrier theorems certified in core
+        Lean 4 [pcc:unverified].
+  invalidation:
+    - Any exact solution-set mismatch vs exhaustive enumeration or msolve 0.11.0 F4.
+    - Any determinant identity failure on bidegree-(2,2), m=2, or m=3 extraneous-factor quotient.
+    - Any Pollard rho solve failing [x_rec]G == Q verification.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_dixon_resultant_semaev_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_dixon_resultant_semaev_20261225/REPORT.md
+    - research/prime_field_dixon_resultant_semaev_20261225/REPORT.svg
+    - research/prime_field_dixon_resultant_semaev_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-dixon-resultant-semaev
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: ask
+    open_pr: ask

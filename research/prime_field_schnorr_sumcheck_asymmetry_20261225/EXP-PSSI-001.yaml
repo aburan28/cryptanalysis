@@ -1,0 +1,246 @@
+schema: crypto.experiment/v1
+id: EXP-PSSI-001
+version: 1
+title: "Prime-field E(F_p) Interactive-Proof & ZK Verification Asymmetry (Schnorr, Bulletproofs IPA, Sumcheck, HNP vs Cold ECDLP)"
+status: draft
+owner: antigravity-wave83b
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - schnorr-sigma
+  - bulletproofs-ipa
+  - lfkn-sumcheck
+  - hvzk-simulator
+  - hidden-number-problem
+  - lean4
+links:
+  protocol: research/prime_field_schnorr_sumcheck_asymmetry_20261225/PROTOCOL.md
+  results: research/prime_field_schnorr_sumcheck_asymmetry_20261225/REPORT.md
+question:
+  summary: >-
+    Quantify and formalize the interactive-proof & zero-knowledge verification
+    asymmetry on prime-order E(F_p): why Schnorr verifies knowledge in O(1),
+    Bulletproofs IPA folds n-dimensional relations in O(log n), LFKN Sumcheck
+    verifies in O(v) vs O(2^v), and rewinding or biased-nonce HNP extracts k in
+    O(1)/poly(log N), yet cold non-rewinding transcripts yield 0.000 bits Shannon
+    leakage and zero sub-rho speedup over W=16 Pollard rho [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do exact Schnorr honest verification (1,000/1,000), O(1) rewinding
+        special-soundness extraction (1,000/1,000), O(1) nonce-reuse extraction
+        (1,000/1,000), and live biased-nonce HNP LLL/Babai recovery (l=6, m=10)
+        all achieve 100% verified recovery with HNP OLS slope < 0.20 and 10x-100x+
+        speedup over matched W=16 <-1>-rho at 18b..24b [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Do exact Bulletproofs IPA (n in {4,8,16,32}, 48 instances + 24 recursive
+        tree-rewinding witness recoveries) and LFKN Multilinear Sumcheck
+        (v in {4,6,8,10}, 200 honest / 200 cheating) achieve 100% honest
+        acceptance, 0% cheating acceptance, and O(log n) / O(v) vs O(2^v)
+        verification asymmetry [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 cold prime-order E(F_p) curves (12b..18b), do 14,000 real vs
+        14,000 secret-free simulated Schnorr transcripts achieve 100% simulator
+        validity, AUC in [0.49, 0.51], and MI_bc ~ 0.000 bits (vs leaky-nonce
+        control AUC ~ 1.0, MI_bc >> 0.5 bits), while 2,800 Bulletproofs folding
+        challenges preserve uniform key distribution [pcc:unverified]?
+    - id: Q4
+      text: >-
+        In head-to-head live E2E ECDLP benchmarks across 28 cold prime-order
+        E(F_p) curves (12b..18b, 112 solves/arm, 100% [k_rec]G == Q), do
+        schnorr_sim_collision_rho and bulletproof_folded_rho remain at Omega(sqrt(N))
+        with strict > 1.0x overhead vs pollard_rho_w16_neg on 28/28 curves, while
+        hnp_biased_nonce_lll_control breaks below OLS 0.20 [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Does a zero-dependency core Lean 4 v4.34.1 formalization prove >= 105
+        constructive theorems with 0 sorry in < 15 s covering Schnorr completeness,
+        special-soundness extraction, HVZK Fin N bijection, Bulletproofs inner-product
+        folding, Sumcheck exponential gap, and Non-Rewinding Transcript
+        Underdetermination [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        All 1,000 honest Schnorr proofs, 1,000 rewinding extractions, 1,000
+        nonce-reuse extractions, and 132/132 biased-nonce HNP solves verify
+        identically, with HNP OLS slope < 0.20 and >= 10x speedup over W=16
+        <-1>-rho at 20b..24b [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        All 48/48 Bulletproofs IPA proofs and 24/24 tree-rewinding recoveries
+        succeed; all 200/200 honest Sumcheck proofs accept and 0/200 cheating
+        proofs accept, with >= 100x prover/verifier op ratio at v=10 [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        All 14,000/14,000 simulated transcripts pass verification with real-vs-sim
+        AUC in [0.49, 0.51] and MI_bc < 0.01 bits (vs leaky control AUC >= 0.99,
+        MI_bc >= 1.5 bits); 2,800/2,800 Bulletproofs foldings verify exact scalar
+        homomorphism and uniform distribution [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q4]
+      text: >-
+        Across 28 cold curves (12b..18b), pollard_rho_w16_neg,
+        schnorr_sim_collision_rho, and bulletproof_folded_rho all yield OLS slopes
+        in [0.42, 0.58] and pollard_rho_w16_neg beats both cold interactive-proof
+        variants on 28/28 curves in fmul_eq and wall time [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q5]
+      text: >-
+        lean/SchnorrSumcheckAsymmetry.lean builds in < 15 s under leanprover/lean4:v4.34.1
+        with >= 105 public theorems, 0 sorry, zero external deps, and standard
+        axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-schnorr-sumcheck-asymmetry-20261225
+paths:
+  root: research/prime_field_schnorr_sumcheck_asymmetry_20261225
+  out: research/prime_field_schnorr_sumcheck_asymmetry_20261225/results
+matrix:
+  axes:
+    core_bits: [12, 13, 14, 15, 16, 17, 18]
+    e2e_arm: [hnp-biased-nonce-lll-control, pollard-rho-w16-neg, schnorr-sim-collision-rho, bulletproof-folded-rho]
+  id_template: "{{e2e_arm}}-{{core_bits}}b"
+steps:
+  - id: rust-tests
+    title: "Run zero-dependency Rust clippy and release unit tests"
+    scope: once
+    runs_on: host
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_schnorr_sumcheck_asymmetry_20261225/native/Cargo.toml
+    timeout_s: 60
+    on_failure: stop
+  - id: lean-proofs
+    title: "Kernel-check >= 105 zero-sorry core Lean 4 v4.34.1 theorems"
+    scope: once
+    runs_on: host
+    cwd: research/prime_field_schnorr_sumcheck_asymmetry_20261225/lean
+    argv: [lake, build]
+    timeout_s: 60
+    on_failure: stop
+  - id: measure-schnorr-sumcheck-asymmetry
+    title: "Run Panels 1-4 under benchrec and emit structured measurements JSON"
+    scope: once
+    runs_on: host
+    needs: [rust-tests, lean-proofs]
+    argv:
+      - cargo
+      - run
+      - --release
+      - --manifest-path
+      - research/prime_field_schnorr_sumcheck_asymmetry_20261225/native/Cargo.toml
+      - --
+      - --seeds
+      - research/prime_field_schnorr_sumcheck_asymmetry_20261225/SEEDS.json
+      - --out
+      - research/prime_field_schnorr_sumcheck_asymmetry_20261225/results/measurements.json
+    timeout_s: 30
+    outputs:
+      - research/prime_field_schnorr_sumcheck_asymmetry_20261225/results/measurements.json
+    gates:
+      after: [evidence-present]
+    evidence: true
+    on_failure: escalate
+gates:
+  - id: evidence-present
+    kind: checks
+    description: "Structured measurements JSON exists on disk after run"
+    checks:
+      - kind: file_exists
+        path: research/prime_field_schnorr_sumcheck_asymmetry_20261225/results/measurements.json
+    on_fail: escalate
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      paid: false
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.01
+metrics:
+  - id: hvzk-real-vs-sim-auc
+    kind: derived
+    unit: ratio
+    description: "Real vs secret-free simulated Schnorr transcript distinguisher AUC across 28,000 transcripts (expected in [0.49, 0.51])."
+    source:
+      file: research/prime_field_schnorr_sumcheck_asymmetry_20261225/results/measurements.json
+      path: panel3_hvzk_auc
+    primary: true
+  - id: hvzk-transcript-mi-bc
+    kind: derived
+    unit: bits
+    description: "Bias-corrected mutual information MI_bc between honest Schnorr transcripts and secret k (expected ~ 0.000 bits)."
+    source:
+      file: research/prime_field_schnorr_sumcheck_asymmetry_20261225/results/measurements.json
+      path: panel3_hvzk_mi_bc
+    primary: true
+  - id: hnp-ols-slope
+    kind: derived
+    unit: ratio
+    description: "Log-log OLS scaling exponent of live biased-nonce HNP LLL/Babai positive control (expected < 0.20)."
+    source:
+      file: research/prime_field_schnorr_sumcheck_asymmetry_20261225/results/measurements.json
+      path: panel4_hnp_ols_slope
+    primary: true
+  - id: rho-win-rate-vs-cold-ip
+    kind: derived
+    unit: count
+    description: "Number of core 12b..18b curves (out of 28) where pollard_rho_w16_neg beats all cold interactive-proof variants."
+    source:
+      file: research/prime_field_schnorr_sumcheck_asymmetry_20261225/results/measurements.json
+      path: panel4_rho_wins_all_cold_ip
+    primary: true
+outcome:
+  decision_rules:
+    - id: FALSIFIER-COLD-IP-SUBRHO-OR-LEAKAGE
+      about: [Q3, Q4]
+      when: "panel3_hvzk_auc outside [0.48, 0.52], OR panel3_hvzk_mi_bc > 0.05, OR any cold interactive-proof arm beats pollard_rho_w16_neg with OLS slope < 0.40"
+      verdict: "falsifier-triggered"
+    - id: ASYMMETRY-CONFIRMED-AND-FORMALIZED
+      about: [Q1, Q2, Q3, Q4, Q5]
+      when: "all Panel 1/2 positive controls pass 100%, Panel 3 confirms HVZK indistinguishability & 0.000b MI & folding invariance, Panel 4 confirms 28/28 rho wins over cold IP arms vs HNP OLS < 0.20, and Lean 4 proves >= 105 theorems with 0 sorry"
+      verdict: "confirmed_asymmetry (O(1)/O(log n) interactive verification & rewinding/HNP extraction vs cold Omega(sqrt(N)) ECDLP wall)"
+  invalidation:
+    - "Any failed [k_rec]G == Q verification across Panels 1 or 4."
+    - "Any failed honest proof or accepted cheating Sumcheck proof in Panel 2."
+    - "Any sorry or non-standard axiom in lean/SchnorrSumcheckAsymmetry.lean."
+  censoring:
+    - "Full benchmark wall time must remain strictly < 20 s."
+reporting:
+  results_file: research/prime_field_schnorr_sumcheck_asymmetry_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_schnorr_sumcheck_asymmetry_20261225/results/measurements.json
+    - research/prime_field_schnorr_sumcheck_asymmetry_20261225/REPORT.md
+    - research/prime_field_schnorr_sumcheck_asymmetry_20261225/REPORT.svg
+    - research/prime_field_schnorr_sumcheck_asymmetry_20261225/REPORT.pdf
+    - research/prime_field_schnorr_sumcheck_asymmetry_20261225/otto_lab/ledger.jsonl
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+  escalate_on: [gate_failed, step_failed, spec_drift, any_error]

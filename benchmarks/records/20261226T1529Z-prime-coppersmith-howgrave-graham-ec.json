@@ -1,0 +1,156 @@
+{
+  "branch": "research/prime-coppersmith-howgrave-graham-small-roots-ec-20261225",
+  "closed_utc": "2026-12-26T15:31:39+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_coppersmith_howgrave_graham_small_roots_ec_20261225/native/target/release/prime_coppersmith_hg_ec",
+        "--seeds",
+        "research/prime_field_coppersmith_howgrave_graham_small_roots_ec_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-coppersmith-howgrave-graham-ec/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T15:29:14+00:00",
+      "wall_s": 2.218
+    }
+  ],
+  "commit": "4124fe992f2fba13dd75bfdbd692b5b3f9b78000",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T15:29:14+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-coppersmith-howgrave-graham-ec"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1529Z-prime-coppersmith-howgrave-graham-ec",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p1_rsa_e3_lll_slope",
+      "note": "Panel 1 e=3 RSA Coppersmith LLL ops OLS slope (24/24 exact, max HG ratio 0.1975)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.026948,
+        0.042885
+      ],
+      "unit": "ratio",
+      "value": 0.034917
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p2_rsa_factor_lll_slope",
+      "note": "Panel 2A partial-factor RSA LLL ops OLS slope (24/24 exact, plus 24/24 biv linear)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.007506,
+        0.027269
+      ],
+      "unit": "ratio",
+      "value": 0.017387
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "p3a_small_max_coppersmith_bound",
+      "note": "Panel 3A.1 max N^(1/d) across 16 small prime-order curves (< 2, 16/16 collapsed)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.049871
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p3a_s3_b4_rel_work_slope",
+      "note": "Panel 3A.2 optimistic B=p^(1/4) S_3 relation-harvesting work OLS slope (0/28 S3 HG norm at B3/B4)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.714385,
+        0.901392
+      ],
+      "unit": "ratio",
+      "value": 0.807888
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p3b_lll_mean_auc",
+      "note": "Panel 3B mean ROC AUC across 5,600 live S_3 LLL norms on 28 cold curves (MI_bc=0.0069, max|Z|=2.57)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.505884
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_rho_w16_ops30_slope",
+      "note": "Panel 4 W=16 negation Pollard rho ops30 OLS slope (112/112 verified, 768 B RAM, beats S3 28/28)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.452963,
+        0.61089
+      ],
+      "unit": "ratio",
+      "value": 0.531926
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1-4)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 2.218
+    }
+  ],
+  "problem": "ecdlp:prime-coppersmith-howgrave-graham-ec",
+  "raw": [
+    {
+      "bytes": 43079,
+      "path": "benchmarks/20261225-prime-coppersmith-howgrave-graham-ec/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/df/dfea9f387bb348ff7fad9709f4e0808889d82375d291b4b6e76704a8ebce9cf0",
+      "sha256": "dfea9f387bb348ff7fad9709f4e0808889d82375d291b4b6e76704a8ebce9cf0",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_coppersmith_howgrave_graham_small_roots_ec_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_coppersmith_howgrave_graham_small_roots_ec_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-coppersmith-howgrave-graham-ec",
+  "status": "measured",
+  "summary": "Wave 103A Coppersmith/Howgrave-Graham small-roots LLL EC wall: P1 24/24 e=3 RSA (OLS 0.0349, max HG 0.1975); P2 24/24 partial-factor RSA (OLS 0.0174) + 24/24 biv linear; P3A 16/16 small P_DLP N^(1/d)<=1.0499<2, 0/28 cold S_3 HG norm at B3 (min 395.3x/527.0x) or B4, B4 optimistic rel-work OLS 0.8079 (obs/exp 1.048); P3B 28,000 cold + 5,600 LLL targets 0/28 sig (AUC 0.5059, MI_bc 0.0069, max|Z| 2.57); P4 112/112 W=16 rho (OLS 0.5319, 768 B, beats S3 28/28, 2191x at 18b); P5 233 Core Lean 4 theorems (0 sorry, [propext, Quot.sound])",
+  "validation": null
+}

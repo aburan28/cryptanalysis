@@ -1,0 +1,177 @@
+{
+  "branch": "research/prime-hypergraph-k3-k4-molloy-xorsat-20261225",
+  "closed_utc": "2026-12-26T08:52:19+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_hypergraph_k3_k4_molloy_xorsat_20261225/native/target/release/prime_hypergraph_molloy_xorsat",
+        "--seeds",
+        "research/prime_field_hypergraph_k3_k4_molloy_xorsat_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-hypergraph-k3-k4-molloy-xorsat/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T08:49:56+00:00",
+      "wall_s": 3.87
+    }
+  ],
+  "commit": "2ac9dd02a19d8e1cf4dadfef834e40d74a105d4d",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T08:49:56+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-hypergraph-k3-k4-molloy-xorsat"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0849Z-prime-hypergraph-k3-k4-molloy-xorsat",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "p1_k3_c_star_n512",
+      "note": "Control A H_3(n=512) empirical Dubois-Mandler F_N-kernel birth vs theory 0.91794",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.92
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "p1_k4_c_star_n512",
+      "note": "Control A H_4(n=512) empirical Dubois-Mandler F_N-kernel birth vs theory 0.97677",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.976
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 20,
+      "name": "p2_min_z_f15_r035",
+      "note": "Control B planted 15% subgroup-clique minimum Z-score on f_15 at r=0.35 (min Z v_core = 93.4)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 33.004
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p3_k3_emp_c_star",
+      "note": "Core E(F_p) S_4 (k=3) empirical F_N-kernel birth across 28 curves vs null 0.9225 and theory 0.91794",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.9167
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p3_k4_emp_c_star",
+      "note": "Core E(F_p) S_5 (k=4) empirical F_N-kernel birth across 28 curves vs null 0.9848 and theory 0.97677",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.9779
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p4_s4_ops30_slope",
+      "note": "Panel 4 live S_4 m=3 MITM IC ops30 OLS slope across 28 curves 12b..18b (9.16x rho at 18b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.5967,
+        0.6472
+      ],
+      "unit": "ratio",
+      "value": 0.622
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p4_s3_ops30_slope",
+      "note": "Panel 4 live S_3 m=2 IC ops30 OLS slope across 28 curves 12b..18b (140.9x rho at 18b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.6946,
+        0.9264
+      ],
+      "unit": "ratio",
+      "value": 0.8105
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_rho_ops30_slope",
+      "note": "Panel 4 cold W=16 negation Pollard rho ops30 OLS slope across 112 verified solves (768 B RAM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.3555,
+        0.5143
+      ],
+      "unit": "ratio",
+      "value": 0.4349
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end clean-tree zero-dep Rust probe wall time (Panels 1-4)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 3.87
+    }
+  ],
+  "problem": "ecdlp:prime-hypergraph-k3-k4-molloy-xorsat",
+  "raw": [
+    {
+      "bytes": 90734,
+      "path": "benchmarks/20261225-prime-hypergraph-k3-k4-molloy-xorsat/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/62/62e64cc0777a4a5b112b966f3eeb2b5e7ff102ce223dbec6fdb3089bb62c7d4a",
+      "sha256": "62e64cc0777a4a5b112b966f3eeb2b5e7ff102ce223dbec6fdb3089bb62c7d4a",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_hypergraph_k3_k4_molloy_xorsat_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_hypergraph_k3_k4_molloy_xorsat_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-hypergraph-k3-k4-molloy-xorsat",
+  "status": "measured",
+  "summary": "Wave 81C k-uniform hypergraph phase transitions: Control A 1872/1872 full-vs-core parity (c_3*=0.9200, c_4*=0.9760); Control B planted 15% clique collapses by r<=0.35 (Z_f15>=33.0, Z_vcore>=93.4); Core E(F_p) 28-curve audit (4028+4028 verified S_4/S_5 rels) matches H_k (c_3*=0.9167, c_4*=0.9779, 0/28 k=4 & 0/16 |B|>=128 k=3 early ker, 66.9%/86.5% rigid 2-core at r=0.95); E2E 28/28 S_4 (0.622, 9.16x @18b) & S_3 (0.810, 140.9x) lose to 112/112 W=16 <-1>-rho (0.435, 768 B); 140 Lean 4 theorems (0 sorry)",
+  "validation": null
+}

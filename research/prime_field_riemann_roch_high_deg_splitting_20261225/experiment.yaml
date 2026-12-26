@@ -1,0 +1,211 @@
+schema: crypto.experiment/v1
+id: EXP-PRRD-001
+version: 1
+title: High-degree Riemann-Roch L(m(O)) splitting divisors on cold prime-order E(F_p) vs genus-3 Jac(C_3)
+status: draft
+owner: antigravity-wave96d
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - riemann-roch
+  - higher-multiplicity-tangency
+  - s-free-zero-subspace
+  - genus3-hyperelliptic
+  - gaudry-theriault
+  - lean4
+links:
+  protocol: research/prime_field_riemann_roch_high_deg_splitting_20261225/PROTOCOL.md
+  results: research/prime_field_riemann_roch_high_deg_splitting_20261225/REPORT.md
+question:
+  summary: >-
+    Test rigorously whether non-Semaev high-degree Riemann-Roch spaces L(m(O)) (m in {3,4,5,6,8})
+    with higher-multiplicity tangencies, s-free-zero subspaces (s in {1,2,3}), or Q-shifted pole
+    divisors L((Q)+(m-1)(O)) can harvest B-smooth relations faster than O(sqrt(N)) on cold
+    prime-order E(F_p), contrasted directly against genus-3 hyperelliptic Jac(C_3) index calculus
+    [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does exact constructive L(m(O)) linear solving with jet tangencies (ord_P(f) >= 2, 3),
+        Q-shifted pole divisors, and exact norm polynomial division achieve 100.0% (> 2,400/2,400)
+        Abel-Jacobi zero-sum verification across 24 prime-order curves (12b..18b) [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 12 prime-order genus-3 hyperelliptic curves C_3: y^2 = f_7(x) (p in 5b..8b, |Jac(C_3)|
+        in 14.5b..23.5b), do exact genus-3 Riemann-Roch dimensions (Weierstrass gaps {1,3,5}) and
+        live Gaudry-Theriault Mumford index calculus achieve 12/12 DLP recovery at strictly sub-rho
+        OLS < 0.42 << 0.50 beating matched Jac(C_3) Pollard rho [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 cold prime-order E(F_p) curves (12b..18b), do all 1-residual L(m(O)) families
+        (m in {3,4,5,6,8}, tangencies, Q-shifts) hit |B|=floor(sqrt(N)) at exact uniform rate
+        |B|/N with O(m^3) cost blowup and zero leakage, while s=2 free-zero subspaces suffer
+        exact (|B|/N)^2/2 quadratic suppression [pcc:unverified]?
+    - id: Q4
+      text: >-
+        In live end-to-end benchmarks across 28 cold curves (12b..18b), do m=3 harvest (Omega(N)),
+        m=6 tangency harvest (O(m^3*N)), and s=2 subspace harvest (Omega(N^(4/3))) all lose
+        massively to O(sqrt(N)) W=16 Pollard rho (112/112 verified, O(1) RAM) [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can Riemann-Roch dimension and Weierstrass gaps, multiplicity-weighted Abel-Jacobi
+        relations, the universal s-free-zero wall W^(s+1) >= N^(2*s), exact genus-g separation
+        (g >= 3), and secp256k1 2^256 security bounds be formalized in zero-dep core Lean 4
+        v4.34.1 with >= 120 public constructive theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Panel 1 verifies 3,360/3,360 (100.0% > 2,400/2,400) exact Abel-Jacobi zero-sum identities
+        across 24 curves (12b..18b), m in {3,4,5,6,8}, all 12 multiplicity patterns, and Q-shifted
+        divisors [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Panel 2 verifies exact genus-3 Riemann-Roch dimensions and Weierstrass gaps {1,3,5} on
+        12/12 curves and recovers 12/12 live Jac(C_3) DLPs at strictly sub-rho OLS < 0.42 << 0.50
+        beating matched Jac(C_3) Pollard rho [pcc:unverified].
+      confidence: 0.96
+    - id: P3
+      about: [Q3]
+      text: >-
+        Panel 3A (44,800 functions across 28 curves) confirms uniform hit ratio in [0.90, 1.10],
+        0/28 enriched curves (z > 3.0), strict O(m^3) per-trial cost increase, and null leakage
+        (|AUC - 0.50| <= 0.03, MI_bc <= 0.010 bits) [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q3]
+      text: >-
+        Panel 3B (1,344,000 s=2 trials across 28 curves, m in {4,6}) confirms ~0.500 quadratic
+        splitting and exact (|B|/N)^2/2 suppression (pooled ratio in [0.65, 1.45]) [pcc:unverified].
+      confidence: 0.97
+    - id: P5
+      about: [Q4]
+      text: >-
+        Panel 4 verifies 112/112 W=16 Pollard rho solves (OLS in [0.44, 0.58], < 2 KiB RAM)
+        while m=3 (OLS ~ 1.00), m=6 tangency (OLS ~ 1.00, > m=3), and s=2 subspace (OLS ~ 1.33)
+        lose on 28/28 curves [pcc:unverified].
+      confidence: 0.99
+    - id: P6
+      about: [Q5]
+      text: >-
+        lean/RiemannRochHighDegSplittingEcWall.lean compiles under leanprover/lean4:v4.34.1 in
+        < 15 s with >= 120 public constructive theorems, 0 sorry, and [propext, Quot.sound]
+        axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-riemann-roch-high-deg-splitting-20261225
+paths:
+  root: research/prime_field_riemann_roch_high_deg_splitting_20261225
+  out: research/prime_field_riemann_roch_high_deg_splitting_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust Riemann-Roch & Jac(C_3) crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_riemann_roch_high_deg_splitting_20261225/native/Cargo.toml
+    timeout_s: 15
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_riemann_roch_high_deg_splitting_20261225/lean
+    timeout_s: 15
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_riemann_roch_high_deg_splitting_20261225/native/target/release/prime_rr_splitting_ec
+      - --seeds
+      - research/prime_field_riemann_roch_high_deg_splitting_20261225/SEEDS.json
+      - --out
+      - research/prime_field_riemann_roch_high_deg_splitting_20261225/out/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - research/prime_field_riemann_roch_high_deg_splitting_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        Panel 1 achieves 100.0% (3,360/3,360) exact Abel-Jacobi verification and Panel 2 achieves
+        12/12 genus-3 Jac(C_3) DLP recoveries at strictly sub-rho OLS < 0.42 << 0.50 beating
+        matched Jac(C_3) Pollard rho [pcc:unverified].
+      verdict: >-
+        Both positive controls confirmed: constructive Riemann-Roch L(m(O)) arithmetic is exact
+        and genus-3 hyperelliptic Mumford index calculus genuinely breaks O(sqrt(|Jac|))
+        [pcc:unverified].
+    - id: R2
+      about: [Q3, Q4]
+      when: >-
+        Panel 3A confirms exact |B|/N uniformity across all 8 (m, pattern) families (0/28
+        enriched), O(m^3) cost blowup, and null leakage; Panel 3B confirms (|B|/N)^2/2 quadratic
+        suppression; Panel 4 verifies 112/112 Pollard rho solves while m=3, m=6 tangency, and
+        s=2 subspace harvest all lose on 28/28 curves [pcc:unverified].
+      verdict: >-
+        Prime-order E(F_p) high-degree Riemann-Roch splitting obstruction confirmed: neither
+        degree escalation, higher-multiplicity tangencies, Q-shifts, nor s-free-zero subspaces
+        can beat O(sqrt(N)) Pollard rho [pcc:unverified].
+    - id: R3
+      about: [Q5]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 120 public constructive theorems, 0
+        sorry, and [propext, Quot.sound] axioms only [pcc:unverified].
+      verdict: >-
+        Universal s-free-zero wall W^(s+1) >= N^(2*s), exact genus-g >= 3 separation, and
+        secp256k1 2^256 penalties (+128b for s=1, +213b for s=2) certified in core Lean 4
+        [pcc:unverified].
+  invalidation:
+    - Any Panel 1 Abel-Jacobi check or norm division remainder fails.
+    - Any Panel 2 Jac(C_3) order proof, Riemann-Roch dimension, or DLP [k_rec]G==Q fails.
+    - Any Panel 4 Pollard rho solve or s=2 relation fails exact group verification.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_riemann_roch_high_deg_splitting_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_riemann_roch_high_deg_splitting_20261225/REPORT.md
+    - research/prime_field_riemann_roch_high_deg_splitting_20261225/REPORT.svg
+    - research/prime_field_riemann_roch_high_deg_splitting_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-riemann-roch-high-deg-splitting
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

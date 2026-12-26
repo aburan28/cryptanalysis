@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="325" viewBox="0 0 920 325">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="18" y="22" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#0f172a">PRIME-SYMMETRIC-VIETA-S4-CHEBOTAREV-BOX-WRAP-20261225: Mod-p Wrap Collapse &amp; 12..18b E2E Ceiling</text>
+<rect x="58" y="46" width="390" height="220" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="253.0" y="38" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="bold" fill="#1e293b">Panel 2A: e_3 Wrap Rate &amp; E[e_3 mod p / p] vs alpha (B = p^alpha)</text>
+<line x1="58" y1="266.0" x2="448" y2="266.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="52" y="269.0" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#475569">0.00</text>
+<line x1="58" y1="211.0" x2="448" y2="211.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="52" y="214.0" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#475569">0.25</text>
+<line x1="58" y1="156.0" x2="448" y2="156.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="52" y="159.0" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#475569">0.50</text>
+<line x1="58" y1="101.0" x2="448" y2="101.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="52" y="104.0" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#475569">0.75</text>
+<line x1="58" y1="46.0" x2="448" y2="46.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="52" y="49.0" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#475569">1.00</text>
+<line x1="264.5" y1="46" x2="264.5" y2="266" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="268.5" y="60" font-family="Helvetica,Arial,sans-serif" font-size="8.5" font-weight="bold" fill="#dc2626">B = p^(1/3)</text>
+<line x1="58" y1="156.0" x2="448" y2="156.0" stroke="#64748b" stroke-width="1.0" stroke-dasharray="3,3"/>
+<text x="80.0" y="280" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="8.5" fill="#334155">0.20</text>
+<text x="149.2" y="280" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="8.5" fill="#334155">0.25</text>
+<text x="218.4" y="280" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="8.5" fill="#334155">0.30</text>
+<text x="259.9" y="280" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="8.5" fill="#334155">0.33</text>
+<text x="301.4" y="280" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="8.5" fill="#334155">0.36</text>
+<text x="356.8" y="280" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="8.5" fill="#334155">0.40</text>
+<text x="426.0" y="280" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="8.5" fill="#334155">0.45</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.2" points="80.0,266.0 149.2,266.0 218.4,266.0 259.9,266.0 301.4,197.2 356.8,111.7 426.0,69.4"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="80.0,265.6 149.2,262.6 218.4,245.4 259.9,207.5 301.4,180.4 356.8,166.4 426.0,160.0"/>
+<circle cx="80.0" cy="266.0" r="3.2" fill="#dc2626"/>
+<circle cx="149.2" cy="266.0" r="3.2" fill="#dc2626"/>
+<circle cx="218.4" cy="266.0" r="3.2" fill="#dc2626"/>
+<circle cx="259.9" cy="266.0" r="3.2" fill="#dc2626"/>
+<circle cx="301.4" cy="197.2" r="3.2" fill="#dc2626"/>
+<circle cx="356.8" cy="111.7" r="3.2" fill="#dc2626"/>
+<circle cx="426.0" cy="69.4" r="3.2" fill="#dc2626"/>
+<circle cx="80.0" cy="265.6" r="3.2" fill="#2563eb"/>
+<circle cx="149.2" cy="262.6" r="3.2" fill="#2563eb"/>
+<circle cx="218.4" cy="245.4" r="3.2" fill="#2563eb"/>
+<circle cx="259.9" cy="207.5" r="3.2" fill="#2563eb"/>
+<circle cx="301.4" cy="180.4" r="3.2" fill="#2563eb"/>
+<circle cx="356.8" cy="166.4" r="3.2" fill="#2563eb"/>
+<circle cx="426.0" cy="160.0" r="3.2" fill="#2563eb"/>
+<rect x="68" y="54" width="176" height="36" fill="#ffffff" fill-opacity="0.9" stroke="#cbd5e1" stroke-width="0.6"/>
+<line x1="74" y1="66" x2="92" y2="66" stroke="#dc2626" stroke-width="2.2"/>
+<text x="97" y="69" font-family="Helvetica,Arial,sans-serif" font-size="8.5" fill="#0f172a">Pr[e_3 &gt;= p] (mod-p wrap)</text>
+<line x1="74" y1="81" x2="92" y2="81" stroke="#2563eb" stroke-width="2.2"/>
+<text x="97" y="84" font-family="Helvetica,Arial,sans-serif" font-size="8.5" fill="#0f172a">Mean(e_3 mod p / p) -&gt; 0.50</text>
+<text x="253.0" y="295" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#334155">Box Exponent alpha (32 cold curves, 224,000 triples) [pcc:unverified]</text>
+<rect x="505" y="46" width="395" height="220" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="702.5" y="38" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="bold" fill="#1e293b">Panel 3: 12..18b Cold E2E Cost (log2 ops/fmul) vs Curve Bits</text>
+<line x1="505" y1="266.0" x2="900" y2="266.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="499" y="269.0" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#475569">2^6</text>
+<line x1="505" y1="211.0" x2="900" y2="211.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="499" y="214.0" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#475569">2^10</text>
+<line x1="505" y1="156.0" x2="900" y2="156.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="499" y="159.0" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#475569">2^14</text>
+<line x1="505" y1="101.0" x2="900" y2="101.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="499" y="104.0" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#475569">2^18</text>
+<line x1="505" y1="46.0" x2="900" y2="46.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="499" y="49.0" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#475569">2^22</text>
+<line x1="535.0" y1="46" x2="535.0" y2="266" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="535.0" y="280" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#334155">12b</text>
+<line x1="646.7" y1="46" x2="646.7" y2="266" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="646.7" y="280" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#334155">14b</text>
+<line x1="758.3" y1="46" x2="758.3" y2="266" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="758.3" y="280" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#334155">16b</text>
+<line x1="870.0" y1="46" x2="870.0" y2="266" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="870.0" y="280" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#334155">18b</text>
+<polyline fill="none" stroke="#9333ea" stroke-width="2.1" points="535.0,120.0 646.7,106.6 758.3,90.0 870.0,69.1"/>
+<circle cx="535.0" cy="120.0" r="3.0" fill="#9333ea"/>
+<circle cx="646.7" cy="106.6" r="3.0" fill="#9333ea"/>
+<circle cx="758.3" cy="90.0" r="3.0" fill="#9333ea"/>
+<circle cx="870.0" cy="69.1" r="3.0" fill="#9333ea"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.1" points="535.0,131.2 646.7,120.6 758.3,112.6 870.0,94.7"/>
+<circle cx="535.0" cy="131.2" r="3.0" fill="#dc2626"/>
+<circle cx="646.7" cy="120.6" r="3.0" fill="#dc2626"/>
+<circle cx="758.3" cy="112.6" r="3.0" fill="#dc2626"/>
+<circle cx="870.0" cy="94.7" r="3.0" fill="#dc2626"/>
+<polyline fill="none" stroke="#0f766e" stroke-width="2.1" points="535.0,198.7 646.7,186.1 758.3,171.7 870.0,163.2"/>
+<circle cx="535.0" cy="198.7" r="3.0" fill="#0f766e"/>
+<circle cx="646.7" cy="186.1" r="3.0" fill="#0f766e"/>
+<circle cx="758.3" cy="171.7" r="3.0" fill="#0f766e"/>
+<circle cx="870.0" cy="163.2" r="3.0" fill="#0f766e"/>
+<polyline fill="none" stroke="#d97706" stroke-width="2.1" stroke-dasharray="5,3" points="535.0,225.1 646.7,211.9 758.3,199.2 870.0,183.9"/>
+<circle cx="535.0" cy="225.1" r="3.0" fill="#d97706"/>
+<circle cx="646.7" cy="211.9" r="3.0" fill="#d97706"/>
+<circle cx="758.3" cy="199.2" r="3.0" fill="#d97706"/>
+<circle cx="870.0" cy="183.9" r="3.0" fill="#d97706"/>
+<polyline fill="none" stroke="#16a34a" stroke-width="2.1" stroke-dasharray="4,2" points="535.0,255.4 646.7,246.8 758.3,221.0 870.0,213.0"/>
+<circle cx="535.0" cy="255.4" r="3.0" fill="#16a34a"/>
+<circle cx="646.7" cy="246.8" r="3.0" fill="#16a34a"/>
+<circle cx="758.3" cy="221.0" r="3.0" fill="#16a34a"/>
+<circle cx="870.0" cy="213.0" r="3.0" fill="#16a34a"/>
+<rect x="512" y="50" width="218" height="72" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" stroke-width="0.6"/>
+<line x1="515" y1="59" x2="531" y2="59" stroke="#9333ea" stroke-width="2"/>
+<text x="536" y="62" font-family="Helvetica,Arial,sans-serif" font-size="8.2" fill="#0f172a">s3_m2_ic (fmul, slope 0.63)</text>
+<line x1="515" y1="72" x2="531" y2="72" stroke="#dc2626" stroke-width="2"/>
+<text x="536" y="75" font-family="Helvetica,Arial,sans-serif" font-size="8.2" fill="#0f172a">vieta_s4_sym_ic (fmul, 60.6x @18b)</text>
+<line x1="515" y1="85" x2="531" y2="85" stroke="#0f766e" stroke-width="2"/>
+<text x="536" y="88" font-family="Helvetica,Arial,sans-serif" font-size="8.2" fill="#0f172a">rho_neg_w16 (fmul, 24/24 wins)</text>
+<line x1="515" y1="98" x2="531" y2="98" stroke="#d97706" stroke-width="2" stroke-dasharray="5,3"/>
+<text x="536" y="101" font-family="Helvetica,Arial,sans-serif" font-size="8.2" fill="#0f172a">Free-Oracle AM-GM 6*sqrt(2N) (ops)</text>
+<line x1="515" y1="111" x2="531" y2="111" stroke="#16a34a" stroke-width="2" stroke-dasharray="4,2"/>
+<text x="536" y="114" font-family="Helvetica,Arial,sans-serif" font-size="8.2" fill="#0f172a">rho_neg_w16 (EC steps, slope 0.48)</text>
+<text x="702.5" y="295" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#334155">Prime Field Bit Size (24 cold curves, 72/72 verified) [pcc:unverified]</text>
+<text x="18" y="317" font-family="Helvetica,Arial,sans-serif" font-size="8.2" fill="#64748b">Wave 79A | Commit 694dfba598 | Lean 4 v4.34.1: 113 theorems (0 sorry) | benchrec wall=1.565s | falsifier=false [pcc:unverified]</text>
+</svg>

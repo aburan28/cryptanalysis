@@ -1,0 +1,11 @@
+union_short_xor_lowering rows=4142 clauses=18230 conversion_s=0.120
+union_circuit vars=214464 clauses=608528 xors=11836 build_s=2.756
+lazy_target_root activation=1 roots=2 guard=5 clauses=192
+lazy_leaf check=1 side=0 weight=5 finite=true
+lazy_leaf check=2 side=1 weight=5 finite=true
+lazy_leaf check=3 side=2 weight=5 finite=true
+lazy_leaf check=4 side=3 weight=5 finite=true
+lazy_three_leaf activation=1 roots=4 guard=16 clauses=516
+lazy_bridge_negative_unsat=true stats=LazyBridgeStats { activations: 1, target_activations: 1, target_roots: 2, leaf_checks: 4, blocked_leaves: 0, leaf_guarded_clauses: 0, blocked_pairs: 0, guarded_clauses: 708, group_ns: 1155008 }
+batch32_negative_solver_stats=SolverStats { decisions: 0, conflicts: 0, restarts: 0, propagations: 214464, xor_passes: 4, xor_propagations: 7835, xor_conflicts: 0, xor_repivots: 46841, learnt_clauses: 0, xor_row_ops: 23709, xor_row_scans: 9006, xor_reason_lits: 792866, clause_visits: 259226, clause_lit_visits: 109723, analyze_lit_visits: 0, learnt_lits_raw: 0, learnt_lits_kept: 0, ns_propagate_clauses: 52396724, ns_propagate_xors: 2128161439, ns_analyze: 0, ns_minimize: 0, ns_reduce_db: 0, conflict_level_sum: 0, max_level: 0 }
+union_fixed_control_total_s=8.796

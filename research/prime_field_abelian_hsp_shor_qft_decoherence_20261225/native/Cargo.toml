@@ -1,0 +1,8 @@
+[package]
+name = "prime_hsp_shor_qft"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "prime_hsp_shor_qft"
+path = "src/main.rs"

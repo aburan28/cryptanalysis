@@ -1,0 +1,197 @@
+schema: crypto.experiment/v1
+id: EXP-PMSM-001
+version: 1
+title: Prime-field E(F_p) MinRank, Kipnis-Shamir & Support-Minors algebraic modeling of Semaev S_3/S_4 matrix pencils & collinear secants
+status: draft
+owner: antigravity-wave62a
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - minrank
+  - support-minors
+  - kipnis-shamir
+  - semaev
+  - msolve
+  - lean4
+links:
+  protocol: research/prime_field_minrank_support_minors_semaev_20261225/PROTOCOL.md
+  results: research/prime_field_minrank_support_minors_semaev_20261225/REPORT.md
+question:
+  summary: >-
+    Investigate whether multivariate MinRank Support-Minors (SM) and Kipnis-Shamir (KS)
+    algebraic modeling can exploit low-rank matrix structure in prime-field E(F_p) Semaev
+    S_3/S_4 Gram matrices, collinear-secant 3x3 matrices, or Sylvester-resultant pencils
+    to solve E(F_p) point decompositions faster than direct S_3 F4, exact MITM, or
+    matched Pollard rho, and prove the exact algebraic obstruction in Lean 4 [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does our Rust + msolve 0.11.0 Support-Minors (SM) and Kipnis-Shamir (KS) engine
+        recover 100% (48/48) of planted F_p MinRank secrets (r in {1,2}, K in {4,6,8},
+        m,n in {4,5,6}) and detect exact rank-2 on 100% (2,400/2,400) of genuine E(F_p)
+        collinear relations vs rank-3 on 100% (2,400/2,400) of non-collinear triples [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does det(M_3(x_Q)) satisfy the exact reduced 4-division polynomial identity
+        psi_4(x_Q)/(2y_Q) across 32 prime-order curves (12..20b), yielding full rank 3 on
+        100% (16,384/16,384) of curve points and >=99.9% of field abscissas, and do S_4
+        5x5 and 6x6 matrix slices maintain full rank across 8,192 pairs [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On identical prime-order E(F_p) decomposition instances (p in {103, 307, 1009},
+        |B| in {4, 6, 8, 10}), how do KS, SM, and Sylvester-Resultant MinRank compare to
+        direct S_3 in live msolve 0.11.0 F4 (d_F4, peak Macaulay cells, wall time, exact
+        solution-set parity) and to exact MITM and matched W=16 Pollard rho [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can the exact det(M_3(x_Q)) identity, <=6 root ceiling, SM/KS rank-r equivalence,
+        collinear-secant ideal containment inside S_3 = 0, deg(P_B) = |B| floor, Macaulay
+        inflation, and Omega(sqrt(N)) preservation be proved in zero-dep Lean 4 v4.34.1
+        with >= 55 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        SM b=1 linearization and live msolve KS each recover 48/48 (100%) planted F_p
+        MinRank instances, and C(P_1, P_2, Q) has exact rank 2 on 2,400/2,400 genuine
+        relations and rank 3 on 2,400/2,400 non-collinear triples [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        det(M_3(x)) == psi_4_red(x) holds on 32,768/32,768 evaluations; rank(M_3(x_Q)) == 3
+        on 16,384/16,384 prime-order curve points and >= 99.9% of field abscissas (<= 6
+        twist 4-torsion roots/curve); S_4 5x5 and 6x6 slices have full rank on >= 99%
+        of 8,192 pairs [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q3]
+      text: >-
+        All uncensored Panel 3 solvers achieve 100% solution-set parity, while KS and SM
+        incur >= 20x peak Macaulay-cell blowup (>= 60x at |B|=10) and Sylvester-MinRank
+        explodes >= 500x at |B|=10 relative to direct S_3, with MITM and W=16 Pollard rho
+        vastly faster [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q4]
+      text: >-
+        Zero-dep Lean 4 v4.34.1 builds in < 15 s with >= 55 constructive theorems,
+        0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-minrank-support-minors-semaev-20261225
+paths:
+  root: research/prime_field_minrank_support_minors_semaev_20261225
+  out: research/prime_field_minrank_support_minors_semaev_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_minrank_support_minors_semaev_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_minrank_support_minors_semaev_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_minrank_support_minors_semaev_20261225/native/target/release/prime_minrank_semaev
+      - --seeds
+      - research/prime_field_minrank_support_minors_semaev_20261225/SEEDS.json
+      - --out
+      - research/prime_field_minrank_support_minors_semaev_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_minrank_support_minors_semaev_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        SM and KS recover 48/48 planted F_p MinRank secrets and collinear matrix C detects
+        exact rank-2 on 2,400/2,400 relations vs rank-3 on 2,400/2,400 non-relations [pcc:unverified].
+      verdict: >-
+        MinRank SM/KS engine and collinear rank-2 detector positively calibrated [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        det(M_3) == psi_4_red holds 100%, rank(M_3) == 3 on 100% of prime-order curve points
+        and >= 99.9% of field abscissas, and S_4 5x5/6x6 slices stay full rank on >= 99% [pcc:unverified].
+      verdict: >-
+        Exact algebraic non-degeneracy obstruction: S_3 and S_4 Gram/bilinear matrices have
+        zero systematic low-rank drop on prime-order E(F_p) [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        100% solution-set parity holds across uncensored solvers while KS, SM, and Sylvester
+        MinRank suffer >= 20x..500x peak Macaulay-cell blowup vs direct S_3 and remain far
+        slower than exact MITM and W=16 Pollard rho [pcc:unverified].
+      verdict: >-
+        Negative MinRank algebraic modeling result: collinear-secant KS/SM and Sylvester
+        MinRank strictly inflate Macaulay matrices without breaking deg(P_B) = |B| or
+        Omega(sqrt(N)) [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 55 theorems, 0 sorry, standard axioms only [pcc:unverified].
+      verdict: >-
+        Formal algebraic non-degeneracy, SM/KS equivalence, and ideal-containment obstruction
+        certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Control 1A recovery < 48/48 in SM or KS, or Control 1B rank detection < 100%.
+    - Any det(M_3) != psi_4_red or S_3/S_4 matrix-evaluation residual != 0.
+    - Any solution-set parity mismatch across uncensored Panel 3 solvers.
+    - Any unverified Pollard rho solve ([k_rec]G != Q).
+  censoring:
+    - Any msolve invocation exceeding 2.0 s wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_minrank_support_minors_semaev_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_minrank_support_minors_semaev_20261225/REPORT.md
+    - research/prime_field_minrank_support_minors_semaev_20261225/REPORT.svg
+    - research/prime_field_minrank_support_minors_semaev_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-minrank-support-minors-semaev
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

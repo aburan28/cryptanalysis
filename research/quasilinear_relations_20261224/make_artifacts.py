@@ -22,7 +22,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("run", type=Path)
     parser.add_argument("--fit", type=Path)
-    parser.add_argument("--remote-prefix", default="gs://clyde-frog/quasilinear-relations-20261224")
+    parser.add_argument("--remote-prefix", default="gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3")
     parser.add_argument("--out", type=Path, default=STUDY / "ARTIFACTS-V3.json")
     parser.add_argument("--binary", type=Path, default=ROOT / "suite/target/release/examples/quasilinear_relations")
     args = parser.parse_args()
@@ -32,6 +32,8 @@ def main():
         STUDY / "PROTOCOL.md",
         STUDY / "PROTOCOL-V3.md",
         STUDY / "HISTORY-V3.json",
+        STUDY / "ATTEMPT-LOSS-V3.json",
+        STUDY / "OUTCOME-V3.json",
         STUDY / "SEEDS.json",
         STUDY / "S3Discriminant.lean",
         STUDY / "run_ladder.py",

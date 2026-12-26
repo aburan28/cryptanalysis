@@ -1,0 +1,5 @@
+name = "monsky_washnitzer_kedlaya_cohomology_ec_wall"
+defaultTargets = ["MonskyWashnitzerKedlayaCohomologyEcWall"]
+
+[[lean_lib]]
+name = "MonskyWashnitzerKedlayaCohomologyEcWall"

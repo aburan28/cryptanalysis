@@ -1,0 +1,6 @@
+name = "goppaAlternantSyndromeEcWall"
+version = "0.1.0"
+defaultTargets = ["GoppaAlternantSyndromeEcWall"]
+
+[[lean_lib]]
+name = "GoppaAlternantSyndromeEcWall"

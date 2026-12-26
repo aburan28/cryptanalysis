@@ -1,0 +1,57 @@
+{
+  "study_id": "PRIME-ISD-PRANGE-STERN-SYNDROME-EC-WALL-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T12:35:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612259401,
+  "streams": {
+    "panel1_f2_codes": 202612259411,
+    "panel1_prange_trials": 202612259412,
+    "panel1_stern_trials": 202612259413,
+    "panel2_curves": 202612259421,
+    "panel2_w4_targets": 202612259422,
+    "panel2_stern_partitions": 202612259423,
+    "panel2_rho_walks": 202612259424,
+    "panel3_cold_curves": 202612259431,
+    "panel3_nonlin_pairs": 202612259432,
+    "panel3_prange_probes": 202612259433,
+    "panel3_cold_keys": 202612259434,
+    "panel4_rho_targets": 202612259441,
+    "panel4_rho_walks": 202612259442,
+    "panel4_weight_oracle_targets": 202612259443,
+    "panel4_weight_oracle_partitions": 202612259444
+  },
+  "panel1_params": {
+    "code_lengths_n": [24, 30, 36, 42],
+    "codes_per_n": 6,
+    "weights_w": [4, 6],
+    "stern_p": 2,
+    "max_prange_iters": 20000,
+    "max_stern_iters": 4000
+  },
+  "panel2_params": {
+    "curve_bits": [14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 21, 22, 22, 23, 24, 24, 25, 26, 26],
+    "targets_per_curve": 4,
+    "target_hamming_weight": 4,
+    "max_stern_partitions": 256,
+    "rho_walk_width": 16,
+    "rho_max_restarts": 16
+  },
+  "panel3_params": {
+    "curve_bits": [12, 13, 14, 15, 16, 17, 18],
+    "curves_per_bit": 4,
+    "generic_per_bit": 3,
+    "j0_per_bit": 1,
+    "nonlin_pairs_per_curve": 1000,
+    "coord_prange_infosets_per_curve": 100,
+    "cold_keys_per_curve": 1000,
+    "mi_bins": 16
+  },
+  "panel4_params": {
+    "rho_targets_per_curve": 4,
+    "weight_oracle_targets_per_curve": 1,
+    "rho_walk_width": 16,
+    "rho_max_restarts": 16,
+    "max_weight_oracle_partitions": 256
+  }
+}

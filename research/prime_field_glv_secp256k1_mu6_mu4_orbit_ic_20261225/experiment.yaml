@@ -1,0 +1,214 @@
+schema: crypto.experiment/v1
+id: EXP-PGLV-001
+version: 1
+title: >-
+  secp256k1 j=0 (mu_6) and j=1728 (mu_4) GLV orbits, 2D Gauss lattice, Semaev S_3 descent, and orbit-quotient IC vs Pollard rho over F_p
+status: draft
+owner: antigravity-wave75b
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - secp256k1
+  - glv-endomorphism
+  - semaev-s3
+  - orbit-index-calculus
+  - pollard-rho
+  - lean4
+links:
+  protocol: research/prime_field_glv_secp256k1_mu6_mu4_orbit_ic_20261225/PROTOCOL.md
+  results: research/prime_field_glv_secp256k1_mu6_mu4_orbit_ic_20261225/REPORT.md
+question:
+  summary: >-
+    Audit whether secp256k1-family j=0 (mu_6, u=x^3) and j=1728 (mu_4, v=x^2)
+    complex-multiplication automorphisms yield anything beyond exact O(1)
+    constant-factor reductions in prime-field Pollard rho, 2D GLV lattice
+    recovery, Semaev S_3 invariant descent, and orbit-quotient index calculus,
+    with a >= 80-theorem zero-dep Lean 4 v4.34.1 formalization [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do exact mu_6 (j=0) and mu_4 (j=1728) automorphism orbits deliver exact
+        O(1) constant-factor speedups (~sqrt(6)/~sqrt(3) and ~sqrt(4)/~sqrt(2))
+        in live W=16 canonical-orbit Pollard rho across 12b..20b while leaving
+        the asymptotic exponent fixed at alpha_rho ~ 0.50 [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does exact 2D GLV Gauss lattice reduction enable live O(N^{1/4})
+        2D-BSGS recovery (>= 20x..150x faster than cold mu_6-rho) strictly on
+        planted short-box keys |k_1|, |k_2| <= N^{1/4}, while cold uniform keys
+        fill the full sqrt(N) x sqrt(N) box and stay at alpha ~ 0.50 with
+        O(sqrt(N)) RAM [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Does Semaev S_3 admit diagonal mu_3-covariance (j=0) / mu_2-invariance
+        (j=1728) while failing independent orbit invariance so that descent to
+        u=x^3 / v=x^2 inflates algebraic degree (deg_u 2 -> 6, deg_tot 4 -> 12
+        for j=0; deg_v 2 -> 4, deg_tot 4 -> 8 for j=1728), and does live
+        orbit-quotient S_3 IC compress only by 3x/2x while strictly losing to
+        matched orbit Pollard rho across 12b..18b and secp256k1 [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can the mu_6/mu_4 curve algebra, S_3 diagonal covariance and
+        non-factorization witness, 2D GLV box-area conservation, constant-factor
+        birthday bounds (< 1.3b / < 0.80b), and Omega(p^{2/3}) >> Omega(sqrt(p))
+        orbit-IC lower bound be proved in pure core Lean 4 v4.34.1 with >= 80
+        constructive 0-sorry theorems [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        100% exact phi/psi automorphism and 6/4-orbit algebra across 60 curves
+        (12b..20b); 100% verified W=16 orbit Pollard rho solves with mu_6
+        speedup in [2.0x, 2.9x] vs raw / [1.45x, 2.05x] vs mu_2, mu_4 speedup
+        in [1.65x, 2.35x] vs raw / [1.20x, 1.65x] vs mu_2, and alpha_rho in
+        [0.45, 0.55] [pcc:unverified].
+      confidence: 0.97
+    - id: P2
+      about: [Q2]
+      text: >-
+        100% exact 2D Gauss decomposition with max(|k_1|,|k_2|) <= sqrt(N);
+        planted short-box 2D-BSGS achieves slope in [0.21, 0.29] and beats cold
+        mu_6-rho by >= 20x at 28b..32b, while cold uniform 2D-BSGS stays in
+        [0.45, 0.55] with O(sqrt(N)) RAM [pcc:unverified].
+      confidence: 0.97
+    - id: P3
+      about: [Q3]
+      text: >-
+        100% exact S_3 diagonal covariance (j=0: beta; j=1728: 1) and > 99%
+        non-invariance under independent orbit actions, inflating resultant
+        degrees to (deg_u=6, tot_u=12, tot_x=36) and (deg_v=4, tot_v=8,
+        tot_x=16) [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q3]
+      text: >-
+        100% verified [k_rec]G == Q and S_3 == 0 across all 192 IC solves
+        (12b..18b); mu_6-IC compresses unquotiented IC by [2.2x, 3.8x] (~3x)
+        and mu_4-IC by [1.5x, 2.6x] (~2x), yet both scale at alpha_ic in
+        [0.62, 0.78] and lose strictly to matched orbit rho on 48/48 curves and
+        by >= 42 bits at secp256k1 256b [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q4]
+      text: >-
+        Zero-dep core Lean 4 v4.34.1 builds in < 15 s with >= 80 constructive
+        theorems, 0 sorry, 0 axiom, 0 native_decide [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-glv-secp256k1-mu6-mu4-orbit-ic-20261225
+paths:
+  root: research/prime_field_glv_secp256k1_mu6_mu4_orbit_ic_20261225
+  out: benchmarks/20261225-prime-glv-secp256k1-mu6-mu4-orbit-ic
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_glv_secp256k1_mu6_mu4_orbit_ic_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Build zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_glv_secp256k1_mu6_mu4_orbit_ic_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_glv_secp256k1_mu6_mu4_orbit_ic_20261225/native/target/release/prime_glv_orbit_ic
+      - --seeds
+      - research/prime_field_glv_secp256k1_mu6_mu4_orbit_ic_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-glv-secp256k1-mu6-mu4-orbit-ic/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-glv-secp256k1-mu6-mu4-orbit-ic/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        100% exact automorphism/Gauss algebra, exact O(1) orbit-rho speedups at
+        alpha ~ 0.50, planted short-box 2D-BSGS slope ~ 0.25 beating mu_6-rho
+        by >= 20x at 28b..32b while cold uniform 2D-BSGS remains at alpha ~ 0.50
+        with O(sqrt(N)) RAM [pcc:unverified].
+      verdict: >-
+        Confirmed O(1) CM automorphism speedup on uniform prime-field ECDLP
+        (<= 1.3b vs raw rho, <= 0.80b vs negation-rho) and strict restriction of
+        GLV O(N^{1/4}) speedup to biased short-box scalars [pcc:unverified].
+    - id: R2
+      about: [Q3]
+      when: >-
+        100% exact S_3 diagonal covariance with > 99% independent-orbit
+        non-invariance, exact resultant degree inflation (2->6 in u, 2->4 in v),
+        and live orbit-quotient S_3 IC compressing by ~3x/2x while losing
+        strictly to matched orbit Pollard rho on 48/48 curves at alpha_ic ~ 0.67
+        [pcc:unverified].
+      verdict: >-
+        Confirmed prime-field GLV invariant-quotient IC obstruction: descending
+        S_3 to u=x^3 or v=x^2 inflates algebraic degree and mu_6/mu_4 orbit
+        compression reduces prime-field m=2 IC only by O(1) (3x/2x), leaving
+        Omega(p^{2/3}) >> Omega(sqrt(p)) with a >= 42-bit deficit at secp256k1
+        [pcc:unverified].
+    - id: R3
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 80 constructive
+        theorems, 0 sorry, standard axioms only [pcc:unverified].
+      verdict: >-
+        Formal mu_6/mu_4 GLV orbit, S_3 non-factorization, birthday-bound, and
+        Omega(p^{2/3}) orbit-IC lower-bound theorems certified [pcc:unverified].
+  invalidation:
+    - Any primality, curve, automorphism, or eigenvalue verification failure.
+    - Any ECDLP recovery failing [k_rec]G == Q verification.
+    - Any S_3 diagonal covariance mismatch or live IC relation with S_3 != 0.
+    - Lean 4 theorem count < 80 or any use of sorry/axiom/native_decide.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_glv_secp256k1_mu6_mu4_orbit_ic_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_glv_secp256k1_mu6_mu4_orbit_ic_20261225/REPORT.md
+    - research/prime_field_glv_secp256k1_mu6_mu4_orbit_ic_20261225/REPORT.svg
+    - research/prime_field_glv_secp256k1_mu6_mu4_orbit_ic_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-glv-secp256k1-mu6-mu4-orbit-ic
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
