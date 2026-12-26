@@ -1,0 +1,8 @@
+[package]
+name = "prime_lenstra_ecm_wall"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "prime_lenstra_ecm_wall"
+path = "src/main.rs"

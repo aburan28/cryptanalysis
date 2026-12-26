@@ -1,0 +1,6 @@
+name = "lenstraEcmCurveRandomizationEcWall"
+version = "0.1.0"
+defaultTargets = ["LenstraEcmCurveRandomizationEcWall"]
+
+[[lean_lib]]
+name = "LenstraEcmCurveRandomizationEcWall"
