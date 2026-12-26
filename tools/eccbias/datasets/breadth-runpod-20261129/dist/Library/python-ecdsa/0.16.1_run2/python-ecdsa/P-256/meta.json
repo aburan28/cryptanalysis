@@ -1,0 +1,14 @@
+{
+  "compressed": true,
+  "files": [],
+  "format": "jsonl",
+  "records_total": 100000,
+  "sampled": true,
+  "source": {
+    "category": "Library",
+    "curve": "P-256",
+    "generator": "python-ecdsa",
+    "name": "python-ecdsa",
+    "version": "0.16.1 run2"
+  }
+}

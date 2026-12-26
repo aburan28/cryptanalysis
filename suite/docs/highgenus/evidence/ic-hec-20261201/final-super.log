@@ -1,0 +1,14 @@
+  superelliptic  g=3   p=313 N=17 bits  B=1 |FB|=324 lines trials=490 verified=true (0.60s)
+  superelliptic  g=4   p=61 N=18 bits  B=1 |FB|=30 walk  trials=8570 verified=true (2.63s)
+  superelliptic  g=5   p=23 N=24 bits  B=2 |FB|=243 walk  trials=656 verified=true (43.15s)
+  superelliptic  g=6   p=43 N=28 bits  B=2 |FB|=1032 lines trials=1785 verified=true (2.20s)
+  superelliptic  g=7   p=73 N=21 bits  B=2 |FB|=2836 lines trials=15018 verified=true (3.16s)
+  superelliptic  g=9   p=5 N=14 bits  B=3 |FB|=52 walk  trials=6599 verified=true (8.54s)
+  superelliptic  g=10  p=5 N=18 bits  B=4 |FB|=234 walk  trials=6722 verified=true (25.52s)
+  superelliptic  g=12  p=5 N=17 bits  B=4 |FB|=214 walk  trials=18450 verified=true (8.61s)
+Sweep: 8 cell(s) run, 8 verified, 0 skipped, 0 failed in 94.4s; all verified: true
+Report saved: super.json
+
+real	1m34.552s
+user	1m33.763s
+sys	0m0.292s

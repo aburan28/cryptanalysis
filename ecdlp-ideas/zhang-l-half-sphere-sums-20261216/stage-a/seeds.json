@@ -1,0 +1,34 @@
+{
+  "schema": "isogeny-labs/experiment-seeds/v1",
+  "study": "zhang-stage-a",
+  "manifest_version": 2,
+  "frozen": "2026-12-16",
+  "supersedes": "manifest_version 1 (same master seed; panel retargeted to the ECC2K-130 family before any frozen run)",
+  "master_seed_hex": "afb01db68d20c4c2dae4cc369e16219fa695c62d2f3f1db5d5f3b17b57057c91",
+  "master_seed_width_bits": 256,
+  "master_seed_source": "32 bytes from /dev/urandom on the session host, drawn once before any run and frozen here",
+  "derivation": {
+    "kdf": "blake3 derive_key, context string 'isogeny-labs/zhang-stage-a/v1', key material = master_seed_bytes || label_utf8",
+    "output": "first 8 bytes of the 32-byte digest, little endian, as the u64 seed of rand::rngs::SmallRng (rand 0.8, SmallRng::seed_from_u64)",
+    "labels": {
+      "koblitz": "koblitz|a=<a>|m=<m>|rep=<r> for (a, m, reps) in [(0,13,6), (1,17,4), (0,17,4), (0,19,2)]",
+      "fp": "fp|bits=<b>|rep=<r> for (b, reps) in [(12,2), (14,2)]",
+      "absence": "absence|idx=<i> for i in 0..1",
+      "ecc2k130": "ecc2k130|idx=<i> for i in 0..2"
+    }
+  },
+  "streams": {
+    "koblitz": "one stream per (a, m, rep): abscissa and sign of P, k resamples, in runner order",
+    "fp": "one stream per (bits, rep): prime p, curve (a, b) resamples, abscissa and sign of P, k resamples, in runner order",
+    "absence": "one stream per idx: twist coefficient c resamples, point for P, point for Q, companion k, in runner order",
+    "ecc2k130": "one stream per idx: 24 random bytes reduced modulo r for the planted k",
+    "arms": "real and negative-control solves of an instance share its inputs by construction and draw no randomness; the arm label is not part of any seed"
+  },
+  "panel": {
+    "koblitz": [{"a": 0, "m": 13, "replicates": 6}, {"a": 1, "m": 17, "replicates": 4}, {"a": 0, "m": 17, "replicates": 4}, {"a": 0, "m": 19, "replicates": 2}],
+    "fp": [{"bits": 12, "replicates": 2}, {"bits": 14, "replicates": 2}],
+    "absence_instances": 1,
+    "ecc2k130_spots": 2
+  },
+  "replay": "see PROTOCOL.md section 6; expected: identical results.jsonl lines except the wall_s fields"
+}

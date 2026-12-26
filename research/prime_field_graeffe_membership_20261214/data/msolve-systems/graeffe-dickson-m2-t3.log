@@ -1,0 +1,77 @@
+
+--------------- INPUT DATA ---------------
+#variables                       2
+#equations                       2
+#invalid equations               0
+field characteristic          8191
+homogeneous input?               0
+signature-based computation      0
+monomial order                 DRL
+basis hash table resetting     OFF
+linear algebra option            2
+initial hash table size     131072 (2^17)
+max pair selection             ALL
+reduce gb                        1
+#threads                         1
+info level                       2
+generate pbm files               0
+------------------------------------------
+
+Legend for f4 information
+--------------------------------------------------------
+deg       current degree of pairs selected in this round
+sel       number of pairs selected in this round
+pairs     total number of pairs in pair list
+mat       matrix dimensions (# rows x # columns)
+density   density of the matrix
+new data  # new elements for basis in this round
+          # zero reductions during linear algebra
+time(rd)  time of the current f4 round in seconds given
+          for real and cpu time
+--------------------------------------------------------
+
+deg     sel   pairs        mat          density            new data         time(rd) in sec (real|cpu)
+------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------
+reduce final basis        2 x 25         80.00%        2 new       0 zero         0.00 | 0.00         
+------------------------------------------------------------------------------------------------------
+
+---------------- TIMINGS ----------------
+overall(elapsed)        0.00 sec
+overall(cpu)            0.00 sec
+select                  0.00 sec   0.0%
+symbolic prep.          0.00 sec   2.5%
+update                  0.00 sec  17.2%
+convert                 0.00 sec   7.1%
+linear algebra          0.00 sec   4.8%
+reduce gb               0.00 sec   0.0%
+-----------------------------------------
+
+---------- COMPUTATIONAL DATA -----------
+size of basis                     2
+#terms in basis                  32
+#pairs reduced                    0
+#GM criterion                     1
+#redundant elements               0
+#rows reduced                     2
+#zero reductions                  0
+max. matrix data                  2 x 25 (80.000%)
+max. symbolic hash table size  2^11
+max. basis hash table size     2^16
+-----------------------------------------
+
+#Reduced Groebner basis data
+#---
+#field characteristic: 8191
+#variable order:       e0, e1
+#monomial order:       graded reverse lexicographical
+#length of basis:      2 elements sorted by increasing leading monomials
+#---
+[1*e1^8+8183*e0^1*e1^6+20*e0^2*e1^4+8183*e1^6+8175*e0^3*e1^2+48*e0^1*e1^4+2*e0^4+8119*e0^2*e1^2+20*e1^4+16*e0^3+8111*e0^1*e1^2+40*e0^2+8175*e1^2+32*e0^1+6655,
+1*e0^8+8183*e0^6*e1^2+20*e0^4*e1^4+8175*e0^2*e1^6+16*e0^7+8111*e0^5*e1^2+96*e0^3*e1^4+104*e0^6+7887*e0^4*e1^2+128*e0^2*e1^4+352*e0^5+7679*e0^3*e1^2+656*e0^4+7871*e0^2*e1^2+640*e0^3+256*e0^2+8119]:
+
+
+------------------------------------------------------------------------------------
+msolve overall time           0.00 sec (elapsed) /  0.00 sec (cpu)
+------------------------------------------------------------------------------------
+

@@ -1,0 +1,5 @@
+|FB| = 751
+all zero? False
+span dimension over F_p = 1
+KILL: the Ore/M_2(F_p) picture stores x(P) in a 1-dimensional F_p-space;
+no coordinate compression is available in this representation (as the lead predicted).

@@ -1,0 +1,10 @@
+  hyperelliptic  g=2   p=641 N=19 bits  B=1 |FB|=600 walk  trials=682 verified=true (0.14s)
+                       in additions (c_J = 95 products): IC 8082, rho 2609
+  hyperelliptic  g=3   p=281 N=17 bits  B=1 |FB|=294 walk  trials=879 verified=true (0.15s)
+                       in additions (c_J = 233 products): IC 5114, rho 2318
+  hyperelliptic  g=4   p=127 N=19 bits  B=1 |FB|=110 walk  trials=2610 verified=true (0.12s)
+                       in additions (c_J = 413 products): IC 7203, rho 2297
+  hyperelliptic  g=5   p=23 N=18 bits  B=2 |FB|=200 walk  trials=4893 verified=true (0.12s)
+                       in additions (c_J = 704 products): IC 12176, rho 2452
+  hyperelliptic  g=6   p=53 N=18 bits  B=2 |FB|=1378 walk  trials=3084 verified=true (0.21s)
+                       in additions (c_J = 1032 products): IC 14031, rho 2136

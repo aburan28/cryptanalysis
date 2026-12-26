@@ -1,0 +1,426 @@
+{
+  "headline_unit": "S",
+  "latest_record": "20261208T0613Z-mu4-exact-paired",
+  "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared.",
+  "records": {
+    "censored": 0,
+    "invalid": 0,
+    "measured": 1,
+    "open": 0
+  },
+  "repo": "cryptanalysis",
+  "schema": "bench.progress/v1",
+  "series": [
+    {
+      "better": "higher",
+      "first": 1.2638898550414435,
+      "latest": 1.2638898550414435,
+      "latest_derived": {},
+      "metric": "fast_over_native_a_relation",
+      "points": [
+        {
+          "commit": "11f35dbbe5b7",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T0613Z-mu4-exact-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "User-approved local L0 exact-key mu4 paired toy diagnostic; raw data retained in this PR; S3 unavailable; no general performance claim.",
+          "value": 1.2638898550414435
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-exact",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.04511,
+      "latest": 0.04511,
+      "latest_derived": {},
+      "metric": "mu4_fast_cpu",
+      "points": [
+        {
+          "commit": "11f35dbbe5b7",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T0613Z-mu4-exact-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "User-approved local L0 exact-key mu4 paired toy diagnostic; raw data retained in this PR; S3 unavailable; no general performance claim.",
+          "value": 0.04511
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-exact",
+      "unit": "cpu_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.000236197,
+      "latest": 0.000236197,
+      "latest_derived": {},
+      "metric": "mu4_fast_relation",
+      "points": [
+        {
+          "commit": "11f35dbbe5b7",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T0613Z-mu4-exact-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "User-approved local L0 exact-key mu4 paired toy diagnostic; raw data retained in this PR; S3 unavailable; no general performance claim.",
+          "value": 0.000236197
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-exact",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.086960335,
+      "latest": 0.086960335,
+      "latest_derived": {},
+      "metric": "mu4_fast_wall",
+      "points": [
+        {
+          "commit": "11f35dbbe5b7",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T0613Z-mu4-exact-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "User-approved local L0 exact-key mu4 paired toy diagnostic; raw data retained in this PR; S3 unavailable; no general performance claim.",
+          "value": 0.086960335
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-exact",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.046358,
+      "latest": 0.046358,
+      "latest_derived": {},
+      "metric": "mu4_ref_cpu",
+      "points": [
+        {
+          "commit": "11f35dbbe5b7",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T0613Z-mu4-exact-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "User-approved local L0 exact-key mu4 paired toy diagnostic; raw data retained in this PR; S3 unavailable; no general performance claim.",
+          "value": 0.046358
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-exact",
+      "unit": "cpu_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.000903494,
+      "latest": 0.000903494,
+      "latest_derived": {},
+      "metric": "mu4_ref_relation",
+      "points": [
+        {
+          "commit": "11f35dbbe5b7",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T0613Z-mu4-exact-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "User-approved local L0 exact-key mu4 paired toy diagnostic; raw data retained in this PR; S3 unavailable; no general performance claim.",
+          "value": 0.000903494
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-exact",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.089451405,
+      "latest": 0.089451405,
+      "latest_derived": {},
+      "metric": "mu4_ref_wall",
+      "points": [
+        {
+          "commit": "11f35dbbe5b7",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T0613Z-mu4-exact-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "User-approved local L0 exact-key mu4 paired toy diagnostic; raw data retained in this PR; S3 unavailable; no general performance claim.",
+          "value": 0.089451405
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-exact",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.045865,
+      "latest": 0.045865,
+      "latest_derived": {},
+      "metric": "native_a_cpu",
+      "points": [
+        {
+          "commit": "11f35dbbe5b7",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T0613Z-mu4-exact-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "User-approved local L0 exact-key mu4 paired toy diagnostic; raw data retained in this PR; S3 unavailable; no general performance claim.",
+          "value": 0.045865
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-exact",
+      "unit": "cpu_s"
+    },
+    {
+      "better": "higher",
+      "first": 0.9638800192904482,
+      "latest": 0.9638800192904482,
+      "latest_derived": {},
+      "metric": "native_a_over_b_wall",
+      "points": [
+        {
+          "commit": "11f35dbbe5b7",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T0613Z-mu4-exact-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "User-approved local L0 exact-key mu4 paired toy diagnostic; raw data retained in this PR; S3 unavailable; no general performance claim.",
+          "value": 0.9638800192904482
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-exact",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.000186881,
+      "latest": 0.000186881,
+      "latest_derived": {},
+      "metric": "native_a_relation",
+      "points": [
+        {
+          "commit": "11f35dbbe5b7",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T0613Z-mu4-exact-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "User-approved local L0 exact-key mu4 paired toy diagnostic; raw data retained in this PR; S3 unavailable; no general performance claim.",
+          "value": 0.000186881
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-exact",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.087373769,
+      "latest": 0.087373769,
+      "latest_derived": {},
+      "metric": "native_a_wall",
+      "points": [
+        {
+          "commit": "11f35dbbe5b7",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T0613Z-mu4-exact-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "User-approved local L0 exact-key mu4 paired toy diagnostic; raw data retained in this PR; S3 unavailable; no general performance claim.",
+          "value": 0.087373769
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-exact",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.045872,
+      "latest": 0.045872,
+      "latest_derived": {},
+      "metric": "native_b_cpu",
+      "points": [
+        {
+          "commit": "11f35dbbe5b7",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T0613Z-mu4-exact-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "User-approved local L0 exact-key mu4 paired toy diagnostic; raw data retained in this PR; S3 unavailable; no general performance claim.",
+          "value": 0.045872
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-exact",
+      "unit": "cpu_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.000191749,
+      "latest": 0.000191749,
+      "latest_derived": {},
+      "metric": "native_b_relation",
+      "points": [
+        {
+          "commit": "11f35dbbe5b7",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T0613Z-mu4-exact-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "User-approved local L0 exact-key mu4 paired toy diagnostic; raw data retained in this PR; S3 unavailable; no general performance claim.",
+          "value": 0.000191749
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-exact",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.090647972,
+      "latest": 0.090647972,
+      "latest_derived": {},
+      "metric": "native_b_wall",
+      "points": [
+        {
+          "commit": "11f35dbbe5b7",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T0613Z-mu4-exact-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "User-approved local L0 exact-key mu4 paired toy diagnostic; raw data retained in this PR; S3 unavailable; no general performance claim.",
+          "value": 0.090647972
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-exact",
+      "unit": "wall_s"
+    },
+    {
+      "better": "higher",
+      "first": 3.8251713611942573,
+      "latest": 3.8251713611942573,
+      "latest_derived": {},
+      "metric": "reference_over_fast_relation",
+      "points": [
+        {
+          "commit": "11f35dbbe5b7",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T0613Z-mu4-exact-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "User-approved local L0 exact-key mu4 paired toy diagnostic; raw data retained in this PR; S3 unavailable; no general performance claim.",
+          "value": 3.8251713611942573
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-exact",
+      "unit": "ratio"
+    }
+  ],
+  "units": {
+    "S": {
+      "better": "lower",
+      "meaning": "group operations / sqrt(n); the ECDLP cost unit, every phase priced"
+    },
+    "bytes": {
+      "better": "lower",
+      "meaning": "bytes"
+    },
+    "count": {
+      "better": "neutral",
+      "meaning": "a count (relations, rows, solves)"
+    },
+    "cpu_s": {
+      "better": "lower",
+      "meaning": "CPU seconds on the pinned core"
+    },
+    "cycles_per_op": {
+      "better": "lower",
+      "meaning": "CPU cycles per group operation or step (perf stat)"
+    },
+    "fmul": {
+      "better": "lower",
+      "meaning": "field multiplications"
+    },
+    "gae": {
+      "better": "lower",
+      "meaning": "counted group-addition equivalents"
+    },
+    "ipc": {
+      "better": "higher",
+      "meaning": "instructions per cycle (perf stat)"
+    },
+    "ir": {
+      "better": "lower",
+      "meaning": "Callgrind instructions retired (whole run)"
+    },
+    "ir_per_op": {
+      "better": "lower",
+      "meaning": "Callgrind instructions per group operation or step"
+    },
+    "log2_gae": {
+      "better": "lower",
+      "meaning": "log2 of counted group-addition equivalents"
+    },
+    "ns_per_gae": {
+      "better": "lower",
+      "meaning": "wall nanoseconds per group-addition equivalent"
+    },
+    "ops_per_s": {
+      "better": "higher",
+      "meaning": "operations per second"
+    },
+    "percent": {
+      "better": "lower",
+      "meaning": "percent of the reference"
+    },
+    "ratio": {
+      "better": "higher",
+      "meaning": "dimensionless ratio, reference / candidate unless the note says otherwise"
+    },
+    "wall_s": {
+      "better": "lower",
+      "meaning": "wall-clock seconds"
+    }
+  }
+}

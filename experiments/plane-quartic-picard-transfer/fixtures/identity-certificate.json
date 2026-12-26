@@ -1,0 +1,329 @@
+{
+  "schema": "identity.certificate/v1",
+  "id": "IDC1h3ecc1247f9280be3",
+  "statement": {
+    "name": "direct plane-quartic cover cleared equation",
+    "source": "research/plane_quartic_picard_transfer_20261207/README.md; elementary substitution used by src/cryptanalysis/plane_quartic_transfer.rs",
+    "variables": [
+      "X",
+      "V",
+      "Z",
+      "a",
+      "b"
+    ],
+    "degree_bound": 7,
+    "lhs": {
+      "op": "add",
+      "args": [
+        {
+          "op": "mul",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "var",
+                  "args": "V"
+                },
+                {
+                  "op": "var",
+                  "args": "V"
+                },
+                {
+                  "op": "var",
+                  "args": "V"
+                },
+                {
+                  "op": "var",
+                  "args": "V"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "var",
+                  "args": "Z"
+                },
+                {
+                  "op": "var",
+                  "args": "Z"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "neg",
+          "args": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "args": "X"
+                  },
+                  {
+                    "op": "var",
+                    "args": "X"
+                  },
+                  {
+                    "op": "var",
+                    "args": "X"
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "args": "Z"
+                  },
+                  {
+                    "op": "var",
+                    "args": "Z"
+                  },
+                  {
+                    "op": "var",
+                    "args": "Z"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "neg",
+          "args": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "var",
+                "args": "a"
+              },
+              {
+                "op": "var",
+                "args": "X"
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "args": "Z"
+                  },
+                  {
+                    "op": "var",
+                    "args": "Z"
+                  },
+                  {
+                    "op": "var",
+                    "args": "Z"
+                  },
+                  {
+                    "op": "var",
+                    "args": "Z"
+                  },
+                  {
+                    "op": "var",
+                    "args": "Z"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "neg",
+          "args": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "var",
+                "args": "b"
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "args": "Z"
+                  },
+                  {
+                    "op": "var",
+                    "args": "Z"
+                  },
+                  {
+                    "op": "var",
+                    "args": "Z"
+                  },
+                  {
+                    "op": "var",
+                    "args": "Z"
+                  },
+                  {
+                    "op": "var",
+                    "args": "Z"
+                  },
+                  {
+                    "op": "var",
+                    "args": "Z"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "rhs": {
+      "op": "mul",
+      "args": [
+        {
+          "op": "mul",
+          "args": [
+            {
+              "op": "var",
+              "args": "Z"
+            },
+            {
+              "op": "var",
+              "args": "Z"
+            }
+          ]
+        },
+        {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "var",
+                  "args": "V"
+                },
+                {
+                  "op": "var",
+                  "args": "V"
+                },
+                {
+                  "op": "var",
+                  "args": "V"
+                },
+                {
+                  "op": "var",
+                  "args": "V"
+                }
+              ]
+            },
+            {
+              "op": "neg",
+              "args": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "var",
+                        "args": "X"
+                      },
+                      {
+                        "op": "var",
+                        "args": "X"
+                      },
+                      {
+                        "op": "var",
+                        "args": "X"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "var",
+                    "args": "Z"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "neg",
+              "args": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "args": "a"
+                  },
+                  {
+                    "op": "var",
+                    "args": "X"
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "var",
+                        "args": "Z"
+                      },
+                      {
+                        "op": "var",
+                        "args": "Z"
+                      },
+                      {
+                        "op": "var",
+                        "args": "Z"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "op": "neg",
+              "args": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "args": "b"
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "var",
+                        "args": "Z"
+                      },
+                      {
+                        "op": "var",
+                        "args": "Z"
+                      },
+                      {
+                        "op": "var",
+                        "args": "Z"
+                      },
+                      {
+                        "op": "var",
+                        "args": "Z"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "modulus": 2305843009213693951,
+  "points": 32,
+  "seed": 2316558879602769921,
+  "value_digest": "0d9373d0c3a4325ec6b556734fd60194682cf11ca58e12c0a9edb011436c2405",
+  "independence": "issued by examples/identity_certificate_plane_quartic_cover.rs; checked by cryptanalysis::identity_certificate::check from the sealed statement id and seed; no independent divisor-map implementation is claimed",
+  "proof": null
+}

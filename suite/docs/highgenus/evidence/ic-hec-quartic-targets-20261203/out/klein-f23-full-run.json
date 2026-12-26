@@ -1,0 +1,235 @@
+{
+  "curve_draws": 1,
+  "group": {
+    "factorization": [
+      {
+        "e": 3,
+        "q": "2"
+      },
+      {
+        "e": 1,
+        "q": "7"
+      },
+      {
+        "e": 1,
+        "q": "109"
+      }
+    ],
+    "n": "6104",
+    "n_bits": 13,
+    "order": "12208",
+    "order_bits": 14,
+    "order_source": "L-polynomial by point counting over F_{q^d}, d <= g (exact #Jac)"
+  },
+  "group_ops_total": 130,
+  "index_calculus": {
+    "group_ops": 31,
+    "matches_planted": null,
+    "recovered": "4846",
+    "verified": true,
+    "via": "pohlig-hellman"
+  },
+  "instance": {
+    "d1": {
+      "canonical": "conics",
+      "conics": [
+        [
+          1,
+          0,
+          0,
+          12,
+          4,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          13,
+          11,
+          10
+        ],
+        [
+          0,
+          0,
+          1,
+          6,
+          3,
+          1
+        ]
+      ],
+      "mumford": {
+        "u": [
+          0,
+          15,
+          9,
+          4,
+          1
+        ],
+        "v": [
+          0,
+          6,
+          3
+        ]
+      }
+    },
+    "d2": {
+      "canonical": "conics",
+      "conics": [
+        [
+          1,
+          0,
+          0,
+          9,
+          7,
+          19
+        ],
+        [
+          0,
+          1,
+          0,
+          4,
+          4,
+          19
+        ],
+        [
+          0,
+          0,
+          1,
+          17,
+          22,
+          4
+        ]
+      ],
+      "mumford": {
+        "u": [
+          18,
+          15,
+          3,
+          1
+        ],
+        "v": [
+          9,
+          19,
+          16
+        ]
+      }
+    },
+    "planted_k": null
+  },
+  "notes": [
+    "Pohlig-Hellman over 3 prime power(s) of N"
+  ],
+  "operation": "hec-run",
+  "pcc": "unverified",
+  "plan": null,
+  "pohlig_hellman": {
+    "bsgs_below": 16777216,
+    "note": "x mod q^e digit by digit in the subgroup of order q; CRT over the prime powers",
+    "subproblems": [
+      {
+        "digit": "0",
+        "digit_index": 0,
+        "exponent": 3,
+        "for": "index_calculus",
+        "group_ops_here": 2,
+        "q": "2",
+        "q_bits": 2,
+        "seconds": 0.000550426,
+        "solver": "bsgs",
+        "sub_run": null
+      },
+      {
+        "digit": "1",
+        "digit_index": 1,
+        "exponent": 3,
+        "for": "index_calculus",
+        "group_ops_here": 2,
+        "q": "2",
+        "q_bits": 2,
+        "seconds": 0.000496286,
+        "solver": "bsgs",
+        "sub_run": null
+      },
+      {
+        "digit": "1",
+        "digit_index": 2,
+        "exponent": 3,
+        "for": "index_calculus",
+        "group_ops_here": 2,
+        "q": "2",
+        "q_bits": 2,
+        "seconds": 0.000478261,
+        "solver": "bsgs",
+        "sub_run": null
+      },
+      {
+        "digit": "2",
+        "digit_index": 0,
+        "exponent": 1,
+        "for": "index_calculus",
+        "group_ops_here": 5,
+        "q": "7",
+        "q_bits": 3,
+        "seconds": 0.000724321,
+        "solver": "bsgs",
+        "sub_run": null
+      },
+      {
+        "digit": "50",
+        "digit_index": 0,
+        "exponent": 1,
+        "for": "index_calculus",
+        "group_ops_here": 20,
+        "q": "109",
+        "q_bits": 7,
+        "seconds": 0.002565667,
+        "solver": "bsgs",
+        "sub_run": null
+      }
+    ]
+  },
+  "rho": null,
+  "run_seed": 1,
+  "schema": "ic.hec.run/v1",
+  "schema_version": 1,
+  "seconds_total": 0.018848402,
+  "seed": 1,
+  "shape": {
+    "base_point": {
+      "arg": "1:0:0",
+      "projective": [
+        1,
+        0,
+        0
+      ]
+    },
+    "curve": "X^3Y + XZ^3 + Y^3Z = 0 over F_23 (working model 22*X^4 + 21*X^3Y + 3*X^3Z + 20*X^2Y^2 + 6*X^2YZ + 20*X^2Z^2 + 21*XY^3 + 3*XY^2Z + 20*XYZ^2 + XZ^3 + 22*Y^4 + Y^3Z = 0, Z = 0 free of rational points); base point P0 = (0, 0)",
+    "deg_f": 4,
+    "equation": "F(X, Y, Z) = 0, any smooth plane quartic (15 coefficients, no hyperflex needed): genus 3, non-hyperelliptic; any characteristic",
+    "ext_degree": 1,
+    "field": "F_23",
+    "genus": 3,
+    "h": null,
+    "line_degree": 1,
+    "line_residual_degree": 2,
+    "lines_beat_walk": true,
+    "m": 4,
+    "model": "plane-quartic",
+    "modulus": null,
+    "p": 23,
+    "plane_quartic": true,
+    "q": "23",
+    "source": "custom"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "7803cc3764fe43707747cf6d50eea061fda9314e4a87dc8a320305a10512efc5",
+    "git_commit": "b1c2b5d3e10d979be3d749348b4cbf94e4ab5b28",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": false,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete"
+}

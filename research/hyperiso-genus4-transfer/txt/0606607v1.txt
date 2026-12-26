@@ -1,0 +1,779 @@
+                                             Index calculus with double large prime variation for
+                                                curves of small genus with cyclic class group
+
+
+
+
+arXiv:math/0606607v1 [math.NT] 23 Jun 2006
+                                                                               Claus Diem
+
+                                                                              June 23, 2006
+
+
+                                                                                 Abstract
+                                                      We present an index calculus algorithm with double large prime
+                                                  variation which lends itself well to a rigorous analysis. Using this
+                                                  algorithm we prove that for fixed genus g ≥ 2, the discrete logarithm
+                                                  problem in degree 0 class groups of non-singular curves over finite fields
+                                                  Fq can be solved in an expected time of Õ(q 2−2/g ), provided that the
+                                                  curve is given by a plane model of bounded degree and the degree 0
+                                                  class group is cyclic.
+                                                      The result generalizes a previous result for hyperelliptic curves
+                                                  given by an imaginary Weierstraß equation obtained by Gaudry, Thomé,
+                                                  Thériault and the author.
+
+                                                  MSC2000: Primary: 11Y16; Secondary: 14G50, 11G20
+
+
+
+
+                                             1    Introduction
+                                             In [3] and [10] index calculus algorithms with double large prime variation
+                                             for the solution of the discrete logarithm problem (DLP) in degree 0 class
+                                             groups of curves of small genus have been given. In [3] it has been proven
+                                             that for fixed genus g ≥ 2 one can solve the DLP in degree 0 class groups of
+                                             hyperelliptic curves over finite fields Fq , given by an imaginary Weierstraß
+                                             equation, in an expected time of Õ(q 2−2/g ), provided that the degree 0 class
+                                             group is cyclic or its structure is known.
+                                                 In this work, we generalize this result from hyperelliptic curves given by
+                                             an imaginary Weierstraß equation to arbitrary curves. We thereby keep the
+                                             restriction that the degree 0 class group is cyclic or its structure is known.
+                                             Our result is as follows.
+
+                                             Theorem Let a natural number g ≥ 2 be fixed. Then the discrete logarithm
+                                             problem in cyclic degree 0 class groups of curves of genus g in degree 0
+
+                                                                                     1
+2                                                                       Diem
+
+
+class groups of curves given by plane models of bounded degree can with a
+randomized algorithm be solved in an expected time of Õ(q 2−2/g ).
+    The Õ-notation captures logarithmic factors. The result also holds if the
+degree 0 class groups is not necessarily cyclic but its structure is known. By
+this we mean that a basis of the degree 0 class group as well as the orders of
+the basis elements are known. If the algorithm is applied with respect two
+elements of Cl0 (C) for which the discrete logarithm problem is unsolvable,
+it outputs “unsolvable” in an expected running time of Õ(q 2−2/g ).
+                                                       1− 1 + 1
+    The algorithm has a storage requirement of Õ(q g g2 ). More con-
+cretely, although the algorithm is randomized, there exists a function in
+    1− 1 + 1
+Õ(q g g2 ) such that the storage requirements are bounded by this func-
+tion for every run.
+    In [4, Theorem 56] it is shown that there exists a constant C ∈ N such
+that any curve of genus g over any finite field can be represented by a plane
+model of degree ≤ C · g. This shows that the theorem in fact applies to all
+curves of a fixed genus whose degree 0 class group is cyclic, provided that
+the curve is represented appropriately.
+    The present work is motivated by the fact that the discrete logarithm
+problem in degree 0 class groups of curves is a well established cryptographic
+primitive.
+    We note that the scope of the present work lies purely in the realm of
+theoretical cryptology / theoretical computational mathematics. For prac-
+tical computations in degree 0 class groups of non-hyperelliptic curves of
+small genus, we advice to try to construct a plane model of degree g + 1 or
+smaller (see [1, Section 6]) and then to follow the algorithm outlined in [1,
+Section 5].
+   The algorithm is given in the next section, and the analysis is given in
+Section 3.
+
+Terminology and data structures
+
+In the theorem, we implicitly used the following terminology and the follow-
+ing conventions concerning data structures.
+    If not stated otherwise, a curve is always irreducible and non-singular.
+A plane model of a curve over a field k is a possibly singular curve in P2k :=
+Proj(k[X, Y, Z]) which is birational to the curve. We represent a curve via a
+(fixed) plane model, and we represent the plane model (and thus the curve
+itself) by a defining homogeneous polynomial F (X, Y, Z).
+    We represent the points of C by their corresponding points of the plane
+model, with some additional information for the singular points.
+    By a divisor on a curve C over a field k we always mean a divisor of C
+Index calculus with double large prime variation                             3
+
+
+over k (a k-rational divisor). We think of divisors as being represented as
+a formal sum of closed points of C. (This is called the free representation
+in [5].) If D is a divisor, the corresponding divisor class is denoted by [D].
+The degree 0 class group of C over Fq is denoted by Cl0 (C).
+    Let us consider curves over finite fields Fq . For fixed genus and q ≫ 0,
+for any curve C over Fq , C(Fq ) is non-empty. We assume that this is the
+case and fix a point P0 ∈ C(Fq ). After having fixed P0 , the elements in
+Cl0 (C) can be represented in the following way: An effective divisor D is
+called maximally reduced along P0 if the linear system |D − P0 | is empty.
+By the Riemann-Roch theorem, maximally reduced divisors have degree
+≤ g, and D 7→ [D] − deg(D) · [P0 ] defines a bijection between the set of
+maximally reduced effective divisors and Cl0 (C) (see [5, Prop. 8.2.]). We
+think of degree 0 divisor classes as being represented by their corresponding
+maximally reduced effective divisors.
+    With this representation of the elements of the degree 0 class group,
+the arithmetic in Cl0 (C) can – for curves represented by plane models of
+bounded degree – be carried out in randomized polynomial time (cf. e.g.
+[15], [6], [5], [8], [7]).
+
+
+Double large prime variation and this work
+
+As has already been stated, the theorem has already been proven for hyper-
+elliptic curves given by an imaginary Weierstraß equation in [3]. Moreover
+it has been pointed out in [3] that heuristically the result also holds for ar-
+bitrary curves of represented by plane models of bounded degree. Because
+of the close relationship between this work and [3], we advice the reader to
+have [3] at hand when he goes through the details of the algorithm.
+     Let us recall some basic ideas about index calculus with double large
+prime variation and the proof of the theorem for hyperelliptic curves given
+by an imaginary Weierstraß equation in [3].
+     Generally speaking, a double large prime variation of an index calculus
+algorithm consists of the following: One not only considers relations which
+split over the factor base but also takes relations with up to two large primes
+into account. These relations are stored as edges in a so-called graph of large
+prime relations. This graph is used to obtain “recombined” relations over
+the factor base.
+     There are two double large prime variation algorithms presented in [3]: a
+“full algorithm” and a “simplified algorithm”. The theorem in [3] is proven
+with the simplified one. Here one does not construct the whole graph of
+large prime relations but only a tree; we call such a tree a tree of large
+prime relations. At a later stage any relation which splits into elements of
+the factor base or vertices of the tree is used to obtain a relation over the
+4                                                                          Diem
+
+
+factor base.
+    The main challenge resides in controlling the growth of the tree of large
+prime relations as well as its depth, that is, the maximal distance of any
+vertex to the root. For hyperelliptic curves given by an imaginary Weierstraß
+equation this is relatively easy because one has a concrete description of the
+effective divisors which are maximally reduced along the point at infinity,
+and one therefore knows that the growth process is very regular.
+    The algorithm given in this work is a modification of the “simplified
+algorithm” in [3]. The analysis relies on the following proposition.
+
+Proposition 1 For curves of fixed genus g over finite fields Fq , the number
+of special effective divisors of degree g is in O(q g−1 ).
+
+Recall that an effective divisor D is called special if the linear system |K −D|
+is non-empty, where K is a canonical divisor. Note that by the Riemann-
+Roch theorem, an effective divisor of degree g is non-special if and only if it
+is the only if the linear system |D| merely contains D itself.
+    We have a canonical injection from the set of non-special divisors of
+degree g into the set of along P0 maximally reduced effective divisors: Let D
+be a non-special effective divisor, and let D ′ be the unique effective divisor
+of minimal degree with D ′ + (deg(D) − deg(D ′ )) · P0 = D. Then D ′ is
+maximally reduced along P0 .
+    We assume that Proposition 1 is well known to many experts in curves
+and function fields. For the lack of a suitable reference we give a proof in an
+appendix. Note that a straightforward application of the Hasse-Weil Bound
+merely gives that the number in question is in O(q q−1/2 ).
+    This proposition makes it possible to discard all special divisors in the
+analysis of the construction of the tree of large prime relations. It remains
+the problem to control the growth of the tree. For this, we modify the
+“simplified algorithm” in [3] in such a way that the depth of the tree (not
+only the expected value of the depth) always lies in O(log(q)).
+
+
+2    The algorithm
+Let g ∈ N, g ≥ 2 be fixed.
+    In the following, we consider the discrete logarithm problem in cyclic
+degree 0 class groups of curves of genus g over finite fields Fq , given by plane
+models of bounded degree. We thereby implicitly use the data structures
+described in the introduction. As stated in the introduction, the theorem
+also holds if the degree 0 class group is not necessarily cyclic but its structure
+is known. In this case the algorithm should be modified according to the
+description in [2, Section 7].
+Index calculus with double large prime variation                                  5
+
+
+    The L-polynomial of a curve over Fq given by a plane model of bounded
+degree can be computed in (deterministic) polynomial time in log(q). (This
+follows from [12, Theorem H] which in turn relies on Pila’s extension of
+the point counting algorithm by Schoof ([13]) to abelian varieties ([11]).)
+This means in particular that the order of the degree 0 class group can
+be computed in polynomial time in log(q). Moreover, the order can be
+factored in subexponential time with the algorithm in [9]. In the following,
+we therefore assume that the order and its factorization are known.
+    The algorithm below terminates in a finite expected time and solves –
+if possible – the discrete logarithm problem for q ≫ 0. In order to obtain
+an algorithm which always yields the solution to the DLP (or outputs “un-
+solvable”), one can let the algorithm run “in parallel” with a brute force
+calculation (that is, for every step of the algorithm below, one brute force
+try is performed).
+    Let C be a curve of genus g over Fq such that Cl0 (C) is cyclic, and let
+a, b ∈ Cl0 (C). The goal is to determine if b ∈ hai and – if this is the case –
+to compute an x ∈ N such that x · a = b.
+   Let ℓ := # Cl0 (C).
+
+
+Reduction to the DLP with respect to a generator
+
+The first step of the algorithm consists of a reduction of the problem to the
+discrete logarithm problem with respect to a generator of the group:
+    By [5, Theorem 34], for q ≫ 0, there exists some P ∈ C(Fq ) − {P0 } such
+that c := [P ] − [P0 ] generates Cl0 (C).
+    To find such a point P , we iterate over all elements of C(Fq ). For each
+P , we test for each prime factor µ of ℓ if µℓ · c 6= 0. If this is the case, the
+order of c is ℓ, and we fix the point P .
+    If we have found such a P , we proceed as follows: We determine xa , xb ∈
+Z/ℓZ with xa · c = a, xb · c = b with the algorithm described below. Then
+we try to determine an x ∈ Z/ℓZ with x · xa = xb . If no such x exists, we
+output “unsolvable”, otherwise, we output x.
+    If no such P exists, we try to solve the DLP with brute force.
+   From now on, we assume that a generates Cl0 (C).
+
+
+The factor base
+                                                                              1
+                                                                         1−
+We fix any factor base F = {F1 , F2 , . . .} ⊂ C(Fq ) − {P0 } of size ⌈q g−1 ⌉.
+(If C(Fq ) − {P0 } contains less elements, the algorithm terminates.) As in [3]
+let L := C(Fq ) − (F ∪ {P0 }) be the set of large primes.
+6                                                                         Diem
+
+
+Construction of the tree of large prime relations
+
+Similarly to the “simplified algorithm” in [3], we construct a tree of large
+                     ·
+prime relations on L ∪ {∗}.
+   For this we repeatedly choose uniformly randomly α, β ∈ Z/ℓZ and
+compute the along P0 maximally reduced effective divisor D with
+
+                       [D] − deg(D) · [P0 ] = αa + βb .                     (1)
+
+We thereby choose α and β independently of each other and independently
+of all previous choices.
+    Recall the following usual definition for double large prime variation
+algorithms (cf. [3]).
+
+Definition 2 A relation as (1) is called Full if D splits into divisors of the
+factor base. It is called FP if D is completely split and is the sum of elements
+of the factor base and the non-zero multiple of one large prime. It is called
+PP if D is completely split and is the sum of elements of the factor base
+and non-zero multiples of two large primes.
+
+    FP relations are stored in the tree of large prime relations by inserting a
+labeled edge between ∗ and the large prime in the relation, and PP relations
+are stored by inserting a labeled edge between the two large primes in the
+relations.
+    In comparison to the “simplified algorithm” in [3], we modify the con-
+struction of the tree of large prime relations:
+    We construct the tree in stages, and during each stage we only attach
+edges to the tree which are connected to vertices constructed in the previous
+stage. In Stage 1, we attach ⌈q 1−1/g ⌉ edges coming from FP relations to the
+root ∗. Thereafter, we terminate Stage s and start Stage s + 1 whenever the
+tree has 2s−1 · ⌈q 1−1/g ⌉ edges.
+    Let us fix this notation.
+
+Notation 3 The set of vertices of a tree T is also denoted by T .
+
+    A (semi-)formal description of the construction of the tree is as follows.
+
+
+Algorithm: Construction of the tree of large prime relations
+                       ·
+Construct a tree on L ∪ {∗} as follows:
+Let T0 consist only of the root ∗.
+Let s ←− 1.
+Repeat
+Index calculus with double large prime variation                             7
+
+
+     Construct a tree Ts which contains Ts−1 as a subtree as follows:
+     Repeat
+         Choose α, β ∈ Z/ℓZ uniformly and independently
+         of each other and of all previous choices at random.
+         Compute the along P0 maximally reduced divisor D with
+         [D] − deg(D) · [P0 ] = αa + βb.
+                              P
+         If D splits as D = j rj Fj + cP P + cQ Q where cP > 0, cQ > 0,
+         P ∈ F ∪ Ts−1 and Q ∈ L − (F ∪ Ts ),
+             if P ∈ F (i.e. if we have an FP relation),
+                 insert an edge from ∗ to Q into the tree Ts ,
+             if P ∈ Ts−1 (i.e. if we have a PP relation),
+                 insert an edge from P to Q into the tree Ts ,
+             in both cases labeled with (rj )j (in sparse representation).
+     Until Ts contains 2s−1 · ⌈q 1−1/g ⌉ edges.
+     Let s ←− s + 1.
+
+     This construction of the tree guarantees that the depth of the tree is
+always in O(log(q)) (see also inequality (6) in the next section). The main
+difficulty of the analysis of the algorithm resides in proving that a tree of
+sufficient size can be constructed in an expected time of Õ(q 2−2/g ). This is
+verified in the next section.
+     The construction of the tree is abandoned if a predefined number of
+edges Nmax is reached. (To improve the readability we did not include this
+criterion in the description above.) We could for example set Nmax := ⌈q/4⌉.
+We will however argue in the analysis of the algorithm in the next section
+                           2
+that Nmax := ⌈q 1−1/g+1/g ⌉ suffices. This smaller value of Nmax only lowers
+the time for the construction of the tree by a constant factor but decreases
+the storage requirements substantially. This is analogous to the situation
+in [3].
+    After a tree T := Ts with Nmax edges has been constructed, we proceed as
+in Phase 2 of the “simplified algorithm” in [3]. Let us for simplicity assume
+that ℓ is prime. In the general case (in particular if ℓ is not square free),
+the following description should be modified according to the description in
+Sections 3 and 4 in [2].
+
+Construction of the matrix
+
+We construct a sparse matrix with #F columns and #F + 1 rows as follows.
+    We again generate relations (1) by choosing α and β independently uni-
+formly at random. If the divisor D in such a relation splits over F ∪ T , we
+use the tree to substitute the large primes involved by sums of possibly neg-
+ative multiples of elements of the factor base, and we store the coefficient
+8                                                                             Diem
+
+
+vector of the “left-hand side” of the resulting relation as a new row of a
+sparse matrix R.
+
+
+Linear algebra
+
+After having constructed R, the DLP can be solved via a linear algebra
+computation as usual in index calculus algorithms for cyclic groups: We
+compute a vector v over Z/ℓZ with vR = 0 which is uniformly randomly
+distributed over all vectors in the kernel of Rt with an algorithm from sparse
+linear algebra. If then i vi βi ∈ (Z/ℓZ)∗ , the solution to the DLP is
+                        P
+
+                                 P
+                                     vi αi
+                          x := − Pi        ∈ Z/ℓZ ,
+                                   i vi βi
+
+                                             ∗
+                           P
+as usual. If the condition   i vi βi ∈ (Z/ℓZ) is not satisfied, one could
+compute a new row for the matrix R and then perform the linear algebra
+computation again. Repeating this procedure would however with a very
+                                                                          1− 1 + 1
+small probability lead to a storage requirement which is not in Õ(q g g2 ).
+    Because we want to bound the storage requirements for every run (in-
+stead of merely bounding the expected value of the storage requirements),
+we do not insert a new row into the matrix if the computation fails but in-
+stead restart the whole computation of the matrix R. (The same approach
+has been taken in [2].)
+
+
+3    Analysis
+We now show that the algorithm outlined above computes a solution to the
+DLP in an expected time of Õ(q 2−2/g ) (as always for fixed genus g ≥ 2 and
+q −→ ∞).
+    As already pointed out, the analysis relies on Proposition 1. Let C > 0
+be such that for all curves of genus g over any finite fields Fq the number of
+special divisors of degree g is ≤ C · q g−1 .
+                                                             2
+    As in the previous section, let Nmax := ⌈q 1−1/g+1/g ⌉ be the number
+of edges (that is, the number of vertices different from ∗) at which the
+construction of the tree is stopped.
+    The conditions
+
+                                                             1− 1g
+    Nmax + #F ≤ q/4             #(C(Fq ) − {P0 }) ∈ [max{q           , q/2}, 2q]
+    # Cl0 (C) ≤ 2q g            q ≥ (4 · g! · C)g
+
+hold for q ≫ 0; we assume that they are satisfied.
+Index calculus with double large prime variation                                9
+
+
+Construction of the generator and of the factor base
+
+One can iterate over all points of C(Fq ) in an expected time of Õ(q) as
+follows:
+     One iterates over the (X, Z)-coordinates, and for each iteration one fac-
+tors the polynomial describing the Y -coordinates of the points with the
+prescribed (X, Z)-coordinates.
+     With this procedure one can find a point P ∈ C(Fq ) such that [P ] −
+[P0 ] generates Cl0 (C) as well as determine an appropriate factor base in an
+expected time of Õ(q).
+
+Construction of the tree of large prime relations
+
+We come to the analysis of the growth of the tree of large prime relations.
+    Note first that by our assumption that hai = Cl0 (C), if α and β are drawn
+uniformly at random from Z/ℓZ, αa + βb is also drawn uniformly at random
+from Cl0 (C). This means that the divisor D in (1) is drawn uniformly at
+random from the set of all effective divisors which are maximally reduced
+along P0 .
+    By our assumptions on q, we always have
+
+               #(C(Fq ) − (Ts ∪ F ∪ {P0 }) ≥ q/2 − q/4 = q/4 .                (2)
+
+    Let Divg (C) be the set of effective divisors of degree g on C, and let
+Divg,ns (C) (resp. Divg,s (C)) be the subset of non-special (resp. special) effec-
+tive divisors of degree g.
+    Let us first assume that we are still in Stage 1, that is, only relations
+with one large prime (not yet in the tree) are considered.
+    Let us assume we are given the tree T0 or we have already constructed
+a tree T1 with < ⌈q 1−1/g ⌉ edges. We want to bound the expected number
+of relations (1) needed until a new edge is inserted into the tree.
+    Let
+       S := P1 + · · · + Pg ∈ Divg (C) | ∀i = 1, . . . , g − 1 : Pi ∈ F,
+            
+
+                                         Pg ∈ C(Fq ) − (T1 ∪ F ∪ {P0 }) ,
+                            S ns := S ∩ Divg,ns (C) .
+    Note that any divisor D ∈ S ns is maximally reduced along P0 (because
+P0 is not contained in the support of D and the linear system |D| consists
+merely of D). If a divisor D = P1 + · · · + Pg as in the set S ns appears in a
+relation (1), a new edge is inserted into the tree. (Other divisors might also
+lead to new edges: We ignore FP relations which involve a larger multiple
+of the large prime, we ignore non-special divisors, and we ignore divisors of
+degree < g.)
+10                                                                                                   Diem
+
+
+     We have
+          #F +g−2
+                   · # C(Fq ) − (T1 ∪ F ∪ {P0 }) ≥ #F
+                                                     g−1
+ #S =       g−1                                    (g−1)! · q/4                                    by (2)
+                      (g−1)2                              g 2 −g+1
+            1                            1                                1         g−1+ g1
+       ≥ 4(g−1)! ·q      g      · q = 4(g−1)! ·q               g     = 4(g−1)! ·q              .
+                                                                                                        (3)
+     By our assumption that q ≥ (4 · g! · C)g , we have
+                                               1           1       1              1
+          # Divg,s (C) ≤ Cq g−1 ≤                 · q g−1+ g ≤           · q g−1+ g .                   (4)
+                                              4g!              8(g − 1)!
+     Inequalities (3) and (4) imply
+                                                  1        g−1+ g1
+                                #S ns ≥                 ·q         .
+                                              8(g − 1)!
+Together with our assumption that # Cl0 (C) ≤ 2q g , this implies that the
+probability that a relation (1) enlarges the tree is
+                                #S ns         1               1
+                          ≥        0    ≥            · q −(1− g ) .
+                               # Cl (C)   16(g − 1)!
+The expected number of relations (1) which have to be considered until the
+tree is enlarged is thus
+                                          1− 1
+                          ≤ 16(g − 1)! · q g .
+                                                                                                      1− g1
+This implies that the expected number of tries until the tree has ⌈q                                          ⌉
+edges is
+                                  1− g1          1− 1g                                 2− 2g
+            ≤ 16(g − 1)! · q              · ⌈q           ⌉ ≤ 16(g − 1)! · (q + 1)              .
+
+   We now assume that s ≥ 2 and a tree Ts−1 with 2s−2 · ⌈q 1−1/g ⌉ edges
+and a tree Ts with < 2s−1 · ⌈q 1−1/g ⌉ edges has already been constructed.
+The task is again to derive a bound on the expected number of relations (1)
+needed until the tree is enlarged.
+   Similarly to above, let
+  S := P1 + · · · + Pg ∈ Divg (C)| ∀i = 1, . . . , g − 2 : Pi ∈ F,
+       
+
+                        Pg−1 ∈ F ∪ Ts−1 , Pg ∈ C(Fq ) − (Ts ∪ F ∪ {P0 }) ,
+                                   S ns := S ∩ Divg,ns (C) .
+We now have
+          #F +g−2
+                   + #Fg−2 +g−3
+                                                                                                    
+ #S =        g−1                  · #(Ts−1 − {∗})                         · # C(Fq ) − (Ts ∪ F ∪ {P0 })
+      ≥ ( #F       #F
+             g−1      g−2
+                             s−2 · q 1−1/g ) · q/4
+          (g−1)! + (g−2)! · 2
+                      (g−1)2                                (g−1)2
+            1                      1
+      ≥ ( (g−1)! ·q      g     + (g−2)! · 2s−2 · q             g     ) · q/4
+             1         1                          g−1+ g1
+      = ( 4(g−1)! + 4(g−2)! · 2s−2 ) · q                     .
+                                                                                                        (5)
+Index calculus with double large prime variation                                         11
+
+
+Together with (4), this implies
+
+                                      1                     1
+                     #S ns ≥                · 2s−2 · q g−1+ g .
+                                  4(g − 2)!
+
+This implies that the probability that a relation (1) enlarges the tree is
+
+                                 1                     1
+                         ≥             · 2s−2 · q −(1− g ) .
+                             8(g − 2)!
+
+The expected number of relations (1) which have to be considered until the
+tree is enlarged is thus
+                                               1              1
+                          ≤ 8(g − 2)! ·                 · q 1− g .
+                                             2s−2
+                                                                       1− 1
+This implies that given any tree Ts−1 with 2s−2 · ⌈q g ⌉ edges, the expected
+                                              1− 1
+number of tries until a tree Ts with 2s−1 · ⌈q g ⌉ edges is constructed is
+
+                                                           2− g2
+                          ≤ 16(g − 2)! · (q + 1)                   .
+
+   We always have have s = O(log(q)) as can be easily be seen: For every
+run of the algorithm we have for s ≥ 2
+                                                                              1
+           2q ≥ #(Ts − {∗}) ≥ #(Ts−1 − {∗}) = 2s−2 · ⌈q 1− g ⌉ ,
+
+i.e.
+                     1                1
+          s ≤ log2 (q g ) + 3 =              · log(q) + 3 = O(log(q)) .                  (6)
+                                  log(2) · g
+                                                                                  2− 2
+    It follows that in total an expected number of O(log(q) · q g ) relations
+(1) have to be considered until the tree has Nmax edges. As each of these
+relations can be obtained in an expected time of O(log(q)O(1) ), we conclude
+that a tree with Nmax edges can be constructed in an expected time of
+                                           2− 2g
+                                     O(q           ).
+
+    Note that the depth of the tree is always bounded by s. In particular,
+as s = O(log(q)), the depth of the tree is also in O(log(q)).
+
+Construction of the matrix
+                                                                              1− 1 + 1
+We now assume we have constructed a tree T with Nmax = ⌈q g g2 ⌉ edges.
+   Similarly to above let
+
+   S := P1 + · · · + Pg ∈ Divg (C)| ∀i = 1, . . . , g : Pi ∈ F ∪ (T − {∗}) ,
+        
+12                                                                        Diem
+
+
+                              S ns := S ∩ D g,ns .
+                                                               1
+Then S contains ≥ g!1 · (#F + #(T − {∗}))g ≥ g!1 · q g−1+ g elements. By
+                                                           3  g−1+ 1
+the first two inequalities of (4), S ns contains at least 4g! ·q g elements.
+
+This means that the probability that a relation (1) splits into elements of
+the factor base or vertices of the tree is
+                                    3     −(1− g1 )
+                                ≥      ·q           .
+                                   8g!
+    The expected number of relations (1) which have to be considered until
+                                                               2
+a matrix of size Õ(#F) is constructed is therefore in O(q 2− g ). As each
+relation can be computed in a time of O(log(q)O(1) ) and the depth of the
+tree is in O(log(q)O(1) ), this means that a matrix of size Õ(#F) can be
+constructed in a time of                  2
+                                  Õ(q 2− g ) .
+
+Linear algebra
+
+The linear algebra takes place on a sparse matrix with Õ(q 1−1/g ) columns
+and ⌈q 1−1/g ⌉ rows. (If the group order is square-free, a matrix with #F +1 =
+⌈q 1−1/g ⌉ + 1 rows suffices, but if the matrix is not square-free, according to
+the description in [2], one constructs a larger matrix.)
+    Writing the relations in rows, as the tree has depth O(log(q)), every row
+contains only O(log(q)) non-zero entries.
+    We apply the algorithm in Section 4 of [2] to compute a vector v over
+Z/ℓZ with vR = 0. This algorithm now terminates in an expected time of
+                                         2− g2
+                                  Õ(q           ).
+    As argued in [3, Section 4.5], the double large prime variation does not
+affect the failure probability of the linear algebra computation, that is, the
+results of [2, Section 4] still hold: After an expected number of O(log(q)O(1) )
+restarts of the construction of the matrix R, the linear algebra computation
+leads to the solution of the DLP.
+
+Final result
+
+We have seen that the construction of the tree of large prime relations,
+the construction of the matrix R and the application of the linear algebra
+                                                               2
+algorithm in [2, Section 4] all have a running time of Õ(q 2− g ). Moreover,
+we have argued that after an expected number of O(log(q)O(1) ) restarts of
+the computation of the matrix R, the linear algebra computation leads the
+solution to the DLP. This means that the total running time is in
+                                            2
+                                  Õ(q 2− g ) ,
+Index calculus with double large prime variation                          13
+
+
+in accordance with the theorem in the introduction.
+
+Storage requirements
+                                     1− 1 + 1
+Clearly there exists a function in Õ(q g g2 ) such that the storage require-
+ments for the tree are bounded by this function for every run of the algo-
+rithm.
+    The storage requirements for the matrix are (for every run of the al-
+                                            1
+gorithm) bounded by a function in Õ(q 1− g ). Note again that this is the
+case because we restart the construction of the matrix every time the linear
+algebra computation fails instead of inserting a new row.
+
+
+References
+ [1] C. Diem. An Index Calculus Algorithm for Plane Curves of Small
+     Degree. In Algorithmic Number Theory – ANTS VII. Springer-Verlag,
+     2006. Forthcoming.
+
+ [2] A. Enge and P. Gaudry. A general framework for subexponential dis-
+     crete logarithm algorithms. Acta. Arith., 102:83–103, 2002.
+
+ [3] P. Gaudry, E. Thomé, N. Thériault, and C. Diem. A double large
+     prime variation for small genus hyperelliptic index calculus. accepted
+     for publication in Math. Comp., 2005.
+
+ [4] F. Heß. Computing relations in divisor class groups of algebraic curves
+     over finite fields. Submitted, available under http://www.math.tu-
+     berlin.de/∼hess.
+
+ [5] F. Heß. Computing Riemann-Roch spaces in algebraic function fields
+     and related topics. J. Symbolic Computation, 11, 2001.
+
+ [6] M.-D. Huang and D. Ierardi. Efficient Algorithms for the Riemann-
+     Roch Problem and for Addition in the Jacobian of a Curve. J. Symbolic
+     Computation, 18:519–539, 1994.
+
+ [7] K. Khuri-Makdisi. Asymptotically fast group operations on jacobians of
+     general curves. available on the arXiv under math.NT/0409209, 2004.
+
+ [8] K. Khuri-Makdisi. Linear algebra algorithms for divisors on an algebraic
+     curve. Math. Comp., 73:333–357, 2004.
+
+ [9] H.W. Lenstra and C. Pomerance. A rigorous time bound for factorin
+     integers. J. Amer. Math. Soc., 5, 1992.
+14                                                                         Diem
+
+
+[10] K. Nagao. Improvement of Thériault Algorithm of Index Calculus of
+     Jacobian of Hyperelliptic Curves of Small Genus. Cryptology ePrint
+     Archive, Report 2004/161, http://eprint.iacr.org/2004/161, 2004.
+
+[11] J. Pila. Frobenius maps of abelian varieties and fining roots of unity in
+     finite fields. Math. Comp., 55:745–763, 1990.
+
+[12] J. Pila. Counting points on curves over families in polynomial time.
+     available on the arXiv under math.NT/0504570, 1991.
+
+[13] R. Schoof. Elliptic curves over finite fields and the compuation of square
+     roots mod p. Math. Comp., 44:483–494, 1985.
+
+[14] H. Stichtenoth. Algebraic Function Fields and Codes. Springer-Verlag,
+     Berlin, 1993.
+
+[15] E. Volcheck. Computing in the Jacobian of a Plane Algebraic Curve.
+     In M.-D. Huang L. Adleman, editor, Algorithmic Number Theory –
+     ANTS I, volume 877 of LNCS, pages 28–40, Berlin, 1994. Springer-
+     Verlag.
+
+
+A     On the number of special divisors
+The purpose of this appendix is to prove Proposition 1 in the introduction.
+    Let C be a curve of genus g over Fq .
+    Let Divg (C) be the set of effective divisors of degree g on C, and let D0
+be an divisor of degree g on C. We have the surjective map Divg (C) −→
+Cl0 (C), D 7→ [D] − [D0 ]. Note that the set of special divisors of degree g is
+exactly the subset of Divg (C) where the map to Cl0 (C) is not injective.
+    The number of special divisors is therefore bounded from above by
+2 (# Div g (C)−# Cl0 (C)), and it suffices to prove that # Divg (C)−# Cl0 (C) =
+O(q g−1 ).
+   We follow the exposition to the zeta-function in [14].
+   Let L = 2g
+            Q
+              i=1 (1 − αi t) ∈ C(t) be the L-polynomial of C, let An be the
+number of divisors of degree n, let Bn be the number of prime divisors of
+degree n on C, and let
+                                      2g
+                                      X
+                                S :=     αi .
+                                       i=1
+
+As the αi can be arranged such that αi αg+i = q for all i = 1, . . . , g, we have
+
+                # Cl0 (C) = L(1) = q g − S · q g−1 + O(q g−1 ) .
+Index calculus with double large prime variation                                                   15
+
+
+We thus have to show that
+
+                             Ag = q g − S · q g−1 + O(q g−1 ) .                                    (7)
+
+The fact that any divisor of degree g can be expressed as a (up to permuta-
+tions) unique sum of prime divisors implies
+                              X Y Br + er − 1
+                       Ag =                         ,
+                               e  r
+                                           er
+
+where the sum runs over all e ∈ N0g with
+                                                                   P
+                                                                       r er r = g and the products run
+over r ∈ {1, . . . g}. We have
+
+                                             B1 = q + 1 − S ,
+
+and by [14, Proposition V.2.9], we have in particular
+
+                                                     1 r
+                                     Br =              · q + O(q r−1 )
+                                                     r
+for r ≥ 2.
+    This implies that
+                     X 1                                 Y 1         1
+              Ag =                (q − S)e1 ·                      ·     · q r·er + O(q g−1 ) ,
+                       e
+                           e1 !                                er ! r er
+                                                         r≥2
+
+i.e.
+                     XY 1        1
+              Ag =     (       · er ) · (q g − e1 · S · q g−1 ) + O(q g−1 ) .
+                     e   r
+                           er ! r
+
+In order to derive (7) it remains to be shown that
+                                         XY 1                      1
+                                                                 ·     =1                          (8)
+                                             e       r
+                                                             er ! r er
+
+and
+                                   X                 Y 1            1
+                                             e1 ·                 ·     =1.                        (9)
+                                     e                   r
+                                                              er ! r er
+
+       Equation (8) is equivalent to
+                                     X Y g!                    1
+                                                             ·     = g! .                         (10)
+                                         e       r
+                                                         er ! r er
+
+This is true because for any e ∈ N0g with r er r = g, the set of permutations
+                                         P
+                                      Q g! 1
+in Sg having exactly er r-cycles has r er ! · rer elements.
+16                                                                                      Diem
+
+
+     We come to Equation (9). Note that we have a bijection
+
+      {e ∈ N0g |                                      ′ ∈ N g−1 |          ′
+                   P                                                P
+                       r er r = g, e1 6= 0} −→ {e          0            r er r = g − 1} ,
+                                           e 7→ e′
+
+with e′1 = e1 − 1 and e′i = ei for all i = 1, . . . , g − 1.
+   Equation (9) is then equivalent to
+                           X Y (g − 1)!            1
+                                              ·      ′ = (g − 1)! ,                         (11)
+                                 r
+                                      e′r !       r er
+                            e′
+
+
+where the sum runs over all e′ ∈ N0g−1 with r e′r r = g − 1 and the products
+                                               P
+
+run over r ∈ {1, . . . , g − 1}. This is true by the same argument as the one
+for Equation (10) (with Sg substituted by Sg−1 ).
+
+
+
+Claus Diem, Universität Leipzig, Fakultät für Mathematik und Informatik,
+Augustusplatz 10/11, 04109 Leipzig, Germany. diem@math.uni-leipzig.de
+

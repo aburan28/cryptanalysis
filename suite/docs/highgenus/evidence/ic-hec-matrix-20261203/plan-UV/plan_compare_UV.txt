@@ -1,0 +1,162 @@
+hyperelliptic  m=- g= 2  A: B=1 lines=False walk pred=0s refuse=False | B: B=1 lines=False walk pred=0s refuse=False
+hyperelliptic  m=- g= 3  A: B=1 lines=False walk pred=0s refuse=False | B: B=1 lines=False walk pred=0s refuse=False
+hyperelliptic  m=- g= 4  A: B=1 lines=False walk pred=0s refuse=False | B: B=1 lines=False walk pred=0s refuse=False
+hyperelliptic  m=- g= 5  A: B=2 lines=False walk pred=0s refuse=False | B: B=2 lines=False walk pred=0s refuse=False
+hyperelliptic  m=- g= 6  A: B=1 lines=False walk pred=0s refuse=False | B: B=1 lines=False walk pred=0s refuse=False
+hyperelliptic  m=- g= 7  A: B=2 lines=False walk pred=0s refuse=False | B: B=2 lines=False walk pred=0s refuse=False
+hyperelliptic  m=- g= 8  A: B=2 lines=False walk pred=4s refuse=False | B: B=2 lines=False walk pred=5s refuse=False
+hyperelliptic  m=- g= 9  A: B=3 lines=False walk pred=0s refuse=False | B: B=3 lines=False lines pred=0s refuse=False
+hyperelliptic  m=- g=10  A: B=3 lines=False walk pred=0s refuse=False | B: B=3 lines=False lines pred=0s refuse=False
+hyperelliptic  m=- g=11  A: B=3 lines=False walk pred=0s refuse=False | B: B=3 lines=False lines pred=0s refuse=False
+hyperelliptic  m=- g=12  A: B=4 lines=False walk pred=0s refuse=False | B: B=3 lines=False lines pred=0s refuse=False  <-- CHANGED
+hyperelliptic  m=- g=13  A: B=5 lines=False walk pred=0s refuse=False | B: B=5 lines=False lines pred=0s refuse=False
+hyperelliptic  m=- g=14  A: B=5 lines=False walk pred=0s refuse=False | B: B=5 lines=False lines pred=0s refuse=False
+hyperelliptic  m=- g=15  A: B=5 lines=False walk pred=0s refuse=False | B: B=5 lines=False lines pred=0s refuse=False
+hyperelliptic  m=- g=16  A: B=5 lines=False walk pred=0s refuse=False | B: B=5 lines=False lines pred=0s refuse=False
+hyperelliptic  m=- g=17  A: B=5 lines=False walk pred=0s refuse=False | B: B=5 lines=False lines pred=0s refuse=False
+hyperelliptic  m=- g=18  A: B=5 lines=False walk pred=0s refuse=False | B: B=5 lines=False lines pred=0s refuse=False
+hyperelliptic  m=- g=19  A: B=5 lines=False walk pred=1s refuse=False | B: B=5 lines=False lines pred=0s refuse=False
+hyperelliptic  m=- g=20  A: B=5 lines=False walk pred=1s refuse=False | B: B=5 lines=False lines pred=0s refuse=False
+hyperelliptic  m=- g=21  A: B=5 lines=False walk pred=2s refuse=False | B: B=5 lines=False lines pred=1s refuse=False
+hyperelliptic  m=- g=22  A: B=6 lines=False walk pred=3s refuse=False | B: B=6 lines=False lines pred=1s refuse=False
+hyperelliptic  m=- g=23  A: B=6 lines=False walk pred=2s refuse=False | B: B=6 lines=False lines pred=1s refuse=False
+hyperelliptic  m=- g=24  A: B=6 lines=False walk pred=5s refuse=False | B: B=6 lines=False lines pred=2s refuse=False
+hyperelliptic  m=- g=25  A: B=6 lines=False walk pred=5s refuse=False | B: B=6 lines=False lines pred=2s refuse=False
+hyperelliptic  m=- g=26  A: B=6 lines=False walk pred=4s refuse=False | B: B=6 lines=False lines pred=2s refuse=False
+hyperelliptic  m=- g=27  A: B=6 lines=False walk pred=11s refuse=False | B: B=6 lines=False lines pred=2s refuse=False
+hyperelliptic  m=- g=28  A: B=7 lines=False walk pred=25s refuse=False | B: B=7 lines=False lines pred=8s refuse=False
+hyperelliptic  m=- g=29  A: B=7 lines=False walk pred=34s refuse=False | B: B=7 lines=False lines pred=8s refuse=False
+hyperelliptic  m=- g=30  A: B=7 lines=False walk pred=42s refuse=False | B: B=7 lines=False lines pred=12s refuse=False
+hyperelliptic  m=- g=31  A: B=7 lines=False walk pred=50s refuse=False | B: B=7 lines=False lines pred=12s refuse=False
+hyperelliptic  m=- g=32  A: B=7 lines=False walk pred=132s refuse=False | B: B=7 lines=False lines pred=30s refuse=False
+picard         m=- g= 3  A: B=1 lines=True lines pred=0s refuse=False | B: B=1 lines=True lines pred=0s refuse=False
+quartic-y4     m=- g= 3  A: B=1 lines=True lines pred=0s refuse=False | B: B=1 lines=True lines pred=0s refuse=False
+plane-quartic  m=- g= 3  A: B=1 lines=True lines pred=0s refuse=False | B: B=1 lines=True lines pred=0s refuse=False
+c34            m=- g= 3  A: B=1 lines=True lines pred=0s refuse=False | B: B=1 lines=True lines pred=0s refuse=False
+trigonal       m=- g= 2  A: B=1 lines=False walk pred=0s refuse=False | B: B=1 lines=False walk pred=0s refuse=False
+trigonal       m=- g= 3  A: B=1 lines=False walk pred=0s refuse=False | B: B=1 lines=False walk pred=0s refuse=False
+trigonal       m=- g= 4  A: B=1 lines=False walk pred=1s refuse=False | B: B=1 lines=False lines pred=1s refuse=False
+trigonal       m=- g= 5  A: B=1 lines=False walk pred=1s refuse=False | B: B=2 lines=True lines pred=2s refuse=False  <-- CHANGED
+trigonal       m=- g= 6  A: B=2 lines=False walk pred=2s refuse=False | B: B=1 lines=False lines pred=4s refuse=False  <-- CHANGED
+trigonal       m=- g= 7  A: B=2 lines=False walk pred=3s refuse=False | B: B=2 lines=False lines pred=4s refuse=False
+trigonal       m=- g= 8  A: B=2 lines=False walk pred=4s refuse=False | B: B=2 lines=False lines pred=5s refuse=False
+trigonal       m=- g= 9  A: B=3 lines=False walk pred=2s refuse=False | B: B=3 lines=False lines pred=4s refuse=False
+trigonal       m=- g=10  A: B=3 lines=False walk pred=3s refuse=False | B: B=3 lines=False lines pred=5s refuse=False
+trigonal       m=- g=11  A: B=3 lines=False walk pred=7s refuse=False | B: B=3 lines=False lines pred=6s refuse=False
+trigonal       m=- g=12  A: B=3 lines=False walk pred=12s refuse=False | B: B=3 lines=False lines pred=12s refuse=False
+trigonal       m=- g=13  A: B=4 lines=False walk pred=23s refuse=False | B: B=3 lines=False lines pred=29s refuse=False  <-- CHANGED
+trigonal       m=- g=14  A: B=3 lines=False walk pred=20s refuse=False | B: B=4 lines=True lines pred=22s refuse=False  <-- CHANGED
+trigonal       m=- g=15  A: B=4 lines=False walk pred=43s refuse=False | B: B=3 lines=False lines pred=42s refuse=False  <-- CHANGED
+trigonal       m=- g=16  A: B=4 lines=False walk pred=71s refuse=False | B: B=4 lines=False lines pred=44s refuse=False
+trigonal       m=- g=17  A: B=4 lines=False walk pred=108s refuse=False | B: B=4 lines=False lines pred=49s refuse=False
+trigonal       m=- g=18  A: B=4 lines=False walk pred=82s refuse=False | B: B=4 lines=True lines pred=39s refuse=False  <-- CHANGED
+trigonal       m=- g=19  A: B=4 lines=False walk pred=164s refuse=False | B: B=4 lines=True lines pred=45s refuse=False  <-- CHANGED
+trigonal       m=- g=20  A: B=4 lines=False walk pred=356s refuse=False | B: B=4 lines=False lines pred=53s refuse=False
+trigonal       m=- g=21  A: B=5 lines=False walk pred=527s refuse=False | B: B=5 lines=True lines pred=240s refuse=False  <-- CHANGED
+trigonal       m=- g=22  A: B=5 lines=True lines pred=267s refuse=False | B: B=5 lines=True lines pred=254s refuse=False
+trigonal       m=- g=23  A: B=5 lines=True lines pred=220s refuse=False | B: B=5 lines=True lines pred=271s refuse=False
+trigonal       m=- g=24  A: B=5 lines=False walk pred=2327s refuse=False | B: B=5 lines=True lines pred=311s refuse=False  <-- CHANGED
+trigonal       m=- g=25  A: B=5 lines=True lines pred=318s refuse=False | B: B=5 lines=True lines pred=350s refuse=False
+trigonal       m=- g=26  A: B=5 lines=True lines pred=360s refuse=False | B: B=5 lines=True lines pred=392s refuse=False
+trigonal       m=- g=27  A: B=5 lines=True lines pred=436s refuse=False | B: B=5 lines=True lines pred=411s refuse=False
+trigonal       m=- g=28  A: B=5 lines=True lines pred=456s refuse=False | B: B=5 lines=True lines pred=519s refuse=False
+trigonal       m=- g=29  A: B=5 lines=True lines pred=577s refuse=False | B: B=5 lines=True lines pred=692s refuse=False
+trigonal       m=- g=30  A: B=5 lines=False walk pred=59166s refuse=True | B: B=5 lines=True lines pred=770s refuse=False  <-- CHANGED
+trigonal       m=- g=31  A: B=5 lines=True lines pred=555s refuse=False | B: B=5 lines=True lines pred=1059s refuse=False
+trigonal       m=- g=32  A: B=5 lines=True lines pred=664s refuse=False | B: B=5 lines=True lines then walk pred=1968s refuse=False
+superelliptic  m=3 g= 2  A: B=None (no prediction) | B: B=None (no prediction)
+superelliptic  m=3 g= 3  A: B=1 lines=True lines pred=0s refuse=False | B: B=1 lines=True lines pred=0s refuse=False
+superelliptic  m=3 g= 4  A: B=1 lines=False walk pred=2s refuse=False | B: B=1 lines=False walk pred=3s refuse=False
+superelliptic  m=3 g= 5  A: B=None (no prediction) | B: B=None (no prediction)
+superelliptic  m=3 g= 6  A: B=1 lines=True lines pred=0s refuse=False | B: B=1 lines=True lines pred=0s refuse=False
+superelliptic  m=3 g= 7  A: B=2 lines=True lines pred=0s refuse=False | B: B=2 lines=True lines pred=0s refuse=False
+superelliptic  m=3 g= 8  A: B=None (no prediction) | B: B=None (no prediction)
+superelliptic  m=3 g= 9  A: B=3 lines=False walk pred=2s refuse=False | B: B=2 lines=False lines pred=4s refuse=False  <-- CHANGED
+superelliptic  m=3 g=10  A: B=3 lines=False walk pred=3s refuse=False | B: B=2 lines=False lines pred=6s refuse=False  <-- CHANGED
+superelliptic  m=3 g=11  A: B=None (no prediction) | B: B=None (no prediction)
+superelliptic  m=3 g=12  A: B=3 lines=False walk pred=10s refuse=False | B: B=3 lines=False lines pred=7s refuse=False
+superelliptic  m=3 g=13  A: B=4 lines=False walk pred=21s refuse=False | B: B=3 lines=False lines pred=21s refuse=False  <-- CHANGED
+superelliptic  m=3 g=14  A: B=None (no prediction) | B: B=None (no prediction)
+superelliptic  m=3 g=15  A: B=4 lines=False walk pred=35s refuse=False | B: B=4 lines=False lines pred=19s refuse=False
+superelliptic  m=3 g=16  A: B=4 lines=False walk pred=57s refuse=False | B: B=4 lines=False lines pred=44s refuse=False
+superelliptic  m=3 g=17  A: B=None (no prediction) | B: B=None (no prediction)
+superelliptic  m=3 g=18  A: B=4 lines=False walk pred=332s refuse=False | B: B=4 lines=False lines pred=183s refuse=False
+superelliptic  m=3 g=19  A: B=4 lines=False walk pred=254s refuse=False | B: B=4 lines=False lines pred=111s refuse=False
+superelliptic  m=3 g=20  A: B=None (no prediction) | B: B=None (no prediction)
+superelliptic  m=3 g=21  A: B=5 lines=False walk pred=531s refuse=False | B: B=5 lines=True lines pred=206s refuse=False  <-- CHANGED
+superelliptic  m=3 g=22  A: B=5 lines=False walk pred=739s refuse=False | B: B=4 lines=False lines pred=440s refuse=False  <-- CHANGED
+superelliptic  m=3 g=23  A: B=None (no prediction) | B: B=None (no prediction)
+superelliptic  m=3 g=24  A: B=5 lines=True lines pred=291s refuse=False | B: B=5 lines=True lines pred=305s refuse=False
+superelliptic  m=3 g=25  A: B=5 lines=False walk pred=4974s refuse=True | B: B=5 lines=True lines pred=339s refuse=False  <-- CHANGED
+superelliptic  m=3 g=26  A: B=None (no prediction) | B: B=None (no prediction)
+superelliptic  m=3 g=27  A: B=5 lines=True lines pred=405s refuse=False | B: B=5 lines=True lines pred=495s refuse=False
+superelliptic  m=3 g=28  A: B=5 lines=False walk pred=25721s refuse=True | B: B=5 lines=False lines pred=730s refuse=False  <-- CHANGED
+superelliptic  m=3 g=29  A: B=None (no prediction) | B: B=None (no prediction)
+superelliptic  m=3 g=30  A: B=5 lines=True lines pred=522s refuse=False | B: B=5 lines=True lines then walk pred=743s refuse=False
+superelliptic  m=3 g=31  A: B=5 lines=False walk pred=108645s refuse=True | B: B=5 lines=True lines pred=1420s refuse=False  <-- CHANGED
+superelliptic  m=3 g=32  A: B=None (no prediction) | B: B=None (no prediction)
+superelliptic  m=4 g= 2  A: B=None (no prediction) | B: B=None (no prediction)
+superelliptic  m=4 g= 3  A: B=1 lines=True lines pred=0s refuse=False | B: B=1 lines=True lines pred=0s refuse=False
+superelliptic  m=4 g= 4  A: B=None (no prediction) | B: B=None (no prediction)
+superelliptic  m=4 g= 5  A: B=None (no prediction) | B: B=None (no prediction)
+superelliptic  m=4 g= 6  A: B=1 lines=False walk pred=12s refuse=False | B: B=1 lines=False walk pred=10s refuse=False
+superelliptic  m=4 g= 7  A: B=None (no prediction) | B: B=None (no prediction)
+superelliptic  m=4 g= 8  A: B=None (no prediction) | B: B=None (no prediction)
+superelliptic  m=4 g= 9  A: B=2 lines=False walk pred=4s refuse=False | B: B=2 lines=False lines pred=5s refuse=False
+superelliptic  m=4 g=10  A: B=None (no prediction) | B: B=None (no prediction)
+superelliptic  m=4 g=11  A: B=None (no prediction) | B: B=None (no prediction)
+superelliptic  m=4 g=12  A: B=3 lines=False walk pred=16s refuse=False | B: B=3 lines=False lines pred=15s refuse=False
+superelliptic  m=4 g=13  A: B=None (no prediction) | B: B=None (no prediction)
+superelliptic  m=4 g=14  A: B=None (no prediction) | B: B=None (no prediction)
+superelliptic  m=4 g=15  A: B=5 lines=False walk pred=17s refuse=False | B: B=4 lines=False lines pred=16s refuse=False  <-- CHANGED
+superelliptic  m=4 g=16  A: B=None (no prediction) | B: B=None (no prediction)
+superelliptic  m=4 g=17  A: B=None (no prediction) | B: B=None (no prediction)
+superelliptic  m=4 g=18  A: B=5 lines=False walk pred=40s refuse=False | B: B=5 lines=False lines pred=38s refuse=False
+superelliptic  m=4 g=19  A: B=None (no prediction) | B: B=None (no prediction)
+superelliptic  m=4 g=20  A: B=None (no prediction) | B: B=None (no prediction)
+superelliptic  m=4 g=21  A: B=5 lines=False walk pred=42s refuse=False | B: B=4 lines=False lines pred=34s refuse=False  <-- CHANGED
+superelliptic  m=4 g=22  A: B=None (no prediction) | B: B=None (no prediction)
+superelliptic  m=4 g=23  A: B=None (no prediction) | B: B=None (no prediction)
+superelliptic  m=4 g=24  A: B=6 lines=False walk pred=179s refuse=False | B: B=5 lines=False lines pred=121s refuse=False  <-- CHANGED
+superelliptic  m=4 g=25  A: B=None (no prediction) | B: B=None (no prediction)
+superelliptic  m=4 g=26  A: B=None (no prediction) | B: B=None (no prediction)
+superelliptic  m=4 g=27  A: B=6 lines=False walk pred=736s refuse=False | B: B=6 lines=False lines pred=609s refuse=False
+superelliptic  m=4 g=28  A: B=None (no prediction) | B: B=None (no prediction)
+superelliptic  m=4 g=29  A: B=None (no prediction) | B: B=None (no prediction)
+superelliptic  m=4 g=30  A: B=7 lines=False walk pred=2408s refuse=False | B: B=7 lines=False lines pred=2139s refuse=False
+superelliptic  m=4 g=31  A: B=None (no prediction) | B: B=None (no prediction)
+superelliptic  m=4 g=32  A: B=None (no prediction) | B: B=None (no prediction)
+superelliptic  m=- g= 2  A: B=1 lines=False walk pred=0s refuse=False | B: B=1 lines=False walk pred=0s refuse=False
+superelliptic  m=- g= 3  A: B=1 lines=True lines pred=0s refuse=False | B: B=1 lines=True lines pred=0s refuse=False
+superelliptic  m=- g= 4  A: B=1 lines=False walk pred=3s refuse=False | B: B=1 lines=False walk pred=2s refuse=False
+superelliptic  m=- g= 5  A: B=1 lines=False walk pred=0s refuse=False | B: B=1 lines=False walk pred=0s refuse=False
+superelliptic  m=- g= 6  A: B=1 lines=True lines pred=0s refuse=False | B: B=1 lines=True lines pred=0s refuse=False
+superelliptic  m=- g= 7  A: B=2 lines=True lines pred=0s refuse=False | B: B=2 lines=True lines pred=0s refuse=False
+superelliptic  m=- g= 8  A: B=1 lines=False walk pred=879s refuse=False | B: B=1 lines=False walk pred=768s refuse=False
+superelliptic  m=- g= 9  A: B=3 lines=False walk pred=2s refuse=False | B: B=2 lines=False lines pred=4s refuse=False  <-- CHANGED
+superelliptic  m=- g=10  A: B=3 lines=False walk pred=4s refuse=False | B: B=2 lines=False lines pred=7s refuse=False  <-- CHANGED
+superelliptic  m=- g=11  A: B=3 lines=False walk pred=0s refuse=False | B: B=3 lines=False lines pred=0s refuse=False
+superelliptic  m=- g=12  A: B=3 lines=False walk pred=7s refuse=False | B: B=3 lines=False lines pred=7s refuse=False
+superelliptic  m=- g=13  A: B=4 lines=False walk pred=21s refuse=False | B: B=3 lines=False lines pred=20s refuse=False  <-- CHANGED
+superelliptic  m=- g=14  A: B=4 lines=False walk pred=12s refuse=False | B: B=4 lines=False lines pred=14s refuse=False
+superelliptic  m=- g=15  A: B=4 lines=False walk pred=32s refuse=False | B: B=4 lines=False lines pred=19s refuse=False
+superelliptic  m=- g=16  A: B=4 lines=False walk pred=58s refuse=False | B: B=4 lines=False lines pred=37s refuse=False
+superelliptic  m=- g=17  A: B=5 lines=False walk pred=0s refuse=False | B: B=5 lines=False lines pred=0s refuse=False
+superelliptic  m=- g=18  A: B=4 lines=False walk pred=371s refuse=False | B: B=4 lines=False lines pred=169s refuse=False
+superelliptic  m=- g=19  A: B=4 lines=False walk pred=239s refuse=False | B: B=4 lines=False lines pred=113s refuse=False
+superelliptic  m=- g=20  A: B=5 lines=False walk pred=96s refuse=False | B: B=5 lines=False lines pred=81s refuse=False
+superelliptic  m=- g=21  A: B=5 lines=False walk pred=680s refuse=False | B: B=5 lines=True lines pred=209s refuse=False  <-- CHANGED
+superelliptic  m=- g=22  A: B=5 lines=False walk pred=774s refuse=False | B: B=4 lines=False lines pred=426s refuse=False  <-- CHANGED
+superelliptic  m=- g=23  A: B=6 lines=False walk pred=3s refuse=False | B: B=6 lines=False lines pred=2s refuse=False
+superelliptic  m=- g=24  A: B=5 lines=True lines pred=293s refuse=False | B: B=5 lines=True lines pred=312s refuse=False
+superelliptic  m=- g=25  A: B=5 lines=False walk pred=4399s refuse=True | B: B=5 lines=True lines pred=348s refuse=False  <-- CHANGED
+superelliptic  m=- g=26  A: B=6 lines=False walk pred=711s refuse=False | B: B=6 lines=False lines pred=676s refuse=False
+superelliptic  m=- g=27  A: B=5 lines=True lines pred=309s refuse=False | B: B=5 lines=True lines pred=451s refuse=False
+superelliptic  m=- g=28  A: B=5 lines=False walk pred=33586s refuse=True | B: B=5 lines=False lines pred=639s refuse=False  <-- CHANGED
+superelliptic  m=- g=29  A: B=7 lines=False walk pred=22s refuse=False | B: B=7 lines=False lines pred=10s refuse=False
+superelliptic  m=- g=30  A: B=5 lines=True lines pred=560s refuse=False | B: B=5 lines=True lines then walk pred=916s refuse=False
+superelliptic  m=- g=31  A: B=5 lines=False walk pred=84584s refuse=True | B: B=5 lines=True lines pred=1240s refuse=False  <-- CHANGED
+superelliptic  m=- g=32  A: B=7 lines=False walk pred=3059s refuse=False | B: B=7 lines=False lines pred=2762s refuse=False
+three-point    m=- g= 3  A: B=None (no prediction) | B: B=None (no prediction)
+three-point    m=- g= 5  A: B=1 lines=False walk pred=143s refuse=False | B: B=1 lines=False walk pred=117s refuse=False
+changed: [('hyperelliptic', None, 12), ('trigonal', None, 5), ('trigonal', None, 6), ('trigonal', None, 13), ('trigonal', None, 14), ('trigonal', None, 15), ('trigonal', None, 18), ('trigonal', None, 19), ('trigonal', None, 21), ('trigonal', None, 24), ('trigonal', None, 30), ('superelliptic', 3, 9), ('superelliptic', 3, 10), ('superelliptic', 3, 13), ('superelliptic', 3, 21), ('superelliptic', 3, 22), ('superelliptic', 3, 25), ('superelliptic', 3, 28), ('superelliptic', 3, 31), ('superelliptic', 4, 15), ('superelliptic', 4, 21), ('superelliptic', 4, 24), ('superelliptic', None, 9), ('superelliptic', None, 10), ('superelliptic', None, 13), ('superelliptic', None, 21), ('superelliptic', None, 22), ('superelliptic', None, 25), ('superelliptic', None, 28), ('superelliptic', None, 31)]

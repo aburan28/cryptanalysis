@@ -1,0 +1,1 @@
+{"command": ["/tmp/mu4-prepared-ca-ic", "run", "--json", "--degree", "9", "--curve-a", "0", "--subfield", "1", "--curve-b", "1", "--known-log", "3", "--seed", "42", "--factor-index", "0", "--summands", "2", "--max-trials", "5000", "--solver", "enumerate", "--batch", "1"], "exit": 0, "wall_s": 0.0816172530176118}

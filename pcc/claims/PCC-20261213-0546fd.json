@@ -1,0 +1,23 @@
+{
+ "claim_type": "data",
+ "created_at": "2026-12-13T02:15:54Z",
+ "id": "PCC-20261213-0546fd",
+ "kind": "statement",
+ "producer": {
+  "commit": "f18b79f202324b8e6c3dff1bc0b65a079edd1288",
+  "model": "GPT-6",
+  "session": "T-618"
+ },
+ "proofs": [
+  {
+   "kind": "attestation",
+   "subject": {
+    "path": "suite/research/s4_grid_relations_20261212/direct.rs",
+    "sha256": "b5dd7bfb6c662ef0eec5932a754c22d26cc37bd13690cfc1ac9c723df586d160"
+   }
+  }
+ ],
+ "schema": "pcc.claim/v1",
+ "scope": "domain: non-ecdlp, evaluator: companion_adjugate, finite matrix regression only",
+ "statement": "The companion matrix regression compares the first adjugate column with (v, -u, 1) and the determinant with r in characteristics 2, 3, 5 and 7."
+}

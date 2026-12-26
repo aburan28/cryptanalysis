@@ -1,0 +1,105 @@
+{
+  "branch": "claude/ic-walk-la-perf-20261209",
+  "closed_utc": "2026-12-10T05:39:24+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "benchmarks/20261209-prime-ic-phase-map/phase_capture.py",
+        "/home/adamburan/cryptanalysis/suite/target/release/ca-icx",
+        "4"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-10T05:39:14+00:00",
+      "wall_s": 0.964
+    }
+  ],
+  "commit": "84ff47d5f349fa251c80f899de4bd2e3c2d7558d",
+  "commit_dirty": true,
+  "created_utc": "2026-12-10T05:39:14+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261209-prime-ic-phase-map"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261210T0539Z-prime-ic-phase-map",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "mitm_setup_share",
+      "note": "mitm size256 bits20 setup share of wall; near-optimal per iteration 1",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "percent",
+      "value": 88.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "subtract_walk_share",
+      "note": "subtract size256 bits20 walk share of wall; honest O of F baseline equals cost model",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "percent",
+      "value": 99.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "mitm_setup_median_wall",
+      "note": "mitm size256 bits20 setup median wall",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.00225361
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "subtract_walk_median_wall",
+      "note": "subtract size256 bits20 walk median wall",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.019894738
+    }
+  ],
+  "problem": "prime-ic-pipeline-phase-map",
+  "raw": [
+    {
+      "bytes": 1760,
+      "path": "benchmarks/20261209-prime-ic-phase-map/data/phase_breakdown.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/2b/2b336700e270b4a8c0bd9af72aff53b8010d13aa40630b5b1f1c8e368c52d4e7",
+      "sha256": "2b336700e270b4a8c0bd9af72aff53b8010d13aa40630b5b1f1c8e368c52d4e7",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "benchmarks/20261209-prime-ic-phase-map/report.pdf",
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-ic-phase-map",
+  "status": "measured",
+  "summary": "Phase map of the prime-IC pipeline on secp256k1 analogues. mitm is setup-bound (88 percent, near-optimal per iter1); subtract is walk-bound (99 percent) but that walk is the honest O of F baseline whose counted ops are its cost model. No safe pure-speed headroom at these scales; engine unchanged. Diagnostic plus harness landed. Raw S3 upload deferred (no AWS creds).",
+  "validation": null
+}

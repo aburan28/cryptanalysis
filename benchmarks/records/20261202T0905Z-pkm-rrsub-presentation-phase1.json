@@ -1,0 +1,145 @@
+{
+  "branch": "aburan28/practical-einstein-ly6kso",
+  "closed_utc": "2026-12-02T14:44:07+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "tools/lead_sweep.py",
+        "run",
+        "/home/user/cryptanalysis/research/relation_leads_20261202/l1_rr_presentation/lead-rrsub-presentation.json",
+        "--phase",
+        "1",
+        "--jobs",
+        "2",
+        "--cryptanalysis",
+        "/home/user/cryptanalysis",
+        "--out-root",
+        "/home/user/cryptanalysis/research/relation_leads_20261202/l1_rr_presentation/runs"
+      ],
+      "cwd": "../workspace",
+      "exit": 0,
+      "started_utc": "2026-12-02T09:05:58+00:00",
+      "wall_s": 12917.966
+    }
+  ],
+  "commit": "0b46ee70bd08f0ac3d5e20fc3fb6084f9404ba1d",
+  "commit_dirty": true,
+  "created_utc": "2026-12-02T09:05:58+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cpus_online": 4,
+    "hostname": "vm",
+    "isolation": "unstated",
+    "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39"
+  },
+  "id": "20261202T0905Z-pkm-rrsub-presentation-phase1",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 131,
+      "name": "raw_over_rrsub_max_cols_m2",
+      "note": "paired geomean of raw/rrsub widest F4 matrix (max_cols) over completed rows at m = 2, 95% bootstrap CI (lead_sweep verdict.json); presentation-stage metric, no matched-rho analogue; rrsub lost 3 isogeny t = 8 random rows to the per-job memory ceiling (gate: lost cell)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        1.7122475863813256,
+        1.9530046381973785
+      ],
+      "unit": "ratio",
+      "value": 1.827367874349855
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 42,
+      "name": "raw_over_rrsub_max_cols_m3",
+      "note": "m = 3; rrsub lost 3 isogeny t = 4 random rows that raw completed, cell OOM-killed at the per-job ceiling (gate: lost cell)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        2.190071133274031,
+        2.7029710977952868
+      ],
+      "unit": "ratio",
+      "value": 2.4186913021167222
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 18,
+      "name": "raw_over_rrsub_max_cols_m4",
+      "note": "m = 4; no cell lost; largest N equal to raw's (8)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        1.2123436455738184,
+        1.5760583287008123
+      ],
+      "unit": "ratio",
+      "value": 1.3745283274379045
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "rrsub_completed_rows_m5_to_m9",
+      "note": "rows rrsub completed within the 60 s per-row budget at m = 5..9 (raw: 0 as well); m = 5 cell OOM-killed",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    }
+  ],
+  "problem": "pkm-tower-presentation-max-cols",
+  "raw": [
+    {
+      "bytes": 35244,
+      "path": "research/relation_leads_20261202/l1_rr_presentation/runs/LEAD-pkm-rrsub-presentation-20261202/20261202T090559Z-phase1/cells.tar.xz",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/ea/ea9dfcc77e2208bdf0c5ec12802b26ba994b31e4425ec5b5f05e8a7df3bec37d",
+      "sha256": "ea9dfcc77e2208bdf0c5ec12802b26ba994b31e4425ec5b5f05e8a7df3bec37d",
+      "uploaded": false
+    },
+    {
+      "bytes": 28391,
+      "path": "research/relation_leads_20261202/l1_rr_presentation/runs/LEAD-pkm-rrsub-presentation-20261202/20261202T090559Z-phase1/verdict.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/21/2183e38d31971d83233a7e4657ceeb5687e47252ede11a4828969dbda5cb088d",
+      "sha256": "2183e38d31971d83233a7e4657ceeb5687e47252ede11a4828969dbda5cb088d",
+      "uploaded": false
+    },
+    {
+      "bytes": 1412,
+      "path": "research/relation_leads_20261202/l1_rr_presentation/runs/LEAD-pkm-rrsub-presentation-20261202/20261202T090559Z-phase1/SUMMARY.md",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/f8/f8d4bbfa11c6ce30a1ba1299c1103cca42c73af01d59a1a70f7d7e97f9d2f974",
+      "sha256": "f8d4bbfa11c6ce30a1ba1299c1103cca42c73af01d59a1a70f7d7e97f9d2f974",
+      "uploaded": false
+    },
+    {
+      "bytes": 17591,
+      "path": "research/relation_leads_20261202/l1_rr_presentation/runs/LEAD-pkm-rrsub-presentation-20261202/20261202T090559Z-phase1/manifest.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/38/3892cd9a071a05b4821b0318d6d35edd364a3faf1ef051b5bf263db4b5c5e993",
+      "sha256": "3892cd9a071a05b4821b0318d6d35edd364a3faf1ef051b5bf263db4b5c5e993",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/relation_leads_20261202/l1_rr_presentation/figures/l1_report_phase1.pdf",
+    "png": [
+      "research/relation_leads_20261202/l1_rr_presentation/figures/l1_ratio_phase1.png"
+    ],
+    "svg": [
+      "research/relation_leads_20261202/l1_rr_presentation/figures/l1_ratio_phase1.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "pkm-rrsub-presentation-phase1",
+  "status": "measured",
+  "summary": "L1 rrsub presentation (amendment A1), lead-sweep phase 1 (p = 786433, m = 2..9): runner verdict FAIL (lost m = 2 isogeny t = 8 and m = 3 isogeny t = 4 rows; both cells OOM-killed at the per-job ceiling). Paired raw/rrsub max_cols 1.83 [1.71, 1.95], 2.42, 1.37 at m = 2, 3, 4; within 10% of sym; no row at m >= 5; no reach gain. [pcc:unverified]; no speed or rho claim.",
+  "validation": null
+}

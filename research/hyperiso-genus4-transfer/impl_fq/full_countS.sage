@@ -1,0 +1,21 @@
+# Exact neighbour census at the START for one prime: all 2295 kernels, classified; incremental log.
+import sys, collections, time
+P = int(sys.argv[1]); OUT = "censusS_%d.txt" % P
+head = open("walk_rand3.sage").read().split("insts = R.random_instances(int(13), int(24))")[0]
+JSON_A = [-13, -9, -4, -1, 2, 5, 11, 14, 20]
+TMPF = 'walk_rand3_defs_cS_%d.sage' % P
+open(TMPF,"w").write(head.replace("P = 19", "P = %d" % P))
+load(TMPF)
+import os as _os; assert a_br == JSON_A, ("WRONG DATA LOADED", a_br); assert P == int(sys.argv[1]), ("WRONG PRIME LOADED", P)
+insts = R.random_instances(int(13), int(8))
+hist = collections.Counter(); t0 = time.time(); out = open(OUT, "a")
+for n_, key in enumerate(WORDS.keys()):
+    word, Pw, Ew = WORDS[key]; status, res = step(V16, word, Pw, Ew, insts, tw)
+    if status != "OK": hist[status] += 1; out.write("%s\t%s\n" % (status, " ".join(word))); continue
+    Vp16 = res[0]; J0 = SCH.J_of(Vp16)[0] == 0; nz = sum(1 for al in range(16) for be in range(16) if Vp16[al][be] != 0)
+    van = sorted((al,be) for al in range(16) for be in range(16) if T.parity(al,be)==0 and Vp16[al][be]==0)
+    hist[(bool(J0), nz)] += 1
+    if J0: out.write("J0\tnz=%d\t%s\t%s\n" % (nz, " ".join(word), van))
+    if n_ % 100 == 99:
+        out.write("PROGRESS %d %.0fs %s\n" % (n_+1, time.time()-t0, dict(hist))); out.flush()
+out.write("DONE %d in %.0fs: %s\n" % (len(WORDS), time.time()-t0, dict(hist))); out.close()

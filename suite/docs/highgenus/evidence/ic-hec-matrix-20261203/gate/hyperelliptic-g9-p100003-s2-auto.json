@@ -1,0 +1,97 @@
+{
+  "bound_lines": null,
+  "bound_walk": null,
+  "cartier_manin": null,
+  "counting_cap": "300000000",
+  "counting_work": "340282366920938463463374607431768211455",
+  "line_relations": {
+    "degree": 9,
+    "note": "lines leave as many points as the walk: no smoothness gain, but no group operation per trial",
+    "residual_degree": 9,
+    "walk_degree": 9
+  },
+  "operation": "hec-inspect",
+  "order": null,
+  "order_bits": null,
+  "order_source": null,
+  "pcc": "unverified",
+  "plan_lattice": {
+    "fb_cap": 2000,
+    "note": "the order comes from the relation lattice: each candidate's score adds its order phase, as in run",
+    "order_bits": 149.48715379174953,
+    "places_by_degree": null
+  },
+  "plan_lines": [
+    {
+      "admissible": false,
+      "bound": 1,
+      "lattice": {
+        "mulmods": 5.805522465673656e+17,
+        "products": 87352511385774.89,
+        "trials": 28962168435.213932,
+        "walk_trial_products": 6254.768768251492
+      },
+      "line_capacity": 6.422433625030087e+33,
+      "line_smooth_probability": 3.4537123911751446e-6,
+      "places_estimate": 100003.0,
+      "predicted_trials": 14484558739.698225,
+      "score": 92831545945190.72,
+      "use_lines": false,
+      "walk_smooth_probability": 3.453712391175145e-6
+    }
+  ],
+  "plan_walk": [
+    {
+      "admissible": false,
+      "bound": 1,
+      "lattice": {
+        "mulmods": 5.805522465673656e+17,
+        "products": 181189937115868.0,
+        "trials": 28962168435.21393,
+        "walk_trial_products": 6254.768768251492
+      },
+      "line_capacity": null,
+      "line_smooth_probability": null,
+      "places_estimate": 100003.0,
+      "predicted_trials": 14484558739.698225,
+      "score": 92846548486324.86,
+      "use_lines": false,
+      "walk_smooth_probability": 3.453712391175145e-6
+    }
+  ],
+  "reduced_factor_base": null,
+  "rho": null,
+  "schema": "ic.hec.inspect/v1",
+  "schema_version": 1,
+  "shape": {
+    "base_point": null,
+    "curve": "y^2 = x^19 + 10810*x^18 + 71893*x^17 + 19667*x^16 + 7052*x^15 + 75439*x^14 + 75988*x^13 + 84166*x^12 + 41944*x^11 + 82092*x^10 + 41204*x^9 + 14006*x^8 + 3019*x^7 + 35746*x^6 + 49444*x^5 + 82128*x^4 + 84189*x^3 + 29492*x^2 + 38982*x + 61366 over F_100003",
+    "deg_f": 19,
+    "equation": "y^2 = f(x), deg f = 2g+1 (imaginary model)",
+    "ext_degree": 1,
+    "field": "F_100003",
+    "genus": 9,
+    "h": null,
+    "line_degree": 9,
+    "line_residual_degree": 9,
+    "lines_beat_walk": false,
+    "m": 2,
+    "model": "hyperelliptic",
+    "modulus": null,
+    "p": 100003,
+    "plane_quartic": false,
+    "q": "100003",
+    "source": "random"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "215ed6dad0f4fa1fe6becd77103e0a974e9174836189e4e80a1c7057975ae519",
+    "git_commit": "ef96c4c29d180a1998b98d9500499613c6dded06",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": true,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete",
+  "subgroup": null
+}

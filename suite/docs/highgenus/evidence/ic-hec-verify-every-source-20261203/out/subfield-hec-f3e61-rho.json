@@ -1,0 +1,196 @@
+{
+  "curve_draws": 1,
+  "field_ops": {
+    "c_j": {
+      "add_inv": 8.0,
+      "add_mul": 95.0,
+      "double_inv": 11.0,
+      "double_mul": 129.0,
+      "sample": 64
+    },
+    "counted": "products and inversions in F_q on the calling thread (fp::FieldOps): factor base (built and ordered), relations with the descent and the check of the solution, replay; linear algebra is in Z/N and counted as linear_algebra.stats.mulmods",
+    "factor_base": null,
+    "index_calculus": null,
+    "index_calculus_in_additions": null,
+    "not_counted": "inversions are not converted to products; point counting, BSGS orders and lattice minors (set-up, partly on rayon workers) are outside the phases",
+    "relations": null,
+    "replay": null,
+    "rho": {
+      "inv": 20108,
+      "mul": 458748
+    },
+    "rho_in_additions": 4828.926315789474
+  },
+  "group": {
+    "n": "1150949",
+    "n_bits": 21,
+    "order": "16173092699229947175786721376809757734208787689442045282512",
+    "order_bits": 194,
+    "order_phase": null,
+    "order_source": "subfield: L-polynomial over F_p by point counting, lifted to F_{p^n} (exact #Jac)"
+  },
+  "index_calculus": null,
+  "instance": {
+    "d1": {
+      "mumford": {
+        "u": [
+          "2827936289194715610473626530545771666",
+          "2837618607108697469194473366515755274",
+          1
+        ],
+        "v": [
+          "1745933032884666882301803621623894634",
+          "2702602128389806172886584475292160260"
+        ]
+      }
+    },
+    "d2": {
+      "mumford": {
+        "u": [
+          "2026628837597494428763763541162400389",
+          "3370582347460916164403939393636673893",
+          1
+        ],
+        "v": [
+          "31915723676780699520749445550787220",
+          "520941217990692330244990891970565734"
+        ]
+      }
+    },
+    "planted_k": null
+  },
+  "notes": [],
+  "operation": "hec-rho",
+  "pcc": "unverified",
+  "plan": null,
+  "rho": {
+    "automorphism": {
+      "class_size": 122,
+      "frobenius_order": 61,
+      "lambda": "916290"
+    },
+    "field_ops": {
+      "inv": 20108,
+      "mul": 458748
+    },
+    "frobenius_applications": 11100,
+    "group_ops": 2044,
+    "negation_map": true,
+    "prediction": {
+      "class_size": 122.0,
+      "expected_group_ops": 121.732926615451,
+      "forced": false,
+      "limit_seconds": 3600.0,
+      "log2_expected_group_ops": 6.9275756342427455,
+      "model": "sqrt(pi N / 2) group operations, / sqrt 2 with the negation map, / sqrt m on Frobenius classes of order m; time per step = one group operation (64 additions measured) + m Frobenius applications",
+      "over_limit": false,
+      "predicted_seconds": 0.08623659429441424,
+      "seconds_per_frobenius": 0.000010538375,
+      "seconds_per_group_op": 0.00006556725
+    },
+    "recovered": "1125386",
+    "s_walk": 0.3041044776119403,
+    "seconds": 0.359571648,
+    "setup_group_ops": 1718,
+    "verified": true,
+    "walk_group_ops": 326
+  },
+  "run_seed": 1,
+  "schema": "ic.hec.run/v1",
+  "schema_version": 1,
+  "seconds_total": 1.6027186580000001,
+  "seed": 1,
+  "shape": {
+    "base_point": null,
+    "curve": "y^2 = x^5 + x^3 + 2*x^2 + x + 2 over F_3^61 [defined over F_3, L(T) over F_3 = [1, 1, 2, 3, 9]]",
+    "deg_f": 5,
+    "equation": "y^2 = f(x), deg f = 2g+1 (imaginary model)",
+    "ext_degree": 61,
+    "field": "F_3^61",
+    "genus": 2,
+    "h": null,
+    "line_degree": 2,
+    "line_residual_degree": 2,
+    "lines_beat_walk": false,
+    "m": 2,
+    "model": "hyperelliptic",
+    "modulus": [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "p": 3,
+    "plane_quartic": false,
+    "q": "127173474825648610542883299603",
+    "source": "subfield"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "63d14b69a184d3e251a67d573f2916d2f66290a37e4f62e4a95dca360397d93d",
+    "git_commit": "125232001e732c33df0c90b27fca5a1b48b3b81c",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": false,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete"
+}

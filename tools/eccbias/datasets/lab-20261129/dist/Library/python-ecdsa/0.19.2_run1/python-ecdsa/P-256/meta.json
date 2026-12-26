@@ -1,0 +1,12 @@
+{
+  "compressed": true,
+  "files": [],
+  "format": "jsonl",
+  "source": {
+    "category": "Library",
+    "curve": "P-256",
+    "generator": "python-ecdsa",
+    "name": "python-ecdsa",
+    "version": "0.19.2 run1"
+  }
+}

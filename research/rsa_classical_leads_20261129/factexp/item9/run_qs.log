@@ -1,0 +1,49 @@
+provenance {"binary_sha256": "abb4eab7da132e78fc109d46fa52b6579ac58e047bfd531d890ac1b35160c4bd", "git_head": "bb3c2220f06a4dd77596d4250fa1693865e4d9e0", "suite_diff_vs_head_sha256": "0613147c8b2746fa4d557680a5b27bc7c3a74c64963537f0b138b2e12d20e450", "suite_dirty": true}
+ 1 qs p1 factexp/item9/150/7      ok        wall=0.216s cpu=0.214s load=0.27->0.27 elapsed=461s
+ 2 qs p1 factexp/item9/180/7      ok        wall=1.531s cpu=1.507s load=0.27->0.27 elapsed=463s
+ 3 qs p1 factexp/item9/210/7      ok        wall=13.266s cpu=13.107s load=0.27->0.43 elapsed=476s
+ 4 qs p1 factexp/item9/210/6      ok        wall=13.267s cpu=13.170s load=0.43->0.52 elapsed=489s
+ 5 qs p1 factexp/item9/180/6      ok        wall=1.306s cpu=1.302s load=0.52->0.56 elapsed=491s
+ 6 qs p1 factexp/item9/150/6      ok        wall=0.209s cpu=0.208s load=0.56->0.56 elapsed=491s
+ 7 qs p1 factexp/item9/150/2      ok        wall=0.223s cpu=0.222s load=0.56->0.56 elapsed=491s
+ 8 qs p1 factexp/item9/180/2      ok        wall=1.594s cpu=1.564s load=0.56->0.56 elapsed=493s
+ 9 qs p1 factexp/item9/210/2      ok        wall=14.804s cpu=14.729s load=0.56->0.66 elapsed=508s
+10 qs p1 factexp/item9/210/0      ok        wall=12.243s cpu=12.118s load=0.66->0.73 elapsed=520s
+11 qs p1 factexp/item9/180/0      ok        wall=1.602s cpu=1.557s load=0.73->0.73 elapsed=522s
+12 qs p1 factexp/item9/150/0      ok        wall=0.189s cpu=0.187s load=0.73->0.73 elapsed=522s
+13 qs p1 factexp/item9/150/1      ok        wall=0.226s cpu=0.223s load=0.73->0.73 elapsed=522s
+14 qs p1 factexp/item9/180/1      ok        wall=1.596s cpu=1.583s load=0.73->0.73 elapsed=524s
+15 qs p1 factexp/item9/210/1      ok        wall=11.524s cpu=11.362s load=0.73->0.87 elapsed=536s
+16 qs p1 factexp/item9/210/5      ok        wall=14.354s cpu=14.261s load=0.87->0.9 elapsed=550s
+17 qs p1 factexp/item9/180/5      ok        wall=1.691s cpu=1.673s load=0.9->0.9 elapsed=552s
+18 qs p1 factexp/item9/150/5      ok        wall=0.231s cpu=0.230s load=0.9->0.9 elapsed=552s
+19 qs p1 factexp/item9/150/3      ok        wall=0.266s cpu=0.252s load=0.9->0.9 elapsed=553s
+20 qs p1 factexp/item9/180/3      ok        wall=1.629s cpu=1.602s load=0.9->0.9 elapsed=554s
+21 qs p1 factexp/item9/210/3      ok        wall=15.835s cpu=15.635s load=0.9->0.99 elapsed=570s
+22 qs p1 factexp/item9/210/4      ok        wall=14.349s cpu=14.240s load=0.99->0.99 elapsed=585s
+23 qs p1 factexp/item9/180/4      ok        wall=1.459s cpu=1.424s load=0.99->0.99 elapsed=586s
+24 qs p1 factexp/item9/150/4      ok        wall=0.183s cpu=0.180s load=0.99->0.99 elapsed=586s
+25 qs p2 factexp/item9/150/4      ok        wall=0.177s cpu=0.177s load=0.99->0.99 elapsed=587s
+26 qs p2 factexp/item9/180/4      ok        wall=1.522s cpu=1.478s load=0.99->0.99 elapsed=588s
+27 qs p2 factexp/item9/210/4      ok        wall=14.774s cpu=14.640s load=0.99->1.0 elapsed=603s
+28 qs p2 factexp/item9/210/3      ok        wall=16.237s cpu=16.042s load=1.0->1.0 elapsed=619s
+29 qs p2 factexp/item9/180/3      ok        wall=1.692s cpu=1.665s load=1.0->1.0 elapsed=621s
+30 qs p2 factexp/item9/150/3      ok        wall=0.222s cpu=0.220s load=1.0->1.0 elapsed=621s
+31 qs p2 factexp/item9/150/5      ok        wall=0.198s cpu=0.193s load=1.0->1.0 elapsed=622s
+32 qs p2 factexp/item9/180/5      ok        wall=1.773s cpu=1.745s load=1.0->1.0 elapsed=624s
+33 qs p2 factexp/item9/210/5      ok        wall=14.777s cpu=14.515s load=1.0->1.0 elapsed=638s
+34 qs p2 factexp/item9/210/1      ok        wall=11.780s cpu=11.623s load=1.0->1.0 elapsed=650s
+35 qs p2 factexp/item9/180/1      ok        wall=1.608s cpu=1.589s load=1.0->1.0 elapsed=652s
+36 qs p2 factexp/item9/150/1      ok        wall=0.256s cpu=0.255s load=1.0->1.0 elapsed=652s
+37 qs p2 factexp/item9/150/0      ok        wall=0.213s cpu=0.212s load=1.0->1.0 elapsed=653s
+38 qs p2 factexp/item9/180/0      ok        wall=1.683s cpu=1.670s load=1.0->1.0 elapsed=654s
+39 qs p2 factexp/item9/210/0      ok        wall=12.474s cpu=12.349s load=1.0->1.0 elapsed=667s
+40 qs p2 factexp/item9/210/2      ok        wall=15.638s cpu=15.498s load=1.0->1.0 elapsed=683s
+41 qs p2 factexp/item9/180/2      ok        wall=1.544s cpu=1.519s load=1.0->1.0 elapsed=684s
+42 qs p2 factexp/item9/150/2      ok        wall=0.181s cpu=0.179s load=1.0->1.0 elapsed=685s
+43 qs p2 factexp/item9/150/6      ok        wall=0.207s cpu=0.205s load=1.0->1.0 elapsed=685s
+44 qs p2 factexp/item9/180/6      ok        wall=1.005s cpu=1.000s load=1.0->1.08 elapsed=686s
+45 qs p2 factexp/item9/210/6      ok        wall=13.737s cpu=13.609s load=1.08->1.07 elapsed=700s
+46 qs p2 factexp/item9/210/7      ok        wall=14.380s cpu=14.256s load=1.07->1.05 elapsed=714s
+47 qs p2 factexp/item9/180/7      ok        wall=1.538s cpu=1.529s load=1.05->1.05 elapsed=716s
+48 qs p2 factexp/item9/150/7      ok        wall=0.268s cpu=0.266s load=1.05->1.05 elapsed=716s

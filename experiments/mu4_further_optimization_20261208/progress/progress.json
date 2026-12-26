@@ -1,0 +1,426 @@
+{
+  "headline_unit": "S",
+  "latest_record": "20261208T2217Z-mu4-prepared-paired",
+  "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared.",
+  "records": {
+    "censored": 0,
+    "invalid": 0,
+    "measured": 1,
+    "open": 0
+  },
+  "repo": "cryptanalysis",
+  "schema": "bench.progress/v1",
+  "series": [
+    {
+      "better": "lower",
+      "first": 0.043179999999999996,
+      "latest": 0.043179999999999996,
+      "latest_derived": {},
+      "metric": "native_a_cpu_s",
+      "points": [
+        {
+          "commit": "5550c2b3fd3f",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T2217Z-mu4-prepared-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Local unisolated paired toy diagnostic; raw files stored in PR, S3 unavailable; no general speed claim.",
+          "value": 0.043179999999999996
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-prepared",
+      "unit": "cpu_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.000189306,
+      "latest": 0.000189306,
+      "latest_derived": {},
+      "metric": "native_a_relation_s",
+      "points": [
+        {
+          "commit": "5550c2b3fd3f",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T2217Z-mu4-prepared-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Local unisolated paired toy diagnostic; raw files stored in PR, S3 unavailable; no general speed claim.",
+          "value": 0.000189306
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-prepared",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.0816172530176118,
+      "latest": 0.0816172530176118,
+      "latest_derived": {},
+      "metric": "native_a_wall_s",
+      "points": [
+        {
+          "commit": "5550c2b3fd3f",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T2217Z-mu4-prepared-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Local unisolated paired toy diagnostic; raw files stored in PR, S3 unavailable; no general speed claim.",
+          "value": 0.0816172530176118
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-prepared",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.042034,
+      "latest": 0.042034,
+      "latest_derived": {},
+      "metric": "native_b_cpu_s",
+      "points": [
+        {
+          "commit": "5550c2b3fd3f",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T2217Z-mu4-prepared-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Local unisolated paired toy diagnostic; raw files stored in PR, S3 unavailable; no general speed claim.",
+          "value": 0.042034
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-prepared",
+      "unit": "cpu_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.000185911,
+      "latest": 0.000185911,
+      "latest_derived": {},
+      "metric": "native_b_relation_s",
+      "points": [
+        {
+          "commit": "5550c2b3fd3f",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T2217Z-mu4-prepared-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Local unisolated paired toy diagnostic; raw files stored in PR, S3 unavailable; no general speed claim.",
+          "value": 0.000185911
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-prepared",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.08182824100367725,
+      "latest": 0.08182824100367725,
+      "latest_derived": {},
+      "metric": "native_b_wall_s",
+      "points": [
+        {
+          "commit": "5550c2b3fd3f",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T2217Z-mu4-prepared-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Local unisolated paired toy diagnostic; raw files stored in PR, S3 unavailable; no general speed claim.",
+          "value": 0.08182824100367725
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-prepared",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.043655,
+      "latest": 0.043655,
+      "latest_derived": {},
+      "metric": "old_fast_cpu_s",
+      "points": [
+        {
+          "commit": "5550c2b3fd3f",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T2217Z-mu4-prepared-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Local unisolated paired toy diagnostic; raw files stored in PR, S3 unavailable; no general speed claim.",
+          "value": 0.043655
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-prepared",
+      "unit": "cpu_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.000230848,
+      "latest": 0.000230848,
+      "latest_derived": {},
+      "metric": "old_fast_relation_s",
+      "points": [
+        {
+          "commit": "5550c2b3fd3f",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T2217Z-mu4-prepared-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Local unisolated paired toy diagnostic; raw files stored in PR, S3 unavailable; no general speed claim.",
+          "value": 0.000230848
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-prepared",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.0835024859989062,
+      "latest": 0.0835024859989062,
+      "latest_derived": {},
+      "metric": "old_fast_wall_s",
+      "points": [
+        {
+          "commit": "5550c2b3fd3f",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T2217Z-mu4-prepared-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Local unisolated paired toy diagnostic; raw files stored in PR, S3 unavailable; no general speed claim.",
+          "value": 0.0835024859989062
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-prepared",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.043519,
+      "latest": 0.043519,
+      "latest_derived": {},
+      "metric": "old_native_cpu_s",
+      "points": [
+        {
+          "commit": "5550c2b3fd3f",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T2217Z-mu4-prepared-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Local unisolated paired toy diagnostic; raw files stored in PR, S3 unavailable; no general speed claim.",
+          "value": 0.043519
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-prepared",
+      "unit": "cpu_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.000180903,
+      "latest": 0.000180903,
+      "latest_derived": {},
+      "metric": "old_native_relation_s",
+      "points": [
+        {
+          "commit": "5550c2b3fd3f",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T2217Z-mu4-prepared-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Local unisolated paired toy diagnostic; raw files stored in PR, S3 unavailable; no general speed claim.",
+          "value": 0.000180903
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-prepared",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.08465040798182599,
+      "latest": 0.08465040798182599,
+      "latest_derived": {},
+      "metric": "old_native_wall_s",
+      "points": [
+        {
+          "commit": "5550c2b3fd3f",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T2217Z-mu4-prepared-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Local unisolated paired toy diagnostic; raw files stored in PR, S3 unavailable; no general speed claim.",
+          "value": 0.08465040798182599
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-prepared",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.042594,
+      "latest": 0.042594,
+      "latest_derived": {},
+      "metric": "prepared_cpu_s",
+      "points": [
+        {
+          "commit": "5550c2b3fd3f",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T2217Z-mu4-prepared-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Local unisolated paired toy diagnostic; raw files stored in PR, S3 unavailable; no general speed claim.",
+          "value": 0.042594
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-prepared",
+      "unit": "cpu_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.000200571,
+      "latest": 0.000200571,
+      "latest_derived": {},
+      "metric": "prepared_relation_s",
+      "points": [
+        {
+          "commit": "5550c2b3fd3f",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T2217Z-mu4-prepared-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Local unisolated paired toy diagnostic; raw files stored in PR, S3 unavailable; no general speed claim.",
+          "value": 0.000200571
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-prepared",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.08441942901117727,
+      "latest": 0.08441942901117727,
+      "latest_derived": {},
+      "metric": "prepared_wall_s",
+      "points": [
+        {
+          "commit": "5550c2b3fd3f",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T2217Z-mu4-prepared-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Local unisolated paired toy diagnostic; raw files stored in PR, S3 unavailable; no general speed claim.",
+          "value": 0.08441942901117727
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-prepared",
+      "unit": "wall_s"
+    }
+  ],
+  "units": {
+    "S": {
+      "better": "lower",
+      "meaning": "group operations / sqrt(n); the ECDLP cost unit, every phase priced"
+    },
+    "bytes": {
+      "better": "lower",
+      "meaning": "bytes"
+    },
+    "count": {
+      "better": "neutral",
+      "meaning": "a count (relations, rows, solves)"
+    },
+    "cpu_s": {
+      "better": "lower",
+      "meaning": "CPU seconds on the pinned core"
+    },
+    "cycles_per_op": {
+      "better": "lower",
+      "meaning": "CPU cycles per group operation or step (perf stat)"
+    },
+    "fmul": {
+      "better": "lower",
+      "meaning": "field multiplications"
+    },
+    "gae": {
+      "better": "lower",
+      "meaning": "counted group-addition equivalents"
+    },
+    "ipc": {
+      "better": "higher",
+      "meaning": "instructions per cycle (perf stat)"
+    },
+    "ir": {
+      "better": "lower",
+      "meaning": "Callgrind instructions retired (whole run)"
+    },
+    "ir_per_op": {
+      "better": "lower",
+      "meaning": "Callgrind instructions per group operation or step"
+    },
+    "log2_gae": {
+      "better": "lower",
+      "meaning": "log2 of counted group-addition equivalents"
+    },
+    "ns_per_gae": {
+      "better": "lower",
+      "meaning": "wall nanoseconds per group-addition equivalent"
+    },
+    "ops_per_s": {
+      "better": "higher",
+      "meaning": "operations per second"
+    },
+    "percent": {
+      "better": "lower",
+      "meaning": "percent of the reference"
+    },
+    "ratio": {
+      "better": "higher",
+      "meaning": "dimensionless ratio, reference / candidate unless the note says otherwise"
+    },
+    "wall_s": {
+      "better": "lower",
+      "meaning": "wall-clock seconds"
+    }
+  }
+}

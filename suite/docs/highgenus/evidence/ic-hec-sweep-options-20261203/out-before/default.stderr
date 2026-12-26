@@ -1,0 +1,31 @@
+  hyperelliptic  g=2   p=541 N=15 bits  B=1 |FB|=585 walk  trials=574 verified=true (0.22s)
+                       in additions (c_J = 94 products): IC 7084, rho 1702
+  hyperelliptic  g=3   p=43 N=17 bits  B=1 |FB|=42 walk  trials=303 verified=true (0.03s)
+                       in additions (c_J = 227 products): IC 2578, rho 1882
+  hyperelliptic  g=4   p=127 N=15 bits  B=1 |FB|=144 walk  trials=1785 verified=true (0.12s)
+                       in additions (c_J = 416 products): IC 5241, rho 1522
+  hyperelliptic  g=5   p=23 N=18 bits  B=2 |FB|=200 walk  trials=4893 verified=true (0.11s)
+                       in additions (c_J = 684 products): IC 12537, rho 2525
+  picard         g=2   skipped: usage: picard curves are plane quartics of genus 3
+  picard         g=3   p=157 N=15 bits  B=1 |FB|=120 lines trials=493 verified=true (0.88s)
+                       in additions (c_J = 19828 products): IC 1502, rho 628
+  picard         g=4   skipped: usage: picard curves are plane quartics of genus 3
+  picard         g=5   skipped: usage: picard curves are plane quartics of genus 3
+  c34            g=2   skipped: usage: c34 curves are plane quartics of genus 3
+  c34            g=3   p=67 N=15 bits  B=1 |FB|=74 lines trials=206 verified=true (0.93s)
+                       in additions (c_J = 19083 products): IC 1419, rho 749
+  c34            g=4   skipped: usage: c34 curves are plane quartics of genus 3
+  c34            g=5   skipped: usage: c34 curves are plane quartics of genus 3
+  plane-quartic  g=2   skipped: usage: plane-quartic curves have genus 3
+  plane-quartic  g=3   p=67 N=17 bits  B=1 |FB|=65 lines trials=251 verified=true (0.56s)
+                       in additions (c_J = 4254 products): IC 2401, rho 1223
+  plane-quartic  g=4   skipped: usage: plane-quartic curves have genus 3
+  plane-quartic  g=5   skipped: usage: plane-quartic curves have genus 3
+  trigonal       g=2   p=521 N=14 bits  B=1 |FB|=521 walk  trials=1129 verified=true (1.38s)
+                       in additions (c_J = 10431 products): IC 4982, rho 500
+  trigonal       g=3   p=67 N=14 bits  B=1 |FB|=67 walk  trials=336 verified=true (3.30s)
+                       in additions (c_J = 19443 products): IC 1906, rho 347
+  trigonal       g=4   p=23 N=14 bits  B=1 |FB|=23 walk  trials=892 verified=true (12.16s)
+                       in additions (c_J = 34201 products): IC 2301, rho 644
+  trigonal       g=5   p=13 N=17 bits  B=2 |FB|=82 walk  trials=460 verified=true (2.46s)
+                       in additions (c_J = 47572 products): IC 2410, rho 1800

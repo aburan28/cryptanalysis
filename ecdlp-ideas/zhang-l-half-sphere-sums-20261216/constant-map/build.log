@@ -1,0 +1,24 @@
+# Build and check log - constant-map study, 2026-12-16
+
+$ cargo test --release --lib cryptanalysis::zhang_constant
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 4539 filtered out; finished in 0.13s
+
+$ cargo clippy --release --lib            # 40 warnings, all pre-existing, none in zhang_constant.rs
+$ cargo clippy --release --example zhang_constant_table   # 0 warnings in this example
+
+$ cargo run --release --example zhang_constant_table        > tables.raw
+$ cargo run --release --example zhang_constant_table -- --tsv > tables.tsv
+$ python3 figures/make_figures.py tables.tsv                 # layout only
+$ ./build_pdf.sh                                            # REPORT.md -> REPORT.pdf
+
+sha256 (tables.tsv and figures/*.png are regenerated, not committed:
+they are over the artifact-store size policy of docs/artifacts.md):
+b1ad0059dc2a9f1eff5650cd087b5ba97fa134279ba9c64efde5b6ddc484c379  tables.raw
+bb68a77a650706c6d0204396833b1362c6bc23d0b649ddee07201b878528f3c8  tables.tsv
+fd49fff2b7534176cfa75eef1d14501b8d5e74caea711cc2eb5a653bcbbf6092  REPORT.md
+66e3f3d561e14c5ee40bf25a068649719cb1945aa47973d3779cd98619af46aa  TABLES.md
+89aab7b5af955499bd489592e120d67d0177649048592517968e7a0099d3b032  REPORT.pdf
+9569c5e6251e12f8657f22bca09829f2f930092bd41dcc8ff52b53c8aeb74934  figures/constant-vs-size.svg
+c8ae1200759cc48d1f7ffde1564967364b6577abb4de68f56a64014e34835528  figures/schedule-structure.svg
+553e4838476cfa94adf54325f1e93cf89f33ef27197ac0f4012459e29c7c1ff9  suite/src/cryptanalysis/zhang_constant.rs
+706d5f33792e84c2be44d2e2a5e0c85e5654dfa656a3742a1fcdc379c63ed9fa  suite/examples/zhang_constant_table.rs

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="962" viewBox="0 0 940 962" role="img" aria-labelledby="title desc">
+<title id="title">Streaming on the fixed panel</title>
+<desc id="desc">The hybrid used streaming for every fixture. Eight had lower counts than the baseline and two had equal counts. Bars show percent saved.</desc>
+<rect width="940" height="962" fill="#fafbf9"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="50" y="48" font-size="15" text-anchor="start" font-weight="700" fill="#075e60">FINITE FIELD ALGEBRA    /    EXPLORATORY FOLLOW-UP     02</text>
+<text x="50" y="99" font-size="36" text-anchor="start" font-weight="700" fill="#173447">Generating only the columns we use</text>
+<text x="50" y="140" font-size="20" text-anchor="start" font-weight="400" fill="#173447">All ten bases match. Streaming saves work on the eight nonempty grids.</text>
+<text x="50" y="173" font-size="17" text-anchor="start" font-weight="400" fill="#4e6975">Each count includes target construction, grid filtering and the full reduced output.</text>
+<text x="50" y="228" font-size="16" text-anchor="start" font-weight="700" fill="#4e6975">Fixture</text>
+<text x="194" y="228" font-size="16" text-anchor="end" font-weight="700" fill="#4e6975">w</text>
+<text x="253" y="228" font-size="16" text-anchor="end" font-weight="700" fill="#4e6975">s</text>
+<text x="429" y="228" font-size="16" text-anchor="end" font-weight="700" fill="#4e6975">Baseline</text>
+<text x="580" y="228" font-size="16" text-anchor="end" font-weight="700" fill="#4e6975">Hybrid</text>
+<text x="614" y="228" font-size="16" text-anchor="start" font-weight="700" fill="#4e6975">Saved</text>
+<text x="890" y="228" font-size="16" text-anchor="end" font-weight="700" fill="#4e6975">%</text>
+<rect x="42" y="241" width="858" height="44" fill="#ebf1ef"/>
+<text x="50" y="270" font-size="18" text-anchor="start" font-weight="400" fill="#173447">dense</text>
+<text x="194" y="270" font-size="18" text-anchor="end" font-weight="400" fill="#173447">8</text>
+<text x="253" y="270" font-size="18" text-anchor="end" font-weight="400" fill="#173447">24</text>
+<text x="429" y="270" font-size="18" text-anchor="end" font-weight="400" fill="#173447">32,151</text>
+<text x="580" y="270" font-size="18" text-anchor="end" font-weight="400" fill="#173447">25,695</text>
+<text x="614" y="270" font-size="18" text-anchor="end" font-weight="400" fill="#173447"></text>
+<text x="890" y="270" font-size="18" text-anchor="end" font-weight="700" fill="#075e60">20.08%</text>
+<rect x="614" y="254" width="189" height="16" rx="2" fill="#d7e2df"/><rect x="614" y="254" width="151.8" height="16" rx="2" fill="#0b7974"/>
+<rect x="42" y="287" width="858" height="44" fill="#f4f6f5"/>
+<text x="50" y="316" font-size="18" text-anchor="start" font-weight="400" fill="#173447">dense</text>
+<text x="194" y="316" font-size="18" text-anchor="end" font-weight="400" fill="#173447">12</text>
+<text x="253" y="316" font-size="18" text-anchor="end" font-weight="400" fill="#173447">75</text>
+<text x="429" y="316" font-size="18" text-anchor="end" font-weight="400" fill="#173447">415,796</text>
+<text x="580" y="316" font-size="18" text-anchor="end" font-weight="400" fill="#173447">369,071</text>
+<text x="614" y="316" font-size="18" text-anchor="end" font-weight="400" fill="#173447"></text>
+<text x="890" y="316" font-size="18" text-anchor="end" font-weight="700" fill="#075e60">11.24%</text>
+<rect x="614" y="300" width="189" height="16" rx="2" fill="#d7e2df"/><rect x="614" y="300" width="85.0" height="16" rx="2" fill="#0b7974"/>
+<rect x="42" y="333" width="858" height="44" fill="#ebf1ef"/>
+<text x="50" y="362" font-size="18" text-anchor="start" font-weight="400" fill="#173447">dense</text>
+<text x="194" y="362" font-size="18" text-anchor="end" font-weight="400" fill="#173447">14</text>
+<text x="253" y="362" font-size="18" text-anchor="end" font-weight="400" fill="#173447">124</text>
+<text x="429" y="362" font-size="18" text-anchor="end" font-weight="400" fill="#173447">1,637,589</text>
+<text x="580" y="362" font-size="18" text-anchor="end" font-weight="400" fill="#173447">1,533,305</text>
+<text x="614" y="362" font-size="18" text-anchor="end" font-weight="400" fill="#173447"></text>
+<text x="890" y="362" font-size="18" text-anchor="end" font-weight="700" fill="#075e60">6.37%</text>
+<rect x="614" y="346" width="189" height="16" rx="2" fill="#d7e2df"/><rect x="614" y="346" width="48.2" height="16" rx="2" fill="#0b7974"/>
+<rect x="42" y="379" width="858" height="44" fill="#f4f6f5"/>
+<text x="50" y="408" font-size="18" text-anchor="start" font-weight="400" fill="#173447">dense</text>
+<text x="194" y="408" font-size="18" text-anchor="end" font-weight="400" fill="#173447">16</text>
+<text x="253" y="408" font-size="18" text-anchor="end" font-weight="400" fill="#173447">126</text>
+<text x="429" y="408" font-size="18" text-anchor="end" font-weight="400" fill="#173447">1,749,728</text>
+<text x="580" y="408" font-size="18" text-anchor="end" font-weight="400" fill="#173447">1,604,072</text>
+<text x="614" y="408" font-size="18" text-anchor="end" font-weight="400" fill="#173447"></text>
+<text x="890" y="408" font-size="18" text-anchor="end" font-weight="700" fill="#075e60">8.32%</text>
+<rect x="614" y="392" width="189" height="16" rx="2" fill="#d7e2df"/><rect x="614" y="392" width="62.9" height="16" rx="2" fill="#0b7974"/>
+<rect x="42" y="425" width="858" height="44" fill="#ebf1ef"/>
+<text x="50" y="454" font-size="18" text-anchor="start" font-weight="400" fill="#173447">dense</text>
+<text x="194" y="454" font-size="18" text-anchor="end" font-weight="400" fill="#173447">20</text>
+<text x="253" y="454" font-size="18" text-anchor="end" font-weight="400" fill="#173447">132</text>
+<text x="429" y="454" font-size="18" text-anchor="end" font-weight="400" fill="#173447">2,078,432</text>
+<text x="580" y="454" font-size="18" text-anchor="end" font-weight="400" fill="#173447">1,825,388</text>
+<text x="614" y="454" font-size="18" text-anchor="end" font-weight="400" fill="#173447"></text>
+<text x="890" y="454" font-size="18" text-anchor="end" font-weight="700" fill="#075e60">12.17%</text>
+<rect x="614" y="438" width="189" height="16" rx="2" fill="#d7e2df"/><rect x="614" y="438" width="92.0" height="16" rx="2" fill="#0b7974"/>
+<rect x="42" y="471" width="858" height="44" fill="#f4f6f5"/>
+<text x="50" y="500" font-size="18" text-anchor="start" font-weight="400" fill="#173447">empty</text>
+<text x="194" y="500" font-size="18" text-anchor="end" font-weight="400" fill="#173447">8</text>
+<text x="253" y="500" font-size="18" text-anchor="end" font-weight="400" fill="#173447">0</text>
+<text x="429" y="500" font-size="18" text-anchor="end" font-weight="400" fill="#173447">17,681</text>
+<text x="580" y="500" font-size="18" text-anchor="end" font-weight="400" fill="#173447">17,681</text>
+<text x="614" y="500" font-size="18" text-anchor="end" font-weight="400" fill="#173447"></text>
+<text x="890" y="500" font-size="18" text-anchor="end" font-weight="700" fill="#075e60">0.00%</text>
+<rect x="614" y="484" width="189" height="16" rx="2" fill="#d7e2df"/><rect x="614" y="484" width="0.0" height="16" rx="2" fill="#0b7974"/>
+<rect x="42" y="517" width="858" height="44" fill="#ebf1ef"/>
+<text x="50" y="546" font-size="18" text-anchor="start" font-weight="400" fill="#173447">empty</text>
+<text x="194" y="546" font-size="18" text-anchor="end" font-weight="400" fill="#173447">12</text>
+<text x="253" y="546" font-size="18" text-anchor="end" font-weight="400" fill="#173447">0</text>
+<text x="429" y="546" font-size="18" text-anchor="end" font-weight="400" fill="#173447">44,117</text>
+<text x="580" y="546" font-size="18" text-anchor="end" font-weight="400" fill="#173447">44,117</text>
+<text x="614" y="546" font-size="18" text-anchor="end" font-weight="400" fill="#173447"></text>
+<text x="890" y="546" font-size="18" text-anchor="end" font-weight="700" fill="#075e60">0.00%</text>
+<rect x="614" y="530" width="189" height="16" rx="2" fill="#d7e2df"/><rect x="614" y="530" width="0.0" height="16" rx="2" fill="#0b7974"/>
+<rect x="42" y="563" width="858" height="44" fill="#f4f6f5"/>
+<text x="50" y="592" font-size="18" text-anchor="start" font-weight="400" fill="#173447">mixed</text>
+<text x="194" y="592" font-size="18" text-anchor="end" font-weight="400" fill="#173447">8</text>
+<text x="253" y="592" font-size="18" text-anchor="end" font-weight="400" fill="#173447">2</text>
+<text x="429" y="592" font-size="18" text-anchor="end" font-weight="400" fill="#173447">18,356</text>
+<text x="580" y="592" font-size="18" text-anchor="end" font-weight="400" fill="#173447">17,750</text>
+<text x="614" y="592" font-size="18" text-anchor="end" font-weight="400" fill="#173447"></text>
+<text x="890" y="592" font-size="18" text-anchor="end" font-weight="700" fill="#075e60">3.30%</text>
+<rect x="614" y="576" width="189" height="16" rx="2" fill="#d7e2df"/><rect x="614" y="576" width="24.9" height="16" rx="2" fill="#0b7974"/>
+<rect x="42" y="609" width="858" height="44" fill="#ebf1ef"/>
+<text x="50" y="638" font-size="18" text-anchor="start" font-weight="400" fill="#173447">mixed</text>
+<text x="194" y="638" font-size="18" text-anchor="end" font-weight="400" fill="#173447">16</text>
+<text x="253" y="638" font-size="18" text-anchor="end" font-weight="400" fill="#173447">5</text>
+<text x="429" y="638" font-size="18" text-anchor="end" font-weight="400" fill="#173447">100,124</text>
+<text x="580" y="638" font-size="18" text-anchor="end" font-weight="400" fill="#173447">93,619</text>
+<text x="614" y="638" font-size="18" text-anchor="end" font-weight="400" fill="#173447"></text>
+<text x="890" y="638" font-size="18" text-anchor="end" font-weight="700" fill="#075e60">6.50%</text>
+<rect x="614" y="622" width="189" height="16" rx="2" fill="#d7e2df"/><rect x="614" y="622" width="49.1" height="16" rx="2" fill="#0b7974"/>
+<rect x="42" y="655" width="858" height="44" fill="#f4f6f5"/>
+<text x="50" y="684" font-size="18" text-anchor="start" font-weight="400" fill="#173447">mixed</text>
+<text x="194" y="684" font-size="18" text-anchor="end" font-weight="400" fill="#173447">20</text>
+<text x="253" y="684" font-size="18" text-anchor="end" font-weight="400" fill="#173447">33</text>
+<text x="429" y="684" font-size="18" text-anchor="end" font-weight="400" fill="#173447">293,283</text>
+<text x="580" y="684" font-size="18" text-anchor="end" font-weight="400" fill="#173447">226,293</text>
+<text x="614" y="684" font-size="18" text-anchor="end" font-weight="400" fill="#173447"></text>
+<text x="890" y="684" font-size="18" text-anchor="end" font-weight="700" fill="#075e60">22.84%</text>
+<rect x="614" y="668" width="189" height="16" rx="2" fill="#d7e2df"/><rect x="614" y="668" width="172.7" height="16" rx="2" fill="#0b7974"/>
+<text x="50" y="738" font-size="16" text-anchor="start" font-weight="400" fill="#4e6975">w is grid width. s counts surviving multisets. Bars run from 0% to 25%.</text>
+<rect x="42" y="780" width="858" height="140" rx="8" fill="#173447"/>
+<text x="65" y="815" font-size="21" text-anchor="start" font-weight="700" fill="#caefe9">Where the savings came from</text>
+<text x="65" y="848" font-size="18" text-anchor="start" font-weight="400" fill="white">At dense width 20, matrix construction fell from 274,164 to 21,120 products.</text>
+<text x="65" y="876" font-size="18" text-anchor="start" font-weight="400" fill="white">Elimination costs stayed the same. Every fixture took the streaming path.</text>
+<text x="65" y="903" font-size="18" text-anchor="start" font-weight="400" fill="white">The separate recursive bound cannot be inferred from these counts.</text>
+</g></svg>

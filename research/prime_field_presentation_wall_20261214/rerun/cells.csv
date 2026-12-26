@@ -1,0 +1,9 @@
+cell,p,m,N,set,presentation,target_kind,replicate,nvars,n_equations,system_max_total_degree,msolve_status,solving_degree,solving_degree_is_lower_bound,macaulay_width,max_matrix_cols,msolve_elapsed_s,oracle_vs_msolve
+p786433-m3-N16-random-qrs-planted-r2,786433,3,16,random,qrs,planted,2,13,14,4,timeout,6,false,13495,13342,79.820000,agree_cost_censored
+p5767169-m3-N16-flat-qrs-planted-r0,5767169,3,16,flat,qrs,planted,0,13,14,4,timeout,6,false,13495,13342,53.330000,agree_cost_censored
+p5767169-m3-N16-kernel-qrs-planted-r0,5767169,3,16,kernel,qrs,planted,0,13,14,4,ok,6,false,18685,18685,78.800000,agree
+p5767169-m3-N16-kernel-qrs-random-r0,5767169,3,16,kernel,qrs,random,0,13,14,4,ok,6,false,13701,13355,64.690000,agree
+p5767169-m3-N16-random-dense-planted-r0,5767169,3,16,random,dense,planted,0,4,5,16,ok,20,false,20349,20349,0.430000,agree
+p5767169-m3-N16-random-qrs-planted-r0,5767169,3,16,random,qrs,planted,0,13,14,4,timeout,6,false,13495,13342,58.310000,agree_cost_censored
+p5767169-m3-N16-random-qrs-planted-r1,5767169,3,16,random,qrs,planted,1,13,14,4,ok,6,false,18685,18685,62.940000,agree
+p5767169-m3-N16-random-qrs-planted-r2,5767169,3,16,random,qrs,planted,2,13,14,4,ok,6,false,18685,18685,55.630000,agree

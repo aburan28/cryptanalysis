@@ -1,0 +1,83 @@
+{
+  "f": [
+    444,
+    0,
+    0,
+    0,
+    0,
+    1
+  ],
+  "group_ops": 29,
+  "k": "292765",
+  "k_d1": null,
+  "k_mod_n": "292765",
+  "n": "385811",
+  "n_bits": 19,
+  "note": null,
+  "operation": "hec-verify",
+  "order": "385811",
+  "order_source": "jacobi-sum (exact #Jac)",
+  "pcc": "unverified",
+  "schema": "ic.hec.verify/v1",
+  "schema_version": 1,
+  "seconds": 0.000124363,
+  "shape": {
+    "base_point": null,
+    "curve": "y^2 = x^5 + 444 over F_641",
+    "deg_f": 5,
+    "equation": "y^2 = f(x), deg f = 2g+1 (imaginary model)",
+    "ext_degree": 1,
+    "field": "F_641",
+    "genus": 2,
+    "h": null,
+    "line_degree": 2,
+    "line_residual_degree": 2,
+    "lines_beat_walk": false,
+    "m": 2,
+    "model": "hyperelliptic",
+    "modulus": null,
+    "p": 641,
+    "plane_quartic": false,
+    "q": "641",
+    "source": "jacobi"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "63d14b69a184d3e251a67d573f2916d2f66290a37e4f62e4a95dca360397d93d",
+    "git_commit": "125232001e732c33df0c90b27fca5a1b48b3b81c",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": false,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete",
+  "targets": {
+    "d1": {
+      "mumford": {
+        "u": [
+          533,
+          243,
+          1
+        ],
+        "v": [
+          555,
+          340
+        ]
+      }
+    },
+    "d2": {
+      "mumford": {
+        "u": [
+          54,
+          418,
+          1
+        ],
+        "v": [
+          235,
+          428
+        ]
+      }
+    }
+  },
+  "verified": true
+}

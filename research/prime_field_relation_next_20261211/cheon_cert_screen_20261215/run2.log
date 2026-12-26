@@ -1,0 +1,4 @@
+Command: the same complete panel, second full run
+Date (UTC): 2026-12-15 ~13:36
+The complete deterministic panel ran twice; results.json and results-replay.json are byte-identical (SHA-256 f4d546f8d828ffbe3321ac6e48bda9a59d200a7242571eb5cc4f6b5e9593421a). The second run is repeatability, not independent replication.
+Exit: 0

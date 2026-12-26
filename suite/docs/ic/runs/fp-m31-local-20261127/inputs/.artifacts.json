@@ -1,0 +1,49 @@
+{
+ "schema": "artifacts.manifest/v1",
+ "files": {
+  "pdp-2-interval.json": {
+   "sha256": "aaa193989884db6bb1fb57a6bde5e346cce051a3d06bc21b3e4375557f040029",
+   "bytes": 666
+  },
+  "pdp-2-torus-direct.json": {
+   "sha256": "6723d9583b0ac995c51fea0bc8475f867a3409011098567ec1c3ed3c6b6631fd",
+   "bytes": 667
+  },
+  "pdp-2-torus.json": {
+   "sha256": "6723d9583b0ac995c51fea0bc8475f867a3409011098567ec1c3ed3c6b6631fd",
+   "bytes": 667
+  },
+  "pdp-3-interval.json": {
+   "sha256": "33aed017234ee64985898a4858a7a474482557d84e252c138dcd27457da1c622",
+   "bytes": 668
+  },
+  "pdp-3-torus-direct.json": {
+   "sha256": "b11e0e6c9f72ad78b522fab688db749e6c63a96aac1539713c45c34ae216f57a",
+   "bytes": 666
+  },
+  "pdp-3-torus.json": {
+   "sha256": "b11e0e6c9f72ad78b522fab688db749e6c63a96aac1539713c45c34ae216f57a",
+   "bytes": 666
+  },
+  "pdp-4-interval.json": {
+   "sha256": "a2d2977d024b31438eef71b91c46e4996eea2a13720b91fd49d41d5c92e4b770",
+   "bytes": 668
+  },
+  "pdp-4-torus-direct.json": {
+   "sha256": "576c762f31a9e577a0e9a22c22922b751bdfe9c631f02cf5827e55e4e0503179",
+   "bytes": 668
+  },
+  "pdp-4-torus.json": {
+   "sha256": "576c762f31a9e577a0e9a22c22922b751bdfe9c631f02cf5827e55e4e0503179",
+   "bytes": 668
+  },
+  "target-0.json": {
+   "sha256": "25381e7bad2fc233f3ce91247daebeef170bdab604a577545767c24d98fca293",
+   "bytes": 667
+  },
+  "target-1.json": {
+   "sha256": "9ee00db824a546b9ddbc73ecc2cf32047e1afc6932629408fd7c90756ec80fc9",
+   "bytes": 667
+  }
+ }
+}

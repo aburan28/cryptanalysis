@@ -1,0 +1,22 @@
+{
+  "schema": "cheon-singleton-cert.freeze/v1",
+  "study_id": "CHEON-SINGLETON-CERT-20261216",
+  "frozen_at": "2026-12-16",
+  "base_commit": "d8ad8c4a63aa8fd14362e35db57fe28e24424c60",
+  "predecessor_studies": [
+    "CHEON-TAIL-SCREEN-20261214",
+    "CHEON-CERT-SCREEN-20261215",
+    "CHEON-SCREEN-SET-20261215"
+  ],
+  "before_outcomes": true,
+  "sha256": {
+    "PROTOCOL.md": "1b3658336ab230278c200b0155ea37648656354e19a1414d330dfcc7b726353c",
+    "PREDICTIONS.json": "be84bd5e3b839b974fd65fb085e9eaee1b24b1e941ff380e1eb0174f5665a3d1",
+    "seed_manifest.json": "69c4cebe997a8d8237d208a4e43d3761a68c794d9f4ec57e54b47dc5b35d954c",
+    "input.json": "75f324acc1f3e497ecefa0ada85050dafeca64bb335b96ee483922ec9f6ce35b",
+    "research_notes/prime_field_relation_next_20261211/cheon_singleton_cert_20261216.md": "72883f76d28c3268e28d51c2f0592879cfd2c9da5a8993ceb56d9d90b35c6005"
+  },
+  "amendments": [],
+  "outcome_rows_at_freeze": 0,
+  "amendment_rule": "Any protocol, corpus, parameter, prediction or cost-boundary change requires a dated pre-outcome amendment and new hashes; post-outcome changes cannot redefine the frozen gates."
+}
