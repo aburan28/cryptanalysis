@@ -1,0 +1,194 @@
+schema: crypto.experiment/v1
+id: EXP-PSVS4-001
+version: 1
+title: "Prime-Field E(F_p) S_4 Vieta Compression, Cauchy Box Wrap-Around, Chebotarev 1/6 Splitting & m=3 Free-Oracle AM-GM Ceiling"
+status: draft
+owner: antigravity-wave79a
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - semaev-s4
+  - elementary-symmetric-vieta
+  - cauchy-root-bounds
+  - chebotarev-cubic-splitting
+  - am-gm-free-oracle-ceiling
+  - lean4
+links:
+  protocol: research/prime_field_symmetric_vieta_s4_chebotarev_20261225/PROTOCOL.md
+  results: research/prime_field_symmetric_vieta_s4_chebotarev_20261225/REPORT.md
+question:
+  summary: >-
+    Audit exact S_4^{sym}(e_1, e_2, e_3, x_Q) Vieta compression, Archimedean
+    Cauchy-box mod-p wrap-around collapse across 32 prime-order E(F_p) curves
+    (12..20b), Chebotarev 1/6 cubic-splitting density, live 12..18b E2E solvers
+    vs W=16 negation-map Pollard rho, and the exact m=3 free-oracle AM-GM ceiling
+    3|B|^2 + 6p/|B|^2 >= 6 sqrt(2p) in zero-dep Rust and Lean 4 v4.34.1 [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does the exact 51-term S_4^{sym}(e_1, e_2, e_3, x_Q) reduction match the
+        direct 4x4 Sylvester resultant Res_u(S_3(x_1, x_2, u), S_3(x_3, x_Q, u))
+        with 100% accuracy and S_4 permutation invariance across 24,000 triples,
+        while Archimedean Cauchy bounds hold 100% for B < p^{1/3} and 120,000
+        random cubics match Chebotarev (1/6, 1/2, 1/3) [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 32 prime-order E(F_p) curves (12..20b) and 128,000 direct
+        S_4^{sym}(e_1, e_2, e_3, x_Q) = 0 Vieta-space quartic solves (uniform and
+        small Cauchy box), does mod-p wrap-around collapse e_3 mod p to uniform
+        F_p, preserve exact Chebotarev 1/6 splitting, and match random (B/p)^3/6
+        smoothness with zero Vieta-box shortcut [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 24 cold prime-order E(F_p) curves (12..18b, 100% verified [k_rec]G == Q),
+        does live vieta_s4_sym_ic lose to W=16 negation-map Pollard rho on 100% of
+        curves (>= 20x..500x in fmul), and does even the idealized free-oracle m=3
+        lower bound 6 sqrt(2p) lose unconditionally to Pollard rho [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can Vieta expansion, S_3/S_4 symmetry, Archimedean Cauchy box bounds,
+        mod-p wrap-around threshold, unordered-triple combinatorics, Chebotarev
+        partition, and the exact integer m=3 free-oracle AM-GM ceiling
+        (3 B^4 + 6 p)^2 >= 72 p B^4 > 64 p B^4 be proved constructively in zero-dep
+        Lean 4 v4.34.1 with >= 80 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        S_4^{sym} matches Res_u identically on 24,000/24,000 triples, preserves all
+        24 permutations on 1,000 tuples, vanishes on 24,000/24,000 EC 4-tuples,
+        Archimedean Cauchy bounds hold on 24,000/24,000 triples (B^3 < p), and
+        120,000 random cubics match Chebotarev (1/6, 1/2, 1/3) with max |Z| < 2.0 [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Wrap-around Pr[e_3 >= p] transitions from 0.000 (alpha <= 0.30) to > 0.85
+        (alpha = 0.45); across 128,000 S_4^{sym} solves, e_3 mod p stays uniform
+        (|Z| < 2.5) even for small-box (e_1, e_2), splitting matches Chebotarev 1/6
+        (Hasse-corrected (N/p)^2/6, |Z| < 2.5), and all-3-roots-in-B matches
+        (B/p)^3/6 (|Z| < 2.5) [pcc:unverified].
+      confidence: 0.97
+    - id: P3
+      about: [Q3]
+      text: >-
+        All 24/24 cold 12..18b curves verify [k_rec]G == Q across rho_neg_w16,
+        vieta_s4_sym_ic, and s3_m2_ic; rho_neg_w16 beats vieta_s4_sym_ic on 24/24
+        curves by >= 20x..500x in fmul, and idealized_free_s4_oracle_lb (6 sqrt(2N))
+        exceeds standard rho by >= 6.77x and live rho_neg_w16 by >= 7.5x [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q4]
+      text: >-
+        Lean 4 v4.34.1 compiles lean/SymmetricVietaS4.lean in < 15 s with >= 80
+        constructive 0-sorry theorems and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-symmetric-vieta-s4-chebotarev-20261225
+paths:
+  root: research/prime_field_symmetric_vieta_s4_chebotarev_20261225
+  out: research/prime_field_symmetric_vieta_s4_chebotarev_20261225/results
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy -D warnings and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_symmetric_vieta_s4_chebotarev_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization (>= 80 theorems, 0 sorry)
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_symmetric_vieta_s4_chebotarev_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-3 under benchrec and emit exact JSON measurements
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_symmetric_vieta_s4_chebotarev_20261225/native/target/release/prime_vieta_s4
+      - --seeds
+      - research/prime_field_symmetric_vieta_s4_chebotarev_20261225/SEEDS.json
+      - --out
+      - research/prime_field_symmetric_vieta_s4_chebotarev_20261225/results/measurements.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_symmetric_vieta_s4_chebotarev_20261225/results/measurements.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: FALSIFIER-VIETA-S4-WIN
+      about: [Q2, Q3]
+      when: >-
+        Small-box S_4^{sym} solving exhibits replicated |Z| >= 3.0 e_3 non-uniformity,
+        cubic splitting excess above (N/p)^2/6, or all-3-roots-in-B hit excess above
+        (B/p)^3/6, OR vieta_s4_sym_ic beats rho_neg_w16 in fmul on >= 3/24 curves [pcc:unverified].
+      verdict: >-
+        Falsifier triggered: genuine Vieta-coordinate S_4 localization or ECDLP speedup detected [pcc:unverified].
+    - id: CLOSED-OBSTRUCTED-VIETA-WRAP-CHEBOTAREV-AMGM
+      about: [Q1, Q2, Q3, Q4]
+      when: >-
+        Panel 1 passes 100% exact identities and Chebotarev calibration; Panel 2
+        confirms mod-p wrap-around collapse and null e_3/splitting/hit distributions
+        across 32 curves; Panel 3 verifies 24/24 cold solves with 0/24 IC wins and
+        unconditional free-oracle AM-GM loss; Panel 4 proves >= 80 0-sorry Lean 4
+        theorems [pcc:unverified].
+      verdict: >-
+        CLOSED_OBSTRUCTED: exact algebraic compression (deg 12 -> 4, 540 -> 51
+        monomials) fails to survive mod-p wrap-around (B^3 > p), preserves exact
+        Chebotarev 1/6 splitting, and remains strictly bounded below by the
+        constructive m=3 free-oracle AM-GM ceiling 6 sqrt(2p) > 8 sqrt(p) [pcc:unverified].
+  invalidation:
+    - Any S_4^{sym} vs Sylvester resultant mismatch or S_4 permutation failure.
+    - Any Archimedean Cauchy box failure when B^3 < p.
+    - Any Panel 3 cold ECDLP recovery failing exact [k_rec]G == Q verification.
+    - Any sorry or non-standard axiom in lean/SymmetricVietaS4.lean.
+    - Benchrec wall time >= 20 s.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_symmetric_vieta_s4_chebotarev_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_symmetric_vieta_s4_chebotarev_20261225/results/measurements.json
+    - research/prime_field_symmetric_vieta_s4_chebotarev_20261225/REPORT.md
+    - research/prime_field_symmetric_vieta_s4_chebotarev_20261225/REPORT.svg
+    - research/prime_field_symmetric_vieta_s4_chebotarev_20261225/REPORT.pdf
+    - research/prime_field_symmetric_vieta_s4_chebotarev_20261225/otto_lab/ledger.jsonl
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-symmetric-vieta-s4-chebotarev
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
