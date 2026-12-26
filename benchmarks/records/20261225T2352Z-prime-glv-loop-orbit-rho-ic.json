@@ -1,0 +1,120 @@
+{
+  "branch": "research/prime-glv-loop-orbit-rho-ic-20261225",
+  "closed_utc": "2026-12-25T23:54:43+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_glv_loop_orbit_rho_ic_20261225/native/target/release/prime_glv_orbit",
+        "--seeds",
+        "research/prime_field_glv_loop_orbit_rho_ic_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-glv-loop-orbit-rho-ic/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T23:52:30+00:00",
+      "wall_s": 0.785
+    }
+  ],
+  "commit": "7978514de890ffe5af8e3b1836d8d839dc72ccd2",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T23:52:30+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-glv-loop-orbit-rho-ic"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T2352Z-prime-glv-loop-orbit-rho-ic",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "nonunit_ord_ratio_min",
+      "note": "Min ord_N(lambda)/sqrt(N) over 48 non-unit endomorphisms across 32 curves (14..24b); 48/48 > sqrt(N), slope +0.4626 [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 18.1238
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "glv2_pos_control_ms_speedup",
+      "note": "Mean GLV-2 k*P M+S speedup vs binary D&A (12 curves 16..24b, 49152/49152 parity, wall 1.3547x) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.6626
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "ic_inc_vs_glv2_ms_20b",
+      "note": "Incremental 1-add vs 4D fresh GLV-2 M+S dominance at 20b (wall 25.21x, Theta(log N)) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 25.2713
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "rho_w16_20b",
+      "note": "Matched W=16 Pollard rho S at 20b vs m=2 incremental IC S=13.345 (432/432 verified cold solves) [pcc:unverified]",
+      "reference": 13.345,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "S",
+      "value": 1.996
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "am3_pure_add_diff_max",
+      "note": "Max a=-3 pure-add M+S diff incl transport (0.00% per-step saving; <=4.82% on 25%-dbl stress walk) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "percent",
+      "value": 1.2489
+    }
+  ],
+  "problem": "prime_ecdlp",
+  "raw": [
+    {
+      "bytes": 32642,
+      "path": "benchmarks/20261225-prime-glv-loop-orbit-rho-ic/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/0c/0cd4a6e86a8ab78d3e58d53e48937d20ec7110d9ab298e1741c5aa8fe9dc0ba6",
+      "sha256": "0cd4a6e86a8ab78d3e58d53e48937d20ec7110d9ab298e1741c5aa8fe9dc0ba6",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_glv_loop_orbit_rho_ic_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_glv_loop_orbit_rho_ic_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-glv-loop-orbit-rho-ic",
+  "status": "measured",
+  "summary": "Wave 56D closes LEAD-STR-glv-gls-isogeny-loop-scalar-mult revisit_when: 56/56 units in {2,3,4,6}, 48/48 non-units > sqrt(N) (slope +0.4626), GLV-2 positive control 1.66x M+S / 1.35x wall (49152/49152 parity), incremental 1-add dominates fresh GLV-2 IC by 15.9x..25.3x M+S (432/432 verified cold solves), a=-3 gives 0.00% pure-add step saving, 53 Lean 4 theorems (0 sorry) [pcc:unverified]",
+  "validation": null
+}
