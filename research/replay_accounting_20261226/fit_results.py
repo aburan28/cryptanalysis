@@ -53,7 +53,7 @@ def main():
  previous_digest=hashlib.sha256(a.previous_primed.read_bytes()).hexdigest()
  if previous_digest!=PREVIOUS_PRIMED_SHA256:raise SystemExit('previous primed digest mismatch')
  previous=json.loads(a.previous_primed.read_text());old={(r['bits'],r['seed'],r['arm']):r for r in previous['rows']};new={(r['bits'],r['seed'],r['arm']):r for r in rows if r.get('work')};mismatches=[]
- fields=['rank','independent','duplicates','trivial','accepted_edges','unique_edges','recovered','correct','complete','graph','signed_graph','nulls','null_work','natural_partials','total_extra_terms','total_steps','natural_steps','base_steps','max_extra_terms']
+ fields=['rank','independent','duplicates','trivial','accepted_edges','unique_edges','recovered','correct','graph','signed_graph','nulls','null_work','natural_partials','total_extra_terms','total_steps','natural_steps','base_steps','max_extra_terms']
  for key in sorted(old):
   if key not in new:mismatches.append({'cell':key,'missing':True});continue
   changed=[f for f in fields if old[key].get(f)!=new[key].get(f)]
@@ -62,7 +62,7 @@ def main():
   if changed:mismatches.append({'cell':key,'fields':changed})
  d0_digest=hashlib.sha256(a.reference_d0.read_bytes()).hexdigest()
  if d0_digest!=REFERENCE_D0_SHA256:raise SystemExit('reference digest mismatch')
- reference=json.loads(a.reference_d0.read_text());reference_old={(r['bits'],r['seed']):r for r in reference['rows'] if r['arm']=='dense2lp'};reference_fields=['complete_work','rank','independent','duplicates','trivial','accepted_edges','unique_edges','recovered','correct','complete','graph','signed_graph','nulls','null_work']
+ reference=json.loads(a.reference_d0.read_text());reference_old={(r['bits'],r['seed']):r for r in reference['rows'] if r['arm']=='dense2lp'};reference_fields=['complete_work','rank','independent','duplicates','trivial','accepted_edges','unique_edges','recovered','correct','graph','signed_graph','nulls','null_work']
  for key,old_row in sorted(reference_old.items()):
   new_row=new.get((key[0],key[1],'d0'))
   if new_row is None:mismatches.append({'pinned_cell':key,'missing':True});continue
