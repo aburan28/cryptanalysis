@@ -649,6 +649,34 @@ an explicit evaluator. This screens filtration-only
 compression, not all auxiliary-characteristic
 algorithms. [pcc:unverified]
 
+The `ell|N` case has an explicit **direct-state
+tradeoff**. Write the finite abelian group as
+`J(F_p)=G_ell x G_prime_to_ell`, put
+`L_ell=#G_ell`, `M_ell=#G_prime_to_ell`, and let
+`h` be the largest cyclic `ell`-power factor of
+`G_ell` (take `h=1` if it is trivial). The group
+has at most `2g` cyclic factors, so
+
+`N=M_ell*L_ell<=M_ell*h^(2g)`,
+`max(M_ell,h)>=N^(1/(2g+1))
+ =p^(g/(2g+1)+o(1))`.
+
+Over an algebraic closure, direct Fourier
+localization of the prime-to-`ell` factor has
+`M_ell` character components. On a cyclic factor
+of order `h=ell^e`, its group algebra is
+`F_ell[t]/(t^h)` with `t=e_Q-1`, and the identity
+coefficient is a local residue involving the
+`t^(h-1)` coefficient; a direct truncated Taylor
+array has `h` entries. Thus a method that
+materializes all semisimple characters and the
+needed local jets has at least
+`p^(g/(2g+1)+o(1))` states in one of those two
+directions, whatever auxiliary characteristic
+is chosen. This does not lower-bound a compressed
+target-specific circuit that avoids such arrays.
+[pcc:unverified]
+
 The bounded digits do not automatically supply a
 standard balanced Wagner tree. Split the `B` digit
 positions into `t=2^a` disjoint blocks. Across all
