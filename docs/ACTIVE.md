@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Return zero directly for equal-operand subtraction during RREF and compare against the signed D0BN/P8BN incumbent (Kimi Code, started 2026-12-26, branch research/cancelling-rref-arithmetic-20261226)
 - [x] Replace general modular multiplication by -1 with exact modular negation during RREF and compare against the reduced D0BE/P8BE incumbent (Kimi Code, started 2026-12-26, branch research/signed-rref-arithmetic-20261226, PR #3675)
 - [x] Remove zero and unit no-op scalar operations during RREF while preserving exact pivot and replay semantics (Kimi Code, started 2026-12-26, branch research/reduced-rref-arithmetic-20261226, PR #3664)
 - [x] Skip zero-valued modular multiplications during sparse-aware rank normalization and compare against the combined D0BX/P8BX incumbent (Kimi Code, started 2026-12-26, branch research/sparse-rank-normalization-20261226, PR #3655)
