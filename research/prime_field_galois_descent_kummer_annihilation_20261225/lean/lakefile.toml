@@ -1,0 +1,6 @@
+name = "prime_galois_descent_kummer"
+version = "0.1.0"
+defaultTargets = ["PrimeGaloisDescentKummer"]
+
+[[lean_lib]]
+name = "PrimeGaloisDescentKummer"
