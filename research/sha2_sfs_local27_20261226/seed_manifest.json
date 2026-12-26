@@ -1,0 +1,32 @@
+{
+  "schema": "isogeny-labs/experiment-seeds/v1",
+  "study_id": "sha2-sfs-local27-20261226",
+  "master_seed_hex": "70b375014fa9e792709c439dc56b28a66133f97215ffba49b7d9d718c6548416",
+  "derivation": "HMAC-SHA256(key=master_seed_bytes, message=UTF-8 label); take first 8 digest bytes as unsigned big-endian u64",
+  "prng": "cryptanalysis/sat.rs Solver::scramble_saved_phases at b1de2d6d3: seed plus 0x9e3779b97f4a7c15, SplitMix64 finalizer, OR 1; xorshift64 (<<13, >>7, <<17) with u64 wrapping per variable; saved phase is low bit",
+  "seed_width_bits": 64,
+  "seed_encoding": "unsigned decimal in CLI and JSON; Rust u64",
+  "reuse": "same derived seed reused intentionally for each arm at a replicate; CNF changes mean phase streams are not identical workloads, and no runtime comparison is claimed",
+  "seeds": [
+    {
+      "replicate": 1,
+      "label": "isogeny-labs/experiment-seeds/v1|sha2-sfs-local27-20261226|replicate=1|phase=sat|stream=initial-phases",
+      "seed_u64": 17165181016516802601
+    },
+    {
+      "replicate": 2,
+      "label": "isogeny-labs/experiment-seeds/v1|sha2-sfs-local27-20261226|replicate=2|phase=sat|stream=initial-phases",
+      "seed_u64": 8340546643882791663
+    },
+    {
+      "replicate": 3,
+      "label": "isogeny-labs/experiment-seeds/v1|sha2-sfs-local27-20261226|replicate=3|phase=sat|stream=initial-phases",
+      "seed_u64": 17307401737631859585
+    },
+    {
+      "replicate": 4,
+      "label": "isogeny-labs/experiment-seeds/v1|sha2-sfs-local27-20261226|replicate=4|phase=sat|stream=initial-phases",
+      "seed_u64": 4918088331666625604
+    }
+  ]
+}
