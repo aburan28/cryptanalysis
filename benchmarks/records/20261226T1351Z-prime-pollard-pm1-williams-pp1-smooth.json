@@ -1,0 +1,200 @@
+{
+  "branch": "research/prime-pollard-pm1-williams-pp1-smooth-20261225",
+  "closed_utc": "2026-12-26T13:53:56+00:00",
+  "commands": [
+    {
+      "argv": [
+        "timeout",
+        "30",
+        "research/prime_field_pollard_pm1_williams_pp1_smooth_20261225/native/target/release/prime_ppw1_wall",
+        "--seeds",
+        "research/prime_field_pollard_pm1_williams_pp1_smooth_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-pollard-pm1-williams-pp1-smooth/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T13:51:16+00:00",
+      "wall_s": 0.508
+    }
+  ],
+  "commit": "4b2717d29214e44bc0afe08879410df8e5373c51",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T13:51:16+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-pollard-pm1-williams-pp1-smooth"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1351Z-prime-pollard-pm1-williams-pp1-smooth",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "p1a_pm1_rsa_ops_slope",
+      "note": "Panel 1A Pollard p-1 RSA factoring OLS ops slope (16/16 28b..52b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.0452,
+        0.07
+      ],
+      "unit": "ratio",
+      "value": 0.0576
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "p1a_fpstar_ph_ops_slope",
+      "note": "Panel 1A F_p^* Pohlig-Hellman OLS ops slope (1600/1600 targets)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.1181,
+        0.1548
+      ],
+      "unit": "ratio",
+      "value": 0.1364
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "p1b_pp1_rsa_ops_slope",
+      "note": "Panel 1B Williams p+1 RSA factoring OLS ops slope (16/16 28b..52b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.0307,
+        0.2273
+      ],
+      "unit": "ratio",
+      "value": 0.129
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "p1b_t2_ph_ops_slope",
+      "note": "Panel 1B T_2(F_p) Pohlig-Hellman OLS ops slope (1600/1600 targets + trace parity)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.1156,
+        0.1514
+      ],
+      "unit": "ratio",
+      "value": 0.1335
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "p2_smooth_ec_ph_ops_slope",
+      "note": "Panel 2 Smooth-#E E(F_p) EC Pohlig-Hellman OLS ops slope (16/16 curves, 800/800)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.0816,
+        0.1548
+      ],
+      "unit": "ratio",
+      "value": 0.1182
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 32,
+      "name": "p3b_smooth_mean_auc_lsb",
+      "note": "Panel 3B exact O(log p) F_p*/T_2 coordinate-oracle mean ROC AUC (0/32 leaks, 32000 dlogs)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.5053
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 48,
+      "name": "p3c_rho_pooled_ops_slope",
+      "note": "Panel 3C 3-cohort matched W=16 negation Pollard rho pooled OLS slope (192/192)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4502,
+        0.6328
+      ],
+      "unit": "ratio",
+      "value": 0.5415
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 192,
+      "name": "p3c_rho_max_abs_welch_z",
+      "note": "Panel 3C max |Welch Z| across 3 pairwise cohort comparisons (all < 2.0)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.5845
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 48,
+      "name": "p3c_rho_peak_bytes",
+      "note": "Panel 3C O(1) Brent W=16 negation Pollard rho peak RAM",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "bytes",
+      "value": 576.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "Clean-tree zero-dep Rust probe wall time (Panels 1-4)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.508
+    }
+  ],
+  "problem": "ecdlp:prime-pollard-pm1-williams-pp1-smooth",
+  "raw": [
+    {
+      "bytes": 38046,
+      "path": "benchmarks/20261225-prime-pollard-pm1-williams-pp1-smooth/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/a6/a661dca03c44f9b53935cc0256d48afb535a975aba7768abf6a3dbf53c3c3a8f",
+      "sha256": "a661dca03c44f9b53935cc0256d48afb535a975aba7768abf6a3dbf53c3c3a8f",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_pollard_pm1_williams_pp1_smooth_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_pollard_pm1_williams_pp1_smooth_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-pollard-pm1-williams-pp1-smooth",
+  "status": "measured",
+  "summary": "Wave 97C dual-smoothness independence wall confirmed: 32/32 RSA factors + 3200/3200 F_p*/T_2 PH + 800/800 smooth-EC PH collapse (OLS 0.06-0.14) vs 48/48 prime-order E(F_p) Hasse dual-coprime, 32000/32000 exact coord dlogs (0/32 leaks, 0/32 cold hits), 192/192 W=16 rho (OLS 0.5415, max|Z|=0.5845, 576 B), 162 Lean 4 theorems (0 sorry) [pcc:unverified].",
+  "validation": null
+}
