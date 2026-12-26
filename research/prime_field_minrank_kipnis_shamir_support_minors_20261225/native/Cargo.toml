@@ -1,0 +1,8 @@
+[package]
+name = "prime_minrank_ks_sm"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "prime_minrank_ks_sm"
+path = "src/main.rs"
