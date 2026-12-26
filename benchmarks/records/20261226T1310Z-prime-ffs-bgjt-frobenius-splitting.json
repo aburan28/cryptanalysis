@@ -1,0 +1,215 @@
+{
+  "branch": "research/prime-ffs-bgjt-frobenius-splitting-20261225",
+  "closed_utc": "2026-12-26T13:13:27+00:00",
+  "commands": [
+    {
+      "argv": [
+        "timeout",
+        "30",
+        "research/prime_field_ffs_bgjt_frobenius_splitting_20261225/native/target/release/prime_ffs_bgjt_frobenius_wall",
+        "--seeds",
+        "research/prime_field_ffs_bgjt_frobenius_splitting_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-ffs-bgjt-frobenius-splitting/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T13:10:51+00:00",
+      "wall_s": 0.596
+    }
+  ],
+  "commit": "1d3e8b9b4f394795724eccf9c4064ba564ddda62",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T13:10:50+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-ffs-bgjt-frobenius-splitting"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1310Z-prime-ffs-bgjt-frobenius-splitting",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 12,
+      "name": "p1_f2n_ffs_verified",
+      "note": "Panel 1 live F_{2^n}^* Coppersmith/FFS prime-subgroup solves verified (12/12)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 12.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "p1_f2n_ffs_ols_slope",
+      "note": "Panel 1 F_{2^n}^* FFS trial-count OLS slope vs n (strictly < 0.35 << 0.50)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.226135,
+        0.401309
+      ],
+      "unit": "ratio",
+      "value": 0.313722
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 48,
+      "name": "p1_f2n_rho_ols_slope",
+      "note": "Panel 1 matched F_{2^n}^* W=16 Pollard rho OLS slope vs n (~0.50)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.415769,
+        0.570932
+      ],
+      "unit": "ratio",
+      "value": 0.493351
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 1,
+      "name": "p1_speedup_22b",
+      "note": "Panel 1 F_{2^22}^* matched rho ops / FFS trials speedup",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 41.24187
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 1280,
+      "name": "p2_bgjt_splits_verified",
+      "note": "Panel 2 exact Joux-BGJT Frobenius splitting identities A^q - A == prod(A - c) verified across 16 F_{q^n} fields (0 trial divisions)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1280.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 16,
+      "name": "p2_bgjt_full_rank_fields",
+      "note": "Panel 2 full-rank F_r linear-factor matrices with self-verified logs across 16 F_{q^n} fields",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 16.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 28000,
+      "name": "p3a_frob_annihilated",
+      "note": "Panel 3A cold E(F_p) targets satisfying x(Q)^p - x(Q) == 0 mod p and pi_p(Q) == Q (28,000/28,000 = 100.0%)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 28000.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112000,
+      "name": "p3b_valid_ec_relations",
+      "note": "Panel 3B non-trivial base-B (B in {2,3,5,7}) digit-polynomial smooth factorizations yielding valid E(F_p) group relations (0/112,000)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 28000,
+      "name": "p3c_min_carry_mul_mismatch",
+      "note": "Panel 3C minimum base-B polynomial multiplication mismatch rate across B in {2,3,5,7} (> 0.999 vs 0.000 in F_2[t])",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.999607
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 112,
+      "name": "p4_cold_ec_rho_verified",
+      "note": "Panel 4 cold E(F_p) W=16 negation Pollard rho solves verified (112/112, O(1) RAM = 576 B)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 112.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_cold_ec_rho_ols_slope",
+      "note": "Panel 4 cold E(F_p) W=16 negation Pollard rho OLS slope vs log2(N)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.428174,
+        0.589442
+      ],
+      "unit": "ratio",
+      "value": 0.508808
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_cold_ec_rho_mean_s",
+      "note": "Panel 4 cold E(F_p) W=16 negation Pollard rho mean S = ops / sqrt(N)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "S",
+      "value": 1.782443
+    }
+  ],
+  "problem": "PRIME-FUNCTION-FIELD-SIEVE-BGJT-FROBENIUS-SPLITTING-EC-20261225",
+  "raw": [
+    {
+      "bytes": 20612,
+      "path": "benchmarks/20261225-prime-ffs-bgjt-frobenius-splitting/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/32/32c50487eadd31f9a53ab0784d48fc89addab355764d4990bcb10d9f201f300a",
+      "sha256": "32c50487eadd31f9a53ab0784d48fc89addab355764d4990bcb10d9f201f300a",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_ffs_bgjt_frobenius_splitting_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_ffs_bgjt_frobenius_splitting_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-ffs-bgjt-frobenius-splitting",
+  "status": "measured",
+  "summary": "Wave 95B CLOSED_OBSTRUCTED: P1 F_{2^n}^* FFS 12/12 OLS 0.3137 vs rho 0.4934 (41.24x at 22b), P2 BGJT 16/16 (1280/1280 splits, 0 TD), P3A 28000/28000 n=1 annih, P3B 0/112000 EC rels (AUC~0.50, MI<=0.0004b), P3C >99.96% carry mul mismatch vs 0% F_2[t], P4 rho 112/112 OLS 0.5088 vs 0/28 probes, 197 Lean 4 theorems (0 sorry) [pcc:unverified]",
+  "validation": null
+}
