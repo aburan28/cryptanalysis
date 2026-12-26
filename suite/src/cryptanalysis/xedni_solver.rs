@@ -795,6 +795,97 @@ fn row_hermite_full_rank(
     Ok(rows)
 }
 
+/// Sufficient exact certificate for relations in an integer coefficient box.
+/// The caller supplies a full-rank row basis for a lattice containing every
+/// exact relation and a separately justified integer span of known relations.
+/// The certificate makes no claim outside the stated coefficient box.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct BoundedRelationSpanCertificate {
+    pub excluded: bool,
+    pub unexcluded_directions: usize,
+    /// Largest box radius excluded by this criterion. `None` means every
+    /// basis direction is already in the known span, so no radius limit applies.
+    pub exclusion_radius: Option<BigInt>,
+}
+
+/// A relation `v` in the box has integral coordinates `v B^{-1}` in the
+/// supplied lattice basis `B`. For each basis direction outside the known
+/// integer span, `|v_i| <= h` gives `|(v B^{-1})_j| <= h ||B^{-1}_{*,j}||_1`.
+/// A strict upper bound below one forces that integral coordinate to zero.
+/// This excludes every relation outside the known span if it holds for all
+/// such directions. Failure of the sufficient bound is inconclusive.
+pub fn certify_bounded_relation_span(
+    basis: &[Vec<BigInt>],
+    known_relations: &[Vec<BigInt>],
+    max_coeff_abs: u64,
+) -> Result<BoundedRelationSpanCertificate, String> {
+    let n = basis.len();
+    if n == 0
+        || basis.iter().any(|row| row.len() != n)
+        || known_relations.iter().any(|row| row.len() != n)
+    {
+        return Err("relation basis must be nonempty and square with matching known rows".into());
+    }
+    let mut checkpoint = || Ok(());
+    let known_hnf = row_hermite_full_rank(known_relations.to_vec(), n, &mut checkpoint)?;
+    let mut augmented = vec![vec![BigRational::zero(); 2 * n]; n];
+    for row in 0..n {
+        for col in 0..n {
+            augmented[row][col] = BigRational::from_integer(basis[row][col].clone());
+        }
+        augmented[row][n + row] = BigRational::one();
+    }
+    for col in 0..n {
+        let pivot = (col..n)
+            .find(|&row| !augmented[row][col].is_zero())
+            .ok_or_else(|| "relation lattice basis is singular".to_string())?;
+        augmented.swap(col, pivot);
+        let lead = augmented[col][col].clone();
+        for entry in &mut augmented[col] {
+            *entry /= &lead;
+        }
+        let pivot_row = augmented[col].clone();
+        for row in 0..n {
+            if row == col {
+                continue;
+            }
+            let factor = augmented[row][col].clone();
+            if factor.is_zero() {
+                continue;
+            }
+            for (entry, pivot_entry) in augmented[row].iter_mut().zip(&pivot_row) {
+                *entry -= &factor * pivot_entry;
+            }
+        }
+    }
+    let limit = BigRational::from_integer(BigInt::from(max_coeff_abs));
+    let mut unexcluded_directions = 0;
+    let mut exclusion_radius: Option<BigInt> = None;
+    for direction in 0..n {
+        let mut rows = known_hnf.clone();
+        rows.push(basis[direction].clone());
+        if row_hermite_full_rank(rows, n, &mut checkpoint)? == known_hnf {
+            continue;
+        }
+        let dual_l1 = (0..n)
+            .map(|coordinate| augmented[coordinate][n + direction].abs())
+            .sum::<BigRational>();
+        if dual_l1.is_zero() {
+            return Err("inverse relation lattice has a zero dual column".into());
+        }
+        let radius: BigInt = (dual_l1.denom() - BigInt::one()) / dual_l1.numer();
+        exclusion_radius = Some(exclusion_radius.map_or(radius.clone(), |old| old.min(radius)));
+        if &limit * dual_l1 >= BigRational::one() {
+            unexcluded_directions += 1;
+        }
+    }
+    Ok(BoundedRelationSpanCertificate {
+        excluded: unexcluded_directions == 0,
+        unexcluded_directions,
+        exclusion_radius,
+    })
+}
+
 /// Exact Zassenhaus intersection `rowspan_Z(b1) \cap rowspan_Z(b2)` of two `r x r` lattices.
 fn intersect_full_rank_lattices(
     b1: &[Vec<BigInt>],
@@ -2985,6 +3076,41 @@ mod tests {
         assert!(all_known.excluded);
         assert_eq!(all_known.exclusion_radius, None);
         assert!(certify_bounded_relation_span(&[vec![BigInt::from(0)]], &[], 1).is_err());
+    }
+
+    #[test]
+    fn bounded_relation_span_certificate_handles_skipped_hnf_pivots_and_row_swaps() {
+        // The known row has no leading-column pivot. At radius ten only the
+        // first lattice direction is unresolved; the known second is skipped.
+        let diagonal = vec![vec![10.into(), 0.into()], vec![0.into(), 10.into()]];
+        let trailing_known = vec![diagonal[1].clone()];
+        let below = certify_bounded_relation_span(&diagonal, &trailing_known, 9).unwrap();
+        assert!(below.excluded);
+        assert_eq!(below.exclusion_radius, Some(9.into()));
+        let at_boundary = certify_bounded_relation_span(&diagonal, &trailing_known, 10).unwrap();
+        assert!(!at_boundary.excluded);
+        assert_eq!(at_boundary.unexcluded_directions, 1);
+
+        // This inverse needs a row swap; the relevant dual norm is 3/10,
+        // so the strict integer exclusion radius is three.
+        let swapped = vec![vec![0.into(), 5.into()], vec![2.into(), 1.into()]];
+        let first_only = vec![swapped[1].clone()];
+        let below = certify_bounded_relation_span(&swapped, &first_only, 3).unwrap();
+        assert!(below.excluded);
+        assert_eq!(below.exclusion_radius, Some(3.into()));
+        let at_boundary = certify_bounded_relation_span(&swapped, &first_only, 4).unwrap();
+        assert_eq!(at_boundary.unexcluded_directions, 1);
+
+        let empty_known = certify_bounded_relation_span(&swapped, &[], 0).unwrap();
+        assert!(empty_known.excluded);
+        assert_eq!(empty_known.exclusion_radius, Some(1.into()));
+        assert_eq!(
+            certify_bounded_relation_span(&swapped, &[], 2)
+                .unwrap()
+                .unexcluded_directions,
+            1
+        );
+        assert!(certify_bounded_relation_span(&diagonal, &[vec![1.into()]], 1).is_err());
     }
 
     /// Exact above 2^52 and saturating near 2^64.
