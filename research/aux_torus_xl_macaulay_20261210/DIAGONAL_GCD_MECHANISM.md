@@ -1,11 +1,11 @@
 # Diagonal gcd mechanism and even-`N` replacement rule
 
-- **Date:** 2026-12-22; local valuation argument added 2026-12-23; replacement derivation added 2026-12-24; endpoint-residue collision added 2026-12-25; general-even-`N` rule, `N=16` replay, and secondary-collision layer added 2026-12-26
-- **Status:** generic exponent template, the `N=8` replacement factors, and the general even-`N` replacement-degree rule have local derivations; the full template and degree rule are replayed at `N=16`, where a new secondary-collision layer is identified
+- **Date:** 2026-12-22; local valuation argument added 2026-12-23; replacement derivation added 2026-12-24; endpoint-residue collision added 2026-12-25; general-even-`N` rule, `N=16` replay, secondary-collision layer, and collision-relation identification added 2026-12-26
+- **Status:** generic exponent template, the `N=8` replacement factors, and the general even-`N` replacement-degree rule have local derivations; the full template and degree rule are replayed at `N=16`, and the secondary collisions are identified as summation-relation loci
 - **Scope:** determinant/top-cofactor gcd of toy Chebyshev quotients; no PCC, deployed-curve, or cube-root claim
 - **Source:** `suite/examples/aux_torus_diagonal_gcd_replay.rs`
-- **Source SHA-256:** `71e2a8df426e3ff2647dcd3be5c4759b0eb3c113dec2af68c61f326c8c55428f`
-- **Replay-output SHA-256:** `01c307e4999c4676e5724dc8efb0733e7fba89037e14c99cb5c161012d807d06`
+- **Source SHA-256:** `0bf8c1515798e2fccc2f6da8f51c5dd4435beb2e8e516b5e6fabcae665604352`
+- **Replay-output SHA-256:** `53e53cab5282bc8c98e6d0ab5aa0396bad8419eedae2dca12569dae410897ec7`
 
 ## Setup
 
@@ -287,16 +287,65 @@ of its three roots is shared by two off-diagonal quadratics: `F_{-1,58}` and
 "rectangle" `{-1} x {0,58,634}`: each shared root enters the gcd once from
 each of the two overlapping quadratics, hence the square.
 
-The corrected genericity hypothesis for the degree rule is therefore
-stronger than split-factor coprimality: the full off-diagonal family
-`{F_rs : r != s roots}` must be pairwise coprime.  Equivalently, all
-resultants `Res_x(F_rs, F_r's')` for distinct unordered pairs must be
-nonzero.  This is still a Zariski-open condition on `(a,b)`, but the number
-of pair conditions grows like `N^4`, so secondary collisions become visible
-exactly when `|D_N|` supports rectangle configurations (`N>=16` for the
-endpoint line; the `N=8` special `a=1` zero-root enlargement is the diagonal
-instance `F_1,1`/`F_-1,-1` of the same mechanism).  Deriving the
-rectangle-collision locus `Res_x(F_rs, F_r's')=0` explicitly is open.
+### Secondary collisions are summation-relation loci
+
+The rectangle structure has an exact group-law meaning.  Write `P_u` for a
+point on `E: y^2=Q(u)` with x-coordinate `u` (over an algebraic closure).
+The two roots of `F_rs` are `x(P_r + P_s)` and `x(P_r - P_s)`, so two
+off-diagonal quadratics share a root if and only if a signed sum relation
+
+```text
+±P_r ± P_s ± P_{r'} ± P_{s'} = O
+```
+
+holds.  Consequently, for disjoint pairs, `Res_x(F_rs, F_{r's'})` is the
+fourth Semaev polynomial `S4(r,s,r',s')` up to leading factors: the
+rectangle-collision locus is exactly the 4-summation-relation locus on root
+quadruples.  For adjacent pairs `F_{r,s}, F_{r,t}` sharing the root
+`x(2*P_r)` instead, the condition is the weighted relation
+
+```text
+2*P_r = ∓P_s ± P_t,
+```
+
+a "doubling hits a pair-sum" locus.  Both types appear in the `N=16`
+endpoint anomalies over `p=991`, with explicit relations verified by group
+law in `F_991^2` (delta=3) inside the Rust replay:
+
+```text
+a=1 (b=-2):  P_0 + P_58 + P_634 - P_{-1} = O     rectangle {0,58,634,-1}
+a=2 (b=-3):  P_58 - 2*P_781 + P_933 = O          triangle {58,781,933}
+a=4 (b=-5):  P_0 - 2*P_357 + P_634 = O           triangle {0,357,634}
+a=4 (b=-5):  P_210 + P_357 - 2*P_933 = O         triangle {210,357,933}
+```
+
+One 4-term relation forces all three complementary partitions simultaneously
+(`F_{0,58}`∩`F_{634,-1}`, `F_{0,634}`∩`F_{58,-1}`, `F_{0,-1}`∩`F_{58,634}`),
+which is why the `a=1` extra factor is a *square* of the cubic of shared
+roots: each relation contributes its three shared roots twice.  The torus
+indices of the roots are `u_k` with `k=0..8` (`1,933,781,634,0,357,210,58,-1`);
+the `a=1` relation has the index analog `4+7-3 ≡ 8 (mod 16)`, but the
+weighted triangle relations have no index analog, so this is recorded as a
+curiosity, not a mechanism.
+
+### Collision accounting
+
+The counting is favorable to the certificate program.  With `K=N/2+1`
+roots, the number of rectangle conditions is `C(K,4)=O(N^4)` (each 4-term
+relation kills its three partitions at once) and the number of adjacent
+triangle conditions is `K*C(K-1,2)=O(N^3)`.  Every condition is a polynomial
+of `O(1)` degree in `(a,b)`: `S4` has degree 4 in each `x_i` and its
+coefficients have degree at most 4 in `(a,b)`, while the weighted conditions
+come from the same bounded resultants.  At the target scale `N~r^(1/3)`,
+`p~r`, a random curve therefore satisfies `O(N^4/p)=O(N)` rectangle
+conditions and `O(N^3/p)=O(1)` triangle conditions in expectation.  Each
+collision costs `O(1)` gcd degrees, so the expected total degree loss is
+`O(N)` against the `Theta(N^2)` template degree — a lower-order perturbation
+of the certificate degrees.  Markov's inequality gives collision count
+`<=N^(1+epsilon)` on all but an `o(1)` fraction of curves.  What remains
+open is cheap certification for a *fixed* deployed curve: verifying zero (or
+few) collisions directly costs `O(N^4)` `S4` evaluations, and a structural
+bound on collisions per curve is not yet available.
 
 The replay verifies the square structure directly: `extra` divides the
 actual gcd, `deg extra=6`, and `extra = gcd(extra, extra')^2`.
@@ -436,11 +485,12 @@ cargo +1.88.0 check --example aux_torus_diagonal_gcd_replay
 
 The replay checks the generic template and all stable replacement cases over
 `p=191`; it rechecks the interior and endpoint replacements over `p=239`.  The
-2026-12-26 replay schema `aux-torus-diagonal-gcd-replay/v3` adds the `N=4`
+2026-12-26 replay schema `aux-torus-diagonal-gcd-replay/v4` adds the `N=4`
 generic and endpoint controls for the general even-`N` degree rule, the full
 `N=16` replay over `p=991` (generic, endpoint, interior, and zero-root
-profiles), and the square-structure check of the `N=16` endpoint `a=1`
-secondary collision.  The discriminant, derivative-vanishing, endpoint-product,
+profiles), the square-structure check of the `N=16` endpoint `a=1` secondary
+collision, and the `F_991^2` group-law verification of the four collision
+relations above (one rectangle, three triangles).  The discriminant, derivative-vanishing, endpoint-product,
 interior-product, and zero-root-product identities added on 2026-12-24 were
 rechecked symbolically.  The endpoint normalizers and residue cancellation
 added on 2026-12-25 were also rechecked symbolically.  Known small-modulus
@@ -464,14 +514,18 @@ replay.  The double-root count also gives a general even-`N` replacement-degree
 rule, replayed at `N=4`, `N=8`, and now in full at `N=16` over `p=991`.
 
 The `N=16` replay also shows that the degree rule's genericity hypotheses must
-include pairwise coprimality of the whole off-diagonal `F_rs` family: rectangle
-collisions `Res_x(F_rs, F_r's')=0` add squared shared-root factors to the gcd
-(degree `+6` at `a=1,2` and `+12` at `a=4` on the `p=991` endpoint line).  The
-rectangle-collision locus is not yet derived explicitly.
+include pairwise coprimality of the whole off-diagonal `F_rs` family, and it
+identifies the failure modes explicitly: rectangle collisions are 4-summation
+relations (`Res_x(F_rs, F_r's')=S4(r,s,r',s')`) and adjacent-triangle
+collisions are weighted `2*P_r = ∓P_s ± P_t` relations.  The collision count
+is `O(N^4)` conditions of `O(1)` degree each, so collisions are an `O(N)`
+expected degree perturbation against the `Theta(N^2)` template at scale
+`N~r^(1/3)`, not a threat to the certificate degree asymptotics; cheap
+fixed-curve certification of the collision count is the remaining gap.
 
 This still does not establish an `O(r^(1/3))` single-target algorithm or an
 auxiliary-torus impossibility result.  The next discriminating obligations are
-an explicit description of the rectangle-collision locus (at least its degree
-in `(a,b)` as a function of `N`, which feeds the single-target exceptional-set
+a structural bound on summation relations per curve (or an explicit
+rectangle-locus degree formula feeding the single-target exceptional-set
 count) and repository-native rank-profile generator replay; overlapping-line
 cases remain separate.
