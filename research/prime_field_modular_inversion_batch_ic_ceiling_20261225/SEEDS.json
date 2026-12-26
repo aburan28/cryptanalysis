@@ -1,0 +1,48 @@
+{
+  "study_id": "PRIME-MODULAR-INVERSION-BATCH-IC-CEILING-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T03:35:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612256801,
+  "streams": {
+    "panel1_arith_curves": 202612256811,
+    "panel1_arith_ops": 202612256812,
+    "panel1_batch_inv": 202612256813,
+    "panel2_shootout_curves": 202612256821,
+    "panel2_rho_scale_curves": 202612256822,
+    "panel2_target_scalars": 202612256823,
+    "panel2_ic_walks": 202612256824,
+    "panel2_rho_walks": 202612256825,
+    "panel2_wiedemann": 202612256826
+  },
+  "panel1_params": {
+    "curve_bits": [14, 14, 16, 16, 18, 18, 20, 20, 22, 22, 24, 24],
+    "field_ops_per_curve": 2500,
+    "curve_ops_per_curve": 1200,
+    "batch_sizes": [1, 8, 32, 64],
+    "batch_inv_trials_per_size": 32,
+    "batch_timing_repeats": 5
+  },
+  "panel2_shootout_bits": [
+    12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 20, 20
+  ],
+  "panel2_rho_extra_bits": [
+    22, 22, 24, 24
+  ],
+  "panel2_params": {
+    "targets_per_curve": 4,
+    "batch_width": 64,
+    "rho_walk_width": 16,
+    "rho_dp_table_slots": 512,
+    "inv_weight_ops30": 30,
+    "ic_m2_naive_fb_scale": 0.90,
+    "ic_m2_eng_fb_scale": 0.48,
+    "ic_m2_eng_lp1_ratio": 1.0,
+    "ic_m3_eng_fb_scale": 1.20
+  },
+  "panel3_params": {
+    "bit_lengths": [16, 20, 24, 32, 48, 64, 96, 128, 192, 256],
+    "speedup_factors_k": [1, 10, 100, 10000, 1000000],
+    "ideal_exponents": [0.6666666666666666, 0.75, 0.8]
+  }
+}
