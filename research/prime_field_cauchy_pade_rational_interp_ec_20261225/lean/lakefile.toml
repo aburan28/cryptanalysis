@@ -1,0 +1,6 @@
+name = "cauchyPadeRationalInterpEcWall"
+version = "0.1.0"
+defaultTargets = ["CauchyPadeRationalInterpEcWall"]
+
+[[lean_lib]]
+name = "CauchyPadeRationalInterpEcWall"
