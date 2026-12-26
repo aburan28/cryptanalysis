@@ -1,0 +1,6 @@
+name = "cayleyGraphCheegerAstarMetricEcWall"
+version = "0.1.0"
+defaultTargets = ["CayleyGraphCheegerAstarMetricEcWall"]
+
+[[lean_lib]]
+name = "CayleyGraphCheegerAstarMetricEcWall"
