@@ -5,6 +5,7 @@
 //! closed form into a coordinate-only scalar extractor; the identities alone
 //! are not an attack.
 
+pub mod deformation_eds;
 pub mod periodic_eds;
 
 use crate::cryptanalysis::weak_curves::arith::{is_probable_prime, AffinePoint, Ec};

@@ -161,7 +161,7 @@ fn eds_at(
     Ok((block.terms[3].clone(), steps))
 }
 
-fn periodic_phi(
+pub(super) fn periodic_phi(
     ring: &Ring,
     point: &(BigUint, BigUint),
     order: u64,
