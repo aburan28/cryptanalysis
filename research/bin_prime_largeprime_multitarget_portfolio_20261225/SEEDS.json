@@ -1,0 +1,58 @@
+{
+  "study_id": "BIN-PRIME-LARGEPRIME-MULTITARGET-PORTFOLIO-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T00:35:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612256001,
+  "streams": {
+    "panel1_fp_safe_primes": 202612256011,
+    "panel1_fp_targets": 202612256012,
+    "panel1_fp_solvers": 202612256013,
+    "panel2_ep_curve_gen": 202612256021,
+    "panel2_ep_targets": 202612256022,
+    "panel2_ep_solvers": 202612256023,
+    "panel2_koblitz_targets": 202612256024,
+    "panel2_koblitz_solvers": 202612256025,
+    "panel3_ep_curve_gen": 202612256031,
+    "panel3_batch_targets": 202612256032,
+    "panel3_batch_solvers": 202612256033,
+    "panel3_portfolio_sim": 202612256034
+  },
+  "panel1_fp_star": {
+    "bit_sizes": [24, 26, 28, 32],
+    "primes_per_bit_size": 3,
+    "targets_per_prime": 3,
+    "rho_replicates": 4
+  },
+  "panel2_ep_curves": {
+    "bit_sizes": [14, 16, 18, 20],
+    "curves_per_bit_size": 3,
+    "targets_per_curve": 3,
+    "rho_replicates": 8,
+    "rho_walks": 16
+  },
+  "panel2_koblitz_curves": [
+    {"id": "K17_a1_t3", "n": 17, "a": 1, "poly_hex": "0x20009", "cofactor": 2, "r": 65587},
+    {"id": "K17_a1_t5", "n": 17, "a": 1, "poly_hex": "0x20021", "cofactor": 2, "r": 65587},
+    {"id": "K19_a0_p",  "n": 19, "a": 0, "poly_hex": "0x80027", "cofactor": 4, "r": 130873},
+    {"id": "K19_a1_p",  "n": 19, "a": 1, "poly_hex": "0x80027", "cofactor": 2, "r": 262543},
+    {"id": "K23_a0_t5", "n": 23, "a": 0, "poly_hex": "0x800021", "cofactor": 4, "r": 2095853},
+    {"id": "K23_a1_t5", "n": 23, "a": 1, "poly_hex": "0x800021", "cofactor": 2, "r": 4196903}
+  ],
+  "panel3_multi_target": {
+    "ep_bit_sizes": [14, 15, 16, 18],
+    "ep_curves_per_bit_size": 3,
+    "batch_sizes": [1, 4, 16, 64],
+    "rho_replicates_l1": 16,
+    "rho_replicates_batch": 8,
+    "portfolio_p_ic_grid": [0.0, 0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 0.9, 1.0],
+    "portfolio_seq_cutoffs": [0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 3.0],
+    "nwue_control": {
+      "low_val": 1.0,
+      "high_val": 100.0,
+      "p_low": 0.5,
+      "t_ic": 60.0,
+      "cutoff_t0": 2.0
+    }
+  }
+}

@@ -1,0 +1,210 @@
+schema: crypto.experiment/v1
+id: EXP-BPLM-001
+version: 1
+title: Prime-field E(F_p) and binary Koblitz E_a(F_{2^n}) 1LP/2LP large-prime graph-cycle IC and multi-target batch IC / restart portfolios vs Kuhn-Struik batch rho
+status: draft
+owner: antigravity-wave60a
+created: "2026-12-26"
+tags:
+  - ecdlp
+  - index-calculus
+  - large-prime-variants
+  - double-large-prime
+  - multi-target
+  - kuhn-struik-rho
+  - restart-portfolio
+  - binary-koblitz
+  - prime-field
+  - lean4
+links:
+  protocol: research/bin_prime_largeprime_multitarget_portfolio_20261225/PROTOCOL.md
+  results: research/bin_prime_largeprime_multitarget_portfolio_20261225/REPORT.md
+question:
+  summary: >-
+    Resolve and close LEAD-ICB-large-prime-variants and LEAD-ICB-multi-target-and-portfolio
+    via live, 100%-verified zero-dep Rust solvers across (1) an F_p^* 24..32b safe-prime
+    0LP/1LP/2LP positive control, (2) 12 prime-order E(F_p) (14..20b) and 6 binary Koblitz
+    E_a(F_{2^n}) (n in {17,19,23}) 0LP/1LP/2LP graph-cycle IC solvers vs matched W=16 Pollard
+    rho, (3) L in {1,4,16,64} multi-target Batch IC and IC+rho restart portfolios vs Batch
+    Kuhn-Struik Pollard rho, and (4) a >=55-theorem zero-dep Lean 4 v4.34.1 formalization
+    [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        On 12 safe primes p = 2q + 1 (24..32b, 36 targets), do live 1LP and 2LP graph-cycle
+        F_p^* index-calculus solvers cut relation-collection trials by >= 2x-5x vs 0LP and
+        achieve strictly sub-rho scaling beating matched F_p^* Pollard rho [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 12 prime-order E(F_p) curves (14..20b) and 6 binary Koblitz curves E_a(F_{2^n})
+        (n in {17,19,23}), do live scalar-blind 1LP/2LP graph-cycle IC solvers break
+        Omega(sqrt(N / |Aut|)), or do they reduce to a birthday search in B union L_1 and
+        lose to matched W=16 Pollard rho at every scale [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across L in {1,4,16,64} independent targets on 12 E(F_p) (14..18b) and 6 Koblitz
+        E_a(F_{2^n}) curves, does Batch Kuhn-Struik Pollard rho achieve L^{+0.50} total
+        (L^{-0.50} per-target) scaling, does Batch IC break-even L* diverge with N (with
+        4*S_setup*S_online/N_orb > 1 implying L*_actual = infinity), and can any restart or
+        time-sliced IC+rho portfolio beat pure Kuhn-Struik rho when T_IC/E[T_rho] >= 1
+        [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can the Large-Prime Birthday Equivalence Theorem, Kuhn-Struik Multi-Target & Batch-IC
+        Amortization Theorem, and Restart Portfolio Dominance Theorem be constructively proved
+        in zero-dep Lean 4 v4.34.1 with >= 55 theorems, 0 sorry, and standard axioms only
+        [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        100% of F_p^* solves verify g^{k_rec} == h mod p; 1LP/2LP cut collection trials by
+        >= 2x-5x vs 0LP; 2LP achieves OLS slope < 0.45 and beats matched F_p^* Pollard rho
+        at 28..32b [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        100% of E(F_p) and Koblitz solves verify [k_rec]G == Q; G_LP percolates near
+        R_LP/|L_1| in [0.35, 2.00]; 1LP/2LP remain >= Omega(sqrt(N/|Aut|)) with OLS
+        alpha >= 0.50 and lose to matched W=16 Pollard rho on 18/18 curves [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        100% of multi-target solves verify [k_j]G == Q_j; Kuhn-Struik scales as L^{+0.50}
+        total / L^{-0.50} per target; Batch IC loses on 72/72 (curve, L) cells with
+        4*S_setup*S_online/N_orb > 1; 0 parallel or sequential restart portfolios beat pure
+        Kuhn-Struik rho when T_IC/E[T_rho] >= 1 while the NWUE positive control beats
+        baseline by >= 30% [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: >-
+        lean/LargePrimeMultiTargetPortfolio.lean builds cleanly in < 15 s under Lean 4 v4.34.1
+        with >= 55 theorems, 0 sorry, 0 axiom, 0 native_decide, and standard axioms only
+        [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/bin-prime-largeprime-multitarget-portfolio-20261225
+paths:
+  root: research/bin_prime_largeprime_multitarget_portfolio_20261225
+  out: research/bin_prime_largeprime_multitarget_portfolio_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate and run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/bin_prime_largeprime_multitarget_portfolio_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/bin_prime_largeprime_multitarget_portfolio_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/bin_prime_largeprime_multitarget_portfolio_20261225/native/target/release/bin_prime_largeprime_multitarget_portfolio
+      - --seeds
+      - research/bin_prime_largeprime_multitarget_portfolio_20261225/SEEDS.json
+      - --out
+      - research/bin_prime_largeprime_multitarget_portfolio_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/bin_prime_largeprime_multitarget_portfolio_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        100% of F_p^* solves verify g^{k_rec} == h mod p, 2LP cuts collection trials by
+        >= 2x vs 0LP, and 2LP beats matched F_p^* Pollard rho with OLS slope < 0.45
+        [pcc:unverified].
+      verdict: >-
+        Positive control calibrated: live 1LP/2LP graph-cycle merging yields genuine
+        sub-rho index calculus on F_p^* [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        100% of E(F_p) and Koblitz solves verify [k_rec]G == Q, G_LP percolates near
+        R_LP/|L_1| in [0.35, 2.00], and 1LP/2LP remain >= Omega(sqrt(N/|Aut|)) losing
+        to matched W=16 Pollard rho on 18/18 curves [pcc:unverified].
+      verdict: >-
+        LEAD-ICB-large-prime-variants closed (obstructed): 1LP/2LP free-leg collection on
+        both E(F_p) and Koblitz E_a(F_{2^n}) reduces to birthday search in B union L_1
+        with no sub-rho scaling [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        100% of multi-target solves verify [k_j]G == Q_j, Kuhn-Struik scales as L^{+0.50}
+        total / L^{-0.50} per target, Batch IC loses on 72/72 cells with L* diverging and
+        4*S_setup*S_online/N_orb > 1, and 0 restart/parallel portfolios beat pure rho
+        when T_IC/E[T_rho] >= 1 while NWUE control wins by >= 30% [pcc:unverified].
+      verdict: >-
+        LEAD-ICB-multi-target-and-portfolio closed (obstructed): Batch Kuhn-Struik rho
+        dominates Batch IC across all L and no IC+rho restart portfolio beats pure rho
+        under NBUE/Rayleigh solve times [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 55 theorems, 0 sorry, and standard
+        axioms only [pcc:unverified].
+      verdict: >-
+        Formal birthday-equivalence, Kuhn-Struik/batch-IC amortization, and restart
+        portfolio dominance theorems certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any F_p^* solve fails g^{k_rec} == h mod p.
+    - Any elliptic-curve solve fails [k_rec]G == Q.
+    - F_p^* 2LP positive control fails to beat 0LP in collection trials or fails to beat rho at 32b.
+    - NWUE heavy-tail positive control fails to show >= 25% restart speedup.
+  censoring:
+    - Any solve exceeding per-instance step budget is recorded censored and never dropped.
+reporting:
+  results_file: research/bin_prime_largeprime_multitarget_portfolio_20261225/REPORT.md
+  required_artifacts:
+    - research/bin_prime_largeprime_multitarget_portfolio_20261225/REPORT.md
+    - research/bin_prime_largeprime_multitarget_portfolio_20261225/REPORT.svg
+    - research/bin_prime_largeprime_multitarget_portfolio_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-bin-prime-largeprime-multitarget-portfolio
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: ask
+    open_pr: ask
