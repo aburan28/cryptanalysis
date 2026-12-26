@@ -1085,6 +1085,7 @@ prime-field lift pipeline, while continuing to track the binary/Koblitz source
 and construction gates. [pcc:unverified]
 
 ## Active items (top = next)
+- [x] Test materialized five-sum eliminant degree and natural one-pin yield (Codex, started 2026-12-22, branch research/prime-m6-fivesum-eliminant-20261222, PR #3275) [pcc:unverified]
 - [x] Test degree-elevated L(dO) six-summand sampling (Codex, started 2026-12-22, branch research/prime-m6-rr-degree-20261222, PR #3269) [pcc:unverified]
 - [x] Test partially pinned L(7O) six-summand sampling (Codex, started 2026-12-22, branch research/prime-m6-rr-pinned-20261222, PR #3266) [pcc:unverified]
 Prime-field index-calculus ECDLP is the direction to push on (owner,
