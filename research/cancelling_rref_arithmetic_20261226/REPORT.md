@@ -53,7 +53,9 @@ outcome mismatches, and confirmed that every total-work saving equals the scalar
 
 Raw run: `research/cancelling_rref_arithmetic_20261226/data/ladder-v1-20261226T115545Z`.
 Remote archive: `gs://clyde-frog/artifacts/cancelling-rref-arithmetic-20261226/v1/`.
-The manifest binds 390 raw objects totaling 185,828,848 bytes.
+The manifest binds 390 raw objects totaling 185,828,848 bytes. Fresh recursive readback checked all 391
+objects (390 raw objects plus the manifest), with matching sizes and SHA-256 digests and zero failures;
+`data/GCS-READBACK.json` is the receipt.
 
 - Results SHA-256: `bbb198e299ac7d9e8038c87c256044bcd20b82feef08561642bc3aaeedc7bd4e`.
 - Raw rows SHA-256: `7787f6506aa1fec6353abaec221678b162b51e3b48a927afa3ca143a7dceebb1`.

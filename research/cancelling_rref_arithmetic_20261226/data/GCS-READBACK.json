@@ -1,0 +1,13 @@
+{
+  "artifact_manifest_sha256": "cf5aa7747c9621e9b16b161b4c9cf11b2286c850e3f70d13cfbb5858ad784c5c",
+  "created_utc": "2026-12-26T12:09:06.938488+00:00",
+  "failures": [],
+  "objects_checked": 391,
+  "raw_bytes": 185828848,
+  "raw_objects": 390,
+  "remote": "gs://clyde-frog/artifacts/cancelling-rref-arithmetic-20261226/v1",
+  "results_sha256": "bbb198e299ac7d9e8038c87c256044bcd20b82feef08561642bc3aaeedc7bd4e",
+  "run": "ladder-v1-20261226T115545Z",
+  "schema": "cancelling-rref-arithmetic-gcs-readback/v1",
+  "status": "PASS"
+}
