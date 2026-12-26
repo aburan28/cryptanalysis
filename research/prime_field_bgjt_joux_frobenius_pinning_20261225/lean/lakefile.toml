@@ -1,0 +1,6 @@
+name = "bgjtJouxFrobeniusPinning"
+version = "0.1.0"
+defaultTargets = ["BgjtJouxFrobeniusPinning"]
+
+[[lean_lib]]
+name = "BgjtJouxFrobeniusPinning"

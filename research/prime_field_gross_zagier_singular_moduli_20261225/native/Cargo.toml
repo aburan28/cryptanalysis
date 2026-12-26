@@ -1,0 +1,15 @@
+[package]
+name = "prime-gross-zagier-ec"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "prime_gross_zagier_ec"
+path = "src/main.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "cold_protocol_commit": "fdf49457d8",
+  "adaptive_amendments": ["COLD_PROTOCOL_AMENDMENT.md", "COLD_PROTOCOL_AMENDMENT_V3.md", "COLD_PROTOCOL_AMENDMENT_V4.md"],
+  "independent_replay": "sage -python experiments/prime-m6-group-algebra-20261221/verify_cold.sage benchmarks/20261221-prime-m6-group-algebra/cold-control.json benchmarks/20261221-prime-m6-group-algebra/raw.json experiments/prime-m6-group-algebra-20261221/COLD_SEEDS.json",
+  "heldout_coordinate_only_targets": 8,
+  "cold_index_recoveries": 8,
+  "same_target_negation_rho_recoveries": 8,
+  "matched_answers": 8,
+  "scope": "adaptive toy-only correctness and counted cost; no inferential speedup or security claim"
+}

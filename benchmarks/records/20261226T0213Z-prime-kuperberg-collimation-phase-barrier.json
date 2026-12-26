@@ -1,0 +1,153 @@
+{
+  "branch": "research/prime-kuperberg-collimation-phase-barrier-20261225",
+  "closed_utc": "2026-12-26T02:16:54+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_kuperberg_collimation_phase_barrier_20261225/native/target/release/prime_kuperberg_collim",
+        "--seeds",
+        "research/prime_field_kuperberg_collimation_phase_barrier_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-kuperberg-collimation-phase-barrier/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T02:13:55+00:00",
+      "wall_s": 3.533
+    }
+  ],
+  "commit": "294d617a630b2e446dc7ba7bf7197211b4f67077",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T02:13:55+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-kuperberg-collimation-phase-barrier"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0213Z-prime-kuperberg-collimation-phase-barrier",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 80,
+      "name": "p1a_kuperberg_slope",
+      "note": "Panel 1A Kuperberg OLS log2(Q) vs b slope (80/80 exact, b28 22.56x birthday)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.2261,
+        0.2845
+      ],
+      "unit": "ratio",
+      "value": 0.2553
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 64,
+      "name": "p1b_wagner_slope",
+      "note": "Panel 1B Wagner 4-tree OLS ops slope (64/64 exact, 100% L1 inheritance)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.3256,
+        0.3467
+      ],
+      "unit": "ratio",
+      "value": 0.3361
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p2_max_abs_pooled_z",
+      "note": "Panel 2 max |pooled Z| across 5 leakage metrics on 24 prime-order curves vs 200-perm null (0 2-torsion)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.8739
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 288000,
+      "name": "p3_lsb_max_abs_z_ctrl",
+      "note": "Panel 3A max |pooled Z| vs matched curve control across 288k matched pairs (m in {4,6,8,10})",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.8072
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 64,
+      "name": "p3_collim_ops30_slope",
+      "note": "Panel 3B 2-level x-collimation OLS ops30 slope (64/64 verified, 2.46x rho, 43.3 KiB RAM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4345,
+        0.619
+      ],
+      "unit": "ratio",
+      "value": 0.5267
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 64,
+      "name": "p3_rho_peak_bytes",
+      "note": "Panel 3B W=16 Pollard rho O(1) peak working RAM",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "bytes",
+      "value": 752.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1+2+3)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 3.533
+    }
+  ],
+  "problem": "ecdlp:prime-kuperberg-collimation-phase-barrier",
+  "raw": [
+    {
+      "bytes": 36636,
+      "path": "benchmarks/20261225-prime-kuperberg-collimation-phase-barrier/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/aa/aa4489ae923701a72f47955c3469f2526fad58a33469daf994cb727d9c21885f",
+      "sha256": "aa4489ae923701a72f47955c3469f2526fad58a33469daf994cb727d9c21885f",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_kuperberg_collimation_phase_barrier_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_kuperberg_collimation_phase_barrier_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-kuperberg-collimation-phase-barrier",
+  "status": "measured",
+  "summary": "Wave 63D Kuperberg phase-collimation & multi-level LSB barrier: P1A Kuperberg 80/80 parity + 48/48 full-s (slope 0.2553, 22.56x birthday @28b); P1B Wagner 64/64 (slope 0.3361, 100% L1 inherit); P2 24 prime curves 0 2-torsion, 1.57M/1.57M [2^m] bij, max|Z|=0.874 vs 200-perm (even control 768/768); P3 288k pairs max|Z_ctrl|=1.807, 64/64 cold ECDLP collim 0.5267 (2.46x rho, 43.3 KiB) & strict 0.5678 (3.78x rho) vs W=16 rho (752 B); P4 86 Lean 4 thms (0 sorry)",
+  "validation": null
+}

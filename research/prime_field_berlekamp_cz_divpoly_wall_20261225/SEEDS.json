@@ -1,0 +1,49 @@
+{
+  "study_id": "PRIME-BERLEKAMP-CZ-DIVPOLY-FACTORIZATION-WALL-20261225",
+  "experiment_id": "EXP-PBCZ-001",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T23:00:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612258704,
+  "streams": {
+    "panel1_poly_gen": 202612258711,
+    "panel1_berlekamp_rng": 202612258712,
+    "panel1_cz_rng": 202612258713,
+    "panel2_curve_gen": 202612258721,
+    "panel2_div_targets": 202612258722,
+    "panel2_cz_rng": 202612258723,
+    "panel3_leakage_targets": 202612258731,
+    "panel3_deg_wall_curve": 202612258732,
+    "panel4_e2e_targets": 202612258741,
+    "panel4_rho_walks": 202612258742,
+    "panel4_berlekamp_rho": 202612258743
+  },
+  "panel1_params": {
+    "bit_lengths": [12, 14, 16, 18, 20],
+    "counts_per_bit": [20, 20, 20, 18, 18],
+    "degrees": [4, 8, 12, 16, 24],
+    "total_polynomials": 96
+  },
+  "panel2_params": {
+    "curve_bit_lengths": [12, 13, 14, 15, 16, 17, 18],
+    "curves_per_bit": 4,
+    "total_curves": 28,
+    "multipliers": [2, 3, 5, 7],
+    "targets_per_pair": 10,
+    "total_division_tests": 1120
+  },
+  "panel3_params": {
+    "splitting_multipliers": [2, 3, 5],
+    "targets_per_curve": 500,
+    "total_cold_targets": 14000,
+    "degree_wall_k_min": 1,
+    "degree_wall_k_max": 15
+  },
+  "panel4_params": {
+    "seeds_per_curve": 4,
+    "total_e2e_solves_per_arm": 112,
+    "small_k_control": 3,
+    "rho_walk_width": 16,
+    "berlekamp_rho_k": 3
+  }
+}

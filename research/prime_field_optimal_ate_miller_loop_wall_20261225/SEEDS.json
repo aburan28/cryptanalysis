@@ -1,0 +1,81 @@
+{
+  "study_id": "PRIME-ELLIPTIC-CURVE-PAIRING-OPTIMAL-ATE-MILLER-LOOP-WALL-20261225",
+  "experiment_id": "EXP-PATE-001",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T14:30:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612251004,
+  "streams": {
+    "panel1_k2_curve_gen": 202612251011,
+    "panel1_k2_bilin_pairs": 202612251012,
+    "panel1_k2_ic_targets": 202612251013,
+    "panel1_k2_rho_walks": 202612251014,
+    "panel1_k3_curve_gen": 202612251015,
+    "panel1_k3_bilin_pairs": 202612251016,
+    "panel2_k2_ddh_tuples": 202612251021,
+    "panel2_k3_ddh_tuples": 202612251022,
+    "panel3_cold_curve_gen": 202612251031,
+    "panel3a_cold_targets": 202612251032,
+    "panel3a_raw_bilin_pairs": 202612251033,
+    "panel3b_miller_probes": 202612251034,
+    "panel3b_cold_ddh_tuples": 202612251035,
+    "panel4_cold_rho_targets": 202612251041,
+    "panel4_cold_rho_walks": 202612251042
+  },
+  "panel1_k2_bit_schedule": [
+    12, 12,
+    13, 13,
+    14, 14,
+    15, 15,
+    16, 16,
+    17, 17,
+    18, 18,
+    20, 20
+  ],
+  "panel1_k3_mnt_ells": [
+    [7, 1],
+    [7, -1],
+    [9, 1],
+    [13, 1],
+    [14, 1],
+    [14, -1],
+    [15, -1],
+    [24, -1],
+    [25, 1],
+    [29, -1],
+    [37, -1],
+    [68, -1]
+  ],
+  "panel3_cold_bit_schedule": [
+    12, 12, 12, 12,
+    13, 13, 13, 13,
+    14, 14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16,
+    17, 17, 17, 17,
+    18, 18, 18, 18
+  ],
+  "panel1_params": {
+    "k2_curves": 16,
+    "k2_bilin_pairs_per_curve": 100,
+    "k3_curves": 12,
+    "k3_bilin_pairs_per_curve": 50
+  },
+  "panel2_params": {
+    "k2_ddh_tuples_per_curve": 100,
+    "k3_ddh_tuples_per_curve": 50
+  },
+  "panel3_params": {
+    "cold_curves": 28,
+    "targets_per_curve": 1000,
+    "raw_bilin_pairs_per_curve": 1000,
+    "cold_ddh_tuples_per_curve": 100,
+    "mi_bins": 8,
+    "coprime_degrees": [1, 2, 3, 4, 6, 12]
+  },
+  "panel4_params": {
+    "cold_curves": 28,
+    "targets_per_curve": 4,
+    "rho_walk_width": 16
+  }
+}

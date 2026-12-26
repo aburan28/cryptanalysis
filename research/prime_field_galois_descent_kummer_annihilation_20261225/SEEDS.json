@@ -1,0 +1,46 @@
+{
+  "study_id": "PRIME-GALOIS-DESCENT-KUMMER-ANNIHILATION-20261225",
+  "experiment_id": "EXP-PGDK-001",
+  "frozen_date": "2026-12-25",
+  "panel1_controls": {
+    "bit_rungs": [14, 16, 18, 20, 22],
+    "curves_per_rung": [4, 3, 3, 3, 3],
+    "control_1a_curve_seed": 2026122560101,
+    "control_1a_hom_pairs_per_curve": 300,
+    "control_1a_hom_seed": 2026122560102,
+    "control_1a_recovery_trials_per_curve": 48,
+    "control_1a_recovery_seed": 2026122560103,
+    "control_1b_curve_seed": 2026122560111,
+    "control_1b_hom_pairs_per_curve": 300,
+    "control_1b_hom_seed": 2026122560112,
+    "control_1b_recovery_trials_per_curve": 48,
+    "control_1b_recovery_seed": 2026122560113
+  },
+  "panel2_prime_annihilation": {
+    "bit_rungs": [12, 14, 16, 18, 20],
+    "curves_per_rung": [8, 6, 6, 6, 6],
+    "curve_seed": 2026122560201,
+    "points_2a_per_curve": 512,
+    "points_2a_seed": 2026122560202,
+    "points_2b_per_curve": 256,
+    "points_2b_seed": 2026122560203
+  },
+  "panel3_torus_and_ic": {
+    "allowed_torus_primes": [7, 13, 19],
+    "points_per_curve": 512,
+    "hom_pairs_per_curve": 300,
+    "hom_seed": 2026122560301,
+    "corr_seed": 2026122560302,
+    "fwht_null_perms": 64,
+    "fwht_null_seed": 2026122560303,
+    "quartic_halving_points_per_curve": 64,
+    "quartic_seed": 2026122560304,
+    "relation_probes_per_curve": 512,
+    "relation_seed": 2026122560305,
+    "e2e_targets_per_curve": 2,
+    "e2e_target_seed": 2026122560306,
+    "rho_seed": 2026122560307,
+    "ic_tor_seed": 2026122560308,
+    "ic_rand_seed": 2026122560309
+  }
+}

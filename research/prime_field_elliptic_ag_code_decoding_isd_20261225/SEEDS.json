@@ -1,0 +1,46 @@
+{
+  "study_id": "EXP-PEAG-001",
+  "wave": "Wave 81A",
+  "slug": "PRIME-ELLIPTIC-AG-CODE-DECODING-RADIUS-ISD-VS-SEMAEV-20261225",
+  "frozen_date": "2026-12-25",
+  "panel1_ag_code_bw_control": {
+    "curve_bits": [12, 14, 16, 18],
+    "curves_per_rung": 2,
+    "curve_gen_seed": 20261225811,
+    "orthogonality_configs": [[16, 4], [20, 6], [24, 8], [32, 10]],
+    "exact_distance_configs": [[10, 3], [12, 3], [12, 4], [14, 3]],
+    "bw_decode_configs": [[18, 6], [21, 6], [26, 8], [31, 10]],
+    "bw_total_trials": 1000,
+    "bw_scaling_ns": [16, 24, 32, 48],
+    "bw_scaling_trials_per_n": 16,
+    "seed": 20261225812
+  },
+  "panel2_abel_jacobi_bijection": {
+    "curve_bits": [12, 13, 14, 15, 16, 17, 18],
+    "curves_per_rung": 4,
+    "curve_gen_seed": 20261225813,
+    "factor_base_n": 24,
+    "positive_pairs_per_curve_w2": 100,
+    "negative_pairs_per_curve_w2": 100,
+    "positive_triples_per_curve_w3": 100,
+    "negative_triples_per_curve_w3": 100,
+    "seed": 20261225814
+  },
+  "panel3_radius_wall_and_isd_e2e": {
+    "curve_bits": [12, 13, 14, 15, 16, 17, 18],
+    "curves_per_rung": 4,
+    "curve_gen_seed": 20261225815,
+    "target_scalar_seed": 20261225816,
+    "wall_ws": [2, 3, 4],
+    "wall_ns": [16, 32, 64],
+    "wall_seed": 20261225817,
+    "rho_walks": 16,
+    "rho_w16_seed": 20261225818,
+    "rho_w16_aa_seed": 20261225819,
+    "prange_isd_seed": 20261225820,
+    "stern_isd_seed": 20261225821,
+    "direct_s3_seed": 20261225822,
+    "bw_control_trials_per_curve": 20,
+    "bw_control_seed": 20261225823
+  }
+}

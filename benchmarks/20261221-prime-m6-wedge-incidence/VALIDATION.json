@@ -1,0 +1,15 @@
+{
+  "schema": "prime-m6-wedge-validation/v1",
+  "study": "prime-m6-wedge-incidence-20261221",
+  "source_commit": "0e70f90d8c",
+  "source_sha256": "f7a14e02d34fe8041a48a626b20044eaab1158453993f10fe87d97b0f85f41e8",
+  "seed_sha256": "07354a01d2c559db3e47c2e4fc79fc89e08ada9450db9fa8e31b1f796e97239f",
+  "raw_sha256": "11047e7ec4cd94583d5acce8a660edb923b80028694fdd8e936e9ce2841038ed",
+  "independent_verifier_sha256": "c61ee031773bd41c665515db73f1adeee18a2891feba99472045d626040b8900",
+  "verifier_command": "sage -python experiments/prime-m6-wedge-incidence-20261221/verify.sage benchmarks/20261221-prime-m6-wedge-incidence/raw.json",
+  "verifier_exit_code": 0,
+  "relation_counts_by_r": {"2621": 101, "33547": 71, "63647": 125, "999377": 63},
+  "all_relation_rows_replayed": 360,
+  "target_laws": "64 coordinate-only high-x accepted points per curve; no secret scalar",
+  "claim_scope": "component negative only; no cold logarithm recovery or matched rho run"
+}

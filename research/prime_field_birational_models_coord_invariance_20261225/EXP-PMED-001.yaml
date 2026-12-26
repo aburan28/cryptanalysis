@@ -1,0 +1,195 @@
+schema: crypto.experiment/v1
+id: EXP-PMED-001
+version: 1
+title: Prime-field E(F_p) birational models (Montgomery, Twisted Edwards, Hessian) and PGL_2(F_p) coordinate-invariance wall
+status: draft
+owner: antigravity-wave95c
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - birational-models
+  - montgomery
+  - twisted-edwards
+  - hessian
+  - mobius-invariance
+  - lean4
+links:
+  protocol: research/prime_field_birational_models_coord_invariance_20261225/PROTOCOL.md
+  results: research/prime_field_birational_models_coord_invariance_20261225/REPORT.md
+question:
+  summary: >-
+    Determine whether switching elliptic-curve coordinate models (Short Weierstrass,
+    Montgomery, Twisted Edwards, Hessian) or applying PGL_2(F_p) Mobius coordinate
+    transformations lowers F_p-Berlekamp-Massey linear complexity, elevates 13-smoothness
+    density, leaks bits of k inside prime-order subgroups, or breaks the Theta(sqrt(N))
+    ECDLP barrier, and formalize the algebraic equivalence and prime-order non-existence
+    theorems in zero-dep Lean 4 [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do explicit birational isomorphisms across Short Weierstrass, Montgomery,
+        Twisted Edwards (complete unified law), and Hessian models achieve 100.0%
+        round-trip and group-homomorphism parity on 24 curves (24,000 points), and
+        do full-group cofactor projections recover 100.0% of k mod 4 (4*N) and
+        k mod 3 (3*N) strictly outside the prime-order subgroup [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Do any of 28 cold prime-order E(F_p) curves (12b..18b, #E = N prime > 5)
+        admit an F_p-rational Montgomery, Twisted Edwards, or Hessian model, and
+        does changing coordinate models or applying PGL_2(F_p) Mobius transforms
+        reduce F_p-BM linear complexity (16 4*N curves, 9b..11b) or alter
+        13-smoothness, AUC, or MI_bc on 24,000 prime-order subgroup targets [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Does matched live W=16 negation Pollard rho executed natively in Weierstrass,
+        Montgomery, Twisted Edwards, and Hessian coordinates preserve the Theta(sqrt(N))
+        asymptotic scaling exponent across all models, with 0/28 cold curves beating
+        rho via model transfer or Mobius smoothness probes [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can the Montgomery-Edwards and Hessian-Weierstrass birational identities,
+        group-isomorphism k-invariance, prime-order non-existence, PGL_2 Mobius
+        invertibility, Omega(sqrt(N)) generic wall, and Curve25519/secp256k1
+        certifications be formalized in zero-dep Lean 4 v4.34.1 with >= 120 public
+        theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        All 24,000/24,000 points achieve exact round-trip and homomorphism parity
+        across all 4 models; full-group cofactor projection recovers 12,000/12,000
+        exact k mod 4 (4*N curves) and 12,000/12,000 exact k mod 3 (3*N curves) [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        0/28 cold prime-order curves admit Montgomery, Twisted Edwards, or Hessian
+        models over F_p; 16/16 curves across all 4 models and 64/64 Mobius transforms
+        saturate F_p-BM LC/N ~ 0.50 (OLS ~ 1.00, R^2 > 0.999); 13-smoothness matches
+        uniform null with AUC ~ 0.50 and MI_bc ~ 0.000 bits across all models [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q3]
+      text: >-
+        All 704/704 live W=16 Pollard rho solves verify [k_rec]G == Q with OLS
+        scaling slopes in [0.44, 0.56] across Weierstrass, Montgomery, Twisted Edwards,
+        and Hessian models; 0/28 cold probes beat rho [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q4]
+      text: >-
+        Zero-dep Lean 4 formalization compiles cleanly under v4.34.1 in < 15 s with
+        >= 120 public theorems, 0 sorry, and standard axioms [propext, Quot.sound] only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-birational-models-coord-invariance-20261225
+paths:
+  root: research/prime_field_birational_models_coord_invariance_20261225
+  out: research/prime_field_birational_models_coord_invariance_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_birational_models_coord_invariance_20261225/native/Cargo.toml
+    timeout_s: 60
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_birational_models_coord_invariance_20261225/lean
+    timeout_s: 60
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_birational_models_coord_invariance_20261225/native/target/release/prime_birational_models
+      - --seeds
+      - research/prime_field_birational_models_coord_invariance_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-birational-models-coord-invariance/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-birational-models-coord-invariance/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        24,000/24,000 exact round-trip and homomorphism parity across all 4 models,
+        12,000/12,000 k mod 4 recovery on 4*N curves, and 12,000/12,000 k mod 3
+        recovery on 3*N Hessian curves [pcc:unverified].
+      verdict: >-
+        Birational isomorphism and cofactor-leak positive controls calibrated at 100.0% [pcc:unverified].
+    - id: R2
+      about: [Q2, Q3]
+      when: >-
+        0/28 cold prime-order curves admit Montgomery/Edwards/Hessian models over F_p,
+        16/16 curves across all 4 models plus 64/64 Mobius transforms saturate BM
+        LC/N ~ 0.50 (R^2 > 0.999), 13-smoothness/AUC/MI_bc match uniform null across
+        all models, and 704/704 live W=16 Pollard rho solves stay locked at OLS ~ 0.50 [pcc:unverified].
+      verdict: >-
+        Exact birational and PGL_2(F_p) coordinate-invariance wall confirmed: curve
+        models alter per-step constants only and never reduce prime-order ECDLP below
+        Theta(sqrt(N)) [pcc:unverified].
+    - id: R3
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 120 public theorems, 0 sorry,
+        and standard axioms [propext, Quot.sound] only [pcc:unverified].
+      verdict: >-
+        Formal birational equivalence, prime-order non-existence, Mobius invertibility,
+        and Omega(sqrt(N)) wall theorems certified [pcc:unverified].
+  invalidation:
+    - Any birational round-trip or group-homomorphism mismatch across the 24,000 points.
+    - Any failed full-group cofactor k mod 4 or k mod 3 extraction in Panel 2.
+    - Any failed [k_rec]G == Q verification in Panel 4.
+    - Multiplicative F_p* BM positive control fails exact LC == 1.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_birational_models_coord_invariance_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_birational_models_coord_invariance_20261225/REPORT.md
+    - research/prime_field_birational_models_coord_invariance_20261225/REPORT.svg
+    - research/prime_field_birational_models_coord_invariance_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-birational-models-coord-invariance
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

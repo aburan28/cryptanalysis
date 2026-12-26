@@ -1,0 +1,51 @@
+{
+  "study_id": "PRIME-MINRANK-SUPPORT-MINORS-SEMAEV-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T01:30:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612256201,
+  "streams": {
+    "panel1a_planted_minrank": 202612256211,
+    "panel1b_curve_gen": 202612256212,
+    "panel1b_collinear_triples": 202612256213,
+    "panel2_curve_gen": 202612256221,
+    "panel2_m3_samples": 202612256222,
+    "panel2_s4_pairs": 202612256223,
+    "panel3_curve_gen": 202612256231,
+    "panel3_targets": 202612256232,
+    "panel3_rho_walks": 202612256233
+  },
+  "panel1_params": {
+    "minrank_prime": 1009,
+    "minrank_configs": [
+      [4, 4, 1, 4],
+      [5, 5, 1, 6],
+      [6, 6, 1, 8],
+      [5, 5, 2, 4],
+      [6, 6, 2, 4],
+      [6, 6, 2, 6]
+    ],
+    "minrank_underdet_config": [6, 6, 2, 8],
+    "minrank_instances_per_config": 8,
+    "collinear_bit_lengths": [12, 13, 14, 15, 16, 17, 18, 20],
+    "collinear_curves_per_bit": 3,
+    "collinear_relations_per_curve": 100,
+    "collinear_nonrelations_per_curve": 100
+  },
+  "panel2_params": {
+    "bit_lengths": [12, 13, 14, 15, 16, 17, 18, 20],
+    "curves_per_bit": 4,
+    "m3_curve_points_per_curve": 512,
+    "m3_field_abscissas_per_curve": 512,
+    "m3_exhaustive_max_bits": 15,
+    "s4_pairs_per_curve": 256
+  },
+  "panel3_params": {
+    "primes": [103, 307, 1009],
+    "fb_sizes": [4, 6, 8, 10],
+    "instances_per_cell": 2,
+    "msolve_timeout_ms": 2000,
+    "rho_targets_per_small_curve": 8,
+    "rho_walk_width": 16
+  }
+}

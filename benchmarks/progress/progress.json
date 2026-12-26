@@ -32,12 +32,12 @@
       "sha256": "6f381158020b724e5e014377b74031ac377f947a7cc6868b4943c666cc85f0e1"
     }
   ],
-  "latest_record": "20261226T1623Z-prime-dinur-shamir-cube-higher-order-diff-ec",
+  "latest_record": "20261226T0145Z-prime-minrank-support-minors-semaev",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 6 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 17,
-    "invalid": 65,
-    "measured": 344,
+    "invalid": 64,
+    "measured": 341,
     "open": 11
   },
   "repo": "cryptanalysis",
@@ -6662,121 +6662,6 @@
       ],
       "problem": "ecdlp:prime-coppersmith-semaev-roots",
       "unit": "wall_s"
-    },
-    {
-      "better": "lower",
-      "first": 0.0,
-      "latest": 0.0,
-      "latest_derived": {},
-      "metric": "panel1_fp_within_deg_ols",
-      "points": [
-        {
-          "commit": "2f41a379f6ae",
-          "date": "2026-12-26",
-          "derived": {},
-          "n": 48,
-          "record": "20261226T1623Z-prime-dinur-shamir-cube-higher-order-diff-ec",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Wave 104C EXP-PCUB-001 CLOSED_OBSTRUCTED: P1 48/48 F_p & 24/24 F_2 (OLS 0.0000); P2 24/24 Quad/Cubic (3689x/2460x @20b); P3A 16/16 zero-free r<=16, deg_Delta=N-3/N-1 (R2=0.999988); P3B 0/28 cold solves (28k targets); P4 112/112 W=16 rho (OLS 0.5687, 576B); 264 Core Lean 4 theorems (0 sorry) [pcc:unverified]",
-          "value": 0.0
-        }
-      ],
-      "problem": "ecdlp:prime-dinur-shamir-cube-higher-order-diff-ec",
-      "unit": "ratio"
-    },
-    {
-      "better": "higher",
-      "first": 3689.438,
-      "latest": 3689.438,
-      "latest_derived": {},
-      "metric": "panel2_quad_20b_speedup",
-      "points": [
-        {
-          "commit": "2f41a379f6ae",
-          "date": "2026-12-26",
-          "derived": {},
-          "n": 24,
-          "record": "20261226T1623Z-prime-dinur-shamir-cube-higher-order-diff-ec",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Wave 104C EXP-PCUB-001 CLOSED_OBSTRUCTED: P1 48/48 F_p & 24/24 F_2 (OLS 0.0000); P2 24/24 Quad/Cubic (3689x/2460x @20b); P3A 16/16 zero-free r<=16, deg_Delta=N-3/N-1 (R2=0.999988); P3B 0/28 cold solves (28k targets); P4 112/112 W=16 rho (OLS 0.5687, 576B); 264 Core Lean 4 theorems (0 sorry) [pcc:unverified]",
-          "value": 3689.438
-        }
-      ],
-      "problem": "ecdlp:prime-dinur-shamir-cube-higher-order-diff-ec",
-      "unit": "ratio"
-    },
-    {
-      "better": "higher",
-      "first": 0.995383,
-      "latest": 0.995383,
-      "latest_derived": {},
-      "metric": "panel3a_deg_delta_ratio",
-      "points": [
-        {
-          "commit": "2f41a379f6ae",
-          "date": "2026-12-26",
-          "derived": {},
-          "n": 16,
-          "record": "20261226T1623Z-prime-dinur-shamir-cube-higher-order-diff-ec",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Wave 104C EXP-PCUB-001 CLOSED_OBSTRUCTED: P1 48/48 F_p & 24/24 F_2 (OLS 0.0000); P2 24/24 Quad/Cubic (3689x/2460x @20b); P3A 16/16 zero-free r<=16, deg_Delta=N-3/N-1 (R2=0.999988); P3B 0/28 cold solves (28k targets); P4 112/112 W=16 rho (OLS 0.5687, 576B); 264 Core Lean 4 theorems (0 sorry) [pcc:unverified]",
-          "value": 0.995383
-        }
-      ],
-      "problem": "ecdlp:prime-dinur-shamir-cube-higher-order-diff-ec",
-      "unit": "ratio"
-    },
-    {
-      "better": "lower",
-      "first": 0.0,
-      "latest": 0.0,
-      "latest_derived": {},
-      "metric": "panel3b_cold_cube_solves",
-      "points": [
-        {
-          "commit": "2f41a379f6ae",
-          "date": "2026-12-26",
-          "derived": {},
-          "n": 28,
-          "record": "20261226T1623Z-prime-dinur-shamir-cube-higher-order-diff-ec",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Wave 104C EXP-PCUB-001 CLOSED_OBSTRUCTED: P1 48/48 F_p & 24/24 F_2 (OLS 0.0000); P2 24/24 Quad/Cubic (3689x/2460x @20b); P3A 16/16 zero-free r<=16, deg_Delta=N-3/N-1 (R2=0.999988); P3B 0/28 cold solves (28k targets); P4 112/112 W=16 rho (OLS 0.5687, 576B); 264 Core Lean 4 theorems (0 sorry) [pcc:unverified]",
-          "value": 0.0
-        }
-      ],
-      "problem": "ecdlp:prime-dinur-shamir-cube-higher-order-diff-ec",
-      "unit": "count"
-    },
-    {
-      "better": "lower",
-      "first": 0.568692,
-      "latest": 0.568692,
-      "latest_derived": {},
-      "metric": "panel4_pollard_rho_ols",
-      "points": [
-        {
-          "commit": "2f41a379f6ae",
-          "date": "2026-12-26",
-          "derived": {},
-          "n": 112,
-          "record": "20261226T1623Z-prime-dinur-shamir-cube-higher-order-diff-ec",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Wave 104C EXP-PCUB-001 CLOSED_OBSTRUCTED: P1 48/48 F_p & 24/24 F_2 (OLS 0.0000); P2 24/24 Quad/Cubic (3689x/2460x @20b); P3A 16/16 zero-free r<=16, deg_Delta=N-3/N-1 (R2=0.999988); P3B 0/28 cold solves (28k targets); P4 112/112 W=16 rho (OLS 0.5687, 576B); 264 Core Lean 4 theorems (0 sorry) [pcc:unverified]",
-          "value": 0.568692
-        }
-      ],
-      "problem": "ecdlp:prime-dinur-shamir-cube-higher-order-diff-ec",
-      "unit": "ratio"
     },
     {
       "better": "lower",
@@ -19474,246 +19359,6 @@
       "unit": "fmul"
     },
     {
-      "better": "lower",
-      "first": 131.0,
-      "latest": 131.0,
-      "latest_derived": {},
-      "metric": "base_end_to_end_seconds_p40009",
-      "points": [
-        {
-          "commit": "e0801d8ff111",
-          "date": "2026-12-09",
-          "derived": {},
-          "n": 3,
-          "record": "20261208T2338Z-pq-diem-line-ic",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Pre-registered end-to-end plane-quartic Diem line IC (study pq-diem-20261208): E0 PASS at all 12 feasible cells over P in {2003,8009,20011,40009} x 3 seeds; 80021 dropped (auto-order does not plant at ~49-bit groups). H1 null: restart-comb does not improve base (ratio>=1.00) and large-primes inert (ratio=1.00, 0 large-prime columns). H2: base total 27-133x the matched-rho model, above rho at every size (distance remaining). H3: base total slope 1.99 [1.90,2.01] ~ Theta(q^2); rho-model slope CI too wide to assert 'grows more slowly'. A/A replay: counted units identical pass1<->pass2. No improvement over the baseline from carried-over levers; next levers: superelliptic fold, reduced-base GTTD double-large-prime. [pcc:unverified]",
-          "value": 131.0
-        }
-      ],
-      "problem": "ic:pq-diem-line-e2e",
-      "unit": "wall_s"
-    },
-    {
-      "better": "lower",
-      "first": 18799360190.0,
-      "latest": 18799360190.0,
-      "latest_derived": {},
-      "metric": "base_total_fmul_p40009",
-      "points": [
-        {
-          "commit": "e0801d8ff111",
-          "date": "2026-12-09",
-          "derived": {},
-          "n": 3,
-          "record": "20261208T2338Z-pq-diem-line-ic",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Pre-registered end-to-end plane-quartic Diem line IC (study pq-diem-20261208): E0 PASS at all 12 feasible cells over P in {2003,8009,20011,40009} x 3 seeds; 80021 dropped (auto-order does not plant at ~49-bit groups). H1 null: restart-comb does not improve base (ratio>=1.00) and large-primes inert (ratio=1.00, 0 large-prime columns). H2: base total 27-133x the matched-rho model, above rho at every size (distance remaining). H3: base total slope 1.99 [1.90,2.01] ~ Theta(q^2); rho-model slope CI too wide to assert 'grows more slowly'. A/A replay: counted units identical pass1<->pass2. No improvement over the baseline from carried-over levers; next levers: superelliptic fold, reduced-base GTTD double-large-prime. [pcc:unverified]",
-          "value": 18799360190.0
-        }
-      ],
-      "problem": "ic:pq-diem-line-e2e",
-      "unit": "fmul"
-    },
-    {
-      "better": "higher",
-      "first": 1.99,
-      "latest": 1.99,
-      "latest_derived": {},
-      "metric": "base_total_log_slope_vs_q",
-      "points": [
-        {
-          "commit": "e0801d8ff111",
-          "date": "2026-12-09",
-          "derived": {},
-          "n": 4,
-          "record": "20261208T2338Z-pq-diem-line-ic",
-          "reference": null,
-          "reference_kind": null,
-          "spread": [
-            1.9,
-            2.01
-          ],
-          "summary": "Pre-registered end-to-end plane-quartic Diem line IC (study pq-diem-20261208): E0 PASS at all 12 feasible cells over P in {2003,8009,20011,40009} x 3 seeds; 80021 dropped (auto-order does not plant at ~49-bit groups). H1 null: restart-comb does not improve base (ratio>=1.00) and large-primes inert (ratio=1.00, 0 large-prime columns). H2: base total 27-133x the matched-rho model, above rho at every size (distance remaining). H3: base total slope 1.99 [1.90,2.01] ~ Theta(q^2); rho-model slope CI too wide to assert 'grows more slowly'. A/A replay: counted units identical pass1<->pass2. No improvement over the baseline from carried-over levers; next levers: superelliptic fold, reduced-base GTTD double-large-prime. [pcc:unverified]",
-          "value": 1.99
-        }
-      ],
-      "problem": "ic:pq-diem-line-e2e",
-      "unit": "ratio"
-    },
-    {
-      "better": "lower",
-      "first": 133.3,
-      "latest": 133.3,
-      "latest_derived": {
-        "value_over_reference": 133.3
-      },
-      "metric": "base_total_over_matched_rho_model_p40009",
-      "points": [
-        {
-          "commit": "e0801d8ff111",
-          "date": "2026-12-09",
-          "derived": {
-            "value_over_reference": 133.3
-          },
-          "n": 3,
-          "record": "20261208T2338Z-pq-diem-line-ic",
-          "reference": 1.0,
-          "reference_kind": "matched_rho",
-          "spread": null,
-          "summary": "Pre-registered end-to-end plane-quartic Diem line IC (study pq-diem-20261208): E0 PASS at all 12 feasible cells over P in {2003,8009,20011,40009} x 3 seeds; 80021 dropped (auto-order does not plant at ~49-bit groups). H1 null: restart-comb does not improve base (ratio>=1.00) and large-primes inert (ratio=1.00, 0 large-prime columns). H2: base total 27-133x the matched-rho model, above rho at every size (distance remaining). H3: base total slope 1.99 [1.90,2.01] ~ Theta(q^2); rho-model slope CI too wide to assert 'grows more slowly'. A/A replay: counted units identical pass1<->pass2. No improvement over the baseline from carried-over levers; next levers: superelliptic fold, reduced-base GTTD double-large-prime. [pcc:unverified]",
-          "value": 133.3
-        }
-      ],
-      "problem": "ic:pq-diem-line-e2e",
-      "unit": "ratio"
-    },
-    {
-      "better": "lower",
-      "first": 1.0,
-      "latest": 1.0,
-      "latest_derived": {},
-      "metric": "comb_total_ratio_vs_base_p40009",
-      "points": [
-        {
-          "commit": "e0801d8ff111",
-          "date": "2026-12-09",
-          "derived": {},
-          "n": 3,
-          "record": "20261208T2338Z-pq-diem-line-ic",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Pre-registered end-to-end plane-quartic Diem line IC (study pq-diem-20261208): E0 PASS at all 12 feasible cells over P in {2003,8009,20011,40009} x 3 seeds; 80021 dropped (auto-order does not plant at ~49-bit groups). H1 null: restart-comb does not improve base (ratio>=1.00) and large-primes inert (ratio=1.00, 0 large-prime columns). H2: base total 27-133x the matched-rho model, above rho at every size (distance remaining). H3: base total slope 1.99 [1.90,2.01] ~ Theta(q^2); rho-model slope CI too wide to assert 'grows more slowly'. A/A replay: counted units identical pass1<->pass2. No improvement over the baseline from carried-over levers; next levers: superelliptic fold, reduced-base GTTD double-large-prime. [pcc:unverified]",
-          "value": 1.0
-        }
-      ],
-      "problem": "ic:pq-diem-line-e2e",
-      "unit": "ratio"
-    },
-    {
-      "better": "lower",
-      "first": 1.0,
-      "latest": 1.0,
-      "latest_derived": {},
-      "metric": "lp_total_ratio_vs_base",
-      "points": [
-        {
-          "commit": "e0801d8ff111",
-          "date": "2026-12-09",
-          "derived": {},
-          "n": 12,
-          "record": "20261208T2338Z-pq-diem-line-ic",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Pre-registered end-to-end plane-quartic Diem line IC (study pq-diem-20261208): E0 PASS at all 12 feasible cells over P in {2003,8009,20011,40009} x 3 seeds; 80021 dropped (auto-order does not plant at ~49-bit groups). H1 null: restart-comb does not improve base (ratio>=1.00) and large-primes inert (ratio=1.00, 0 large-prime columns). H2: base total 27-133x the matched-rho model, above rho at every size (distance remaining). H3: base total slope 1.99 [1.90,2.01] ~ Theta(q^2); rho-model slope CI too wide to assert 'grows more slowly'. A/A replay: counted units identical pass1<->pass2. No improvement over the baseline from carried-over levers; next levers: superelliptic fold, reduced-base GTTD double-large-prime. [pcc:unverified]",
-          "value": 1.0
-        }
-      ],
-      "problem": "ic:pq-diem-line-e2e",
-      "unit": "ratio"
-    },
-    {
-      "better": "lower",
-      "first": 0.333,
-      "latest": 0.333,
-      "latest_derived": {},
-      "metric": "fold_column_ratio_picard",
-      "points": [
-        {
-          "commit": "966bfecb13f4",
-          "date": "2026-12-09",
-          "derived": {},
-          "n": 15,
-          "record": "20261209T0145Z-pq-fold-line-ic",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Superelliptic-quartic automorphism fold ablation (study pq-fold-20261209): the fold is DEFAULT-ON, so this is a mechanism/ablation measurement (what the fold buys vs --no-fold), NOT an improvement over the baseline of record. E0 PASS at all 18 cells. Fold cuts LA columns /m exactly (picard /3, quartic-y4 /4); total ratio falls 1.00->0.43 along picard p=1009..8011, robust (S8,S32) at p>=2011, growing with p. H4 confirms the mechanism: LA share of total overtakes relation-collection share at p~6007. H3: fold total slope 0.74 [0.53,0.79] disjoint below nofold 1.11 [0.90,1.18] over the measured range (no extrapolation). Distance to rho reported per cell, nb-confounded (random largest-prime subgroup). A/A: counted units identical pass1<->pass2; wall +-20% contention. No improvement over baseline of record claimed. [pcc:unverified]",
-          "value": 0.333
-        }
-      ],
-      "problem": "ic:pq-fold-e2e",
-      "unit": "ratio"
-    },
-    {
-      "better": "lower",
-      "first": 0.74,
-      "latest": 0.74,
-      "latest_derived": {},
-      "metric": "fold_total_log_slope_p",
-      "points": [
-        {
-          "commit": "966bfecb13f4",
-          "date": "2026-12-09",
-          "derived": {},
-          "n": 5,
-          "record": "20261209T0145Z-pq-fold-line-ic",
-          "reference": null,
-          "reference_kind": null,
-          "spread": [
-            0.53,
-            0.79
-          ],
-          "summary": "Superelliptic-quartic automorphism fold ablation (study pq-fold-20261209): the fold is DEFAULT-ON, so this is a mechanism/ablation measurement (what the fold buys vs --no-fold), NOT an improvement over the baseline of record. E0 PASS at all 18 cells. Fold cuts LA columns /m exactly (picard /3, quartic-y4 /4); total ratio falls 1.00->0.43 along picard p=1009..8011, robust (S8,S32) at p>=2011, growing with p. H4 confirms the mechanism: LA share of total overtakes relation-collection share at p~6007. H3: fold total slope 0.74 [0.53,0.79] disjoint below nofold 1.11 [0.90,1.18] over the measured range (no extrapolation). Distance to rho reported per cell, nb-confounded (random largest-prime subgroup). A/A: counted units identical pass1<->pass2; wall +-20% contention. No improvement over baseline of record claimed. [pcc:unverified]",
-          "value": 0.74
-        }
-      ],
-      "problem": "ic:pq-fold-e2e",
-      "unit": "ratio"
-    },
-    {
-      "better": "lower",
-      "first": 0.43,
-      "latest": 0.43,
-      "latest_derived": {},
-      "metric": "fold_total_ratio_vs_nofold_p8011",
-      "points": [
-        {
-          "commit": "966bfecb13f4",
-          "date": "2026-12-09",
-          "derived": {},
-          "n": 3,
-          "record": "20261209T0145Z-pq-fold-line-ic",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Superelliptic-quartic automorphism fold ablation (study pq-fold-20261209): the fold is DEFAULT-ON, so this is a mechanism/ablation measurement (what the fold buys vs --no-fold), NOT an improvement over the baseline of record. E0 PASS at all 18 cells. Fold cuts LA columns /m exactly (picard /3, quartic-y4 /4); total ratio falls 1.00->0.43 along picard p=1009..8011, robust (S8,S32) at p>=2011, growing with p. H4 confirms the mechanism: LA share of total overtakes relation-collection share at p~6007. H3: fold total slope 0.74 [0.53,0.79] disjoint below nofold 1.11 [0.90,1.18] over the measured range (no extrapolation). Distance to rho reported per cell, nb-confounded (random largest-prime subgroup). A/A: counted units identical pass1<->pass2; wall +-20% contention. No improvement over baseline of record claimed. [pcc:unverified]",
-          "value": 0.43
-        }
-      ],
-      "problem": "ic:pq-fold-e2e",
-      "unit": "ratio"
-    },
-    {
-      "better": "higher",
-      "first": 0.758,
-      "latest": 0.758,
-      "latest_derived": {},
-      "metric": "la_share_of_total_nofold_p8011",
-      "points": [
-        {
-          "commit": "966bfecb13f4",
-          "date": "2026-12-09",
-          "derived": {},
-          "n": 3,
-          "record": "20261209T0145Z-pq-fold-line-ic",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Superelliptic-quartic automorphism fold ablation (study pq-fold-20261209): the fold is DEFAULT-ON, so this is a mechanism/ablation measurement (what the fold buys vs --no-fold), NOT an improvement over the baseline of record. E0 PASS at all 18 cells. Fold cuts LA columns /m exactly (picard /3, quartic-y4 /4); total ratio falls 1.00->0.43 along picard p=1009..8011, robust (S8,S32) at p>=2011, growing with p. H4 confirms the mechanism: LA share of total overtakes relation-collection share at p~6007. H3: fold total slope 0.74 [0.53,0.79] disjoint below nofold 1.11 [0.90,1.18] over the measured range (no extrapolation). Distance to rho reported per cell, nb-confounded (random largest-prime subgroup). A/A: counted units identical pass1<->pass2; wall +-20% contention. No improvement over baseline of record claimed. [pcc:unverified]",
-          "value": 0.758
-        }
-      ],
-      "problem": "ic:pq-fold-e2e",
-      "unit": "ratio"
-    },
-    {
       "better": "higher",
       "first": 87.7164,
       "latest": 87.7164,
@@ -25499,29 +25144,6 @@
           "spread": null,
           "summary": "The Rust degree blocks reproduce 38 complete bases. The fixed selection rule lowers counts on all 14 maximal inputs and increases counts on seven positive-defect inputs. The general block arm regresses on interior width 20 by a factor of 2.54. [pcc:unverified]",
           "value": 51198190.0
-        }
-      ],
-      "problem": "kernel:s4-grid-interior-fp101-w20",
-      "unit": "count"
-    },
-    {
-      "better": "lower",
-      "first": 1094230.0,
-      "latest": 1094230.0,
-      "latest_derived": {},
-      "metric": "peel_add_mul",
-      "points": [
-        {
-          "commit": "b2dbed74c71d",
-          "date": "2026-12-13",
-          "derived": {},
-          "n": 1,
-          "record": "20261213T0334Z-s4-grid-peel",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "All 58 bases match. The nine previous near and interior rows fall from 309322049 to 18765020 operations. The 20 fresh inputs fall from 3426045600 to 183415864. No selected row increases. [pcc:unverified]",
-          "value": 1094230.0
         }
       ],
       "problem": "kernel:s4-grid-interior-fp101-w20",
@@ -37673,6 +37295,121 @@
       ],
       "problem": "prime-m6-split-line-pencil",
       "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 89.47,
+      "latest": 89.47,
+      "latest_derived": {},
+      "metric": "ks_sm_macaulay_blowup_b10",
+      "points": [
+        {
+          "commit": "d48c33a47a04",
+          "date": "2026-12-26",
+          "derived": {},
+          "n": 6,
+          "record": "20261226T0145Z-prime-minrank-support-minors-semaev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 62A scoped negative: 48/48 SM+KS pos ctrl, 4800/4800 collinear rank-2/3, 32768/32768 det(M_3)==psi_4_red with 16384/16384 curve & field rk=3 (0 exh F_p-roots), 8191/8192 S_4 5x5 & 6x6 full rank, 24/24 Panel 3 parity (0/96 censored) with KS/SM 89.5x & Sylv 1231.9x Macaulay blowup at |B|=10, 56/56 rho verified, 74 Lean 4 theorems (0 sorry).",
+          "value": 89.47
+        }
+      ],
+      "problem": "prime-minrank-support-minors-semaev",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "m3_curve_full_rank_rate",
+      "points": [
+        {
+          "commit": "d48c33a47a04",
+          "date": "2026-12-26",
+          "derived": {},
+          "n": 16384,
+          "record": "20261226T0145Z-prime-minrank-support-minors-semaev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 62A scoped negative: 48/48 SM+KS pos ctrl, 4800/4800 collinear rank-2/3, 32768/32768 det(M_3)==psi_4_red with 16384/16384 curve & field rk=3 (0 exh F_p-roots), 8191/8192 S_4 5x5 & 6x6 full rank, 24/24 Panel 3 parity (0/96 censored) with KS/SM 89.5x & Sylv 1231.9x Macaulay blowup at |B|=10, 56/56 rho verified, 74 Lean 4 theorems (0 sorry).",
+          "value": 1.0
+        }
+      ],
+      "problem": "prime-minrank-support-minors-semaev",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 80.0,
+      "latest": 80.0,
+      "latest_derived": {},
+      "metric": "panel3_parity_and_rho_verified",
+      "points": [
+        {
+          "commit": "d48c33a47a04",
+          "date": "2026-12-26",
+          "derived": {},
+          "n": 80,
+          "record": "20261226T0145Z-prime-minrank-support-minors-semaev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 62A scoped negative: 48/48 SM+KS pos ctrl, 4800/4800 collinear rank-2/3, 32768/32768 det(M_3)==psi_4_red with 16384/16384 curve & field rk=3 (0 exh F_p-roots), 8191/8192 S_4 5x5 & 6x6 full rank, 24/24 Panel 3 parity (0/96 censored) with KS/SM 89.5x & Sylv 1231.9x Macaulay blowup at |B|=10, 56/56 rho verified, 74 Lean 4 theorems (0 sorry).",
+          "value": 80.0
+        }
+      ],
+      "problem": "prime-minrank-support-minors-semaev",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "planted_sm_ks_recovery",
+      "points": [
+        {
+          "commit": "d48c33a47a04",
+          "date": "2026-12-26",
+          "derived": {},
+          "n": 48,
+          "record": "20261226T0145Z-prime-minrank-support-minors-semaev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 62A scoped negative: 48/48 SM+KS pos ctrl, 4800/4800 collinear rank-2/3, 32768/32768 det(M_3)==psi_4_red with 16384/16384 curve & field rk=3 (0 exh F_p-roots), 8191/8192 S_4 5x5 & 6x6 full rank, 24/24 Panel 3 parity (0/96 censored) with KS/SM 89.5x & Sylv 1231.9x Macaulay blowup at |B|=10, 56/56 rho verified, 74 Lean 4 theorems (0 sorry).",
+          "value": 1.0
+        }
+      ],
+      "problem": "prime-minrank-support-minors-semaev",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1231.94,
+      "latest": 1231.94,
+      "latest_derived": {},
+      "metric": "sylvester_macaulay_blowup_b10",
+      "points": [
+        {
+          "commit": "d48c33a47a04",
+          "date": "2026-12-26",
+          "derived": {},
+          "n": 6,
+          "record": "20261226T0145Z-prime-minrank-support-minors-semaev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 62A scoped negative: 48/48 SM+KS pos ctrl, 4800/4800 collinear rank-2/3, 32768/32768 det(M_3)==psi_4_red with 16384/16384 curve & field rk=3 (0 exh F_p-roots), 8191/8192 S_4 5x5 & 6x6 full rank, 24/24 Panel 3 parity (0/96 censored) with KS/SM 89.5x & Sylv 1231.9x Macaulay blowup at |B|=10, 56/56 rho verified, 74 Lean 4 theorems (0 sorry).",
+          "value": 1231.94
+        }
+      ],
+      "problem": "prime-minrank-support-minors-semaev",
+      "unit": "ratio"
     },
     {
       "better": "lower",

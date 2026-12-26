@@ -658,6 +658,19 @@ impl T2Splitter {
         Err("no generator of T2 found".into())
     }
 
+    /// Increment 26: a deterministic T2 splitter for `p` when `p + 1` is a
+    /// power of two — the Mersenne case (`p = 2^k - 1`, e.g. M31), where
+    /// the instance is fully explicit (Lucas–Lehmer generator, no search).
+    /// `None` for every other prime: callers keep their randomized
+    /// splitter.
+    pub fn mersenne_splitter(p: u64) -> Option<T2Splitter> {
+        let np1 = p.checked_add(1)?;
+        if !np1.is_power_of_two() {
+            return None;
+        }
+        T2Splitter::mersenne(np1.ilog2()).ok()
+    }
+
     pub fn p(&self) -> u64 {
         self.p
     }
@@ -1068,5 +1081,61 @@ mod tests {
         let rs: Vec<u64> = (0..50).map(|i| i * 1_000_003).collect();
         let got = sp.roots(&from_roots(&rs, sp.p())).unwrap();
         assert_eq!(got.roots, rs);
+    }
+
+    /// Increment 26: the T2 descent against the pipeline's Cantor–Zassenhaus
+    /// splitter (`poly_roots_fp_counted`) on M31 — planted roots times an
+    /// irreducible noise factor, the shape the resultant pipeline's back-
+    /// substitution sees.  Both must find the same roots; the op counts and
+    /// wall times are reported for the wiring decision (T2 into the M31
+    /// root-splitting step).
+    #[test]
+    fn t2_vs_cantor_zassenhaus_on_m31() {
+        use crate::cryptanalysis::m31_p256_resultant_multiradix_ic::resultant_cone_ic::fp::poly_roots_fp_counted;
+        use std::time::Instant;
+        let sp = T2Splitter::mersenne(31).unwrap();
+        let p = sp.p();
+        let mut report = String::new();
+        for d in [4usize, 7, 16, 32, 64, 100] {
+            let rs = mkroots(p, d);
+            // x^2 - 3 has no root in F_p (the module's noise factor).
+            let noise = pmul(&[subm(0, 3, p), 0, 1], &[1, 0, 1], p);
+            let f = pmul(&from_roots(&rs, p), &noise, p);
+            // Cantor–Zassenhaus: the pipeline's splitter.
+            let mut muls = 0u64;
+            let reps = 5;
+            let mut cz_ns = u128::MAX;
+            let mut cz = Vec::new();
+            for _ in 0..reps {
+                let t0 = Instant::now();
+                cz = poly_roots_fp_counted(&f, p, 0x5117_2026, &mut muls);
+                let ns = t0.elapsed().as_nanos();
+                if ns < cz_ns {
+                    cz_ns = ns;
+                }
+            }
+            // T2.
+            let mut t2_ns = u128::MAX;
+            let mut t2 = sp.roots(&f).unwrap();
+            for _ in 0..reps {
+                let t0 = Instant::now();
+                t2 = sp.roots(&f).unwrap();
+                let ns = t0.elapsed().as_nanos();
+                if ns < t2_ns {
+                    t2_ns = ns;
+                }
+            }
+            let mut want = rs.clone();
+            want.sort_unstable();
+            assert_eq!(cz, want, "C-Z d = {d}");
+            assert_eq!(t2.roots, want, "T2 d = {d}");
+            report.push_str(&format!(
+                "d = {d:3}: C-Z muls = {muls:8} ({cz_ns:8} ns best of {reps}); \
+                 T2 TOT = {:6} + frobenius {:6} ({t2_ns:8} ns)\n",
+                t2.descent.total(),
+                t2.frobenius_products,
+            ));
+        }
+        eprintln!("{report}");
     }
 }

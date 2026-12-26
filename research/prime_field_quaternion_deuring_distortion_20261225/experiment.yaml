@@ -1,0 +1,220 @@
+schema: crypto.experiment/v1
+id: EXP-PQDD-001
+version: 1
+title: >-
+  Supersingular quaternion End(E_0) in B_{p,inf} (KLPT & distortion MOV) vs ordinary prime-order E(F_p) rank-2 rigidity and pairing collapse
+status: draft
+owner: antigravity-wave79c
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - quaternion-algebra
+  - deuring-correspondence
+  - klpt-cornacchia
+  - distortion-pairing
+  - mov-attack
+  - pollard-rho
+  - semaev-s3
+  - lean4
+links:
+  protocol: research/prime_field_quaternion_deuring_distortion_20261225/PROTOCOL.md
+  results: research/prime_field_quaternion_deuring_distortion_20261225/REPORT.md
+question:
+  summary: >-
+    Contrast supersingular non-commutative quaternion endomorphism rings
+    End(E_0) subset B_{p,infinity} (anti-commutativity iota o pi = -pi o iota,
+    KLPT/Cornacchia rank-4 smooth-norm solvability, and distortion-map
+    self-pairing MOV collapse) against cold ordinary prime-order E(F_p)
+    (commutative rank-2 End(E) = O_K, minimum non-scalar degree >= |D_E|/4 =
+    Omega(p), and alternating self-pairing annihilation e_N(P, [lambda]P) == 1),
+    with a >= 80-theorem zero-dep Lean 4 v4.34.1 formalization [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does supersingular E_0: y^2 = x^3 + x (p == 3 mod 4) satisfy 100% exact
+        quaternion identities (iota^2 = -1, pi^2 = -p, iota o pi = -pi o iota,
+        Euler 4-square norm action) and 100% non-degenerate distortion
+        self-pairing e_N(P, iota(P)) != 1 yielding live Z[i] MOV sub-rho DLP
+        solves (alpha_mov < 0.35 << 0.50) across 12b..20b [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does zero-dep KLPT-style Cornacchia solving of a^2 + b^2 + p(c^2 + d^2)
+        = M achieve 100% smooth-norm solvability in O(polylog(p)) (<= 50) trials
+        across 28 supersingular primes (12b..24b) with 100% live E_0(F_{p^2})
+        endomorphism-degree verification [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Do 40 cold ordinary prime-order E(F_p) curves (12b..20b) exhibit
+        |D_E| = Theta(p) (OLS slope ~ 1.00), 0 non-scalar Z[pi] endomorphisms of
+        degree < |D_E|/4, 0/40 distortion maps, 100% Frob_p(P) == P and exact
+        alternating self-pairing collapse e_N(P, [lambda]P) == 1, while cold
+        W=16 <-1>-rho (alpha ~ 0.50) beats m=2 S_3 IC (alpha >= 0.65) on 100%
+        of tested curves [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can the B_{p,infinity} quaternion algebra (associativity,
+        anti-commutativity, conjugate anti-homomorphism, Euler 4-square norm
+        multiplicativity), ordinary rank-2 minimum non-scalar degree bound
+        >= |D_E|/4, alternating self-pairing collapse, and Omega(N^{2/3}) S_3 IC
+        lower bound be proved in pure core Lean 4 v4.34.1 with >= 80
+        constructive 0-sorry theorems [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        100% exact quaternion algebra across 2,560 E_0(F_{p^2}) points and 640
+        E_0(F_{p^3}) points; 100% (1,280/1,280) non-degenerate distortion
+        self-pairing e_N(P, iota(P)) != 1; 80/80 verified live Z[i] MOV solves
+        with alpha_mov < 0.35 << 0.50 beating matched E_0 rho [pcc:unverified].
+      confidence: 0.98
+    - id: P2
+      about: [Q2]
+      text: >-
+        100% (112/112) KLPT/Cornacchia smooth-norm solvability across 28
+        supersingular primes (12b..24b) in <= 50 trials (mean <= 15) and 100%
+        (896/896) exact (alpha_bar o alpha)(P) == [M]P verification on
+        E_0(F_{p^2}) [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        40/40 unfiltered cold ordinary curves (12b..20b) satisfy OLS log_2|D_E|
+        vs log_2 p slope in [0.95, 1.05], 0 non-scalar endomorphisms of degree
+        < |D_E|/4, 2,560/2,560 Frob_p(P) == P, 0/40 distortion maps, and
+        1,280/1,280 exact e_N(P, [lambda]P) == 1 [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q3]
+      text: >-
+        360/360 verified live ECDLP solves across all four arms (12b..20b):
+        E_0 Z[i] MOV achieves alpha_mov < 0.35 beating E_0 rho, while cold
+        ordinary m=2 S_3 IC (alpha_ord_ic >= 0.65, 100% S_3 == 0) loses on 20/20
+        tested curves to cold ordinary W=16 <-1>-rho (alpha in [0.45, 0.55],
+        O(1) RAM) [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q4]
+      text: >-
+        Zero-dep core Lean 4 v4.34.1 builds in < 15 s with >= 80 constructive
+        theorems, 0 sorry, 0 axiom, 0 native_decide [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-quaternion-deuring-distortion-20261225
+paths:
+  root: research/prime_field_quaternion_deuring_distortion_20261225
+  out: benchmarks/20261225-prime-quaternion-deuring-distortion
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_quaternion_deuring_distortion_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Build zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_quaternion_deuring_distortion_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_quaternion_deuring_distortion_20261225/native/target/release/prime_quaternion_deuring_distortion
+      - --seeds
+      - research/prime_field_quaternion_deuring_distortion_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-quaternion-deuring-distortion/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-quaternion-deuring-distortion/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        100% exact E_0 quaternion anti-commutativity and Euler 4-square norm
+        action, 100% non-degenerate e_N(P, iota(P)) != 1 with live Z[i] MOV
+        alpha_mov < 0.35 beating E_0 rho, and 100% (112/112) KLPT/Cornacchia
+        smooth-norm solvability in <= 50 trials with 100% E_0(F_{p^2}) degree
+        verification [pcc:unverified].
+      verdict: >-
+        Confirmed live supersingular quaternion/distortion-map collapse: rank-4
+        non-commutative B_{p,infinity} enables both polylog smooth-norm
+        endomorphism synthesis and sub-rho Z[i] MOV ECDLP transfer
+        [pcc:unverified].
+    - id: R2
+      about: [Q3]
+      when: >-
+        40/40 cold ordinary prime-order E(F_p) curves exhibit |D_E| = Theta(p)
+        (slope ~ 1.00), 0 non-scalar endomorphisms of degree < |D_E|/4, 0/40
+        distortion maps, 100% Frob_p(P) == P and e_N(P, [lambda]P) == 1, and
+        cold W=16 <-1>-rho (alpha ~ 0.50) beats m=2 S_3 IC (alpha >= 0.65) on
+        20/20 curves [pcc:unverified].
+      verdict: >-
+        Confirmed cold ordinary prime-order E(F_p) Deuring/distortion barrier:
+        commutative rank-2 End(E) = O_K enforces an Omega(p) non-scalar degree
+        wall and annihilates self-pairings, leaving cold generic ECDLP at
+        Omega(sqrt(N)) [pcc:unverified].
+    - id: R3
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 80 constructive
+        theorems, 0 sorry, standard axioms only [pcc:unverified].
+      verdict: >-
+        Formal B_{p,infinity} Euler 4-square norm, ordinary rank-2 minimum
+        degree wall, alternating self-pairing collapse, and S_3 IC lower bound
+        certified [pcc:unverified].
+  invalidation:
+    - Any primality, curve order, quaternion identity, Cornacchia norm, or pairing verification failure.
+    - Any ECDLP recovery failing [k_rec]G == Q or any IC relation failing S_3 == 0 mod p.
+    - Any ordinary curve showing a non-scalar Z[pi] endomorphism of degree < |D_E|/4 or e_N(P, [lambda]P) != 1.
+    - Lean 4 theorem count < 80 or any use of sorry/axiom/native_decide.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_quaternion_deuring_distortion_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_quaternion_deuring_distortion_20261225/REPORT.md
+    - research/prime_field_quaternion_deuring_distortion_20261225/REPORT.svg
+    - research/prime_field_quaternion_deuring_distortion_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-quaternion-deuring-distortion
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

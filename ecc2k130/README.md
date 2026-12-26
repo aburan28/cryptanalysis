@@ -180,10 +180,19 @@ the inverses off and completes the additions.
 
 ## Boundary and measurement (the table walk)
 
-These are measurements of `WALK=table`. The sigma build uses the campaign
-fleet's geometry (two 256-thread blocks per SM). Its rate on this client has
-not been measured; the first row is the source tree's number for the same
-walk. Unit: billions of complete iterations per second on one RTX PRO 6000
+These are measurements of `WALK=table`. The sigma build's geometry is one
+512-thread block per SM, measured 2026-12-25 on this node's RTX PRO 6000
+Max-Q Workstation Edition: +3.97% median over the campaign fleet's two
+256-thread-block preset across three interleaved `bench` pairs (2454.0 ->
+2551.5 M it/s, every pair positive; points identical, 10.2M health reports
+fault-free on both node devices — record
+`20261225T1447Z-sigma-geom512-20261225`, evidence
+`benchmarks/20261225-sigma-geom512/`). Absolute rates on that node are not
+comparable to the rows below: a different card variant, power-capped at 300 W
+(~1.9-2.0 GHz under load) and sharing the device with the campaign walkers.
+The fleet's preset rate has not been measured on the Server Edition; the
+first row is the source tree's number for the same walk. Unit: billions of
+complete iterations per second on one RTX PRO 6000
 Blackwell Server Edition (188 SMs, 128 MB L2, 80 MiB persisting-L2 window,
 2.32–2.42 GHz under load, well under its 600 W limit), CUDA 13.3.73, `sm_120`,
 `bench --steps 1024 --launches 64` at the automatic thread count (96,256

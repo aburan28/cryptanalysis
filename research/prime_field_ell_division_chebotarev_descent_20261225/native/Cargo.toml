@@ -1,0 +1,8 @@
+[package]
+name = "prime_ell_div_chebotarev"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "prime_ell_div_chebotarev"
+path = "src/main.rs"

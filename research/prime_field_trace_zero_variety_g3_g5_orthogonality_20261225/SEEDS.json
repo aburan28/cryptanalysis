@@ -1,0 +1,54 @@
+{
+  "study_id": "PRIME-TRACE-ZERO-VARIETY-G3-G5-ORTHOGONALITY-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T05:25:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612257302,
+  "streams": {
+    "panel1_curve_gen": 202612257311,
+    "panel1_fp3_points": 202612257312,
+    "panel1_fp5_points": 202612257313,
+    "panel1_g3_s3_scan": 202612257314,
+    "panel2_cold_curves": 202612257321,
+    "panel2_fp3_proj": 202612257322,
+    "panel2_fp5_proj": 202612257323,
+    "panel2_mixing_null": 202612257324,
+    "panel3_fp_curves": 202612257331,
+    "panel3_fp_targets": 202612257332,
+    "panel3_fp_walks": 202612257333,
+    "panel3_g3_curves": 202612257334,
+    "panel3_g3_targets": 202612257335,
+    "panel3_g3_walks": 202612257336
+  },
+  "panel1_curve_bits": [
+    10, 10, 12, 12, 14, 14, 15, 15, 16, 16, 18, 18
+  ],
+  "panel1_params": {
+    "require_p_mod_15_eq_1": true,
+    "fp3_points_per_curve": 250,
+    "fp5_points_per_curve": 100,
+    "g3_s3_pair_outer_cap": 100,
+    "g3_s3_pair_inner_cap": 600
+  },
+  "panel2_cold_curve_bits": [
+    12, 12, 12, 13, 13, 13, 14, 14, 14, 15, 15, 15,
+    16, 16, 16, 17, 17, 17, 18, 18, 18, 20, 20, 20
+  ],
+  "panel2_params": {
+    "fp3_base_points_per_curve": 200,
+    "fp5_base_points_per_curve": 100,
+    "mixing_trials_per_curve": 100,
+    "mixing_relation_arity": 4
+  },
+  "panel3_fp_curve_bits": [
+    12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 20, 20
+  ],
+  "panel3_g3_curve_bits": [
+    8, 8, 9, 9, 10, 10, 11, 11, 12, 12
+  ],
+  "panel3_params": {
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4,
+    "g3_min_subgroup_ratio": 0.25
+  }
+}

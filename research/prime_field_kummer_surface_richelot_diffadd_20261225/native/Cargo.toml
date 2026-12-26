@@ -1,0 +1,10 @@
+[package]
+name = "prime_kummer_richelot"
+version = "0.1.0"
+edition = "2021"
+description = "Wave 66D: Prime-field E(F_p) (2,2)-Richelot gluing, Kummer quartic surface K(C) in P^3, and differential-addition audit"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

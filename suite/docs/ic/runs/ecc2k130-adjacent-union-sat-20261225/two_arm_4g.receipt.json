@@ -1,0 +1,17 @@
+{
+  "command": [
+    "timeout",
+    "120s",
+    "/workspace/scratch/cryptanalysis/suite/target/release/deps/cryptanalysis_suite-cf2329839714d407",
+    "cryptanalysis::projected_five_union_sat::tests::exact_union_five_s3_two_arm_fixed_witness_replays",
+    "--exact",
+    "--nocapture"
+  ],
+  "returncode": 0,
+  "wall_s": 11.616653230001248,
+  "child_user_s": 2.899265,
+  "child_sys_s": 8.704533,
+  "peak_child_rss_kb": 2470128,
+  "address_space_cap_bytes": 4294967296,
+  "wall_cap_s": 120
+}

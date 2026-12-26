@@ -1,0 +1,195 @@
+{
+  "branch": "research/prime-lenstra-ecm-curve-randomization-ec-20261225",
+  "closed_utc": "2026-12-26T16:10:46+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_lenstra_ecm_curve_randomization_ec_wall_20261225/native/target/release/prime_lenstra_ecm_wall",
+        "--seeds",
+        "research/prime_field_lenstra_ecm_curve_randomization_ec_wall_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-lenstra-ecm-curve-randomization-ec/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T16:08:10+00:00",
+      "wall_s": 0.464
+    }
+  ],
+  "commit": "b024410102049d4e7eee70380eab06a039a4b03c",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T16:08:09+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-lenstra-ecm-curve-randomization-ec"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1608Z-prime-lenstra-ecm-curve-randomization-ec",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p1_ecm_ops_slope_p",
+      "note": "Panel 1 Stage-1+2 Lenstra ECM OLS ops slope vs log2(p) across 24 balanced 28..48b semiprimes",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.0893,
+        0.2988
+      ],
+      "unit": "ratio",
+      "value": 0.1941
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p1_td_ops_slope_p",
+      "note": "Panel 1 odd trial division OLS ops slope vs log2(p) across 24 balanced 28..48b semiprimes",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        1.0,
+        1.0
+      ],
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 2,
+      "name": "p1_48b_ops_speedup",
+      "note": "Panel 1 mean 48b trial-division/ECM ops speedup (547.6x, 555.5x)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 551.524
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p2_smooth_ph_ops30_slope",
+      "note": "Panel 2 resampled B=29-smooth Pohlig-Hellman OLS ops30 slope vs log2(p) (24/24 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.1156,
+        0.1767
+      ],
+      "unit": "ratio",
+      "value": 0.1461
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 3858547,
+      "name": "p3_nontrivial_gcd_splits",
+      "note": "Panel 3A+3B non-trivial gcd splits across 3,858,547 audited F_p affine denominators",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 28,
+      "name": "p3_hom_trivial_rate",
+      "note": "Panel 3A fraction of 28 same-prime B=29-smooth neighbors with gcd(N,#E_s)=1 (Hom={0})",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 84,
+      "name": "p3_stage1_max_abs_z",
+      "note": "Panel 3B max |Z_auc| across 84 curve-B pairs (84,000 non-inf Stage-1 evals, 0/28 leaks)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.5867
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p4_rho_neg_w16_ops30_slope",
+      "note": "Panel 4 W=16 negation Pollard rho OLS ops30 slope across 112/112 cold solves (848 B O(1) RAM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.3644,
+        0.5186
+      ],
+      "unit": "ratio",
+      "value": 0.4415
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p4_rho_neg_w16_steps_slope",
+      "note": "Panel 4 W=16 negation Pollard rho OLS walk-steps slope across 112/112 cold solves (mean S_rho=1.5649)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4694,
+        0.6516
+      ],
+      "unit": "ratio",
+      "value": 0.5605
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1-4)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.464
+    }
+  ],
+  "problem": "ecdlp:prime-lenstra-ecm-curve-randomization-ec",
+  "raw": [
+    {
+      "bytes": 40560,
+      "path": "benchmarks/20261225-prime-lenstra-ecm-curve-randomization-ec/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/96/961233bd381eddafdcc3c6bc9b6f6c538c50204edfc4fb6dc67d046974b79ad4",
+      "sha256": "961233bd381eddafdcc3c6bc9b6f6c538c50204edfc4fb6dc67d046974b79ad4",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_lenstra_ecm_curve_randomization_ec_wall_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_lenstra_ecm_curve_randomization_ec_wall_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-lenstra-ecm-curve-randomization-ec",
+  "status": "measured",
+  "summary": "Wave 104A Lenstra ECM curve-randomization & zero-divisor wall: P1 24/24 balanced 28..48b semiprimes ECM slope_p 0.1941 vs TD 1.0000 (551.5x ops at 48b); P2 24/24 B=29-smooth curves over 12..20b primes PH slope 0.1461; P3 0/3,858,547 F_p gcd splits, 28/28 same-prime smooth neighbors Hom={0}, 84,000/84,000 Stage-1 lcm(1..B) non-inf invertible bijections (max|Z|=2.587, 0/28 leaks, 0/28 solves); P4 112/112 W=16 negation Pollard rho (848 B RAM, ops30 slope 0.4415, steps slope 0.5605); P5 243 Core Lean 4 theorems (0 sorry)",
+  "validation": null
+}

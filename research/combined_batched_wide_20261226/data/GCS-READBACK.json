@@ -1,0 +1,13 @@
+{
+  "artifact_manifest_sha256": "fbd045996ee3c8be310e1a4183a53b7387bd5cf77c897778eb433fa7c7398141",
+  "created_utc": "2026-12-26T08:55:33.395393+00:00",
+  "failures": [],
+  "objects_checked": 391,
+  "raw_bytes": 185823678,
+  "raw_objects": 390,
+  "remote": "gs://clyde-frog/artifacts/combined-batched-wide-20261226/v1",
+  "results_sha256": "c4b4d775f46f2a0fc3da6e4140648d908d5d8e7b3c6fa8c1d10d4906e34e804b",
+  "run": "ladder-v1-20261226T084630Z",
+  "schema": "combined-batched-wide-gcs-readback/v1",
+  "status": "PASS"
+}

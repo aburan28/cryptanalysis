@@ -1,0 +1,52 @@
+{
+  "study_id": "PRIME-GLV-LOOP-ORBIT-RHO-IC-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T20:40:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612255604,
+  "streams": {
+    "panel1_curve_gen_j0": 202612255611,
+    "panel1_curve_gen_j1728": 202612255612,
+    "panel1_curve_gen_small_cm": 202612255613,
+    "panel1_curve_gen_generic": 202612255614,
+    "panel2a_glv_scalars": 202612255621,
+    "panel2b_curve_gen_glv": 202612255631,
+    "panel2b_curve_gen_generic_am3": 202612255632,
+    "panel2b_targets": 202612255633,
+    "panel2b_ic_sampler": 202612255634,
+    "panel2b_rho_walks": 202612255635
+  },
+  "panel1_schedule": {
+    "j0_bits": [14, 15, 16, 17, 18, 20, 22, 24],
+    "j1728_bits": [14, 15, 16, 17, 18, 20, 22, 24],
+    "small_cm_spec": [
+      {"disc": -7, "bits": 14},
+      {"disc": -7, "bits": 20},
+      {"disc": -8, "bits": 15},
+      {"disc": -8, "bits": 22},
+      {"disc": -11, "bits": 16},
+      {"disc": -11, "bits": 24},
+      {"disc": -19, "bits": 18},
+      {"disc": -19, "bits": 22}
+    ],
+    "generic_bits": [14, 15, 16, 17, 18, 20, 22, 24]
+  },
+  "panel2a_params": {
+    "min_bits": 16,
+    "scalars_per_curve": 4096
+  },
+  "panel2b_params": {
+    "bits": [14, 16, 18, 20],
+    "glv_curves_per_bit": 2,
+    "generic_am3_curves_per_bit": 2,
+    "targets_per_curve": 6,
+    "rho_walk_width": 16,
+    "mixed_walk_dbl_branches": 4,
+    "ic_factor_base_sizes": {
+      "14": 24,
+      "16": 36,
+      "18": 60,
+      "20": 96
+    }
+  }
+}

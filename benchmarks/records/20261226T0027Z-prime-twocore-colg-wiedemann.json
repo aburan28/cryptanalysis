@@ -1,0 +1,144 @@
+{
+  "branch": "research/prime-twocore-colg-wiedemann-20261225",
+  "closed_utc": "2026-12-26T00:29:37+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_twocore_colg_wiedemann_20261225/native/target/release/prime_twocore_colg_wiedemann",
+        "--seeds",
+        "research/prime_field_twocore_colg_wiedemann_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-twocore-colg-wiedemann/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T00:27:23+00:00",
+      "wall_s": 20.861
+    }
+  ],
+  "commit": "29957ff7ee9d11840a8a3faab6c12e6b0cd87ce4",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T00:27:23+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-twocore-colg-wiedemann"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0027Z-prime-twocore-colg-wiedemann",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "panel1_m2_b16384_rel_reduction",
+      "note": "Panel 1 m=2 |B|=16384 R_full/R_2core",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 12.83
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "panel1_m3_b16384_rel_reduction",
+      "note": "Panel 1 m=3 |B|=16384 R_full/R_2core",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 3.57
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "panel1_m2_b16384_la_wall_speedup",
+      "note": "Panel 1 m=2 |B|=16384 Wiedemann LA wall speedup",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2936.4
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "panel1_m3_b16384_la_wall_speedup",
+      "note": "Panel 1 m=3 |B|=16384 Wiedemann LA wall speedup",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 4.96
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "panel2_ec_m2_twocore_ols_slope",
+      "note": "Panel 2 live E(F_p) m=2 2-core IC total-ops OLS slope",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.6038
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "panel2_ec_m3_twocore_ols_slope",
+      "note": "Panel 2 live E(F_p) m=3 2-core IC total-ops OLS slope",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.6538
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "panel3_fp_twocore_ols_slope",
+      "note": "Panel 3 live F_p* positive-control 2-core IC total-ops OLS slope",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.4706
+    }
+  ],
+  "problem": "ic:prime-twocore-colg-wiedemann",
+  "raw": [
+    {
+      "bytes": 87733,
+      "path": "benchmarks/20261225-prime-twocore-colg-wiedemann/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/27/277e23fe3731ef7ce1ed4f5c31549a13802dab83a054b058f8643714c13ac57b",
+      "sha256": "277e23fe3731ef7ce1ed4f5c31549a13802dab83a054b058f8643714c13ac57b",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_twocore_colg_wiedemann_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_twocore_colg_wiedemann_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-twocore-colg-wiedemann",
+  "status": "measured",
+  "summary": "Wave 57C (PRIME-TWOCORE-COLG-WIEDEMANN-20261225): 692/692 verified solves across medium-scale |B|<=16384 paired streams (12.83x m=2 / 3.57x m=3 relation reduction; 2936x / 4.96x LA speedup), live E(F_p) 14..22b (slopes 0.604/0.654 > rho 0.553), live F_p* 24..34b positive control (3.17x rel win, sub-rho slope 0.471), and 81 zero-sorry Lean 4 theorems.",
+  "validation": null
+}

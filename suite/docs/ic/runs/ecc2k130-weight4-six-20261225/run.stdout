@@ -1,0 +1,8 @@
+{
+  "output": "/workspace/scratch/cryptanalysis/.resume/weight4-prefix/prefix.json",
+  "sha256": "77dd159dd14e17c813e4c08f748631c43ac156ced11ee06525598232beacec7a",
+  "columns": 46111,
+  "points": 12081082,
+  "average": "4568.4150326562037833439196746802129",
+  "passes_gate": true
+}

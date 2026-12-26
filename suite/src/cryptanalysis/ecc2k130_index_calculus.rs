@@ -8,7 +8,7 @@
 //! and target, and reconstructs the fixed workflow's Hamming-weight-two normal
 //! basis factor base as native [`F2mElement`] values.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 use num_bigint::BigUint;
 use num_traits::{One, Zero};
@@ -21,6 +21,10 @@ use crate::cryptanalysis::koblitz_index_calculus::{
 pub const DEGREE: u32 = 131;
 pub const EXPECTED_ORBIT_COLUMNS: usize = 14;
 pub const EXPECTED_SIGNED_POINTS: usize = 3_668;
+pub const PROJECTED_WEIGHT_TWO_ORBIT_COLUMNS: usize = 32;
+pub const PROJECTED_WEIGHT_TWO_SIGNED_POINTS: usize = 8_384;
+pub const PROJECTED_WEIGHT_THREE_ORBIT_COLUMNS: usize = 1_392;
+pub const PROJECTED_WEIGHT_THREE_SIGNED_POINTS: usize = 364_704;
 
 const SUBGROUP_ORDER_DECIMAL: &str = "680564733841876926932320129493409985129";
 const GENERATOR_X: &str = "051C99BFA6F18DE467C80C23B98C7994AA";
@@ -307,149 +311,6 @@ pub fn hamming_weight_two_factor_base(curve: &KoblitzCurve) -> Result<FrobeniusF
     Ok(base)
 }
 
-/// Hamming-weight-`<= max_weight` factor-base survey at ECC2K-130, in the
-/// same ONB-coordinate construction as [`hamming_weight_two_factor_base`]
-/// (`max_weight == 2` reproduces its 14 orbits / 3,668 signed points).
-/// Enumerates coordinate subsets of `{0, ..., 64}`, canonicalises each
-/// Frobenius orbit by its minimum coordinate, applies the even-parity
-/// (trace-zero) filter, lifts to the curve and keeps subgroup points.
-/// Fast ONB Frobenius (m = 131, n = 263, as `Onb::new(DEGREE)`), so no
-/// `BigUint` arithmetic is needed for the enumeration.
-// Fast ONB helpers for the Hamming-weight survey, mirroring `Onb` with
-// m = 131, n = 263 exactly as `Onb::new(DEGREE)`: coordinates are 131-bit
-// (u128), internal vectors are 263-bit symmetric vectors in five u64
-// limbs. Pinned by a test against the BigUint versions.
-fn onb_bit(v: &[u64; 5], j: u32) -> bool {
-    (v[(j / 64) as usize] >> (j % 64)) & 1 == 1
-}
-fn onb_set_bit(v: &mut [u64; 5], j: u32) {
-    v[(j / 64) as usize] |= 1u64 << (j % 64);
-}
-fn onb_normalize(v: [u64; 5]) -> [u64; 5] {
-    if onb_bit(&v, 0) {
-        [v[0] ^ u64::MAX, v[1] ^ u64::MAX, v[2] ^ u64::MAX, v[3] ^ u64::MAX, v[4] ^ 0b111]
-    } else {
-        v
-    }
-}
-fn coord_bit(c: &[u64; 3], i: u32) -> bool {
-    (c[(i / 64) as usize] >> (i % 64)) & 1 == 1
-}
-fn onb_encode(coords: &[u64; 3]) -> [u64; 5] {
-    let mut v = [0u64; 5];
-    for i in 0..131u32 {
-        if coord_bit(coords, i) {
-            onb_set_bit(&mut v, i + 1);
-            onb_set_bit(&mut v, 262 - i);
-        }
-    }
-    v
-}
-fn onb_to_coords(v: [u64; 5]) -> [u64; 3] {
-    let v = onb_normalize(v);
-    let mut coords = [0u64; 3];
-    for i in 0..131u32 {
-        if onb_bit(&v, i + 1) {
-            coords[(i / 64) as usize] |= 1u64 << (i % 64);
-        }
-    }
-    coords
-}
-fn onb_frobenius(v: [u64; 5]) -> [u64; 5] {
-    let mut r = [0u64; 5];
-    for j in 0..263u32 {
-        if onb_bit(&v, j) {
-            onb_set_bit(&mut r, (2 * j) % 263);
-        }
-    }
-    onb_normalize(r)
-}
-fn fast_canonical_coordinate(coords: &[u64; 3]) -> [u64; 3] {
-    let mut internal = onb_encode(coords);
-    let mut best = *coords;
-    for _ in 1..263 {
-        internal = onb_frobenius(internal);
-        let candidate = onb_to_coords(internal);
-        // Numeric order on little-endian limbs: compare high limb first.
-        if (candidate[2], candidate[1], candidate[0]) < (best[2], best[1], best[0]) {
-            best = candidate;
-        }
-    }
-    best
-}
-fn coord_to_biguint(c: &[u64; 3]) -> BigUint {
-    let mut v = BigUint::from(c[2]);
-    v <<= 128;
-    v += &BigUint::from(c[1]) << 64;
-    v += &BigUint::from(c[0]);
-    v
-}
-
-pub fn hamming_weight_factor_base(
-    curve: &KoblitzCurve,
-    max_weight: usize,
-) -> Result<FrobeniusFactorBase, String> {
-    if curve.n != DEGREE || curve.a != 0 {
-        return Err("the ECC2K-130 Hamming base requires K_0 over GF(2^131)".into());
-    }
-    if max_weight == 0 || max_weight > 131 {
-        return Err("max_weight must be in 1..=131".into());
-    }
-    const M: u32 = 131;
-    let conversion = CheckpointBasis::new()?;
-    let mut seen: BTreeSet<[u64; 3]> = BTreeSet::new();
-    let mut representatives: Vec<F2mElement> = Vec::new();
-    for w in 1..=max_weight {
-        // Combinations of w coordinate indices out of M.
-        let mut idx: Vec<u32> = (0..w as u32).collect();
-        'comb: loop {
-            let mut coords = [0u64; 3];
-            for &i in &idx {
-                coords[(i / 64) as usize] |= 1u64 << (i % 64);
-            }
-            let canon = fast_canonical_coordinate(&coords);
-            if seen.insert(canon) && canon.iter().map(|w| w.count_ones()).sum::<u32>() % 2 == 0 {
-                let x = conversion.from_coordinates(&coord_to_biguint(&canon))?;
-                let points = points_with_x(&curve.curve, &x);
-                if let Some(point) = points.first() {
-                    if curve.mul(point, &curve.subgroup_order) == BinaryPoint::Infinity {
-                        representatives.push(x);
-                    }
-                }
-            }
-            // Next combination, or stop.
-            let mut i = w;
-            loop {
-                if i == 0 {
-                    break;
-                }
-                i -= 1;
-                if idx[i] < M - w as u32 + i as u32 {
-                    idx[i] += 1;
-                    for j in (i + 1)..w {
-                        idx[j] = idx[j - 1] + 1;
-                    }
-                    break;
-                }
-                if i == 0 {
-                    // Combinations for this weight exhausted: move to
-                    // the next weight.
-                    break 'comb;
-                }
-            }
-        }
-    }
-    finish_hamming_base(curve, representatives)
-}
-
-fn finish_hamming_base(
-    curve: &KoblitzCurve,
-    representatives: Vec<F2mElement>,
-) -> Result<FrobeniusFactorBase, String> {
-    build_explicit_frobenius_orbit_factor_base(curve, &representatives)
-        .ok_or_else(|| "native ECC2K-130 Hamming factor-base construction failed".into())
-}
-
 /// Construct and cross-check every public mathematical input needed by the
 /// native relation pipeline.
 pub fn validated_profile() -> Result<(KoblitzCurve, BinaryPoint, FrobeniusFactorBase), String> {
@@ -462,6 +323,70 @@ pub fn validated_profile() -> Result<(KoblitzCurve, BinaryPoint, FrobeniusFactor
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn gap_necklace_orbits_match_weight_three_reference_and_resume() {
+        let all = normal_weight_orbit_slice(3, 0, 3_000).unwrap();
+        assert_eq!(all.len(), 2_862);
+        assert_eq!(all[0], (0, BigUint::zero()));
+        let onb = Onb::new(DEGREE);
+        let actual: BTreeSet<BigUint> = all
+            .iter()
+            .map(|(_, coordinates)| canonical_frobenius_coordinate(coordinates, &onb))
+            .collect();
+        assert_eq!(actual, weight_three_candidate_coordinates());
+        let first = normal_weight_orbit_slice(3, 0, 7).unwrap();
+        let second = normal_weight_orbit_slice(3, 7, 7).unwrap();
+        let combined: Vec<_> = first.into_iter().chain(second).collect();
+        assert_eq!(combined, all[..14]);
+
+        let curve = curve().unwrap();
+        let basis = CheckpointBasis::new().unwrap();
+        let BinaryPoint::Affine { x, .. } = curve.generator() else {
+            unreachable!()
+        };
+        assert_eq!(
+            projected_normal_orbit_key(&basis, x).unwrap(),
+            projected_normal_orbit_key(&basis, &curve.frobenius_x(x)).unwrap()
+        );
+    }
+
+    #[test]
+    fn adjacent_frobenius_abscissa_matches_exact_group_law() {
+        let curve = curve().unwrap();
+        let basis = CheckpointBasis::new().unwrap();
+        let coefficient = (&curve.lambda + BigUint::one()) % &curve.subgroup_order;
+        for point in [curve.generator().clone(), target(&curve).unwrap()] {
+            let BinaryPoint::Affine { x, .. } = &point else {
+                unreachable!()
+            };
+            let direct = curve.add(&point, &curve.frobenius(&point));
+            assert_eq!(direct, curve.mul(&point, &coefficient));
+            let BinaryPoint::Affine { x: direct_x, .. } = direct else {
+                panic!("nonzero subgroup image expected")
+            };
+            assert_eq!(adjacent_frobenius_sum_x(x, &curve).unwrap(), direct_x);
+        }
+        for (_, seed) in normal_weight_orbit_slice(2, 0, 64).unwrap() {
+            let x = basis.from_coordinates(&seed).unwrap();
+            let Some(point) = points_with_x(&curve.curve, &x).into_iter().next() else {
+                continue;
+            };
+            let projected = curve.mul(&point, &BigUint::from(4u8));
+            let BinaryPoint::Affine { x, .. } = &projected else {
+                continue;
+            };
+            let BinaryPoint::Affine { x: direct_x, .. } =
+                curve.add(&projected, &curve.frobenius(&projected))
+            else {
+                panic!("nonzero projected image expected")
+            };
+            assert_eq!(adjacent_frobenius_sum_x(x, &curve).unwrap(), direct_x);
+        }
+        let one = F2mElement::one(DEGREE);
+        assert!(adjacent_frobenius_sum_x(&one, &curve).unwrap().is_zero());
+        assert!(adjacent_frobenius_sum_x(&F2mElement::zero(DEGREE), &curve).is_err());
+    }
 
     #[test]
     fn checkpoint_basis_roundtrips_and_matches_public_point_keys() {
@@ -493,108 +418,34 @@ mod tests {
     }
 
     #[test]
-    #[test]
-    fn hamming_weight_survey_two_matches_fixed_profile() {
-        let curve = curve().unwrap();
-        let base = hamming_weight_factor_base(&curve, 2).expect("weight-2 survey base");
-        assert_eq!(base.unknowns(), EXPECTED_ORBIT_COLUMNS);
-        assert_eq!(base.points.len(), EXPECTED_SIGNED_POINTS);
-    }
-
-    /// Headroom measurement (2026-12-21): every subgroup point is a double
-    /// (odd-order group), and x(2P) has absolute trace 0, so every
-    /// factor-base x-coordinate must have even Hamming weight in the
-    /// type-II ONB (trace = parity). Hence Hamming-weight-3 bases are
-    /// empty by parity and HW-4 is the next rung above HW-2. Also samples
-    /// canonical HW-4 representatives and measures the subgroup-acceptance
-    /// rate, which sizes B for the HW-4 rung.
-    #[test]
-    fn headroom_hw_parity_and_hw4_acceptance() {
-        use std::collections::BTreeSet;
-        let (curve, _target, base) = validated_profile().expect("exact ECC2K-130 profile");
-        let basis = CheckpointBasis::new().expect("basis");
-        let mut odd = 0usize;
-        for p in &base.points {
-            if let BinaryPoint::Affine { x, .. } = p {
-                if basis.to_coordinates(x).unwrap().count_ones() % 2 == 1 {
-                    odd += 1;
-                }
-            }
-        }
-        assert_eq!(odd, 0, "subgroup points must have even-HW x in the ONB");
-
-        // Sample canonical HW-w representatives: random w-subsets of
-        // {0..131}, reduced under Frobenius rotation, deduped. Measures
-        // the on-curve and subgroup-acceptance rates that size B for
-        // each rung (HW-4 was sampled before; HW-6 is the only rung
-        // whose cost model crosses below rho, so its extrapolation
-        // from HW-4 rates must be checked, not assumed).
-        let onb = Onb::new(DEGREE);
-        let conversion = CheckpointBasis::new().expect("basis");
-        let sample = |weight: usize, target_reps: usize| -> (usize, usize, usize) {
-            let mut seen = BTreeSet::new();
-            let mut reps: Vec<BigUint> = Vec::new();
-            let mut state: u64 = 0x9E3779B97F4A7C15 ^ (weight as u64).wrapping_mul(0xD1B54A32D192ED03);
-            let mut next = || {
-                state ^= state << 13;
-                state ^= state >> 7;
-                state ^= state << 17;
-                state
-            };
-            while reps.len() < target_reps {
-                let mut bits: Vec<u32> = (0..weight)
-                    .map(|_| (next() % u64::from(DEGREE)) as u32)
-                    .collect();
-                bits.sort_unstable();
-                if bits.iter().collect::<BTreeSet<_>>().len() < weight {
-                    continue;
-                }
-                let mut coord = BigUint::zero();
-                for &b in &bits {
-                    coord.set_bit(u64::from(b), true);
-                }
-                let canon = canonical_frobenius_coordinate(&coord, &onb);
-                if seen.insert(canon.clone()) {
-                    reps.push(canon);
-                }
-            }
-            let (mut accepted, mut on_curve) = (0usize, 0usize);
-            for coord in &reps {
-                let Ok(x) = conversion.from_coordinates(coord) else { continue };
-                let pts = points_with_x(&curve.curve, &x);
-                if pts.is_empty() {
-                    continue;
-                }
-                on_curve += 1;
-                if curve.mul(&pts[0], &curve.subgroup_order) == BinaryPoint::Infinity {
-                    accepted += 1;
-                }
-            }
-            (reps.len(), on_curve, accepted)
-        };
-        for weight in [4usize, 6] {
-            let (reps, on_curve, accepted) = sample(weight, 2000);
-            println!(
-                "HW{weight} sample: reps={reps} on_curve={on_curve} ({:.4} of reps) subgroup_accepted={accepted} ({:.4} of on-curve)",
-                on_curve as f64 / reps as f64,
-                accepted as f64 / on_curve.max(1) as f64
-            );
-            assert!(accepted > 0 && accepted < on_curve);
-        }
-    }
-
-    #[test]
     fn exact_curve_target_and_factor_base_validate_natively() {
         let (curve, target, base) = validated_profile().expect("exact ECC2K-130 profile");
         assert_eq!(
-            curve.group_order,
-            &curve.subgroup_order * BigUint::from(4u8)
+            factors.iter().map(|f| f.degree()).collect::<Vec<_>>(),
+            vec![Some(1), Some(130)]
         );
-        assert_eq!(
-            curve.mul(&target, &curve.subgroup_order),
-            BinaryPoint::Infinity
-        );
-        assert_eq!(base.unknowns(), EXPECTED_ORBIT_COLUMNS);
-        assert_eq!(base.points.len(), EXPECTED_SIGNED_POINTS);
+        let small = build_frobenius_factor_base_from_divisor(&curve, &[0]).unwrap();
+        assert_eq!(small.ell, 1);
+        assert_eq!(small.subspace.len(), 2);
+        assert!(small
+            .subspace
+            .iter()
+            .all(|x| x.square(&curve.curve.irreducible) == *x));
+        assert!(small
+            .points
+            .iter()
+            .all(|point| { curve.mul(point, &curve.subgroup_order) != BinaryPoint::Infinity }));
+
+        let (trace_kernel, _) = subspace_basis_for_factors(&curve, &[1]).unwrap();
+        assert_eq!(trace_kernel.len(), 130);
+        for x in trace_kernel {
+            let mut trace = F2mElement::zero(DEGREE);
+            let mut conjugate = x;
+            for _ in 0..DEGREE {
+                trace = trace.add(&conjugate);
+                conjugate = conjugate.square(&curve.curve.irreducible);
+            }
+            assert!(trace.is_zero());
+        }
     }
 }

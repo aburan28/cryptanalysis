@@ -1,0 +1,6 @@
+name = "monskyWashnitzerColemanLift"
+version = "0.1.0"
+defaultTargets = ["MonskyWashnitzerColemanLift"]
+
+[[lean_lib]]
+name = "MonskyWashnitzerColemanLift"

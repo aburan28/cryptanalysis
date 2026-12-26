@@ -1,0 +1,6 @@
+{"version": "1.2.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "traceZeroVarietyG3G5Orthogonality",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

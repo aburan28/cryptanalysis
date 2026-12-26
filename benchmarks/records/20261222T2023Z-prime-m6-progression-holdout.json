@@ -1,0 +1,67 @@
+{
+  "branch": "codex/prime-m6-progression-blocks-20261222",
+  "closed_utc": "2026-12-22T20:24:44+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_progression_blocks_20261222/probe_blocks.py",
+        "--phase",
+        "holdout"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T20:23:49+00:00",
+      "wall_s": 1.408
+    }
+  ],
+  "commit": "c2c72c451b187699f8bcf73975daa3555306b83f",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T20:23:45+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T2023Z-prime-m6-progression-holdout",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "holdout_probes",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1024.0
+    }
+  ],
+  "problem": "ecdlp:prime-m6-progression-blocks",
+  "raw": [
+    {
+      "bytes": 990689,
+      "path": "research/prime_m6_progression_blocks_20261222/candidate-holdout.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/64/643217acdc806b2d81d3dc0ba13546f9b73e1ffd9107469cb9ad4535a5ebd214",
+      "sha256": "643217acdc806b2d81d3dc0ba13546f9b73e1ffd9107469cb9ad4535a5ebd214",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_progression_blocks_20261222/candidate-holdout.pdf",
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-progression-holdout",
+  "status": "measured",
+  "summary": "Untouched holdout confirms T=130, S=700 and one block hit in 1024 natural-source probes; paired control has 45 hits.",
+  "validation": null
+}

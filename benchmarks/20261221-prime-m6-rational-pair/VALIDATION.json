@@ -1,0 +1,18 @@
+{
+  "schema": "prime-m6-rational-pair-validation/v1",
+  "study": "prime-m6-rational-pair-filter-20261221",
+  "protocol_commit": "577865450f",
+  "source_commit": "ba481d6e17",
+  "seed_sha256": "4cf2caa6b7b9260e0dcb6cd3ab417573da18fe98665607942dc4e65defc227c3",
+  "source_sha256": "ee39ee239da008ae840b4043659ae7d1475f5ecd3ce64dade1887ea9eec41954",
+  "raw_sha256": "9c83e7e6e608422727c29711ce5735ff2b31a9b2fe4f2545a7925db4cc7db75f",
+  "independent_verifier_sha256": "ab0e0f749fe5f8ad86efa25ff4b641b22917c702e4ff8c18817534d5d19b14de",
+  "verifier_command": "sage -python experiments/prime-m6-rational-pair-filter-20261221/verify.sage benchmarks/20261221-prime-m6-rational-pair/raw.json experiments/prime-m6-rational-pair-filter-20261221/SEEDS.json",
+  "verifier_exit_code": 0,
+  "checked_pair_points": 603,
+  "checked_relation_tuples": 396,
+  "direct_counts_by_r": {"2621": 104, "33547": 103, "63647": 124, "999377": 65},
+  "rational_counts_by_r": {"2621": 6, "33547": 1, "63647": 1, "999377": 0},
+  "random_counts_by_r": {"2621": 2, "33547": 0, "63647": 1, "999377": 1},
+  "claim_scope": "component negative for explicit hash search; no cold DLP or matched rho"
+}

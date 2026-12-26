@@ -1,0 +1,25 @@
+# Pre-Registered Predictions (`PRIME-ELLIPTIC-WEIL-DESCENT-GHS-GENUS-BOUND-20261225`)
+
+All thresholds and expected ranges below are frozen before implementation and measurement (`[pcc:unverified]`).
+
+- **P1 (Panel 1 — Exact `GHS` Genus Dichotomy & Riemann–Hurwitz):** Across all `18` irreducible $\mathbb{F}_{2^n}$ fields (`7` composite `n in {12, 15, 16, 20, 24, 30, 32}` and `11` prime `n in {11, 13, 17, 19, 23, 29, 31, 61, 89, 127, 163}`), `100%` of polynomials pass Rabin irreducibility, `100%` of prime-$n$ non-subfield samples satisfy $m(\alpha) \ge \mathrm{ord}_n(2)$ (with full-order primes $n \in \{11, 13, 19, 29, 61, 163\}$ forcing $g \ge 2^{n-2} - 1$ and Mersenne primes $n \in \{31, 127\}$ obeying exact $\mathrm{ord}_n(2) \in \{5, 7\}$), composite $n$ admits subfield descent with $m_{\text{sub}} \in \{3, 4, 5\}$ ($g \le 16$), $n = 1$ collapses to $g = 1$, and `120/120` explicit covers (`g = 1..6`) satisfy exact Riemann–Hurwitz and Hasse–Weil bounds `[pcc:unverified]`.
+  - *Instrument failure threshold:* Any Rabin irreducibility error, any prime-$n$ sample with $m(\alpha) < \mathrm{ord}_n(2)$, or any Riemann–Hurwitz / Hasse–Weil failure `[pcc:unverified]`.
+
+- **P2 (Panel 2 — Live Sub-Rho Positive Controls B1 & B2):** Our zero-dependency odd/even Cantor–Mumford engine passes `>= 1,200` group-law checks (`100%`, `0` failures).
+  - **B1 (`Jac(C_3)(F_q)`, `11` primes `q in {11..53}`):** `11/11` Gaudry–Thériault `1LP` + Wiedemann solves and `44/44` matched ambient `Jac(C_3)` Pollard $\rho$ solves verify `[k_rec]D_G == D_Q`, with Gaudry–Thériault achieving OLS `ops30` slope `< 0.45` (expected `[0.35, 0.45]`) vs ambient Pollard $\rho$ in `[0.45, 0.56]`, and beating ambient Pollard $\rho$ cleanly in `ops30` on the top rungs (`q >= 31`) `[pcc:unverified]`.
+  - **B2 (`E_1(F_{q^3}) -> Jac(C_3')(F_q)` Weil Descent, `9` primes `q in {13..89}`):** `9/9` curves verify exact `#E_1(F_{q^3}) == #Jac(C_3')(F_q)` with $j(E_1) \notin \mathbb{F}_q$, `100%` homomorphism $\Phi(P + Q) = \Phi(P) + \Phi(Q)$, `9/9` Weil-descent Gaudry–Thériault solves and `36/36` matched `E_1(F_{q^3})` Pollard $\rho$ solves verify `[k_rec]G == Q`, with Weil-descent Gaudry–Thériault achieving OLS `ops30` slope `< 0.45` (expected `[0.34, 0.44]`) vs `E_1(F_{q^3})` Pollard $\rho$ in `[0.45, 0.56]`, beating `E_1(F_{q^3})` Pollard $\rho$ on the top rungs (`q >= 37`) `[pcc:unverified]`.
+  - *Instrument failure threshold:* Any failed verification or Gaudry–Thériault OLS slope `>= 0.48` on B1 or B2 `[pcc:unverified]`.
+
+- **P3 (Panel 3 — Core Cold Prime-Field Bielliptic Pullback & Two-Horned `n = 1` Inversion):** Across all `28` prime-order curves `12b..18b`:
+  1. `2,800/2,800` (`100%`) random additions verify $\pi^*(P + Q) = \pi^*(P) + \pi^*(Q)$ in balanced $\mathrm{Jac}(C_2)(\mathbb{F}_p)$ (`0` failures).
+  2. Pure-subgroup $\pi^*(E_1(\mathbb{F}_p))$ splitting exhibits `100%` symmetric-pair degeneracy ($r_2 = -r_1$, `0` cross-column relations).
+  3. Generic $\mathrm{Jac}(C_2)(\mathbb{F}_p)$ splitting matches $(|B|/p)^2 / 2$ across factor-base sweeps (mean obs/theory ratio in `[0.90, 1.10]` at $|B| = \lceil p^{2/3} \rceil$ and $\lfloor 0.5 p \rfloor$), confirming the exact monotone growth of $2 - 2/g$ (`1.00 -> 1.667` for $g = 2..6$) strictly above $n/2 = 0.50$ `[pcc:unverified]`.
+
+- **P4 (Panel 4 — Live `28`-Curve Prime-Field ECDLP Benchmarks `12b..18b`):** Across all `28` curves (`100%` verified `[k_rec]G == Q`: `112/112` `pollard_rho_w16_neg`, `28/28` `jac_c2_pullback_rho`, `28/28` `jac_c2_gaudry_ic`):
+  - `pollard_rho_w16_neg` scales at OLS `ops30` slope in `[0.45, 0.55]` (`~0.50`).
+  - `jac_c2_pullback_rho` scales at OLS `ops30` slope in `[0.45, 0.56]` (`~0.50`) while losing to `pollard_rho_w16_neg` on `28/28` curves by a constant Cantor–Mumford overhead (`>= 5x` in `ops30`).
+  - `jac_c2_gaudry_ic` (optimal GTTD `2LP` signed-cycle IC) scales at OLS `ops30` slope in `[0.92, 1.12]` (`~1.00`, strictly `>= 0.90 >> 0.50`) and loses strictly to `pollard_rho_w16_neg` on **`28/28`** curves in `ops30`, `fmul`, and wall time (`> 500x` slower in `ops30` at `18b`) `[pcc:unverified]`.
+  - `jac_c2_gaudry_ideal_la0` (`la_ops = 0` lower bound) still scales at `>= 0.90` (`2LP` harvest `~1.00`, plain-IC $|B| = \sqrt{p}$ harvest `~1.50`) and loses to `pollard_rho_w16_neg` on **`28/28`** curves `[pcc:unverified]`.
+  - *Falsification of obstruction / positive lead:* If `jac_c2_gaudry_ic` or `jac_c2_gaudry_ideal_la0` achieved OLS `ops30` slope `< 0.70` or beat `pollard_rho_w16_neg` on any `16..18b` curve `[pcc:unverified]`.
+
+- **P5 (Panel 5 — Zero-Dependency Core Lean 4 Formalization):** `lean/WeilDescentGhsGenusBound.lean` compiles cleanly under `leanprover/lean4:v4.34.1` in `< 15 s` with `>= 105` public theorems, `0 sorry`, zero external dependencies, and standard axioms only (`[propext, Quot.sound]` / `Classical.choice` at most), certifying Riemann–Hurwitz, `GHS` genus growth, bielliptic map algebra, the exact ambient-vs-subgroup Gaudry–Thériault exponent dichotomy, and the $m = g$ AM-GM harvest+LA floor `[pcc:unverified]`.

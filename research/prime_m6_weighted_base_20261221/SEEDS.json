@@ -1,0 +1,1 @@
+{"schema":"experiment-seeds/v1","master_hex":"d3863eebc8ab91b7d5c4e05239e064bfc88ea99d392d3ad7ceeff25c5da92926","prng":"HMAC-SHA256-counter-v1","child_label":"prime-m6-weighted-base-20261221/v1|rung=<index>|phase=source|case=<index>","cases_per_rung":128,"arms":["unweighted","weighted"],"input_pairing":"identical source point per case and both arms","public_toy_only":true}

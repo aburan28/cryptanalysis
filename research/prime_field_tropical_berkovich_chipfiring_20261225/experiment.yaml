@@ -1,0 +1,211 @@
+schema: crypto.experiment/v1
+id: EXP-PTBC-001
+version: 1
+title: Non-Archimedean Berkovich skeletons, Baker-Norine chip-firing Jacobians, and Semaev tropicalization vs prime-order E(F_p) ECDLP
+status: draft
+owner: antigravity-wave58a
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - tropical-geometry
+  - berkovich-skeleton
+  - baker-norine-chipfiring
+  - semaev-tropicalization
+  - tate-curve
+  - lean4
+links:
+  protocol: research/prime_field_tropical_berkovich_chipfiring_20261225/PROTOCOL.md
+  results: research/prime_field_tropical_berkovich_chipfiring_20261225/REPORT.md
+question:
+  summary: >-
+    Test whether non-Archimedean tropical and Berkovich geometry (Baker-Norine
+    graph chip-firing Pic^0(G), Berkovich skeleton tropicalization on Tate curves,
+    or Kapranov tropical hypersurfaces Trop(S_3)/Trop(S_4) of Semaev polynomials)
+    yields any polynomial-time or sub-rho discrete-log leverage on smooth
+    prime-order elliptic curves E(F_p) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do positive controls achieve 100% polynomial-time Baker-Norine Jac(G) DLP
+        recovery across 70 instances (|V| in [8..32], |Jac(G)| up to 2^44) via
+        exact Laplacian linear solve + Dhar reduction and 100% Berkovich skeleton
+        homomorphism trop(P+Q)=trop(P)+trop(Q) mod n across 6,000 Tate curve pairs
+        (n in {5,7,11,13}) with O(1) valuation DLP recovery [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 24 prime-order E(F_p) curves (12..18b), do 100% exhibit trivial
+        good-reduction 1-vertex dual graph (|Jac({v_0})|=1), and across 288
+        synthetic factor-base graphs (|B| in {16,32,64}) does exact homology rank
+        rank(H_1)=R-|V|+c hold 100% with 0 new relations and random-null MI
+        (|Z|<2.0) from Jac(G_B) / Laplacian potentials [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Does char-0 E(Q) S_3/S_4 satisfy the Kapranov min-attained-twice corner
+        condition 100.0% for every ell in {2,3,5,7}, while prime-field E(F_p)
+        S_3 (24,000 vs 24,000) and S_4 (4,800 vs 4,800) across 24 curves (12..20b)
+        show 0 enrichment (|Z|<2.0) under mod-p wraparound [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can chip-firing Laplacian linearity and Jac(G) DLP soundness, good-reduction
+        vs C_n Picard cardinality, char-0 Kapranov corner theorem, mod-p Kapranov
+        destruction, and Betti cycle-space conservation be proved constructively in
+        zero-dep Lean 4 v4.34.1 with >= 55 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        70/70 (100.0%) Jac(G) DLP instances recover exact k with L(G)*phi == D_2 - k*D_1
+        verified and 10^2x..10^6x speedup over Pollard rho at 43+ bits [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: >-
+        6,000/6,000 (100.0%) Tate curve additions preserve trop(P+Q)=trop(P)+trop(Q) mod n
+        and 400/400 valuation DLP solves recover exact k mod n in O(1) [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q2]
+      text: >-
+        24/24 E(F_p) curves have v_p(Delta)=0, v_p(j)>=0, |Jac({v_0})|=1; 288/288
+        synthetic factor-base graphs satisfy rank(H_1)=R-|V|+c with 0 new relations
+        and mean |Z| < 2.0 MI [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q3]
+      text: >-
+        100.0% of char-0 E(Q) S_3 (300/300) and S_4 (120/120) relations satisfy
+        Kapranov min-attained-twice for all ell in {2,3,5,7} [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q3]
+      text: >-
+        Prime-field E(F_p) S_3 (24,000 vs 24,000) and S_4 (4,800 vs 4,800) exhibit
+        0 enrichment (|Z| < 2.0) across all ell in {2,3,5,7} and Archimedean amoeba
+        under mod-p wraparound [pcc:unverified].
+      confidence: 0.97
+    - id: P6
+      about: [Q4]
+      text: >-
+        Zero-dep Lean 4 v4.34.1 formalization compiles in < 15 s with >= 55 theorems,
+        0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-tropical-berkovich-chipfiring-20261225
+paths:
+  root: research/prime_field_tropical_berkovich_chipfiring_20261225
+  out: research/prime_field_tropical_berkovich_chipfiring_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep crate and run release unit tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_tropical_berkovich_chipfiring_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_tropical_berkovich_chipfiring_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_tropical_berkovich_chipfiring_20261225/native/target/release/prime_tropical_berkovich
+      - --seeds
+      - research/prime_field_tropical_berkovich_chipfiring_20261225/SEEDS.json
+      - --out
+      - research/prime_field_tropical_berkovich_chipfiring_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_tropical_berkovich_chipfiring_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        70/70 Jac(G) DLP instances and 6,000/6,000 Tate skeleton pairs + 400/400
+        valuation DLPs verify 100% [pcc:unverified].
+      verdict: >-
+        Polynomial-time Baker-Norine Jac(G) and O(1) Berkovich Tate skeleton
+        positive controls calibrated [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        24/24 E(F_p) curves collapse to trivial 1-vertex dual graph and 288/288
+        synthetic factor-base graphs satisfy rank(H_1)=R-|V|+c with 0 new relations
+        and random-null MI [pcc:unverified].
+      verdict: >-
+        Decisive negative result: good-reduction E(F_p) has trivial Berkovich
+        skeleton and synthetic factor-base chip-firing creates zero relations
+        beyond collected edges [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Char-0 E(Q) S_3/S_4 controls hit 100.0% Kapranov while prime-field E(F_p)
+        S_3 and S_4 show 0 enrichment (|Z| < 2.0) across ell in {2,3,5,7} and
+        Archimedean amoeba [pcc:unverified].
+      verdict: >-
+        Mod-p wraparound destroys both non-Archimedean and Archimedean Kapranov
+        tropicalization of Semaev polynomials on E(F_p) [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 55 theorems, 0 sorry,
+        standard axioms only [pcc:unverified].
+      verdict: >-
+        Tropical, Berkovich, chip-firing, and homology obstructions formally
+        certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1A Jac(G) DLP verification failure.
+    - Any Panel 1B Tate curve Weierstrass or trop homomorphism failure.
+    - Any Panel 2 homology rank discrepancy rank(H_1) != R - |V| + c.
+    - Any Panel 3 char-0 E(Q) positive control failing 100.0% Kapranov corner condition.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_tropical_berkovich_chipfiring_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_tropical_berkovich_chipfiring_20261225/REPORT.md
+    - research/prime_field_tropical_berkovich_chipfiring_20261225/REPORT.svg
+    - research/prime_field_tropical_berkovich_chipfiring_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-tropical-berkovich-chipfiring
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

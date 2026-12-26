@@ -1,0 +1,215 @@
+schema: crypto.experiment/v1
+id: EXP-PHFR-001
+version: 1
+title: Prime-field E(F_p) Semaev ideals exact Hilbert functions, Koszul/Froberg semi-regularity, and Castelnuovo-Mumford regularity barrier
+status: draft
+owner: antigravity-wave64b
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - semaev-summation-polynomials
+  - hilbert-function
+  - froberg-semi-regularity
+  - castelnuovo-mumford-regularity
+  - msolve-f4
+  - lean4
+links:
+  protocol: research/prime_field_hilbert_froberg_regularity_semaev_20261225/PROTOCOL.md
+  results: research/prime_field_hilbert_froberg_regularity_semaev_20261225/REPORT.md
+question:
+  summary: >-
+    Measure exact degree-by-degree Hilbert functions HF(d), Froberg semi-regularity gaps,
+    and live msolve 0.11.0 F4 solving degrees d_solv for prime-field E(F_p) Semaev ideals
+    I_2 (S_3) and I_3 (raw and S_3-symmetrized S_4), and formally prove why every
+    prime-field Groebner/F4/F5/XL attack hits d_solv >= |B| and Macaulay column count
+    Omega(|B|^m) >= Omega(N) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does exact F_p Macaulay-matrix rank match the closed-form Koszul complete-intersection
+        Hilbert series ((1-t^D)/(1-t))^m with 0 discrepancy across m in {2,3}, D in {3..6},
+        and detect planted zero-divisor/reducible/degenerate controls with 100% fidelity across
+        24 instances in both Macaulay rank and live msolve 0.11.0 F4 [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 24 prime-order E(F_p) curves (12..18b) and D in {4,6,8,10,12}, does prime-field
+        I_2 = <S_3, P_B(x_1), P_B(x_2)> exhibit 100% exact HF(d) parity with generic bi-degree
+        (2,2) systems, match the Froberg series up to d_reg = D + 1, and force live msolve F4
+        d_solv == D + 2 with quadratic Macaulay cell scaling [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On prime-field S_4 (m=3), does raw I_3 match generic (4,4,4)-support F4 cost while
+        S_3-symmetrization I_3^sym compresses the factor-base quotient ring by exactly 3! = 6x
+        yet still hits d_solv >= D - 1 = Omega(|B|), losing asymptotically to exact MITM/BSGS
+        and O(1)-RAM W=16 Pollard rho (64/64 verified solves on 12..18b) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can the Koszul complete-intersection Hilbert formula, total quotient dimension D^m,
+        unconditional generator-entry degree floor d_solv >= |B| (and |B|-2 after S_3-symmetrization),
+        Macaulay monomial-basis bound binom(m+|B|,m) >= |B|^m/m!, and relation-balance barrier
+        Omega(N) >> Omega(sqrt(N)) be proved in zero-dep core Lean 4 v4.34.1 with >= 55 theorems
+        and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Control 1A matches Koszul ((1-t^D)/(1-t))^m with 0 discrepancy across every degree
+        d=0..m*D for m in {2,3}, D in {3..6} and exact quotient dim D^m [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: >-
+        Control 1B detects 24/24 planted zero-divisor syzygy rank drops, 24/24 single-round F4
+        collapses on G_split, and 24/24 strict HF(d) and d_solv drops below Froberg on factor-cancelled
+        H_{1,2} and univariate divisor G_univ [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q2]
+      text: >-
+        Across 120 (curve, D) pairs (24 curves, D in {4,6,8,10,12}), S3_UNSAT achieves 100%
+        exact HF(d) parity with G22 and matches Froberg through d_reg = D + 1; S3_SAT shows
+        exact positive quotient dim >= 2 at 2D+2; live msolve F4 hits d_solv == D + 2 matching
+        G22 peak matrix (2D+9)x(6D-9) [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q3]
+      text: >-
+        Raw S_4 matches generic G444 in msolve F4 across 24/24 (curve, D in {3,4,5}) runs;
+        S_3-symmetrized I_3^sym achieves exact 6.000x distinct-triple quotient compression
+        yet hits d_solv >= D - 1 for D in {6,7,8} [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q3]
+      text: >-
+        Exact MITM/BSGS (64/64) and W=16 Pollard rho (64/64, < 2 KiB RAM) verify [k_rec]G==Q
+        on 12..18b prime-order curves with OLS ops slopes in [0.45, 0.56] [pcc:unverified].
+      confidence: 0.98
+    - id: P6
+      about: [Q4]
+      text: >-
+        lean/HilbertFrobergSemaev.lean compiles cleanly under leanprover/lean4:v4.34.1 in
+        < 15 s with >= 55 theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-hilbert-froberg-regularity-semaev-20261225
+paths:
+  root: research/prime_field_hilbert_froberg_regularity_semaev_20261225
+  out: research/prime_field_hilbert_froberg_regularity_semaev_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep Hilbert/Macaulay/msolve/Semaev crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_hilbert_froberg_regularity_semaev_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_hilbert_froberg_regularity_semaev_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_hilbert_froberg_regularity_semaev_20261225/native/target/release/prime_hilbert_froberg_semaev
+      - --seeds
+      - research/prime_field_hilbert_froberg_regularity_semaev_20261225/SEEDS.json
+      - --out
+      - research/prime_field_hilbert_froberg_regularity_semaev_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_hilbert_froberg_regularity_semaev_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        Control 1A achieves 0 discrepancy across all 8 (m,D) pairs and Control 1B achieves
+        24/24 detection on planted zero-divisor, split, and factor-cancelled/univariate controls
+        [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: exact Macaulay F_p rank and live msolve 0.11.0 F4
+        instrument accurately recover Koszul series and detect non-semi-regular structure
+        [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        All 120 (curve, D) S_3 instances achieve 100% exact UNSAT HF(d) parity with G22,
+        match Froberg through d_reg = D + 1, and hit msolve d_solv == D + 2 matching G22
+        peak Macaulay matrix dimensions [pcc:unverified].
+      verdict: >-
+        Prime-field S_3 obstruction confirmed: I_2 is indistinguishable from generic
+        semi-regular bi-degree (2,2) systems with linear d_solv = |B| + 2 [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Raw S_4 matches G444 across 24/24 instances, S_3-symmetrized I_3^sym achieves exact
+        6.000x distinct-triple compression yet hits d_solv >= D - 1 for D in {6,7,8}, and
+        MITM/BSGS + W=16 Pollard rho verify 64/64 solves with O(sqrt(N)) scaling [pcc:unverified].
+      verdict: >-
+        Prime-field S_4 and symmetrization barrier confirmed: 3! = 6x symmetry compression
+        cannot escape Omega(|B|) solving degree or Omega(N) Macaulay column lower bound
+        [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 55 theorems, 0 sorry, and standard
+        axioms only [pcc:unverified].
+      verdict: >-
+        Koszul Hilbert formula, unconditional d_solv >= |B| generator-entry floor, and
+        Omega(|B|^m/m!) >= Omega(N) Macaulay column barrier certified in core Lean 4
+        [pcc:unverified].
+  invalidation:
+    - Any Control 1A Macaulay vs Koszul discrepancy or quotient dim mismatch.
+    - Any Control 1B detection failure (< 24/24) or uncaught msolve timeout/crash.
+    - Any failed S_3 or S_4 algebraic vanishing check on SAT instances or failed [k_rec]G==Q check.
+    - Any sorry, custom axiom, or native_decide in Lean 4 formalization.
+  censoring:
+    - Any msolve call exceeding its tight per-call timeout is recorded censored and never silently dropped.
+reporting:
+  results_file: research/prime_field_hilbert_froberg_regularity_semaev_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_hilbert_froberg_regularity_semaev_20261225/REPORT.md
+    - research/prime_field_hilbert_froberg_regularity_semaev_20261225/REPORT.svg
+    - research/prime_field_hilbert_froberg_regularity_semaev_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-hilbert-froberg-regularity-semaev
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

@@ -1,0 +1,7 @@
+# Negative-results ledger: translated x-kernel separable rank
+
+| Mechanism | Exact failure term | Scope and next route |
+| --- | --- | --- |
+| Expand `x(P+Q_j)` as fewer than N separable rational functions of P and the column label j, then use a plain dense contraction to accelerate a six-summand pair-coordinate stage. | Each translated x-function has its sole double pole at a distinct `-Q_j`, so the N functions are linearly independent and their rational-function separable rank is exactly N. The specified rank-d dense contraction costs about `2Nd` Fp multiplications and another `2Nd` additions per attempted source; N rows require the registered multiplication-only diagnostic `2N²d/p_rel`; at `d=N`, fixed six-summand `N=Theta(r^(1/6))` and even `p_rel=1`, this is `Theta(r^(1/2))` field operations. The materialized kernel stores N² elements, or `Theta(r^(1/3))` at that scale; its memory exponent meets the cube-root target. Cold setup and downstream costs add. | Four reused ordinary prime-order toy curves; exact finite ranks N=20,24,28,30; exact natural six-sum support, Fp operations and independent Sage replay. This is a scoped negative for a **separable rational expansion and its specified dense contraction**, not a lower bound on displacement-rank algorithms, implicit sparse locators or general ECDLP. [pcc:unverified] |
+
+The pole argument is independent of the toy panel. The finite ranks and operation counts check implementation and scale only; they do not turn the component into a full solver or a security claim. [pcc:unverified]

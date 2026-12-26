@@ -162,3 +162,22 @@ from base-rank credit. Independent audit replay additionally reports its raw
 `residual_walk` group-operation count; candidate `complete_work` retains the fully
 counted pre-insertion replay and coordinate target-replay path without mixing the
 independent audit's group-op unit into field-work units.
+
+## Post-outcome defect-correction amendment 2026-12-25: fixed-D0 full-panel rerun
+
+Successor differential testing found that the eager `(_,0)` anchored/unanchored merge
+captures `component_tree_edges(component_u)` only after pushing the connecting tree edge,
+then also emits the connecting projection after the merge. The correction snapshots the
+pre-connecting component edges before `tree.push`; a targeted formal-graph control requires
+exactly one connecting projection. No other arm, input, seed, stream, B/L schedule, cap,
+work definition, replay rule, or admission rule changes.
+
+The original 12/14/16/18-bit, three-seed, three-arm panel will be rerun in full with one
+identical repeat per invocation, including the unchanged pair and 1LP references. All
+corrected runs must use fresh output directories and the original 100,000,000-work,
+120-CPU-second, and 2-GiB limits. The original V1/V2 artifacts remain immutable historical
+records and are never mixed into corrected fits or ratios. Only newly corrected rows
+satisfying the original clean rank-B+1/target/replay/cap admission enter corrected fits
+and paired comparisons. All failures and capped cells remain rows. The corrected run and
+analysis receive a new GCS prefix and report section; historical values remain labelled
+as superseded for the affected dense comparisons rather than silently rewritten.

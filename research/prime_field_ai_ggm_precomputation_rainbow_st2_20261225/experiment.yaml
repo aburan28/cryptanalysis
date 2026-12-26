@@ -1,0 +1,208 @@
+schema: crypto.experiment/v1
+id: EXP-AIGGM-001
+version: 1
+title: AI-GGM S*T^2 = Omega(N), Live Hellman & Rainbow Tables on Prime-Field E(F_p), P+T >= 2 sqrt(N), and Kuhn-Struik Amortization
+status: draft
+owner: antigravity-wave77b
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - ai-ggm
+  - precomputation
+  - rainbow-tables
+  - hellman-tables
+  - kuhn-struik
+  - pollard-rho
+  - lean4
+links:
+  protocol: research/prime_field_ai_ggm_precomputation_rainbow_st2_20261225/PROTOCOL.md
+  results: research/prime_field_ai_ggm_precomputation_rainbow_st2_20261225/REPORT.md
+question:
+  summary: >-
+    Audit rigorously the Auxiliary-Input Generic Group Model (AI-GGM, Corrigan-Gibbs-Kogan
+    S*T^2 = Omega(N)) on prime-field E(F_p): demonstrate live sub-sqrt(N) online time via
+    additive-walk Hellman and Oechslin Rainbow tables, verify zero violations of S*T^2 =
+    Omega(eps*N) and single-target P + T >= 2 sqrt(N) across 4 strategies and 4 storage
+    regimes, benchmark L-target amortization against live Kuhn-Struik multi-target Pollard
+    rho, and certify all bounds in zero-dep core Lean 4 v4.34.1 [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Across 32 prime-order curves E(F_p) (12b..18b), do live O(1)-step additive-walk
+        Hellman (r=4 DP tables) and Oechslin Rainbow (K=2 DP-Rainbow) solvers at S ~ N^(1/3)
+        achieve 100% exact [k_rec]G == Q recovery and live sub-sqrt(N) online scaling
+        (OLS slope < 0.40), beating cold W=16 <-1>-rho by >= 3x..15x online [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 32 prime-order curves (12b..18b) and S in {N^(1/6), N^(1/4), N^(1/3), N^(1/2)},
+        do Hellman, Rainbow, precomputed BSGS, and globally smallest-x index tables show 0
+        violations of S*T^2 = Omega(eps*N), strict BSGS/small-x S*T = Theta(N) inferiority,
+        and 32/32 single-target total-work P + T >= 2 sqrt(N) loss vs cold <-1>-rho
+        [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 10 curves (14b..18b) and L in {1, 4, 16, 64, 256}, does live signed-Union-Find
+        Kuhn-Struik <-1>-rho achieve O(sqrt(N/L)) per-target work, dominating amortized
+        Rainbow total work across all L with crossover L* ~ N^(1/3) (L* > 2^85.3 at 256b)
+        [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can additive-walk recovery, chain-coverage / Corrigan-Gibbs-Kogan S*T^2 = Omega(eps*N),
+        AM-GM single-target P + T >= 2 sqrt(N), BSGS vs Rainbow separation, L-target AM-GM
+        (P + L*T)^2 >= 4*L*N & L* = N^(1/3), and 256-bit resource walls be proved in zero-dep
+        core Lean 4 v4.34.1 with >= 80 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        768/768 (100%) verified solves across 32 curves (12b..18b); rainbow_dp and hellman_dp
+        achieve >= 65% 1-pass coverage, online OLS slope < 0.40 (vs rho ~ 0.50), and >= 3.0x
+        online group-ops speedup over cold W=16 <-1>-rho at 18b [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        2,048/2,048 verified solves across 128 curve-storage cells with 0 violations of
+        S*T^2 = Omega(eps*N); Rainbow beats Hellman in normalized S*T^2/N; BSGS and small-x
+        match S*T = Theta(N) with zero coordinate shortcut [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q2]
+      text: >-
+        Single-target (L=1) total work P + T_online scales at OLS slope in [0.60, 0.74]
+        at S = N^(1/3) and loses strictly to cold W=16 <-1>-rho on 32/32 (100%) curves,
+        with (P + T_online)/(2 sqrt(N)) >= 1.0 on 100% of cells [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q3]
+      text: >-
+        6,820/6,820 verified multi-target solves (10 curves x 5 batch sizes L in {1..256});
+        live Kuhn-Struik <-1>-rho scales as O(sqrt(N/L)) and dominates amortized Rainbow
+        total work across all batches, with L* ~ N^(1/3) (> 2^85.3 at 256b) [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q4]
+      text: >-
+        lean/AiGgmPrecomputationRainbow.lean compiles cleanly under leanprover/lean4:v4.34.1
+        in < 15 s with >= 80 constructive theorems, 0 sorry, and standard axioms only
+        [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-ai-ggm-precomputation-rainbow-st2-20261225
+paths:
+  root: research/prime_field_ai_ggm_precomputation_rainbow_st2_20261225
+  out: research/prime_field_ai_ggm_precomputation_rainbow_st2_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust AI-GGM Rainbow/Hellman/Kuhn-Struik crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_ai_ggm_precomputation_rainbow_st2_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_ai_ggm_precomputation_rainbow_st2_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_ai_ggm_precomputation_rainbow_st2_20261225/native/target/release/prime_ai_ggm_rainbow
+      - --seeds
+      - research/prime_field_ai_ggm_precomputation_rainbow_st2_20261225/SEEDS.json
+      - --out
+      - research/prime_field_ai_ggm_precomputation_rainbow_st2_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_ai_ggm_precomputation_rainbow_st2_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        768/768 verified solves, >= 65% 1-pass coverage, live sub-sqrt(N) online OLS slope
+        < 0.40, and >= 3.0x online speedup over cold W=16 <-1>-rho at 18b [pcc:unverified].
+      verdict: >-
+        Positive control A confirmed: additive-walk Hellman and Oechslin Rainbow tables
+        deliver live sub-sqrt(N) online ECDLP recovery on prime-field E(F_p) [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        2,048/2,048 verified solves across 128 cells with 0 violations of S*T^2 = Omega(eps*N),
+        BSGS and small-x obeying S*T = Theta(N), and 32/32 single-target total-work P + T
+        loss vs cold <-1>-rho [pcc:unverified].
+      verdict: >-
+        Core AI-GGM obstruction confirmed: S*T^2 = Omega(N) holds tightly across all 4
+        strategies, coordinate-biased small-x gives zero shortcut, and precomputation never
+        beats Omega(sqrt(N)) single-target total work [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        6,820/6,820 verified multi-target solves with live Kuhn-Struik <-1>-rho scaling as
+        O(sqrt(N/L)) and dominating amortized Rainbow total work across all L batches, plus
+        exact 256-bit wall table [pcc:unverified].
+      verdict: >-
+        Multi-target obstruction confirmed: simultaneous Kuhn-Struik <-1>-rho dominates
+        amortized Rainbow total work for all L per exact AM-GM, with crossover L* ~ N^(1/3)
+        (> 2^85.3 at 256b) [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 80 constructive theorems, 0 sorry,
+        and standard axioms only [pcc:unverified].
+      verdict: >-
+        AI-GGM S*T^2, P + T >= 2 sqrt(N), BSGS vs Rainbow, L-target AM-GM, and 256-bit
+        resource wall bounds certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any ECDLP solve failing [k_rec]G == Q or curve failing prime-order verification.
+    - Any sorry, custom axiom, native_decide, or theorem count < 80 in Lean 4.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_ai_ggm_precomputation_rainbow_st2_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_ai_ggm_precomputation_rainbow_st2_20261225/REPORT.md
+    - research/prime_field_ai_ggm_precomputation_rainbow_st2_20261225/REPORT.svg
+    - research/prime_field_ai_ggm_precomputation_rainbow_st2_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-ai-ggm-precomputation-rainbow-st2
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

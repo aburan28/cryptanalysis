@@ -1,0 +1,14 @@
+{
+  "study": "prime-m6-row-root-reporter-20261222",
+  "schema": "deterministic-panel/v1",
+  "panel": [
+    [4099, 3368, 1303, 4073, 8],
+    [65519, 35217, 65113, 65831, 12],
+    [131071, 35095, 108302, 131009, 14],
+    [524287, 45093, 323012, 524497, 18]
+  ],
+  "base_law": "After the first even-y low-third generator, take the next N even-y low-third points in increasing x order.",
+  "fixed_query_law": "Take the first even-y point in the upper half of x in increasing order, supplied by coordinates only.",
+  "natural_source_law": "Uniform full-group Q excluding identity and the N base points; exact support census, no target sampling.",
+  "randomness": "None. No PRNG, seed, randomized factor base, sampled target, or planted witness."
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "isogeny-labs/experiment-seeds/v1",
+  "study": "prime-m6-ec-code-interpolation-20261221",
+  "replicate": "exploratory-0",
+  "master_hex": "efa734ae5af5178eb5d3ee4b8369a39041d1b17656f4fea1822b9e62355d5f24",
+  "generator": "SHA-256 counter stream version 1; no PRNG library",
+  "encoding": "SHA-256(master bytes || 0x00 || study UTF-8 || 0x00 || curve-index decimal ASCII || 0x00 || domain UTF-8 || 0x00 || counter unsigned-64-big-endian); first eight digest bytes as unsigned big-endian integer",
+  "domains": [
+    "base",
+    "target",
+    "tuple"
+  ],
+  "base_counter": "Global counter per curve, x=digest_uint64 mod floor(p/3), accept six ordered disjoint N-point lists in list-major order, canonical even y and unique x",
+  "target_counter": "Separate global counter per curve, x=ceil(2p/3)+digest_uint64 mod (p-ceil(2p/3)), accept 64 unique x and canonical even y",
+  "tuple_counter": "For each target, counter draws six indices mod N; fixed 256 trials per target",
+  "replay": "Store accepted/rejected x candidates and all exact 3+3 relations; no challenge scalar or planting exists"
+}

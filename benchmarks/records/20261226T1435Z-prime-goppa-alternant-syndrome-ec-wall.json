@@ -1,0 +1,156 @@
+{
+  "branch": "research/prime-goppa-alternant-syndrome-ec-20261225",
+  "closed_utc": "2026-12-26T14:38:19+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_goppa_alternant_syndrome_ec_wall_20261225/native/target/release/prime_goppa_syndrome",
+        "--seeds",
+        "research/prime_field_goppa_alternant_syndrome_ec_wall_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-goppa-alternant-syndrome-ec-wall/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T14:35:31+00:00",
+      "wall_s": 0.34
+    }
+  ],
+  "commit": "3bf7ae474c67a9740615c115c54d3fcc05f07479",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T14:35:30+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-goppa-alternant-syndrome-ec-wall"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1435Z-prime-goppa-alternant-syndrome-ec-wall",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 96,
+      "name": "p1_rs_recovery_rate",
+      "note": "Panel 1 GRS/Alternant Sugiyama-EEA+Chien+Forney exact recovery (96/96, OLS_p=0.0000, min 183714x BF)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 48,
+      "name": "p2_ag_recovery_rate",
+      "note": "Panel 2 genus-1 elliptic AG Skorobogatov-Vladut exact recovery (48/48, 24/24 rank-12, OLS_p=0.0000)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 28000,
+      "name": "p3a_nonlin_rate",
+      "note": "Panel 3A x(P+Q)!=x(P)+x(Q) rate (27996/28000; xy 1.000000; 0/28 F_p-linear fits)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.999857
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 28000,
+      "name": "p3a_mean_wt_over_b",
+      "note": "Panel 3A mean scalar Hamming weight wt(k)/b across 28,000 cold targets vs t_unique=0",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.472069
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 28000,
+      "name": "p3b_deg_sat_rate_t8",
+      "note": "Panel 3B deg(sigma)==8 saturation rate matching uniform null (0.999929), 0 low-weight collapses, 0/28 cold solves",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.999929
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p3b_max_abs_z",
+      "note": "Panel 3B max |Z| across 28 cold curves (mean AUC MSB=0.4992, LSB=0.5037, MI_bc=0.00510 bits)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.323531
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_rho_ols_slope",
+      "note": "Panel 4 W=16 negation Pollard rho OLS slope (112/112 verified, 720 B O(1) RAM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.541833
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1-4)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.339
+    }
+  ],
+  "problem": "ecdlp:prime-goppa-alternant-syndrome-ec-wall",
+  "raw": [
+    {
+      "bytes": 46578,
+      "path": "benchmarks/20261225-prime-goppa-alternant-syndrome-ec-wall/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/ee/ee3894bc829f97f7fa226d1fb0cd60992befc35f052b08f2ae3a7f205ebf69cb",
+      "sha256": "ee3894bc829f97f7fa226d1fb0cd60992befc35f052b08f2ae3a7f205ebf69cb",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_goppa_alternant_syndrome_ec_wall_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_goppa_alternant_syndrome_ec_wall_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-goppa-alternant-syndrome-ec-wall",
+  "status": "measured",
+  "summary": "Wave 100B Goppa/Alternant/RS & elliptic AG syndrome wall: P1 RS/Alt 96/96 (OLS_p=0.0000, 183714x BF), P2 AG 48/48 (24/24 rank-12, OLS_p=0.0000), P3A nonlin 99.9857% (xy 100%, 0/28 lin-fit, t_unique=0 vs wt/b=0.4721), P3B 84k Sugiyama runs (sat 99.993% vs null 99.993%, 0 collapses, max|Z|=2.324, 0/28 cold solves), P4 W=16 Rho 112/112 (OLS=0.5418, 720B) + 227 Lean 4 theorems",
+  "validation": null
+}

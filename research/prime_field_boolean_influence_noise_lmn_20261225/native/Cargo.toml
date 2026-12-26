@@ -1,0 +1,12 @@
+[package]
+name = "prime_boolean_lmn"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "prime_boolean_lmn"
+path = "src/lib.rs"
+
+[[bin]]
+name = "prime_boolean_lmn"
+path = "src/main.rs"

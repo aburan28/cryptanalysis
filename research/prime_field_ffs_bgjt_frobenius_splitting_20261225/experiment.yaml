@@ -1,0 +1,217 @@
+schema: crypto.experiment/v1
+id: EXP-PFFS-001
+version: 1
+title: Prime-field E(F_p) Function Field Sieve (FFS) and BGJT Frobenius-splitting n=1 collapse wall
+status: draft
+owner: antigravity-wave95b
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - function-field-sieve
+  - bgjt
+  - frobenius-splitting
+  - carry-propagation
+  - lean4
+links:
+  protocol: research/prime_field_ffs_bgjt_frobenius_splitting_20261225/PROTOCOL.md
+  results: research/prime_field_ffs_bgjt_frobenius_splitting_20261225/REPORT.md
+question:
+  summary: >-
+    Measure live small-characteristic F_{2^n}^* Function Field Sieve (FFS) sub-rho
+    polynomial index calculus and Joux/BGJT Frobenius linear-splitting identities in
+    F_{q^n}, then prove empirically and formally why the entire FFS/BGJT engine
+    collapses completely at extension degree n = 1 on prime-field E(F_p) via Fermat
+    Frobenius annihilation (x^p - x == 0 mod p) and base-B digit-carry non-homomorphism
+    [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does live zero-dep F_2[t] polynomial-factoring FFS index calculus solve 12/12
+        prime-subgroup DLPs in F_{2^n}^* (n in {11..22}) with strictly sub-rho OLS
+        slope < 0.35 << 0.50 vs matched W = 16 Pollard rho [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does Joux/BGJT Frobenius splitting A(t)^q - A(t) == prod_{c in F_q} (A(t) - c)
+        hold on 100.0% of 1,280 polynomials across 16 small-characteristic fields F_{q^n}
+        (q in {3,5,7,11}, n in {3..6}) and generate 16/16 full-rank linear-factor
+        relation matrices over F_r [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On 28 cold prime-order E(F_p) curves (12b..18b, 28,000 targets), does n = 1
+        Frobenius annihilation hold on 28,000/28,000 coordinates, do base-B (B in
+        {2,3,5,7}) digit-polynomial lifts yield 0/28,000 valid EC relations with
+        AUC ~ 0.50 and MI_bc ~ 0.000 bits, and does base-B polynomial multiplication
+        fail on > 99.9% of 28,000 random (a, b) pairs [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can carry-free F_q[t] degree additivity, Frobenius endomorphism, exact Joux/BGJT
+        splitting identities, constructive Fermat n = 1 annihilation, base-B carry
+        non-homomorphism, and the secp256k1 2^{256} square-root wall be proved in
+        zero-dep core Lean 4 v4.34.1 with >= 120 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Panel 1 verifies 12/12 F_{2^n}^* prime-subgroup FFS solves with strictly
+        sub-rho OLS slope < 0.35 vs matched W = 16 Pollard rho OLS in [0.42, 0.58]
+        [pcc:unverified].
+      confidence: 0.96
+    - id: P2
+      about: [Q2]
+      text: >-
+        Panel 2 verifies 1,280/1,280 (100.0%) exact Joux-BGJT Frobenius splitting
+        identities with 100.0% smoothness yield and 0 trial division, plus 16/16
+        full-rank linear-factor relation matrices over F_r [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        Panel 3A verifies 28,000/28,000 (100.0%) x(Q)^p - x(Q) == 0 mod p and
+        pi_p(Q) == Q; Panel 3B yields 0/28,000 EC relations per base, AUC in
+        [0.47, 0.53], and MI_bc <= 0.010 bits; Panel 3C confirms > 99.9% base-B
+        multiplication mismatch [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q3]
+      text: >-
+        Panel 4 verifies 112/112 cold W = 16 negation Pollard rho solves (OLS in
+        [0.42, 0.58], O(1) RAM) while cold_ec_digit_poly_ffs_probe and
+        cold_ec_frobenius_split_probe achieve 0/28 solves each [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q4]
+      text: >-
+        lean/FfsBgjtFrobeniusSplittingEcWall.lean compiles in < 15 s under v4.34.1
+        with >= 120 public constructive theorems, 0 sorry, and [propext, Quot.sound]
+        only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-ffs-bgjt-frobenius-splitting-20261225
+paths:
+  root: research/prime_field_ffs_bgjt_frobenius_splitting_20261225
+  out: benchmarks/20261225-prime-ffs-bgjt-frobenius-splitting
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release unit tests
+    scope: once
+    runs_on: controller
+    argv:
+      - timeout
+      - "15"
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_ffs_bgjt_frobenius_splitting_20261225/native/Cargo.toml
+    timeout_s: 15
+  - id: build-lean
+    title: Verify zero-dep Core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_ffs_bgjt_frobenius_splitting_20261225/lean
+    timeout_s: 15
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - timeout
+      - "30"
+      - research/prime_field_ffs_bgjt_frobenius_splitting_20261225/native/target/release/prime_ffs_bgjt_frobenius_wall
+      - --seeds
+      - research/prime_field_ffs_bgjt_frobenius_splitting_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-ffs-bgjt-frobenius-splitting/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-ffs-bgjt-frobenius-splitting/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        Panel 1 verifies 12/12 F_{2^n}^* prime-subgroup FFS solves with strictly
+        sub-rho OLS slope < 0.35 << 0.50 and matched W = 16 Pollard rho verifies
+        48/48 solves with OLS slope in [0.42, 0.58] [pcc:unverified].
+      verdict: >-
+        Positive control A confirmed: polynomial-factoring Coppersmith/FFS index
+        calculus achieves strictly sub-rho scaling in small-characteristic F_{2^n}^*
+        [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Panel 2 verifies 1,280/1,280 (100.0%) Joux-BGJT Frobenius splitting
+        identities with 100.0% smoothness yield and 0 trial division, plus 16/16
+        full-rank linear-factor relation matrices over F_r [pcc:unverified].
+      verdict: >-
+        Positive control B confirmed: Joux/BGJT Frobenius splitting generates
+        100%-smooth linear-factor relations for free in small-characteristic F_{q^n}
+        [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Panel 3A verifies 28,000/28,000 x(Q)^p - x(Q) == 0 mod p; Panel 3B yields
+        0/28,000 EC relations per base, AUC in [0.47, 0.53], and MI_bc <= 0.010 bits;
+        Panel 3C confirms > 99.9% base-B multiplication mismatch; and Panel 4 verifies
+        112/112 cold W = 16 rho solves vs 0/28 digit-poly FFS and 0/28 Frobenius
+        split solves [pcc:unverified].
+      verdict: >-
+        Core obstruction confirmed: the FFS/BGJT quasi-polynomial engine collapses
+        completely at n = 1 on prime-field E(F_p) due to Fermat Frobenius
+        annihilation and base-B carry non-homomorphism [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        lean/FfsBgjtFrobeniusSplittingEcWall.lean builds in < 15 s under v4.34.1
+        with >= 120 public constructive theorems, 0 sorry, and [propext, Quot.sound]
+        only [pcc:unverified].
+      verdict: >-
+        Formal carry-free F_q[t] splitting, Fermat n = 1 annihilation, base-B carry
+        non-homomorphism, and secp256k1 2^{256} wall machine-checked in core Lean 4
+        [pcc:unverified].
+  invalidation:
+    - Any recovered F_{2^n}^* or E(F_p) discrete logarithm fails exact group verification.
+    - Any Joux-BGJT polynomial splitting identity or Frobenius-representation relation fails.
+    - Any sorry, custom axiom, or native_decide appears in the Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_ffs_bgjt_frobenius_splitting_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_ffs_bgjt_frobenius_splitting_20261225/REPORT.md
+    - research/prime_field_ffs_bgjt_frobenius_splitting_20261225/REPORT.svg
+    - research/prime_field_ffs_bgjt_frobenius_splitting_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-ffs-bgjt-frobenius-splitting
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

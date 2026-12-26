@@ -1,0 +1,8 @@
+[package]
+name = "prime_expsum_weil_flatness"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "prime_expsum_weil_flatness"
+path = "src/main.rs"

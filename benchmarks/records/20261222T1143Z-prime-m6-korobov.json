@@ -1,0 +1,354 @@
+{
+  "branch": "codex/prime-m6-korobov-20261222",
+  "closed_utc": "2026-12-22T11:45:33.292183+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_korobov_20261222/harness.py",
+        "--output",
+        "research/prime_m6_korobov_20261222/candidate-repeat.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T11:44:55.065187+00:00",
+      "wall_s": 1.0853973339981167
+    }
+  ],
+  "commit": "be543506884a67ec0b77fb7c4a75ca6200659ffb",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T11:45:33.292183+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_m6_korobov_20261222"
+  ],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T1143Z-prime-m6-korobov",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "geometric_p_rel_r4073",
+      "note": "Toy structural diagnostic; origin-anchored candidate cannot recover target log",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.11097471151485391
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "candidate_cold_fp_ops_r4073",
+      "note": "Toy structural diagnostic; origin-anchored candidate cannot recover target log",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 23982.862702226215
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "rho_v2_cold_fp_ops_r4073",
+      "note": "Toy structural diagnostic; origin-anchored candidate cannot recover target log",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 133266
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "target_log_dependency_yield_r4073",
+      "note": "Toy structural diagnostic; origin-anchored candidate cannot recover target log",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "geometric_p_rel_r65831",
+      "note": "Toy structural diagnostic; origin-anchored candidate cannot recover target log",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.17484163995685922
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "candidate_cold_fp_ops_r65831",
+      "note": "Toy structural diagnostic; origin-anchored candidate cannot recover target log",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 710227.4487045063
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "rho_v2_cold_fp_ops_r65831",
+      "note": "Toy structural diagnostic; origin-anchored candidate cannot recover target log",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 2167352
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "target_log_dependency_yield_r65831",
+      "note": "Toy structural diagnostic; origin-anchored candidate cannot recover target log",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "geometric_p_rel_r131009",
+      "note": "Toy structural diagnostic; origin-anchored candidate cannot recover target log",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.18688029066705342
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "candidate_cold_fp_ops_r131009",
+      "note": "Toy structural diagnostic; origin-anchored candidate cannot recover target log",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1594483.6709725084
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "rho_v2_cold_fp_ops_r131009",
+      "note": "Toy structural diagnostic; origin-anchored candidate cannot recover target log",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 67889
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "target_log_dependency_yield_r131009",
+      "note": "Toy structural diagnostic; origin-anchored candidate cannot recover target log",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "geometric_p_rel_r524497",
+      "note": "Toy structural diagnostic; origin-anchored candidate cannot recover target log",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.22345599688844742
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "candidate_cold_fp_ops_r524497",
+      "note": "Toy structural diagnostic; origin-anchored candidate cannot recover target log",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 7976098.761098494
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "rho_v2_cold_fp_ops_r524497",
+      "note": "Toy structural diagnostic; origin-anchored candidate cannot recover target log",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 247052
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "target_log_dependency_yield_r524497",
+      "note": "Toy structural diagnostic; origin-anchored candidate cannot recover target log",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0
+    }
+  ],
+  "problem": "ecdlp:prime-m6-korobov",
+  "raw": [
+    {
+      "bytes": 5609,
+      "path": "research/prime_m6_korobov_20261222/PROTOCOL.md",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/54/547f6ef4e8343fbe10642a444c6e61f8efb27279a5c40d1cb1839b5f192357a6",
+      "sha256": "547f6ef4e8343fbe10642a444c6e61f8efb27279a5c40d1cb1839b5f192357a6",
+      "uploaded": false
+    },
+    {
+      "bytes": 1204,
+      "path": "research/prime_m6_korobov_20261222/CORRECTION_PROTOCOL.md",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/7e/7e5642bba4553ba73de26fdcafa97b2e111a4bd2e5bffecbf2bd0c73c476f901",
+      "sha256": "7e5642bba4553ba73de26fdcafa97b2e111a4bd2e5bffecbf2bd0c73c476f901",
+      "uploaded": false
+    },
+    {
+      "bytes": 7088,
+      "path": "research/prime_m6_korobov_20261222/harness.py",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/26/2664e2e532d4a1abbbb195ea090b3039b4e17ebd4bb0a7dcfdc3e6dd12d57973",
+      "sha256": "2664e2e532d4a1abbbb195ea090b3039b4e17ebd4bb0a7dcfdc3e6dd12d57973",
+      "uploaded": false
+    },
+    {
+      "bytes": 4850,
+      "path": "research/prime_m6_korobov_20261222/rho.py",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/08/08139871cf16e08d88be67e4029f9bd17487df2b90e39d0f0ae3b018c868df0b",
+      "sha256": "08139871cf16e08d88be67e4029f9bd17487df2b90e39d0f0ae3b018c868df0b",
+      "uploaded": false
+    },
+    {
+      "bytes": 5129,
+      "path": "research/prime_m6_korobov_20261222/rho_v2.py",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/76/76ab2f36a457cbff566ace971ca94555cb2811674dd9c440670f6a426262dbd6",
+      "sha256": "76ab2f36a457cbff566ace971ca94555cb2811674dd9c440670f6a426262dbd6",
+      "uploaded": false
+    },
+    {
+      "bytes": 4844,
+      "path": "research/prime_m6_korobov_20261222/audit.py",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/c1/c12d17815ef69e590d3f1d685670ed2f45f376adf8133010b0b5056b8163cf2a",
+      "sha256": "c12d17815ef69e590d3f1d685670ed2f45f376adf8133010b0b5056b8163cf2a",
+      "uploaded": false
+    },
+    {
+      "bytes": 477,
+      "path": "research/prime_m6_korobov_20261222/candidate-freeze.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/9c/9c35946651f5480d5348d162af77e9ee734b7b3e3c63cb569851b537b7a10d88",
+      "sha256": "9c35946651f5480d5348d162af77e9ee734b7b3e3c63cb569851b537b7a10d88",
+      "uploaded": false
+    },
+    {
+      "bytes": 13923,
+      "path": "research/prime_m6_korobov_20261222/candidate.json.gz",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/eb/eb936c58384b955291697e988ea8dbd354bc7ee49fdfd79114276d3fb1037d23",
+      "sha256": "eb936c58384b955291697e988ea8dbd354bc7ee49fdfd79114276d3fb1037d23",
+      "uploaded": false
+    },
+    {
+      "bytes": 13922,
+      "path": "research/prime_m6_korobov_20261222/candidate-repeat.json.gz",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e5/e55eb5a6f7ea0a720bf18918aec6cb2d3889c4557c6768044ed93e2eddd8529a",
+      "sha256": "e55eb5a6f7ea0a720bf18918aec6cb2d3889c4557c6768044ed93e2eddd8529a",
+      "uploaded": false
+    },
+    {
+      "bytes": 476,
+      "path": "research/prime_m6_korobov_20261222/repeat-command.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/8d/8d0005f44671d34a3fa27ca02697a228c5908e01ec862d1b2653fffa45aed003",
+      "sha256": "8d0005f44671d34a3fa27ca02697a228c5908e01ec862d1b2653fffa45aed003",
+      "uploaded": false
+    },
+    {
+      "bytes": 5407,
+      "path": "research/prime_m6_korobov_20261222/rho.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/c1/c198b3dee6a49da9b80b1cebbdf71256505d019df4f793f88aec00bab51d5c56",
+      "sha256": "c198b3dee6a49da9b80b1cebbdf71256505d019df4f793f88aec00bab51d5c56",
+      "uploaded": false
+    },
+    {
+      "bytes": 5527,
+      "path": "research/prime_m6_korobov_20261222/rho-v2.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/75/7547674bd0d79ed856369ff11a97c9d716a46278009114e587a993368694adfc",
+      "sha256": "7547674bd0d79ed856369ff11a97c9d716a46278009114e587a993368694adfc",
+      "uploaded": false
+    },
+    {
+      "bytes": 1198,
+      "path": "research/prime_m6_korobov_20261222/audit.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/fc/fcdf0197125af6fec130d650a45ffadf6de94567779de3fb0705187dfbb4193b",
+      "sha256": "fcdf0197125af6fec130d650a45ffadf6de94567779de3fb0705187dfbb4193b",
+      "uploaded": false
+    },
+    {
+      "bytes": 6617,
+      "path": "research/prime_m6_korobov_20261222/REPORT.md",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/a6/a65dd9eafeae61d44f6503999d0c085bbf7efecab2f6d80562c60c73f97f83c8",
+      "sha256": "a65dd9eafeae61d44f6503999d0c085bbf7efecab2f6d80562c60c73f97f83c8",
+      "uploaded": false
+    },
+    {
+      "bytes": 1798,
+      "path": "research/prime_m6_korobov_20261222/NEGATIVE_RESULTS.md",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/ed/ed33af1572552e24e84d38e3070c8d121d85bfd10b7cad34ae00187eaf66ca14",
+      "sha256": "ed33af1572552e24e84d38e3070c8d121d85bfd10b7cad34ae00187eaf66ca14",
+      "uploaded": false
+    },
+    {
+      "bytes": 3025,
+      "path": "research/prime_m6_korobov_20261222/REPORT.pdf",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/6a/6a51c2d4c7ec1f96c2996b589da0a9ff50c1eb238beb47ce15e1e0ccf28ef9ae",
+      "sha256": "6a51c2d4c7ec1f96c2996b589da0a9ff50c1eb238beb47ce15e1e0ccf28ef9ae",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_korobov_20261222/REPORT.pdf",
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-korobov",
+  "status": "measured",
+  "summary": "Origin-anchored Korobov relation rows have zero target-log dependency yield despite geometric six-sum hits; no ECDLP speedup",
+  "validation": "research/prime_m6_korobov_20261222/audit.json"
+}

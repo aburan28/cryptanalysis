@@ -1,0 +1,77 @@
+{
+  "branch": "research/prime-m6-fivesum-eliminant-20261222",
+  "closed_utc": "2026-12-22T06:45:53+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/bin/sh",
+        "-c",
+        "python3 research/prime_m6_fivesum_eliminant_20261222/harness.py > research/prime_m6_fivesum_eliminant_20261222/results.jsonl"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T06:44:04+00:00",
+      "wall_s": 5.04
+    }
+  ],
+  "commit": "0d2150bf9b6a512f38ad796922dc9d209f18dab5",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T06:44:00+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_m6_fivesum_eliminant_20261222"
+  ],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T0644Z-prime-m6-fivesum-eliminant-gate",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 30,
+      "name": "largest-rung-distinct-five-sum-x-keys",
+      "note": "Exact x-root count; dense materialized eliminant degree/field-word lower bound, not attack performance",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 108390.0
+    }
+  ],
+  "problem": "kernel:prime_m6_fivesum_eliminant",
+  "raw": [
+    {
+      "bytes": 8656,
+      "path": "research/prime_m6_fivesum_eliminant_20261222/results.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/07/070c31e0c4586173276e0da97cb74d55cf1e79352b200ea5191262b2c68ae4ce",
+      "sha256": "070c31e0c4586173276e0da97cb74d55cf1e79352b200ea5191262b2c68ae4ce",
+      "uploaded": false
+    },
+    {
+      "bytes": 3752,
+      "path": "research/prime_m6_fivesum_eliminant_20261222/sage_audit.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/2b/2b11a185a3a5bea974101d92309fd122d3d62bcf95b9b49cd698aa83ee8f8dfc",
+      "sha256": "2b11a185a3a5bea974101d92309fd122d3d62bcf95b9b49cd698aa83ee8f8dfc",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_fivesum_eliminant_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_fivesum_eliminant_20261222/support_gate.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-fivesum-eliminant-gate",
+  "status": "measured",
+  "summary": "Explicit dense five-sum eliminant output degree exceeds square-root scale on four toy rungs",
+  "validation": "research/prime_m6_fivesum_eliminant_20261222/sage_audit.jsonl"
+}

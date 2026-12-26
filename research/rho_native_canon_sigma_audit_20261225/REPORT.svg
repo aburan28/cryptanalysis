@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="480" viewBox="0 0 1040 480">
+<defs><style>
+text { font-family: DejaVu Sans, Arial, sans-serif; fill: #1f2937; }
+.title { font-size: 14.5px; font-weight: bold; }
+.sub { font-size: 10.5px; fill: #4b5563; }
+.axis { font-size: 9.5px; fill: #374151; }
+.lbl { font-size: 10.5px; font-weight: bold; }
+.val { font-size: 8.8px; font-weight: bold; }
+.grid { stroke: #e5e7eb; stroke-width: 1; }
+</style></defs>
+<rect width="1040" height="480" fill="#ffffff"/>
+<text x="20" y="25" class="title">EXP-RHO-NATIVE-CANON-SIGMA-001: ECC2K-130 Canonicalisation Cost, Koblitz Walk Ranking &amp; Fp64 Branch-Free Audit [pcc:unverified]</text>
+<text x="20" y="42" class="sub">Left: ECC2K-130 (n=131, W=64) Step Cost in fmul-Equivalents | Mid: Koblitz n=23..43 Step Reduction vs sqrt(2n) | Right: Prime Fp64 Branch-Free vs Branching</text>
+<rect x="52" y="74" width="310" height="290" fill="#f9fafb" stroke="#d1d5db"/>
+<text x="207.0" y="64" text-anchor="middle" class="lbl">Panel 1: ECC2K-130 Step Cost (fmul-eq)</text>
+<line x1="52" y1="364.0" x2="362" y2="364.0" class="grid"/>
+<text x="47" y="367.0" text-anchor="end" class="axis">0</text>
+<line x1="52" y1="306.0" x2="362" y2="306.0" class="grid"/>
+<text x="47" y="309.0" text-anchor="end" class="axis">3</text>
+<line x1="52" y1="248.0" x2="362" y2="248.0" class="grid"/>
+<text x="47" y="251.0" text-anchor="end" class="axis">6</text>
+<line x1="52" y1="190.0" x2="362" y2="190.0" class="grid"/>
+<text x="47" y="193.0" text-anchor="end" class="axis">9</text>
+<line x1="52" y1="132.0" x2="362" y2="132.0" class="grid"/>
+<text x="47" y="135.0" text-anchor="end" class="axis">12</text>
+<line x1="52" y1="74.0" x2="362" y2="74.0" class="grid"/>
+<text x="47" y="77.0" text-anchor="end" class="axis">15</text>
+<line x1="52" y1="146.3" x2="362" y2="146.3" stroke="#dc2626" stroke-dasharray="4,3" stroke-width="1.3"/>
+<text x="358" y="142.3" text-anchor="end" style="font-size:8.5px;fill:#dc2626">2x floor (11.3)</text>
+<rect x="60.8" y="255.2" width="16.0" height="108.8" fill="#64748b" rx="2"/>
+<rect x="78.8" y="251.8" width="16.0" height="112.2" fill="#64748b" fill-opacity="0.45" stroke="#64748b" stroke-width="0.8" rx="2"/>
+<text x="68.8" y="252.2" text-anchor="middle" style="font-size:7.8px;font-weight:bold">5.6</text>
+<text x="77.8" y="377" text-anchor="middle" class="axis">Plain</text>
+<text x="77.8" y="388" text-anchor="middle" style="font-size:8px;fill:#6b7280">1.00x</text>
+<rect x="112.5" y="128.4" width="16.0" height="235.6" fill="#dc2626" rx="2"/>
+<rect x="130.5" y="109.2" width="16.0" height="254.8" fill="#dc2626" fill-opacity="0.45" stroke="#dc2626" stroke-width="0.8" rx="2"/>
+<text x="120.5" y="125.4" text-anchor="middle" style="font-size:7.8px;font-weight:bold">12.2</text>
+<text x="129.5" y="377" text-anchor="middle" class="axis">DesignC</text>
+<text x="129.5" y="388" text-anchor="middle" style="font-size:8px;fill:#6b7280">2.16x</text>
+<rect x="164.2" y="238.2" width="16.0" height="125.8" fill="#2563eb" rx="2"/>
+<rect x="182.2" y="227.7" width="16.0" height="136.3" fill="#2563eb" fill-opacity="0.45" stroke="#2563eb" stroke-width="0.8" rx="2"/>
+<text x="172.2" y="235.2" text-anchor="middle" style="font-size:7.8px;font-weight:bold">6.5</text>
+<text x="181.2" y="377" text-anchor="middle" class="axis">Bailey</text>
+<text x="181.2" y="388" text-anchor="middle" style="font-size:8px;fill:#6b7280">1.16x</text>
+<rect x="215.8" y="233.4" width="16.0" height="130.6" fill="#059669" rx="2"/>
+<rect x="233.8" y="224.3" width="16.0" height="139.7" fill="#059669" fill-opacity="0.45" stroke="#059669" stroke-width="0.8" rx="2"/>
+<text x="223.8" y="230.4" text-anchor="middle" style="font-size:7.8px;font-weight:bold">6.8</text>
+<text x="232.8" y="377" text-anchor="middle" class="axis">RotInv</text>
+<text x="232.8" y="388" text-anchor="middle" style="font-size:8px;fill:#6b7280">1.20x</text>
+<rect x="267.5" y="236.2" width="16.0" height="127.8" fill="#7c3aed" rx="2"/>
+<rect x="285.5" y="226.7" width="16.0" height="137.3" fill="#7c3aed" fill-opacity="0.45" stroke="#7c3aed" stroke-width="0.8" rx="2"/>
+<text x="275.5" y="233.2" text-anchor="middle" style="font-size:7.8px;font-weight:bold">6.6</text>
+<text x="284.5" y="377" text-anchor="middle" class="axis">SigSign</text>
+<text x="284.5" y="388" text-anchor="middle" style="font-size:8px;fill:#6b7280">1.17x</text>
+<rect x="319.2" y="227.1" width="16.0" height="136.9" fill="#d97706" rx="2"/>
+<rect x="337.2" y="234.1" width="16.0" height="129.9" fill="#d97706" fill-opacity="0.45" stroke="#d97706" stroke-width="0.8" rx="2"/>
+<text x="327.2" y="224.1" text-anchor="middle" style="font-size:7.8px;font-weight:bold">7.1</text>
+<text x="336.2" y="377" text-anchor="middle" class="axis">v3Tab</text>
+<text x="336.2" y="388" text-anchor="middle" style="font-size:8px;fill:#6b7280">1.26x</text>
+<text x="207.0" y="404" text-anchor="middle" class="axis">Solid: wall fmul-eq | Light: u64-op fmul-eq (AA 0.30%)</text>
+<rect x="410" y="74" width="290" height="290" fill="#f9fafb" stroke="#d1d5db"/>
+<text x="555.0" y="64" text-anchor="middle" class="lbl">Panel 2: Step Reduction vs sqrt(2n) (1,536 solves)</text>
+<line x1="410" y1="335.0" x2="700" y2="335.0" class="grid"/>
+<text x="405" y="338.0" text-anchor="end" class="axis">6x</text>
+<line x1="410" y1="277.0" x2="700" y2="277.0" class="grid"/>
+<text x="405" y="280.0" text-anchor="end" class="axis">7x</text>
+<line x1="410" y1="219.0" x2="700" y2="219.0" class="grid"/>
+<text x="405" y="222.0" text-anchor="end" class="axis">8x</text>
+<line x1="410" y1="161.0" x2="700" y2="161.0" class="grid"/>
+<text x="405" y="164.0" text-anchor="end" class="axis">9x</text>
+<line x1="410" y1="103.0" x2="700" y2="103.0" class="grid"/>
+<text x="405" y="106.0" text-anchor="end" class="axis">10x</text>
+<line x1="434.2" y1="74" x2="434.2" y2="364" class="grid"/>
+<text x="434.2" y="377" text-anchor="middle" class="axis">n=23</text>
+<line x1="506.7" y1="74" x2="506.7" y2="364" class="grid"/>
+<text x="506.7" y="377" text-anchor="middle" class="axis">n=29</text>
+<line x1="603.3" y1="74" x2="603.3" y2="364" class="grid"/>
+<text x="603.3" y="377" text-anchor="middle" class="axis">n=37</text>
+<line x1="675.8" y1="74" x2="675.8" y2="364" class="grid"/>
+<text x="675.8" y="377" text-anchor="middle" class="axis">n=43</text>
+<path d="M434.2,289.6 L506.7,241.3 L603.3,184.1 L675.8,145.1" fill="none" stroke="#111827" stroke-width="2" stroke-dasharray="5,3"/>
+<path d="M434.2,189.2 L506.7,250.4 L603.3,247.7 L675.8,150.2" fill="none" stroke="#7c3aed" stroke-width="1.8"/>
+<circle cx="434.2" cy="189.2" r="3" fill="#7c3aed"/>
+<circle cx="506.7" cy="250.4" r="3" fill="#7c3aed"/>
+<circle cx="603.3" cy="247.7" r="3" fill="#7c3aed"/>
+<circle cx="675.8" cy="150.2" r="3" fill="#7c3aed"/>
+<path d="M434.2,213.3 L506.7,155.5 L603.3,161.8 L675.8,159.0" fill="none" stroke="#059669" stroke-width="1.8"/>
+<circle cx="434.2" cy="213.3" r="3" fill="#059669"/>
+<circle cx="506.7" cy="155.5" r="3" fill="#059669"/>
+<circle cx="603.3" cy="161.8" r="3" fill="#059669"/>
+<circle cx="675.8" cy="159.0" r="3" fill="#059669"/>
+<path d="M434.2,272.0 L506.7,276.0 L603.3,203.3 L675.8,180.0" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<circle cx="434.2" cy="272.0" r="3" fill="#2563eb"/>
+<circle cx="506.7" cy="276.0" r="3" fill="#2563eb"/>
+<circle cx="603.3" cy="203.3" r="3" fill="#2563eb"/>
+<circle cx="675.8" cy="180.0" r="3" fill="#2563eb"/>
+<path d="M434.2,224.4 L506.7,210.3 L603.3,150.9 L675.8,181.6" fill="none" stroke="#d97706" stroke-width="1.8"/>
+<circle cx="434.2" cy="224.4" r="3" fill="#d97706"/>
+<circle cx="506.7" cy="210.3" r="3" fill="#d97706"/>
+<circle cx="603.3" cy="150.9" r="3" fill="#d97706"/>
+<circle cx="675.8" cy="181.6" r="3" fill="#d97706"/>
+<path d="M434.2,188.8 L506.7,182.5 L603.3,136.6 L675.8,172.9" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+<circle cx="434.2" cy="188.8" r="3" fill="#dc2626"/>
+<circle cx="506.7" cy="182.5" r="3" fill="#dc2626"/>
+<circle cx="603.3" cy="136.6" r="3" fill="#dc2626"/>
+<circle cx="675.8" cy="172.9" r="3" fill="#dc2626"/>
+<line x1="418" y1="88" x2="434" y2="88" stroke="#111827" stroke-width="2" stroke-dasharray="4,2"/>
+<text x="438" y="91" class="axis">Theory sqrt(2n)</text>
+<rect x="418" y="97" width="9" height="9" fill="#7c3aed" rx="1"/>
+<text x="431" y="105" class="axis">SigSign (#1)</text>
+<rect x="553" y="97" width="9" height="9" fill="#059669" rx="1"/>
+<text x="566" y="105" class="axis">RotInv (#2)</text>
+<rect x="418" y="111" width="9" height="9" fill="#2563eb" rx="1"/>
+<text x="431" y="119" class="axis">Bailey (#3)</text>
+<rect x="553" y="111" width="9" height="9" fill="#d97706" rx="1"/>
+<text x="566" y="119" class="axis">v3Tab (#4)</text>
+<rect x="418" y="125" width="9" height="9" fill="#dc2626" rx="1"/>
+<text x="431" y="133" class="axis">DesignC (#5)</text>
+<text x="555.0" y="404" text-anchor="middle" class="axis">1,536/1,536 verified [k_rec]G==Q (100%)</text>
+<rect x="748" y="74" width="272" height="290" fill="#f9fafb" stroke="#d1d5db"/>
+<text x="884.0" y="64" text-anchor="middle" class="lbl">Panel 3: Fp64 Branch-Free vs Branching</text>
+<line x1="748" y1="364.0" x2="1020" y2="364.0" class="grid"/>
+<text x="743" y="367.0" text-anchor="end" class="axis">0ns</text>
+<line x1="748" y1="306.0" x2="1020" y2="306.0" class="grid"/>
+<text x="743" y="309.0" text-anchor="end" class="axis">10ns</text>
+<line x1="748" y1="248.0" x2="1020" y2="248.0" class="grid"/>
+<text x="743" y="251.0" text-anchor="end" class="axis">20ns</text>
+<line x1="748" y1="190.0" x2="1020" y2="190.0" class="grid"/>
+<text x="743" y="193.0" text-anchor="end" class="axis">30ns</text>
+<line x1="748" y1="132.0" x2="1020" y2="132.0" class="grid"/>
+<text x="743" y="135.0" text-anchor="end" class="axis">40ns</text>
+<line x1="748" y1="74.0" x2="1020" y2="74.0" class="grid"/>
+<text x="743" y="77.0" text-anchor="end" class="axis">50ns</text>
+<rect x="760.0" y="135.5" width="20.0" height="228.5" fill="#ef4444" rx="2"/>
+<rect x="784.0" y="244.0" width="20.0" height="120.0" fill="#10b981" rx="2"/>
+<text x="770.0" y="132.5" text-anchor="middle" style="font-size:8px">39.4</text>
+<text x="794.0" y="241.0" text-anchor="middle" style="font-size:8px;font-weight:bold">20.7</text>
+<text x="782.0" y="377" text-anchor="middle" class="axis">24b</text>
+<text x="782.0" y="388" text-anchor="middle" style="font-size:8px;fill:#059669">1.90x</text>
+<rect x="828.0" y="135.3" width="20.0" height="228.7" fill="#ef4444" rx="2"/>
+<rect x="852.0" y="243.2" width="20.0" height="120.8" fill="#10b981" rx="2"/>
+<text x="838.0" y="132.3" text-anchor="middle" style="font-size:8px">39.4</text>
+<text x="862.0" y="240.2" text-anchor="middle" style="font-size:8px;font-weight:bold">20.8</text>
+<text x="850.0" y="377" text-anchor="middle" class="axis">28b</text>
+<text x="850.0" y="388" text-anchor="middle" style="font-size:8px;fill:#059669">1.89x</text>
+<rect x="896.0" y="133.0" width="20.0" height="231.0" fill="#ef4444" rx="2"/>
+<rect x="920.0" y="241.4" width="20.0" height="122.6" fill="#10b981" rx="2"/>
+<text x="906.0" y="130.0" text-anchor="middle" style="font-size:8px">39.8</text>
+<text x="930.0" y="238.4" text-anchor="middle" style="font-size:8px;font-weight:bold">21.1</text>
+<text x="918.0" y="377" text-anchor="middle" class="axis">32b</text>
+<text x="918.0" y="388" text-anchor="middle" style="font-size:8px;fill:#059669">1.88x</text>
+<rect x="964.0" y="112.7" width="20.0" height="251.3" fill="#ef4444" rx="2"/>
+<rect x="988.0" y="231.5" width="20.0" height="132.5" fill="#10b981" rx="2"/>
+<text x="974.0" y="109.7" text-anchor="middle" style="font-size:8px">43.3</text>
+<text x="998.0" y="228.5" text-anchor="middle" style="font-size:8px;font-weight:bold">22.8</text>
+<text x="986.0" y="377" text-anchor="middle" class="axis">36b</text>
+<text x="986.0" y="388" text-anchor="middle" style="font-size:8px;fill:#059669">1.90x</text>
+<rect x="758" y="84" width="10" height="10" fill="#ef4444" rx="1"/>
+<text x="772" y="93" class="axis">Branching (if-redc)</text>
+<rect x="884" y="84" width="10" height="10" fill="#10b981" rx="1"/>
+<text x="898" y="93" class="axis">Branch-Free (sar63)</text>
+<text x="884.0" y="404" text-anchor="middle" class="axis">0 mismatches | OLS=0.5081 | 256/256</text>
+<text x="20" y="458" class="sub">Verdict: Design C=2.16x floor (&gt;2x), DP-only equivariant walks=1.16x..1.26x (~1.16-1.26x); Fp64 branch-free=1.89x at 0 change to Omega(sqrt(N)); 58 Lean 4 theorems (0 sorry). [pcc:unverified]</text>
+</svg>

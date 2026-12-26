@@ -1,0 +1,6 @@
+union_short_xor_lowering rows=4287 clauses=18846 conversion_s=0.123
+union_circuit vars=228178 clauses=647955 xors=12599 build_s=4.346
+lazy_three_leaf activation=1 roots=4 guard=16 clauses=516
+lazy_bridge_positive_stats=LazyBridgeStats { activations: 1, blocked_pairs: 0, guarded_clauses: 516, group_ns: 464722 }
+lazy_bridge_negative_unsat=true stats=LazyBridgeStats { activations: 0, blocked_pairs: 0, guarded_clauses: 0, group_ns: 0 }
+union_fixed_control_total_s=13.571

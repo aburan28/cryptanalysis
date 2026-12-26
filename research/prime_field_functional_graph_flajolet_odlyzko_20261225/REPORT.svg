@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760">
+<style>
+  text { font-family: DejaVu Sans, Arial, Helvetica, sans-serif; fill: #18212b; }
+  .title { font-size: 16.0px; font-weight: 700; }
+  .subtitle { font-size: 9.6px; fill: #475569; }
+  .ptitle { font-size: 12.0px; font-weight: 700; fill: #0f172a; }
+  .axis { stroke: #334155; stroke-width: 1.1; }
+  .grid { stroke: #e2e8f0; stroke-width: 0.8; stroke-dasharray: 3,3; }
+  .tick { font-size: 9.0px; fill: #475569; }
+  .lbl { font-size: 9.5px; font-weight: 600; fill: #334155; }
+  .note { font-size: 8.6px; fill: #334155; }
+  .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+</style>
+<rect x="0" y="0" width="1120" height="760" fill="#f8fafc"/>
+<text x="24" y="27" class="title">Wave 65C: Prime-Field E(F_p) Complete Functional-Graph Anatomy &amp; Flajolet-Odlyzko Optimality</text>
+<text x="24" y="44" class="subtitle">PRIME-FUNCTIONAL-GRAPH-FLAJOLET-ODLYZKO-20261225 | 24 curves (10..14b), 10,752+ complete graphs, 320/320 cold ECDLP solves (12..18b), 104 Lean 4 theorems (0 sorry) [pcc:unverified]</text>
+<rect x="20" y="56" width="530" height="330" class="card"/>
+<rect x="570" y="56" width="530" height="330" class="card"/>
+<rect x="20" y="404" width="530" height="336" class="card"/>
+<rect x="570" y="404" width="530" height="336" class="card"/>
+<text x="34" y="78" class="ptitle">Panel 1: Positive Controls — Exact Algebraic Deviations vs Flajolet-Odlyzko</text>
+<line x1="160.0" y1="104" x2="160.0" y2="330" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="160.0" y="344" text-anchor="middle" class="tick">0.0</text>
+<line x1="233.0" y1="104" x2="233.0" y2="330" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="233.0" y="344" text-anchor="middle" class="tick">0.2</text>
+<line x1="294.3" y1="104" x2="294.3" y2="330" stroke="#dc2626" stroke-width="0.9" stroke-dasharray="4,3"/>
+<text x="294.3" y="344" text-anchor="middle" class="tick">1/e</text>
+<line x1="342.5" y1="104" x2="342.5" y2="330" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="342.5" y="344" text-anchor="middle" class="tick">0.5</text>
+<line x1="452.0" y1="104" x2="452.0" y2="330" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="452.0" y="344" text-anchor="middle" class="tick">0.8</text>
+<line x1="525.0" y1="104" x2="525.0" y2="330" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="525.0" y="344" text-anchor="middle" class="tick">1.0</text>
+<line x1="160" y1="104" x2="160" y2="330" class="axis"/>
+<line x1="160" y1="330" x2="525" y2="330" class="axis"/>
+<text x="152" y="127.9" text-anchor="end" class="note" style="font-weight:600">Lattes [2]P (24/24)</text>
+<rect x="160" y="113.9" width="2.0" height="10" fill="#0284c7" fill-opacity="0.88" rx="2"/>
+<rect x="160" y="126.9" width="2.0" height="10" fill="#94a3b8" fill-opacity="0.72" rx="2"/>
+<text x="167.0" y="129.9" class="note">0.000 leaves, Var=0.000 (100% cyclic)</text>
+<text x="152" y="173.1" text-anchor="end" class="note" style="font-weight:600">F_p* x^2 (16/16)</text>
+<rect x="160" y="159.1" width="182.5" height="10" fill="#7c3aed" fill-opacity="0.88" rx="2"/>
+<rect x="160" y="172.1" width="365.0" height="10" fill="#94a3b8" fill-opacity="0.72" rx="2"/>
+<text x="166.0" y="168.1" class="note" style="fill:#ffffff;font-weight:600">0.500 leaves, 0.500 indeg=2, depth e</text>
+<text x="152" y="218.3" text-anchor="end" class="note" style="font-weight:600">Uniform Rand (768)</text>
+<rect x="160" y="204.3" width="134.2" height="10" fill="#059669" fill-opacity="0.88" rx="2"/>
+<rect x="160" y="217.3" width="364.7" height="10" fill="#94a3b8" fill-opacity="0.72" rx="2"/>
+<text x="166.0" y="213.3" class="note" style="fill:#ffffff;font-weight:600">leaf=0.3677, Var=0.9991</text>
+<text x="152" y="263.5" text-anchor="end" class="note" style="font-weight:600">r=32 Adding (384)</text>
+<rect x="160" y="249.5" width="132.1" height="10" fill="#2563eb" fill-opacity="0.88" rx="2"/>
+<rect x="160" y="262.5" width="353.0" height="10" fill="#94a3b8" fill-opacity="0.72" rx="2"/>
+<text x="166.0" y="258.5" class="note" style="fill:#ffffff;font-weight:600">leaf=0.3620, Var=0.9673</text>
+<text x="152" y="308.7" text-anchor="end" class="note" style="font-weight:600">r=64 Adding (384)</text>
+<rect x="160" y="294.7" width="133.1" height="10" fill="#0f766e" fill-opacity="0.88" rx="2"/>
+<rect x="160" y="307.7" width="358.5" height="10" fill="#94a3b8" fill-opacity="0.72" rx="2"/>
+<text x="166.0" y="303.7" class="note" style="fill:#ffffff;font-weight:600">leaf=0.3648, Var=0.9821</text>
+<rect x="164" y="90" width="10" height="7" fill="#2563eb"/>
+<text x="178" y="97" class="note">Leaf fraction Pr[indeg=0]</text>
+<rect x="315" y="90" width="10" height="7" fill="#94a3b8"/>
+<text x="329" y="97" class="note">In-degree variance Var(indeg)</text>
+<text x="342.5" y="374" text-anchor="middle" class="lbl">Exact Graph Invariant Value (dashed red = 1/e = 0.3679) [pcc:unverified]</text>
+<text x="584" y="78" class="ptitle">Panel 2: Exhaustive r-Adding Walks (r=2..64, 2,304 Full Graphs)</text>
+<line x1="628" y1="315.9" x2="1074" y2="315.9" stroke="#dc2626" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="621" y="318.9" text-anchor="end" class="tick">1.0x</text>
+<line x1="628" y1="280.6" x2="1074" y2="280.6" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="621" y="283.6" text-anchor="end" class="tick">1.5x</text>
+<line x1="628" y1="245.2" x2="1074" y2="245.2" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="621" y="248.2" text-anchor="end" class="tick">2.0x</text>
+<line x1="628" y1="209.9" x2="1074" y2="209.9" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="621" y="212.9" text-anchor="end" class="tick">2.5x</text>
+<line x1="628" y1="174.6" x2="1074" y2="174.6" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="621" y="177.6" text-anchor="end" class="tick">3.0x</text>
+<line x1="628" y1="139.3" x2="1074" y2="139.3" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="621" y="142.3" text-anchor="end" class="tick">3.5x</text>
+<line x1="628" y1="104.0" x2="1074" y2="104.0" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="621" y="107.0" text-anchor="end" class="tick">4.0x</text>
+<line x1="628.0" y1="104" x2="628.0" y2="330" class="grid"/>
+<text x="628.0" y="344" text-anchor="middle" class="tick">r=2</text>
+<line x1="717.2" y1="104" x2="717.2" y2="330" class="grid"/>
+<text x="717.2" y="344" text-anchor="middle" class="tick">r=4</text>
+<line x1="806.4" y1="104" x2="806.4" y2="330" class="grid"/>
+<text x="806.4" y="344" text-anchor="middle" class="tick">r=8</text>
+<line x1="895.6" y1="104" x2="895.6" y2="330" class="grid"/>
+<text x="895.6" y="344" text-anchor="middle" class="tick">r=16</text>
+<line x1="984.8" y1="104" x2="984.8" y2="330" class="grid"/>
+<text x="984.8" y="344" text-anchor="middle" class="tick">r=32</text>
+<line x1="1074.0" y1="104" x2="1074.0" y2="330" class="grid"/>
+<text x="1074.0" y="344" text-anchor="middle" class="tick">r=64</text>
+<line x1="628" y1="104" x2="628" y2="330" class="axis"/>
+<line x1="628" y1="330" x2="1074" y2="330" class="axis"/>
+<path d="M628.0,286.6 L717.2,304.9 L806.4,311.0 L895.6,313.6 L984.8,314.7 L1074.0,315.3" fill="none" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,3"/>
+<path d="M628.0,266.5 L717.2,305.8 L806.4,313.7 L895.6,316.1 L984.8,317.4 L1074.0,316.8" fill="none" stroke="#0284c7" stroke-width="1.8"/>
+<path d="M628.0,124.3 L717.2,293.4 L806.4,307.7 L895.6,311.7 L984.8,315.6 L1074.0,315.6" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+<circle cx="628.0" cy="124.3" r="4.0" fill="#dc2626"/>
+<text x="656.0" y="138.3" text-anchor="middle" class="note" style="font-weight:700;fill:#b91c1c">3.71x</text>
+<circle cx="628.0" cy="266.5" r="3.0" fill="#0284c7"/>
+<circle cx="717.2" cy="293.4" r="4.0" fill="#dc2626"/>
+<text x="717.2" y="285.4" text-anchor="middle" class="note" style="font-weight:700;fill:#b91c1c">1.32x</text>
+<circle cx="717.2" cy="305.8" r="3.0" fill="#0284c7"/>
+<circle cx="806.4" cy="307.7" r="4.0" fill="#dc2626"/>
+<text x="806.4" y="299.7" text-anchor="middle" class="note" style="font-weight:700;fill:#b91c1c">1.12x</text>
+<circle cx="806.4" cy="313.7" r="3.0" fill="#0284c7"/>
+<circle cx="895.6" cy="311.7" r="4.0" fill="#dc2626"/>
+<text x="895.6" y="303.7" text-anchor="middle" class="note" style="font-weight:700;fill:#b91c1c">1.06x</text>
+<circle cx="895.6" cy="316.1" r="3.0" fill="#0284c7"/>
+<circle cx="984.8" cy="315.6" r="4.0" fill="#dc2626"/>
+<text x="984.8" y="307.6" text-anchor="middle" class="note" style="font-weight:700;fill:#b91c1c">1.00x</text>
+<circle cx="984.8" cy="317.4" r="3.0" fill="#0284c7"/>
+<circle cx="1074.0" cy="315.6" r="4.0" fill="#dc2626"/>
+<text x="1074.0" y="307.6" text-anchor="middle" class="note" style="font-weight:700;fill:#b91c1c">1.00x</text>
+<circle cx="1074.0" cy="316.8" r="3.0" fill="#0284c7"/>
+<rect x="802" y="106" width="265" height="58" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" rx="4"/>
+<line x1="808" y1="118" x2="828" y2="118" stroke="#dc2626" stroke-width="2.4"/>
+<text x="834" y="121" class="note">E[lambda+mu] / sqrt(pi N/2) (3.71x -> 1.00x)</text>
+<line x1="808" y1="134" x2="828" y2="134" stroke="#0284c7" stroke-width="1.8"/>
+<text x="834" y="137" class="note">E[lambda] / sqrt(pi N/8) (1.70x -> 0.99x)</text>
+<line x1="808" y1="150" x2="828" y2="150" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,3"/>
+<text x="834" y="153" class="note">Variance-only bound sqrt(r/(r-1))</text>
+<text x="851.0" y="374" text-anchor="middle" class="lbl">Number of Adding Branches r (0/2,304 indeg &gt; r violations) [pcc:unverified]</text>
+<text x="34" y="426" class="ptitle">Panel 3: Exact Finite-r Binomial Leaf Law (1-1/r)^r &amp; Variance 1-1/r</text>
+<line x1="78" y1="653.2" x2="524" y2="653.2" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="71" y="656.2" text-anchor="end" class="tick">0.24</text>
+<line x1="78" y1="599.5" x2="524" y2="599.5" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="71" y="602.5" text-anchor="end" class="tick">0.28</text>
+<line x1="78" y1="545.9" x2="524" y2="545.9" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="71" y="548.9" text-anchor="end" class="tick">0.32</text>
+<line x1="78" y1="492.2" x2="524" y2="492.2" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="71" y="495.2" text-anchor="end" class="tick">0.36</text>
+<line x1="78" y1="481.6" x2="524" y2="481.6" stroke="#dc2626" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="71" y="484.6" text-anchor="end" class="tick">1/e</text>
+<line x1="78.0" y1="452" x2="78.0" y2="680" class="grid"/>
+<text x="78.0" y="694" text-anchor="middle" class="tick">r=2</text>
+<line x1="167.2" y1="452" x2="167.2" y2="680" class="grid"/>
+<text x="167.2" y="694" text-anchor="middle" class="tick">r=4</text>
+<line x1="256.4" y1="452" x2="256.4" y2="680" class="grid"/>
+<text x="256.4" y="694" text-anchor="middle" class="tick">r=8</text>
+<line x1="345.6" y1="452" x2="345.6" y2="680" class="grid"/>
+<text x="345.6" y="694" text-anchor="middle" class="tick">r=16</text>
+<line x1="434.8" y1="452" x2="434.8" y2="680" class="grid"/>
+<text x="434.8" y="694" text-anchor="middle" class="tick">r=32</text>
+<line x1="524.0" y1="452" x2="524.0" y2="680" class="grid"/>
+<text x="524.0" y="694" text-anchor="middle" class="tick">r=64</text>
+<line x1="78" y1="452" x2="78" y2="680" class="axis"/>
+<line x1="78" y1="680" x2="524" y2="680" class="axis"/>
+<path d="M78.0,639.8 L167.2,550.7 L256.4,514.2 L345.6,497.5 L434.8,489.5 L524.0,485.5" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-dasharray="5,3"/>
+<path d="M78.0,639.6 L167.2,550.3 L256.4,514.2 L345.6,497.2 L434.8,489.6 L524.0,485.9" fill="none" stroke="#059669" stroke-width="2.2"/>
+<circle cx="78.0" cy="639.6" r="4.2" fill="#059669"/>
+<text x="78.0" y="654.6" text-anchor="middle" class="note" style="font-weight:600;fill:#065f46">0.2502</text>
+<circle cx="167.2" cy="550.3" r="4.2" fill="#059669"/>
+<text x="167.2" y="541.3" text-anchor="middle" class="note" style="font-weight:600;fill:#065f46">0.3167</text>
+<circle cx="256.4" cy="514.2" r="4.2" fill="#059669"/>
+<text x="256.4" y="505.2" text-anchor="middle" class="note" style="font-weight:600;fill:#065f46">0.3436</text>
+<circle cx="345.6" cy="497.2" r="4.2" fill="#059669"/>
+<text x="345.6" y="488.2" text-anchor="middle" class="note" style="font-weight:600;fill:#065f46">0.3563</text>
+<circle cx="434.8" cy="489.6" r="4.2" fill="#059669"/>
+<text x="434.8" y="480.6" text-anchor="middle" class="note" style="font-weight:600;fill:#065f46">0.3620</text>
+<circle cx="524.0" cy="485.9" r="4.2" fill="#059669"/>
+<text x="524.0" y="476.9" text-anchor="middle" class="note" style="font-weight:600;fill:#065f46">0.3648</text>
+<rect x="257" y="612" width="254" height="44" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" rx="4"/>
+<line x1="263" y1="624" x2="283" y2="624" stroke="#059669" stroke-width="2.2"/>
+<text x="289" y="627" class="note">Observed E(F_p) leaf frac (max err 0.0003)</text>
+<line x1="263" y1="640" x2="283" y2="640" stroke="#0f172a" stroke-width="1.8" stroke-dasharray="5,3"/>
+<text x="289" y="643" class="note">Exact theory (1 - 1/r)^r -> 1/e = 0.3679</text>
+<text x="301.0" y="728" text-anchor="middle" class="lbl">Exact Binomial(r, 1/r) In-Degree Law on E(F_p) [pcc:unverified]</text>
+<text x="584" y="426" class="ptitle">Panel 4: Walk-Rule Optimality (7,680 Graphs + 320 Cold Solves)</text>
+<line x1="710.0" y1="454" x2="710.0" y2="678" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="710.0" y="692" text-anchor="middle" class="tick">0.0</text>
+<line x1="804.7" y1="454" x2="804.7" y2="678" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="804.7" y="692" text-anchor="middle" class="tick">0.5</text>
+<line x1="844.0" y1="454" x2="844.0" y2="678" stroke="#059669" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="844.0" y="692" text-anchor="middle" class="tick">1/v2</text>
+<line x1="899.5" y1="454" x2="899.5" y2="678" stroke="#dc2626" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="899.5" y="692" text-anchor="middle" class="tick">1.0</text>
+<line x1="946.8" y1="454" x2="946.8" y2="678" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="946.8" y="692" text-anchor="middle" class="tick">1.25</text>
+<line x1="994.2" y1="454" x2="994.2" y2="678" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="994.2" y="692" text-anchor="middle" class="tick">1.5</text>
+<line x1="1041.6" y1="454" x2="1041.6" y2="678" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="1041.6" y="692" text-anchor="middle" class="tick">1.75</text>
+<line x1="710" y1="454" x2="710" y2="678" class="axis"/>
+<line x1="710" y1="678" x2="1070" y2="678" class="axis"/>
+<text x="702" y="479.4" text-anchor="end" class="note" style="font-weight:600">&lt;-1&gt; Quot r=32</text>
+<rect x="710" y="463.9" width="135.3" height="25.0" fill="#059669" fill-opacity="0.86" rx="3"/>
+<text x="851.3" y="479.4" class="note" style="font-weight:700">0.714x (cold 0.69x)</text>
+<text x="702" y="524.2" text-anchor="end" class="note" style="font-weight:600">Uniform r=32</text>
+<rect x="710" y="508.7" width="196.6" height="25.0" fill="#2563eb" fill-opacity="0.86" rx="3"/>
+<text x="912.6" y="524.2" class="note" style="font-weight:700">1.038x (cold 1.00x)</text>
+<text x="702" y="569.0" text-anchor="end" class="note" style="font-weight:600">Skew p0=0.50</text>
+<rect x="710" y="553.5" width="222.9" height="25.0" fill="#d97706" fill-opacity="0.86" rx="3"/>
+<text x="938.9" y="569.0" class="note" style="font-weight:700">1.176x (cold 1.07x)</text>
+<text x="702" y="613.8" text-anchor="end" class="note" style="font-weight:600">Classic 3-Set</text>
+<rect x="710" y="598.3" width="246.5" height="25.0" fill="#9333ea" fill-opacity="0.86" rx="3"/>
+<text x="962.5" y="613.8" class="note" style="font-weight:700">1.301x (cold 1.17x)</text>
+<text x="702" y="658.6" text-anchor="end" class="note" style="font-weight:600">Skew p0=0.80</text>
+<rect x="710" y="643.1" width="320.9" height="25.0" fill="#dc2626" fill-opacity="0.86" rx="3"/>
+<text x="1024.9" y="658.6" text-anchor="end" class="note" style="fill:#ffffff;font-weight:700">1.694x (cold 1.51x)</text>
+<text x="890.0" y="728" text-anchor="middle" class="lbl">E[rho] / sqrt(pi N/2) (24/24 Uniform Wins; Only &lt;-1&gt; Hits ~1/sqrt(2)) [pcc:unverified]</text>
+</svg>

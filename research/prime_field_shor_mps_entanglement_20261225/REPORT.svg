@@ -1,0 +1,345 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760">
+<style>
+  text { font-family: DejaVu Sans, Arial, Helvetica, sans-serif; fill: #18212b; }
+  .title { font-size: 16.5px; font-weight: 700; }
+  .subtitle { font-size: 9.8px; fill: #4a5568; }
+  .ptitle { font-size: 12px; font-weight: 700; fill: #0f172a; }
+  .axis { stroke: #334155; stroke-width: 1.1; }
+  .grid { stroke: #e2e8f0; stroke-width: 0.8; stroke-dasharray: 3,3; }
+  .tick { font-size: 9.2px; fill: #475569; }
+  .lbl { font-size: 9.8px; font-weight: 600; fill: #334155; }
+  .note { font-size: 8.8px; fill: #334155; }
+  .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+</style>
+<rect x="0" y="0" width="1120" height="760" fill="#f8fafc"/>
+<text x="24" y="27" class="title">Wave 54D: Classical MPS Entanglement &amp; Truncation Barrier for Shor Prime-Field E(F_p) States</text>
+<text x="24" y="44" class="subtitle">PRIME-SHOR-MPS-ENTANGLEMENT-20261225 | 20 P1 (6..10b) + 36 P2 (10..18b) prime-order curves, exact Jacobi SVD, 144/144 verified W=16 rho (S=1.28), 51 Lean 4 theorems (0 sorry) [pcc:unverified]</text>
+<rect x="20" y="56" width="530" height="328" class="card"/>
+<rect x="570" y="56" width="530" height="328" class="card"/>
+<rect x="20" y="404" width="530" height="336" class="card"/>
+<rect x="570" y="404" width="530" height="336" class="card"/>
+<text x="34" y="78" class="ptitle">A. Interleaved 2b-Qubit Midpoint Schmidt Rank chi(floor(b/2)) [6..10b]</text>
+<line x1="76" y1="340.0" x2="530" y2="340.0" class="grid"/>
+<text x="70" y="343.0" text-anchor="end" class="tick">1</text>
+<line x1="76" y1="314.1" x2="530" y2="314.1" class="grid"/>
+<text x="70" y="317.1" text-anchor="end" class="tick">2</text>
+<line x1="76" y1="288.2" x2="530" y2="288.2" class="grid"/>
+<text x="70" y="291.2" text-anchor="end" class="tick">4</text>
+<line x1="76" y1="236.4" x2="530" y2="236.4" class="grid"/>
+<text x="70" y="239.4" text-anchor="end" class="tick">16</text>
+<line x1="76" y1="184.6" x2="530" y2="184.6" class="grid"/>
+<text x="70" y="187.6" text-anchor="end" class="tick">64</text>
+<line x1="76" y1="132.8" x2="530" y2="132.8" class="grid"/>
+<text x="70" y="135.8" text-anchor="end" class="tick">256</text>
+<line x1="76" y1="106.9" x2="530" y2="106.9" class="grid"/>
+<text x="70" y="109.9" text-anchor="end" class="tick">512</text>
+<line x1="76.0" y1="94" x2="76.0" y2="340" class="grid"/>
+<text x="76.0" y="354" text-anchor="middle" class="tick">6b</text>
+<line x1="189.5" y1="94" x2="189.5" y2="340" class="grid"/>
+<text x="189.5" y="354" text-anchor="middle" class="tick">7b</text>
+<line x1="303.0" y1="94" x2="303.0" y2="340" class="grid"/>
+<text x="303.0" y="354" text-anchor="middle" class="tick">8b</text>
+<line x1="416.5" y1="94" x2="416.5" y2="340" class="grid"/>
+<text x="416.5" y="354" text-anchor="middle" class="tick">9b</text>
+<line x1="530.0" y1="94" x2="530.0" y2="340" class="grid"/>
+<text x="530.0" y="354" text-anchor="middle" class="tick">10b</text>
+<line x1="76" y1="340" x2="530" y2="340" class="axis"/>
+<line x1="76" y1="94" x2="76" y2="340" class="axis"/>
+<polyline fill="none" stroke="#64748b" stroke-width="1.7" stroke-dasharray="5,3" points="76.0,211.7 189.5,192.9 303.0,165.7 416.5,142.5 530.0,113.5"/>
+<circle cx="76.0" cy="211.7" r="3.0" fill="#64748b"/>
+<circle cx="189.5" cy="192.9" r="3.0" fill="#64748b"/>
+<circle cx="303.0" cy="165.7" r="3.0" fill="#64748b"/>
+<circle cx="416.5" cy="142.5" r="3.0" fill="#64748b"/>
+<circle cx="530.0" cy="113.5" r="3.0" fill="#64748b"/>
+<polyline fill="none" stroke="#d97706" stroke-width="1.8" stroke-dasharray="3,2" points="76.0,213.6 189.5,194.4 303.0,159.4 416.5,140.1 530.0,118.4"/>
+<circle cx="76.0" cy="213.6" r="3.0" fill="#d97706"/>
+<circle cx="189.5" cy="194.4" r="3.0" fill="#d97706"/>
+<circle cx="303.0" cy="159.4" r="3.0" fill="#d97706"/>
+<circle cx="416.5" cy="140.1" r="3.0" fill="#d97706"/>
+<circle cx="530.0" cy="118.4" r="3.0" fill="#d97706"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.4" points="76.0,215.2 189.5,193.1 303.0,167.3 416.5,143.5 530.0,114.7"/>
+<circle cx="76.0" cy="215.2" r="3.0" fill="#dc2626"/>
+<circle cx="189.5" cy="193.1" r="3.0" fill="#dc2626"/>
+<circle cx="303.0" cy="167.3" r="3.0" fill="#dc2626"/>
+<circle cx="416.5" cy="143.5" r="3.0" fill="#dc2626"/>
+<circle cx="530.0" cy="114.7" r="3.0" fill="#dc2626"/>
+<polyline fill="none" stroke="#7c3aed" stroke-width="1.8" points="76.0,236.4 189.5,238.2 303.0,231.0 416.5,234.2 530.0,231.0"/>
+<circle cx="76.0" cy="236.4" r="3.0" fill="#7c3aed"/>
+<circle cx="189.5" cy="238.2" r="3.0" fill="#7c3aed"/>
+<circle cx="303.0" cy="231.0" r="3.0" fill="#7c3aed"/>
+<circle cx="416.5" cy="234.2" r="3.0" fill="#7c3aed"/>
+<circle cx="530.0" cy="231.0" r="3.0" fill="#7c3aed"/>
+<polyline fill="none" stroke="#0284c7" stroke-width="1.8" points="76.0,245.6 189.5,247.2 303.0,248.8 416.5,242.8 530.0,241.4"/>
+<circle cx="76.0" cy="245.6" r="3.0" fill="#0284c7"/>
+<circle cx="189.5" cy="247.2" r="3.0" fill="#0284c7"/>
+<circle cx="303.0" cy="248.8" r="3.0" fill="#0284c7"/>
+<circle cx="416.5" cy="242.8" r="3.0" fill="#0284c7"/>
+<circle cx="530.0" cy="241.4" r="3.0" fill="#0284c7"/>
+<polyline fill="none" stroke="#059669" stroke-width="2.2" points="76.0,314.1 189.5,314.1 303.0,314.1 416.5,314.1 530.0,314.1"/>
+<circle cx="76.0" cy="314.1" r="3.0" fill="#059669"/>
+<circle cx="189.5" cy="314.1" r="3.0" fill="#059669"/>
+<circle cx="303.0" cy="314.1" r="3.0" fill="#059669"/>
+<circle cx="416.5" cy="314.1" r="3.0" fill="#059669"/>
+<circle cx="530.0" cy="314.1" r="3.0" fill="#059669"/>
+<rect x="84" y="98" width="248" height="94" fill="#ffffff" fill-opacity="0.93" stroke="#e2e8f0" rx="4"/>
+<line x1="90" y1="110" x2="104" y2="110" stroke="#dc2626" stroke-width="2.2"/>
+<text x="109" y="113" class="note">|psi_E&gt; prime E(F_p) (slope +0.96, 416.5 @ 10b)</text>
+<line x1="90" y1="124" x2="104" y2="124" stroke="#64748b" stroke-width="2.2"/>
+<text x="109" y="127" class="note">random_bijection_null (ratio 0.962)</text>
+<line x1="90" y1="138" x2="104" y2="138" stroke="#d97706" stroke-width="2.2"/>
+<text x="109" y="141" class="note">|psi_coset(k_rand)&gt; (volume-law 376.5 @ 10b)</text>
+<line x1="90" y1="152" x2="104" y2="152" stroke="#7c3aed" stroke-width="2.2"/>
+<text x="109" y="155" class="note">|psi_coset(k=3)&gt; (carry-bounded &lt;=20)</text>
+<line x1="90" y1="166" x2="104" y2="166" stroke="#0284c7" stroke-width="2.2"/>
+<text x="109" y="169" class="note">anomalous Smart lift c=3 (bounded &lt;=14)</text>
+<line x1="90" y1="180" x2="104" y2="180" stroke="#059669" stroke-width="2.2"/>
+<text x="109" y="183" class="note">pow2_period_ctrl (exact chi=2, F(2)=1.0)</text>
+<text x="303.0" y="372" text-anchor="middle" class="lbl">Prime bit-length b (2b-qubit interleaved MPS)</text>
+<text x="36" y="217.0" text-anchor="middle" class="lbl" transform="rotate(-90 36 217.0)">Midpoint Schmidt rank chi (log2)</text>
+<text x="584" y="78" class="ptitle">B. Eckart-Young Optimal Truncation Fidelity F(chi) of |psi_E> [6..10b]</text>
+<line x1="626" y1="340.0" x2="1080" y2="340.0" class="grid"/>
+<text x="620" y="343.0" text-anchor="end" class="tick">0.0</text>
+<line x1="626" y1="290.8" x2="1080" y2="290.8" class="grid"/>
+<text x="620" y="293.8" text-anchor="end" class="tick">0.2</text>
+<line x1="626" y1="241.6" x2="1080" y2="241.6" class="grid"/>
+<text x="620" y="244.6" text-anchor="end" class="tick">0.4</text>
+<line x1="626" y1="192.4" x2="1080" y2="192.4" class="grid"/>
+<text x="620" y="195.4" text-anchor="end" class="tick">0.6</text>
+<line x1="626" y1="143.2" x2="1080" y2="143.2" class="grid"/>
+<text x="620" y="146.2" text-anchor="end" class="tick">0.8</text>
+<line x1="626" y1="94.0" x2="1080" y2="94.0" class="grid"/>
+<text x="620" y="97.0" text-anchor="end" class="tick">1.0</text>
+<line x1="626.0" y1="94" x2="626.0" y2="340" class="grid"/>
+<text x="626.0" y="354" text-anchor="middle" class="tick">chi=2</text>
+<line x1="739.5" y1="94" x2="739.5" y2="340" class="grid"/>
+<text x="739.5" y="354" text-anchor="middle" class="tick">chi=4</text>
+<line x1="853.0" y1="94" x2="853.0" y2="340" class="grid"/>
+<text x="853.0" y="354" text-anchor="middle" class="tick">chi=8</text>
+<line x1="966.5" y1="94" x2="966.5" y2="340" class="grid"/>
+<text x="966.5" y="354" text-anchor="middle" class="tick">chi=16</text>
+<line x1="1080.0" y1="94" x2="1080.0" y2="340" class="grid"/>
+<text x="1080.0" y="354" text-anchor="middle" class="tick">chi=32</text>
+<line x1="626" y1="340" x2="1080" y2="340" class="axis"/>
+<line x1="626" y1="94" x2="626" y2="340" class="axis"/>
+<line x1="626" y1="217.0" x2="1080" y2="217.0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="1076" y="213.0" text-anchor="end" class="tick">F = 0.50 threshold</text>
+<polyline fill="none" stroke="#059669" stroke-width="2.2" stroke-dasharray="6,3" points="626.0,94.0 739.5,94.0 853.0,94.0 966.5,94.0 1080.0,94.0"/>
+<circle cx="626.0" cy="94.0" r="3.0" fill="#059669"/>
+<circle cx="739.5" cy="94.0" r="3.0" fill="#059669"/>
+<circle cx="853.0" cy="94.0" r="3.0" fill="#059669"/>
+<circle cx="966.5" cy="94.0" r="3.0" fill="#059669"/>
+<circle cx="1080.0" cy="94.0" r="3.0" fill="#059669"/>
+<polyline fill="none" stroke="#0284c7" stroke-width="2.1" points="626.0,296.3 739.5,261.9 853.0,208.9 966.5,134.4 1080.0,94.7"/>
+<circle cx="626.0" cy="296.3" r="3.0" fill="#0284c7"/>
+<circle cx="739.5" cy="261.9" r="3.0" fill="#0284c7"/>
+<circle cx="853.0" cy="208.9" r="3.0" fill="#0284c7"/>
+<circle cx="966.5" cy="134.4" r="3.0" fill="#0284c7"/>
+<circle cx="1080.0" cy="94.7" r="3.0" fill="#0284c7"/>
+<text x="1076.0" y="89.7" text-anchor="end" class="note" style="fill:#0284c7;font-weight:700">6b: 1.00</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.1" points="626.0,314.4 739.5,292.8 853.0,256.1 966.5,198.2 1080.0,131.5"/>
+<circle cx="626.0" cy="314.4" r="3.0" fill="#2563eb"/>
+<circle cx="739.5" cy="292.8" r="3.0" fill="#2563eb"/>
+<circle cx="853.0" cy="256.1" r="3.0" fill="#2563eb"/>
+<circle cx="966.5" cy="198.2" r="3.0" fill="#2563eb"/>
+<circle cx="1080.0" cy="131.5" r="3.0" fill="#2563eb"/>
+<text x="1076.0" y="126.5" text-anchor="end" class="note" style="fill:#2563eb;font-weight:700">7b: 0.85</text>
+<polyline fill="none" stroke="#7c3aed" stroke-width="2.1" points="626.0,324.6 739.5,310.7 853.0,288.3 966.5,251.6 1080.0,196.5"/>
+<circle cx="626.0" cy="324.6" r="3.0" fill="#7c3aed"/>
+<circle cx="739.5" cy="310.7" r="3.0" fill="#7c3aed"/>
+<circle cx="853.0" cy="288.3" r="3.0" fill="#7c3aed"/>
+<circle cx="966.5" cy="251.6" r="3.0" fill="#7c3aed"/>
+<circle cx="1080.0" cy="196.5" r="3.0" fill="#7c3aed"/>
+<text x="1076.0" y="191.5" text-anchor="end" class="note" style="fill:#7c3aed;font-weight:700">8b: 0.58</text>
+<polyline fill="none" stroke="#ea580c" stroke-width="2.1" points="626.0,331.5 739.5,324.1 853.0,310.6 966.5,286.9 1080.0,247.4"/>
+<circle cx="626.0" cy="331.5" r="3.0" fill="#ea580c"/>
+<circle cx="739.5" cy="324.1" r="3.0" fill="#ea580c"/>
+<circle cx="853.0" cy="310.6" r="3.0" fill="#ea580c"/>
+<circle cx="966.5" cy="286.9" r="3.0" fill="#ea580c"/>
+<circle cx="1080.0" cy="247.4" r="3.0" fill="#ea580c"/>
+<text x="1076.0" y="242.4" text-anchor="end" class="note" style="fill:#ea580c;font-weight:700">9b: 0.38</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.1" points="626.0,335.3 739.5,331.0 853.0,323.2 966.5,309.4 1080.0,285.2"/>
+<circle cx="626.0" cy="335.3" r="3.0" fill="#dc2626"/>
+<circle cx="739.5" cy="331.0" r="3.0" fill="#dc2626"/>
+<circle cx="853.0" cy="323.2" r="3.0" fill="#dc2626"/>
+<circle cx="966.5" cy="309.4" r="3.0" fill="#dc2626"/>
+<circle cx="1080.0" cy="285.2" r="3.0" fill="#dc2626"/>
+<text x="1076.0" y="280.2" text-anchor="end" class="note" style="fill:#dc2626;font-weight:700">10b: 0.22</text>
+<rect x="634" y="108" width="175" height="44" fill="#ffffff" fill-opacity="0.93" stroke="#e2e8f0" rx="4"/>
+<line x1="640" y1="120" x2="654" y2="120" stroke="#059669" stroke-width="2.2" stroke-dasharray="6,3"/>
+<text x="659" y="123" class="note">pow2_period_ctrl (F=1.000)</text>
+<line x1="640" y1="136" x2="654" y2="136" stroke="#dc2626" stroke-width="2.2"/>
+<text x="659" y="139" class="note">10b |psi_E>: F(8)=0.068</text>
+<text x="853.0" y="372" text-anchor="middle" class="lbl">MPS truncation bond dimension chi (log2 scale)</text>
+<text x="586" y="217.0" text-anchor="middle" class="lbl" transform="rotate(-90 586 217.0)">Exact Eckart-Young fidelity F(chi)</text>
+<text x="34" y="426" class="ptitle">C. Exact b-Qubit Phase-Oracle |phi_E> Bond Dimension [10..18b]</text>
+<line x1="76" y1="680.1" x2="530" y2="680.1" class="grid"/>
+<text x="70" y="683.1" text-anchor="end" class="tick">4</text>
+<line x1="76" y1="616.6" x2="530" y2="616.6" class="grid"/>
+<text x="70" y="619.6" text-anchor="end" class="tick">16</text>
+<line x1="76" y1="553.1" x2="530" y2="553.1" class="grid"/>
+<text x="70" y="556.1" text-anchor="end" class="tick">64</text>
+<line x1="76" y1="489.6" x2="530" y2="489.6" class="grid"/>
+<text x="70" y="492.6" text-anchor="end" class="tick">256</text>
+<line x1="76" y1="457.9" x2="530" y2="457.9" class="grid"/>
+<text x="70" y="460.9" text-anchor="end" class="tick">512</text>
+<line x1="76.0" y1="442" x2="76.0" y2="696" class="grid"/>
+<text x="76.0" y="710" text-anchor="middle" class="tick">10b</text>
+<line x1="132.8" y1="442" x2="132.8" y2="696" class="grid"/>
+<text x="132.8" y="710" text-anchor="middle" class="tick">11b</text>
+<line x1="189.5" y1="442" x2="189.5" y2="696" class="grid"/>
+<text x="189.5" y="710" text-anchor="middle" class="tick">12b</text>
+<line x1="246.2" y1="442" x2="246.2" y2="696" class="grid"/>
+<text x="246.2" y="710" text-anchor="middle" class="tick">13b</text>
+<line x1="303.0" y1="442" x2="303.0" y2="696" class="grid"/>
+<text x="303.0" y="710" text-anchor="middle" class="tick">14b</text>
+<line x1="359.8" y1="442" x2="359.8" y2="696" class="grid"/>
+<text x="359.8" y="710" text-anchor="middle" class="tick">15b</text>
+<line x1="416.5" y1="442" x2="416.5" y2="696" class="grid"/>
+<text x="416.5" y="710" text-anchor="middle" class="tick">16b</text>
+<line x1="473.2" y1="442" x2="473.2" y2="696" class="grid"/>
+<text x="473.2" y="710" text-anchor="middle" class="tick">17b</text>
+<line x1="530.0" y1="442" x2="530.0" y2="696" class="grid"/>
+<text x="530.0" y="710" text-anchor="middle" class="tick">18b</text>
+<line x1="76" y1="696" x2="530" y2="696" class="axis"/>
+<line x1="76" y1="442" x2="76" y2="696" class="axis"/>
+<polyline fill="none" stroke="#94a3b8" stroke-width="1.7" stroke-dasharray="5,3" points="76.0,595.2 132.8,579.1 189.5,560.6 246.2,543.2 303.0,526.7 359.8,511.9 416.5,497.8 473.2,483.3 530.0,465.2"/>
+<circle cx="76.0" cy="595.2" r="3.0" fill="#94a3b8"/>
+<circle cx="132.8" cy="579.1" r="3.0" fill="#94a3b8"/>
+<circle cx="189.5" cy="560.6" r="3.0" fill="#94a3b8"/>
+<circle cx="246.2" cy="543.2" r="3.0" fill="#94a3b8"/>
+<circle cx="303.0" cy="526.7" r="3.0" fill="#94a3b8"/>
+<circle cx="359.8" cy="511.9" r="3.0" fill="#94a3b8"/>
+<circle cx="416.5" cy="497.8" r="3.0" fill="#94a3b8"/>
+<circle cx="473.2" cy="483.3" r="3.0" fill="#94a3b8"/>
+<circle cx="530.0" cy="465.2" r="3.0" fill="#94a3b8"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="76.0,608.8 132.8,591.4 189.5,574.1 246.2,558.2 303.0,539.7 359.8,527.2 416.5,512.1 473.2,497.0 530.0,479.4"/>
+<circle cx="76.0" cy="608.8" r="3.0" fill="#2563eb"/>
+<circle cx="132.8" cy="591.4" r="3.0" fill="#2563eb"/>
+<circle cx="189.5" cy="574.1" r="3.0" fill="#2563eb"/>
+<circle cx="246.2" cy="558.2" r="3.0" fill="#2563eb"/>
+<circle cx="303.0" cy="539.7" r="3.0" fill="#2563eb"/>
+<circle cx="359.8" cy="527.2" r="3.0" fill="#2563eb"/>
+<circle cx="416.5" cy="512.1" r="3.0" fill="#2563eb"/>
+<circle cx="473.2" cy="497.0" r="3.0" fill="#2563eb"/>
+<circle cx="530.0" cy="479.4" r="3.0" fill="#2563eb"/>
+<polyline fill="none" stroke="#64748b" stroke-width="1.7" stroke-dasharray="3,3" points="76.0,669.9 132.8,654.5 189.5,643.0 246.2,619.6 303.0,602.0 359.8,584.9 416.5,570.3 473.2,564.4 530.0,542.3"/>
+<circle cx="76.0" cy="669.9" r="3.0" fill="#64748b"/>
+<circle cx="132.8" cy="654.5" r="3.0" fill="#64748b"/>
+<circle cx="189.5" cy="643.0" r="3.0" fill="#64748b"/>
+<circle cx="246.2" cy="619.6" r="3.0" fill="#64748b"/>
+<circle cx="303.0" cy="602.0" r="3.0" fill="#64748b"/>
+<circle cx="359.8" cy="584.9" r="3.0" fill="#64748b"/>
+<circle cx="416.5" cy="570.3" r="3.0" fill="#64748b"/>
+<circle cx="473.2" cy="564.4" r="3.0" fill="#64748b"/>
+<circle cx="530.0" cy="542.3" r="3.0" fill="#64748b"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.3" points="76.0,667.7 132.8,652.9 189.5,637.0 246.2,620.4 303.0,603.6 359.8,589.8 416.5,576.1 473.2,561.5 530.0,543.8"/>
+<circle cx="76.0" cy="667.7" r="3.0" fill="#dc2626"/>
+<circle cx="132.8" cy="652.9" r="3.0" fill="#dc2626"/>
+<circle cx="189.5" cy="637.0" r="3.0" fill="#dc2626"/>
+<circle cx="246.2" cy="620.4" r="3.0" fill="#dc2626"/>
+<circle cx="303.0" cy="603.6" r="3.0" fill="#dc2626"/>
+<circle cx="359.8" cy="589.8" r="3.0" fill="#dc2626"/>
+<circle cx="416.5" cy="576.1" r="3.0" fill="#dc2626"/>
+<circle cx="473.2" cy="561.5" r="3.0" fill="#dc2626"/>
+<circle cx="530.0" cy="543.8" r="3.0" fill="#dc2626"/>
+<rect x="84" y="448" width="256" height="72" fill="#ffffff" fill-opacity="0.93" stroke="#e2e8f0" rx="4"/>
+<line x1="90" y1="460" x2="104" y2="460" stroke="#94a3b8" stroke-width="2.2"/>
+<text x="109" y="463" class="note">sqrt(N) reference (exact +0.500 slope)</text>
+<line x1="90" y1="475" x2="104" y2="475" stroke="#2563eb" stroke-width="2.2"/>
+<text x="109" y="478" class="note">|phi_E&gt; chi_99 (OLS +0.501, 320.2 @ 18b)</text>
+<line x1="90" y1="490" x2="104" y2="490" stroke="#dc2626" stroke-width="2.2"/>
+<text x="109" y="493" class="note">|phi_E&gt; chi_50 (OLS +0.483, 78.5 @ 18b)</text>
+<line x1="90" y1="505" x2="104" y2="505" stroke="#64748b" stroke-width="2.2"/>
+<text x="109" y="508" class="note">random_bijection_null chi_50 (S1 Z=-1.40)</text>
+<text x="303.0" y="728" text-anchor="middle" class="lbl">Prime bit-length b (36/36 curves saturate exact rank ceiling)</text>
+<text x="36" y="569.0" text-anchor="middle" class="lbl" transform="rotate(-90 36 569.0)">Required bond dimension chi (log2)</text>
+<text x="584" y="426" class="ptitle">D. Classical MPS Cost at chi_50 vs W=16 Pollard Rho [10..18b]</text>
+<line x1="630" y1="696.0" x2="1080" y2="696.0" class="grid"/>
+<text x="624" y="699.0" text-anchor="end" class="tick">1e1</text>
+<line x1="630" y1="655.7" x2="1080" y2="655.7" class="grid"/>
+<text x="624" y="658.7" text-anchor="end" class="tick">1e2</text>
+<line x1="630" y1="615.4" x2="1080" y2="615.4" class="grid"/>
+<text x="624" y="618.4" text-anchor="end" class="tick">1e3</text>
+<line x1="630" y1="575.0" x2="1080" y2="575.0" class="grid"/>
+<text x="624" y="578.0" text-anchor="end" class="tick">1e4</text>
+<line x1="630" y1="534.7" x2="1080" y2="534.7" class="grid"/>
+<text x="624" y="537.7" text-anchor="end" class="tick">1e5</text>
+<line x1="630" y1="494.4" x2="1080" y2="494.4" class="grid"/>
+<text x="624" y="497.4" text-anchor="end" class="tick">1e6</text>
+<line x1="630" y1="454.1" x2="1080" y2="454.1" class="grid"/>
+<text x="624" y="457.1" text-anchor="end" class="tick">1e7</text>
+<line x1="630.0" y1="442" x2="630.0" y2="696" class="grid"/>
+<text x="630.0" y="710" text-anchor="middle" class="tick">10b</text>
+<line x1="686.2" y1="442" x2="686.2" y2="696" class="grid"/>
+<text x="686.2" y="710" text-anchor="middle" class="tick">11b</text>
+<line x1="742.5" y1="442" x2="742.5" y2="696" class="grid"/>
+<text x="742.5" y="710" text-anchor="middle" class="tick">12b</text>
+<line x1="798.8" y1="442" x2="798.8" y2="696" class="grid"/>
+<text x="798.8" y="710" text-anchor="middle" class="tick">13b</text>
+<line x1="855.0" y1="442" x2="855.0" y2="696" class="grid"/>
+<text x="855.0" y="710" text-anchor="middle" class="tick">14b</text>
+<line x1="911.2" y1="442" x2="911.2" y2="696" class="grid"/>
+<text x="911.2" y="710" text-anchor="middle" class="tick">15b</text>
+<line x1="967.5" y1="442" x2="967.5" y2="696" class="grid"/>
+<text x="967.5" y="710" text-anchor="middle" class="tick">16b</text>
+<line x1="1023.8" y1="442" x2="1023.8" y2="696" class="grid"/>
+<text x="1023.8" y="710" text-anchor="middle" class="tick">17b</text>
+<line x1="1080.0" y1="442" x2="1080.0" y2="696" class="grid"/>
+<text x="1080.0" y="710" text-anchor="middle" class="tick">18b</text>
+<line x1="630" y1="696" x2="1080" y2="696" class="axis"/>
+<line x1="630" y1="442" x2="630" y2="696" class="axis"/>
+<polyline fill="none" stroke="#991b1b" stroke-width="2.3" points="630.0,608.5 686.2,590.1 742.5,570.0 798.8,549.8 855.0,529.2 911.2,512.0 967.5,495.1 1023.8,477.6 1080.0,455.7"/>
+<circle cx="630.0" cy="608.5" r="3.0" fill="#991b1b"/>
+<circle cx="686.2" cy="590.1" r="3.0" fill="#991b1b"/>
+<circle cx="742.5" cy="570.0" r="3.0" fill="#991b1b"/>
+<circle cx="798.8" cy="549.8" r="3.0" fill="#991b1b"/>
+<circle cx="855.0" cy="529.2" r="3.0" fill="#991b1b"/>
+<circle cx="911.2" cy="512.0" r="3.0" fill="#991b1b"/>
+<circle cx="967.5" cy="495.1" r="3.0" fill="#991b1b"/>
+<circle cx="1023.8" cy="477.6" r="3.0" fill="#991b1b"/>
+<circle cx="1080.0" cy="455.7" r="3.0" fill="#991b1b"/>
+<polyline fill="none" stroke="#ea580c" stroke-width="2.1" points="630.0,648.8 686.2,632.1 742.5,613.5 798.8,594.7 855.0,575.4 911.2,559.4 967.5,543.7 1023.8,527.2 1080.0,506.3"/>
+<circle cx="630.0" cy="648.8" r="3.0" fill="#ea580c"/>
+<circle cx="686.2" cy="632.1" r="3.0" fill="#ea580c"/>
+<circle cx="742.5" cy="613.5" r="3.0" fill="#ea580c"/>
+<circle cx="798.8" cy="594.7" r="3.0" fill="#ea580c"/>
+<circle cx="855.0" cy="575.4" r="3.0" fill="#ea580c"/>
+<circle cx="911.2" cy="559.4" r="3.0" fill="#ea580c"/>
+<circle cx="967.5" cy="543.7" r="3.0" fill="#ea580c"/>
+<circle cx="1023.8" cy="527.2" r="3.0" fill="#ea580c"/>
+<circle cx="1080.0" cy="506.3" r="3.0" fill="#ea580c"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.1" points="630.0,678.1 686.2,666.9 742.5,654.6 798.8,642.0 855.0,629.1 911.2,618.5 967.5,608.1 1023.8,597.0 1080.0,583.3"/>
+<circle cx="630.0" cy="678.1" r="3.0" fill="#2563eb"/>
+<circle cx="686.2" cy="666.9" r="3.0" fill="#2563eb"/>
+<circle cx="742.5" cy="654.6" r="3.0" fill="#2563eb"/>
+<circle cx="798.8" cy="642.0" r="3.0" fill="#2563eb"/>
+<circle cx="855.0" cy="629.1" r="3.0" fill="#2563eb"/>
+<circle cx="911.2" cy="618.5" r="3.0" fill="#2563eb"/>
+<circle cx="967.5" cy="608.1" r="3.0" fill="#2563eb"/>
+<circle cx="1023.8" cy="597.0" r="3.0" fill="#2563eb"/>
+<circle cx="1080.0" cy="583.3" r="3.0" fill="#2563eb"/>
+<polyline fill="none" stroke="#059669" stroke-width="2.4" points="630.0,676.8 686.2,669.7 742.5,663.2 798.8,656.8 855.0,651.1 911.2,640.1 967.5,638.6 1023.8,629.7 1080.0,624.8"/>
+<circle cx="630.0" cy="676.8" r="3.0" fill="#059669"/>
+<circle cx="686.2" cy="669.7" r="3.0" fill="#059669"/>
+<circle cx="742.5" cy="663.2" r="3.0" fill="#059669"/>
+<circle cx="798.8" cy="656.8" r="3.0" fill="#059669"/>
+<circle cx="855.0" cy="651.1" r="3.0" fill="#059669"/>
+<circle cx="911.2" cy="640.1" r="3.0" fill="#059669"/>
+<circle cx="967.5" cy="638.6" r="3.0" fill="#059669"/>
+<circle cx="1023.8" cy="629.7" r="3.0" fill="#059669"/>
+<circle cx="1080.0" cy="624.8" r="3.0" fill="#059669"/>
+<text x="1075.0" y="449.7" text-anchor="end" class="note" style="fill:#991b1b;font-weight:700">15,642x rho</text>
+<text x="1075.0" y="577.3" text-anchor="end" class="note" style="fill:#2563eb;font-weight:700">10.7x rho</text>
+<text x="1078.0" y="642.8" text-anchor="end" class="note" style="fill:#047857;font-weight:700">582 ops (S=1.30)</text>
+<rect x="638" y="448" width="268" height="72" fill="#ffffff" fill-opacity="0.93" stroke="#e2e8f0" rx="4"/>
+<line x1="644" y1="460" x2="658" y2="460" stroke="#991b1b" stroke-width="2.2"/>
+<text x="663" y="463" class="note">MPS b-site SVD sweep b*chi_50^3 (9.11M @ 18b)</text>
+<line x1="644" y1="475" x2="658" y2="475" stroke="#ea580c" stroke-width="2.2"/>
+<text x="663" y="478" class="note">MPS single-bond SVD chi_50^3 (OLS +1.45)</text>
+<line x1="644" y1="490" x2="658" y2="490" stroke="#2563eb" stroke-width="2.2"/>
+<text x="663" y="493" class="note">MPS single-bond quad chi_50^2 (OLS +0.97)</text>
+<line x1="644" y1="505" x2="658" y2="505" stroke="#059669" stroke-width="2.2"/>
+<text x="663" y="508" class="note">W=16 Pollard rho 144/144 (OLS +0.54)</text>
+<text x="855.0" y="728" text-anchor="middle" class="lbl">Prime bit-length b (diverging Omega(sqrt(N))..Omega(N) gap)</text>
+<text x="586" y="569.0" text-anchor="middle" class="lbl" transform="rotate(-90 586 569.0)">Operations / FLOPs (log10 scale)</text>
+</svg>

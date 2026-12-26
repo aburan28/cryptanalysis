@@ -1,0 +1,7 @@
+# Persistent negative-results ledger
+
+| Mechanism | Exact failure term | Scope and replay |
+| --- | --- | --- |
+| Six superincreasing scalar images `[1,2,4,8,16,32]F` of one coordinate-derived base, with an explicit 3+3 full-point matcher | `Omega(N^3 + r/N^2)` expected cold group operations for at least `N+1` successful rows under uniform sources, minimized at `N = Theta(r^(1/5))` to `Omega(r^(3/5))`; additionally `Omega(N^3)` list memory and nonnegative modular elimination, target verification, and any descent | `PROTOCOL.md`, Rust harness, `raw.csv`, `raw_rows.csv`, `analysis.csv`, independent scalar support replay. Toy component result only, no growing-size attack claim. [pcc:unverified] |
+
+The row encoding is injective because the binary digits of each coefficient identify exactly which of the six arms selected a base point. That identity does not make the group-sum map injective or the relation finder sub-rho. For the explicit matcher, the left table has at most N^3 points. After t right probes against a uniform source, success probability is at most t N^3/r by the union bound. Thus expected probes per trial are Omega(min(N^3,r/N^3)). The chance of any six-sum relation is at most min(1,N^6/r). Combining at least N+1 successful rows with the table-build cost gives Omega(N^3+r/N^2) in the relevant N range; linear dependence can only increase the number of trials. This closes the tested algorithm, not all possible representations or algorithms. [pcc:unverified]

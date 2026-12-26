@@ -1,0 +1,42 @@
+{
+  "study_id": "PRIME-SCHOOF-ELKIES-TORSION-ASYMMETRY-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T03:45:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612256804,
+  "streams": {
+    "panel1a_prime_curves": 202612256811,
+    "panel1b_composite_curves": 202612256812,
+    "panel1b_ph_targets": 202612256813,
+    "panel2a_div_targets": 202612256821,
+    "panel2b_blindness_points": 202612256822,
+    "panel3_rho_targets": 202612256831,
+    "panel3_rho_walks": 202612256832
+  },
+  "torsion_primes": [2, 3, 5, 7, 11, 13],
+  "odd_torsion_primes": [3, 5, 7, 11, 13],
+  "panel1a_prime_curve_bits": [
+    12, 12, 13, 13, 14, 14, 14, 15,
+    15, 15, 16, 16, 16, 17, 17, 17,
+    18, 18, 18, 19, 19, 20, 20, 20
+  ],
+  "panel1b_composite_curve_bits": [
+    14, 14, 15, 15, 16, 16, 16, 17,
+    17, 17, 18, 18, 19, 19, 20, 20
+  ],
+  "panel1b_params": {
+    "required_divisor": 15015,
+    "targets_per_curve_per_ell": 2
+  },
+  "panel2_params": {
+    "div_targets_per_residue_class": 2,
+    "blindness_points_per_curve": 1024
+  },
+  "panel3_params": {
+    "schoof_timing_repeats": 3,
+    "rho_walk_width": 16,
+    "rho_targets_per_curve_low": 2,
+    "rho_targets_per_curve_high": 4,
+    "rho_high_start_index": 16
+  }
+}

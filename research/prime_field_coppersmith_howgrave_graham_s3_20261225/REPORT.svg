@@ -1,0 +1,285 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820">
+<style>
+text { font-family: 'DejaVu Sans', Arial, sans-serif; fill: #0f172a; }
+.title { font-size: 16px; font-weight: 700; }
+.subtitle { font-size: 11px; fill: #475569; }
+.ptitle { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+.lbl { font-size: 10.5px; fill: #334155; }
+.tick { font-size: 9.5px; fill: #475569; }
+.note { font-size: 9.5px; fill: #1e293b; }
+.grid { stroke: #e2e8f0; stroke-width: 1; }
+.axis { stroke: #475569; stroke-width: 1.2; }
+</style>
+<rect x="0" y="0" width="1200" height="820" fill="#ffffff"/>
+<text x="24" y="28" class="title">Wave 88D: Coppersmith / Howgrave-Graham LLL Positive Controls vs Bivariate S_3 Empty-Intersection Pinch Wall</text>
+<text x="24" y="45" class="subtitle">Zero-dep Rust BigInt LLL + Sylvester Resultant + 154-Theorem Core Lean 4 (v4.34.1, 0 sorry) | All empirical counts/ratios [pcc:unverified]</text>
+<rect x="20" y="60" width="570" height="360" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="610" y="60" width="570" height="360" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="20" y="440" width="570" height="360" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="610" y="440" width="570" height="360" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="34" y="82" class="ptitle">A. Positive Controls: Polynomial LLL (OLS 0.008..0.042) vs Naive sqrt(M)</text>
+<line x1="100.6" y1="104" x2="100.6" y2="372" class="grid"/>
+<text x="100.6" y="386" text-anchor="middle" class="tick">24b</text>
+<line x1="175.1" y1="104" x2="175.1" y2="372" class="grid"/>
+<text x="175.1" y="386" text-anchor="middle" class="tick">28b</text>
+<line x1="249.5" y1="104" x2="249.5" y2="372" class="grid"/>
+<text x="249.5" y="386" text-anchor="middle" class="tick">32b</text>
+<line x1="324.0" y1="104" x2="324.0" y2="372" class="grid"/>
+<text x="324.0" y="386" text-anchor="middle" class="tick">36b</text>
+<line x1="398.5" y1="104" x2="398.5" y2="372" class="grid"/>
+<text x="398.5" y="386" text-anchor="middle" class="tick">40b</text>
+<line x1="472.9" y1="104" x2="472.9" y2="372" class="grid"/>
+<text x="472.9" y="386" text-anchor="middle" class="tick">44b</text>
+<line x1="547.4" y1="104" x2="547.4" y2="372" class="grid"/>
+<text x="547.4" y="386" text-anchor="middle" class="tick">48b</text>
+<line x1="82" y1="356.2" x2="566" y2="356.2" class="grid"/>
+<text x="76" y="359.2" text-anchor="end" class="tick">2^8</text>
+<line x1="82" y1="293.2" x2="566" y2="293.2" class="grid"/>
+<text x="76" y="296.2" text-anchor="end" class="tick">2^12</text>
+<line x1="82" y1="230.1" x2="566" y2="230.1" class="grid"/>
+<text x="76" y="233.1" text-anchor="end" class="tick">2^16</text>
+<line x1="82" y1="167.1" x2="566" y2="167.1" class="grid"/>
+<text x="76" y="170.1" text-anchor="end" class="tick">2^20</text>
+<line x1="82" y1="104.0" x2="566" y2="104.0" class="grid"/>
+<text x="76" y="107.0" text-anchor="end" class="tick">2^24</text>
+<line x1="82" y1="104" x2="82" y2="372" class="axis"/>
+<line x1="82" y1="372" x2="566" y2="372" class="axis"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5,3" points="100.6,312.1 137.8,300.2 175.1,279.5 212.3,263.6 249.5,249.1 286.8,232.7 324.0,218.2 361.2,202.3 398.5,184.7 435.7,173.8 472.9,159.0 547.4,121.0"/>
+<circle cx="100.6" cy="312.1" r="3.0" fill="#dc2626"/>
+<circle cx="137.8" cy="300.2" r="3.0" fill="#dc2626"/>
+<circle cx="175.1" cy="279.5" r="3.0" fill="#dc2626"/>
+<circle cx="212.3" cy="263.6" r="3.0" fill="#dc2626"/>
+<circle cx="249.5" cy="249.1" r="3.0" fill="#dc2626"/>
+<circle cx="286.8" cy="232.7" r="3.0" fill="#dc2626"/>
+<circle cx="324.0" cy="218.2" r="3.0" fill="#dc2626"/>
+<circle cx="361.2" cy="202.3" r="3.0" fill="#dc2626"/>
+<circle cx="398.5" cy="184.7" r="3.0" fill="#dc2626"/>
+<circle cx="435.7" cy="173.8" r="3.0" fill="#dc2626"/>
+<circle cx="472.9" cy="159.0" r="3.0" fill="#dc2626"/>
+<circle cx="547.4" cy="121.0" r="3.0" fill="#dc2626"/>
+<polyline fill="none" stroke="#7c3aed" stroke-width="2.2" points="175.1,320.6 212.3,319.1 249.5,318.6 286.8,316.5 324.0,315.1 361.2,313.4 398.5,313.0"/>
+<circle cx="175.1" cy="320.6" r="3.2" fill="#7c3aed"/>
+<circle cx="212.3" cy="319.1" r="3.2" fill="#7c3aed"/>
+<circle cx="249.5" cy="318.6" r="3.2" fill="#7c3aed"/>
+<circle cx="286.8" cy="316.5" r="3.2" fill="#7c3aed"/>
+<circle cx="324.0" cy="315.1" r="3.2" fill="#7c3aed"/>
+<circle cx="361.2" cy="313.4" r="3.2" fill="#7c3aed"/>
+<circle cx="398.5" cy="313.0" r="3.2" fill="#7c3aed"/>
+<polyline fill="none" stroke="#0f766e" stroke-width="2.2" points="100.6,342.0 137.8,342.3 175.1,336.0 212.3,335.7 249.5,336.6 286.8,333.5 324.0,334.9 361.2,333.5 398.5,335.9 435.7,345.7 472.9,333.2 547.4,337.1"/>
+<circle cx="100.6" cy="342.0" r="3.2" fill="#0f766e"/>
+<circle cx="137.8" cy="342.3" r="3.2" fill="#0f766e"/>
+<circle cx="175.1" cy="336.0" r="3.2" fill="#0f766e"/>
+<circle cx="212.3" cy="335.7" r="3.2" fill="#0f766e"/>
+<circle cx="249.5" cy="336.6" r="3.2" fill="#0f766e"/>
+<circle cx="286.8" cy="333.5" r="3.2" fill="#0f766e"/>
+<circle cx="324.0" cy="334.9" r="3.2" fill="#0f766e"/>
+<circle cx="361.2" cy="333.5" r="3.2" fill="#0f766e"/>
+<circle cx="398.5" cy="335.9" r="3.2" fill="#0f766e"/>
+<circle cx="435.7" cy="345.7" r="3.2" fill="#0f766e"/>
+<circle cx="472.9" cy="333.2" r="3.2" fill="#0f766e"/>
+<circle cx="547.4" cy="337.1" r="3.2" fill="#0f766e"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="100.6,344.5 137.8,342.8 175.1,343.1 212.3,343.5 249.5,341.0 286.8,338.3 324.0,339.3 361.2,337.5 398.5,337.7 435.7,335.8 472.9,335.5 547.4,332.7"/>
+<circle cx="100.6" cy="344.5" r="3.2" fill="#2563eb"/>
+<circle cx="137.8" cy="342.8" r="3.2" fill="#2563eb"/>
+<circle cx="175.1" cy="343.1" r="3.2" fill="#2563eb"/>
+<circle cx="212.3" cy="343.5" r="3.2" fill="#2563eb"/>
+<circle cx="249.5" cy="341.0" r="3.2" fill="#2563eb"/>
+<circle cx="286.8" cy="338.3" r="3.2" fill="#2563eb"/>
+<circle cx="324.0" cy="339.3" r="3.2" fill="#2563eb"/>
+<circle cx="361.2" cy="337.5" r="3.2" fill="#2563eb"/>
+<circle cx="398.5" cy="337.7" r="3.2" fill="#2563eb"/>
+<circle cx="435.7" cy="335.8" r="3.2" fill="#2563eb"/>
+<circle cx="472.9" cy="335.5" r="3.2" fill="#2563eb"/>
+<circle cx="547.4" cy="332.7" r="3.2" fill="#2563eb"/>
+<line x1="92" y1="113" x2="106" y2="113" stroke="#dc2626" stroke-width="2.4"/>
+<text x="111" y="116" class="note">Naive sqrt(M)/2 (slope 0.50)</text>
+<line x1="92" y1="127" x2="106" y2="127" stroke="#0f766e" stroke-width="2.4"/>
+<text x="111" y="130" class="note">P1 A1 e=3 RSA LLL 24/24 (OLS 0.008)</text>
+<line x1="92" y1="141" x2="106" y2="141" stroke="#2563eb" stroke-width="2.4"/>
+<text x="111" y="144" class="note">P1 A2 Partial-p LLL 24/24 (OLS 0.030)</text>
+<line x1="92" y1="155" x2="106" y2="155" stroke="#7c3aed" stroke-width="2.4"/>
+<text x="111" y="158" class="note">P2 Planted S_3 LLL 28/28 (OLS 0.042)</text>
+<text x="324.0" y="408" text-anchor="middle" class="lbl">Modulus bit-length (M for RSA; p for planted S_3)</text>
+<text x="35" y="238.0" text-anchor="middle" class="lbl" transform="rotate(-90 35 238.0)">Work (LLL vec_ops / trials)</text>
+<text x="624" y="82" class="ptitle">B. Cold S_3^sym Howgrave-Graham Cliff: R_HG(beta) vs Cert Threshold 1.0</text>
+<rect x="678.0" y="104" width="58.9" height="268" fill="#dcfce7" fill-opacity="0.55"/>
+<rect x="875.4" y="104" width="259.8" height="268" fill="#fee2e2" fill-opacity="0.45"/>
+<line x1="698.8" y1="104" x2="698.8" y2="372" class="grid"/>
+<text x="698.8" y="386" text-anchor="middle" class="tick">0.08</text>
+<line x1="740.3" y1="104" x2="740.3" y2="372" class="grid"/>
+<text x="740.3" y="386" text-anchor="middle" class="tick">0.12</text>
+<line x1="789.2" y1="104" x2="789.2" y2="372" class="grid"/>
+<text x="789.2" y="386" text-anchor="middle" class="tick">1/6</text>
+<line x1="875.4" y1="104" x2="875.4" y2="372" class="grid"/>
+<text x="875.4" y="386" text-anchor="middle" class="tick">0.25</text>
+<line x1="979.3" y1="104" x2="979.3" y2="372" class="grid"/>
+<text x="979.3" y="386" text-anchor="middle" class="tick">0.35</text>
+<line x1="1135.2" y1="104" x2="1135.2" y2="372" class="grid"/>
+<text x="1135.2" y="386" text-anchor="middle" class="tick">0.50</text>
+<line x1="678" y1="361.6" x2="1156" y2="361.6" class="grid"/>
+<text x="672" y="364.6" text-anchor="end" class="tick">0.1</text>
+<line x1="678" y1="326.8" x2="1156" y2="326.8" class="grid"/>
+<text x="672" y="329.8" text-anchor="end" class="tick">1</text>
+<line x1="678" y1="291.9" x2="1156" y2="291.9" class="grid"/>
+<text x="672" y="294.9" text-anchor="end" class="tick">10^1</text>
+<line x1="678" y1="257.1" x2="1156" y2="257.1" class="grid"/>
+<text x="672" y="260.1" text-anchor="end" class="tick">10^2</text>
+<line x1="678" y1="222.3" x2="1156" y2="222.3" class="grid"/>
+<text x="672" y="225.3" text-anchor="end" class="tick">10^3</text>
+<line x1="678" y1="187.5" x2="1156" y2="187.5" class="grid"/>
+<text x="672" y="190.5" text-anchor="end" class="tick">10^4</text>
+<line x1="678" y1="152.7" x2="1156" y2="152.7" class="grid"/>
+<text x="672" y="155.7" text-anchor="end" class="tick">10^5</text>
+<line x1="678" y1="117.9" x2="1156" y2="117.9" class="grid"/>
+<text x="672" y="120.9" text-anchor="end" class="tick">10^6</text>
+<line x1="678" y1="104" x2="678" y2="372" class="axis"/>
+<line x1="678" y1="372" x2="1156" y2="372" class="axis"/>
+<line x1="678" y1="326.8" x2="1156" y2="326.8" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="4,3"/>
+<text x="1152" y="322.8" text-anchor="end" class="tick" style="fill:#0f766e;font-weight:700">HG cert threshold R_HG = 1.0</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.2" points="698.8,362.8 719.6,338.2 740.3,311.4 771.5,268.8 823.5,233.6 875.4,214.8 979.3,176.5 1135.2,117.8"/>
+<circle cx="698.8" cy="362.8" r="3.4" fill="#dc2626"/>
+<circle cx="719.6" cy="338.2" r="3.4" fill="#dc2626"/>
+<circle cx="740.3" cy="311.4" r="3.4" fill="#dc2626"/>
+<circle cx="771.5" cy="268.8" r="3.4" fill="#dc2626"/>
+<circle cx="823.5" cy="233.6" r="3.4" fill="#dc2626"/>
+<circle cx="875.4" cy="214.8" r="3.4" fill="#dc2626"/>
+<circle cx="979.3" cy="176.5" r="3.4" fill="#dc2626"/>
+<circle cx="1135.2" cy="117.8" r="3.4" fill="#dc2626"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="5,2" points="698.8,364.1 719.6,339.2 740.3,312.4 771.5,306.3 823.5,306.3 875.4,306.3 979.3,306.3 1135.2,306.3"/>
+<circle cx="698.8" cy="364.1" r="3.4" fill="#2563eb"/>
+<circle cx="719.6" cy="339.2" r="3.4" fill="#2563eb"/>
+<circle cx="740.3" cy="312.4" r="3.4" fill="#2563eb"/>
+<circle cx="771.5" cy="306.3" r="3.4" fill="#2563eb"/>
+<circle cx="823.5" cy="306.3" r="3.4" fill="#2563eb"/>
+<circle cx="875.4" cy="306.3" r="3.4" fill="#2563eb"/>
+<circle cx="979.3" cy="306.3" r="3.4" fill="#2563eb"/>
+<circle cx="1135.2" cy="306.3" r="3.4" fill="#2563eb"/>
+<text x="682" y="119" class="tick" style="fill:#15803d;font-weight:700">28/28 HG certs</text>
+<text x="1005.3" y="119" text-anchor="middle" class="tick" style="fill:#b91c1c;font-weight:700">EMPTY PINCH (0/28 certs, 0/28 cold rec)</text>
+<text x="1152" y="140" text-anchor="end" class="note" style="fill:#dc2626">Red: R_HG(h_2) -> 1.01e6 at beta=0.50</text>
+<text x="1152" y="154" text-anchor="end" class="note" style="fill:#2563eb">Blue: R_HG(h_1) plateaus at sqrt(15)=3.87</text>
+<text x="917.0" y="408" text-anchor="middle" class="lbl">Box exponent beta (X = ceil(p^beta), 28 cold 28..40b curves)</text>
+<text x="625" y="238.0" text-anchor="middle" class="lbl" transform="rotate(-90 625 238.0)">Norm ratio R_HG (log10)</text>
+<text x="34" y="462" class="ptitle">C. Cold Tiny-Box Density Collapse (28,000 Targets, 12..18b)</text>
+<line x1="114.2" y1="484" x2="114.2" y2="752" class="grid"/>
+<text x="114.2" y="766" text-anchor="middle" class="tick">12b</text>
+<line x1="184.8" y1="484" x2="184.8" y2="752" class="grid"/>
+<text x="184.8" y="766" text-anchor="middle" class="tick">13b</text>
+<line x1="255.4" y1="484" x2="255.4" y2="752" class="grid"/>
+<text x="255.4" y="766" text-anchor="middle" class="tick">14b</text>
+<line x1="326.0" y1="484" x2="326.0" y2="752" class="grid"/>
+<text x="326.0" y="766" text-anchor="middle" class="tick">15b</text>
+<line x1="396.6" y1="484" x2="396.6" y2="752" class="grid"/>
+<text x="396.6" y="766" text-anchor="middle" class="tick">16b</text>
+<line x1="467.2" y1="484" x2="467.2" y2="752" class="grid"/>
+<text x="467.2" y="766" text-anchor="middle" class="tick">17b</text>
+<line x1="537.8" y1="484" x2="537.8" y2="752" class="grid"/>
+<text x="537.8" y="766" text-anchor="middle" class="tick">18b</text>
+<line x1="86" y1="484.0" x2="566" y2="484.0" class="grid"/>
+<text x="80" y="487.0" text-anchor="end" class="tick">100%</text>
+<line x1="86" y1="547.8" x2="566" y2="547.8" class="grid"/>
+<text x="80" y="550.8" text-anchor="end" class="tick">10%</text>
+<line x1="86" y1="611.6" x2="566" y2="611.6" class="grid"/>
+<text x="80" y="614.6" text-anchor="end" class="tick">1%</text>
+<line x1="86" y1="675.4" x2="566" y2="675.4" class="grid"/>
+<text x="80" y="678.4" text-anchor="end" class="tick">0.1%</text>
+<line x1="86" y1="739.2" x2="566" y2="739.2" class="grid"/>
+<text x="80" y="742.2" text-anchor="end" class="tick">0.01%</text>
+<line x1="86" y1="484" x2="86" y2="752" class="axis"/>
+<line x1="86" y1="752" x2="566" y2="752" class="axis"/>
+<polyline fill="none" stroke="#0f766e" stroke-width="2.2" points="114.2,506.8 184.8,511.5 255.4,510.2 326.0,510.5 396.6,509.2 467.2,510.4 537.8,509.4"/>
+<circle cx="114.2" cy="506.8" r="3.4" fill="#0f766e"/>
+<circle cx="184.8" cy="511.5" r="3.4" fill="#0f766e"/>
+<circle cx="255.4" cy="510.2" r="3.4" fill="#0f766e"/>
+<circle cx="326.0" cy="510.5" r="3.4" fill="#0f766e"/>
+<circle cx="396.6" cy="509.2" r="3.4" fill="#0f766e"/>
+<circle cx="467.2" cy="510.4" r="3.4" fill="#0f766e"/>
+<circle cx="537.8" cy="509.4" r="3.4" fill="#0f766e"/>
+<polyline fill="none" stroke="#d97706" stroke-width="2.2" points="114.2,601.8 184.8,630.8 255.4,638.8 326.0,669.2 396.6,635.3 467.2,656.2 537.8,675.4"/>
+<circle cx="114.2" cy="601.8" r="3.4" fill="#d97706"/>
+<circle cx="184.8" cy="630.8" r="3.4" fill="#d97706"/>
+<circle cx="255.4" cy="638.8" r="3.4" fill="#d97706"/>
+<circle cx="326.0" cy="669.2" r="3.4" fill="#d97706"/>
+<circle cx="396.6" cy="635.3" r="3.4" fill="#d97706"/>
+<circle cx="467.2" cy="656.2" r="3.4" fill="#d97706"/>
+<circle cx="537.8" cy="675.4" r="3.4" fill="#d97706"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="114.2,627.0 184.8,650.0 255.4,669.2 396.6,694.6 467.2,713.8"/>
+<circle cx="114.2" cy="627.0" r="3.4" fill="#2563eb"/>
+<circle cx="184.8" cy="650.0" r="3.4" fill="#2563eb"/>
+<circle cx="255.4" cy="669.2" r="3.4" fill="#2563eb"/>
+<circle cx="396.6" cy="694.6" r="3.4" fill="#2563eb"/>
+<circle cx="467.2" cy="713.8" r="3.4" fill="#2563eb"/>
+<circle cx="326.0" cy="744.3" r="3.0" fill="none" stroke="#2563eb" stroke-width="1.4"/>
+<circle cx="537.8" cy="744.3" r="3.0" fill="none" stroke="#2563eb" stroke-width="1.4"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.2" points="114.2,638.8 184.8,669.2 255.4,675.4"/>
+<circle cx="114.2" cy="638.8" r="3.4" fill="#dc2626"/>
+<circle cx="184.8" cy="669.2" r="3.4" fill="#dc2626"/>
+<circle cx="255.4" cy="675.4" r="3.4" fill="#dc2626"/>
+<circle cx="326.0" cy="744.3" r="3.0" fill="none" stroke="#dc2626" stroke-width="1.4"/>
+<circle cx="396.6" cy="744.3" r="3.0" fill="none" stroke="#dc2626" stroke-width="1.4"/>
+<circle cx="467.2" cy="744.3" r="3.0" fill="none" stroke="#dc2626" stroke-width="1.4"/>
+<circle cx="537.8" cy="744.3" r="3.0" fill="none" stroke="#dc2626" stroke-width="1.4"/>
+<line x1="94" y1="559" x2="108" y2="559" stroke="#0f766e" stroke-width="2.4"/>
+<text x="113" y="562" class="note">beta=0.50 (cold existence, OLS -0.009, 40.0% @18b)</text>
+<line x1="94" y1="573" x2="108" y2="573" stroke="#d97706" stroke-width="2.4"/>
+<text x="113" y="576" class="note">beta=0.25 (X^4=p edge, OLS -0.511, 0.10% @18b)</text>
+<line x1="94" y1="587" x2="108" y2="587" stroke="#2563eb" stroke-width="2.4"/>
+<text x="113" y="590" class="note">beta=0.20 (tiny-box, 0/4000 hits @18b)</text>
+<line x1="94" y1="601" x2="108" y2="601" stroke="#dc2626" stroke-width="2.4"/>
+<text x="113" y="604" class="note">beta=1/6 (S_3 HG ceil, 0/4000 hits @15..18b)</text>
+<text x="562" y="740" text-anchor="end" class="tick">Open circles = exact 0/4,000 hits</text>
+<text x="326.0" y="788" text-anchor="middle" class="lbl">Cold prime-order curve bit-length (4 curves x 1,000 targets/bit)</text>
+<text x="35" y="618.0" text-anchor="middle" class="lbl" transform="rotate(-90 35 618.0)">Cold hit rate P_hit (log10)</text>
+<text x="624" y="462" class="ptitle">D. Head-to-Head OLS Scaling Exponents (95% CI) &amp; Cold EC Verdict</text>
+<line x1="775.8" y1="484" x2="775.8" y2="752" class="grid"/>
+<text x="775.8" y="766" text-anchor="middle" class="tick">0.00</text>
+<line x1="829.2" y1="484" x2="829.2" y2="752" class="grid"/>
+<line x1="864.9" y1="484" x2="864.9" y2="752" class="grid"/>
+<text x="864.9" y="766" text-anchor="middle" class="tick">0.25</text>
+<line x1="953.9" y1="484" x2="953.9" y2="752" class="grid"/>
+<text x="953.9" y="766" text-anchor="middle" class="tick">0.50</text>
+<line x1="1043.0" y1="484" x2="1043.0" y2="752" class="grid"/>
+<text x="1043.0" y="766" text-anchor="middle" class="tick">0.75</text>
+<line x1="1060.8" y1="484" x2="1060.8" y2="752" class="grid"/>
+<line x1="1132.0" y1="484" x2="1132.0" y2="752" class="grid"/>
+<text x="1132.0" y="766" text-anchor="middle" class="tick">1.00</text>
+<line x1="953.9" y1="484" x2="953.9" y2="752" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="4,3"/>
+<line x1="1043.0" y1="484" x2="1043.0" y2="752" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,3"/>
+<text x="956.9" y="496" class="tick" style="fill:#0f766e;font-weight:700">rho 0.50</text>
+<text x="1046.0" y="496" class="tick" style="fill:#dc2626;font-weight:700">p^(3/4) 0.75</text>
+<line x1="758" y1="484" x2="758" y2="752" class="axis"/>
+<line x1="758" y1="752" x2="1132" y2="752" class="axis"/>
+<text x="750" y="525.0" text-anchor="end" class="note">A1 e=3 RSA (24/24)</text>
+<line x1="772.8" y1="522.0" x2="784.8" y2="522.0" stroke="#0f766e" stroke-width="2.4"/>
+<line x1="772.8" y1="518.0" x2="772.8" y2="526.0" stroke="#0f766e" stroke-width="1.6"/>
+<line x1="784.8" y1="518.0" x2="784.8" y2="526.0" stroke="#0f766e" stroke-width="1.6"/>
+<circle cx="778.8" cy="522.0" r="4.2" fill="#0f766e" stroke="#ffffff" stroke-width="0.9"/>
+<text x="790.8" y="525.0" class="note" style="font-weight:700">0.008 (OK)</text>
+<text x="750" y="569.6" text-anchor="end" class="note">A2 Partial-p (24/24)</text>
+<line x1="785.0" y1="566.6" x2="788.2" y2="566.6" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="785.0" y1="562.6" x2="785.0" y2="570.6" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="788.2" y1="562.6" x2="788.2" y2="570.6" stroke="#2563eb" stroke-width="1.6"/>
+<circle cx="786.6" cy="566.6" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="0.9"/>
+<text x="794.2" y="569.6" class="note" style="font-weight:700">0.030 (OK)</text>
+<text x="750" y="614.3" text-anchor="end" class="note">B Planted S_3 (28/28)</text>
+<line x1="788.6" y1="611.3" x2="793.2" y2="611.3" stroke="#7c3aed" stroke-width="2.4"/>
+<line x1="788.6" y1="607.3" x2="788.6" y2="615.3" stroke="#7c3aed" stroke-width="1.6"/>
+<line x1="793.2" y1="607.3" x2="793.2" y2="615.3" stroke="#7c3aed" stroke-width="1.6"/>
+<circle cx="790.9" cy="611.3" r="4.2" fill="#7c3aed" stroke="#ffffff" stroke-width="0.9"/>
+<text x="799.2" y="614.3" class="note" style="font-weight:700">0.042 (OK)</text>
+<text x="750" y="659.0" text-anchor="end" class="note">Cold &lt;-1&gt;-Rho (112/112)</text>
+<line x1="944.9" y1="656.0" x2="1003.0" y2="656.0" stroke="#059669" stroke-width="2.4"/>
+<line x1="944.9" y1="652.0" x2="944.9" y2="660.0" stroke="#059669" stroke-width="1.6"/>
+<line x1="1003.0" y1="652.0" x2="1003.0" y2="660.0" stroke="#059669" stroke-width="1.6"/>
+<circle cx="973.9" cy="656.0" r="4.2" fill="#059669" stroke="#ffffff" stroke-width="0.9"/>
+<text x="1009.0" y="659.0" class="note" style="font-weight:700">0.556 (WINS 28/28)</text>
+<text x="750" y="703.6" text-anchor="end" class="note">Cold Tiny-Box IC (28/28)</text>
+<line x1="1003.1" y1="700.6" x2="1110.4" y2="700.6" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="1003.1" y1="696.6" x2="1003.1" y2="704.6" stroke="#dc2626" stroke-width="1.6"/>
+<line x1="1110.4" y1="696.6" x2="1110.4" y2="704.6" stroke="#dc2626" stroke-width="1.6"/>
+<circle cx="1056.8" cy="700.6" r="4.2" fill="#dc2626" stroke="#ffffff" stroke-width="0.9"/>
+<text x="1116.4" y="703.6" class="note" style="font-weight:700">0.789 (66.3x @18b)</text>
+<text x="750" y="739.4" text-anchor="end" class="note">Cold S_3 beta=0.50</text>
+<text x="766" y="739.4" class="note" style="fill:#b91c1c;font-weight:700">0/28 recoveries (HG breakdown: R_HG(h_2) = 761x..1.01e6x)</text>
+<text x="945.0" y="788" text-anchor="middle" class="lbl">Empirical log2-log2 scaling exponent alpha (cost ~ N^alpha)</text>
+</svg>
