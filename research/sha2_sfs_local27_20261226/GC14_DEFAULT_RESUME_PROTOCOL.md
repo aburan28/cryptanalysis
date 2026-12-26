@@ -1,0 +1,7 @@
+# Alternate-order terminal-branch continuation
+
+Adaptive exploratory protocol frozen before execution; `[pcc:unverified]`. The input is the exact `final_characteristic` from the 120-second alternate-order target run, retained in `runs/gc14_default/resume_start.txt` with SHA-256 `cdf5b04a7f8cab7731a44837f80d29527c3827da9e91f38738ba8d02f9a975b9`. It has a primary-bit census of 16 open, 1 unsigned difference, 1,367 equal and 216 fixed. Parsing drops auxiliary-word conditions and two-bit edges, so the continuation's starting condition is weaker than the in-memory branch. Exhaustion would refute this retained branch only.
+
+Use `suite/examples/sha2_sfs_gc14_default_resume.rs` and the carry-aware core copied byte-for-byte into the pinned `b1de2d6d3b8c82b835af6dd78cef1a0d6bc2246d` study checkout. Build release with locked dependencies. Run the 9-step positive control, then the parsed branch. Each call uses `seed=1`, `max_decisions=1,000,000`, `wall_seconds=120`, `DecisionOrder::Default`, one worker and otherwise default options. `StdRng` uses locked `rand 0.8.8` / `rand_chacha 0.3.1`. Apply an external 300-second cap. Pin source and binary hashes before execution; retain stdout, stderr and exit.
+
+The 9-step control must pass direct and IR verification. A 14-step `Pair` must pass direct and IR checks, then independent Python and Rust checks for 27-step collision and 28-step divergence. `Budget` gives no infeasibility claim. `Contradiction` with `exhausted=true` refutes only this parsed branch.
