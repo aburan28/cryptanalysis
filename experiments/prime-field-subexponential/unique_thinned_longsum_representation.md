@@ -570,6 +570,20 @@ This is a black-box-model barrier, not a lower
 bound on coordinate-aware algorithms.
 [pcc:unverified]
 
+The **genus-one control** makes the distinction
+plain. On an elliptic curve with `C=J` and uniform
+sampled points, every nontrivial curve-character
+coefficient is exactly zero. The bounded-digit
+supply, known-scalar relation rank, and conditional
+coefficient-oracle reduction above therefore hold
+with `delta=0` as well. Hence the small-base supply
+argument itself is not a higher-genus DLP method;
+it repackages a generic dense knapsack. Any claimed
+speedup must come from an implemented coordinate
+method for the coefficient or confluent-jet search,
+with all setup and empty calls charged.
+[pcc:unverified]
+
 The exact missing digit oracle has a short expression.
 In the group algebra over `F_p`, write `e_Q` for the
 group basis element of `Q`, and for each digit interval
