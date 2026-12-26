@@ -750,6 +750,34 @@ and branching or target-specific preprocessing
 can avoid a single rational formula.
 [pcc:unverified]
 
+The same argument gives a restricted **equality-tree
+tradeoff**. Consider a deterministic algebraic
+decision tree for `c(T)` on one good fixed base.
+Suppose every branch tests equality to zero of a
+rational function whose numerator and denominator
+have theta degree at most `d_test`, every path has
+at most `q` tests, and every leaf outputs a rational
+function of degree at most `d_out`. On the path
+that always takes the generic outcome of each
+nonidentically-zero test, the union of test-zero
+and pole loci contains at most
+`O_g(q*d_test/p)` of `J(F_p)`. Identically zero
+tests have a fixed outcome and can be skipped.
+If `q*d_test=o(p)`, this one generic path contains
+all but `o(1)` of both the empty and unique target
+fractions. Its leaf output must therefore have
+`Theta(N)` zeros while being nonzero on
+`Theta(N)` other targets, forcing
+`d_out=Omega_g(p)`. Hence any such exact tree has
+
+`q*d_test+d_out=Omega_g(p)`.
+
+This is an algebraic-degree budget, not an operation
+lower bound. A short arithmetic circuit can create
+degree `Omega(p)`, while bit comparisons, root
+branching, and target-specific high-degree tests
+are outside the stated model. [pcc:unverified]
+
 The digit target condition has an exact **confluent
 AG-code** form when the sampled points are distinct.
 For a supplied digit vector `a`, put
