@@ -3475,6 +3475,26 @@ trace must also handle the sum over all size-`m` subsets;
 testing one already known group element for zero is easy.
 [pcc:unverified]
 
+The **individual Lang-preimage route** has a separate, exact
+extension-degree cost. If `a in J(F_p)` has prime order `ell`
+and `Frob(Q)-Q=a`, then, because `a` is rational,
+
+`Frob^n(Q)=Q+n*a` for every `n>=1`.
+
+Thus `Q` first becomes rational over `F_(p^ell)`; an
+explicit extension-field coordinate representation costs
+`Omega(ell*log p)` bits. Moreover Frobenius permutes its
+`ell`-point orbit as one `ell`-cycle for **every** nonzero
+`a in <G>`; the full `N`-point fiber has `N/ell` such
+cycles. Its unweighted traces and characteristic
+polynomial depend only on `ell`, not on the discrete log
+of `a` to base `G`. Recovering that log from the fiber
+would require a *marked* nontrivial character eigenspace
+or another target-sensitive selector. This screens explicit
+preimage materialization and unlabelled orbit spectra,
+not a compact implicit fiber circuit or a character-aware
+algorithm. [pcc:unverified]
+
 Over a splitting coefficient field of characteristic prime
 to `N`, the same regular trace decomposes into the `N`
 group characters. Fourier inversion gives
