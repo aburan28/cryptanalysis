@@ -5024,6 +5024,214 @@ DLP route. Neither outcome
 constructs the missing index-calculus inverter.
 [pcc:unverified]
 
+A one-variable shortcut only handles the **split-divisor
+sector**. For fixed `P_1 in C(F_p)` and generic `x_1`, regard
+`v_i(P_1,P_2)` as a rational function of `P_2` on `C`.
+Its pole at infinity has order three (for `v_0`, exclude
+the at most two points with `x_1=0`), and its other poles
+lie over `x_2=x_1`, with bounded order. Pulling a Lang
+character back to `C` is unramified. Thus the ordinary
+curve Weil bound gives `O_g(sqrt(p))` for each nonexceptional
+inner sum, uniformly in the character and nonzero additive
+parameter, and `O(p^(3/2))` after summing `P_1`. This
+does **not** bound the full Jacobian sum. A degree-two
+effective divisor over `F_p` can instead be a Frobenius
+pair `{P,Frob(P)}` with `P in C(F_(p^2))`; there are
+`p^2/2+O(p)` such pairs, the same main order as split
+pairs. Substituting `P_2=Frob(P_1)` gives, for example,
+`v_1=(y-y^p)/(x-x^p)` on `C(F_(p^2))`. At every
+`x in F_p` for which `f(x)` is a nonzero nonsquare,
+the two points above `x` satisfy `y^p=-y`, so the
+numerator is nonzero and the denominator has a simple
+zero. There are `p+O(sqrt(p))` such simple poles in
+total. The ordinary one-variable conductor is therefore
+`Omega(p)`; its Weil bound over `F_(p^2)` allows
+`O(p^2)`, too large for the desired screen. The same
+pole count holds for `v_0` apart from `x=0`.
+The bounded-degree description lives on the two-dimensional
+restriction of scalars, bringing back the uniform surface
+Betti obligation. Consequently the split-sector bound cannot
+be promoted to the interval-bucket screen by discarding the
+nonsplit sector. [pcc:unverified]
+
+There is a different, **conditional fixed-slope pencil** route
+that includes both sectors. Fix `t in F_p` and map
+`phi_t:C -> P^1`, `P |-> b=y(P)-t*x(P)`. It has degree
+five: `b` has its only pole at infinity, of order five.
+Assume that, outside `O(1)` exceptional slopes, its eight
+finite branch points are simple with distinct branch
+values. Riemann--Hurwitz gives eight after the order-five
+ramification at infinity. The finite branch permutations
+are transpositions whose product is a five-cycle, hence
+they generate `S_5`. Unordered pairs among the five
+points of a fiber form a connected degree-ten cover
+`D_t -> P^1_b`. A transposition moves three pairs of
+two-subsets; the five-cycle at infinity has two cycles
+of length five. Riemann--Hurwitz then gives
+
+`2*g(D_t)-2=-20+8*3+2*4=12`, so `g(D_t)=7`.
+
+Away from bounded exceptional points, `D_t(F_p)`
+parametrizes precisely the full-degree Mumford classes
+with `v_1=t`, including nonsplit Frobenius pairs. For a
+Jacobian character `chi`, let `L_i` be the pullback of
+its Abel-character sheaf along the `i`th labelled point
+on the `S_5` Galois closure. If `chi` became geometrically
+trivial on `D_t`, all `L_i tensor L_j` would be trivial.
+Thus all `L_i` would be the same `L` with `L^2=1`.
+The five points form a principal divisor of
+`y-t*x-b`, so `L^5=1` as well, forcing `L=1`.
+The labelled Galois closure maps to `C` through any
+one point with degree `4!=24`; a norm argument then
+forces `chi^24=1`, because Abel images of `C` generate
+`J`. Consequently characters whose order does not
+divide `24`, in particular those nontrivial on a large
+prime-order DLP subgroup, restrict nontrivially to the
+normalization of every good `D_t`.
+
+The curve Weil bound would then give
+`|sum_(A:v_1(A)=t) chi(A)|=O(sqrt(p))` for each good
+`t`, uniformly in such `chi`. A bucket containing
+`p/H_0` slopes would have normalized high-order
+character bias `O(p^(-1/2)+H_0/p)` for `H_0=p^o(1)`;
+the `O(1)` bad slopes cost `O(p)`. This would screen
+the **high-order Fourier part** of ordinary `v_1`
+interval buckets without a surface Betti theorem. The
+uniform simple-branching condition, exceptional-point
+count, and norm/sheaf argument need independent proof;
+small-order characters are not covered, so this is not
+yet a full small-doubling screen or an inverter.
+[pcc:unverified]
+
+The same pencil proposal applies to the intercept `v_0=b`.
+After an `x` translation with `f(0)!=0`, use
+`psi_b(P)=(y(P)-b)/x(P)=t`. For generic `b` this
+degree-five map has poles of orders `3,1,1` at infinity
+and the two points above `x=0`. If its ten finite branch
+points are simple with distinct values, the same
+transposition argument gives `S_5` monodromy. On
+two-subsets, the `3+1+1` permutation at infinity has
+three three-cycles and one fixed point. The pair-cover
+genus is then determined by
+
+`2*g(D_b)-2=-20+10*3+3*2=16`, so `g(D_b)=9`.
+
+The five points in each fiber also lie on
+`y=t*x+b`, whose divisor is their sum minus
+`5*infinity`; hence the same degree-24 norm argument
+excludes geometric triviality for characters of order
+not dividing `24`. Under the generic-branching and
+bounded-bad-parameter hypotheses, the `v_0` interval
+bucket has the same `O(p^(-1/2)+H_0/p)` high-order
+normalized Fourier bound. These hypotheses still need
+proof for the intended curve family. [pcc:unverified]
+
+A deterministic characteristic-zero control shows the
+simple-branching condition is nonvacuous in genus two.
+For `f=x^5-x+1`, SymPy `1.14.0` gives, with `z` the
+varying line parameter,
+
+`disc_x(f-z^2)
+ =3125*z^8-12500*z^6+18750*z^4-12500*z^2+2869`,
+
+`disc_x(f-z^2*x^2)
+ =-108*z^10-27*z^8-2250*z^4-1600*z^2+2869`.
+
+Each polynomial has gcd one with its derivative over
+`Q[z]`. The first is the fixed-slope `t=0` pencil;
+the second is the fixed-intercept `b=0` pencil. The
+degree-eight and degree-ten squarefree discriminants
+certify their respective simple finite branch values
+over characteristic zero. Since these conditions are
+nonzero polynomial conditions in the fixed coefficient,
+only `O(1)` parameters are bad on this model over all
+sufficiently large prime fields. The exact replay is
+`sympy.discriminant(f-z**2,x)` and
+`sympy.discriminant(f-z**2*x**2,x)`, followed by
+`gcd(delta,diff(delta,z))`. This control does not
+establish the branching condition for every smooth
+genus-two model or the character-norm step.
+[pcc:unverified]
+
+The fixed-coefficient pencil has an **all-genus conditional
+extension**. Let `C:y^2=f(x)` have odd degree `n=2g+1`,
+take `p` larger than the fixed ramification constants,
+and fix a coefficient index `0<=k<g`. Write
+
+`v(x)=R_a(x)+t*x^k`,
+`R_a(x)=sum_(j!=k, 0<=j<g) a_j*x^j`.
+
+For each fixed `a in F_p^(g-1)`, the rational map
+`phi_a(P)=(y(P)-R_a(x(P)))/x(P)^k` has degree `n`
+on a generic chart (for `k=0`, omit the denominator;
+for `k>0`, translate `x` so `f(0)!=0` and exclude
+parameters cancelling a pole above `x=0`).
+Its `n` points above `t` are exactly the intersections
+with `y=v(x)`. Choosing `g` of them gives a
+`binom(n,g)`-sheeted curve `D_a -> P^1_t` whose rational
+points encode **both split and nonsplit** generic Mumford
+divisors with the other `v` coefficients fixed. Suppose
+all but `O_g(p^(g-2))` choices of `a` give a separable,
+simply branched map with `S_n` monodromy and bounded
+ramification at infinity. Then `D_a` is geometrically
+connected and its normalization has genus `O_g(1)`.
+
+The character restriction argument is uniform in `g`.
+On the `S_n` Galois closure let `L_i` be the Abel-character
+sheaf of the `i`th labelled point. If `chi` restricts
+geometrically trivially to `D_a`, then
+`tensor_(i in S) L_i=1` for every `g`-subset `S`.
+Comparing subsets differing in one index makes all
+`L_i` equal to some `L`, with `L^g=1`.
+The complete intersection divisor of `y-v(x)` is
+`sum_i P_i-n*infinity`, so `L^n=1` as well. Since
+`gcd(g,2g+1)=1`, `L=1`. The Galois closure maps to
+`C` through one labelled point with degree `(n-1)!`;
+norm and the Abel map force `chi^((n-1)!)=1`.
+Thus every character whose order does not divide
+`(2g)!` stays geometrically nontrivial on good `D_a`.
+
+On each good curve, twist that unramified character by
+`psi(s*t)` for an additive Fourier frequency `s`.
+Its conductor is `O_g(1)` and it is geometrically
+nontrivial for every `s` (at `s=0` by the preceding
+argument, and at `s!=0` by wild ramification at the
+poles of `t`). The curve Weil bound and the `O(log p)`
+Fourier `l_1` norm of an interval give
+`O_g(sqrt(p)*log p)` for a length-`p/H_0` interval
+on each good `D_a`. Summing the `p^(g-1)` pencils
+and charging bad `a` and nongeneric divisors at
+`O_g(p^(g-1))` predicts normalized high-order
+character bias
+
+`O_g(H_0*log(p)/sqrt(p)+H_0/p)`.
+
+This covers each Mumford `v` coefficient in fixed genus,
+including `2` through `7`, **conditional** on uniform
+generic branching, bounded bad-parameter geometry, and
+the stated character-sheaf norm step. It does not
+control low-order Fourier modes or construct an
+index-calculus inverter. [pcc:unverified]
+
+For `k=0`, the generic-branching hypothesis has a simple
+all-genus witness in characteristic zero. Set
+`f=x^n-x+1`, `n=2g+1`, and all fixed `a_j=0`, so
+`phi_a=y`. Its finite critical abscissae satisfy
+`n*x^(n-1)=1`; these `n-1` roots are distinct, and
+at each one `f(x)=1-(n-1)*x/n`. The latter values are
+distinct and nonzero over `Q`, so the `2(n-1)=4g`
+critical values `y=+/-sqrt(f(x))` are distinct.
+The pole of `y` at infinity has order `n`, and
+Riemann--Hurwitz gives exactly these `4g` simple
+finite branches. Thus the bad-parameter discriminant
+for this `k=0` pencil is not identically zero on this
+model; all but `O_g(p^(g-2))` choices of fixed
+coefficients are good over all sufficiently large
+primes for it. This proves nonvacuity of the branching
+condition for every fixed `g`, while the uniform claim
+for arbitrary curves and `k>0` remains open.
+[pcc:unverified]
+
 The [frozen additive-energy companion](wagner_ambiguity_limit.md)
 tests the already studied eight-bucket Mumford labels on prime-order
 toy subgroups of sizes 233, 179, and 2719. On the largest fixture,
