@@ -34,6 +34,10 @@ Then
 
 `Pr(X=1) >= lambda_0-lambda_0^2-o(1)`.
 
+The same bound holds uniformly for each **fixed** target `T`
+when the randomness is only in the sampled base and thinning;
+the pointwise proof appears below. [pcc:unverified]
+
 In particular `lambda_0=1/2` gives `Pr(X=1) >= 1/4-o(1)`. The probability
 averages over the sampled base, thinning, and uniform target. Consequently,
 for all sufficiently large `p`, at least `1/7-o(1)` of fixed sampled
@@ -101,6 +105,46 @@ Thus `E[X(X-1)] <= lambda^2+o(1)`. Since the integer-valued `X` obeys
 `1_{X=1} >= X-X(X-1)`, the stated lower bound follows. The proof needs
 only the first two factorial moments; it does not assert a Poisson law.
 [pcc:unverified]
+
+### Uniform fixed-target version
+
+The same lower bound holds when `T` is **any fixed class**,
+with probability taken only over the sampled points and
+thinning. The assumptions force `m->infinity`: bounded `m`
+would make `binom(B,m)q^m<=B^m=p^o(1)`, smaller than
+`N=p^(g+o(1))`. For `s>=2g+2`, character orthogonality
+also gives the pointwise estimate
+
+`max_Z Pr(sum of s independent sampled classes=Z)
+ <=1/N+delta^s=(1+O_g(p^(-1)))/N`.
+
+Thus, uniformly in fixed `T`, the first moment is
+`E_B[X_T]=(1+o(1))*lambda`. [pcc:unverified]
+
+For a pair of `m`-subsets with `h=m-k` common indices,
+write its sums as `C+U_1` and `C+U_2`, where `C` is the
+common `h`-sum and `U_1,U_2` are independent `k`-sums.
+If `h>=2g+2`, the pointwise bound on `C` gives
+
+`Pr(C+U_1=C+U_2=T)
+ <=(1+o(1))*c_k/N`.
+
+If `h<2g+2`, then `k>=2g+2` for all large `p`;
+conditioning on `C` and applying the pointwise bound
+to both unique sums gives at most `(1+o(1))/N^2`.
+Consequently, pairs with `k<=g` contribute
+`p^(-1+o(1))` to the second factorial moment, as before,
+and every other pair contributes at most
+`(1+o(1))/N^2`. The same hypergeometric overlap bound
+therefore gives, uniformly for every fixed `T`,
+
+`E_B[X_T(X_T-1)]<=lambda^2+o(1)`,
+`Pr_B(X_T=1)>=lambda_0-lambda_0^2-o(1)`.
+
+At `lambda_0=1/2`, every prescribed target has unique-witness
+probability at least `1/4-o(1)` under a fresh random base.
+This strengthens the supply statement but supplies no witness
+locator or fast coefficient evaluator. [pcc:unverified]
 
 ## One explicit subexponential parameter regime
 
@@ -2419,8 +2463,11 @@ fixed-`r` factorial-moment estimate
  <= sum_(q=1)^r O_(g,r)(M^q/N^q)*p^o(1)
  =p^o(1)`
 
-whenever `M/N=O(1)`. Take `r=g+1` in the earlier Markov
-bound to obtain, conditional on a typical retained `K`,
+whenever `M/N=O(1)`. The per-tuple probability bound is
+uniform in the prescribed target, so the same estimate
+holds for `sup_T E_B[(X_B(T))_r]`. Take `r=g+1` in the
+earlier Markov bound to obtain, conditional on a typical
+retained `K`,
 
 `Pr_B(exists T: X_B(T)>=p)=p^(-1+o(1))`.
 
