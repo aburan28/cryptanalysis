@@ -162,3 +162,11 @@ verified through the IR, the crate `u32` reference and a standalone SHA-256.
   the next method needs phase-specific or joint register/carry constraints.
   See `GC14_PROBE_REPORT.md` and `GC14_PROBE_FULL_REPORT.md` in
   `research/sha2_sfs_local27_20261226/`.
+- 2026-12-26: the retained delta-one phase-3 signed characteristic yielded
+  82 refuted singleton pair values among 2,501 tested after parsing; both
+  values of 35 equal bits were individually refuted. This independently
+  refutes that one signed branch through failed-literal propagation, agreeing
+  with its 36-decision continuation. A full literal scan cost 3.425 seconds,
+  much more than the 0.050-second continuation, so an opt-in capped method
+  needs a search-cost comparison before use. See
+  `research/sha2_sfs_local27_20261226/GC14_PHASE3_LITERALS_REPORT.md`.
