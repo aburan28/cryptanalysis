@@ -1,0 +1,180 @@
+{
+  "branch": "research/prime-classgroup-hafner-mccurley-vs-ec-norm-20261225",
+  "closed_utc": "2026-12-26T06:57:41+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_classgroup_hafner_mccurley_vs_ec_norm_20261225/native/target/release/prime_cl_hm_vs_ec",
+        "--seeds",
+        "research/prime_field_classgroup_hafner_mccurley_vs_ec_norm_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-classgroup-hafner-mccurley-vs-ec-norm/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T06:55:21+00:00",
+      "wall_s": 0.613
+    }
+  ],
+  "commit": "12ed02017379164f02adbc5870eabba89c41023d",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T06:55:21+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-classgroup-hafner-mccurley-vs-ec-norm"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0655Z-prime-classgroup-hafner-mccurley-vs-ec-norm",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "p1_cl_hm_ops_slope",
+      "note": "Panel 1 Cl(Delta) Hafner-McCurley IC OLS ops slope vs ord(g) across 16 discriminants 16b..36b (R^2=0.8197)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.1775,
+        0.308
+      ],
+      "unit": "ratio",
+      "value": 0.2428
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "p1_cl_rho_ops_slope",
+      "note": "Panel 1 Cl(Delta) <-1>-inversion W=16 Pollard rho OLS ops slope vs ord(g) (R^2=0.9307)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4125,
+        0.5655
+      ],
+      "unit": "ratio",
+      "value": 0.489
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 2,
+      "name": "p1_36b_ops_speedup",
+      "note": "Panel 1 36b Cl(Delta) mean rho/HM ops speedup (1.51x, 1.97x; wall speedup 1.62x)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.7412
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 160,
+      "name": "p2_cm_rank_gain_max",
+      "note": "Panel 2 End(E)=O_K CM principal-ideal max linear rank gain across 16 curves (Delta_K in {-3,-4,-11,-19}), 1280/1280 exact commutativity",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 458660,
+      "name": "p3_ec_dickman_ratio",
+      "note": "Panel 3 E(F_p) B-smooth x-coordinate Dickman density ratio vs 1:1 matched uniform integers (Z=+0.553)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0033
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 51200,
+      "name": "p3_ec_hom_match_rate",
+      "note": "Panel 3 E(F_p) composite smooth-x multiplicative homomorphism match rate (2/51200, 0/44800 at 14..20b; vs 100.0% in Cl(Delta))",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 3.9e-05
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 51200,
+      "name": "p3_ec_s3_enr_ratio",
+      "note": "Panel 3 E(F_p) B-smooth x enrichment on S_3 2-split relations (Z=-0.107, max_curve |Z|=1.953)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.9993
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 32,
+      "name": "p3_ec_rho_ops_slope",
+      "note": "Panel 3 E(F_p) <-1>-inversion W=16 Pollard rho OLS ops slope across 32 prime-order curves 12b..20b (128/128 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4122,
+        0.526
+      ],
+      "unit": "ratio",
+      "value": 0.4691
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 32,
+      "name": "p3_ec_s3_ic_ops_slope",
+      "note": "Panel 3 E(F_p) optimal m=2 S_3 IC OLS ops slope across 32 curves (32/32 verified, loses 32/32 to rho, 26.14x worse at 20b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.6571,
+        0.7275
+      ],
+      "unit": "ratio",
+      "value": 0.6923
+    }
+  ],
+  "problem": "prime-field-ecdlp",
+  "raw": [
+    {
+      "bytes": 32841,
+      "path": "benchmarks/20261225-prime-classgroup-hafner-mccurley-vs-ec-norm/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/06/0605650094eab3e091b478a9f38961de65bf446309ec4c5d5ae530d2ecb50d0d",
+      "sha256": "0605650094eab3e091b478a9f38961de65bf446309ec4c5d5ae530d2ecb50d0d",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_classgroup_hafner_mccurley_vs_ec_norm_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_classgroup_hafner_mccurley_vs_ec_norm_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-classgroup-hafner-mccurley-vs-ec-norm",
+  "status": "measured",
+  "summary": "Wave 77A confirmed: live Cl(Delta) Hafner-McCurley IC (alpha=0.2428, 51,200/51,200 smooth forms 100%) beats Cl(Delta) <-1>-rho (0.4890) in ops & wall at 34..36b (1.74x/1.62x at 36b), while prime-order E(F_p) shows 1,280/1,280 End(E)=O_K rank_gain=0, Dickman 1.0033x yet 2/51,200 (0.0039%) hom match, 0.9993x S_3 enrichment (Z=-0.107), and m=2 S_3 IC (0.6923) losing 32/32 curves to E(F_p) <-1>-rho (0.4691); 126 Lean 4 theorems (0 sorry) [pcc:unverified]",
+  "validation": null
+}
