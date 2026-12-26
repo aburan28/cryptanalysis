@@ -1,9 +1,21 @@
 name: Groebner certified F4 initial batching
 on:
+  workflow_dispatch:
   push:
     branches: [main]
+    paths:
+      - 'experiments/groebner-perf-20260924/round112/**'
+      - 'experiments/groebner-perf-20260924/round113/**'
+      - 'experiments/groebner-perf-20260924/round115/**'
+      - 'experiments/groebner-perf-20260924/round116/**'
+      - '.github/workflows/groebner-initial-batch.yml'
   pull_request:
     branches: [main]
+    paths:
+      - 'experiments/groebner-perf-20260924/round112/**'
+      - 'experiments/groebner-perf-20260924/round113/**'
+      - 'experiments/groebner-perf-20260924/round115/**'
+      - 'experiments/groebner-perf-20260924/round116/**'
 permissions:
   contents: read
 # A newer push to the same pull request cancels this workflow's run for the

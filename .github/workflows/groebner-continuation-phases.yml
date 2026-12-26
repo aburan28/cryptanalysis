@@ -1,9 +1,21 @@
 name: Groebner native continuation phases
 on:
+  workflow_dispatch:
   push:
     branches: [main]
+    paths:
+      - 'experiments/groebner-perf-20260924/round112/**'
+      - 'experiments/groebner-perf-20260924/round113/**'
+      - 'experiments/groebner-f6-20261008/**'
+      - 'experiments/f4-gpu-query-20261008/**'
+      - '.github/workflows/groebner-continuation-phases.yml'
   pull_request:
     branches: [main]
+    paths:
+      - 'experiments/groebner-perf-20260924/round112/**'
+      - 'experiments/groebner-perf-20260924/round113/**'
+      - 'experiments/groebner-f6-20261008/**'
+      - 'experiments/f4-gpu-query-20261008/**'
 permissions:
   contents: read
 # A newer push to the same pull request cancels this workflow's run for the

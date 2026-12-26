@@ -1,9 +1,19 @@
 name: Groebner certified F4 bitset eligibility cache
 on:
+  workflow_dispatch:
   push:
     branches: [main]
+    paths:
+      - 'experiments/groebner-perf-20260924/round112/**'
+      - 'experiments/groebner-perf-20260924/round119/**'
+      - 'experiments/groebner-perf-20260924/round122/**'
+      - '.github/workflows/groebner-bitset-fitcache.yml'
   pull_request:
     branches: [main]
+    paths:
+      - 'experiments/groebner-perf-20260924/round112/**'
+      - 'experiments/groebner-perf-20260924/round119/**'
+      - 'experiments/groebner-perf-20260924/round122/**'
 permissions:
   contents: read
 # A newer push to the same pull request cancels this workflow's run for the

@@ -1,9 +1,15 @@
 name: Proof value liveness
 on:
+  workflow_dispatch:
   push:
     branches: [main]
+    paths:
+      - 'experiments/groebner-perf-20260924/round94/**'
+      - '.github/workflows/proof-value-liveness.yml'
   pull_request:
     branches: [main]
+    paths:
+      - 'experiments/groebner-perf-20260924/round94/**'
 permissions:
   contents: read
 # A newer push to the same pull request cancels this workflow's run for the
