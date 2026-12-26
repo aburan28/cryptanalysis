@@ -1,0 +1,6 @@
+name = "WrrcpAmlcBezoutianIc"
+version = "0.1.0"
+defaultTargets = ["WrrcpAmlcBezoutianIc"]
+
+[[lean_lib]]
+name = "WrrcpAmlcBezoutianIc"
