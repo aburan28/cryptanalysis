@@ -24,7 +24,9 @@ knowledge.
 
 The baseline construction remains unchanged. Candidate and baseline factor bases may differ, so replay
 documents need not match. Every candidate relation, partial candidate, rank-bearing relation, and target
-must pass independent EC replay. No target scalar or base logarithm may be used by the algorithm.
+must pass independent EC replay. Noncanonical bases and pools are ingested as coordinates with on-curve
+and duplicate checks; the canonical replay path and its counters remain unchanged. No target scalar or base
+logarithm may be used by the algorithm.
 
 ## Controls and required identities
 

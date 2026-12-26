@@ -617,6 +617,79 @@ impl FactorBase {
         (points.len() == size).then_some(Self { points, by_x })
     }
 
+    pub fn from_points(curve: &CountedCurve, points: Vec<Pt>) -> Option<Self> {
+        let mut by_x = HashMap::with_capacity(points.len());
+        for (index, point) in points.iter().enumerate() {
+            if point.inf || point.y == 0 || !curve.is_on_curve(point) {
+                return None;
+            }
+            curve.work.hash();
+            curve.work.probe();
+            if by_x.insert(point.x, index).is_some() {
+                return None;
+            }
+        }
+        Some(Self { points, by_x })
+    }
+
+    pub fn build_root_linked(
+        curve: &CountedCurve,
+        size: usize,
+        candidate_size: usize,
+    ) -> Option<Self> {
+        let candidates = Self::build(curve, candidate_size)?;
+        let mut scores = vec![0u64; candidates.len()];
+        let mut square_pairs = Vec::new();
+        let mut denominators = Vec::new();
+        for (left, first) in candidates.points.iter().enumerate() {
+            for (right, second) in candidates.points.iter().enumerate().skip(left + 1) {
+                let (a, b, c) = s3_coefficients(curve, first.x, second.x);
+                let discriminant = curve.sub_f(curve.sqr_f(b), curve.mul_f(4, curve.mul_f(a, c)));
+                let Some(root) = curve.sqrt_f(discriminant) else {
+                    continue;
+                };
+                square_pairs.push((left, right, b, root));
+                denominators.push(curve.mul_f(2, a));
+            }
+        }
+        let inverses =
+            batch_invert(curve, &denominators).expect("distinct abscissas are invertible");
+        for ((left, right, b, root), inverse) in square_pairs.into_iter().zip(inverses) {
+            let minus_b = curve.neg_f(b);
+            let mut roots = vec![curve.mul_f(curve.sub_f(minus_b, root), inverse)];
+            if root != 0 {
+                roots.push(curve.mul_f(curve.add_f(minus_b, root), inverse));
+            }
+            for x in roots {
+                let Some(&root_index) = candidates.by_x.get(&x) else {
+                    continue;
+                };
+                scores[left] += 1;
+                scores[right] += 1;
+                scores[root_index] += 1;
+            }
+        }
+        let mut selected: Vec<(u64, Pt)> = candidates
+            .points
+            .iter()
+            .copied()
+            .zip(scores)
+            .map(|(point, score)| (score, point))
+            .collect();
+        selected.sort_unstable_by_key(|&(score, point)| (std::cmp::Reverse(score), point.x));
+        selected.truncate(size);
+        selected.sort_unstable_by_key(|&(_, point)| point.x);
+        let mut points = Vec::with_capacity(size);
+        let mut by_x = HashMap::with_capacity(size);
+        for (_, point) in selected {
+            curve.work.hash();
+            curve.work.probe();
+            by_x.insert(point.x, points.len());
+            points.push(point);
+        }
+        (points.len() == size).then_some(Self { points, by_x })
+    }
+
     pub fn lookup(&self, curve: &CountedCurve, point: &Pt) -> Option<(usize, i64)> {
         if point.inf {
             return None;
@@ -1596,6 +1669,21 @@ mod tests {
         let empty_before = curve.work.snapshot();
         assert!(curve.add_points_batch(&[]).is_empty());
         assert_eq!(curve.work.snapshot().fp_inv, empty_before.fp_inv);
+    }
+
+    #[test]
+    fn root_linked_factor_base_is_deterministic_and_on_curve() {
+        let raw = generate_instance(12, 11);
+        let curve = CountedCurve::from_raw(&raw.curve);
+        let selected = FactorBase::build_root_linked(&curve, 4, 8).unwrap();
+        let repeated = FactorBase::build_root_linked(&curve, 4, 8).unwrap();
+        assert_eq!(selected.len(), 4);
+        assert_eq!(selected.by_x.len(), 4);
+        assert_eq!(selected.points, repeated.points);
+        assert!(selected.points.iter().all(|point| {
+            !point.inf && point.y != 0 && point.x <= 8 && curve.is_on_curve(point)
+        }));
+        assert!(selected.points.windows(2).all(|pair| pair[0].x < pair[1].x));
     }
 
     #[test]

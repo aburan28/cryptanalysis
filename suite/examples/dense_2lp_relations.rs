@@ -52,6 +52,8 @@ enum DenseArm {
     P8br,
     D0bt,
     P8bt,
+    D0bl,
+    P8bl,
 }
 
 #[derive(Clone, Debug, Default, Serialize)]
@@ -514,8 +516,13 @@ fn dense_arm(
     cancelling_arithmetic: bool,
     reciprocal_normalization: bool,
     batched_pair_table: bool,
+    root_linked_base: bool,
 ) -> (Dense2lpCollector, usize, MultiBaseStats) {
-    let base = FactorBase::build(&public.curve, b).expect("frozen factor base");
+    let base = if root_linked_base {
+        FactorBase::build_root_linked(&public.curve, b, 2 * b).expect("root-linked factor base")
+    } else {
+        FactorBase::build(&public.curve, b).expect("frozen factor base")
+    };
     let pool = build_disjoint_pool(&public.curve, &base, pool_size).expect("frozen pool");
     let mut table: HashMap<residual_walk::Pt, Vec<PairTerm>> = HashMap::new();
     if batched_pair_table {
@@ -1091,6 +1098,11 @@ fn verify_relation_windowed<W: WindowMultiply>(
     acc.z == 0
 }
 
+fn supplied_factor_base(curve: &CountedCurve, encoded: Vec<ReplayPoint>) -> FactorBase {
+    FactorBase::from_points(curve, encoded.into_iter().map(point).collect())
+        .expect("valid supplied factor base")
+}
+
 impl ReplayDocument {
     fn verify(&self) -> ReplayOutcome {
         self.verify_with_mode(ReplayMode::Full)
@@ -1104,12 +1116,20 @@ impl ReplayDocument {
             aut: None,
         };
         let public = PublicInstance::from_raw(&raw);
-        let base = FactorBase::build(&public.curve, self.factor_base.len()).unwrap();
+        let canonical_base = FactorBase::build(&public.curve, self.factor_base.len()).unwrap();
         let expected: Vec<_> = self.factor_base.iter().cloned().map(point).collect();
-        assert_eq!(base.points, expected);
-        let pool = build_disjoint_pool(&public.curve, &base, self.pool.len()).unwrap();
+        let base = if canonical_base.points == expected {
+            canonical_base
+        } else {
+            supplied_factor_base(&public.curve, self.factor_base.clone())
+        };
+        let canonical_pool = build_disjoint_pool(&public.curve, &base, self.pool.len()).unwrap();
         let expected: Vec<_> = self.pool.iter().cloned().map(point).collect();
-        assert_eq!(pool.points, expected);
+        let pool = if canonical_pool.points == expected {
+            canonical_pool
+        } else {
+            supplied_factor_base(&public.curve, self.pool.clone())
+        };
         let windowed =
             (mode == ReplayMode::WindowedClosedRelations).then(|| WindowedReplay::new(&public));
         let wide = (mode == ReplayMode::WideWindowedClosedRelations)
@@ -1316,7 +1336,9 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
         | DenseArm::D0br
         | DenseArm::P8br
         | DenseArm::D0bt
-        | DenseArm::P8bt => {
+        | DenseArm::P8bt
+        | DenseArm::D0bl
+        | DenseArm::P8bl => {
             base_period = match arm {
                 DenseArm::M2 | DenseArm::B4 | DenseArm::B8 => 2,
                 DenseArm::M4 => 4,
@@ -1337,7 +1359,8 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
                 | DenseArm::P8bn
                 | DenseArm::P8bc
                 | DenseArm::P8br
-                | DenseArm::P8bt => 8,
+                | DenseArm::P8bt
+                | DenseArm::P8bl => 8,
                 DenseArm::M2 | DenseArm::M4 | DenseArm::Dense2lp => usize::MAX,
                 _ => 0,
             };
@@ -1363,7 +1386,8 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
                     | DenseArm::P8bn
                     | DenseArm::P8bc
                     | DenseArm::P8br
-                    | DenseArm::P8bt => 8,
+                    | DenseArm::P8bt
+                    | DenseArm::P8bl => 8,
                     _ => 0,
                 },
                 matches!(
@@ -1384,6 +1408,8 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
                         | DenseArm::P8br
                         | DenseArm::D0bt
                         | DenseArm::P8bt
+                        | DenseArm::D0bl
+                        | DenseArm::P8bl
                 ),
                 matches!(arm, DenseArm::D0bs | DenseArm::P8bs),
                 matches!(arm, DenseArm::D0be | DenseArm::P8be),
@@ -1391,9 +1417,18 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
                 matches!(arm, DenseArm::D0bc | DenseArm::P8bc),
                 matches!(
                     arm,
-                    DenseArm::D0br | DenseArm::P8br | DenseArm::D0bt | DenseArm::P8bt
+                    DenseArm::D0br
+                        | DenseArm::P8br
+                        | DenseArm::D0bt
+                        | DenseArm::P8bt
+                        | DenseArm::D0bl
+                        | DenseArm::P8bl
                 ),
-                matches!(arm, DenseArm::D0bt | DenseArm::P8bt),
+                matches!(
+                    arm,
+                    DenseArm::D0bt | DenseArm::P8bt | DenseArm::D0bl | DenseArm::P8bl
+                ),
+                matches!(arm, DenseArm::D0bl | DenseArm::P8bl),
             );
             multi_stats = stats;
             let (graph_summary, nulls, null_work) = null_analysis(&dense, bits, seed);
@@ -1445,6 +1480,8 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
             | DenseArm::P8br
             | DenseArm::D0bt
             | DenseArm::P8bt
+            | DenseArm::D0bl
+            | DenseArm::P8bl
     );
     let replay_outcome = replay.verify_with_mode(match arm {
         DenseArm::D0x
@@ -1462,7 +1499,9 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
         | DenseArm::D0br
         | DenseArm::P8br
         | DenseArm::D0bt
-        | DenseArm::P8bt => ReplayMode::WideWindowedClosedRelations,
+        | DenseArm::P8bt
+        | DenseArm::D0bl
+        | DenseArm::P8bl => ReplayMode::WideWindowedClosedRelations,
         DenseArm::D0w | DenseArm::P8w => ReplayMode::WindowedClosedRelations,
         DenseArm::D0j | DenseArm::P8j => ReplayMode::JacobianClosedRelations,
         DenseArm::D0c | DenseArm::P8c => ReplayMode::ClosedRelations,
@@ -1492,7 +1531,9 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
         && replay_outcome.target_replayed;
     let unique_edges = graph.as_ref().map(|summary| summary.edges).unwrap_or(0);
     let report = Report {
-        schema: if matches!(arm, DenseArm::D0bt | DenseArm::P8bt) {
+        schema: if matches!(arm, DenseArm::D0bl | DenseArm::P8bl) {
+            "semaev-root-linked-base-row/v1"
+        } else if matches!(arm, DenseArm::D0bt | DenseArm::P8bt) {
             "batched-pair-table-row/v1"
         } else if matches!(arm, DenseArm::D0br | DenseArm::P8br) {
             "reciprocal-rref-arithmetic-row/v1"
@@ -1607,6 +1648,8 @@ fn parse_arm(value: &str) -> DenseArm {
         "p8br" => DenseArm::P8br,
         "d0bt" => DenseArm::D0bt,
         "p8bt" => DenseArm::P8bt,
+        "d0bl" => DenseArm::D0bl,
+        "p8bl" => DenseArm::P8bl,
         _ => panic!("unknown arm"),
     }
 }
@@ -2071,6 +2114,34 @@ mod multibase_tests {
             scalar_saving
         );
         let outcome = reciprocal_document.verify_with_mode(ReplayMode::WideWindowedClosedRelations);
+        assert_eq!(outcome.replayed, outcome.relations);
+        assert_eq!(outcome.partials_replayed, 0);
+        assert_eq!(outcome.partial_candidates_not_replayed, outcome.partials);
+        assert!(outcome.target_replayed);
+        assert_eq!(outcome.window_table_additions, 508);
+        assert_eq!(outcome.independent_work.fp_inv, 0);
+    }
+
+    #[test]
+    fn root_linked_base_cell_recovers_and_replays() {
+        let (baseline, baseline_document) = run_cell(12, 11, DenseArm::D0bt);
+        let (linked, linked_document) = run_cell(12, 11, DenseArm::D0bl);
+        assert!(baseline.complete, "baseline not admitted: {baseline:?}");
+        assert!(linked.complete, "linked not admitted: {linked:?}");
+        assert_eq!(baseline.rank, linked.rank);
+        assert_eq!(baseline.recovered, linked.recovered);
+        let baseline_coordinates: Vec<_> = baseline_document
+            .factor_base
+            .iter()
+            .map(|point| (point.x, point.y))
+            .collect();
+        let linked_coordinates: Vec<_> = linked_document
+            .factor_base
+            .iter()
+            .map(|point| (point.x, point.y))
+            .collect();
+        assert_ne!(baseline_coordinates, linked_coordinates);
+        let outcome = linked_document.verify_with_mode(ReplayMode::WideWindowedClosedRelations);
         assert_eq!(outcome.replayed, outcome.relations);
         assert_eq!(outcome.partials_replayed, 0);
         assert_eq!(outcome.partial_candidates_not_replayed, outcome.partials);
