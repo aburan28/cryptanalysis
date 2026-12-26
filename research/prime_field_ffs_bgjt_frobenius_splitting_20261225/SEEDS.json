@@ -1,0 +1,42 @@
+{
+  "study_id": "PRIME-FUNCTION-FIELD-SIEVE-BGJT-FROBENIUS-SPLITTING-EC-20261225",
+  "spec_id": "EXP-PFFS-001",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T12:52:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612259502,
+  "streams": {
+    "panel1_f2n_targets": 202612259511,
+    "panel1_f2n_ffs_sieve": 202612259512,
+    "panel1_f2n_rho_walks": 202612259513,
+    "panel2_fqn_polys": 202612259521,
+    "panel2_fqn_relations": 202612259522,
+    "panel3_curve_gen": 202612259531,
+    "panel3_cold_targets": 202612259532,
+    "panel3_carry_pairs": 202612259533,
+    "panel4_rho_targets": 202612259541,
+    "panel4_rho_walks": 202612259542,
+    "panel4_probe_trials": 202612259543
+  },
+  "panel1_params": {
+    "degrees": [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22],
+    "rho_targets_per_field": 4,
+    "rho_walk_width": 16
+  },
+  "panel2_params": {
+    "characteristics": [3, 5, 7, 11],
+    "extension_degrees": [3, 4, 5, 6],
+    "splitting_polys_per_field": 80
+  },
+  "panel3_params": {
+    "bit_schedule": [12, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14, 15, 15, 15, 15, 16, 16, 16, 16, 17, 17, 17, 17, 18, 18, 18, 18],
+    "targets_per_curve": 1000,
+    "carry_pairs_per_curve": 1000,
+    "bases": [2, 3, 5, 7]
+  },
+  "panel4_params": {
+    "rho_targets_per_curve": 4,
+    "rho_walk_width": 16,
+    "probe_budget_per_curve": 128
+  }
+}
