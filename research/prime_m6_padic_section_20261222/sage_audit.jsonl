@@ -1,0 +1,12 @@
+{"p": 4099, "kind": "regular", "ids": [0, 1, 5, 14, 16, 17], "matches": true, "source_x": 3075, "source_y": 3870}
+{"p": 4099, "kind": "censored", "ids": [0, 1, 3, 5, 13, 16], "matches": false, "source_x": 211, "source_y": 3702}
+{"p": 4099, "kind": "torsion_control", "homomorphic": true, "scalar": 1926530}
+{"p": 65519, "kind": "regular", "ids": [1, 8, 12, 19, 20, 22], "matches": true, "source_x": 1428, "source_y": 26165}
+{"p": 65519, "kind": "censored", "ids": [0, 2, 10, 12, 15, 16], "matches": false, "source_x": 17407, "source_y": 62140}
+{"p": 65519, "kind": "torsion_control", "homomorphic": true, "scalar": 4299356780}
+{"p": 131071, "kind": "regular", "ids": [0, 1, 9, 23, 24, 27], "matches": true, "source_x": 50387, "source_y": 111117}
+{"p": 131071, "kind": "censored", "ids": [0, 2, 6, 10, 21, 22], "matches": false, "source_x": 126195, "source_y": 119998}
+{"p": 131071, "kind": "torsion_control", "homomorphic": true, "scalar": 11355336085}
+{"p": 524287, "kind": "regular", "ids": [5, 9, 12, 15, 23, 26], "matches": true, "source_x": 48706, "source_y": 241463}
+{"p": 524287, "kind": "censored", "ids": [3, 5, 6, 17, 18, 20], "matches": false, "source_x": 323023, "source_y": 143091}
+{"p": 524287, "kind": "torsion_control", "homomorphic": true, "scalar": 56306850939}
