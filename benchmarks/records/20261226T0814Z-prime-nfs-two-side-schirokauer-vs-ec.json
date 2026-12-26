@@ -1,0 +1,156 @@
+{
+  "branch": "research/prime-nfs-two-side-schirokauer-vs-ec-20261225",
+  "closed_utc": "2026-12-26T08:18:18+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_nfs_two_side_schirokauer_vs_ec_20261225/native/target/release/prime_nfs_vs_ec",
+        "--seeds",
+        "research/prime_field_nfs_two_side_schirokauer_vs_ec_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-nfs-two-side-schirokauer-vs-ec/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T08:14:14+00:00",
+      "wall_s": 8.518
+    }
+  ],
+  "commit": "bf7574cd4bb5d1515dc28e4dfc6e57e51523c532",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T08:14:13+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-nfs-two-side-schirokauer-vs-ec"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0814Z-prime-nfs-two-side-schirokauer-vs-ec",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p1_nfs_slope",
+      "note": "Panel 1 F_p^* two-side d=2 NFS OLS exponent (16..30b, 32/32 verified, 2048/2048 Schirokauer)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.221203
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p1_rho_slope",
+      "note": "Panel 1 F_p^* W=16 Pollard rho OLS exponent (16..30b, 32/32 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.572406
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "p1_30b_rho_over_nfs_ops",
+      "note": "30b F_p^* rho/NFS ops ratio (NFS wins 1.37x ops and 1.22x wall time)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.3713
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 48000,
+      "name": "p2_smooth_parity",
+      "note": "48,000 cold E(F_p) rational reconstructions vs F_p^* Dickman smoothness parity (Z=-0.193)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.998018
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 48000,
+      "name": "p2_ec_hom_relations",
+      "note": "Valid homomorphism-lifted E(F_p) relations from 48,000 rational reconstructions (vs 1504/1504 F_p^* NFS)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 48000,
+      "name": "p2_s3_enrichment",
+      "note": "Smooth-RR target S_3 2-split enrichment across 32 curves (pooled Z=+1.273)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.014182
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 64,
+      "name": "p2_ec_s3_ic_slope",
+      "note": "Cold E(F_p) m=2 S_3 IC OLS exponent (loses 64/64 = 100% to W=16 <-1>-rho, 18.55x ops at 20b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.650766
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1+2)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 8.518
+    }
+  ],
+  "problem": "ecdlp:prime-nfs-two-side-schirokauer-vs-ec",
+  "raw": [
+    {
+      "bytes": 36070,
+      "path": "benchmarks/20261225-prime-nfs-two-side-schirokauer-vs-ec/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/52/52b61e92995f041f572863cde71faf4e11e6122214302ae3ce50f57a3f2465b6",
+      "sha256": "52b61e92995f041f572863cde71faf4e11e6122214302ae3ce50f57a3f2465b6",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_nfs_two_side_schirokauer_vs_ec_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_nfs_two_side_schirokauer_vs_ec_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-nfs-two-side-schirokauer-vs-ec",
+  "status": "measured",
+  "summary": "Wave 78A two-side quadratic NFS & Schirokauer vs prime-order E(F_p): P1 32/32 F_p^* NFS alpha=0.2212 vs rho 0.5724 (30b 1.37x ops / 1.22x wall, 2048/2048 Schirokauer, 16/16 unit ablation); P2 32 curves 48000/48000 RR (0.9980x smooth parity, 0 hom rels, S3 enrich 1.0142x Z=+1.27), 32/32 gcd(N,p)=1 vs 8/8 anom Smart controls, 64/64 E2E rho wins over m=2 S3 IC (alpha=0.6508); 129 Lean 4 theorems (0 sorry)",
+  "validation": null
+}

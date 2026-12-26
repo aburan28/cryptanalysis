@@ -1,0 +1,6 @@
+name = "nfsTwoSideSchirokauerObstruction"
+version = "0.1.0"
+defaultTargets = ["NfsTwoSideSchirokauerObstruction"]
+
+[[lean_lib]]
+name = "NfsTwoSideSchirokauerObstruction"
