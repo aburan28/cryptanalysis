@@ -1,11 +1,11 @@
 # Diagonal gcd mechanism and even-`N` replacement rule
 
-- **Date:** 2026-12-22; local valuation argument added 2026-12-23; replacement derivation added 2026-12-24; endpoint-residue collision added 2026-12-25; general-even-`N` rule, `N=16` replay, secondary-collision layer, and collision-relation identification added 2026-12-26
-- **Status:** generic exponent template, the `N=8` replacement factors, and the general even-`N` replacement-degree rule have local derivations; the full template and degree rule are replayed at `N=16`, and the secondary collisions are identified as summation-relation loci
+- **Date:** 2026-12-22; local valuation argument added 2026-12-23; replacement derivation added 2026-12-24; endpoint-residue collision added 2026-12-25; general-even-`N` rule, `N=16` replay, secondary-collision layer, collision-relation identification, and collision census/taxonomy added 2026-12-26
+- **Status:** generic exponent template, the `N=8` replacement factors, and the general even-`N` replacement-degree rule have local derivations; the full template and degree rule are replayed at `N=16`; secondary collisions are identified as summation-relation loci with a three-type taxonomy and verified additivity
 - **Scope:** determinant/top-cofactor gcd of toy Chebyshev quotients; no PCC, deployed-curve, or cube-root claim
 - **Source:** `suite/examples/aux_torus_diagonal_gcd_replay.rs`
-- **Source SHA-256:** `0bf8c1515798e2fccc2f6da8f51c5dd4435beb2e8e516b5e6fabcae665604352`
-- **Replay-output SHA-256:** `53e53cab5282bc8c98e6d0ab5aa0396bad8419eedae2dca12569dae410897ec7`
+- **Source SHA-256:** `fa43833b66bae0e6291ca03644fce4260d4a379aa5eda51dfd84b306ad1a8839`
+- **Replay-output SHA-256:** `730a2819ef96e1a0d2d7aefcbd737e3b3a1fceaf4a1182a9958e3dceb5e20fdf`
 
 ## Setup
 
@@ -328,6 +328,62 @@ the `a=1` relation has the index analog `4+7-3 ≡ 8 (mod 16)`, but the
 weighted triangle relations have no index analog, so this is recorded as a
 curiosity, not a mechanism.
 
+### Factor dictionary: every gcd factor is a group-law factor
+
+The diagonal factor is a doubling factor.  Direct comparison with the
+duplication formula gives
+
+```text
+F_rr(x) = A(r) * (x - x(2*P_r)),
+x(2*P_r) = (3*r^2+a)^2 / (4*Q(r)) - 2*r = B(r) / (4*Q(r)),
+```
+
+verified symbolically: `B(r) = (r^2-a)^2 - 8*b*r` equals
+`(3*r^2+a)^2 - 8*r*Q(r)`.  Hence the complete dictionary:
+
+```text
+F_rr (linear):     root  x(2*P_r)                    doubling
+F_rs (quadratic):  roots x(P_r + P_s), x(P_r - P_s)  sum / difference
+```
+
+so every factor of the generic gcd template, and every secondary collision,
+is a low-weight summation condition among the torus-root points `{P_u}`.
+
+### Collision taxonomy, census, and additivity
+
+A census over the `N=16` endpoint line at `p=991` (all `C(45,2)` pairs of
+the 9 diagonal linears and 36 off-diagonal quadratics, curves `a=1..40`,
+`b=-(a+1)`) shows that every secondary collision is one of three relation
+types, with measured gcd-degree costs:
+
+```text
+rectangle (S4):    ±P_r ±P_s ±P_t ±P_u = O        -> 3 QQ events, +6
+triangle:          2*P_r = ∓P_s ± P_t             -> LQ+QQ events, +6
+torsion shift:     P_r + P_s in E[2]              -> LL event,    +4
+```
+
+The torsion-shift condition is `x(2*P_r) = x(2*P_s)`, i.e.
+`2*(P_r + P_s) = O`, verified by group law at `a=9` (`2*(P_0+P_210)=O`),
+`a=11`, and `a=37`.  Degree losses add across independent relations:
+
+```text
+a=13: rectangle {0,781,933,-1} + triangles {0,58,634},{634,781,933} -> +18
+a=18: rectangle {0,1,634,-1} + torsion shift {58,210}               -> +10
+a=9, a=11: torsion shift + one adjacent LQ event                    -> +7
+a=28: rectangle {0,58,634,-1} + partial triangle structure          -> +11 (open)
+a=32: overlapping two-line case Q(1)=Q(357)=0                       -> +12
+```
+
+The `a=32` curve is the first observed overlapping-line instance: both
+`u=1` and `u=357` hit their diagonal lines, the determinant drops
+`1+4=5` degrees total (measured `482->477`, cofactor `482->479`), and the
+gcd gain `+12 = 7 + (6-1)` matches independent composition of the endpoint
+and interior replacements; the exact overlapping accounting remains open, as
+does the unresolved `+11` decomposition at `a=28`.  Event counts per curve
+(23 of the 40 sampled curves carry 2-7 events) are consistent with a
+Poisson rate of about `C(45,2)/p ~ 1` event per curve, matching the
+`O(N^4/p)` expectation at toy scale.
+
 ### Collision accounting
 
 The counting is favorable to the certificate program.  With `K=N/2+1`
@@ -485,12 +541,17 @@ cargo +1.88.0 check --example aux_torus_diagonal_gcd_replay
 
 The replay checks the generic template and all stable replacement cases over
 `p=191`; it rechecks the interior and endpoint replacements over `p=239`.  The
-2026-12-26 replay schema `aux-torus-diagonal-gcd-replay/v4` adds the `N=4`
+2026-12-26 replay schema `aux-torus-diagonal-gcd-replay/v5` adds the `N=4`
 generic and endpoint controls for the general even-`N` degree rule, the full
 `N=16` replay over `p=991` (generic, endpoint, interior, and zero-root
 profiles), the square-structure check of the `N=16` endpoint `a=1` secondary
-collision, and the `F_991^2` group-law verification of the four collision
-relations above (one rectangle, three triangles).  The discriminant, derivative-vanishing, endpoint-product,
+collision, the `F_991^2` group-law verification of the four collision
+relations above (one rectangle, three triangles), and the eight-case
+endpoint-line collision census (degree profiles at `a=9,11,13,18,23,28,32,40`,
+classified by relation type, including the additivity witnesses `a=13,18` and
+the overlapping two-line case `a=32`).  The census degrees were first
+measured by an independent numpy replay calibrated against the Rust harness
+on `a=1,2,3,4`, then re-verified natively in the Rust replay.  The discriminant, derivative-vanishing, endpoint-product,
 interior-product, and zero-root-product identities added on 2026-12-24 were
 rechecked symbolically.  The endpoint normalizers and residue cancellation
 added on 2026-12-25 were also rechecked symbolically.  Known small-modulus
@@ -516,12 +577,14 @@ rule, replayed at `N=4`, `N=8`, and now in full at `N=16` over `p=991`.
 The `N=16` replay also shows that the degree rule's genericity hypotheses must
 include pairwise coprimality of the whole off-diagonal `F_rs` family, and it
 identifies the failure modes explicitly: rectangle collisions are 4-summation
-relations (`Res_x(F_rs, F_r's')=S4(r,s,r',s')`) and adjacent-triangle
-collisions are weighted `2*P_r = ∓P_s ± P_t` relations.  The collision count
-is `O(N^4)` conditions of `O(1)` degree each, so collisions are an `O(N)`
-expected degree perturbation against the `Theta(N^2)` template at scale
-`N~r^(1/3)`, not a threat to the certificate degree asymptotics; cheap
-fixed-curve certification of the collision count is the remaining gap.
+relations (`Res_x(F_rs, F_r's')=S4(r,s,r',s')`), adjacent-triangle collisions
+are weighted `2*P_r = ∓P_s ± P_t` relations, and linear-linear collisions are
+2-torsion shifts `P_r + P_s in E[2]`.  Degree losses add across independent
+relations (verified at `a=13,18`).  The collision count is `O(N^4)`
+conditions of `O(1)` degree each, so collisions are an `O(N)` expected degree
+perturbation against the `Theta(N^2)` template at scale `N~r^(1/3)`, not a
+threat to the certificate degree asymptotics; cheap fixed-curve certification
+of the collision count is the remaining gap.
 
 This still does not establish an `O(r^(1/3))` single-target algorithm or an
 auxiliary-torus impossibility result.  The next discriminating obligations are
