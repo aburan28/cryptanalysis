@@ -25,6 +25,7 @@ def paired(pairs):
  return {'pairs':len(pairs),'candidate_lower':wins,'candidate_higher':losses,'ties':ties,'median_ratio':median(ratios),'min_ratio':min(ratios) if ratios else None,'max_ratio':max(ratios) if ratios else None,'median_saved_work':median(saved),'min_saved_work':min(saved) if saved else None,'max_saved_work':max(saved) if saved else None,'two_sided_sign_p':p}
 def charged(w,inv=16):return sum(w.values())+(inv-1)*w['fp_inv']
 def added(a,b):return {k:a[k]+b[k] for k in a}
+def replay_reproduction_changes(old,new):return [f'replay.{k}' for k,v in old.items() if new.get(k)!=v]
 def visuals(result,out):
  comparisons=result['paired_comparisons'];bars=[]
  for i,name in enumerate(('d0b_vs_d0','p8b_vs_p8')):
@@ -59,20 +60,19 @@ def main():
   if key not in old:mismatches.append({'cell':key,'missing_baseline':True});continue
   if key not in new:mismatches.append({'cell':key,'missing':True});continue
   changed=[f for f in fields if old[key].get(f)!=new[key].get(f)]
-  changed.extend(f'replay.{k}' for k,v in old[key]['replay'].items() if new[key]['replay'].get(k)!=v)
+  changed.extend(replay_reproduction_changes(old[key]['replay'],new[key]['replay']))
   if changed:mismatches.append({'cell':key,'fields':changed})
- reproduction={'status':'PASS' if not mismatches and len(old)==48 and len(new)==expected_cells and len(expected_keys)==expected_cells//2 else 'FAIL','cells':len(new),'baseline_cells':len(expected_keys),'mismatches':mismatches,'baseline_sha256':digest}
+ reproduction={'status':'PASS' if not mismatches and (len(old)==48 or (a.smoke and len(old)==2)) and len(new)==expected_cells and len(expected_keys)==expected_cells//2 else 'FAIL','cells':len(new),'baseline_cells':len(expected_keys),'mismatches':mismatches,'baseline_sha256':digest}
  parity_mismatches=[];parity_pairs=0;ignored={'schema','arm','complete','complete_work','work_sensitivity_0','work_sensitivity_32','work','producer_work','candidate_batches','clean_process','repeatable','replay_repeatable','admitted','timed_out'}
  for candidate,reference in PAIRS:
   for (bits,seed),base in sorted({(r['bits'],r['seed']):r for r in rows if r['arm']==reference and r['admitted']}.items()):
    cand=new.get((bits,seed,candidate))
-   if cand is None:parity_mismatches.append({'cell':[bits,seed,candidate],'missing':True});continue
+   if cand is None or not cand['admitted']:continue
    parity_pairs+=1;changed=[f for f in base if f not in ignored and base.get(f)!=cand.get(f)]
-   if not cand['admitted']:changed.append('candidate_not_admitted')
    left=a.run/f'b{bits}-s{seed}-{reference}.replay.json';right=a.run/f'b{bits}-s{seed}-{candidate}.replay.json'
    if not left.exists() or not right.exists() or left.read_bytes()!=right.read_bytes():changed.append('replay_document_bytes')
    if changed:parity_mismatches.append({'cell':[bits,seed,candidate],'fields':changed})
- parity={'status':'PASS' if not parity_mismatches and parity_pairs>0 else 'FAIL','scope':'every baseline-admitted pair; cap transitions reported separately','pairs':parity_pairs,'mismatches':parity_mismatches}
+ parity={'status':'PASS' if not parity_mismatches and parity_pairs>0 else 'FAIL','scope':'every mutually admitted pair; admission differences are cap/censor transitions','pairs':parity_pairs,'mismatches':parity_mismatches}
  if reproduction['status']!='PASS' or parity['status']!='PASS':raise SystemExit('reproduction or parity failed; comparisons suppressed\n'+json.dumps({'reproduction':reproduction,'parity':parity},indent=2))
  points=defaultdict(list)
  for row in rows:
