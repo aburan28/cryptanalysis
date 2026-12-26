@@ -276,16 +276,23 @@ needed. [pcc:unverified]
 ### A bounded-digit base below the logarithmic point count
 
 There is a distinct supply variant that replaces subset
-indicators by positive bounded coefficients. Put `L=log p`,
-`B=floor(g*L/(2*log L))`, and let `H` be the nearest integer
-to `(p^g/2)^(1/B)`. Then `H=L^(2+o(1))`, `B=o(L)`,
-`B/H=o(1)`, and `M=H^B=(1/2+o(1))*N`. Sample
+indicators by positive bounded coefficients. Put `L=log p`
+and choose **any** integer sequence `B->infinity` with
+`B=o(L/log L)`. Let `H` be the nearest integer to
+`(p^g/2)^(1/B)`. Then `H=p^o(1)`, `B/H=o(1)`, and
+`M=H^B=(1/2+o(1))*N`: indeed
+`log H~gL/B>>log L`, so the integer-rounding error
+in `B*log H` is `O(B/H)=o(1)`. For example,
+`B=floor(g*L/(2*log L))` also obeys the needed
+`B/H=o(1)` and `B*H*delta=o(1)` bounds, with
+`H=L^(2+o(1))`; the general
+choice allows `B` to diverge arbitrarily slowly. Sample
 independent uniform `Q_i=[P_i-P_0]` and use all digit
 vectors `a in {1,...,H}^B`. For uniform independent
 `T in J`, let `X` count vectors with `sum_i a_i Q_i=T`.
 Then `E[X]=M/N=1/2+o(1)` and
 `Pr(X=1)>=1/4-o(1)`. This uses only
-`Theta_g(L/log L)` distinct curve points, but is a
+`B` distinct curve points with probability `1-o(1)`, but is a
 representation-supply statement, not an inversion
 algorithm. [pcc:unverified]
 
@@ -310,11 +317,20 @@ pairs have `a=b mod t`, whence
 
 `0<=F_chi/H^2<=1/t+1/H+delta<=1/2+o(1)`.
 
-The number of characters of order at most `H` is
-at most `sum_(t<=H)t^(2g)=H^O_g(1)`, using the
-`2g`-generator bound for `J(F_p)`. Their total
-contribution is at most
-`(M/N)^2*H^O_g(1)*(1/2+o(1))^B=o(1)`.
+The number of characters of exact order `t` is at
+most `t^(2g)`, using the `2g`-generator bound for
+`J(F_p)`. Their **order-wise** normalized total is
+at most
+
+`sum_(t=2)^H t^(2g)*(1/t+1/H+delta)^B=o(1)`.
+
+Indeed the `t=2,3` terms decay as `(1/t+o(1))^B`;
+for `4<=t<=H`, `H*delta=o(1)` makes the inner
+base at most `3/t` for all large `p`, and
+`sum_(t>=4)t^(2g)*(3/t)^B=O_g((3/4)^B)`.
+This bound needs only `B->infinity`, not a comparison
+between `B` and `log H`. Their total contribution
+to the factorial moment is `o(1)`.
 Thus `E[X(X-1)]<=(M/N)^2+o(1)`, and the same
 integer-valued second-moment inequality yields the
 unique-witness bound. [pcc:unverified]
@@ -326,7 +342,8 @@ Indeed for `t>H`, each `chi^a` is nontrivial and
 `2<=t<=H`, the normalized sum has absolute value
 at most `1/t+1/H+delta`. The Fourier error is
 bounded by
-`(M/N)*(N*delta^B+H^O_g(1)*(1/2+o(1))^B)=o(1)`.
+`(M/N)*(N*delta^B+sum_(t=2)^H
+t^(2g)*(1/t+1/H+delta)^B)=o(1)`.
 We have **not** established a fixed-target second
 factorial moment for the unshifted digit count or an
 efficient positive/empty digit solver. In particular,
