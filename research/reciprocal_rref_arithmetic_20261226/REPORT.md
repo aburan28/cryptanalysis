@@ -37,6 +37,8 @@ Remote archive: `gs://clyde-frog/artifacts/reciprocal-rref-arithmetic-20261226/v
 The manifest binds 22 raw objects totaling 395,977 bytes; fresh readback passed all 23 objects including
 the manifest, with zero failures. Manifest SHA-256 is
 `d7159f87157e006c6a4249576867cbe0e2bf706b00af9e45e6e17b28463addb2`.
+Analysis SHA-256 is `3d022cf93cb0b5759837884507b59d749d604ee58a6acc6cddeacb38dd11f82d`; raw rows SHA-256
+is `91e97881f8367ef52d486e19b3583e5b5716c4f8e087da79f56a9e9f7f873f9b`.
 
 This is one-cell scalar implementation evidence, not scaling evidence, an asymptotic result, a wall-time
 result, or a sub-rho algorithm. The next gate is independent arithmetic and wiring review before the full
