@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Quartic division and ordered S₄ border shifts (Codex, started 2026-12-13, branch research/s4-border-20261213, PR #2834)
 - [ ] Refresh crypto transfer-arithmetic source parity in the Rust suite:
   mirror the exact binary and odd producer-bound modules, add the missing
   quadratic-extension balanced/Jacobian transfer backend, strengthen

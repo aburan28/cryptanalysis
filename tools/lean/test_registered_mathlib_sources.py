@@ -34,11 +34,20 @@ class RegisteredMathlibControls(unittest.TestCase):
 
     def test_original_sources_projects_and_queries_are_bound(self):
         rows = gate.registered_mathlib_sources()
-        self.assertEqual(len(rows), 12)
-        peel = rows['suite/research/s4_grid_peel_20261212/GridPeel.lean']
-        self.assertEqual(peel['role'], 'mathlib-proof')
-        self.assertEqual(peel['native_names'], [
-            'GridPeel.prefixDecision', 'GridPeel.uniqueLift', 'GridPeel.recover', 'GridPeel.budget',
+        self.assertEqual(len(rows), 49)
+        self.assertEqual(rows['suite/research/s4_border_20261213/OrderedBorder.lean']['native_names'], ['OrderedBorder.shiftPrefix', 'OrderedBorder.factor', 'OrderedBorder.signed'])
+        self.assertEqual(rows['suite/research/s4_reduce_20261213/FilteredReduction.lean']['native_names'], ['FilteredReduction.coalesce', 'FilteredReduction.extendForm', 'FilteredReduction.quotient'])
+        self.assertEqual(rows['suite/research/s4_pair_20261213/PairLift.lean']['native_names'], ['PairLift.heads', 'PairLift.trim', 'PairLift.rank', 'PairLift.minima'])
+        self.assertEqual(rows['suite/research/s4_blocks_20261213/MonomialBlocks.lean']['native_names'], ['MonomialBlocks.collapse', 'MonomialBlocks.shift', 'MonomialBlocks.rank'])
+        self.assertEqual(rows['suite/research/s4_affine_20261213/AffineSpan.lean']['native_names'], ['AffineSpan.once', 'AffineSpan.low', 'AffineSpan.stable', 'AffineSpan.obstruction'])
+        self.assertEqual(rows['suite/research/s4_qbudget_20261213/Qbudget.lean']['native_names'], ['Qbudget.frontier', 'Qbudget.linear', 'Qbudget.monotone', 'Qbudget.equations'])
+        qmin = rows['suite/research/s4_qmin_20261213/Qmin.lean']
+        self.assertEqual(qmin['native_names'], ['Qmin.capacity', 'Qmin.restriction', 'Qmin.forced'])
+        nine = rows['suite/research/s4_nine_20261213/Nine.lean']
+        self.assertEqual(nine['native_names'], ['Nine.lower', 'Nine.margin'])
+        macaulay = rows['suite/research/s4_macaulay_20261213/Macaulay.lean']
+        self.assertEqual(macaulay['native_names'], [
+            'Macaulay.complement', 'Macaulay.deficiency', 'Macaulay.layers',
         ])
         gap = rows['suite/research/s4_grid_gap_20261212/GridGap.lean']
         self.assertEqual(gap['role'], 'mathlib-proof')
