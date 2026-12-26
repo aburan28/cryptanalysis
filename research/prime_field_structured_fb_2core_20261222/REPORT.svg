@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="310" viewBox="0 0 760 310">
+  <rect width="760" height="310" fill="#ffffff"/>
+  <text x="380" y="26" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="bold" fill="#0f172a">STRUCTURED-FB-2CORE-20261222: p=20 bits (K=128) Ratios vs fb_random</text>
+
+  <!-- Left panel: Yield ratio vs fb_random -->
+  <text x="195" y="54" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="bold" fill="#123d68">m=2 Yield Ratio vs fb_random (log-like bars)</text>
+  <line x1="130" y1="70" x2="130" y2="250" stroke="#94a3b8" stroke-width="1"/>
+  <line x1="130" y1="250" x2="355" y2="250" stroke="#94a3b8" stroke-width="1"/>
+  <!-- 1.0x reference line -->
+  <line x1="210" y1="70" x2="210" y2="250" stroke="#0f172a" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="210" y="266" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#0f172a">1.0x</text>
+
+  <!-- fb_random (1.00x) -->
+  <text x="122" y="96" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1e293b">fb_random</text>
+  <rect x="130" y="83" width="80" height="14" fill="#64748b" rx="2"/>
+  <text x="215" y="94" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155">1.00x</text>
+
+  <!-- fb_scalar_ap (0.039x / 0.030x) -->
+  <text x="122" y="132" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1e293b">fb_scalar_ap</text>
+  <rect x="130" y="119" width="3" height="14" fill="#dc2626" rx="1"/>
+  <text x="138" y="130" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#dc2626">0.039x / 0.030x</text>
+
+  <!-- fb_x_window (0.945x / 0.917x) -->
+  <text x="122" y="168" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1e293b">fb_x_window</text>
+  <rect x="130" y="155" width="75" height="14" fill="#0284c7" rx="2"/>
+  <text x="210" y="166" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#0284c7">0.945x / 0.917x</text>
+
+  <!-- fb_doubling_chain (0.977x / 0.880x) -->
+  <text x="122" y="204" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1e293b">fb_doubling</text>
+  <rect x="130" y="191" width="74" height="14" fill="#0d9488" rx="2"/>
+  <text x="209" y="202" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#0d9488">0.977x / 0.880x</text>
+
+  <!-- control_planted_linear (12.23x / 11.80x capped at bar width 195) -->
+  <text x="122" y="240" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1e293b">planted_ctrl</text>
+  <rect x="130" y="227" width="160" height="14" fill="#16a34a" rx="2"/>
+  <text x="295" y="238" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#16a34a">12.2x / 11.8x</text>
+
+  <!-- Right panel: ops30 ratio vs fb_random -->
+  <text x="565" y="54" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="bold" fill="#123d68">Cold ops30 Ratio vs fb_random (lower is better)</text>
+  <line x1="490" y1="70" x2="490" y2="250" stroke="#94a3b8" stroke-width="1"/>
+  <line x1="490" y1="250" x2="725" y2="250" stroke="#94a3b8" stroke-width="1"/>
+  <!-- 0.80x falsifier line and 1.0x reference line -->
+  <line x1="594" y1="70" x2="594" y2="250" stroke="#dc2626" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="594" y="266" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#dc2626">0.80x</text>
+  <line x1="620" y1="70" x2="620" y2="250" stroke="#0f172a" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="626" y="266" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#0f172a">1.0x</text>
+
+  <!-- fb_random (1.00x) -->
+  <text x="482" y="96" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1e293b">fb_random</text>
+  <rect x="490" y="83" width="130" height="14" fill="#64748b" rx="2"/>
+  <text x="625" y="94" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155">1.00x</text>
+
+  <!-- fb_scalar_ap (1.30x / 1.11x) -->
+  <text x="482" y="132" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1e293b">fb_scalar_ap</text>
+  <rect x="490" y="119" width="157" height="14" fill="#dc2626" rx="2"/>
+  <text x="652" y="130" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#dc2626">1.30x / 1.11x</text>
+
+  <!-- fb_x_window (1.09x / 1.01x) -->
+  <text x="482" y="168" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1e293b">fb_x_window</text>
+  <rect x="490" y="155" width="136" height="14" fill="#0284c7" rx="2"/>
+  <text x="631" y="166" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#0284c7">1.09x / 1.01x</text>
+
+  <!-- fb_doubling_chain (1.08x / 0.95x) -->
+  <text x="482" y="204" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1e293b">fb_doubling</text>
+  <rect x="490" y="191" width="132" height="14" fill="#0d9488" rx="2"/>
+  <text x="627" y="202" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#0d9488">1.08x / 0.95x</text>
+
+  <!-- pollard_rho (0.087x / 0.066x) -->
+  <text x="482" y="240" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1e293b">rho (W=16)</text>
+  <rect x="490" y="227" width="10" height="14" fill="#7c3aed" rx="2"/>
+  <text x="505" y="238" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#7c3aed">0.087x / 0.066x</text>
+
+  <text x="380" y="294" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">576/576 [x]G==Q verified | Stream A / Stream A' | Verdict: H0_NOT_REJECTED | [pcc:unverified]</text>
+</svg>

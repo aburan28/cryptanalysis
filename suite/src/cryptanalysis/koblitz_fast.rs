@@ -22,6 +22,45 @@ use num_bigint::BigUint;
 use crate::binary_ecc::{BinaryCurve, BinaryPoint, F2mElement};
 use crate::cryptanalysis::semaev_decomp::Gf2;
 
+/// Increment 21: count the abscissae of `xs` below `bound`, eight lanes
+/// at a time on AVX-512.  The decomposition scan's bound check — the
+/// scalar chunk loop the compiler would not vectorise — becomes a
+/// compare-plus-popcount; the count is exact.  Callers on the SoA
+/// decompose path have runtime AVX-512 already detected (the SoA path
+/// only succeeds there), so the AVX-512 body is sound without a second
+/// detection; other builds take the portable count.
+pub fn count_below_bound(xs: &[u64], bound: u64) -> usize {
+    #[cfg(all(target_arch = "x86_64", suite_avx512))]
+    {
+        // SAFETY: callers on the SoA path have avx512f detected; the
+        // portable fallback below covers every other build.
+        unsafe { count_below_bound_avx512(xs, bound) }
+    }
+    #[cfg(not(all(target_arch = "x86_64", suite_avx512)))]
+    {
+        xs.iter().filter(|&&x| x < bound).count()
+    }
+}
+
+#[cfg(all(target_arch = "x86_64", suite_avx512))]
+#[clippy::msrv = "1.89"]
+#[target_feature(enable = "avx512f")]
+unsafe fn count_below_bound_avx512(xs: &[u64], bound: u64) -> usize {
+    use std::arch::x86_64::*;
+    let b = _mm512_set1_epi64(bound as i64);
+    let mut count = 0u32;
+    let mut i = 0;
+    while i + 8 <= xs.len() {
+        let v = _mm512_loadu_si512(xs.as_ptr().add(i) as *const _);
+        count += _mm512_cmplt_epu64_mask(v, b).count_ones();
+        i += 8;
+    }
+    for &x in &xs[i..] {
+        count += u32::from(x < bound);
+    }
+    count as usize
+}
+
 /// A point with single-word coordinates, or `O`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct FastPoint {
@@ -376,6 +415,31 @@ impl FastCurve {
                 bound,
                 mask_out,
             );
+        }
+        false
+    }
+
+    /// [`Self::add_many_lazy_soa`] writing the abscissae and slopes
+    /// **directly into the caller's output buffers** (increment 16/17):
+    /// `out_x` and `lambdas` serve as the kernel's prefix-product and
+    /// denominator arrays and end up holding the results (the vectors
+    /// hold `padded` entries; the first `n = mx.len()` are the block's).
+    /// The decomposition probe scans them directly and completes only
+    /// the rare hits.  Same degenerate contract: `false` means the
+    /// caller takes the per-block path.
+    pub fn add_many_lazy_soa_x(
+        &self,
+        p: FastPoint,
+        mx: &[u64],
+        my: &[u64],
+        out_x: &mut Vec<u64>,
+        lambdas: &mut Vec<u64>,
+        scratch: &mut BatchScratch,
+    ) -> bool {
+        debug_assert_eq!(mx.len(), my.len());
+        #[cfg(all(target_arch = "x86_64", suite_avx512))]
+        if let Some(simd) = &self.simd {
+            return simd.add_many_lazy_soa_x(self, p, mx, my, out_x, lambdas, scratch);
         }
         false
     }
@@ -2311,26 +2375,47 @@ mod simd512 {
             let n = mx.len();
             let padded = n.div_ceil(8) * 8;
             let BatchScratch { dens, acc, qx, qy } = scratch;
-            dens.clear();
-            qx.clear();
-            qy.clear();
-            // Size the scratch to whole vectors first: the extraction below
-            // writes through raw pointers (no capacity growth), and the
-            // padding region must already hold its harmless values.
-            qx.resize(padded, 0);
-            qy.resize(padded, 0);
-            dens.resize(padded, 1);
-            acc.clear();
-            acc.resize(padded, 0);
+            // Increment 13: size the scratch once and never refill it per
+            // block.  The extraction overwrites every real lane of `qx`,
+            // `qy` and `dens`, and the kernel overwrites all of `acc`
+            // before anything reads it, so the per-block `clear()+resize`
+            // refills of four whole vectors (~8 KB per block at 256) bought
+            // nothing but memset traffic.  The one padding value that must
+            // stay meaningful is `dens`: the kernel's Montgomery product
+            // needs every lane nonzero (a stale zero lane would poison
+            // every inversion), so the lanes past the current block are
+            // pinned to 1 after extraction — at most a few stores, instead
+            // of refilling whole vectors.  Stale `qx`/`qy` padding feeds
+            // only discarded garbage lanes (field ops, no division, no
+            // traps).  Grow-only sizing keeps the whole-vector invariant
+            // the raw-pointer extraction relies on, and `dens` is never
+            // longer than `qx`/`qy` (the scalar fallback only shortens
+            // `dens`), so the kernel's group count stays in bounds.
+            if qx.len() < padded {
+                qx.resize(padded, 0);
+            }
+            if qy.len() < padded {
+                qy.resize(padded, 0);
+            }
+            if dens.len() < padded {
+                dens.resize(padded, 1);
+            }
+            if acc.len() < padded {
+                acc.resize(padded, 0);
+            }
             // Increment 11: eight-lane copy + denominator formation
             // replaces the per-point push loop.  Degenerate lanes are
             // flagged before any kernel work, so the scratch writes of a
-            // rejected block are harmless (the caller clears them).
+            // rejected block are harmless (the fallback path rebuilds
+            // `dens` from scratch).
             if !unsafe { self.extract_soa(p.x, mx, my, qx, qy, dens) } {
                 return false;
             }
+            // Pin every `dens` lane past the current block to 1: they may
+            // hold the previous block's slopes (possibly zero).
+            dens[n..].fill(1);
             // SAFETY: a `Simd512` is only built after detecting avx512f
-            // and vpclmulqdq; every slice holds `padded` words.
+            // and vpclmulqdq; every slice holds at least `padded` words.
             unsafe { self.kernel(curve, p, dens, acc, qx, qy) };
             // `acc` now holds the abscissae and `dens` the slopes.
             // Increment 33: the out-of-bound mask — one vector compare per
@@ -2358,6 +2443,87 @@ mod simd512 {
             lambdas.reserve(n);
             out.extend(acc[..n].iter().map(|&x| FastPoint::affine(x, 0)));
             lambdas.extend_from_slice(&dens[..n]);
+            true
+        }
+
+        /// Increment 16/17: the single-block SoA path writing the sums'
+        /// abscissae and slopes **directly into the caller's output
+        /// buffers** — `out_x` serves as the kernel's prefix-product
+        /// array (the forward pass writes prefix products there, the
+        /// peel overwrites them with the abscissae) and `lambdas` as
+        /// its denominator array (the extraction writes denominators,
+        /// the peel overwrites the real lanes with the slopes).  The
+        /// abscissae never round-trip through scratch and the output
+        /// copies disappear.  Same kernel, same values; the vectors
+        /// hold `padded` entries — the caller reads the first `n`.
+        /// `false` on a degenerate block, as always.
+        pub(super) fn add_many_lazy_soa_x(
+            &self,
+            curve: &FastCurve,
+            p: FastPoint,
+            mx: &[u64],
+            my: &[u64],
+            out_x: &mut Vec<u64>,
+            lambdas: &mut Vec<u64>,
+            scratch: &mut BatchScratch,
+        ) -> bool {
+            if p.infinity || mx.is_empty() {
+                return false;
+            }
+            let n = mx.len();
+            let padded = n.div_ceil(8) * 8;
+            let BatchScratch { qx, qy, .. } = scratch;
+            // Increment 20: for a whole number of vectors — the common
+            // case — every slot is written before anything reads it: the
+            // extraction writes the addend copies and the denominators,
+            // the kernel's forward pass overwrites the prefix-product
+            // buffer.  The four fill passes (the profile's
+            // __memset_avx512) are redundant; size the buffers and let
+            // the writers cover them.  A ragged block keeps the fills —
+            // its padding lanes need the harmless values.
+            qx.clear();
+            qy.clear();
+            lambdas.clear();
+            out_x.clear();
+            if padded == n {
+                qx.reserve(padded);
+                qy.reserve(padded);
+                lambdas.reserve(padded);
+                out_x.reserve(padded);
+                if !unsafe { self.extract_soa(p.x, mx, my, qx, qy, lambdas) } {
+                    out_x.clear();
+                    lambdas.clear();
+                    return false;
+                }
+                // SAFETY: the extraction wrote every slot of all four
+                // buffers (whole vectors: no padding lanes exist).
+                unsafe {
+                    qx.set_len(padded);
+                    qy.set_len(padded);
+                    lambdas.set_len(padded);
+                    out_x.set_len(padded);
+                }
+            } else {
+                // Size the scratch to whole vectors first: the extraction
+                // writes through raw pointers (no capacity growth), and
+                // the padding region must already hold its harmless
+                // values.
+                qx.resize(padded, 0);
+                qy.resize(padded, 0);
+                lambdas.resize(padded, 1);
+                out_x.resize(padded, 0);
+                if !unsafe { self.extract_soa(p.x, mx, my, qx, qy, lambdas) } {
+                    // Nothing computed: the caller's buffers go back
+                    // empty, so a fallback path that appends to them
+                    // starts clean.
+                    out_x.clear();
+                    lambdas.clear();
+                    return false;
+                }
+            }
+            // SAFETY: a `Simd512` is only built after detecting avx512f
+            // and vpclmulqdq; every slice holds `padded` words.
+            unsafe { self.kernel(curve, p, lambdas, out_x, qx, qy) };
             true
         }
 

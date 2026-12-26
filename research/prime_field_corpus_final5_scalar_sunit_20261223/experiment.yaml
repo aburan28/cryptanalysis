@@ -1,0 +1,262 @@
+schema: crypto.experiment/v1
+id: EXP-CORPUS-FINAL5-SCALAR-SUNIT-001
+experiment_tag: CORPUS-FINAL5-SCALAR-SUNIT-20261223
+version: 1
+title: "Four-module empirical & Lean-4 preflight completing 100% coverage of the final 5 active ideas-corpus rows (ECDLP-IDEA-003, ECDLP-IDEA-008, ECDLP-IDEA-007, ECDLP-IDEA-009, ECDLP-IDEA-011)"
+status: completed
+owner: antigravity
+created: "2026-12-23"
+tags:
+  - prime-field-ecdlp
+  - partial-scalar-power-correspondence
+  - partial-pairing-return-cycle
+  - miller-s-unit-descent
+  - nonequivariant-trace-zero-transfer
+  - scalar-orbit-elliptic-period-descent
+  - pollard-rho-comparison
+links:
+  atlas_lead: LEAD-EXO-ideas-corpus-algebraic-transforms
+  protocol: research/prime_field_corpus_final5_scalar_sunit_20261223/PROTOCOL.md
+  predictions: research/prime_field_corpus_final5_scalar_sunit_20261223/PREDICTIONS.md
+  seeds: research/prime_field_corpus_final5_scalar_sunit_20261223/SEEDS.json
+  results: research/prime_field_corpus_final5_scalar_sunit_20261223/REPORT.md
+question:
+  summary: >-
+    Across the final five active rows of LEAD-EXO-ideas-corpus-algebraic-transforms —
+    (1) ECDLP-IDEA-003 partial scalar-power correspondence & ECDLP-IDEA-008 partial pairing-return
+    cycle across 80 ordinary + 20 supersingular curves (10..18 bits),
+    (2) ECDLP-IDEA-007 Miller S-unit SLP descent & evaluation-lattice audit across 60 ordinary
+    curves (10..18 bits),
+    (3) ECDLP-IDEA-009 nonequivariant trace-zero transfer across 48 ordinary curves x k in {2,3,5}
+    plus 12 pairing-friendly k=3 and 12 supersingular k=2 controls (10..16 bits), and
+    (4) ECDLP-IDEA-011 Couveignes-Lercier scalar-orbit elliptic-period subgroup-chain descent
+    across 60 smooth-(N-1) ordinary curves (10..18 bits) —
+    does any candidate achieve a public target-independent sub-rho reduction, or do linear
+    endomorphism / correspondence density obstructions, rational self-Weil pairing degeneracy and
+    eta^t depth decay, Abel-Jacobi equivalence without evaluation-lattice shortcuts, Tr circ i = [k]
+    with commutative End(E) eigenspace preservation, and Theta(|H|) telescoping Omega(N) orbit cost
+    falsify all five while every planted positive control passes at 100%?
+  questions:
+    - id: Q1
+      text: "Across 80 ordinary prime-order curves (10..18b), does oracle-injected Cheon N-1 recovery achieve 100% O(N^{1/4}) solves while biquadratic/bicubic algebraic correspondences force kappa + delta >= 1.00 >> 0.50?"
+    - id: Q2
+      text: "Across 80 ordinary + 20 supersingular curves (10..18b), is the ordinary rational self-Weil pairing e_N(P, Q) 100% degenerate (= 1) and does multiplicative addition-chain decay eta^t force Delta_cycle >= 0.50 at 18b while supersingular distortion controls succeed at 100%?"
+    - id: Q3
+      text: "Across 60 ordinary prime-order curves (10..18b), does the complete Miller SLP divisor verifier pass 100% planted / reject 100% corrupted controls while evaluation-lattice reduction finds 0 non-group-search shortcuts and cold Miller S-unit descent scales with lambda_hat >= 0.62 > 0.50 vs m=3 MITM and W=16 Pollard rho?"
+    - id: Q4
+      text: "Across 48 ordinary curves x k in {2,3,5} (144 pairs, gcd(N,k)=1), does Tr_k(i(R)) = [k]R != O hold on 100% with 0 public commuting distortion transfers into T_k(E)[N] while supersingular non-commutative distortion and k=3 oracle-eigenvector controls succeed at 100%?"
+    - id: Q5
+      text: "Across 60 smooth-(N-1) ordinary curves (10..18b), does Couveignes-Lercier I_H(R) = sum_{h in H} x([h]R) refinement achieve 100% verified [x]P == Q recovery while Theta(|H|) evaluation degree forces >= (N-1)/2 orbit evaluations and Omega(N) chain cost (>> W=16 Pollard rho) vs sublinear F_p^* multiplicative power periods?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "Oracle-injected Cheon recovers 80/80 (100%) ordinary targets with OLS slope in [0.22, 0.30] (~0.25) and 0/80 wrong-Z accepts, while biquadratic/bicubic correspondences yield kappa + delta >= 1.00 >> 0.50."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "Ordinary rational Weil pairing satisfies e_N(P, Q) == 1 on 80/80 curves, supersingular modified Weil pairing + oracle-return Cheon passes 20/20 (100%) with 0 corrupted accepts, and multiplicative eta^t depth decay yields Delta_cycle >= 0.55 > 0.50 at 18b."
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: "Miller SLP verifier accepts 180/180 planted and rejects 180/180 corrupted controls (0 false certificates), evaluation-lattice audit finds 0 non-group-search shortcuts, 180/180 cold ECDLP solves verify, and Miller S-unit descent scales with lambda_hat >= 0.62 > 0.50 (dominated by bare m=3 MITM and W=16 Pollard rho)."
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: "Tr_k(i(R)) = [k]R != O holds on 144/144 pairs (1440/1440 points) with 0 public commuting distortion transfers, while 12/12 supersingular non-commutative distortion and 12/12 k=3 oracle-eigenvector controls pass at 100%."
+      confidence: 0.99
+    - id: P5
+      about: [Q5]
+      text: "Couveignes-Lercier I_H refinement recovers 60/60 (100%) verified [x]P == Q solves with 0 I_H(-R) = I_H(R) violations, F_p^* multiplicative control recovers 60/60 with slope <= 0.20, and elliptic-period chain cost satisfies >= (N-1)/2 orbit evals with lambda_hat in [0.95, 1.15] >> W=16 Pollard rho."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-corpus-final5-scalar-sunit-20261223
+  frozen:
+    - path: research/prime_field_corpus_final5_scalar_sunit_20261223/PROTOCOL.md
+      sha256: 9316937dadf40a87016bfc069c2b01ff1fa7c24f4eb741ca60f121751b2b03e9
+    - path: research/prime_field_corpus_final5_scalar_sunit_20261223/PREDICTIONS.md
+      sha256: 4e23d7c1b6154f087a98ee14c7558cb0fe32873a089ca5655d753483b1cf4d0b
+    - path: research/prime_field_corpus_final5_scalar_sunit_20261223/SEEDS.json
+      sha256: a9c47ce830dff510e272851cd267ade9a4e14c31a2e76cc844d5a9a7e55f57f6
+paths:
+  root: research/prime_field_corpus_final5_scalar_sunit_20261223
+  out: research/prime_field_corpus_final5_scalar_sunit_20261223/results
+matrix:
+  axes:
+    module:
+      - M1_idea_003_008_scalar_power_pairing_return
+      - M2_idea_007_miller_s_unit_descent
+      - M3_idea_009_trace_zero_transfer
+      - M4_idea_011_elliptic_period_descent
+    bits: [10, 12, 14, 16, 18]
+    stream: [A, A_prime]
+  id_template: "{{module}}-b{{bits}}-{{stream}}"
+steps:
+  - id: rust_tests_and_clippy
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/prime_field_corpus_final5_scalar_sunit_20261223/native/Cargo.toml]
+    timeout_s: 60
+  - id: lean_proofs
+    scope: once
+    runs_on: host
+    argv: [lake, --dir, research/prime_field_corpus_final5_scalar_sunit_20261223/lean, build]
+    timeout_s: 60
+  - id: measure_all
+    scope: once
+    runs_on: host
+    needs: [rust_tests_and_clippy, lean_proofs]
+    argv:
+      - research/prime_field_corpus_final5_scalar_sunit_20261223/native/target/release/corpus_final5_scalar_sunit
+      - --out
+      - research/prime_field_corpus_final5_scalar_sunit_20261223/results/measurements.json
+    timeout_s: 40
+    outputs:
+      - research/prime_field_corpus_final5_scalar_sunit_20261223/results/measurements.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.0111
+metrics:
+  - id: idea003-correspondence-kappa-plus-delta
+    kind: derived
+    unit: exponent
+    description: "Conservative lower-bound acquisition exponent kappa + delta of target-independent biquadratic/bicubic algebraic correspondences across 80 ordinary curves (10..18b)."
+    primary: true
+  - id: idea003-cheon-oracle-slope
+    kind: derived
+    unit: exponent
+    description: "OLS log-log slope of exact two-table Cheon N-1 auxiliary-input recovery ops vs N (positive control; theoretical 0.25)."
+    primary: true
+  - id: idea008-ordinary-self-pairing-degenerate-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of 80 ordinary prime-order curves with degenerate rational self-Weil pairing e_N(P, Q) == 1."
+    primary: true
+  - id: idea008-depth-decay-delta-18b
+    kind: derived
+    unit: exponent
+    description: "Mean whole-cycle multiplicative decay exponent Delta_cycle = t(D) * delta_gate at 18 bits (delta_gate = 0.05)."
+    primary: true
+  - id: idea007-sunit-cold-lambda-slope
+    kind: derived
+    unit: exponent
+    description: "OLS log-log slope lambda_hat of cold Miller S-unit SLP-certified descent counted ops vs N across 60 ordinary curves (10..18b)."
+    primary: true
+  - id: idea009-trace-exclusion-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of 144 ordinary (E, k) pairs (k in {2,3,5}, gcd(N,k)=1) satisfying Tr_k(i(R)) = [k]R != O with 0 public commuting distortion transfers."
+    primary: true
+  - id: idea011-period-chain-lambda-slope
+    kind: derived
+    unit: exponent
+    description: "OLS log-log slope of Couveignes-Lercier x-coordinate elliptic-period subgroup-chain counted ops vs N across 60 smooth-(N-1) curves (10..18b)."
+    primary: true
+outcome:
+  decision_rules:
+    - id: ALL-FIVE-FINAL-CORPUS-HYPOTHESES-FALSIFIED
+      about: [Q1, Q2, Q3, Q4, Q5]
+      when: "idea003_kappa_plus_delta >= 0.50 AND idea003_cheon_oracle_recovery == 1.0 AND idea008_ordinary_degenerate_rate == 1.0 AND idea008_ss_control_pass == 1.0 AND idea008_depth_decay_delta_18b >= 0.50 AND idea007_planted_accept == 1.0 AND idea007_corrupt_reject == 1.0 AND idea007_lattice_shortcuts == 0 AND idea007_sunit_lambda >= 0.62 AND idea009_trace_exclusion_rate == 1.0 AND idea009_public_distortion_transfers == 0 AND idea009_ctrl_pass == 1.0 AND idea011_verified_rate == 1.0 AND idea011_fp_star_slope <= 0.20 AND idea011_period_slope >= 0.90"
+      verdict: "all-five-final-corpus-subrho-hypotheses-falsified (completing 100% empirical & Lean-4 coverage of LEAD-EXO-ideas-corpus-algebraic-transforms: IDEA-003 refuted by kappa+delta >= 1.00 vs O(N^{1/4}) oracle Cheon; IDEA-008 refuted by 100% ordinary self-Weil degeneracy & eta^t depth decay vs supersingular distortion control; IDEA-007 refuted by 0 evaluation-lattice shortcuts & lambda_hat >= 0.62 > 0.50 despite 100% Miller SLP verifier exactness; IDEA-009 refuted by 100% Tr_k(i(R))=[k]R!=O & commutative End(E) eigenspace preservation vs supersingular & k=3 oracle controls; IDEA-011 refuted by Theta(|H|) telescoping Omega(N) chain cost >> W=16 Pollard rho despite 100% verified I_H recovery vs sublinear F_p^* control)"
+    - id: CANDIDATE-SUBRHO-SURVIVOR-REQUIRES-PROMOTION-AUDIT
+      about: [Q1, Q2, Q3, Q4, Q5]
+      when: "idea003_kappa_plus_delta < 0.50 OR idea008_ordinary_degenerate_rate < 1.0 OR idea007_sunit_lambda < 0.62 OR idea009_public_distortion_transfers > 0 OR idea011_period_slope < 0.90"
+      verdict: "at-least-one-candidate-mechanism-survived-toy-preflight (requires independent scale-up verification)"
+  invalidation:
+    - "Any failure on oracle-injected Cheon recovery, supersingular distortion pairing/return control, Miller SLP planted acceptance or corrupted rejection, supersingular or k=3 oracle trace-zero controls, or F_p^* multiplicative / elliptic-period exact recoveries."
+    - "Any unverified cold ECDLP solve [x]P != Q across Modules 1, 2, or 4."
+    - "Any sorry or non-standard axiom in lean/CorpusFinal5ScalarSunit.lean."
+  censoring:
+    - "Total measurement suite runtime exceeding 40 s."
+reporting:
+  results_file: research/prime_field_corpus_final5_scalar_sunit_20261223/REPORT.md
+  required_artifacts:
+    - research/prime_field_corpus_final5_scalar_sunit_20261223/results/measurements.json
+    - research/prime_field_corpus_final5_scalar_sunit_20261223/REPORT.md
+    - research/prime_field_corpus_final5_scalar_sunit_20261223/REPORT.svg
+    - research/prime_field_corpus_final5_scalar_sunit_20261223/REPORT.pdf
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+results:
+  status: completed
+  verdict: ALL-FIVE-FINAL-CORPUS-HYPOTHESES-FALSIFIED
+  falsifier_triggered: true
+  commit_1_freeze_sha: 3d14eec9bef6bfcc7113591bd95a4a6d8c9beb3a
+  commit_2_implement_sha: f6337ab3a1988fea65c8f6848e9fb4c256744f97
+  measurements_file: research/prime_field_corpus_final5_scalar_sunit_20261223/results/measurements.json
+  measurements_sha256: c9b10da4d92536bb8986251ff28fb5ad93c7e5557302daa1b802d5f89c99b154
+  benchrec_record: benchmarks/records/20261225T1402Z-corpus-final5-scalar-sunit-20261223.json
+  otto_ledger: research/prime_field_corpus_final5_scalar_sunit_20261223/otto_lab/ledger.jsonl
+  otto_entries: 25
+  lean_theorems: 33
+  lean_sorry_count: 0
+  summary_metrics:
+    elapsed_s: 2.122
+    peak_rss_kb: 4740
+    idea003_ordinary_curves: 80
+    idea003_cheon_oracle_verified: "80/80 (1.000000)"
+    idea003_cheon_steps_slope: 0.240360
+    idea003_cheon_ops_slope: 0.291321
+    idea003_cheon_speedup_over_rho_18b: 5.835
+    idea003_min_biquad_kappa_plus_delta: 1.033586
+    idea003_min_bicubic_kappa_plus_delta: 1.090242
+    idea008_ordinary_self_weil_degenerate: "80/80 (1.000000)"
+    idea008_ss_distortion_controls_passed: "20/20 (1.000000)"
+    idea008_mean_depth_18b: 11.625000
+    idea008_mean_decay_delta_18b: 0.581250
+    idea007_ordinary_curves: 60
+    idea007_planted_slp_accepted: "180/180 (1.000000)"
+    idea007_corrupted_slp_rejected: "180/180 (1.000000)"
+    idea007_evaluation_lattice_shortcuts: 0
+    idea007_verified_cold_ecdlp_solves: "180/180 (1.000000)"
+    idea007_sunit_lambda_slope: 0.622260
+    idea007_bare_mitm_lambda_slope: 0.663534
+    idea007_sunit_over_rho_18b: 22.421229
+    idea009_ordinary_ek_pairs: 144
+    idea009_trace_excluded_points: "1440/1440 (1.000000)"
+    idea009_public_distortion_transfers: 0
+    idea009_ss_distortion_controls_passed: "12/12 (1.000000)"
+    idea009_mnt_k3_oracle_controls_passed: "12/12 (1.000000)"
+    idea011_smooth_curves: 60
+    idea011_verified_elliptic_period_solves: "60/60 (1.000000)"
+    idea011_verified_fp_star_solves: "60/60 (1.000000)"
+    idea011_even_sym_and_h_inv_ok: "60/60 (1.000000)"
+    idea011_telescoping_bound_ok: "60/60 (1.000000)"
+    idea011_orbit_evals_slope: 0.971205
+    idea011_period_ec_ops_slope: 1.031330
+    idea011_fp_star_ops_slope: 0.194370
+    idea011_period_over_rho_18b: 199.800805
+  note: >-
+    All five final active rows of LEAD-EXO-ideas-corpus-algebraic-transforms (292 evaluated
+    curves + 500/500 verified solves) completed in 2.122 s (peak RSS 4,740 KiB) [pcc:unverified].
+    All five sub-rho hypotheses falsified (ALL-FIVE-FINAL-CORPUS-HYPOTHESES-FALSIFIED) while
+    every planted positive control passed at 100%: (M1) IDEA-003 oracle Cheon verifies 80/80
+    (slope 0.240 steps / 0.291 ops, 5.84x < rho at 18b) vs biquadratic/bicubic kappa+delta >= 1.034;
+    IDEA-008 ordinary rational self-Weil pairing is 80/80 degenerate (= 1) and addition-chain
+    decay reaches Delta_18b = 0.581 > 0.50 vs 20/20 supersingular distortion controls;
+    (M2) IDEA-007 Miller SLP verifier passes 180/180 planted / rejects 180/180 corrupted with
+    0 evaluation-lattice shortcuts and lambda_hat = 0.6223 > 0.50 (22.42x > rho at 18b);
+    (M3) IDEA-009 verifies Tr_k(i(R)) = [k]R != O on 1,440/1,440 points across 144 ordinary
+    (E,k) pairs (k in {2,3,5}) with 0 public commuting distortion transfers vs 12/12 supersingular
+    and 12/12 MNT k=3 oracle controls; (M4) IDEA-011 Couveignes-Lercier I_H refinement recovers
+    60/60 targets (0 symmetry violations) with >= (N-1)/2 orbit evals and slope 1.0313 (199.80x >
+    rho at 18b) vs sublinear F_N^* control (slope 0.1944) [pcc:unverified].

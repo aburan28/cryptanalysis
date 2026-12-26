@@ -1,0 +1,5 @@
+name = "ml_learnability_beam_audit"
+defaultTargets = ["MlLearnabilityBeamAudit"]
+
+[[lean_lib]]
+name = "MlLearnabilityBeamAudit"

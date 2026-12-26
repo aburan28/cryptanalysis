@@ -1,7 +1,8 @@
 # `highgenus`: Jacobians of genus 5..131, hyperelliptic and non-hyperelliptic
 
 Module `suite/src/highgenus/` (owner request, 2026-11-21): genus-generic
-Jacobian arithmetic over `F_p` (`p < 2^32`), Pollard rho and large-genus
+Jacobian arithmetic over `F_q` (`q < 2^256`: prime, binary `F_{2^k}` and odd
+`F_{p^k}` fields; see "Limits"), Pollard rho and large-genus
 index calculus, for hyperelliptic curves (Mumford/Cantor) and for the
 one-point superelliptic curves `y^m = ∏ f_i(x)^{e_i}` (ideal arithmetic in
 the maximal order), which for `m ≥ 3` are non-hyperelliptic at every genus
@@ -127,16 +128,40 @@ point counts over `F_p`, `F_{p²}` at genus 2.
 
 ## Limits (this version)
 
-- `p < 2^32`; `N < 2^63` for the mod-`N` solve; dense linear algebra, so
-  factor bases above a few thousand places are slow.
+Audited against `main` on 2026-12-22 (every row of the audit, with evidence
+and what this change landed, is in [`MISSING_FEATURES.md`](MISSING_FEATURES.md)).
+
+- Fields: `q < 2^256` (prime `p`, binary `F_{2^k}` with `k ≤ 256`, odd
+  `F_{p^k}` with `p < 2^64`, `k·⌈log₂ p⌉ ≤ 256`). `p < 2^32` is only the fast
+  Barrett path. The field-size matrix test
+  (`field_matrix_tests.rs`) runs the Cantor and the ideal engines over 17
+  fields and asserts the refusals (`p | m`, trigonal in characteristic 3,
+  characteristic 2 with `h = 0`) by their exact error.
+- Subgroup order `N`: the `ca-ic hec` pipeline and `ic::index_calculus_dlp_wide`
+  take prime `5 ≤ N < 2^256` (sparse/Wiedemann solve); the narrow
+  `ic::index_calculus_dlp` keeps `N < 2^63`. The orbit-fold relation path is
+  `N < 2^60`.
+- Factor-base enumeration is capped at `Σ q^d ≤ 1e8` by default; the cap is
+  a parameter (`ic::build_factor_base_capped`, `--max-enumeration` in
+  `highgenus_order`) for the hyperelliptic and superelliptic models, and the
+  plane-quartic and `C_{3,4}` models still refuse a higher cap.
+- Rho is single-threaded in `pollard_rho` and parallel in
+  `pollard_rho_parallel` (one group clone per worker, stable per-worker
+  streams); the automorphism-class walk is serial only.
+- Dense linear algebra beyond the sparse solve: factor bases above a few
+  thousand places are slow.
 - The rank-`m` ideal engine costs about `O(m³)` polynomial operations per
   Hermite form: fine at `m = 3` up to genus 131 (group axioms at genus 131
   in milliseconds), ~0.2 s per group operation at `m = 23`, ~7 s at
   `m = 47`; the three-point family at genus 47 and 131 (`m = 95, 263`) is
   not practical here.
-- No exact order for random trigonal curves beyond what index calculus can
-  compute over tiny fields (genus ≤ ~47 over `F_2`); a Kedlaya-type point
-  counter would lift that.
-- Even characteristic only through the ideal engine (`m = 3` over `F_2`
-  works); the Cantor path needs odd `p` (the `binary_ecc` module has the
-  `h(x)` model and is not yet wired to these traits).
+- No exact order for random curves beyond brute-force counting over `F_{q^d}`
+  (`d ≤ g`), baby-step giant-step in the Hasse–Weil interval, and the
+  relation lattice, whose index is a candidate and not a certified order; a
+  Kedlaya-type point counter would lift that.
+- Non-hyperelliptic: superelliptic one-point models, the genus-3 plane
+  quartics, `C_{3,4}`; no Miura `C_{a,b}`, no plane curves of degree ≥ 5.
+- `ca-ic hec` accepts genus 1 to 64; genus 65 to 131 is library-only.
+- Resumable relation files cover `highgenus_order` (odd or even
+  characteristic, any supported field, with `--field` and `--h`), and the
+  fast `F_2^k` walk, not the generic `ca-ic hec` walk.

@@ -1,0 +1,132 @@
+schema: crypto.experiment/v1
+id: EXP-HARD-WEAK-GLUING-001
+version: 1
+title: "Hard-to-Weak Split-Jacobian (2,2) Gluing on Prime-Field E(F_p)"
+status: draft
+owner: wave49c-hard-weak-gluing
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - split-jacobian
+  - richelot-gluing
+  - anomalous-lift
+  - supersingular-pairing
+links:
+  protocol: research/prime_field_hard_weak_gluing_20261225/PROTOCOL.md
+  results: research/prime_field_hard_weak_gluing_20261225/REPORT.md
+question:
+  summary: >-
+    Determine whether gluing a hard ordinary prime-field elliptic curve E_hard(F_p)
+    along 2-torsion to a weak auxiliary curve E_aux(F_p) (anomalous #E_aux = p or
+    supersingular k = 2) via an explicit smooth genus-2 Richelot curve C/F_p leaks
+    DLP information about E_hard via p-adic formal-group logs, genus-2 Tate pairings,
+    or free-R_aux coset smooth-divisor splitting.
+  questions:
+    - id: Q1
+      text: "Does explicit (2,2) Richelot gluing C/F_p yield an exact homomorphism Phi: E_hard x E_aux -> Jac(C) for both supersingular k=2 and prime-order anomalous pairs?"
+    - id: Q2
+      text: "Does any linear combination of the 2-dimensional genus-2 Z/p^2Z formal-group log on Jac(C) ~ E_hard x E_anom leak nonzero information about k_hard?"
+    - id: Q3
+      text: "Does the genus-2 Miller Tate pairing e_{ell_aux} on Jac(C) ~ E_hard x E_ss leak nonzero information about k_hard into F_{p^2}*?"
+    - id: Q4
+      text: "Does sweeping R_aux freely in D(R_aux) = Phi(Q_hard, R_aux) increase smooth-divisor relation yield or beat W=16 Pollard rho over 12..18b?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "100% exact homomorphism and dual-projection identity across 28 pairs (2,800+ samples) [pcc:unverified]."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "100% 1-query recovery of k_aux (positive control) and 0.000 bits MI / 100% exact omega_2 vanishing on [p*N_hard]D for k_hard [pcc:unverified]."
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: "100% MOV recovery of k_aux (positive control) and 100% triviality e_{ell_aux}(Phi(O, R1), Phi(Q_hard, O)) == 1 [pcc:unverified]."
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: "100% forward coset-projection conservation across 100,000+ divisors, hit ratio <= 1.000, and E2E scaling exponent alpha in [0.46, 0.56] strictly slower than W=16 Pollard rho [pcc:unverified]."
+      confidence: 0.98
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-hard-weak-gluing-20261225
+paths:
+  root: research/prime_field_hard_weak_gluing_20261225
+  out: research/prime_field_hard_weak_gluing_20261225/results
+steps:
+  - id: build-native
+    title: "Build release Rust harness for Panels 1-4"
+    scope: once
+    runs_on: controller
+    cwd: research/prime_field_hard_weak_gluing_20261225/native
+    argv: ["cargo", "build", "--release"]
+    timeout_s: 300
+  - id: run-panels
+    title: "Execute all four panels and write JSON/CSV artifacts"
+    scope: once
+    runs_on: controller
+    needs: [build-native]
+    argv:
+      - research/prime_field_hard_weak_gluing_20261225/native/target/release/hard-weak-gluing
+      - "--seeds"
+      - research/prime_field_hard_weak_gluing_20261225/SEEDS.json
+      - "--out-dir"
+      - research/prime_field_hard_weak_gluing_20261225/results
+    timeout_s: 300
+    evidence: true
+    outputs:
+      - research/prime_field_hard_weak_gluing_20261225/results/summary.json
+  - id: verify-lean
+    title: "Build core Lean 4 formalization"
+    scope: once
+    runs_on: controller
+    cwd: research/prime_field_hard_weak_gluing_20261225/lean
+    argv: ["lake", "build"]
+    timeout_s: 300
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-cpu
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+      est_hourly_usd: 0
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2, Q3, Q4]
+      when: "Positive controls pass at 100%, channel 1 and 2 leakage are identically zero, coset conservation holds at 100%, and E2E coset solver has exponent >= 0.45 and fmuls > Pollard rho [pcc:unverified]."
+      verdict: "refuted-transfer-obstruction-confirmed"
+    - id: R2
+      about: [Q2, Q3, Q4]
+      when: "Any channel exhibits reproducible nonzero leakage on k_hard or sub-rho scaling with exact replay verification [pcc:unverified]."
+      verdict: "leakage-or-speedup-detected"
+  censoring:
+    - "Any single-instance E2E solve exceeding 10^8 group operations is recorded censored."
+reporting:
+  results_file: research/prime_field_hard_weak_gluing_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_hard_weak_gluing_20261225/REPORT.md
+    - research/prime_field_hard_weak_gluing_20261225/REPORT.svg
+    - research/prime_field_hard_weak_gluing_20261225/REPORT.pdf
+    - research/prime_field_hard_weak_gluing_20261225/results/summary.json
+  visuals: true
+agent:
+  executor_model: gemini-2.5-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

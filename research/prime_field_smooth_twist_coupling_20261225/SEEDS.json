@@ -1,0 +1,58 @@
+{
+  "study_id": "PRIME-SMOOTH-TWIST-COUPLING-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T19:45:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612255401,
+  "streams": {
+    "panel1_smooth_twist_curve_gen": 202612255411,
+    "panel1_shared_x_triples": 202612255412,
+    "panel1_frobenius_pairs": 202612255413,
+    "panel2a_oracle_scalars": 202612255421,
+    "panel2b_s3_mixed_probes": 202612255422,
+    "panel2b_fp2_mixed_points": 202612255423,
+    "panel2b_twist_secure_curve_gen": 202612255424,
+    "panel2b_msolve_s3_targets": 202612255425,
+    "panel2b_rho_targets": 202612255426,
+    "panel2b_rho_walks": 202612255427
+  },
+  "panel1_smooth_twist_bit_schedule": [
+    14, 14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16,
+    17, 17, 17, 17,
+    18, 18, 18, 18,
+    19, 19, 19, 19,
+    20, 20, 20, 20,
+    21, 21,
+    22, 22
+  ],
+  "panel2b_matched_bit_schedule": [
+    14, 14,
+    15, 15,
+    16, 16,
+    17, 17,
+    18, 18,
+    19, 19,
+    20, 20,
+    21,
+    22
+  ],
+  "panel1_params": {
+    "smoothness_bound_b": 101,
+    "shared_x_triples_per_curve": 350,
+    "frobenius_pairs_per_curve": 350,
+    "division_poly_ells": [2, 3, 5, 7]
+  },
+  "panel2_params": {
+    "s3_mixed_probes_per_curve": 3200,
+    "fp2_grid_dim_p": 32,
+    "fp2_grid_dim_r": 32,
+    "fp2_random_mixed_points_per_curve": 1024,
+    "fp2_genuine_relations_per_curve": 200,
+    "fp2_twist_relations_per_curve": 1000,
+    "msolve_systems_per_curve": 2,
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4
+  }
+}

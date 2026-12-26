@@ -192,3 +192,130 @@ int ca_gpu_cuda_device_name_impl(int device, char *buf, size_t len)
              prop.multiProcessorCount, (double)prop.totalGlobalMem / 1e9);
     return 0;
 }
+
+/* ---- wide (two-limb) backend --------------------------------------------- */
+
+/* provided by cuda/rho_kernel.cu */
+ca_status ca_gpu_cuda_launch_wide_kernel(const ca_gpu_rho_wide_args *args, unsigned blocks,
+                                         unsigned threads_per_block);
+
+typedef struct cuda_wide_ctx {
+    ca_gpu_rho_wide_args args; /* with device pointers */
+    uint32_t tpb, blocks;
+    size_t nwalks;
+    uint64_t *d_mult, *d_state, *d_aux, *d_dp;
+    uint32_t *d_count;
+    uint8_t *d_restart, *h_restart;
+    int restart_dirty;
+    uint64_t *h_dp;
+    size_t mult_bytes, dp_bytes;
+} cuda_wide_ctx;
+
+static void cuda_wide_destroy(void *vctx);
+
+static ca_status cuda_wide_create(const ca_gpu_rho_wide_args *a, uint32_t tpb, int device,
+                                  void **out)
+{
+    if (cudaSetDevice(device) != cudaSuccess) {
+        ca_set_error("CUDA: cannot select device %d", device);
+        return CA_ERR_UNSUPPORTED;
+    }
+    cuda_wide_ctx *c = calloc(1, sizeof(*c));
+    if (!c) return CA_ERR_NOMEM;
+    c->args = *a;
+    c->tpb = tpb;
+    c->blocks = (a->nthreads + tpb - 1) / tpb;
+    c->nwalks = (size_t)a->nthreads * CA_GPU_W;
+    size_t mult_bytes = (size_t)a->r * 8 * sizeof(uint64_t);
+    size_t dp_bytes = (size_t)a->dp_cap * 6 * sizeof(uint64_t);
+    c->mult_bytes = mult_bytes;
+    c->dp_bytes = dp_bytes;
+    c->h_restart = malloc(c->nwalks);
+    c->h_dp = malloc(dp_bytes);
+    if (!c->h_restart || !c->h_dp) {
+        cuda_wide_destroy(c);
+        return CA_ERR_NOMEM;
+    }
+    memset(c->h_restart, 1, c->nwalks); /* seed every walk on the first launch */
+    c->restart_dirty = 1;
+    cudaError_t e = cudaSuccess;
+    if (e == cudaSuccess) e = cudaMalloc((void **)&c->d_mult, mult_bytes);
+    if (e == cudaSuccess) e = cudaMalloc((void **)&c->d_state, c->nwalks * 8 * sizeof(uint64_t));
+    if (e == cudaSuccess)
+        e = cudaMalloc((void **)&c->d_aux, c->nwalks * CA_WGPU_AUX * sizeof(uint64_t));
+    if (e == cudaSuccess) e = cudaMalloc((void **)&c->d_dp, dp_bytes);
+    if (e == cudaSuccess) e = cudaMalloc((void **)&c->d_count, sizeof(uint32_t));
+    if (e == cudaSuccess) e = cudaMalloc((void **)&c->d_restart, c->nwalks);
+    if (e != cudaSuccess) {
+        ca_set_error("CUDA: allocation failed (%s) for %zu walks", cudaGetErrorString(e),
+                     c->nwalks);
+        cuda_wide_destroy(c);
+        return CA_ERR_NOMEM;
+    }
+    e = cudaMemcpy(c->d_mult, a->mult, mult_bytes, cudaMemcpyHostToDevice);
+    if (e == cudaSuccess)
+        e = cudaMemset(c->d_state, 0, c->nwalks * 8 * sizeof(uint64_t));
+    if (e == cudaSuccess) e = cudaMemset(c->d_aux, 0, c->nwalks * CA_WGPU_AUX * sizeof(uint64_t));
+    if (e != cudaSuccess) {
+        ca_set_error("CUDA: %s", cudaGetErrorString(e));
+        cuda_wide_destroy(c);
+        return CA_ERR_INTERNAL;
+    }
+    c->args.mult = c->d_mult;
+    c->args.state = c->d_state;
+    c->args.aux = c->d_aux;
+    c->args.dp_out = c->d_dp;
+    c->args.dp_count = c->d_count;
+    c->args.restart = c->d_restart;
+    *out = c;
+    return CA_OK;
+}
+
+static ca_status cuda_wide_launch(void *vctx, const uint64_t **dps, uint32_t *count)
+{
+    cuda_wide_ctx *c = vctx;
+    if (c->restart_dirty) {
+        CUDA_TRY(cudaMemcpy(c->d_restart, c->h_restart, c->nwalks, cudaMemcpyHostToDevice));
+        memset(c->h_restart, 0, c->nwalks);
+        c->restart_dirty = 0;
+    }
+    CUDA_TRY(cudaMemset(c->d_count, 0, sizeof(uint32_t)));
+    ca_status rc = ca_gpu_cuda_launch_wide_kernel(&c->args, c->blocks, c->tpb);
+    if (rc != CA_OK) return rc;
+    uint32_t n = 0;
+    CUDA_TRY(cudaMemcpy(&n, c->d_count, sizeof(uint32_t), cudaMemcpyDeviceToHost));
+    if (n > c->args.dp_cap) n = c->args.dp_cap; /* the kernel clamps its writes */
+    if (n)
+        CUDA_TRY(cudaMemcpy(c->h_dp, c->d_dp, (size_t)n * 6 * sizeof(uint64_t),
+                            cudaMemcpyDeviceToHost));
+    *dps = c->h_dp;
+    *count = n;
+    return CA_OK;
+}
+
+static void cuda_wide_restart(void *vctx, uint32_t wid)
+{
+    cuda_wide_ctx *c = vctx;
+    if ((size_t)wid < c->nwalks) {
+        c->h_restart[wid] = 1;
+        c->restart_dirty = 1;
+    }
+}
+
+static void cuda_wide_destroy(void *vctx)
+{
+    cuda_wide_ctx *c = vctx;
+    if (!c) return;
+    cuda_scrub_free(c->d_mult, c->mult_bytes);
+    cuda_scrub_free(c->d_state, c->nwalks * 8 * sizeof(uint64_t));
+    cuda_scrub_free(c->d_aux, c->nwalks * CA_WGPU_AUX * sizeof(uint64_t));
+    cuda_scrub_free(c->d_dp, c->dp_bytes);
+    cuda_scrub_free(c->d_count, sizeof(uint32_t));
+    cuda_scrub_free(c->d_restart, c->nwalks);
+    host_scrub_free(c->h_restart, c->nwalks);
+    host_scrub_free(c->h_dp, c->dp_bytes);
+    host_scrub_free(c, sizeof(*c));
+}
+
+const ca_gpu_wide_backend_ops ca_gpu_wide_cuda_ops = {"cuda", cuda_wide_create, cuda_wide_launch,
+                                                      cuda_wide_restart, cuda_wide_destroy};

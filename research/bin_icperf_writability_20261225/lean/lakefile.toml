@@ -1,0 +1,5 @@
+name = "bin-icperf-writability"
+defaultTargets = ["BinIcperfWritability"]
+
+[[lean_lib]]
+name = "BinIcperfWritability"

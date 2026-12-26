@@ -1,0 +1,123 @@
+{
+  "branch": "research/prime-monsky-washnitzer-coleman-hecke-20261225",
+  "closed_utc": "2026-12-25T16:19:38+00:00",
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "run",
+        "--release",
+        "--manifest-path",
+        "research/prime_field_monsky_washnitzer_coleman_hecke_20261225/native/Cargo.toml",
+        "--",
+        "--out",
+        "research/prime_field_monsky_washnitzer_coleman_hecke_20261225/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T16:16:09+00:00",
+      "wall_s": 44.862
+    }
+  ],
+  "commit": "d479b7a1b3ac9678823f352e764b3d3db044c0fc",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T16:16:09+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_monsky_washnitzer_coleman_hecke_20261225"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1616Z-monsky-washnitzer-coleman-hecke-20261225",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 56,
+      "name": "panel1_exact_match_rate",
+      "note": "56/56 ordinary+anomalous curves (p in [17..251]) exact on Kedlaya H^1_MW tr/det/CH/alpha mod p^2,p^3; ord v_p(1-alpha)=0 (48/48) vs anom v_p=1 (8/8)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 768,
+      "name": "panel2_eq_control_recovery_rate",
+      "note": "768/768 non-torsion E(Q) scalar multiples (48 instances) + 384/384 anomalous targets recovered 100% by Coleman integration mod p^3",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1600,
+      "name": "panel2_ordinary_canonical_nonzero_count",
+      "note": "0/1600 nonzero Coleman integrals on 50 ordinary prime-order curves; 3200/3200 non-canonical lifts match log_E(S_tilde-S_hat) with MI<=0.000017 bits",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 1152,
+      "name": "panel3_hecke_linearity_match_rate",
+      "note": "Phi_2 144/144, Phi_3 192/192, Velu dual 624/624, Hecke T_ell 1152/1152 exact linearity (T_2=[6], T_3=[12], T_5=[30]) across 48 curves",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 640,
+      "name": "panel3_min_hecke_walk_vs_rho_ops30",
+      "note": "Minimum median E2E ops30 ratio of active Hecke correspondence walks (ell=3,5) over cold W=16 Pollard rho (range 1.04x..1.30x; transfer>=1.01x; 640/640 solves, 0 A/A drift)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.036524
+    }
+  ],
+  "problem": "prime-field-ecdlp",
+  "raw": [
+    {
+      "bytes": 25014,
+      "path": "research/prime_field_monsky_washnitzer_coleman_hecke_20261225/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/b7/b7000c24feea0f1dc57e5c8509b7f7fdf93455f5144a57dcc2c518306d23552a",
+      "sha256": "b7000c24feea0f1dc57e5c8509b7f7fdf93455f5144a57dcc2c518306d23552a",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_monsky_washnitzer_coleman_hecke_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_monsky_washnitzer_coleman_hecke_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "monsky-washnitzer-coleman-hecke-20261225",
+  "status": "measured",
+  "summary": "MONSKY-WASHNITZER-COLEMAN-HECKE-20261225: Panel 1 56/56 exact Kedlaya H^1_MW mod p^2,p^3 (ord v_p=0 48/48, anom v_p=1 8/8); Panel 2 ord_canon_nz=0/1600, noncanon_id=3200/3200 (MI<=0.000017), EQ=768/768, Anom=384/384; Panel 3 Phi2=144/144, Phi3=192/192, Dual=624/624, Hecke=1152/1152, E2E=640/640 drift=0, transfer>=1.01x, walk 1.04x..1.30x vs W=16 rho; sweep 36.192s; Otto audit --reverify exit 0; Lean 4 32 theorems 0 sorry [pcc:unverified]",
+  "validation": null
+}

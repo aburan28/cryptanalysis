@@ -1,0 +1,168 @@
+{
+  "branch": "research/bin-cofactor-proj-m3-20261225",
+  "closed_utc": "2026-12-25T19:06:20+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/bin_cofactor_proj_m3_20261225/native/target/release/bin_cofactor_proj_m3",
+        "--seeds",
+        "research/bin_cofactor_proj_m3_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-bin-cofactor-proj-m3/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T19:02:40+00:00",
+      "wall_s": 25.548
+    }
+  ],
+  "commit": "5e77b20764f0160e334dce9c84facaf9a4ef0e99",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T19:02:40+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-bin-cofactor-proj-m3"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1902Z-bin-cofactor-proj-m3",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 20,
+      "name": "f2m27_m2_bal_ratio_a_over_b",
+      "note": "f2m27 (h=6) m=2 bal paired S(A)/S(B) 95% bootstrap CI; yield(B/A)=5.75x, B/rho=26.1x",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        3.38,
+        4.38
+      ],
+      "unit": "ratio",
+      "value": 3.8404
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 20,
+      "name": "f2m27_m3_bal_ratio_a_over_b",
+      "note": "f2m27 (h=6) m=3 bal paired S(A)/S(B) 95% bootstrap CI; yield(B/A)=6.03x (exact h-fold, not h^3), B/rho=28.5x",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        5.33,
+        5.99
+      ],
+      "unit": "ratio",
+      "value": 5.6479
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 20,
+      "name": "synth_f2m19_h8_m3_ratio_a_over_b",
+      "note": "synth_f2m19_h8 (h=8, full cosets) m=3 paired S(A)/S(B); yield(B/A)=8.25x, B/rho=4.1x",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        6.18,
+        7.58
+      ],
+      "unit": "ratio",
+      "value": 6.8423
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 20,
+      "name": "f2m21_m3_bal_ratio_a_over_b",
+      "note": "f2m21 (h=2) m=3 bal paired S(A)/S(B); yield(B/A)=2.00x, B/rho=17.9x",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        1.83,
+        2.17
+      ],
+      "unit": "ratio",
+      "value": 1.9924
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 20,
+      "name": "fp24_h1_control_ratio",
+      "note": "Prime-order h=1 fp24 negative control bit-identical across A, B, C (m=2 & m=3); transfers_to_prime_field_fp=false",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 13,
+      "name": "prime_deg_nontrivial_vd_count",
+      "note": "0 nontrivial 2-torsion-invariant subspaces across 13 prime degrees {13..571} vs [4,3,4] on composite {12,16,20}",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 10,
+      "name": "hold_o_extra_subgroup_rels",
+      "note": "0 additional subgroup relations from HOLD-O E->E/2E->E/4E chains across 10 curves (n=15..23); 100% [h](P+T2)=[h]P collapse",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end Rust zero-dep Panels 1+2 audit wall time",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 25.548
+    }
+  ],
+  "problem": "ecdlp:bin-cofactor-proj-m3",
+  "raw": [
+    {
+      "bytes": 48710,
+      "path": "benchmarks/20261225-bin-cofactor-proj-m3/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/7b/7b132a67533d80159bb032c0e26afdd5132b351393558c72b1e20b3fa5cba631",
+      "sha256": "7b132a67533d80159bb032c0e26afdd5132b351393558c72b1e20b3fa5cba631",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/bin_cofactor_proj_m3_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/bin_cofactor_proj_m3_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "bin-cofactor-proj-m3",
+  "status": "measured",
+  "summary": "Wave 51C binary [h]P m=2/m=3 cofactor-projected IC ladder (9 curves, 25 rungs, 1500/1500 IC + 1440/1440 negation rho solves, f2m27 m=3 5.65x yield 6.03x, fp24 exact 1.0000x, never sub-rho) + 2-torsion V_d emptiness across 13 prime degrees vs [4,3,4] composite + 11 std curves gcd(h,r)=1 + 10 HOLD-O curves 0 extra rels + 62 Lean 4 theorems",
+  "validation": null
+}

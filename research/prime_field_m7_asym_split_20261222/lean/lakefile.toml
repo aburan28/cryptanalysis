@@ -1,0 +1,5 @@
+name = "M7AsymSplit"
+defaultTargets = ["M7AsymSplit"]
+
+[[lean_lib]]
+name = "M7AsymSplit"

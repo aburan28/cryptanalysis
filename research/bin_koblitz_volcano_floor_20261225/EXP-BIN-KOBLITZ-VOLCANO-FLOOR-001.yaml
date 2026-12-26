@@ -1,0 +1,240 @@
+# Experiment Spec: BIN-KOBLITZ-VOLCANO-FLOOR-20261225
+# Resolving LEAD-STR-koblitz-volcano-descendants (GOAL-ENDO-001, problems/koblitz-vertical-isogeny-maps-not-persisted.md, problems/m51-deep-volcano-levels-not-constructed.md)
+# Implementation Commit: 4a23f3c7f8
+# Otto Audit Status: accept (score 7616, 4 entries, head sha256:3fff7dc9b278305f12e02dc69565eb9b960efbfb482e5a560e88a5997e358f73) [pcc:unverified]
+# Lean 4 Verification: 65 theorems (0 sorry) in research/bin_koblitz_volcano_floor_20261225/lean/BinKoblitzVolcanoFloor.lean [pcc:unverified]
+# Empirical Verdict: CLOSED_OBSTRUCTED_VOLCANO_FLOOR (falsifier_triggered=false, transfers_to_prime_field_fp=false, Panel 1 4/4 AA<=0.71% 10/10 TOST +-3% pass 211464/211464 exact m51_tau=7.53x, Panel 2 7616/7616 checks across 7 persisted maps incl K-163 ell=45641 11.83x & K-283 ell=1697 14.74x, benchrec 35.383s commit_dirty=false) [pcc:unverified]
+schema: crypto.experiment/v1
+id: EXP-BIN-KOBLITZ-VOLCANO-FLOOR-001
+version: 1
+title: "Explicit K-163 / K-283 Floor Velu Isogenies & Clean A/A m=29..51 Koblitz Volcano Replication (LEAD-STR-koblitz-volcano-descendants)"
+status: draft
+owner: antigravity
+created: "2026-12-25"
+tags:
+  - binary-ecdlp
+  - koblitz-curves
+  - isogeny-volcano
+  - velu-isogeny
+  - k163
+  - k283
+  - pollard-rho
+  - lead-atlas-closure
+links:
+  protocol: research/bin_koblitz_volcano_floor_20261225/PROTOCOL.md
+  results: research/bin_koblitz_volcano_floor_20261225/REPORT.md
+  predecessors:
+    - LEAD-STR-koblitz-volcano-descendants
+    - GOAL-ENDO-001
+    - KR-RHO-037e22
+    - KR-RHO-482ed3
+    - KR-IC-b0fcda
+question:
+  summary: >-
+    Resolving both remaining open revisit_when items on LEAD-STR-koblitz-volcano-descendants:
+    (1) across m in {29, 37, 41, 51} Koblitz curves E_0 / F_{2^m}, construct exact multi-level
+    isogeny volcanoes via characteristic-2 Velu ell-isogenies and run clean A/A-calibrated
+    (within +-1.5% and +-0.15-bit 99% CI) negation-quotiented Pollard rho, crater tau-quotiented
+    rho, DP-sampled step distributions, and m_ic in {2, 3} index-calculus relation-yield parity
+    across all volcano levels; (2) compute exact zero-dep Rust BigInt Lucas traces t_m and
+    conductors v_m for ECC2K-130 (m=131), K-163 (m=163), K-233 (m=233), and K-283 (m=283),
+    persist and 100%-verify explicit characteristic-2 Velu vertical ell-isogenies and algebraic
+    duals phi_ell : E_crater -> E_floor (including K-163 ell=45,641 and K-283 ell=1,697) in
+    results/koblitz_floor_maps.json, and measure charged 5-arm ECDLP cost vs crater tau-orbits
+    (confirming transfers_to_prime_field_fp: false); (3) formalize the trace/norm recurrence,
+    conductor-index endomorphism norm floor d_min(c) = (1 + 7 c^2)/4 >= c^2, two-sided coprime
+    isogeny transfer invariance, and non-transfer to E(F_p) in zero-dep core Lean 4 (>= 32 theorems,
+    0 sorry).
+  questions:
+    - id: Q1
+      text: "Across m in {29, 37, 41, 51}, do disjoint A/A negation-rho calibration streams pass within +-1.5% (and +-0.15-bit 99% CI), do all volcano levels achieve TOST equivalence within +-3% of the crater (and flat m_ic in {2, 3} relation yield), and does only the crater L=0 achieve the ~sqrt(m) tau-quotient speedup?"
+    - id: Q2
+      text: "For ECC2K-130 (m=131), K-163 (m=163), K-233 (m=233), and K-283 (m=283) (plus m in {37, 41, 51}), do persisted forward and algebraic dual characteristic-2 Velu maps verify 100% on group order, 256/256 subgroup homomorphism, 256/256 two-sided dual composition, and 64/64 planted-scalar recovery, and do floor arms strictly lose to crater tau-orbit rho in charged S?"
+    - id: Q3
+      text: "Does zero-dependency core Lean 4 (leanprover/lean4:v4.34.1) prove the Koblitz trace/norm identity t_m^2 + 7 v_m^2 = 4 * 2^m for all m, the exact conductor norm floor d_min(c) = (1 + 7 c^2)/4 >= c^2, two-sided coprime isogeny transfer invariance, and transfers_to_prime_field_fp = false with >= 32 theorems and 0 sorry?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "A/A calibration ratios at m in {29, 37, 51} land within +-1.5% and +-0.15-bit 99% CI; all lower volcano levels pass TOST equivalence within +-3% of crater negation-rho; crater tau-quotient achieves ~sqrt(m) speedup; m_ic in {2, 3} relation yields are flat across levels."
+      confidence: 0.96
+    - id: P2
+      about: [Q2]
+      text: "All BigInt trace/conductor checks pass 100%; all persisted forward and dual Velu floor maps (including K-163 ell=45,641 and K-283 ell=1,697) pass 256/256 homomorphism, 256/256 dual composition, and 64/64 planted-scalar recovery; floor negation-rho loses strictly to crater tau-rho by > 10x on K-163 and K-283."
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: "lean/BinKoblitzVolcanoFloor.lean compiles cleanly under leanprover/lean4:v4.34.1 in < 5 s with >= 32 theorems, 0 sorry, zero external dependencies, and standard axioms only."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/bin-koblitz-volcano-floor-20261225
+  commit: 4a23f3c7f854a1ac5552f20005a0fad495e89d32
+  frozen:
+    - path: research/bin_koblitz_volcano_floor_20261225/PROTOCOL.md
+      sha256: e8212b57f025cb6ed413e12cb655df003ed23bc3abcfecdde7d34e6d82e93629
+    - path: research/bin_koblitz_volcano_floor_20261225/PREDICTIONS.md
+      sha256: 805ab0ddf2c7b6df187201786198a48e65d977dff5619faa7565b09d9568c9fa
+    - path: research/bin_koblitz_volcano_floor_20261225/SEEDS.json
+      sha256: fe98e0956549eedb5393fb20c3e5addc5fa363743f8833eedc14768513e067ee
+paths:
+  root: research/bin_koblitz_volcano_floor_20261225
+  out: research/bin_koblitz_volcano_floor_20261225/results
+matrix:
+  axes:
+    panel1_m: [29, 37, 41, 51]
+    panel1_level: [l0-crater, l1a-small, l1b-large, l2-floor]
+  id_template: "m{{panel1_m}}-{{panel1_level}}"
+steps:
+  - id: rust-tests
+    title: "Run zero-dependency Rust unit tests and clippy verification"
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/bin_koblitz_volcano_floor_20261225/native/Cargo.toml]
+    timeout_s: 60
+    on_failure: stop
+  - id: lean-proofs
+    title: "Kernel-check core Lean 4 proofs of Koblitz norm recurrence, conductor norm floor, and isogeny transfer invariance"
+    scope: once
+    runs_on: host
+    cwd: research/bin_koblitz_volcano_floor_20261225/lean
+    argv: [lake, build]
+    timeout_s: 60
+    on_failure: stop
+  - id: measure-koblitz-volcano-floor
+    title: "Execute Panel 1 multi-level Koblitz volcano replication and Panel 2 K-163/K-283 floor-map persistence and verification"
+    scope: once
+    runs_on: host
+    needs: [rust-tests, lean-proofs]
+    argv:
+      - cargo
+      - run
+      - --release
+      - --manifest-path
+      - research/bin_koblitz_volcano_floor_20261225/native/Cargo.toml
+      - --
+      - --out
+      - research/bin_koblitz_volcano_floor_20261225/results/measurements.json
+      - --maps-out
+      - research/bin_koblitz_volcano_floor_20261225/results/koblitz_floor_maps.json
+    timeout_s: 45
+    outputs:
+      - research/bin_koblitz_volcano_floor_20261225/results/measurements.json
+      - research/bin_koblitz_volcano_floor_20261225/results/koblitz_floor_maps.json
+    gates:
+      after: [evidence-present]
+    evidence: true
+    on_failure: escalate
+gates:
+  - id: evidence-present
+    kind: checks
+    description: "Structured measurements and persisted floor-map JSON artifacts exist on disk"
+    checks:
+      - kind: file_exists
+        path: research/bin_koblitz_volcano_floor_20261225/results/measurements.json
+      - kind: file_exists
+        path: research/bin_koblitz_volcano_floor_20261225/results/koblitz_floor_maps.json
+    on_fail: escalate
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      paid: false
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.015
+metrics:
+  - id: panel1-max-aa-abs-dev
+    kind: derived
+    unit: ratio
+    description: "Maximum |A1/A2 - 1.0| across Panel 1 A/A calibration streams at m in {29, 37, 51} (required <= 0.015)."
+    source:
+      file: research/bin_koblitz_volcano_floor_20261225/results/measurements.json
+      path: panel1_max_aa_abs_dev
+    primary: true
+  - id: panel1-exact-solve-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of all Panel 1 Pollard rho solves verifying [x]P == Q across m in {29, 37, 41, 51} (required 1.0)."
+    source:
+      file: research/bin_koblitz_volcano_floor_20261225/results/measurements.json
+      path: panel1_exact_solve_rate
+    primary: true
+  - id: panel1-max-level-neg-rho-dev
+    kind: derived
+    unit: ratio
+    description: "Maximum |level_mean / crater_mean - 1.0| across all Panel 1 negation-rho volcano levels at m in {29, 37, 51} (TOST equivalence gate +-0.03)."
+    source:
+      file: research/bin_koblitz_volcano_floor_20261225/results/measurements.json
+      path: panel1_max_level_neg_rho_dev
+    primary: true
+  - id: panel1-m51-tau-speedup
+    kind: derived
+    unit: ratio
+    description: "Measured crater L=0 tau-quotient step speedup vs negation-only rho at m = 51 (theoretical sqrt(51) = 7.1414)."
+    source:
+      file: research/bin_koblitz_volcano_floor_20261225/results/measurements.json
+      path: panel1_m51_tau_speedup
+    primary: true
+  - id: panel2-map-verify-rate
+    kind: derived
+    unit: ratio
+    description: "Combined exact verification rate across all persisted forward/dual Velu maps (group order, 256/256 homomorphism, 256/256 dual composition, 64/64 planted recovery; required 1.0)."
+    source:
+      file: research/bin_koblitz_volcano_floor_20261225/results/measurements.json
+      path: panel2_map_verify_rate
+    primary: true
+  - id: panel2-k283-floor-vs-crater-tau-cost-ratio
+    kind: derived
+    unit: ratio
+    description: "Charged cost ratio of K-283 floor negation-rho vs crater tau-quotient rho (required > 1.0 for obstruction)."
+    source:
+      file: research/bin_koblitz_volcano_floor_20261225/results/measurements.json
+      path: panel2_k283_floor_vs_crater_tau_cost_ratio
+    primary: true
+outcome:
+  decision_rules:
+    - id: FALSIFIER-CONTROL-OR-VERIFY-BREACH
+      about: [Q1, Q2, Q3]
+      when: "panel1_max_aa_abs_dev > 0.015 OR panel1_exact_solve_rate != 1.0 OR panel2_map_verify_rate != 1.0 OR Lean 4 < 32 theorems or sorry > 0"
+      verdict: "falsifier-triggered (A/A control, rho verification, map verification, or formal proof failure)"
+    - id: OPEN-VOLCANO-FLOOR-LEAD
+      about: [Q1, Q2]
+      when: "Falsifier NOT triggered AND (non-crater level beats crater negation-rho by > 3% with p < 0.01 OR K-163/K-283 floor arm beats crater_tau_rho in charged S)"
+      verdict: "open_volcano_floor_lead (unexpected non-crater advantage)"
+    - id: CLOSED-OBSTRUCTED-VOLCANO-FLOOR
+      about: [Q1, Q2, Q3]
+      when: "Falsifier NOT triggered AND panel1_max_aa_abs_dev <= 0.015 AND all m in {29, 37, 51} volcano levels pass +-3% TOST equivalence AND panel2_map_verify_rate == 1.0 AND K-163/K-283 floor arms strictly lose to crater_tau_rho AND Lean 4 >= 32 theorems (0 sorry)"
+      verdict: "closed_obstructed (LEAD-STR-koblitz-volcano-descendants closed: clean A/A-passing m=29..51 volcano parity, persisted verified K-163/K-283 floor maps + duals, d_min(c)=(1+7c^2)/4 blowup, transfers_to_prime_field_fp: false)"
+  invalidation:
+    - "Any A/A calibration stream deviating > 1.5% or 99% CI exiting +-0.15 bits."
+    - "Any Pollard rho solve failing exact [x]P == Q verification."
+    - "Any persisted forward or dual Velu isogeny failing exact homomorphism, dual composition, or planted-scalar recovery."
+    - "Any non-zero sorry or non-standard axiom in lean/BinKoblitzVolcanoFloor.lean."
+  censoring:
+    - "Full clean-tree Panel 1 + Panel 2 release execution must finish strictly < 45 s."
+reporting:
+  results_file: research/bin_koblitz_volcano_floor_20261225/REPORT.md
+  required_artifacts:
+    - research/bin_koblitz_volcano_floor_20261225/results/measurements.json
+    - research/bin_koblitz_volcano_floor_20261225/results/koblitz_floor_maps.json
+    - research/bin_koblitz_volcano_floor_20261225/REPORT.md
+    - research/bin_koblitz_volcano_floor_20261225/REPORT.svg
+    - research/bin_koblitz_volcano_floor_20261225/REPORT.pdf
+    - research/bin_koblitz_volcano_floor_20261225/otto_lab/ledger.jsonl
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+  escalate_on: [gate_failed, step_failed, spec_drift, any_error]

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="315" viewBox="0 0 920 315">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16" y="21" font-family="Helvetica,Arial,sans-serif" font-size="12.5" font-weight="bold" fill="#0f172a">PRIME-SELMER-DESCENT-KUMMER-LIFT-20261225: Height Ratio (E(Q) vs E(F_p)), Kummer MI, &amp; Cold E2E Scaling</text>
+<rect x="44" y="42" width="260" height="215" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="174.0" y="36" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.8" font-weight="bold" fill="#1e293b">Panel 1: Descent Height Ratio h(R_m)/h(Q)</text>
+<line x1="44" y1="257.0" x2="304" y2="257.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="39" y="260.0" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="8.2" fill="#475569">0.00</text>
+<line x1="44" y1="212.2" x2="304" y2="212.2" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="39" y="215.2" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="8.2" fill="#475569">0.25</text>
+<line x1="44" y1="167.4" x2="304" y2="167.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="39" y="170.4" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="8.2" fill="#475569">0.50</text>
+<line x1="44" y1="122.6" x2="304" y2="122.6" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="39" y="125.6" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="8.2" fill="#475569">0.75</text>
+<line x1="44" y1="77.8" x2="304" y2="77.8" stroke="#94a3b8" stroke-width="0.9" stroke-dasharray="3,2"/>
+<text x="39" y="80.8" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="8.2" fill="#475569">1.00</text>
+<rect x="62.0" y="212.4" width="32" height="44.6" fill="#16a34a" opacity="0.88"/>
+<text x="78.0" y="209.4" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="7.8" font-weight="bold" fill="#0f172a">0.249</text>
+<text x="78.0" y="269" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="7.4" fill="#334155">E(Q) 2-desc</text>
+<rect x="110.0" y="237.2" width="32" height="19.8" fill="#15803d" opacity="0.88"/>
+<text x="126.0" y="234.2" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="7.8" font-weight="bold" fill="#0f172a">0.111</text>
+<text x="126.0" y="269" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="7.4" fill="#334155">E(Q) 3-desc</text>
+<rect x="158.0" y="77.8" width="32" height="179.2" fill="#dc2626" opacity="0.88"/>
+<text x="174.0" y="74.8" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="7.8" font-weight="bold" fill="#0f172a">1.000</text>
+<text x="174.0" y="269" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="7.4" fill="#334155">Fp E LLL2</text>
+<rect x="206.0" y="78.1" width="32" height="178.9" fill="#ea580c" opacity="0.88"/>
+<text x="222.0" y="75.1" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="7.8" font-weight="bold" fill="#0f172a">0.998</text>
+<text x="222.0" y="269" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="7.4" fill="#334155">Fp Cd LLL2</text>
+<rect x="254.0" y="78.1" width="32" height="178.9" fill="#9333ea" opacity="0.88"/>
+<text x="270.0" y="75.1" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="7.8" font-weight="bold" fill="#0f172a">0.999</text>
+<text x="270.0" y="269" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="7.4" fill="#334155">Fp C3 LLL3</text>
+<rect x="342" y="42" width="240" height="215" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="462.0" y="36" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.8" font-weight="bold" fill="#1e293b">Panel 2: Kummer-Selmer MI (bits, 48 curves)</text>
+<line x1="342" y1="257.0" x2="582" y2="257.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="337" y="260.0" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="8.2" fill="#475569">0.0</text>
+<line x1="342" y1="197.3" x2="582" y2="197.3" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="337" y="200.3" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="8.2" fill="#475569">0.5</text>
+<line x1="342" y1="137.6" x2="582" y2="137.6" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="337" y="140.6" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="8.2" fill="#475569">1.0</text>
+<line x1="342" y1="77.8" x2="582" y2="77.8" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="337" y="80.8" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="8.2" fill="#475569">1.5</text>
+<rect x="358.4" y="137.6" width="28" height="119.4" fill="#2563eb" opacity="0.88"/>
+<text x="372.4" y="133.6" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="7.8" font-weight="bold" fill="#0f172a">1.000</text>
+<text x="372.4" y="269" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="7.3" fill="#334155">Cof2 Full</text>
+<rect x="403.2" y="67.7" width="28" height="189.3" fill="#0f766e" opacity="0.88"/>
+<text x="417.2" y="63.7" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="7.8" font-weight="bold" fill="#0f172a">1.585</text>
+<text x="417.2" y="269" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="7.3" fill="#334155">Cof3 Full</text>
+<rect x="448.0" y="255.0" width="28" height="2.0" fill="#dc2626" opacity="0.88"/>
+<text x="462.0" y="251.0" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="7.8" font-weight="bold" fill="#0f172a">0.000</text>
+<text x="462.0" y="269" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="7.3" fill="#334155">Cof2 E[N]</text>
+<rect x="492.8" y="255.0" width="28" height="2.0" fill="#dc2626" opacity="0.88"/>
+<text x="506.8" y="251.0" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="7.8" font-weight="bold" fill="#0f172a">0.000</text>
+<text x="506.8" y="269" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="7.3" fill="#334155">Cof3 E[N]</text>
+<rect x="537.6" y="255.0" width="28" height="2.0" fill="#dc2626" opacity="0.88"/>
+<text x="551.6" y="251.0" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="7.8" font-weight="bold" fill="#0f172a">0.000</text>
+<text x="551.6" y="269" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="7.3" fill="#334155">Prime Fp3</text>
+<rect x="626" y="42" width="276" height="215" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="764.0" y="36" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.8" font-weight="bold" fill="#1e293b">Panel 3: Cold E2E log2(ops) vs log2(N)</text>
+<line x1="645.4" y1="42" x2="645.4" y2="257" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="645.4" y="269" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="8.0" fill="#475569">2^11</text>
+<line x1="723.2" y1="42" x2="723.2" y2="257" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="723.2" y="269" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="8.0" fill="#475569">2^13</text>
+<line x1="800.9" y1="42" x2="800.9" y2="257" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="800.9" y="269" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="8.0" fill="#475569">2^15</text>
+<line x1="878.7" y1="42" x2="878.7" y2="257" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="878.7" y="269" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="8.0" fill="#475569">2^17</text>
+<line x1="626" y1="257.0" x2="902" y2="257.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="621" y="260.0" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="8.0" fill="#475569">2^6</text>
+<line x1="626" y1="199.7" x2="902" y2="199.7" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="621" y="202.7" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="8.0" fill="#475569">2^8</text>
+<line x1="626" y1="142.3" x2="902" y2="142.3" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="621" y="145.3" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="8.0" fill="#475569">2^10</text>
+<line x1="626" y1="85.0" x2="902" y2="85.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="621" y="88.0" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="8.0" fill="#475569">2^12</text>
+<polyline fill="none" stroke="#0f766e" stroke-width="2.0" points="647.8,236.7 650.0,234.5 722.5,218.5 724.8,207.8 800.8,180.3 801.7,179.8 878.6,153.3 878.8,156.7"/>
+<circle cx="647.8" cy="236.7" r="2.6" fill="#0f766e"/>
+<circle cx="650.0" cy="234.5" r="2.6" fill="#0f766e"/>
+<circle cx="722.5" cy="218.5" r="2.6" fill="#0f766e"/>
+<circle cx="724.8" cy="207.8" r="2.6" fill="#0f766e"/>
+<circle cx="800.8" cy="180.3" r="2.6" fill="#0f766e"/>
+<circle cx="801.7" cy="179.8" r="2.6" fill="#0f766e"/>
+<circle cx="878.6" cy="153.3" r="2.6" fill="#0f766e"/>
+<circle cx="878.8" cy="156.7" r="2.6" fill="#0f766e"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.0" points="647.8,174.5 650.0,168.6 722.5,142.0 724.8,135.7 800.8,101.7 801.7,100.0 878.6,64.7 878.8,65.0"/>
+<circle cx="647.8" cy="174.5" r="2.6" fill="#dc2626"/>
+<circle cx="650.0" cy="168.6" r="2.6" fill="#dc2626"/>
+<circle cx="722.5" cy="142.0" r="2.6" fill="#dc2626"/>
+<circle cx="724.8" cy="135.7" r="2.6" fill="#dc2626"/>
+<circle cx="800.8" cy="101.7" r="2.6" fill="#dc2626"/>
+<circle cx="801.7" cy="100.0" r="2.6" fill="#dc2626"/>
+<circle cx="878.6" cy="64.7" r="2.6" fill="#dc2626"/>
+<circle cx="878.8" cy="65.0" r="2.6" fill="#dc2626"/>
+<polyline fill="none" stroke="#9333ea" stroke-width="2.0" stroke-dasharray="4,2" points="647.8,170.6 650.0,171.4 722.5,138.0 724.8,135.4 800.8,99.7 801.7,100.5 878.6,64.9 878.8,63.9"/>
+<circle cx="647.8" cy="170.6" r="2.6" fill="#9333ea"/>
+<circle cx="650.0" cy="171.4" r="2.6" fill="#9333ea"/>
+<circle cx="722.5" cy="138.0" r="2.6" fill="#9333ea"/>
+<circle cx="724.8" cy="135.4" r="2.6" fill="#9333ea"/>
+<circle cx="800.8" cy="99.7" r="2.6" fill="#9333ea"/>
+<circle cx="801.7" cy="100.5" r="2.6" fill="#9333ea"/>
+<circle cx="878.6" cy="64.9" r="2.6" fill="#9333ea"/>
+<circle cx="878.8" cy="63.9" r="2.6" fill="#9333ea"/>
+<rect x="631" y="48" width="154" height="44" fill="#ffffff" fill-opacity="0.9" stroke="#cbd5e1" stroke-width="0.6"/>
+<line x1="634" y1="57" x2="649" y2="57" stroke="#0f766e" stroke-width="2"/>
+<text x="653" y="60" font-family="Helvetica,Arial,sans-serif" font-size="8.0" fill="#0f172a">Pollard Rho (a=0.487)</text>
+<line x1="634" y1="70" x2="649" y2="70" stroke="#dc2626" stroke-width="2"/>
+<text x="653" y="73" font-family="Helvetica,Arial,sans-serif" font-size="8.0" fill="#0f172a">C_d 2-Cover (a=0.634)</text>
+<line x1="634" y1="83" x2="649" y2="83" stroke="#9333ea" stroke-width="2" stroke-dasharray="4,2"/>
+<text x="653" y="86" font-family="Helvetica,Arial,sans-serif" font-size="8.0" fill="#0f172a">C_3 3-Cover (a=0.630)</text>
+<text x="16" y="303" font-family="Helvetica,Arial,sans-serif" font-size="8.4" fill="#475569">Verified: 10/10 E(Q) pos-ctrls (4.02x / 9.04x), 64,000/64,000 C_d/C_3 parity, 48-curve Kummer separation (0.000 bits on E[N]), 400/400 cold E2E solves, 53 Lean 4 theorems (25.48s) [pcc:unverified].</text>
+</svg>

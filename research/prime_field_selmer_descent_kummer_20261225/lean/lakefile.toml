@@ -1,0 +1,6 @@
+name = "selmer_descent_kummer"
+version = "0.1.0"
+defaultTargets = ["SelmerDescentKummer"]
+
+[[lean_lib]]
+name = "SelmerDescentKummer"

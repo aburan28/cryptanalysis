@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   paired-stage:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-24.04' }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 125
     steps:
       - uses: actions/checkout@v7
@@ -140,4 +140,4 @@ jobs:
           name: n83-e1-sparse28-tier1-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/n83-e1-sparse28-tier1/
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 7

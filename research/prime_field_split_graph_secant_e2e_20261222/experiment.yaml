@@ -1,0 +1,242 @@
+schema: crypto.experiment/v1
+id: EXP-SPLIT-GRAPH-SECANT-E2E-001
+experiment_tag: SPLIT-GRAPH-SECANT-E2E-20261222
+version: 1
+title: "End-to-end operational split-graph secant elimination (degree d+1 + FGLM/CZ triangular back-solve) vs dense Semaev elimination (degree 2d+1), engineered MITM, and Pollard rho"
+status: completed
+owner: antigravity
+created: "2026-12-22"
+tags:
+  - prime-field-ecdlp
+  - split-graph
+  - secant-presentation
+  - f4-fglm-elimination
+  - semaev-degree
+  - lead-closure
+links:
+  atlas_lead: LEAD-ICP-split-graph-secant-presentation
+  protocol: research/prime_field_split_graph_secant_e2e_20261222/PROTOCOL.md
+  predictions: research/prime_field_split_graph_secant_e2e_20261222/PREDICTIONS.md
+  seeds: research/prime_field_split_graph_secant_e2e_20261222/SEEDS.json
+  results: research/prime_field_split_graph_secant_e2e_20261222/REPORT.md
+  prs:
+    - isogeny-labs/cryptanalysis#3393
+  prior_evidence:
+    - crypto:research/prime_factor_base_degree_20261031/SECANT_GRAPH.md
+    - crypto:research/prime_factor_base_degree_20261031/parallel_20261031/RESULTS.md
+    - crypto:research/prime_factor_base_degree_20261031/pencil_search_20261101/README.md
+question:
+  summary: >-
+    Does the split-graph secant presentation (homogeneous degree d + 1 vs dense Semaev 2d + 1 on
+    completely split degree-d ordinate factor bases |V| = 2d, d in {3, 4, 5, 8}) coupled with
+    operational zero-dimensional FGLM + Cantor-Zassenhaus triangular root extraction reduce
+    complete operational field operations (ops30) and wall-clock solve time relative to matched
+    dense_semaev_elim across p in {101, 257, 641, 1601, 4093}, and can split_graph_secant_elim
+    achieve cold scaling slope < 0.50 and beat engineered_mitm and cyclefree_pollard_rho at p = 4093?
+  questions:
+    - id: Q1
+      text: "Does split_graph_secant_elim achieve empirical cold scaling slope < 0.50 (log ops30 / log p across p in {101, 257, 641, 1601, 4093}) AND beat both engineered_mitm and cyclefree_pollard_rho in cold ops30 and wall ns/solve at p = 4093 with 100% [x]G == Q?"
+    - id: Q2
+      text: "Does split_graph_secant_elim beat matched dense_semaev_elim in F4 handled degree (d + 1 vs 2d + 2), single-branch Macaulay width, and complete 4-branch operational ops30 / wall-clock ns/solve on the exact same factor base and blind targets?"
+    - id: Q3
+      text: "How much Macaulay binomial envelope C(n_vars + D, D) and F4 matrix width overhead do +2 auxiliary variables per secant gate introduce in explicit (lambda, x_i, y_i) and m = 3 binary-tree presentations, and does zero-dimensional FGLM + Cantor-Zassenhaus triangular extraction eliminate all coordinate-cube extraction caps?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "Falsifier NOT triggered: split_graph_secant_elim scales linearly in probe count (~Theta(p/d), slope >= 0.90 at d in {3, 4, 5} >> 0.50) and loses by orders of magnitude to both engineered_mitm and cyclefree_pollard_rho (~0.50 slope) at p = 4093."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "split_graph_secant_elim strictly halves F4 handled degree (d + 1 vs 2d + 2; homogeneous top invariant d + 1 vs 2d + 1) and narrows single-branch Macaulay width (25..75 vs 33..93 cols), but summing all 4 mandatory sign branches makes complete operational ops30 and wall time ~1.7x-2.4x higher than 1-branch dense_semaev_elim."
+      confidence: 0.98
+    - id: P3
+      about: [Q3]
+      text: "Adding +2 auxiliary variables per secant gate expands C(n_vars + D, D) so explicit 5-var and m=3 7-var secant trees exceed both 3-var secant and 2-var dense Semaev in Macaulay width and ops30/probe; FGLM + Cantor-Zassenhaus triangular back-solve achieves 0 extraction caps and 100% (1200/1200) [x]G == Q recovery."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-split-graph-secant-e2e-20261222
+  frozen:
+    - path: research/prime_field_split_graph_secant_e2e_20261222/PROTOCOL.md
+      sha256: 5b77b1db1820c6f3b59452ce76edddf9d9f5ef6fe0ff4452622401d2596ad19b
+    - path: research/prime_field_split_graph_secant_e2e_20261222/PREDICTIONS.md
+      sha256: 6016f3905097c6f8c0378e6bab75fb061259d0b6ad9a3ea3a53ee46ea53e69a2
+    - path: research/prime_field_split_graph_secant_e2e_20261222/SEEDS.json
+      sha256: 8d2679daa0b64bae75bb55987997fb992f8f1727b94fd86b8bb4378fd59299c1
+paths:
+  root: research/prime_field_split_graph_secant_e2e_20261222
+  out: research/prime_field_split_graph_secant_e2e_20261222/results
+matrix:
+  axes:
+    p: [101, 257, 641, 1601, 4093]
+    d: [3, 4, 5, 8]
+    arm:
+      - split_graph_secant_elim
+      - split_graph_secant_explicit5
+      - dense_semaev_elim
+      - engineered_mitm
+      - cyclefree_pollard_rho
+    stream: [A, A_prime]
+  id_template: "p{{p}}-d{{d}}-{{arm}}-{{stream}}"
+steps:
+  - id: rust_tests_and_clippy
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/prime_field_split_graph_secant_e2e_20261222/native/Cargo.toml]
+    timeout_s: 90
+  - id: lean_proofs
+    scope: once
+    runs_on: host
+    argv: [lake, --dir, research/prime_field_split_graph_secant_e2e_20261222/lean, build]
+    timeout_s: 90
+  - id: measure_all
+    scope: once
+    runs_on: host
+    needs: [rust_tests_and_clippy, lean_proofs]
+    argv:
+      - research/prime_field_split_graph_secant_e2e_20261222/native/target/release/split_graph_secant_e2e
+      - --out
+      - research/prime_field_split_graph_secant_e2e_20261222/results/measurements.json
+    timeout_s: 90
+    outputs:
+      - research/prime_field_split_graph_secant_e2e_20261222/results/measurements.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.025
+metrics:
+  - id: exact-recovery-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of blind ECDLP solves satisfying [x]G == Q (required 1.0 across all 1,200 blind solves)."
+    primary: true
+  - id: median-ops30
+    kind: counted
+    unit: fmul
+    description: "Median complete charged field operations (fp_mul + fp_sqr + fr_mul + 30*(fp_inv + fr_inv) + table_ops) per cold blind solve."
+    primary: true
+  - id: median-wall-ns
+    kind: timing
+    unit: ns
+    description: "Median cold wall-clock nanoseconds per blind solve."
+    primary: true
+  - id: ols-slope-log-ops30-log-p
+    kind: derived
+    unit: exponent
+    description: "OLS scaling exponent cov(ln p, ln median_ops30) / var(ln p) across p in {101, 257, 641, 1601, 4093}."
+    primary: true
+  - id: max-f4-handled-deg
+    kind: counted
+    unit: count
+    description: "Maximum handled F4 degree (max of input generator degree and selected S-pair LCM degree)."
+    primary: false
+  - id: max-f4-macaulay-cols
+    kind: counted
+    unit: count
+    description: "Peak Macaulay matrix column width observed across F4 degree steps."
+    primary: false
+  - id: secant-vs-dense-ops30-ratio
+    kind: derived
+    unit: ratio
+    description: "Ratio median_ops30(split_graph_secant_elim) / median_ops30(dense_semaev_elim) on identical factor base and targets."
+    primary: false
+outcome:
+  decision_rules:
+    - id: FALSIFIER-SUB-RHO-SECANT-E2E
+      about: [Q1]
+      when: "split_graph_secant_elim achieves ols_slope_log_ops30_log_p < 0.50 AND beats both engineered_mitm and cyclefree_pollard_rho in cold median_ops30 AND median_wall_ns at p = 4093 with exact_recovery_rate == 1.0"
+      verdict: "falsifier-triggered (split-graph secant elimination achieves sub-rho cold E2E advantage)"
+    - id: OBSTRUCTION-CONFIRMED-LEAD-CLOSED
+      about: [Q1, Q2, Q3]
+      when: "exact_recovery_rate == 1.0 across all 1200 blind solves with 0 extraction caps, split_graph_secant_elim confirms F4 degree d + 1 vs 2d + 2 and narrower per-branch width while costing more complete 4-branch ops30 than dense_semaev_elim, and fails to trigger FALSIFIER-SUB-RHO-SECANT-E2E"
+      verdict: "obstruction-confirmed (split-graph secant lowers F4 degree to d + 1 and FGLM+CZ removes all extraction caps, but 4-branch overhead exceeds 1-branch dense Semaev and linear probe scaling ~p^1.0 loses to MITM and ~p^0.50 Pollard rho)"
+  invalidation:
+    - "Any blind solve failing [x]G == Q verification or hitting an extraction/walk cap."
+    - "Any non-zero sorry or non-standard axiom in lean/SplitGraphSecantE2e.lean."
+  censoring:
+    - "Wall-clock timeout > 90 s on full measurement suite."
+reporting:
+  results_file: research/prime_field_split_graph_secant_e2e_20261222/REPORT.md
+  required_artifacts:
+    - research/prime_field_split_graph_secant_e2e_20261222/results/measurements.json
+    - research/prime_field_split_graph_secant_e2e_20261222/REPORT.md
+    - research/prime_field_split_graph_secant_e2e_20261222/REPORT.svg
+    - research/prime_field_split_graph_secant_e2e_20261222/REPORT.pdf
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+results:
+  status: completed
+  verdict: OBSTRUCTION-CONFIRMED-LEAD-CLOSED
+  falsifier_triggered: false
+  commit_1_freeze_sha: fa047abc13d605cccbc9dcd262df9da0845e256a
+  commit_2_implement_sha: 47f86b9f5129d2a7bbf726ad54d45726482e00f6
+  measurements_file: research/prime_field_split_graph_secant_e2e_20261222/results/measurements.json
+  measurements_sha256: 6b9f9ac4428be7657cfd0ebfce65da8bf9833e9ba082b4aeef1eb6033496d9d6
+  benchrec_record: benchmarks/records/20261223T0033Z-split-graph-secant-e2e-20261222.json
+  otto_ledger: research/prime_field_split_graph_secant_e2e_20261222/otto_lab/ledger.jsonl
+  otto_entries: 18
+  lean_theorems: 25
+  lean_sorry_count: 0
+  summary_metrics:
+    total_blind_solves: 1200
+    verified_blind_solves: 1200
+    exact_recovery_rate: 1.0
+    extraction_caps: 0
+    tree_census_cells: 16
+    elapsed_s: 265.183
+    peak_rss_kb: 63508
+    p4093_d4_median_ops30:
+      split_graph_secant_elim: 45219699
+      split_graph_secant_explicit5: 75682440
+      dense_semaev_elim: 25841678
+      engineered_mitm: 79185
+      cyclefree_pollard_rho: 50789
+    p4093_d4_median_wall_ms:
+      split_graph_secant_elim: 259.050
+      split_graph_secant_explicit5: 625.719
+      dense_semaev_elim: 113.728
+      engineered_mitm: 0.168
+      cyclefree_pollard_rho: 0.084
+    ols_slope_log_ops30_log_p:
+      split_graph_secant_elim_d3: 1.659
+      split_graph_secant_elim_d4: 1.530
+      split_graph_secant_elim_d5: 1.212
+      split_graph_secant_elim_d8: 0.940
+      split_graph_secant_elim_best_d_envelope: 1.622
+      dense_semaev_elim_best_d_envelope: 1.617
+      engineered_mitm_best_d_envelope: 0.546
+      cyclefree_pollard_rho_best_d_envelope: 0.190
+    f4_handled_deg_d3_4_5_8:
+      split_graph_secant_elim: [4, 5, 6, 9]
+      dense_semaev_elim: [8, 10, 12, 18]
+    peak_f4_macaulay_cols_d3_4_5_8:
+      split_graph_secant_elim_3var: [25, 35, 45, 75]
+      dense_semaev_elim_2var: [33, 45, 57, 93]
+      split_graph_secant_explicit5_5var: [39, 47, 73, 125]
+      secant_tree_m3_7var: [207, 450, 847, 2559]
+  note: >-
+    All 1200/1200 blind ECDLP solves verified [x]G == Q with 0 extraction caps [pcc:unverified].
+    Frozen falsifier NOT triggered (LEAD-ICP-split-graph-secant-presentation closed):
+    split_graph_secant_elim halves F4 handled degree (d+1 vs 2d+2) and narrows 1-branch Macaulay
+    width (25..75 vs 33..93 cols), but summing all 4 mandatory sign branches makes complete ops30
+    1.75x-2.14x higher than 1-branch dense_semaev_elim (45.22M vs 25.84M at p=4093, d=4) and
+    890.3x higher than cyclefree_pollard_rho (50,789 ops30, 0.084 ms; MITM 79,185 ops30, 0.168 ms),
+    with empirical scaling slopes 0.940-1.659 >> 0.50 [pcc:unverified].

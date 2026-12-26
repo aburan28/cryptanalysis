@@ -29,7 +29,7 @@ env:
 
 jobs:
   diag:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-24.04' }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v7
@@ -78,11 +78,13 @@ jobs:
           git clone --filter=blob:none --no-checkout https://github.com/aburan28/crypto.git "$CRYPTO"
           python3 "$RP/restore.py" --crypto-repo "$CRYPTO" | tee "$OUT/restore.json"
 
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.RUSTUP_TOOLCHAIN }}
       - name: Build the unchanged rank-probe producer
         shell: bash
         run: |
           set -euo pipefail
-          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
           rustc --version | tee "$OUT/rustc.txt"
           (cd "$RP/online" && cargo build --release --locked --bin ic_online_rankprobe_r770)
           sha256sum "$CARGO_TARGET_DIR/release/ic_online_rankprobe_r770" | tee "$OUT/binary.sha256"
@@ -102,4 +104,4 @@ jobs:
           name: n83-k899-diag-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/n83-k899-diag/
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 7
