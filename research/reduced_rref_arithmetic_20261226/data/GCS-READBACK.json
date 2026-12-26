@@ -1,0 +1,13 @@
+{
+  "artifact_manifest_sha256": "b4b8996ed8f40f993bca9dff7be57574638e9a0b178b8e2ff88e17476ca4b4de",
+  "created_utc": "2026-12-26T10:28:17.399585+00:00",
+  "failures": [],
+  "objects_checked": 391,
+  "raw_bytes": 185827508,
+  "raw_objects": 390,
+  "remote": "gs://clyde-frog/artifacts/reduced-rref-arithmetic-20261226/v1",
+  "results_sha256": "ecc65e21ee263e447f3f608bd2d0123d9b9d94fc9f15714f10ea310b8a413d4e",
+  "run": "ladder-v1-20261226T101950Z",
+  "schema": "reduced-rref-arithmetic-gcs-readback/v1",
+  "status": "PASS"
+}
