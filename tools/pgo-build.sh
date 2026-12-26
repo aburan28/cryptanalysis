@@ -25,16 +25,6 @@ OUT="${1:?usage: pgo-build.sh <output> [workdir]}"
 WORK="${2:-/var/tmp/opencode/pgo}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SUITE="$ROOT/suite"
-# Pin the working directory to the repo root before any cargo build.  The
-# v0-mangling crate hash of an instrumented (-Cprofile-generate) build tracks
-# cargo's cwd: run from the repo root it is the hash the recorded profile was
-# collected under (this toolchain: sjMzU9Rfk8fk); run from the package dir or
-# anywhere else it is a different hash (seU0q0c2qDgK), and -Cprofile-use then
-# silently matches nothing — the "PGO" build is a plain build plus flag
-# overhead (~2M instructions deg-23) with no error.  --manifest-path does not
-# neutralise this.  Both arms are built from this one cwd, so pinning it makes
-# the recipe independent of where the script is invoked from (tick 209/210).
-cd "$ROOT"
 
 export PATH="$HOME/.cargo/bin:$HOME/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin:$PATH"
 RUSTUP="${RUSTUP:-$HOME/.cargo/bin/rustup}"
