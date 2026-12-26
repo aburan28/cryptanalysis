@@ -1,0 +1,48 @@
+{
+  "study_id": "PRIME-KOBLITZ-SUBFIELD-FROBENIUS-TAU-ORBIT-EC-WALL-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T16:20:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 2026122510503,
+  "streams": {
+    "panel1_koblitz_targets": 2026122510511,
+    "panel1_koblitz_walks": 2026122510512,
+    "panel1_koblitz_orbits": 2026122510513,
+    "panel2_tnaf_scalars": 2026122510521,
+    "panel3a_fp_curve_gen": 2026122510531,
+    "panel3a_fp_points": 2026122510532,
+    "panel3a_fp3_lift": 2026122510533,
+    "panel3b_fp_rho_targets": 2026122510541,
+    "panel3b_fp_rho_walks": 2026122510542
+  },
+  "panel1_koblitz_curves": [
+    { "m": 11, "a": 1, "mu": 1, "poly_hex": "0x805", "cofactor": 2, "order": 991 },
+    { "m": 13, "a": 0, "mu": -1, "poly_hex": "0x201b", "cofactor": 4, "order": 2003 },
+    { "m": 17, "a": 1, "mu": 1, "poly_hex": "0x20009", "cofactor": 2, "order": 65587 },
+    { "m": 19, "a": 1, "mu": 1, "poly_hex": "0x80027", "cofactor": 2, "order": 262543 }
+  ],
+  "panel1_params": {
+    "targets_per_curve": 16,
+    "orbit_audit_points_per_curve": 100,
+    "rho_walk_width": 64
+  },
+  "panel2_params": {
+    "tnaf_scalars_per_curve": 160
+  },
+  "panel3_fp_curve_bits": [
+    12, 12, 12, 12,
+    13, 13, 13, 13,
+    14, 14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16,
+    17, 17, 17, 17,
+    18, 18, 18, 18
+  ],
+  "panel3_params": {
+    "cold_points_per_curve": 1000,
+    "fp3_lift_curves": 16,
+    "fp3_points_per_curve": 100,
+    "rho_targets_per_curve": 4,
+    "rho_walk_width": 64
+  }
+}
