@@ -1,0 +1,167 @@
+{
+  "branch": "research/prime-cyclotomic-bk-torsion-field-20261225",
+  "closed_utc": "2026-12-26T13:11:20+00:00",
+  "commands": [
+    {
+      "argv": [
+        "timeout",
+        "30",
+        "research/prime_field_cyclotomic_bk_torsion_field_20261225/native/target/release/prime_cyclotomic_bk_wall",
+        "--seeds",
+        "research/prime_field_cyclotomic_bk_torsion_field_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-cyclotomic-bk-torsion-field/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T13:07:50+00:00",
+      "wall_s": 0.213
+    }
+  ],
+  "commit": "bd26f259a4307348ce2ea8ac86f736f220228338",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T13:07:50+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-cyclotomic-bk-torsion-field"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1307Z-prime-cyclotomic-bk-torsion-field",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 20,
+      "name": "fp_ic_ols_slope",
+      "note": "Panel 1B live F_p* rational-reconstruction index calculus OLS slope across 20 safe primes (14b..26b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.266833,
+        0.408958
+      ],
+      "unit": "ratio",
+      "value": 0.337895
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 16,
+      "name": "bk_small_k_verified_rate",
+      "note": "Panel 2 Balasubramanian-Koblitz small-k control: 8/8 k=2 + 8/8 ordinary k=3 MNT full torsion & Weil pairing",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 28,
+      "name": "cold_k_over_n_median",
+      "note": "Panel 3A median k/N across 28 unfiltered cold prime-order E(F_p) curves (12b..18b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.499996
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "cold_elem_bits_ols_slope",
+      "note": "Panel 3A/4 single-element bit size k*ceil(log2 p) OLS slope vs N across 28 cold curves",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.88299,
+        1.475704
+      ],
+      "unit": "ratio",
+      "value": 1.179347
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 28000,
+      "name": "cold_norm_trivial_rate",
+      "note": "Panel 3B exact F_p norm triviality N_{F_{p^d}/F_p}(x(Q)) == x(Q)^d mod p (112,000/112,000 evals, d=2,3,5,6)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28000,
+      "name": "cold_mi_bc_bits",
+      "note": "Panel 3B Miller-Madow bias-corrected MI (bits) between Gaussian-period/cyclotomic-coset features and secret scalar",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.001055
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "cold_rho_w16_ols_slope",
+      "note": "Panel 4 W=16 Pollard rho verified 112/112 cold solves across 28 curves (12b..18b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.398728,
+        0.556802
+      ],
+      "unit": "ratio",
+      "value": 0.477765
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 4,
+      "name": "bk_18b_elem_bits_vs_rho_steps",
+      "note": "Panel 4 mean ratio of single F_p(E[N]) element bit size vs W=16 Pollard rho steps at 18b",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 3711.7
+    }
+  ],
+  "problem": "prime-field-ecdlp",
+  "raw": [
+    {
+      "bytes": 19480,
+      "path": "benchmarks/20261225-prime-cyclotomic-bk-torsion-field/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/aa/aae31c847b2ea5a5fb07ea44cd521dd4c20bcfc993dadff2cd3abcac6031c3fc",
+      "sha256": "aae31c847b2ea5a5fb07ea44cd521dd4c20bcfc993dadff2cd3abcac6031c3fc",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_cyclotomic_bk_torsion_field_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_cyclotomic_bk_torsion_field_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-cyclotomic-bk-torsion-field",
+  "status": "measured",
+  "summary": "EXP-PCYC-001 closed obstruction: P1A 160/160 Gaussian periods; P1B 2000/2000 F_p6 norm homomorphisms + 20/20 CRT + 20/20 F_p* IC (OLS 0.3379); P2 16/16 BK small-k Weil pairings; P3/4 28/28 cold curves gcd(N,p-1)=1, 0/28 k<=32, med k/N=0.5000, 0/336 Phi_d hits, 28000/28000 norm triviality, MI_bc=0.001055b, 112/112 W=16 rho (OLS 0.4778), 28/28 BK floor loses, 0/28 probe solves; Lean 4 154 thms (0 sorry)",
+  "validation": null
+}
