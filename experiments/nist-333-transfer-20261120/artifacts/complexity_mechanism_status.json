@@ -1,0 +1,57 @@
+{
+  "accepted_route": {
+    "admitted": false,
+    "complete_exponent_in_p": 1.0,
+    "mechanism_type": "same_field_tian_diem",
+    "name": "accepted same-field P-224/P-256 plane-quartic route",
+    "reason": "mechanism does not change the accepted field-size or relation exponent; complete exponent 1 is not below rho exponent 1/2",
+    "rho_exponent_in_p": 0.5,
+    "stage_exponents_in_p": {
+      "construction": 0.0,
+      "destination": 1.0,
+      "recovery": 0.0,
+      "transfer": 0.0
+    }
+  },
+  "admissible_next_mechanisms": [
+    {
+      "acceptance": "complete max-stage exponent alpha*beta and transfer/recovery exponents all below 1/2, with explicit NIST-subgroup certificate",
+      "type": "smaller_base_field"
+    },
+    {
+      "acceptance": "same-field complete relation/linear-algebra/descent exponent below 1/2, not a constant-factor Diem variant",
+      "type": "new_genus3_relations"
+    }
+  ],
+  "baseline": {
+    "algorithm": "generic Pollard rho in the prime-order NIST subgroup",
+    "exponent_in_p": 0.5
+  },
+  "format": "nist-transfer-complexity-mechanism-status-v1",
+  "literature_screen": [
+    {
+      "disposition": "exponent 1 in p when q=p; rejected against rho",
+      "reference": "https://eprint.iacr.org/2005/119",
+      "result": "heuristic soft-O(q) for non-hyperelliptic genus-three plane quartics"
+    },
+    {
+      "disposition": "does not change the p exponent",
+      "reference": "https://eprint.iacr.org/2014/346",
+      "result": "constant-factor/time-memory variants remain approximately q time"
+    },
+    {
+      "disposition": "not a fixed-genus-three, q=p exponent below 1/2",
+      "reference": "https://arxiv.org/abs/cs/0703032",
+      "result": "L(1/3+epsilon) applies to growing-genus low-degree families"
+    },
+    {
+      "disposition": "g=3 gives exponent 4/3 in q, worse than Diem here",
+      "reference": "https://arxiv.org/abs/math/0606607",
+      "result": "rigorous generic fixed-genus bound soft-O(q^(2-2/g))"
+    }
+  ],
+  "nonclaim": "absence from this bounded screen is not a proof that no such algorithm exists",
+  "prime_field_observation": "F_p for prime p has no proper subfield; a smaller-base-field route must construct a different object over F_q and an explicit subgroup-preserving correspondence, not merely redescribe the accepted F_p quartic",
+  "search_result": "no qualifying exponent-changing mechanism identified in the bounded primary-source screen",
+  "standing": "modeled; no wall-time measurement and no speedup claim"
+}

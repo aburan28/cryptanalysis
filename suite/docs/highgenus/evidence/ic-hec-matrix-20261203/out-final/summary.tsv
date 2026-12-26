@@ -1,0 +1,15 @@
+hyperelliptic	0	162.32	sweep --models hyperelliptic --genera 2..32
+hyperelliptic-rho	0	19.06	sweep --models hyperelliptic --genera 2..12 --rho
+quartics-rho	0	8.24	sweep --models picard,quartic-y4,plane-quartic,c34 --genera 3 --rho
+trigonal-2-12	0	193.29	sweep --models trigonal --genera 2..12
+super-m3-2-20	0	495.95	sweep --models superelliptic --m 3 --genera 2..20
+trigonal-13-22	0	837.83	sweep --models trigonal --genera 13..22
+super-m4-2-29	0	1614.26	sweep --models superelliptic --m 4 --genera 2..29
+trigonal-23-27	0	1374.51	sweep --models trigonal --genera 23..27
+super-m4-30-32	0	2809.76	sweep --models superelliptic --m 4 --genera 30..32
+super-default-2-20	0	1516.10	sweep --models superelliptic --genera 2..20
+trigonal-28-32	0	4459.66	sweep --models trigonal --genera 28..32
+three-point	0	203.15	sweep --models three-point --genera 3,5
+super-m3-21-32	0	1727.75	sweep --models superelliptic --m 3 --genera 21..32 --max-seconds 600
+super-default-29-32	0	16.69	sweep --models superelliptic --genera 29..32 --max-seconds 600
+super-default-21-28	124	3000.01	sweep --models superelliptic --genera 21..28 --max-seconds 600

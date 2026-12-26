@@ -1,0 +1,345 @@
+{
+  "schema": "cheon-screen-set.compact-evidence/v1",
+  "study_id": "CHEON-SCREEN-SET-20261215",
+  "standing": "[pcc:unverified]",
+  "producer_side_validation": true,
+  "independent_verification": false,
+  "raw_sha256": "fb8c9e7e17bb147e8926b01bf9542c881de7a44a8be60ce92e9537076b83c616",
+  "replay_sha256": "fb8c9e7e17bb147e8926b01bf9542c881de7a44a8be60ce92e9537076b83c616",
+  "replay_byte_identical": true,
+  "replay_method": "the complete deterministic panel ran twice in full, sequentially (one process per run); the two documents are byte-identical. A third foreground run (timing control, disclosed) produced the same digest again. The second run is repeatability, not independent replication.",
+  "summary": {
+    "P1_arms_identical_holds": true,
+    "P1_frozen_continuity": "delegated to the committed validation script against the frozen tail-screen reference",
+    "P2_subset_monotonicity_holds": true,
+    "P3_tail_reduction_holds": true,
+    "P4_stack_holds": true,
+    "P5_targets_identical_holds": true,
+    "all_valid": true,
+    "primes": 8
+  },
+  "per_prime_compact": [
+    {
+      "p": 31,
+      "phase": "development",
+      "relations": 0,
+      "tail_by_arm": {
+        "A": 0,
+        "D": 0,
+        "E": 0,
+        "F": 0
+      },
+      "rejections_by_arm": {
+        "A": 0,
+        "D": 0,
+        "E": 0,
+        "F": 0
+      },
+      "passed_by_arm": {
+        "A": 0,
+        "D": 0,
+        "E": 0,
+        "F": 0
+      },
+      "cert": {
+        "cells_screened": 0,
+        "dev_rational_agreements": 0,
+        "dev_rational_rechecks": 0,
+        "fires": 0,
+        "inconclusive": 0,
+        "mod_add_calls": 0,
+        "skips": 0
+      }
+    },
+    {
+      "p": 43,
+      "phase": "development",
+      "relations": 16,
+      "tail_by_arm": {
+        "A": 43176,
+        "D": 26544,
+        "E": 26544,
+        "F": 20944
+      },
+      "rejections_by_arm": {
+        "A": 116,
+        "D": 152,
+        "E": 152,
+        "F": 152
+      },
+      "passed_by_arm": {
+        "A": 92,
+        "D": 56,
+        "E": 56,
+        "F": 56
+      },
+      "cert": {
+        "cells_screened": 56,
+        "dev_rational_agreements": 56,
+        "dev_rational_rechecks": 56,
+        "fires": 56,
+        "inconclusive": 0,
+        "mod_add_calls": 1232,
+        "skips": 0
+      }
+    },
+    {
+      "p": 59,
+      "phase": "held_out",
+      "relations": 2,
+      "tail_by_arm": {
+        "A": 960,
+        "D": 960,
+        "E": 960,
+        "F": 760
+      },
+      "rejections_by_arm": {
+        "A": 0,
+        "D": 0,
+        "E": 0,
+        "F": 0
+      },
+      "passed_by_arm": {
+        "A": 2,
+        "D": 2,
+        "E": 2,
+        "F": 2
+      },
+      "cert": {
+        "cells_screened": 2,
+        "dev_rational_agreements": 0,
+        "dev_rational_rechecks": 0,
+        "fires": 2,
+        "inconclusive": 0,
+        "mod_add_calls": 44,
+        "skips": 0
+      }
+    },
+    {
+      "p": 83,
+      "phase": "held_out",
+      "relations": 0,
+      "tail_by_arm": {
+        "A": 0,
+        "D": 0,
+        "E": 0,
+        "F": 0
+      },
+      "rejections_by_arm": {
+        "A": 0,
+        "D": 0,
+        "E": 0,
+        "F": 0
+      },
+      "passed_by_arm": {
+        "A": 0,
+        "D": 0,
+        "E": 0,
+        "F": 0
+      },
+      "cert": {
+        "cells_screened": 0,
+        "dev_rational_agreements": 0,
+        "dev_rational_rechecks": 0,
+        "fires": 0,
+        "inconclusive": 0,
+        "mod_add_calls": 0,
+        "skips": 0
+      }
+    },
+    {
+      "p": 101,
+      "phase": "held_out",
+      "relations": 1,
+      "tail_by_arm": {
+        "A": 52272,
+        "D": 32868,
+        "E": 31020,
+        "F": 27268
+      },
+      "rejections_by_arm": {
+        "A": 144,
+        "D": 186,
+        "E": 190,
+        "F": 186
+      },
+      "passed_by_arm": {
+        "A": 98,
+        "D": 56,
+        "E": 56,
+        "F": 56
+      },
+      "cert": {
+        "cells_screened": 60,
+        "dev_rational_agreements": 0,
+        "dev_rational_rechecks": 0,
+        "fires": 56,
+        "inconclusive": 0,
+        "mod_add_calls": 1232,
+        "skips": 4
+      }
+    },
+    {
+      "p": 103,
+      "phase": "held_out",
+      "relations": 4,
+      "tail_by_arm": {
+        "A": 22412,
+        "D": 15020,
+        "E": 13172,
+        "F": 12020
+      },
+      "rejections_by_arm": {
+        "A": 38,
+        "D": 54,
+        "E": 58,
+        "F": 54
+      },
+      "passed_by_arm": {
+        "A": 48,
+        "D": 32,
+        "E": 28,
+        "F": 32
+      },
+      "cert": {
+        "cells_screened": 32,
+        "dev_rational_agreements": 0,
+        "dev_rational_rechecks": 0,
+        "fires": 30,
+        "inconclusive": 2,
+        "mod_add_calls": 678,
+        "skips": 0
+      }
+    },
+    {
+      "p": 107,
+      "phase": "held_out",
+      "relations": 4,
+      "tail_by_arm": {
+        "A": 11252,
+        "D": 9404,
+        "E": 5708,
+        "F": 7404
+      },
+      "rejections_by_arm": {
+        "A": 26,
+        "D": 30,
+        "E": 38,
+        "F": 30
+      },
+      "passed_by_arm": {
+        "A": 24,
+        "D": 20,
+        "E": 12,
+        "F": 20
+      },
+      "cert": {
+        "cells_screened": 20,
+        "dev_rational_agreements": 0,
+        "dev_rational_rechecks": 0,
+        "fires": 20,
+        "inconclusive": 0,
+        "mod_add_calls": 440,
+        "skips": 0
+      }
+    },
+    {
+      "p": 109,
+      "phase": "held_out",
+      "relations": 0,
+      "tail_by_arm": {
+        "A": 0,
+        "D": 0,
+        "E": 0,
+        "F": 0
+      },
+      "rejections_by_arm": {
+        "A": 0,
+        "D": 0,
+        "E": 0,
+        "F": 0
+      },
+      "passed_by_arm": {
+        "A": 0,
+        "D": 0,
+        "E": 0,
+        "F": 0
+      },
+      "cert": {
+        "cells_screened": 0,
+        "dev_rational_agreements": 0,
+        "dev_rational_rechecks": 0,
+        "fires": 0,
+        "inconclusive": 0,
+        "mod_add_calls": 0,
+        "skips": 0
+      }
+    }
+  ],
+  "target_controls": [
+    {
+      "p": 31,
+      "identical": true,
+      "arm_a_all_correct": true,
+      "arm_f_all_correct": true,
+      "arm_a_recovered": 0,
+      "arm_f_recovered": 0
+    },
+    {
+      "p": 43,
+      "identical": true,
+      "arm_a_all_correct": true,
+      "arm_f_all_correct": true,
+      "arm_a_recovered": 4,
+      "arm_f_recovered": 4
+    },
+    {
+      "p": 59,
+      "identical": true,
+      "arm_a_all_correct": true,
+      "arm_f_all_correct": true,
+      "arm_a_recovered": 2,
+      "arm_f_recovered": 2
+    },
+    {
+      "p": 83,
+      "identical": true,
+      "arm_a_all_correct": true,
+      "arm_f_all_correct": true,
+      "arm_a_recovered": 0,
+      "arm_f_recovered": 0
+    },
+    {
+      "p": 101,
+      "identical": true,
+      "arm_a_all_correct": true,
+      "arm_f_all_correct": true,
+      "arm_a_recovered": 5,
+      "arm_f_recovered": 5
+    },
+    {
+      "p": 103,
+      "identical": true,
+      "arm_a_all_correct": true,
+      "arm_f_all_correct": true,
+      "arm_a_recovered": 4,
+      "arm_f_recovered": 4
+    },
+    {
+      "p": 107,
+      "identical": true,
+      "arm_a_all_correct": true,
+      "arm_f_all_correct": true,
+      "arm_a_recovered": 4,
+      "arm_f_recovered": 4
+    },
+    {
+      "p": 109,
+      "identical": true,
+      "arm_a_all_correct": true,
+      "arm_f_all_correct": true,
+      "arm_a_recovered": 0,
+      "arm_f_recovered": 0
+    }
+  ]
+}

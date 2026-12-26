@@ -1,0 +1,20 @@
+{
+  "schema": "a3-pkm-export-preflight/v1",
+  "passed": true,
+  "working_directory": "/workspace/cryptanalysis",
+  "repository_head": "a250e07c6c4258adcc7766196469f93901e72402",
+  "source_last_change_commit": "c7828569cef235c693df750c55f5e7632d8b66ab",
+  "source_sha256": "d40c98ca130d9fbd7aad973d27370452ca3fe895c4c4a32d03542e255fa6c27e",
+  "lock_sha256": "6b70dc83b9bcd77f4d10171643fce9e66e1ce072a47b8fd9a7c0ee4e80bab6ab",
+  "binary_sha256": "3a3cfdeb44a10cf200110420605194b719216c1b7322a7d948b9303f671ff6a4",
+  "binary_executable": true,
+  "attempt_directory_created": true,
+  "systems_directory_created": true,
+  "systems_directory_empty": true,
+  "output_paths_absent": true,
+  "mem_available_kib": 16102020,
+  "watchdog_mem_gib": 4,
+  "watchdog_wall_seconds": 1800,
+  "launches_allowed": 1,
+  "retry_allowed": false
+}

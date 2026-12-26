@@ -1,0 +1,815 @@
+Index Calculus in Class Groups of
+Plane Curves of Small Degree
+Claus Diem
+University of Leipzig
+
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.1/33
+
+Motivation
+Additionally to the DLP in elliptic curves, the DLP in class
+groups of hyperelliptic curves has been suggested as a
+cryptographic primitive.
+
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.2/33
+
+Motivation
+Additionally to the DLP in elliptic curves, the DLP in class
+groups of hyperelliptic curves has been suggested as a
+cryptographic primitive.
+However, it is well known that one can attack the DLP in
+class groups (Jacobian groups / Picard groups) of
+hyperelliptic curves via index calculus.
+
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.2/33
+
+Motivation
+Additionally to the DLP in elliptic curves, the DLP in class
+groups of hyperelliptic curves has been suggested as a
+cryptographic primitive.
+However, it is well known that one can attack the DLP in
+class groups (Jacobian groups / Picard groups) of
+hyperelliptic curves via index calculus.
+State of the art: Such attacks are more efficient than
+generic attacks if the genus is ≥ 3.
+
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.2/33
+
+Motivation
+Additionally to the DLP in elliptic curves, the DLP in class
+groups of hyperelliptic curves has been suggested as a
+cryptographic primitive.
+However, it is well known that one can attack the DLP in
+class groups (Jacobian groups / Picard groups) of
+hyperelliptic curves via index calculus.
+State of the art: Such attacks are more efficient than
+generic attacks if the genus is ≥ 3.
+What about non-hyperelliptic curves?
+
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.2/33
+
+Why is this important?
+1. The DLP in class groups of non-hyperelliptic genus 3
+curves has been suggested as a cryptographic primitive.
+- Basiri, Enge, Faugère, Gürel. The arithmetic of Jacobian
+groups of superelliptic cubics (Math. Comp, 2005)
+- Basiri, Enge, Faugère, Gürel. Implementing the Arithmetic
+of C3,4 -curves. ANTS VI (2004)
+- Flon, Oyono. Fast arithmetic on Jacobians of Picard
+curves. PKC (2004)
+- Koike, Weng. Construction of CM-Picard curves.
+(Math. Comp. 2004)
+- Bauer, Teske, Weng. Point Counting on Picard Curves in
+Large Characteristic. (Math. Comp.)
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.3/33
+
+Why is this important?
+2. It is sometimes possible to transfer the DLP in elliptic
+curves or in class groups of hyperelliptic curves over Fqn to
+the DLP in class groups of curves of higher genus over Fq .
+The idea is: If the genus of the resulting curve is not too
+large, it should be more efficient to attack the resulting DLP
+via index calculus than the original one with generic
+methods.
+Examples of such attacks:
+- GHS
+- work by D. & Scholten (talk at last ECC).
+Very often the resulting curve is not hyperelliptic anymore.
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.4/33
+
+General result (informally)
+An observation.
+There is no principal problem in adapting the well known
+index calculus algorithms from hyperelliptic curves to
+arbitrary curves.
+Heuristically, the running times stay the same except maybe
+for logarithmic factors.
+
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.5/33
+
+General result (informally)
+An observation.
+There is no principal problem in adapting the well known
+index calculus algorithms from hyperelliptic curves to
+arbitrary curves.
+Heuristically, the running times stay the same except maybe
+for logarithmic factors.
+General result.
+The DLP in class groups of non-hyperelliptic curves of small
+genus can often be solved faster than the DLP in class
+groups of hyperelliptic curves of the same genus over the
+same field.
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.5/33
+
+The case of genus 3 curves
+Let us consider genus 3 curves over Fq .
+- The rho method: Õ(q 3/2 ).
+
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.6/33
+
+The case of genus 3 curves
+Let us consider genus 3 curves over Fq .
+- The rho method: Õ(q 3/2 ).
+- Gaudry’s algorithm with optimal factor base (the algorithm
+by Gaudry and Harley): Õ(q 3/2 ).
+
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.6/33
+
+The case of genus 3 curves
+Let us consider genus 3 curves over Fq .
+- The rho method: Õ(q 3/2 ).
+- Gaudry’s algorithm with optimal factor base (the algorithm
+by Gaudry and Harley): Õ(q 3/2 ).
+- ... with double large prime variation: Õ(q 4/3 ) (Gaudry,
+Thériault, Thomé).
+
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.6/33
+
+The case of genus 3 curves
+Let us consider genus 3 curves over Fq .
+- The rho method: Õ(q 3/2 ).
+- Gaudry’s algorithm with optimal factor base (the algorithm
+by Gaudry and Harley): Õ(q 3/2 ).
+- ... with double large prime variation: Õ(q 4/3 ) (Gaudry,
+Thériault, Thomé).
+For non-hyperelliptic genus 3 curves one can obtain Õ(q)
+(heuristically).
+
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.6/33
+
+Why?
+Why can one obtain better results for non-hyperelliptic
+curves?
+
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.7/33
+
+Why?
+Why can one obtain better results for non-hyperelliptic
+curves?
+One can exploit the fact that non-hyperelliptic curves can
+often be defined by equations of a smaller degree.
+For example: Non-hyperelliptic genus 3 curves can be
+defined by equations of degree 4. But hyperelliptic genus 3
+curves can only be defined by equations of degree 5 or
+higher.
+
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.7/33
+
+More generally ...
+Let us consider curves of a fixed genus g defined by
+equations of a fixed degree d ≥ 4. Then we have
+heuristically:
+Gaudry’s algorithm with optimal factor base + double large
+prime variation:
+Õ(q
+
+2− g2
+
+).
+
+New algorithm (also with double large prime variation):
+Õ(q
+
+2
+2− d−2
+
+).
+
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.8/33
+
+More generally ...
+Let us consider curves of a fixed genus g defined by
+equations of a fixed degree d ≥ 4. Then we have
+heuristically:
+Gaudry’s algorithm with optimal factor base + double large
+prime variation:
+Õ(q
+
+2− g2
+
+).
+
+New algorithm (also with double large prime variation):
+Õ(q
+
+2
+2− d−2
+
+).
+
+Moreover, every “sufficiently general” curve of genus g can
+be defined by an equation of degree d + 1. This gives a
+running time of
+Õ(q
+
+2
+2− g−1
+
+).
+
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.8/33
+
+Arithmetic in class groups of curves
+1. We consider curves C/Fq represented by possibly
+singular plane models Cpm of a fixed degree d. The
+defining equation is F (X, Y, Z) = 0.
+2. Points on C are given by their coordinates (x, y, z).
+
+3. Divisors on C are given as formal sums of points (over
+extension fields) (“free representation”).
+4. Let us fix a point P0 ∈ C(Fq ). By the Theorem of
+Riemann-Roch every element in Cl0 (C/Fq ) is given by
+D − gP0 for some divisor D of degree g = g(C).
+“Usually”, the divisor D is unique.
+
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.9/33
+
+Arithmetic in class groups
+Proposition Let us consider curves represented by plane
+models of a fixed degree over finite fields Fq with a fixed
+point P0 ∈ C(Fq ). Then the arithmetic in Cl0 (C/Fq ) can be
+performed in randomized polynomial time in log(q).
+This means: Given two divisors D1 , D2 of degree g in free
+representation, one can calculate a third divisor D3 of
+degree g in free representation with
+([D1 ] − g[P0 ]) + ([D2 ] − g[P0 ]) = [D3 ] − g[P0 ] ,
+
+i.e. with
+D1 + D2 ∼ D3 + gP0
+
+in randomized polynomial time in log(q).
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.10/33
+
+The algorithm by Gaudry and Harley
+Let C/Fq and P0 ∈ C(Fq ) be as above. Let a, b ∈ Cl0 (C/Fq )
+with b ∈ hai.
+The goal is to find an x ∈ N with x · a = b.
+
+We assume that ` := #hai is known.
+Let r ∈ (0, 1].
+
+1. Fix a factor base F = {F1 , F2 , . . .} ⊂ C(Fq ) of size ≈ q r .
+
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.11/33
+
+The algorithm by Gaudry and Harley
+2. Construct a sparse matrix R over Z/`Z as follows:
+For i = 1, . . . , #F + 1 do:
+{ Select αi , βi ∈ Z/`Z independently and uniformly randomly
+and calculate Di with
+[Di ] − g[P0 ] = αi a + βi b .
+
+Repeat this until
+Di =
+
+X
+
+ri,j Fj .
+
+j
+
+(Now
+
+P
+
+ri,j [Fj ] − g[P0 ] = αi a + βi b.)
+
+Store (ri,j )j as the i-th row of R. }
+
+3. Calculate a random element γ ∈ ker(Rt ), i.e. γR = 0.
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.12/33
+
+The algorithm by Gaudry and Harley
+We now have
+(
+P
+
+i γi ·
+
+P
+
+P
+
+i γi α i ) · a + (
+
+P
+
+Assume that (
+
+i γi β i ) · b =
+
+i γi · (αi · a + βi b) =
+
+j ri,j ([Fj ] − [P0 ]) =
+
+P
+
+P
+
+P
+
+i,j γi ri,j · ([Fj ] − [P0 ]) = 0.
+
+−1 ∈ (Z/`Z)∗ . Then it follows:
+γ
+β
+)
+i
+i
+i
+
+b = −(
+
+X
+i
+
+γi β i )
+
+−1
+
+·(
+
+X
+i
+
+γi α i ) · a
+
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.13/33
+
+The algorithm by Gaudry and Harley
+We now have
+(
+P
+
+i γi ·
+
+P
+
+P
+
+i γi α i ) · a + (
+
+P
+
+Assume that (
+
+i γi β i ) · b =
+
+i γi · (αi · a + βi b) =
+
+j ri,j ([Fj ] − [P0 ]) =
+
+P
+
+P
+
+P
+
+i,j γi ri,j · ([Fj ] − [P0 ]) = 0.
+
+−1 ∈ (Z/`Z)∗ . Then it follows:
+γ
+β
+)
+i
+i
+i
+
+b = −(
+|
+
+X
+i
+
+γi β i )
+
+−1
+
+{z
+x
+
+·(
+
+X
+i
+
+γi αi ) ·a.
+}
+
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.13/33
+
+The algorithm by Gaudry and Harley
+The probability that a divisor of degree g splits completely
+into rational points is asymptotically (for fixed g )
+1
+.
+g!
+
+The probability that a completely split divisor is “smooth”
+(i.e. it is the sum of elements of the factor base) is (roughly)
+
+g
+#F
+#C(Fq )
+which is asymptotically
+q g·(r−1) .
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.14/33
+
+The algorithm by Gaudry and Harley
+This means that we can expect:
+We have to generate g! · q g·(1−r) · q r relations until R has
+more rows than columns. For fixed g the total running time is
+Õ(q g·(1−r) · q r + q 2r ) .
+
+For r = g/(g + 1) we obtain
+Õ(q
+
+g
+2· g+1
+
+) = Õ(q
+
+2
+2− g+1
+
+).
+
+(This running time can be proven for cyclic class groups.)
+
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.15/33
+
+Our variant
+We have a running time of
+Õ(q
+
+2
+2− g+1
+
+).
+
+We now show that with a variant of this algorithm one can
+obtain heuristically a running time of
+Õ(q
+
+2
+2− d−1
+
+).
+
+(This is without double large prime variation.)
+
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.16/33
+
+Our variant
+Let C/Fq be as above, and let F = {F1 , F2 , . . .} ⊂ C(Fq ) be a
+“factor base”.
+Note: If h ∈ Fq (C) with
+div(h) =
+
+X
+
+rj F j ,
+
+j
+
+then we have the relation
+X
+rj [Fj ] = 0 ∈ Cl0 (C/Fq ) .
+j
+
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.17/33
+
+Our variant
+Let Cpm be the fixed plane model of C . Let us (for simplicity)
+assume that Cpm is non-singular “at infinity”.
+Let D∞ be the intersection of Cpm with the line Z = 0
+(deg(D) = d).
+
+Let L(X, Y, Z) = λX + µY + νZ with λ, µ, ν ∈ Fq . Let D be the
+intersection of L(X, Y, Z) = 0 with Cpm . Let us again assume
+that the intersection does not contain singular points.
+Now D and D∞ are both divisors on C , and we have
+X
+Y
+L(X, Y, Z)
+div(λ + µ + ν) = div(
+) = D − D∞ .
+Z
+Z
+Z
+
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.18/33
+
+Our variant
+We want D to be smooth, i.e. L(X, Y, Z) to pass only
+through points of the factor base.
+Note: This implies that L(X, Y, Z) passes through two points
+of the factor base, thus we can restrict our attention to lines
+passing through two points of the factor base.
+The algorithm is as follows: Fix some number r ∈ (0, 1].
+
+1. Find relations of the form
+X
+X
+[Pi ] − g[P0 ] = αa,
+[Pi0 ] − g[P0 ] = βb.
+i
+
+i
+
+2. Fix the factor base F ⊂ C(Fq ) without singular points with
+#F ≈ q r , and include thereby P0 , Pi , Pi0 into F .
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.19/33
+
+Our variant
+3. Construct a matrix R over Z/`Z as follows:
+Consider a line L(X, Y, Z) = 0 through two points of F . Let
+D be the intersection (deg(D) = d).
+If D splits over the factor base, store a corresponding row
+for R.
+Repeat this until all lines are exhausted or the matrix R has
+more different rows than non-zero columns.
+4. Calculate a random element γ ∈ ker(Rt ).
+
+Now γ1 αa + γ2 βb = 0. If γ2 6= 0, we have a solution to the
+DLP.
+
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.20/33
+
+Complexity of our variant
+Complexity estimates for a fixed d.
+Finding relations for αa and βb can be done in polynomial
+time in log(q).
+
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.21/33
+
+Complexity of our variant
+Complexity estimates for a fixed d.
+Finding relations for αa and βb can be done in polynomial
+time in log(q).
+Heuristically, the probability that the divisor of a line through
+two points of the factor base splits fully over the factor base
+is equal to the probability that a divisor of degree d − 2 on
+C/Fq splits completely over the factor base.
+This probability is
+
+1
+q (d−2)·(r−1)
+(d − 2)!
+
+asymptotically for fixed d.
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.21/33
+
+Complexity of our variant
+We want to generate more different completely split lines
+than elements of the factor base.
+On the basis of the heuristic probability above, one can
+prove:
+This is the case if
+r
+
+#F ≈ q ≤ d!
+
+1
+d−1
+
+·q
+
+1
+1− d−1
+
+.
+
+If we have equality, we obtain a running time of
+Õ(q
+
+2
+2− d−1
+
+)
+
+for both the relation generation and the linear algebra part.
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.22/33
+
+Our variant
+Warning. The algorithm only works if d! > q .
+Asymptotically for fixed d, this is no problem.
+
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.23/33
+
+Double large prime variation
+One can use a double large prime variation for both the
+algorithm by Gaudry-Harley and our algorithm.
+Idea of double large prime variation:
+Consider relations of the form
+X
+rj [Fj ] + [P ] + [Q] − g[P0 ] = αa + βb
+j
+
+or
+
+X
+j
+
+rj [Fj ] + [P ] + [Q] − [D∞ ] = 0
+
+with P, Q ∈ C(Fq ). (The set C(Fq ) − F is called the set of
+large primes.)
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.24/33
+
+Double large prime variation
+·
+
+We construct a graph of large prime variation on L ∪ {∗}:
+
+1. If we have a relation with two large primes P and Q, we
+insert the points P and Q as vertices into the graph of
+large prime variation as well as an edge from P to Q
+(with the data for (rj )j , α, β ).
+2. If we have a relation with one large prime P , we insert
+an edge from ∗ to P .
+
+... provided we do not obtain a cycle.
+
+If we would obtain a cycle containing ∗, we cancel all large
+primes and thus have a relation over the factor base.
+
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.25/33
+
+The result
+We have the following heuristic result:
+Let us consider the DLP in class groups of curves
+represented by plane models of a fixed degree d ≥ 4. Then
+“essentially all” instances of the DLP in such groups can be
+solved in an expected running time of
+Õ(q
+
+2
+2− d−2
+
+).
+
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.26/33
+
+Experimental results by E. Thomé
+Emmanuel Thomé has implemented both
+- the algorithm by Gaudry-Harley with double large prime
+variation for hyperelliptic genus 3 curves
+- the new algorithm with double large prime variation for
+non-hyperelliptic genus 3 curves.
+For hyperelliptic curves the largest experiment was for
+q = 227 .
+For non-hyperelliptic curves the largest experiment was for
+q = 231 .
+
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.27/33
+
+Experimental results by E. Thomé
+Some data:
+For the hyperelliptic genus 3 curve, q = 227 :
+Factor base: ≈ 130 000 elements
+
+CPU time for relation search: 9 days.
+
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.28/33
+
+Experimental results by E. Thomé
+Some data:
+For the hyperelliptic genus 3 curve, q = 227 :
+Factor base: ≈ 130 000 elements
+
+CPU time for relation search: 9 days.
+
+For the non-hyperelliptic genus 3 curve, q = 231 :
+Factor base: ≈ 88 000 elements
+
+CPU time for relation search: 1 day.
+
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.28/33
+
+Plane models of small degree
+Let C/Fq be some curve. We want to find plane models of
+small degree.
+First approach:
+Let D∞ be a random divisor of degree g + 2. Then the
+complete linear system |D∞ | “should” define a map
+C −→ P2 which is birational to its image, and the image then
+has degree g + 2. Experimentally, this always works.
+
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.29/33
+
+Plane models of small degree
+Let C/Fq be some curve. We want to find plane models of
+small degree.
+First approach:
+Let D∞ be a random divisor of degree g + 2. Then the
+complete linear system |D∞ | “should” define a map
+C −→ P2 which is birational to its image, and the image then
+has degree g + 2. Experimentally, this always works.
+We obtain a heuristic running time of
+O(q
+
+2− g2
+
+),
+
+as in the algorithm by Gaudry-Harley with double large
+prime variation.
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.29/33
+
+Plane models of small degree
+Second approach:
+Let C be non-hyperelliptic. Let K be a canonical divisor.
+Now let D0 be a random divisor of degree g − 3. Then
+|K − D0 | has degree 2g − 2 − g + 3 = g + 1 and is special. If
+C and D0 are “sufficiently general”, |K − D0 | defines a map
+C −→ P2 which is birational to its image, and the image then
+has degree g + 1.
+
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.30/33
+
+Plane models of small degree
+Second approach:
+Let C be non-hyperelliptic. Let K be a canonical divisor.
+Now let D0 be a random divisor of degree g − 3. Then
+|K − D0 | has degree 2g − 2 − g + 3 = g + 1 and is special. If
+C and D0 are “sufficiently general”, |K − D0 | defines a map
+C −→ P2 which is birational to its image, and the image then
+has degree g + 1.
+Note: If g(C) = 3, the canonical linear system |K| itself
+defines an embedding of C into P2 of degree 4. The image
+is called a canonical curve.
+
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.30/33
+
+Plane models of small degree
+Second approach:
+Let C be non-hyperelliptic. Let K be a canonical divisor.
+Now let D0 be a random divisor of degree g − 3. Then
+|K − D0 | has degree 2g − 2 − g + 3 = g + 1 and is special. If
+C and D0 are “sufficiently general”, |K − D0 | defines a map
+C −→ P2 which is birational to its image, and the image then
+has degree g + 1.
+Note: If g(C) = 3, the canonical linear system |K| itself
+defines an embedding of C into P2 of degree 4. The image
+is called a canonical curve.
+For fixed g , we obtain a running time of
+Õ(q
+
+2
+2− g−1
+
+).
+
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.30/33
+
+Historical remark
+The idea to use principal divisors to generate relations was
+used by before by Adleman, DeMarrais, Huang in the “large
+genus” case.
+They obtained an algorithm with a heuristic subexponential
+running time of L[ 12 ] for the DLP in class groups of
+hyperelliptic curves with g ≥ c · log(q).
+
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.31/33
+
+Conclusions
+The DLP in class groups of non-hyperelliptic curves of
+small genus can often be solved faster than the DLP in
+class groups of hyperelliptic curves of the same genus
+over the same field.
+
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.32/33
+
+Conclusions
+The DLP in class groups of non-hyperelliptic curves of
+small genus can often be solved faster than the DLP in
+class groups of hyperelliptic curves of the same genus
+over the same field.
+In the “small genus” case, the degree of an equation of
+a plane model of a curve is at least as important, if not
+more important, than the genus.
+
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.32/33
+
+Conclusions
+The DLP in class groups of non-hyperelliptic curves of
+small genus can often be solved faster than the DLP in
+class groups of hyperelliptic curves of the same genus
+over the same field.
+In the “small genus” case, the degree of an equation of
+a plane model of a curve is at least as important, if not
+more important, than the genus.
+There is an argument against the usage of
+non-hyperelliptic genus 3 curves in cryptographic
+applications. But currently there is no argument for it ...
+
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.32/33
+
+Acknowledgments
+Many thanks to E. Thomé for conducting experiments.
+I thank G. Frey, P. Gaudry, F. Hess and E. Viehweg for
+discussions and comments.
+
+Index Calculus in Class Groups of Plane Curves of Small Degree – p.33/33
+
+

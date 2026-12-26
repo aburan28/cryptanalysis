@@ -1,0 +1,116 @@
+{
+  "schema": "m31-metal-paired-confirm-summary/v1",
+  "arms": 30,
+  "valid_pairs": 15,
+  "median_wall_ratio": 1.2365794994546975,
+  "median_cpu_ratio": 1.5181314530345,
+  "wall_wins": 15,
+  "cpu_wins": 15,
+  "pairs": [
+    {
+      "target": 1,
+      "seed_index": 1,
+      "wall_ratio": 1.3518430785241458,
+      "cpu_ratio": 1.5034266562171716,
+      "positive_ratio": 1026.8613666228646
+    },
+    {
+      "target": 0,
+      "seed_index": 2,
+      "wall_ratio": 1.140251719252054,
+      "cpu_ratio": 1.530598201724876,
+      "positive_ratio": 1170.4305929919137
+    },
+    {
+      "target": 2,
+      "seed_index": 2,
+      "wall_ratio": 1.3930976112275248,
+      "cpu_ratio": 1.4555323279080186,
+      "positive_ratio": 1079.5435323383085
+    },
+    {
+      "target": 1,
+      "seed_index": 2,
+      "wall_ratio": 1.1260051891884435,
+      "cpu_ratio": 1.4644249592840575,
+      "positive_ratio": 968.3736059479554
+    },
+    {
+      "target": 1,
+      "seed_index": 0,
+      "wall_ratio": 1.361470539939501,
+      "cpu_ratio": 1.465463403469191,
+      "positive_ratio": 1037.0597609561753
+    },
+    {
+      "target": 2,
+      "seed_index": 1,
+      "wall_ratio": 1.1934469176084186,
+      "cpu_ratio": 1.5783226339541092,
+      "positive_ratio": 1129.6221098265896
+    },
+    {
+      "target": 3,
+      "seed_index": 2,
+      "wall_ratio": 1.4633502727974925,
+      "cpu_ratio": 1.572386645283569,
+      "positive_ratio": 1004.1084724005135
+    },
+    {
+      "target": 4,
+      "seed_index": 2,
+      "wall_ratio": 1.216900948439298,
+      "cpu_ratio": 1.5181314530345,
+      "positive_ratio": 1043.7032085561498
+    },
+    {
+      "target": 4,
+      "seed_index": 1,
+      "wall_ratio": 1.2342754172190478,
+      "cpu_ratio": 1.5529639031243514,
+      "positive_ratio": 1031.3458994708994
+    },
+    {
+      "target": 4,
+      "seed_index": 0,
+      "wall_ratio": 1.2365794994546975,
+      "cpu_ratio": 1.5718543975312105,
+      "positive_ratio": 1028.4252958579882
+    },
+    {
+      "target": 3,
+      "seed_index": 1,
+      "wall_ratio": 1.6178205000612007,
+      "cpu_ratio": 1.4891244015819052,
+      "positive_ratio": 992.9899856938483
+    },
+    {
+      "target": 3,
+      "seed_index": 0,
+      "wall_ratio": 1.2167535138131724,
+      "cpu_ratio": 1.5287421239344146,
+      "positive_ratio": 921.3041168658699
+    },
+    {
+      "target": 0,
+      "seed_index": 1,
+      "wall_ratio": 1.3778125399658685,
+      "cpu_ratio": 1.4701736990279228,
+      "positive_ratio": 935.8144399460189
+    },
+    {
+      "target": 0,
+      "seed_index": 0,
+      "wall_ratio": 1.2189523410022711,
+      "cpu_ratio": 1.5079295769727878,
+      "positive_ratio": 982.9907932011331
+    },
+    {
+      "target": 2,
+      "seed_index": 0,
+      "wall_ratio": 1.4946774123950106,
+      "cpu_ratio": 1.565279039016075,
+      "positive_ratio": 1036.4635278514588
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "experiment-seeds/v1": {
+    "study": "PRIME-ORBIT-NEGATIVE-FILTER-20261219",
+    "created": "2026-12-19",
+    "master_seed": "0x6f726269742d6669",
+    "seed_width_bits": 64,
+    "prng": {
+      "library": "rand 0.8.8",
+      "type": "rand::rngs::StdRng",
+      "algorithm": "ChaCha12",
+      "initialization": "StdRng::seed_from_u64 with the explicit per-cell seed"
+    },
+    "instance_seeds": [11, 29, 47],
+    "curve_kinds": ["generic", "j0", "j1728"],
+    "field_bits": [20, 24],
+    "relation_modes": ["full", "large-prime"],
+    "targets_per_e2e": 2,
+    "streams": {
+      "curve_and_planted_target": "generate_instance(ScaledShape::of_kind(kind), bits, None, seed); the planted scalar remains evaluator-only and is used only for answer checking",
+      "factor_base": "OrbitFactorBase::select(curve, auto_orbits(curve, 2.0), seed)",
+      "relation_walk": "solve_logs options seed = cell seed; internal domain separation is the existing source's XOR constants",
+      "e2e_targets": "GeneratedInstance::targets(2, seed XOR 0x9e3779b97f4a7c15); scalar witnesses are not solver inputs",
+      "schedule": "ABBA repeated three times per cell; repeats reuse the cell seed and are not independent replicates"
+    },
+    "pairing": "Identical kind, bits, seed, relation mode, base size, target stream, operation limits, compiler, CPU, and ABBA position across arms",
+    "aa_cells": [
+      {"kind": "generic", "bits": 24, "mode": "full", "seed": 11},
+      {"kind": "j0", "bits": 24, "mode": "full", "seed": 11},
+      {"kind": "generic", "bits": 24, "mode": "large-prime", "seed": 11}
+    ],
+    "replay": "One repeated invocation of the first candidate and baseline cell must reproduce every non-timing JSON field byte-for-byte after canonical JSON sorting",
+    "privacy": "All inputs are public synthetic fixtures. No production key, wallet, account, or third-party target is used."
+  }
+}

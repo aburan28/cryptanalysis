@@ -1,0 +1,48 @@
+{
+  "schema_version": "igusa-cm-run/v1",
+  "status": "local_test_passed",
+  "experiment_id": "ICM-39",
+  "replicate": "r0",
+  "source_revision": "41625cd091e91164f1812e20c5ac272b29a548b8",
+  "protocol_sha256": "e49ccf80dcc9c396b4305f7b3971577cda8e3504ca0f28e728b7501be95042ac",
+  "catalog_sha256": "81567b69e3c73c2ac7c55ed66c861a5ccc14473c9eee20c8aa75058d2e154850",
+  "fixture": {
+    "source": "P-256, brainpoolP512r1, P-521 constants from quantum_coordinate.rs"
+  },
+  "fixture_id": "WIDE_WEIERSTRASS",
+  "seed_streams": {},
+  "backend": "suite/rust",
+  "implementation_status": "existing_test",
+  "required_raw_artifacts": [
+    "input_identity.json",
+    "coordinates.jsonl",
+    "cost.json"
+  ],
+  "stop_before_claim": [
+    "all_valid_points",
+    "representation_uniqueness",
+    "reversibility",
+    "resource_accounting"
+  ],
+  "observations": null,
+  "failures": null,
+  "costs": null,
+  "independent_replay": null,
+  "test_results": [
+    {
+      "command": "cargo test --manifest-path suite/Cargo.toml --lib quantum_coordinate::tests::published_weierstrass_curves_at_256_512_521_bits",
+      "exit_code": 0,
+      "elapsed_wall_seconds": 20.96822020795662,
+      "stdout_sha256": "7abe01a08f1084143358ab6b622daf1121f4e4c689de489679f1e3dd33b84030",
+      "stderr_sha256": "7a8c1740fa8ce1c7656dac2bb7fd98f99e718a1a328ea4d9280d59fae22b4e13"
+    }
+  ],
+  "test_environment": {
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+    "python": "3.13.1",
+    "cargo": "cargo 1.93.1 (Homebrew)",
+    "rustc": "rustc 1.93.1 (01f6ddf75 2026-02-11) (Homebrew)",
+    "CARGO_TARGET_DIR": "/Volumes/SSD990-2/.codex/tmp/igusa-cm-cargo-target",
+    "CARGO_PROFILE_TEST_DEBUG": "0"
+  }
+}

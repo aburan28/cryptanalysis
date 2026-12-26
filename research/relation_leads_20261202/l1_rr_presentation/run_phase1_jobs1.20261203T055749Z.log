@@ -1,0 +1,4 @@
+2026-12-03T05:57:49Z start lead-rr-presentation record=/home/user/cryptanalysis/benchmarks/records/20261203T0557Z-pkm-rr-presentation-phase1-jobs1.json
+== LEAD-pkm-rr-presentation-20261202 phase 1 (memory ceiling 12.0 GiB) ==
+  pkm-m2 baseline: running
+2026-12-03T13:42:06Z note: killed by the operator about 16 s after launch (it had been started under a background shell capped at 2 h); relaunched at 05:58:20Z. See runs/LEAD-pkm-rr-presentation-20261202/20261203T055749Z-phase1/ABORTED.md

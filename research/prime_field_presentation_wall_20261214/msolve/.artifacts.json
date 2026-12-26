@@ -1,0 +1,8 @@
+{
+ "schema": "artifacts.manifest/v1",
+ "files": {
+  "p5767169-m3-N8-kernel-qrs-planted-r0.log": {"sha256": "8db3a948a40effed19ba1c2be3c11835355ac8ce705ceb0e355be08b3c804fde", "bytes": 70658},
+  "p5767169-m3-N8-random-qrs-planted-r0.log": {"sha256": "af46eb3183d8ad2f8793751a36d7646312c462f665a9ab41c9f7db94ce27e10b", "bytes": 70658},
+  "p5767169-m3-N8-random-qrs-planted-r1.log": {"sha256": "7725315ea400e8f8c2ec7948de19a30c75fbaec2b843db939a487f81df8aff6c", "bytes": 70658}
+ }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "cheon-bound16-cert.freeze/v1",
+  "study_id": "CHEON-BOUND16-CERT-20261216",
+  "frozen_at": "2026-12-16",
+  "base_commit": "9659d62820e65f08a92e9b15f8aab9d07e20062d",
+  "predecessor_studies": [
+    "CHEON-TAIL-SCREEN-20261214",
+    "CHEON-WIDENING-REGIME-20261215",
+    "CHEON-CERT-SCREEN-20261215",
+    "CHEON-SCREEN-SET-20261215",
+    "CHEON-SINGLETON-CERT-20261216"
+  ],
+  "before_outcomes": true,
+  "sha256": {
+    "PROTOCOL.md": "b14ee12ef6b1b5653aa6ff92092c200fe0ce76f6fd700ef4fe031d8c1d552aaf",
+    "PREDICTIONS.json": "82bc5cdda0f67f6d2aaa5ff32b4a36052a15c720689b528d3e0aee3c6a26cddf",
+    "seed_manifest.json": "3c2928a2f52b871c0b06ef1b21b00e0f53fbe4aa7e7be253b4bf1bc52fd66bf6",
+    "input.json": "66ba382b79f75d65c81bd95535c0bfd282934d958b2e12d5095e667d92149faa",
+    "research_notes/prime_field_relation_next_20261211/cheon_bound16_cert_20261216.md": "384b2158e704b67db373b2345428e47d9c93f117893b5aef2842060a1d37b4e1"
+  },
+  "amendments": [],
+  "outcome_rows_at_freeze": 0,
+  "amendment_rule": "Any protocol, corpus, parameter, prediction or cost-boundary change requires a dated pre-outcome amendment and new hashes; post-outcome changes cannot redefine the frozen gates."
+}

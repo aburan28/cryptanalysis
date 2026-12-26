@@ -1,0 +1,6 @@
+fe101658a684c1a74b36846eb2bef4cd7caeacba4c96f3a130818bc98dc7b60e  experiments/prime-field-auxiliary-ic/torus-arity-local-20261206/Cargo.lock
+56356232819f64092f48beec79b0a160e4c12ffd9d096c9e72bf49da800c14ec  experiments/prime-field-auxiliary-ic/torus-arity-local-20261206/Cargo.toml
+8ff6ea0e3e327384b9408f46e5b167514ad3647e4b3811b6c9dd79b1763fed6f  experiments/prime-field-auxiliary-ic/torus-arity-local-20261206/PROTOCOL.md
+69c67963d53594d07a977d34e9580b135968a285f9c9eb405cb06fd5bf93e1b5  experiments/prime-field-auxiliary-ic/torus-arity-local-20261206/compare.rs
+da75d1b428665e9ec26d40821cbeef8a66417ef2aa657e42652202d76cec6c17  experiments/prime-field-auxiliary-ic/torus-arity-local-20261206/seeds.csv
+191b2adc9f5f41c443f917816175940c58f03dc91d492516e7340d72373e046e  experiments/prime-field-auxiliary-ic/torus-arity-local-20261206/summarize.py

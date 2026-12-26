@@ -1,0 +1,145 @@
+{
+  "branch": "aburan28/practical-einstein-ly6kso",
+  "closed_utc": "2026-12-02T14:44:07+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "tools/lead_sweep.py",
+        "run",
+        "/home/user/cryptanalysis/research/relation_leads_20261202/l1_rr_presentation/lead-sym-reference.json",
+        "--phase",
+        "1",
+        "--jobs",
+        "2",
+        "--cryptanalysis",
+        "/home/user/cryptanalysis",
+        "--out-root",
+        "/home/user/cryptanalysis/research/relation_leads_20261202/l1_rr_presentation/runs"
+      ],
+      "cwd": "../workspace",
+      "exit": 0,
+      "started_utc": "2026-12-02T12:41:17+00:00",
+      "wall_s": 6929.204
+    }
+  ],
+  "commit": "0323b22c71f5d93baf7fd0c3b61c232cf1159d1e",
+  "commit_dirty": true,
+  "created_utc": "2026-12-02T12:41:17+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cpus_online": 4,
+    "hostname": "vm",
+    "isolation": "unstated",
+    "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39"
+  },
+  "id": "20261202T1241Z-pkm-sym-reference-phase1",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 134,
+      "name": "raw_over_sym_max_cols_m2",
+      "note": "paired geomean of raw/sym widest F4 matrix (max_cols) over completed rows at m = 2, 95% bootstrap CI (lead_sweep verdict.json); descriptive reference arm for L1 (not a lead under test); presentation-stage metric, no matched-rho analogue; no cell lost",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        1.5245780112811804,
+        1.8069810134913404
+      ],
+      "unit": "ratio",
+      "value": 1.6587545377366477
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 45,
+      "name": "raw_over_sym_max_cols_m3",
+      "note": "m = 3; raw baseline cell stopped at its 3600 s wall budget (peak 5.90 GiB) after completing rows to t = 4; sym completed the same t; no cell lost",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        1.8503079703358312,
+        2.5403707411431737
+      ],
+      "unit": "ratio",
+      "value": 2.170478065761078
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 18,
+      "name": "raw_over_sym_max_cols_m4",
+      "note": "m = 4; interval includes 1; sym completed t = 3 (N = 12) where raw stopped at t = 2 (N = 8): runner reach_gain true",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.8167030781108369,
+        2.1340344468910386
+      ],
+      "unit": "ratio",
+      "value": 1.3357466172728696
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "sym_max_n_completed_m4",
+      "note": "largest N = m*t completed by sym at m = 4 within the 60 s per-row budget (raw: 8); sym declares m_max = 4, so m = 5..9 are unsupported",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 12.0
+    }
+  ],
+  "problem": "pkm-tower-presentation-max-cols",
+  "raw": [
+    {
+      "bytes": 28636,
+      "path": "research/relation_leads_20261202/l1_rr_presentation/runs/LEAD-pkm-sym-reference-20261202/20261202T124117Z-phase1/cells.tar.xz",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/ea/eae2f1149df3b5f1a11b2d4b83b94bfaa763e6d579eb7f4ba54f256c70b88ef0",
+      "sha256": "eae2f1149df3b5f1a11b2d4b83b94bfaa763e6d579eb7f4ba54f256c70b88ef0",
+      "uploaded": false
+    },
+    {
+      "bytes": 11379,
+      "path": "research/relation_leads_20261202/l1_rr_presentation/runs/LEAD-pkm-sym-reference-20261202/20261202T124117Z-phase1/verdict.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e9/e92e5320f336800f0f49ab29a404c002ca65caf52fe157934cf64ab96a9fb514",
+      "sha256": "e92e5320f336800f0f49ab29a404c002ca65caf52fe157934cf64ab96a9fb514",
+      "uploaded": false
+    },
+    {
+      "bytes": 1323,
+      "path": "research/relation_leads_20261202/l1_rr_presentation/runs/LEAD-pkm-sym-reference-20261202/20261202T124117Z-phase1/SUMMARY.md",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/9b/9b6807ea04da79a5bd619777455b134eb91f73de440eeccc1ff7ad498264e779",
+      "sha256": "9b6807ea04da79a5bd619777455b134eb91f73de440eeccc1ff7ad498264e779",
+      "uploaded": false
+    },
+    {
+      "bytes": 8471,
+      "path": "research/relation_leads_20261202/l1_rr_presentation/runs/LEAD-pkm-sym-reference-20261202/20261202T124117Z-phase1/manifest.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/51/51d3c36bf7a5df657595f660c62a62e658165f42b3848ac3c8310f2935ae4e7c",
+      "sha256": "51d3c36bf7a5df657595f660c62a62e658165f42b3848ac3c8310f2935ae4e7c",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/relation_leads_20261202/l1_rr_presentation/figures/l1_report_phase1.pdf",
+    "png": [
+      "research/relation_leads_20261202/l1_rr_presentation/figures/l1_max_cols_phase1.png"
+    ],
+    "svg": [
+      "research/relation_leads_20261202/l1_rr_presentation/figures/l1_max_cols_phase1.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "pkm-sym-reference-phase1",
+  "status": "measured",
+  "summary": "L1 sym reference (descriptive, not a lead under test), lead-sweep phase 1 (p = 786433, m = 2..4; m_max 4): runner PASS. Paired raw/sym max_cols 1.66 [1.52, 1.81], 2.17 [1.85, 2.54], 1.34 [0.82, 2.13] at m = 2, 3, 4; reach gain at m = 4 (N = 12 vs 8). Raw baseline replays the rr/rrsub runs: 591 rows, 0 mismatches. [pcc:unverified]; no speed or rho claim.",
+  "validation": null
+}

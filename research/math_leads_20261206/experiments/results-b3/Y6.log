@@ -1,0 +1,4 @@
+surrogate quartic: c = 185 points: 1132
+line trials: 1997 full rational residual pairs: 1130 partial: 2
+full rate: 0.5658487731597396
+uniform residual baseline ~ (1-1/pp)^2 ~ 0.998017839444995

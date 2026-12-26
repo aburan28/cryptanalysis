@@ -1,0 +1,114 @@
+{
+  "candidate_sha256": "6ecce082b6bc42cf87daa5d8f0decab8a7193eef152907849696f171bc7b32d5",
+  "exceptional_controls": {
+    "all_equal_triple": true,
+    "fid": 101,
+    "inverse_same_x": true,
+    "p": 101,
+    "projective_infinity": true,
+    "two_torsion": true
+  },
+  "rows": [
+    {
+      "Q": [
+        799,
+        1614
+      ],
+      "direct33": {
+        "cold_fp": 72360,
+        "hits": 1,
+        "probes": 2529,
+        "query_fp": 57918,
+        "setup_fp": 7568,
+        "triple_entries": 165
+      },
+      "natural_hits": 1,
+      "r": 4073,
+      "rho": {
+        "floyd_iterations": 5,
+        "fp_ops": 12136,
+        "inversions": 486,
+        "restarts": 0,
+        "scalar": 385
+      },
+      "six_subset_rows": 462,
+      "support_size": 452
+    },
+    {
+      "Q": [
+        31982,
+        42848
+      ],
+      "direct33": {
+        "cold_fp": 411298,
+        "hits": 3,
+        "probes": 9029,
+        "query_fp": 343672,
+        "setup_fp": 51680,
+        "triple_entries": 680
+      },
+      "natural_hits": 3,
+      "r": 65831,
+      "rho": {
+        "floyd_iterations": 218,
+        "fp_ops": 52473,
+        "inversions": 1344,
+        "restarts": 0,
+        "scalar": 29711
+      },
+      "six_subset_rows": 12376,
+      "support_size": 11510
+    },
+    {
+      "Q": [
+        48154,
+        75212
+      ],
+      "direct33": {
+        "cold_fp": 712255,
+        "hits": 1,
+        "probes": 15005,
+        "query_fp": 615410,
+        "setup_fp": 79458,
+        "triple_entries": 969
+      },
+      "natural_hits": 1,
+      "r": 131009,
+      "rho": {
+        "floyd_iterations": 375,
+        "fp_ops": 78820,
+        "inversions": 1886,
+        "restarts": 0,
+        "scalar": 70657
+      },
+      "six_subset_rows": 27132,
+      "support_size": 24483
+    },
+    {
+      "Q": [
+        376485,
+        21464
+      ],
+      "direct33": {
+        "cold_fp": 1387882,
+        "hits": 4,
+        "probes": 26295,
+        "query_fp": 1184175,
+        "setup_fp": 182160,
+        "triple_entries": 2024
+      },
+      "natural_hits": 4,
+      "r": 524497,
+      "rho": {
+        "floyd_iterations": 357,
+        "fp_ops": 86940,
+        "inversions": 1895,
+        "restarts": 0,
+        "scalar": 442085
+      },
+      "six_subset_rows": 134596,
+      "support_size": 117202
+    }
+  ],
+  "schema": "prime-m6-onepin-lattice-audit/1"
+}

@@ -1,0 +1,13 @@
+[package]
+name = "auxiliary-torus-implicit-pairs"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "auxiliary-torus-implicit-pairs"
+path = "compare.rs"
+
+[dependencies]
+prime-field-auxiliary-ic = { path = "../../../crates/prime-field-auxiliary-ic" }
+libca = { package = "cryptanalysis", path = "../../../bindings/rust/cryptanalysis" }

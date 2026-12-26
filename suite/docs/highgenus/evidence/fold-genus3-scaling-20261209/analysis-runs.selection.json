@@ -1,0 +1,13 @@
+{
+  "schema": "picard-fold-scaling-selection/v1",
+  "original": "suite/docs/highgenus/evidence/fold-genus3-scaling-20261209/runs.jsonl",
+  "original_sha256": "266ec4c4d55f886db4b9d597a0cffb11afdb067864dc91e69400ee4134b93fc0",
+  "original_refusals_27bit": 30,
+  "amendment": "suite/docs/highgenus/evidence/fold-genus3-scaling-20261209/amendment1/runs.jsonl",
+  "amendment_sha256": "409820c0efa00242686f5c8e2b99c0be8d9f40e2a35197c625671aa49bc7c9b3",
+  "selected": "suite/docs/highgenus/evidence/fold-genus3-scaling-20261209/analysis-runs.jsonl",
+  "selected_sha256": "13f3b4ba7d820288ec127a7c22e444a01ac542abd999862e7b9a0b65213babeb",
+  "selected_rows": 120,
+  "rule": "original 18/21/24-bit rows plus amended 27-bit rows; original 27-bit refusals retained but not selected",
+  "pcc": "unverified"
+}

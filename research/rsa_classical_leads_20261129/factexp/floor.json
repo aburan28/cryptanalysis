@@ -1,0 +1,9 @@
+{
+ "input": "1152921504606846883",
+ "note": "prime, qs returns without sieving: process-start floor",
+ "runs": 30,
+ "wall_s_median": 0.0033107760000348208,
+ "wall_s_min": 0.002940914000646444,
+ "wall_s_max": 0.0044181630000821315,
+ "cpu_s_median": 0.002849000000000001
+}

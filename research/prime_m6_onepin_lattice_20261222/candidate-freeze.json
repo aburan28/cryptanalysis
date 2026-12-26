@@ -1,0 +1,10 @@
+{
+  "candidate_gzip_bytes": 3768,
+  "candidate_gzip_sha256": "2860f56ef7c74e5eb40891e2831cdade8e5b5d670612a3f999e3fa4a55992f72",
+  "candidate_uncompressed_bytes": 48359,
+  "candidate_uncompressed_sha256": "6ecce082b6bc42cf87daa5d8f0decab8a7193eef152907849696f171bc7b32d5",
+  "frozen_utc": "2026-12-22T13:33:51.512105+00:00",
+  "harness_sha256": "e39bd94423b8ef06173dd39152422af46b2da077fa8805be448519de02f82211",
+  "protocol_sha256": "17b37e60712e9e751e290f3f40eeea2102e2e2b344e7da8868a93e88d028e5fe",
+  "source_commit": "d8f58d723e68a036c27d2f7c783a47d5aef4306d"
+}

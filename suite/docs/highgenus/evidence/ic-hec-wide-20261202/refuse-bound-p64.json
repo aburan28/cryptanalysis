@@ -1,0 +1,15 @@
+{
+  "message": "refused: --bound 1 at p of 64 bits enumerates about 2^64.0 monic polynomials for the factor base (about 2^64.0 places; the limit is 2^29.9); pass --force to run anyway",
+  "operation": "error",
+  "schema_version": 1,
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "7cc98006420bfc33e0923a8bd8a82e2a2848135b2f460deb3fca14a3c706f042",
+    "git_commit": "d9d0f0cb28f349a18584e10484de08490cd9a37d",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": false,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "error"
+}

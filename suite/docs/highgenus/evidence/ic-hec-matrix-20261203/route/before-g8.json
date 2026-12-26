@@ -1,0 +1,15 @@
+{
+  "message": "refused: index calculus at the automatic bound B = 1 (239 places, walk relations) is predicted to take 8.3 days: 8.938e6 group operations at 80127.9 us each (c_J = 11632666 products, measured) and 1.133e10 field products in smoothness tests; the limit is 60.0 min (--max-seconds); pass --force or a larger --max-seconds to run anyway",
+  "operation": "error",
+  "schema_version": 1,
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "757a994d905fae9c03fd66754c50108d92f5407f8f31012fe4b718ae343a31ba",
+    "git_commit": "d06c520e09ec230c2c3ee5ff569014ab87c3aaf9",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": true,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "error"
+}

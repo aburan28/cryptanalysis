@@ -1,0 +1,4 @@
+g10-f11-b3	0	1.10	run --genus 10 --p 11 --source random --seed 1 --bound 3
+g24-f3-b7	0	2.11	run --genus 24 --p 3 --source random --seed 1 --bound 7
+g20-f7-b3	0	101.63	run --genus 20 --p 7 --source random --seed 1 --bound 3
+g24-f5-b4	0	315.29	run --genus 24 --p 5 --source random --seed 1 --bound 4

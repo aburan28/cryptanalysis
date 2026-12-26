@@ -1,0 +1,14 @@
+{
+  "compressed": true,
+  "files": [],
+  "format": "jsonl",
+  "records_total": 100000,
+  "sampled": true,
+  "source": {
+    "category": "Library",
+    "curve": "X25519",
+    "generator": "rust-crypto",
+    "name": "RustCrypto",
+    "version": "p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run2"
+  }
+}

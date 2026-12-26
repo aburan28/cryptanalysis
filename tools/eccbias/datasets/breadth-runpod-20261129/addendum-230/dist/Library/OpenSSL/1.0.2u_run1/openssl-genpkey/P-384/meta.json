@@ -1,0 +1,15 @@
+{
+  "compressed": true,
+  "files": [],
+  "format": "jsonl",
+  "records_total": 100000,
+  "sampled": true,
+  "source": {
+    "build": "openssl.org source tarball on debian:12",
+    "category": "Library",
+    "curve": "P-384",
+    "generator": "openssl-genpkey",
+    "name": "OpenSSL",
+    "version": "1.0.2u-src run1"
+  }
+}

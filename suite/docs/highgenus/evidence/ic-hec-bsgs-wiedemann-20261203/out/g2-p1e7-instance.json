@@ -1,0 +1,77 @@
+{
+  "f": [
+    7118609,
+    9459210,
+    8571546,
+    6488927,
+    9517183,
+    1
+  ],
+  "field": 10000019,
+  "instance": {
+    "d1": {
+      "mumford": {
+        "u": [
+          7974748,
+          5580927,
+          1
+        ],
+        "v": [
+          4423048,
+          2828449
+        ]
+      }
+    },
+    "d2": {
+      "mumford": {
+        "u": [
+          472665,
+          5650916,
+          1
+        ],
+        "v": [
+          6232931,
+          1858949
+        ]
+      }
+    },
+    "n": "90753133",
+    "n_bits": 27,
+    "planted_k": "10889048"
+  },
+  "note": null,
+  "operation": "hec-instance",
+  "order": "100018846373034",
+  "order_source": "baby-step giant-step in the Hasse-Weil interval narrowed by point counts over F_{q^d}, d < g (exact #Jac: the only multiple of the sampled classes' order lcm in the interval)",
+  "schema": "ic.hec.instance/v1",
+  "schema_version": 1,
+  "shape": {
+    "curve": "y^2 = x^5 + 9517183*x^4 + 6488927*x^3 + 8571546*x^2 + 9459210*x + 7118609 over F_10000019 [order by BSGS: counts over F_{q^d}, d <= 1; interval width 120000228; 1 class(es); 25336 group operations (18220 counted by the engine); 0.04s]",
+    "deg_f": 5,
+    "equation": "y^2 = f(x), deg f = 2g+1 (imaginary model)",
+    "ext_degree": 1,
+    "field": "F_10000019",
+    "genus": 2,
+    "h": null,
+    "line_degree": 2,
+    "line_residual_degree": 2,
+    "lines_beat_walk": false,
+    "m": 2,
+    "model": "hyperelliptic",
+    "modulus": null,
+    "p": 10000019,
+    "plane_quartic": false,
+    "q": "10000019",
+    "source": "random"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "179f75446579dddc07e40230047cd77f0110fb74ffdb90afd64eaab5eee2f6fc",
+    "git_commit": "68ac6e9b01b488a1e7a0dc0a06b7580a0e148245",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": true,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete"
+}

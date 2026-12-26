@@ -1,0 +1,39 @@
+2.36 2.26 2.14 2/150 13311
+Sun Nov 29 09:38:16 UTC 2026
+
+running 2 tests
+test probe_p521_hp_timing ... 
+=== P-521 HP LLL single-seed timing (incremental GS swap) ===
+  baseline (full-recompute, 2026-05-22): ~79s
+P-521      k_bits=384 m= 8 reduction=LLL-HP   d_seed=0x00C0FFEE  →  ✓ RECOVERED                               (244 ms)
+  result: ✓ RECOVERED in 244 ms
+
+✓ Incremental GS swap is faster than full-recompute baseline.
+ok
+test probe_p521_lll_hp ... 
+=== P-521 LLL-HP probe (k_bits=384, tests the bigfloat-GS fix) ===
+P-521[f64] k_bits=384 m= 8 reduction=LLL      d_seed=0x00C0FFEE  →  ✗ basis not LLL-reduced at this precision  (45 ms)
+P-521[HP]  k_bits=384 m= 8 reduction=LLL-HP   d_seed=0x00C0FFEE  →  ✓ RECOVERED                               (292 ms)
+  seed=0x00C0FFEE | f64=✗ basis not LLL-reduced at this precision (45 ms) | HP=✓ RECOVERED                              (292 ms)
+P-521[f64] k_bits=384 m= 8 reduction=LLL      d_seed=0xDEADBEEF  →  ✗ basis not LLL-reduced at this precision  (45 ms)
+P-521[HP]  k_bits=384 m= 8 reduction=LLL-HP   d_seed=0xDEADBEEF  →  ✓ RECOVERED                               (225 ms)
+  seed=0xDEADBEEF | f64=✗ basis not LLL-reduced at this precision (45 ms) | HP=✓ RECOVERED                              (225 ms)
+P-521[f64] k_bits=384 m= 8 reduction=LLL      d_seed=0x12345678  →  ✗ basis not LLL-reduced at this precision  (48 ms)
+P-521[HP]  k_bits=384 m= 8 reduction=LLL-HP   d_seed=0x12345678  →  ✓ RECOVERED                               (238 ms)
+  seed=0x12345678 | f64=✗ basis not LLL-reduced at this precision (48 ms) | HP=✓ RECOVERED                              (238 ms)
+
+f64 LLL: 0/3 recovered
+HP  LLL: 3/3 recovered
+✓ HP GS fix improves P-521 recovery vs f64 GS.
+✓ P-521 HNP fully resolved: HP GS + LLL recovers key 3/3.
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 14.53s
+
+
+real	0m14.535s
+user	0m14.446s
+sys	0m0.004s
+exit 0
+2.28 2.25 2.14 2/157 13333
+Sun Nov 29 09:38:30 UTC 2026

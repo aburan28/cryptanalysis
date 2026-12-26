@@ -1,0 +1,32 @@
+export BENCHREC=benchmarks/records/20261203T1704Z-pkm-rr-presentation-phase1-jobs1.json
+2026-12-03T17:04:58Z start lead-rr-presentation record=benchmarks/records/20261203T1704Z-pkm-rr-presentation-phase1-jobs1.json receipt=/home/user/cryptanalysis/research/relation_leads_20261202/l1_rr_presentation/runs/launch-rr-presentation-20261203T170458Z.json
+== LEAD-pkm-rr-presentation-20261202 phase 1 (memory ceiling 12.0 GiB) ==
+  pkm-m2 baseline: running
+  pkm-m2 baseline -> ok in 1856.36 s, peak 6.8589 GiB
+  pkm-m2 lead: running
+  pkm-m2 lead -> ok in 764.489 s, peak 2.2585 GiB
+  pkm-m3 baseline: running
+  pkm-m3 baseline -> timeout in 3600.325 s, peak 10.7937 GiB
+  pkm-m3 lead: running
+  pkm-m3 lead -> ok in 1760.461 s, peak 3.8579 GiB
+  pkm-m4 baseline: running
+  pkm-m4 baseline -> ok in 2238.598 s, peak 3.8396 GiB
+  pkm-m4 lead: running
+  pkm-m4 lead -> ok in 1141.218 s, peak 2.6921 GiB
+  pkm-m5 baseline: running
+  pkm-m5 baseline -> ok in 2198.654 s, peak 4.4294 GiB
+  pkm-m5 lead: running
+  pkm-m5 lead -> ok in 1105.134 s, peak 5.2702 GiB
+  pkm-m6 baseline: running
+  pkm-m6 baseline -> ok in 2194.995 s, peak 6.4495 GiB
+  pkm-m6 lead: running
+  pkm-m6 lead -> ok in 1099.742 s, peak 5.773 GiB
+  pkm-m7 baseline: running
+  pkm-m7 baseline -> ok in 2197.896 s, peak 5.994 GiB
+  pkm-m7 lead: running
+  pkm-m7 lead -> ok in 1118.03 s, peak 3.7998 GiB
+  pkm-m8 baseline: running
+  pkm-m8 baseline -> ok in 2197.195 s, peak 6.3235 GiB
+  pkm-m8 lead: running
+  pkm-m8 lead -> ok in 1304.707 s, peak 7.3993 GiB
+  pkm-m9 baseline: running

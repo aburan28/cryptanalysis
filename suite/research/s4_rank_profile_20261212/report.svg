@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 1020" width="940" height="1020" role="img" aria-labelledby="title desc">
+<title id="title">Ordered elimination on the shared quartic grid</title>
+<desc id="desc">For each of two recursive variants, field operations rose on six fixtures, tied on two and fell on two. The reduced polynomial bases matched.</desc>
+<rect width="940" height="1020" fill="#fafbf9"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="52" y="45" fill="#075e60" text-anchor="start" font-size="15" font-weight="bold">FINITE FIELD ALGEBRA    /    FIXED PANEL     01</text>
+<text x="52" y="90" fill="#173447" text-anchor="start" font-size="35" font-weight="bold">The smaller exponent has a cost</text>
+<text x="52" y="128" fill="#173447" text-anchor="start" font-size="17">Both recursive methods matched every basis. Each cost more on six of the ten fixtures.</text>
+<rect x="52" y="158" width="836" height="94" rx="10" fill="#e1eeec"/>
+<text x="72" y="190" fill="#075e60" text-anchor="start" font-size="14" font-weight="bold">ORDERED COLUMNS</text>
+<text x="346" y="190" fill="#075e60" text-anchor="start" font-size="14" font-weight="bold">PROFILE</text>
+<text x="600" y="190" fill="#075e60" text-anchor="start" font-size="14" font-weight="bold">RECOVERY</text>
+<text x="72" y="222" fill="#173447" text-anchor="start" font-size="16">Test monomials in order</text>
+<text x="318" y="222" fill="#173447" text-anchor="start" font-size="19">→</text>
+<text x="346" y="222" fill="#173447" text-anchor="start" font-size="16">Find greedy pivots</text>
+<text x="570" y="222" fill="#173447" text-anchor="start" font-size="19">→</text>
+<text x="600" y="222" fill="#173447" text-anchor="start" font-size="16">Solve for minimal heads</text>
+<text x="52" y="302" fill="#173447" text-anchor="start" font-size="23" font-weight="bold">Field additions + multiplications</text>
+<text x="52" y="331" fill="#516676" text-anchor="start" font-size="16">Bars are proportional to counts within each row. Values include setup and reduced output.</text>
+<text x="53" y="376" fill="#516676" text-anchor="start" font-size="15" font-weight="bold">Fixture</text>
+<text x="217" y="376" fill="#516676" text-anchor="start" font-size="15" font-weight="bold">Baseline</text>
+<text x="455" y="376" fill="#075e60" text-anchor="start" font-size="15" font-weight="bold">Profile</text>
+<text x="693" y="376" fill="#a74925" text-anchor="start" font-size="15" font-weight="bold">Divisor pruning</text>
+<text x="53" y="417" fill="#173447" text-anchor="start" font-size="16">dense   w = 8</text>
+<rect x="217" y="422" width="167" height="5" rx="0" fill="#516676"/>
+<text x="217" y="414" fill="#516676" text-anchor="start" font-size="17">32,151</text>
+<rect x="455" y="422" width="170" height="5" rx="0" fill="#075e60"/>
+<text x="455" y="414" fill="#075e60" text-anchor="start" font-size="17">32,674</text>
+<rect x="693" y="422" width="184" height="5" rx="0" fill="#a74925"/>
+<text x="693" y="414" fill="#a74925" text-anchor="start" font-size="17">35,403</text>
+<text x="53" y="460" fill="#173447" text-anchor="start" font-size="16">dense   w = 12</text>
+<rect x="217" y="465" width="122" height="5" rx="0" fill="#516676"/>
+<text x="217" y="457" fill="#516676" text-anchor="start" font-size="17">415,796</text>
+<rect x="455" y="465" width="184" height="5" rx="0" fill="#075e60"/>
+<text x="455" y="457" fill="#075e60" text-anchor="start" font-size="17">626,050</text>
+<rect x="693" y="465" width="161" height="5" rx="0" fill="#a74925"/>
+<text x="693" y="457" fill="#a74925" text-anchor="start" font-size="17">548,709</text>
+<text x="53" y="503" fill="#173447" text-anchor="start" font-size="16">dense   w = 14</text>
+<rect x="217" y="508" width="147" height="5" rx="0" fill="#516676"/>
+<text x="217" y="500" fill="#516676" text-anchor="start" font-size="17">1,637,589</text>
+<rect x="455" y="508" width="184" height="5" rx="0" fill="#075e60"/>
+<text x="455" y="500" fill="#075e60" text-anchor="start" font-size="17">2,049,557</text>
+<rect x="693" y="508" width="176" height="5" rx="0" fill="#a74925"/>
+<text x="693" y="500" fill="#a74925" text-anchor="start" font-size="17">1,956,538</text>
+<text x="53" y="546" fill="#173447" text-anchor="start" font-size="16">dense   w = 16</text>
+<rect x="217" y="551" width="118" height="5" rx="0" fill="#516676"/>
+<text x="217" y="543" fill="#516676" text-anchor="start" font-size="17">1,749,728</text>
+<rect x="455" y="551" width="184" height="5" rx="0" fill="#075e60"/>
+<text x="455" y="543" fill="#075e60" text-anchor="start" font-size="17">2,723,289</text>
+<rect x="693" y="551" width="165" height="5" rx="0" fill="#a74925"/>
+<text x="693" y="543" fill="#a74925" text-anchor="start" font-size="17">2,448,324</text>
+<text x="53" y="589" fill="#173447" text-anchor="start" font-size="16">dense   w = 20</text>
+<rect x="217" y="594" width="108" height="5" rx="0" fill="#516676"/>
+<text x="217" y="586" fill="#516676" text-anchor="start" font-size="17">2,078,432</text>
+<rect x="455" y="594" width="133" height="5" rx="0" fill="#075e60"/>
+<text x="455" y="586" fill="#075e60" text-anchor="start" font-size="17">2,555,274</text>
+<rect x="693" y="594" width="184" height="5" rx="0" fill="#a74925"/>
+<text x="693" y="586" fill="#a74925" text-anchor="start" font-size="17">3,534,613</text>
+<text x="53" y="632" fill="#173447" text-anchor="start" font-size="16">empty   w = 8</text>
+<rect x="217" y="637" width="184" height="5" rx="0" fill="#516676"/>
+<text x="217" y="629" fill="#516676" text-anchor="start" font-size="17">17,681</text>
+<rect x="455" y="637" width="184" height="5" rx="0" fill="#075e60"/>
+<text x="455" y="629" fill="#075e60" text-anchor="start" font-size="17">17,681</text>
+<rect x="693" y="637" width="184" height="5" rx="0" fill="#a74925"/>
+<text x="693" y="629" fill="#a74925" text-anchor="start" font-size="17">17,681</text>
+<text x="53" y="675" fill="#173447" text-anchor="start" font-size="16">empty   w = 12</text>
+<rect x="217" y="680" width="184" height="5" rx="0" fill="#516676"/>
+<text x="217" y="672" fill="#516676" text-anchor="start" font-size="17">44,117</text>
+<rect x="455" y="680" width="184" height="5" rx="0" fill="#075e60"/>
+<text x="455" y="672" fill="#075e60" text-anchor="start" font-size="17">44,117</text>
+<rect x="693" y="680" width="184" height="5" rx="0" fill="#a74925"/>
+<text x="693" y="672" fill="#a74925" text-anchor="start" font-size="17">44,117</text>
+<text x="53" y="718" fill="#173447" text-anchor="start" font-size="16">mixed   w = 8</text>
+<rect x="217" y="723" width="184" height="5" rx="0" fill="#516676"/>
+<text x="217" y="715" fill="#516676" text-anchor="start" font-size="17">18,356</text>
+<rect x="455" y="723" width="184" height="5" rx="0" fill="#075e60"/>
+<text x="455" y="715" fill="#075e60" text-anchor="start" font-size="17">18,342</text>
+<rect x="693" y="723" width="178" height="5" rx="0" fill="#a74925"/>
+<text x="693" y="715" fill="#a74925" text-anchor="start" font-size="17">17,784</text>
+<text x="53" y="761" fill="#173447" text-anchor="start" font-size="16">mixed   w = 16</text>
+<rect x="217" y="766" width="184" height="5" rx="0" fill="#516676"/>
+<text x="217" y="758" fill="#516676" text-anchor="start" font-size="17">100,124</text>
+<rect x="455" y="766" width="184" height="5" rx="0" fill="#075e60"/>
+<text x="455" y="758" fill="#075e60" text-anchor="start" font-size="17">100,084</text>
+<rect x="693" y="766" width="173" height="5" rx="0" fill="#a74925"/>
+<text x="693" y="758" fill="#a74925" text-anchor="start" font-size="17">93,874</text>
+<text x="53" y="804" fill="#173447" text-anchor="start" font-size="16">mixed   w = 20</text>
+<rect x="217" y="809" width="127" height="5" rx="0" fill="#516676"/>
+<text x="217" y="801" fill="#516676" text-anchor="start" font-size="17">293,283</text>
+<rect x="455" y="809" width="184" height="5" rx="0" fill="#075e60"/>
+<text x="455" y="801" fill="#075e60" text-anchor="start" font-size="17">425,924</text>
+<rect x="693" y="809" width="162" height="5" rx="0" fill="#a74925"/>
+<text x="693" y="801" fill="#a74925" text-anchor="start" font-size="17">374,888</text>
+<text x="53" y="872" fill="#173447" text-anchor="start" font-size="20" font-weight="bold">Interpretation</text>
+<text x="53" y="903" fill="#173447" text-anchor="start" font-size="16">The bound charges construction, rectangular products and two triangular solves.</text>
+<text x="53" y="929" fill="#173447" text-anchor="start" font-size="16">A smaller candidate set can change the block splits and increase the arithmetic cost.</text>
+<text x="53" y="963" fill="#516676" text-anchor="start" font-size="14">Sources    protocol.txt   /   results.tsv   /   stages.tsv   /   README.md</text>
+<text x="53" y="989" fill="#516676" text-anchor="start" font-size="14">Exploratory counts   [pcc:unverified]    •    Same ten fixtures, three methods, no timing comparison</text>
+</g>
+</svg>

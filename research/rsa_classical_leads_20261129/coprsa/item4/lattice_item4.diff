@@ -1,0 +1,613 @@
+diff --git a/suite/src/cryptanalysis/lattice.rs b/suite/src/cryptanalysis/lattice.rs
+index f19bd5b8d..f72fb380f 100644
+--- a/suite/src/cryptanalysis/lattice.rs
++++ b/suite/src/cryptanalysis/lattice.rs
+@@ -138,8 +138,47 @@ fn gram_schmidt_hp(basis: &[Vec<BigInt>], prec: usize) -> (Vec<BigInt>, Vec<Vec<
+ /// Cost is higher than `lll_reduce` (~10-100× per GS call due to
+ /// BigInt arithmetic), but for cryptanalytic dimensions (≤ 30) this
+ /// is still milliseconds to seconds.
++///
++/// # Postcondition
++///
++/// On exit the result is certified with [`is_lll_reduced`] (one exact
++/// integer Gram–Schmidt, no floating point).  `Ok(())` therefore means
++/// the rows are linearly independent, size-reduced (`|μ| ≤ ½`) and
++/// Lovász-reduced for `delta` (all-zero rows, which only a dependent input
++/// can produce, are ignored).  Before this check the routine returned
++/// `Ok(())` on unreduced bases (observed on Howgrave-Graham lattices with
++/// entries above about 1.5k bits; the cause was not analysed).  If the
++/// loop stopped on a stale test, the routine returns
++/// `Err("basis not LLL-reduced at this precision")`.  In that case
++/// `basis` is left exactly as computed (a unimodular image of the input,
++/// not reduced); it is not rolled back.  Use [`lll_compress`], which
++/// scales its precision with the entry size, for such lattices.
+ pub fn lll_reduce_hp(basis: &mut [Vec<BigInt>], delta: f64) -> Result<(), &'static str> {
+-    lll_reduce_hp_impl(basis, delta, HP_PREC, None)
++    lll_reduce_hp_impl(basis, delta, HP_PREC, None)?;
++    certify_reduced(basis, delta)
++}
++
++/// The exit check shared by [`lll_reduce`] and [`lll_reduce_hp`]: the exact
++/// [`is_lll_reduced`] test, as an `Err` instead of a bool.
++///
++/// All-zero rows are skipped.  The row operations are exact integer
++/// swaps and additions, so a zero row is proof that the *input* rows were
++/// linearly dependent (a generating set, not a basis); [`bkz_reduce`]
++/// relies on this when it inserts a vector and lets LLL cancel the
++/// redundant row.  The non-zero rows must still be independent and reduced.
++fn certify_reduced(basis: &[Vec<BigInt>], delta: f64) -> Result<(), &'static str> {
++    let is_zero = |r: &Vec<BigInt>| r.iter().all(|x| x.is_zero());
++    let ok = if basis.iter().any(is_zero) {
++        let nonzero: Vec<Vec<BigInt>> = basis.iter().filter(|r| !is_zero(r)).cloned().collect();
++        is_lll_reduced(&nonzero, delta)
++    } else {
++        is_lll_reduced(basis, delta)
++    };
++    if ok {
++        Ok(())
++    } else {
++        Err("basis not LLL-reduced at this precision")
++    }
+ }
+ 
+ /// The fixed-point LLL behind [`lll_reduce_hp`], with a selectable
+@@ -433,8 +472,8 @@ fn apply_transform(u: &[Vec<BigInt>], basis: &[Vec<BigInt>]) -> Vec<Vec<BigInt>>
+ /// of `basis` are linearly independent, size-reduced (`|μ_{i,j}| ≤ ½`) and
+ /// Lovász-reduced for `delta` (read as `⌊δ·2^53⌋ / 2^53`).  Use it to
+ /// certify the output of [`lll_reduce`], [`lll_reduce_hp`] or
+-/// [`lll_compress`], none of which reports a floating-point failure it did
+-/// not notice.
++/// [`lll_compress`].  [`lll_reduce`] and [`lll_reduce_hp`] run this test on
++/// exit and return `Err` when it fails; [`lll_compress`] stops on it.
+ pub fn is_lll_reduced(basis: &[Vec<BigInt>], delta: f64) -> bool {
+     if !(0.25 < delta && delta < 1.0) {
+         return false;
+@@ -605,7 +644,28 @@ pub fn lll_compress(basis: &mut [Vec<BigInt>], delta: f64) -> Result<(), &'stati
+ ///
+ /// Returns `Err` if the input is malformed or the algorithm fails
+ /// to terminate within a generous iteration cap.
++///
++/// # Postcondition
++///
++/// On exit the result is certified with [`is_lll_reduced`] (one exact
++/// integer Gram–Schmidt).  `Ok(())` means the rows are linearly
++/// independent, size-reduced and Lovász-reduced for `delta` (all-zero rows,
++/// which only a dependent input can produce, are ignored: [`bkz_reduce`]
++/// feeds a dependent generating set and drops the zero row).  The `f64`
++/// loop was observed to stop on a stale test well inside its documented
++/// envelope (unreduced output on 128-bit-N Coppersmith lattices, one P-384
++/// HNP instance with a size-reduction violation); in that case the routine
++/// returns `Err("basis not LLL-reduced at this precision")`
++/// and leaves `basis` exactly as computed (not reduced, not rolled back).
++/// [`bkz_reduce`] calls this routine, so it inherits the check.
+ pub fn lll_reduce(basis: &mut [Vec<BigInt>], delta: f64) -> Result<(), &'static str> {
++    lll_reduce_unchecked(basis, delta)?;
++    certify_reduced(basis, delta)
++}
++
++/// The `f64` LLL loop behind [`lll_reduce`], without the exit check (the
++/// behaviour of `lll_reduce` before the postcondition was added).
++fn lll_reduce_unchecked(basis: &mut [Vec<BigInt>], delta: f64) -> Result<(), &'static str> {
+     if !(0.25 < delta && delta < 1.0) {
+         return Err("delta must be in (1/4, 1)");
+     }
+@@ -1518,6 +1578,519 @@ mod compress_tests {
+     }
+ }
+ 
++// ── Exit-postcondition regression tests (lll_reduce / lll_reduce_hp) ─────────
++//
++// `lll_reduce` and `lll_reduce_hp` certify their output with the exact
++// `is_lll_reduced` and return `Err` otherwise.  The instances below are
++// deterministic: synthetic moduli from a frozen 32-byte seed (the generator
++// of `bin/coprsa_panel.rs`: two `bits/2`-bit primes in draw order, fixed
++// Miller–Rabin bases, `StdRng::from_seed`), seeded ECDSA keys and nonces.
++// Seeds are listed in
++// `research/rsa_classical_leads_20261129/coprsa/item4/seeds.json`.
++#[cfg(test)]
++mod postcondition_tests {
++    use super::*;
++    use crate::cryptanalysis::factoring::rsa_attacks::coppersmith_partial_p_lattice;
++    use crate::ecc::curve::CurveParams;
++    use crate::ecc::point::Point;
++    use crate::utils::mod_inverse;
++    use num_bigint::{BigUint, RandBigInt};
++    use rand::rngs::StdRng;
++    use rand::{RngCore, SeedableRng};
++
++    const DELTA_CM: f64 = 0.99;
++
++    fn is_prime(n: &BigUint) -> bool {
++        let small: [u32; 24] = [
++            2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83,
++            89,
++        ];
++        for &s in &small {
++            let sb = BigUint::from(s);
++            if n == &sb {
++                return true;
++            }
++            if (n % &sb).is_zero() {
++                return false;
++            }
++        }
++        let one = BigUint::one();
++        let nm1 = n - &one;
++        let s = nm1.trailing_zeros().unwrap_or(0);
++        let d = &nm1 >> s;
++        'w: for &a in &small {
++            let mut x = BigUint::from(a).modpow(&d, n);
++            if x == one || x == nm1 {
++                continue;
++            }
++            for _ in 1..s {
++                x = (&x * &x) % n;
++                if x == nm1 {
++                    continue 'w;
++                }
++            }
++            return false;
++        }
++        true
++    }
++
++    fn gen_prime(rng: &mut StdRng, bits: u64) -> BigUint {
++        loop {
++            let mut c = rng.gen_biguint(bits);
++            c |= BigUint::one() << (bits - 1);
++            c |= BigUint::one();
++            if is_prime(&c) {
++                return c;
++            }
++        }
++    }
++
++    /// `(n, p)` with `p < q`, from a frozen 32-byte hex seed.
++    fn synthetic(seed_hex: &str, bits: u64) -> (BigUint, BigUint) {
++        let v = hex::decode(seed_hex).unwrap();
++        let seed: [u8; 32] = v.try_into().unwrap();
++        let mut rng = StdRng::from_seed(seed);
++        loop {
++            let a = gen_prime(&mut rng, bits / 2);
++            let b = gen_prime(&mut rng, bits / 2);
++            if a != b {
++                let (p, q) = if a < b { (a, b) } else { (b, a) };
++                return (&p * &q, p);
++            }
++        }
++    }
++
++    /// Howgrave-Graham partial-p lattice (`t = m`, dim `2m+1`) for the top
++    /// `k` bits of `p` known.
++    pub(super) fn cm_lattice(seed_hex: &str, bits: u64, m: u32, k: u32) -> Vec<Vec<BigInt>> {
++        let (n, p) = synthetic(seed_hex, bits);
++        let u = p.bits() as u32 - k;
++        let p_high = &p >> u as usize;
++        coppersmith_partial_p_lattice(&n, &p_high, u, m)
++    }
++
++    /// Boneh–Venkatesan HNP lattice exactly as built in
++    /// `hnp_recover_key_with_reduction`, from real ECDSA signatures with
++    /// `k_bits`-bit nonces (seeded private key and nonces).
++    pub(super) fn hnp_lattice(
++        curve: &CurveParams,
++        k_bits: u32,
++        m: usize,
++        d_seed: u64,
++        k_seed: u64,
++    ) -> Vec<Vec<BigInt>> {
++        let n = &curve.n;
++        let d = StdRng::seed_from_u64(d_seed).gen_biguint_below(n);
++        let mut k_rng = StdRng::seed_from_u64(k_seed);
++        let mut z_seed: u64 = 0xDEAD_BEEF;
++        let (mut a, mut t) = (Vec::new(), Vec::new());
++        while a.len() < m {
++            let bytes = k_bits.div_ceil(8) as usize;
++            let mut buf = vec![0u8; bytes];
++            k_rng.fill_bytes(&mut buf);
++            let extra = bytes as u32 * 8 - k_bits;
++            if extra > 0 {
++                buf[0] &= 0xff >> extra;
++            }
++            let k = BigUint::from_bytes_be(&buf);
++            if k.is_zero() {
++                continue;
++            }
++            let z = BigUint::from(z_seed) % n;
++            z_seed = z_seed.wrapping_add(0x9E37_79B9_7F4A_7C15);
++            let kg = curve.generator().scalar_mul(&k, &curve.a_fe());
++            let r = match &kg {
++                Point::Affine { x, .. } => &x.value % n,
++                Point::Infinity => continue,
++            };
++            if r.is_zero() {
++                continue;
++            }
++            let k_inv = match mod_inverse(&k, n) {
++                Some(v) => v,
++                None => continue,
++            };
++            let s = (&k_inv * ((&z + &r * &d) % n)) % n;
++            if s.is_zero() {
++                continue;
++            }
++            let s_inv = mod_inverse(&s, n).unwrap();
++            a.push((&s_inv * &r) % n);
++            t.push((&s_inv * &z) % n);
++        }
++        let n_int = n.to_bigint().unwrap();
++        let n_sq = &n_int * &n_int;
++        let two_l = BigInt::one() << k_bits;
++        let dim = m + 2;
++        let mut basis = vec![vec![BigInt::zero(); dim]; dim];
++        for i in 0..m {
++            basis[i][i] = n_sq.clone();
++            basis[m][i] = &n_int * a[i].to_bigint().unwrap();
++            basis[m + 1][i] = &n_int * t[i].to_bigint().unwrap();
++        }
++        basis[m][m] = two_l.clone();
++        basis[m + 1][m + 1] = &n_int * &two_l;
++        basis
++    }
++
++    // Instance seeds of coprsa/seeds_addendum.json (base 7a22e12366c44ae4),
++    // streams coprsa/384/inst/{0,1,2}: on these, `lll_reduce_hp` returned
++    // `Ok(())` with a basis that is not LLL-reduced (m = 4, k = 116, dim 9).
++    const ADDENDUM_384: [&str; 3] = [
++        "0d582514e1940c1b0f394edf79129a6ef6dd73c41e3193a9803a7c85e16e176e",
++        "ecd0a3568fc473c10048869a2012e8c067f7c5d721b8d70e9c563f9a2c606834",
++        "960d4426332ef4d0e1daa34770595a2c3db65dda7406e47e654ede8ae2dbeb76",
++    ];
++
++    /// Regression: 384-bit N, m = 4, k = 116.  The 2048-bit fixed-point
++    /// Gram–Schmidt cannot reduce this lattice; before the postcondition it
++    /// returned `Ok(())` on an unreduced basis.  It must now return `Err`,
++    /// leave the basis as computed (unimodular image, not reduced), and
++    /// `lll_compress` must still reduce the same lattice exactly.
++    #[test]
++    fn hp_rejects_unreduced_384bit_m4_coppersmith_lattice() {
++        for seed in ADDENDUM_384 {
++            let input = cm_lattice(seed, 384, 4, 116);
++            assert_eq!(input.len(), 9);
++            assert!(!is_lll_reduced(&input, DELTA_CM));
++            let vol = gram_determinant(&input).unwrap();
++
++            let mut hp = input.clone();
++            assert_eq!(
++                lll_reduce_hp(&mut hp, DELTA_CM),
++                Err("basis not LLL-reduced at this precision"),
++                "instance seed {seed}"
++            );
++            // Left as computed: same lattice (volume), changed, not reduced.
++            assert_eq!(gram_determinant(&hp).unwrap(), vol);
++            assert_ne!(hp, input);
++            assert!(!is_lll_reduced(&hp, DELTA_CM));
++
++            // The f64 routine fails the same way on this family.
++            let mut f = input.clone();
++            assert_eq!(
++                lll_reduce(&mut f, DELTA_CM),
++                Err("basis not LLL-reduced at this precision")
++            );
++
++            let mut c = input.clone();
++            lll_compress(&mut c, DELTA_CM).unwrap();
++            assert!(is_lll_reduced(&c, DELTA_CM));
++            assert_eq!(gram_determinant(&c).unwrap(), vol);
++        }
++    }
++
++    /// Controls inside the routine's envelope still return `Ok` and the
++    /// output is exactly reduced (384-bit N at m = 3; 256-bit N at m = 4).
++    #[test]
++    fn hp_still_ok_inside_the_coppersmith_envelope() {
++        for seed in ADDENDUM_384 {
++            let mut b = cm_lattice(seed, 384, 3, 119);
++            lll_reduce_hp(&mut b, DELTA_CM).unwrap();
++            assert!(is_lll_reduced(&b, DELTA_CM));
++        }
++        let mut b = cm_lattice(ADDENDUM_384[0], 256, 4, 80);
++        lll_reduce_hp(&mut b, DELTA_CM).unwrap();
++        assert!(is_lll_reduced(&b, DELTA_CM));
++    }
++
++    /// A dependent generating set (what `bkz_reduce` feeds after inserting a
++    /// vector) reduces to a zero row plus a reduced basis, and is `Ok`.
++    #[test]
++    fn dependent_generating_set_gives_zero_row_and_ok() {
++        let rows = |v: &[[i64; 2]]| -> Vec<Vec<BigInt>> {
++            v.iter()
++                .map(|r| r.iter().map(|&x| BigInt::from(x)).collect())
++                .collect()
++        };
++        for hp in [false, true] {
++            let mut b = rows(&[[3, 0], [0, 5], [3, 5]]);
++            let r = if hp {
++                lll_reduce_hp(&mut b, 0.99)
++            } else {
++                lll_reduce(&mut b, 0.99)
++            };
++            assert_eq!(r, Ok(()), "hp={hp}");
++            let nonzero: Vec<_> = b
++                .iter()
++                .filter(|r| r.iter().any(|x| !x.is_zero()))
++                .cloned()
++                .collect();
++            assert_eq!(nonzero.len(), 2);
++            assert!(is_lll_reduced(&nonzero, 0.99));
++        }
++    }
++
++    /// P-384 HNP lattice (the envelope `lll_reduce_hp` was built for): still
++    /// `Ok`, and exactly reduced at the δ = 0.75 that `hnp_ecdsa` uses.
++    #[test]
++    fn hp_still_ok_on_p384_hnp_lattice() {
++        // stream coprsa/item4/hnp/p384/288/8/0 of item4/seeds.json
++        let mut b = hnp_lattice(
++            &CurveParams::p384(),
++            288,
++            8,
++            5278795806720241528,
++            10575377201721071069,
++        );
++        assert!(!is_lll_reduced(&b, 0.75));
++        lll_reduce_hp(&mut b, 0.75).unwrap();
++        assert!(is_lll_reduced(&b, 0.75));
++    }
++}
++
++// ── Postcondition cost probe (ignored; local development check) ──────────────
++//
++// Reads the frozen seed panel from $ITEM4_SEEDS, writes one JSON line per
++// timed trial to $ITEM4_OUT.  Arms: A = unchecked reducer (the behaviour
++// before the postcondition), B = public checked routine, C = `is_lll_reduced`
++// on A's output.  Each trial records wall and thread-CPU time and
++// /proc/loadavg at its start and end.
++//
++// Run: ITEM4_SEEDS=.../seeds.json ITEM4_OUT=.../probe.jsonl \
++//   cargo test --release --lib item4_postcondition_probe -- --ignored --nocapture
++#[cfg(test)]
++mod postcondition_probe {
++    use super::postcondition_tests::{cm_lattice, hnp_lattice};
++    use super::*;
++    use crate::ecc::curve::CurveParams;
++    use num_bigint::RandBigInt;
++    use num_integer::Integer;
++    use rand::SeedableRng;
++    use serde_json::{json, Value};
++    use std::io::Write;
++    use std::time::Instant;
++
++    fn cpu_ms() -> f64 {
++        let mut ts = libc::timespec {
++            tv_sec: 0,
++            tv_nsec: 0,
++        };
++        unsafe { libc::clock_gettime(libc::CLOCK_THREAD_CPUTIME_ID, &mut ts) };
++        ts.tv_sec as f64 * 1e3 + ts.tv_nsec as f64 / 1e6
++    }
++
++    fn loadavg() -> String {
++        std::fs::read_to_string("/proc/loadavg")
++            .map(|s| s.trim().to_string())
++            .unwrap_or_default()
++    }
++
++    fn max_bits(b: &[Vec<BigInt>]) -> u64 {
++        b.iter().flatten().map(|x| x.bits()).max().unwrap_or(0)
++    }
++
++    type Reducer = fn(&mut [Vec<BigInt>], f64) -> Result<(), &'static str>;
++
++    fn hp_unchecked(b: &mut [Vec<BigInt>], d: f64) -> Result<(), &'static str> {
++        lll_reduce_hp_impl(b, d, HP_PREC, None)
++    }
++
++    /// One timed call: (result, wall ms, cpu ms, loadavg start, loadavg end).
++    fn timed(
++        f: impl FnOnce() -> Result<(), &'static str>,
++    ) -> (Result<(), &'static str>, f64, f64, String, String) {
++        let l0 = loadavg();
++        let (c0, t0) = (cpu_ms(), Instant::now());
++        let r = f();
++        let (wall, cpu) = (t0.elapsed().as_secs_f64() * 1e3, cpu_ms() - c0);
++        (r, wall, cpu, l0, loadavg())
++    }
++
++    #[test]
++    #[ignore = "measurement probe; needs ITEM4_SEEDS and ITEM4_OUT"]
++    fn item4_postcondition_probe() {
++        let seeds: Value = serde_json::from_str(
++            &std::fs::read_to_string(std::env::var("ITEM4_SEEDS").unwrap()).unwrap(),
++        )
++        .unwrap();
++        let mut out = std::fs::File::create(std::env::var("ITEM4_OUT").unwrap()).unwrap();
++        for cell in seeds["cells"].as_array().unwrap() {
++            let kind = cell["kind"].as_str().unwrap();
++            let (basis, delta_list): (Vec<Vec<BigInt>>, Vec<(&str, f64)>) = if kind == "coppersmith"
++            {
++                let b = cm_lattice(
++                    cell["instance_seed_hex"].as_str().unwrap(),
++                    cell["bits"].as_u64().unwrap(),
++                    cell["m"].as_u64().unwrap() as u32,
++                    cell["k"].as_u64().unwrap() as u32,
++                );
++                (b, vec![("LllHp", 0.99), ("Lll", 0.99)])
++            } else {
++                let curve = match cell["curve"].as_str().unwrap() {
++                    "p256" => CurveParams::p256(),
++                    "p384" => CurveParams::p384(),
++                    "p521" => CurveParams::p521(),
++                    c => panic!("curve {c}"),
++                };
++                let b = hnp_lattice(
++                    &curve,
++                    cell["k_bits"].as_u64().unwrap() as u32,
++                    cell["m"].as_u64().unwrap() as usize,
++                    cell["d_seed_u64"].as_u64().unwrap(),
++                    cell["k_seed_u64"].as_u64().unwrap(),
++                );
++                let arms = cell["reductions"]
++                    .as_array()
++                    .unwrap()
++                    .iter()
++                    .map(|v| (v.as_str().unwrap(), cell["delta_lll"].as_f64().unwrap()))
++                    .collect();
++                (b, arms)
++            };
++            for (red, delta) in delta_list {
++                let (unchecked, checked): (Reducer, Reducer) = if red == "LllHp" {
++                    (hp_unchecked, lll_reduce_hp)
++                } else {
++                    (lll_reduce_unchecked, lll_reduce)
++                };
++                for (trial, arm) in cell["arm_order"].as_array().unwrap().iter().enumerate() {
++                    let arm = arm.as_str().unwrap();
++                    let mut b = basis.clone();
++                    let f = if arm == "A" { unchecked } else { checked };
++                    let (r, wall, cpu, l0, l1) = timed(|| f(&mut b, delta));
++                    let mut rec = json!({
++                        "cell_id": cell["cell_id"], "kind": kind, "reduction": red, "delta": delta,
++                        "trial": trial, "arm": arm, "result": match r { Ok(()) => "Ok".into(), Err(e) => format!("Err: {e}") },
++                        "wall_ms": wall, "cpu_ms": cpu, "loadavg_start": l0, "loadavg_end": l1,
++                        "dim": basis.len(), "max_bits_in": max_bits(&basis), "max_bits_out": max_bits(&b),
++                        "expected": cell["expected"],
++                    });
++                    if arm == "A" {
++                        // C: the postcondition on its own, on A's output.
++                        let (cr, cw, cc, cl0, cl1) = {
++                            let l0 = loadavg();
++                            let (c0, t0) = (cpu_ms(), Instant::now());
++                            let ok = is_lll_reduced(&b, delta);
++                            (
++                                ok,
++                                t0.elapsed().as_secs_f64() * 1e3,
++                                cpu_ms() - c0,
++                                l0,
++                                loadavg(),
++                            )
++                        };
++                        rec["check_C"] = json!({"reduced_exact": cr, "wall_ms": cw, "cpu_ms": cc,
++                                               "loadavg_start": cl0, "loadavg_end": cl1});
++                    } else {
++                        // B must agree with the exact test on its own output.
++                        rec["B_output_reduced_exact"] = json!(is_lll_reduced(&b, delta));
++                    }
++                    writeln!(out, "{rec}").unwrap();
++                    out.flush().unwrap();
++                }
++            }
++        }
++    }
++
++    /// Exact violations of the two LLL conditions on `b`:
++    /// `(size-reduction violations, worst |mu| among them, Lovász violations
++    /// as (k, lhs/rhs))`.  Uses the same exact integers as `is_lll_reduced`.
++    fn exact_violations(b: &[Vec<BigInt>], delta: f64) -> (usize, f64, Vec<(usize, f64)>) {
++        let gs = int_gs(b).unwrap();
++        let n = b.len();
++        let (mut size_viol, mut worst_mu) = (0usize, 0f64);
++        for i in 1..n {
++            for j in 0..i {
++                let twice: BigInt = &gs.lambda[i][j] * 2;
++                if twice.abs() > gs.d[j + 1] {
++                    size_viol += 1;
++                    let mu = (log2_big(&gs.lambda[i][j].abs()) - log2_big(&gs.d[j + 1])).exp2();
++                    worst_mu = worst_mu.max(mu);
++                }
++            }
++        }
++        let num = BigInt::from((delta * (1u64 << 53) as f64) as u64);
++        let den = BigInt::from(1u64 << 53);
++        let mut lov = Vec::new();
++        for k in 1..n {
++            let lhs =
++                &den * (&gs.d[k + 1] * &gs.d[k - 1] + &gs.lambda[k][k - 1] * &gs.lambda[k][k - 1]);
++            let rhs = &num * &gs.d[k] * &gs.d[k];
++            if lhs < rhs {
++                lov.push((k, (log2_big(&lhs) - log2_big(&rhs)).exp2()));
++            }
++        }
++        (size_viol, worst_mu, lov)
++    }
++
++    /// Why does the f64 `lll_reduce` fail the exact test?  For every f64
++    /// (`Lll`) cell of the frozen panel, print the exact violations of the
++    /// unchecked reducer's output.
++    #[test]
++    #[ignore = "diagnostic; needs ITEM4_SEEDS, prints to stderr"]
++    fn item4_f64_failure_diagnostic() {
++        let seeds: Value = serde_json::from_str(
++            &std::fs::read_to_string(std::env::var("ITEM4_SEEDS").unwrap()).unwrap(),
++        )
++        .unwrap();
++        for cell in seeds["cells"].as_array().unwrap() {
++            let (b, delta) = if cell["kind"] == "coppersmith" {
++                let b = cm_lattice(
++                    cell["instance_seed_hex"].as_str().unwrap(),
++                    cell["bits"].as_u64().unwrap(),
++                    cell["m"].as_u64().unwrap() as u32,
++                    cell["k"].as_u64().unwrap() as u32,
++                );
++                (b, 0.99)
++            } else if cell["curve"] != "p521"
++                && cell["reductions"]
++                    .as_array()
++                    .unwrap()
++                    .iter()
++                    .any(|v| v == "Lll")
++            {
++                let curve = if cell["curve"] == "p384" {
++                    CurveParams::p384()
++                } else {
++                    CurveParams::p256()
++                };
++                let b = hnp_lattice(
++                    &curve,
++                    cell["k_bits"].as_u64().unwrap() as u32,
++                    cell["m"].as_u64().unwrap() as usize,
++                    cell["d_seed_u64"].as_u64().unwrap(),
++                    cell["k_seed_u64"].as_u64().unwrap(),
++                );
++                (b, 0.75)
++            } else {
++                continue;
++            };
++            let mut r = b.clone();
++            let res = lll_reduce_unchecked(&mut r, delta);
++            let (sv, wm, lov) = exact_violations(&r, delta);
++            // HNP cells: would the recovery step of `hnp_ecdsa` still find d
++            // in the unchecked output?  (row[m] = +-c*d*2^l mod n, c = 1.)
++            let recovers = if cell["kind"] == "hnp" {
++                let curve = if cell["curve"] == "p384" {
++                    CurveParams::p384()
++                } else {
++                    CurveParams::p256()
++                };
++                let n = curve.n.to_bigint().unwrap();
++                let d = rand::rngs::StdRng::seed_from_u64(cell["d_seed_u64"].as_u64().unwrap())
++                    .gen_biguint_below(&curve.n)
++                    .to_bigint()
++                    .unwrap();
++                let m = cell["m"].as_u64().unwrap() as usize;
++                let two_l = BigInt::one() << cell["k_bits"].as_u64().unwrap();
++                let target = (&d * &two_l).mod_floor(&n);
++                let hit = r.iter().any(|row| {
++                    row[m].mod_floor(&n) == target || (-&row[m]).mod_floor(&n) == target
++                });
++                format!(", key recoverable from unchecked output: {hit}")
++            } else {
++                String::new()
++            };
++            eprintln!(
++                "{}: f64 result {res:?}, exact reduced {}, size violations {sv} (worst |mu| {wm:.6e}), Lovasz violations (k, lhs/rhs) {lov:?}{recovers}",
++                cell["cell_id"],
++                is_lll_reduced(&r, delta)
++            );
++        }
++    }
++}
++
+ // Reference the import so unused-import lints don't trip on
+ // `Signed` / `Zero` if compiler folds them out in release.
+ #[allow(dead_code)]

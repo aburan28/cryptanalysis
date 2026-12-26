@@ -25,19 +25,14 @@
       "reason": "The raw outputs, entry directory and report PDF are absent. The record is pinned in benchmarks/evidence-loss.json and excluded from comparisons; its report.pdf is a loss note.",
       "record": "benchmarks/records/20261121T2238Z-mitm-coset-filter-ratchet.json",
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
-    },
-    {
-      "reason": "Closed historical evidence retained unchanged. Its cold interval omitted closure enumeration and output certification, and U=7 discovery was unresolved; its 1.401260 value is only the OLS slope of discovery-inclusive lower-bound medians and its cold gate is undecided. Corrected measurements use a separate record and raw paths.",
-      "record": "benchmarks/records/20261223T0030Z-mw-lattice-lift.json",
-      "sha256": "6f381158020b724e5e014377b74031ac377f947a7cc6868b4943c666cc85f0e1"
     }
   ],
-  "latest_record": "20261223T0225Z-mw-lattice-lift-controls-v3",
-  "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 6 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
+  "latest_record": "20261222T1333Z-prime-m6-onepin-lattice",
+  "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 110,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -1752,170 +1747,6 @@
       ],
       "problem": "ecdlp:rho-plain-negmap",
       "unit": "S"
-    },
-    {
-      "better": "neutral",
-      "first": 3.0,
-      "latest": 3.0,
-      "latest_derived": {},
-      "metric": "certificate_counter_witnesses",
-      "points": [
-        {
-          "commit": "648953c81308",
-          "date": "2026-12-23",
-          "derived": {},
-          "n": null,
-          "record": "20261223T0225Z-mw-lattice-lift-controls-v3",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Additive controls: 24 honest-derived invalid targets; exact Poly::mul setup 64/272/1920 and output 14/match; v2 cold wall unchanged",
-          "value": 3.0
-        }
-      ],
-      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
-      "unit": "count"
-    },
-    {
-      "better": "lower",
-      "first": 38.9298474775,
-      "latest": 38.9298474775,
-      "latest_derived": {},
-      "metric": "complete_cold_median_u17",
-      "points": [
-        {
-          "commit": "94ccb34f9988",
-          "date": "2026-12-23",
-          "derived": {},
-          "n": null,
-          "record": "20261223T0140Z-mw-lattice-lift-complete-v2",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Corrected complete cold OLS 1.5928754981, bootstrap 95% [1.5924945156,1.5934101353], AT_OR_ABOVE_1_2; U=17 literal negative-control kill also triggers",
-          "value": 38.9298474775
-        }
-      ],
-      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
-      "unit": "wall_s"
-    },
-    {
-      "better": "lower",
-      "first": 1.5928754980877462,
-      "latest": 1.5928754980877462,
-      "latest_derived": {},
-      "metric": "complete_cold_slope_bits_per_unknown",
-      "points": [
-        {
-          "commit": "94ccb34f9988",
-          "date": "2026-12-23",
-          "derived": {},
-          "n": 2000,
-          "record": "20261223T0140Z-mw-lattice-lift-complete-v2",
-          "reference": null,
-          "reference_kind": null,
-          "spread": [
-            1.5924945156122436,
-            1.593410135343845
-          ],
-          "summary": "Corrected complete cold OLS 1.5928754981, bootstrap 95% [1.5924945156,1.5934101353], AT_OR_ABOVE_1_2; U=17 literal negative-control kill also triggers",
-          "value": 1.5928754980877462
-        }
-      ],
-      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
-      "unit": "ratio"
-    },
-    {
-      "better": "neutral",
-      "first": 24.0,
-      "latest": 24.0,
-      "latest_derived": {},
-      "metric": "corrected_invalid_control_rows",
-      "points": [
-        {
-          "commit": "648953c81308",
-          "date": "2026-12-23",
-          "derived": {},
-          "n": null,
-          "record": "20261223T0225Z-mw-lattice-lift-controls-v3",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Additive controls: 24 honest-derived invalid targets; exact Poly::mul setup 64/272/1920 and output 14/match; v2 cold wall unchanged",
-          "value": 24.0
-        }
-      ],
-      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
-      "unit": "count"
-    },
-    {
-      "better": "lower",
-      "first": 0.8253954896299731,
-      "latest": 0.8253954896299731,
-      "latest_derived": {},
-      "metric": "enumeration_slope_bits_per_unknown",
-      "points": [
-        {
-          "commit": "94ccb34f9988",
-          "date": "2026-12-23",
-          "derived": {},
-          "n": null,
-          "record": "20261223T0140Z-mw-lattice-lift-complete-v2",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Corrected complete cold OLS 1.5928754981, bootstrap 95% [1.5924945156,1.5934101353], AT_OR_ABOVE_1_2; U=17 literal negative-control kill also triggers",
-          "value": 0.8253954896299731
-        }
-      ],
-      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
-      "unit": "ratio"
-    },
-    {
-      "better": "neutral",
-      "first": 14.0,
-      "latest": 14.0,
-      "latest_derived": {},
-      "metric": "output_certificate_operations_per_match",
-      "points": [
-        {
-          "commit": "648953c81308",
-          "date": "2026-12-23",
-          "derived": {},
-          "n": null,
-          "record": "20261223T0225Z-mw-lattice-lift-controls-v3",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Additive controls: 24 honest-derived invalid targets; exact Poly::mul setup 64/272/1920 and output 14/match; v2 cold wall unchanged",
-          "value": 14.0
-        }
-      ],
-      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
-      "unit": "count"
-    },
-    {
-      "better": "lower",
-      "first": 0.9832860412019693,
-      "latest": 0.9832860412019693,
-      "latest_derived": {},
-      "metric": "solver_slope_bits_per_unknown",
-      "points": [
-        {
-          "commit": "94ccb34f9988",
-          "date": "2026-12-23",
-          "derived": {},
-          "n": null,
-          "record": "20261223T0140Z-mw-lattice-lift-complete-v2",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Corrected complete cold OLS 1.5928754981, bootstrap 95% [1.5924945156,1.5934101353], AT_OR_ABOVE_1_2; U=17 literal negative-control kill also triggers",
-          "value": 0.9832860412019693
-        }
-      ],
-      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
-      "unit": "ratio"
     },
     {
       "better": "neutral",
@@ -11472,6 +11303,466 @@
       ],
       "problem": "prime-field-ecdlp-index-calculus-relation-stage",
       "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 712255,
+      "latest": 712255,
+      "latest_derived": {},
+      "metric": "direct33_cold_fp_r131009",
+      "points": [
+        {
+          "commit": "d8f58d723e68",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1333Z-prime-m6-onepin-lattice",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for standard one-pin five-variable S6 modular-power lattice norm certificate: X^16/p=Theta(r^5/3). Exact toy yield and Fp-counted five-sum/direct-3+3 controls; no candidate DLP solve.",
+          "value": 712255
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 72360,
+      "latest": 72360,
+      "latest_derived": {},
+      "metric": "direct33_cold_fp_r4073",
+      "points": [
+        {
+          "commit": "d8f58d723e68",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1333Z-prime-m6-onepin-lattice",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for standard one-pin five-variable S6 modular-power lattice norm certificate: X^16/p=Theta(r^5/3). Exact toy yield and Fp-counted five-sum/direct-3+3 controls; no candidate DLP solve.",
+          "value": 72360
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 1387882,
+      "latest": 1387882,
+      "latest_derived": {},
+      "metric": "direct33_cold_fp_r524497",
+      "points": [
+        {
+          "commit": "d8f58d723e68",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1333Z-prime-m6-onepin-lattice",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for standard one-pin five-variable S6 modular-power lattice norm certificate: X^16/p=Theta(r^5/3). Exact toy yield and Fp-counted five-sum/direct-3+3 controls; no candidate DLP solve.",
+          "value": 1387882
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 411298,
+      "latest": 411298,
+      "latest_derived": {},
+      "metric": "direct33_cold_fp_r65831",
+      "points": [
+        {
+          "commit": "d8f58d723e68",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1333Z-prime-m6-onepin-lattice",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for standard one-pin five-variable S6 modular-power lattice norm certificate: X^16/p=Theta(r^5/3). Exact toy yield and Fp-counted five-sum/direct-3+3 controls; no candidate DLP solve.",
+          "value": 411298
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 0.18688314364881267,
+      "latest": 0.18688314364881267,
+      "latest_derived": {},
+      "metric": "exact_p_rel_r131009",
+      "points": [
+        {
+          "commit": "d8f58d723e68",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1333Z-prime-m6-onepin-lattice",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for standard one-pin five-variable S6 modular-power lattice norm certificate: X^16/p=Theta(r^5/3). Exact toy yield and Fp-counted five-sum/direct-3+3 controls; no candidate DLP solve.",
+          "value": 0.18688314364881267
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.1110292311471383,
+      "latest": 0.1110292311471383,
+      "latest_derived": {},
+      "metric": "exact_p_rel_r4073",
+      "points": [
+        {
+          "commit": "d8f58d723e68",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1333Z-prime-m6-onepin-lattice",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for standard one-pin five-variable S6 modular-power lattice norm certificate: X^16/p=Theta(r^5/3). Exact toy yield and Fp-counted five-sum/direct-3+3 controls; no candidate DLP solve.",
+          "value": 0.1110292311471383
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.22345684896900828,
+      "latest": 0.22345684896900828,
+      "latest_derived": {},
+      "metric": "exact_p_rel_r524497",
+      "points": [
+        {
+          "commit": "d8f58d723e68",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1333Z-prime-m6-onepin-lattice",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for standard one-pin five-variable S6 modular-power lattice norm certificate: X^16/p=Theta(r^5/3). Exact toy yield and Fp-counted five-sum/direct-3+3 controls; no candidate DLP solve.",
+          "value": 0.22345684896900828
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.17484695195126768,
+      "latest": 0.17484695195126768,
+      "latest_derived": {},
+      "metric": "exact_p_rel_r65831",
+      "points": [
+        {
+          "commit": "d8f58d723e68",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1333Z-prime-m6-onepin-lattice",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for standard one-pin five-variable S6 modular-power lattice norm certificate: X^16/p=Theta(r^5/3). Exact toy yield and Fp-counted five-sum/direct-3+3 controls; no candidate DLP solve.",
+          "value": 0.17484695195126768
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1936433,
+      "latest": 1936433,
+      "latest_derived": {},
+      "metric": "five_sum_cold_fp_r131009",
+      "points": [
+        {
+          "commit": "d8f58d723e68",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1333Z-prime-m6-onepin-lattice",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for standard one-pin five-variable S6 modular-power lattice norm certificate: X^16/p=Theta(r^5/3). Exact toy yield and Fp-counted five-sum/direct-3+3 controls; no candidate DLP solve.",
+          "value": 1936433
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 53267,
+      "latest": 53267,
+      "latest_derived": {},
+      "metric": "five_sum_cold_fp_r4073",
+      "points": [
+        {
+          "commit": "d8f58d723e68",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1333Z-prime-m6-onepin-lattice",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for standard one-pin five-variable S6 modular-power lattice norm certificate: X^16/p=Theta(r^5/3). Exact toy yield and Fp-counted five-sum/direct-3+3 controls; no candidate DLP solve.",
+          "value": 53267
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 7686667,
+      "latest": 7686667,
+      "latest_derived": {},
+      "metric": "five_sum_cold_fp_r524497",
+      "points": [
+        {
+          "commit": "d8f58d723e68",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1333Z-prime-m6-onepin-lattice",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for standard one-pin five-variable S6 modular-power lattice norm certificate: X^16/p=Theta(r^5/3). Exact toy yield and Fp-counted five-sum/direct-3+3 controls; no candidate DLP solve.",
+          "value": 7686667
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 965605,
+      "latest": 965605,
+      "latest_derived": {},
+      "metric": "five_sum_cold_fp_r65831",
+      "points": [
+        {
+          "commit": "d8f58d723e68",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1333Z-prime-m6-onepin-lattice",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for standard one-pin five-variable S6 modular-power lattice norm certificate: X^16/p=Theta(r^5/3). Exact toy yield and Fp-counted five-sum/direct-3+3 controls; no candidate DLP solve.",
+          "value": 965605
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 1,
+      "latest": 1,
+      "latest_derived": {},
+      "metric": "relation_hits_r131009",
+      "points": [
+        {
+          "commit": "d8f58d723e68",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1333Z-prime-m6-onepin-lattice",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for standard one-pin five-variable S6 modular-power lattice norm certificate: X^16/p=Theta(r^5/3). Exact toy yield and Fp-counted five-sum/direct-3+3 controls; no candidate DLP solve.",
+          "value": 1
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 1,
+      "latest": 1,
+      "latest_derived": {},
+      "metric": "relation_hits_r4073",
+      "points": [
+        {
+          "commit": "d8f58d723e68",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1333Z-prime-m6-onepin-lattice",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for standard one-pin five-variable S6 modular-power lattice norm certificate: X^16/p=Theta(r^5/3). Exact toy yield and Fp-counted five-sum/direct-3+3 controls; no candidate DLP solve.",
+          "value": 1
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 4,
+      "latest": 4,
+      "latest_derived": {},
+      "metric": "relation_hits_r524497",
+      "points": [
+        {
+          "commit": "d8f58d723e68",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1333Z-prime-m6-onepin-lattice",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for standard one-pin five-variable S6 modular-power lattice norm certificate: X^16/p=Theta(r^5/3). Exact toy yield and Fp-counted five-sum/direct-3+3 controls; no candidate DLP solve.",
+          "value": 4
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 3,
+      "latest": 3,
+      "latest_derived": {},
+      "metric": "relation_hits_r65831",
+      "points": [
+        {
+          "commit": "d8f58d723e68",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1333Z-prime-m6-onepin-lattice",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for standard one-pin five-variable S6 modular-power lattice norm certificate: X^16/p=Theta(r^5/3). Exact toy yield and Fp-counted five-sum/direct-3+3 controls; no candidate DLP solve.",
+          "value": 3
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 6.072022880687872e+19,
+      "latest": 6.072022880687872e+19,
+      "latest_derived": {},
+      "metric": "x16_over_p_r131009",
+      "points": [
+        {
+          "commit": "d8f58d723e68",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1333Z-prime-m6-onepin-lattice",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for standard one-pin five-variable S6 modular-power lattice norm certificate: X^16/p=Theta(r^5/3). Exact toy yield and Fp-counted five-sum/direct-3+3 controls; no candidate DLP solve.",
+          "value": 6.072022880687872e+19
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.598828982678702e+17,
+      "latest": 1.598828982678702e+17,
+      "latest_derived": {},
+      "metric": "x16_over_p_r4073",
+      "points": [
+        {
+          "commit": "d8f58d723e68",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1333Z-prime-m6-onepin-lattice",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for standard one-pin five-variable S6 modular-power lattice norm certificate: X^16/p=Theta(r^5/3). Exact toy yield and Fp-counted five-sum/direct-3+3 controls; no candidate DLP solve.",
+          "value": 1.598828982678702e+17
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 3.9953398619445044e+21,
+      "latest": 3.9953398619445044e+21,
+      "latest_derived": {},
+      "metric": "x16_over_p_r524497",
+      "points": [
+        {
+          "commit": "d8f58d723e68",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1333Z-prime-m6-onepin-lattice",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for standard one-pin five-variable S6 modular-power lattice norm certificate: X^16/p=Theta(r^5/3). Exact toy yield and Fp-counted five-sum/direct-3+3 controls; no candidate DLP solve.",
+          "value": 3.9953398619445044e+21
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.2147104061335491e+20,
+      "latest": 1.2147104061335491e+20,
+      "latest_derived": {},
+      "metric": "x16_over_p_r65831",
+      "points": [
+        {
+          "commit": "d8f58d723e68",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1333Z-prime-m6-onepin-lattice",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for standard one-pin five-variable S6 modular-power lattice norm certificate: X^16/p=Theta(r^5/3). Exact toy yield and Fp-counted five-sum/direct-3+3 controls; no candidate DLP solve.",
+          "value": 1.2147104061335491e+20
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "ratio"
     },
     {
       "better": "lower",

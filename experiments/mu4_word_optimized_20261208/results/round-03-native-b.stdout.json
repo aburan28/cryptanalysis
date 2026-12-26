@@ -1,0 +1,258 @@
+{
+  "arguments": {
+    "batch": 1,
+    "control": false,
+    "curve_a": 0,
+    "curve_b": 1,
+    "degree": 9,
+    "f4_backend": null,
+    "factor_base": null,
+    "factor_index": 0,
+    "known_log": 3,
+    "max_trials": 5000,
+    "random_target": false,
+    "seed": 42,
+    "solver": "enumerate",
+    "subfield": 1,
+    "summands": 2,
+    "wdsat_binary": null,
+    "wdsat_timeout_ms": 5000
+  },
+  "attempt_dispositions": {
+    "RelationFound": 3
+  },
+  "counts": {
+    "algebra_cache_current_thread": [
+      {
+        "bytes_read": 0,
+        "bytes_written": 0,
+        "errors": 0,
+        "invalid": 0,
+        "local_hits": 0,
+        "lookups": 0,
+        "misses": 0,
+        "overhead_ns": 0,
+        "oversized": 0,
+        "redis_hits": 0
+      },
+      {
+        "bytes_read": 0,
+        "bytes_written": 0,
+        "errors": 0,
+        "invalid": 0,
+        "local_hits": 0,
+        "lookups": 0,
+        "misses": 0,
+        "overhead_ns": 0,
+        "oversized": 0,
+        "redis_hits": 0
+      },
+      {
+        "bytes_read": 0,
+        "bytes_written": 0,
+        "errors": 0,
+        "invalid": 0,
+        "local_hits": 0,
+        "lookups": 0,
+        "misses": 0,
+        "overhead_ns": 0,
+        "oversized": 0,
+        "redis_hits": 0
+      }
+    ],
+    "batches": 3,
+    "cofactor_admissible": true,
+    "columns": 3,
+    "dependent_relations": 0,
+    "f4_reductions": 0,
+    "f4_word_ops": 0,
+    "factor_base_points": 55,
+    "inconsistent_relations": 0,
+    "independent_relations": 3,
+    "linear_solve_attempts": 1,
+    "pair_table_entries": 0,
+    "relations": 3,
+    "sat_calls": 0,
+    "sat_conflicts": 0,
+    "sat_invalid_models": 0,
+    "sat_unknowns": 0,
+    "trials": 3,
+    "verification_failures": 0
+  },
+  "elapsed_seconds": 0.019325053,
+  "evidence_scope": "synthetic_known_answer",
+  "f4_batch": {
+    "backend": null,
+    "decide_seconds": 0.0,
+    "engine": "InheritedF4 { max_degree: 3 }",
+    "f5": true,
+    "kernel": "Fast",
+    "requests": 0,
+    "rounds": 0,
+    "setup_seconds": 2.4e-7
+  },
+  "factor_base": {
+    "abscissae": 64,
+    "columns": 3,
+    "dimension": 6,
+    "domain": "linear_subspace",
+    "family": "factor",
+    "points": 55,
+    "signed_orbits": 4,
+    "spec": {
+      "index": 0,
+      "kind": "factor"
+    }
+  },
+  "gpu": {
+    "devices": [
+      "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (sm_120, 188 SMs)"
+    ],
+    "f4_echelon": {
+      "device": null,
+      "matrices": 0,
+      "mode": "auto",
+      "seconds": 0.0,
+      "words": 0
+    }
+  },
+  "limitations": [
+    "No imported target was used.",
+    "This run does not establish scaling or challenge readiness."
+  ],
+  "mode": {
+    "batch": 1,
+    "collapse_negation": true,
+    "collapse_projected_orbits": true,
+    "control": false,
+    "early_solve": true
+  },
+  "operation": "run",
+  "parameters": {
+    "a": "0",
+    "b": "1",
+    "cofactor": "4",
+    "field": {
+      "degree": 9,
+      "kind": "binary",
+      "polynomial_terms": [
+        0,
+        1,
+        9
+      ]
+    },
+    "fixture": {
+      "known_log": "3",
+      "seed": 42
+    },
+    "generator": {
+      "x": "0x160",
+      "y": "0x1d2"
+    },
+    "name": "synthetic-k0-n9",
+    "point": {
+      "x": "0x6e",
+      "y": "0x12f"
+    },
+    "schema_version": 1,
+    "subgroup_order": "127"
+  },
+  "resources": {
+    "cpu_seconds": 0.043053,
+    "peak_rss_bytes": 29696000,
+    "scope": "process counters sampled before report emission; peak resident memory, not allocated bytes"
+  },
+  "result": {
+    "expected": "3",
+    "recovered": "3",
+    "verified": true
+  },
+  "schema_version": 1,
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "30f6a90911f58e1ab9c9afce8e172b23d26648e00c19a4e88e7e892a138dc750",
+    "git_commit": "96b00ecdeff84a872248ca8c64ead89ca166b983",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": false,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "stages": [
+    {
+      "details": {},
+      "elapsed_seconds": 3.1e-8,
+      "stage": "factor_base",
+      "status": "started"
+    },
+    {
+      "details": {
+        "columns": 3,
+        "points": 55
+      },
+      "elapsed_seconds": 0.000955523,
+      "stage": "factor_base",
+      "status": "complete"
+    },
+    {
+      "details": {
+        "wanted": 7
+      },
+      "elapsed_seconds": 2e-8,
+      "stage": "relation_collection",
+      "status": "started"
+    },
+    {
+      "details": {
+        "collected": 3,
+        "trials": 3
+      },
+      "elapsed_seconds": 0.000186832,
+      "stage": "relation_collection",
+      "status": "stopped"
+    },
+    {
+      "details": {
+        "columns": 4,
+        "rows": 3
+      },
+      "elapsed_seconds": 2e-8,
+      "stage": "linear_algebra",
+      "status": "started"
+    },
+    {
+      "details": {
+        "candidate_produced": true,
+        "columns": 4,
+        "rank": 3,
+        "rows": 3
+      },
+      "elapsed_seconds": 2.754e-6,
+      "stage": "linear_algebra",
+      "status": "rank"
+    },
+    {
+      "details": {},
+      "elapsed_seconds": 4.436e-6,
+      "stage": "linear_algebra",
+      "status": "complete"
+    },
+    {
+      "details": {},
+      "elapsed_seconds": 2.1e-8,
+      "stage": "verification",
+      "status": "started"
+    },
+    {
+      "details": {},
+      "elapsed_seconds": 2.374e-6,
+      "stage": "verification",
+      "status": "pass"
+    }
+  ],
+  "status": "complete",
+  "timing_seconds": {
+    "linear_algebra": 0.000020261,
+    "pair_table": 0.0,
+    "relation_collection": 0.000182716
+  }
+}

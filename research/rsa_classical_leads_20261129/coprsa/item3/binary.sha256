@@ -1,0 +1,10 @@
+3e6562386bde355375fe58a99035e9ca6945baee14863312259062e33d001155  /home/user/cryptanalysis/suite/target/release/coprsa_panel
+3e6562386bde355375fe58a99035e9ca6945baee14863312259062e33d001155  coprsa_panel.bin
+# source state at build (build finished 2026-11-29T06:20:14Z; working tree, no commit):
+7a1d81e154a568ce71ebd7648dd5c00559d259a79d67db7dab1be7ab947bbb3f  /home/user/cryptanalysis/suite/src/cryptanalysis/lattice.rs
+5717f419de6f583b99276a67694da0fc065229b7ec846d6e4c7527e9ade8eefc  /home/user/cryptanalysis/suite/src/cryptanalysis/factoring/rsa_attacks.rs
+619c8ca0cbffec97bee653dd678136735fb669d8ef9152ae9d08736f680a3d76  /home/user/cryptanalysis/suite/src/bin/coprsa_panel.rs
+43d7f8354aa79e7f63fbf508d79fc8b004c18318
+# coprsa_dim41 (new test-free binary, same lib source state as above):
+a46539b00bcff599d5de3897e3a3de810abc1b57a79c1647271a31f04d8bbf66  coprsa_dim41.bin
+ec1f4c3f4a9fec05ec2e3fc7c3010c89e54b8861a12d13efac731578e282ae06  /home/user/cryptanalysis/suite/src/bin/coprsa_dim41.rs

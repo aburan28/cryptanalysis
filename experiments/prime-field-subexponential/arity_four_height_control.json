@@ -1,0 +1,5608 @@
+{
+  "fixtures": [
+    {
+      "accepted_split_relations": 178,
+      "affine_rational_points": 18,
+      "falsifier_passed": false,
+      "falsifier_threshold": 1.6583123951777,
+      "field_prime": 11,
+      "first_full_recursive_closure": {
+        "candidate_distinct_x_words": 80,
+        "capacity_load_per_jacobian_class": 0.34334763948497854,
+        "child_abscissae": 5,
+        "child_points": 10,
+        "direct_relations": 6,
+        "mixing_reference_per_target": 0.2906084438261194,
+        "outside_targets": 8,
+        "outside_targets_reached_directly": 4,
+        "recursive_closure_targets": 18,
+        "threshold": 2,
+        "threshold_over_sqrt_p": 0.6030226891555273
+      },
+      "jacobian_order": 233,
+      "normalized_sections_tested": 2178,
+      "targets": [
+        {
+          "best_children": [
+            {
+              "x": 2,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 10
+            },
+            {
+              "x": 7,
+              "y": 5
+            },
+            {
+              "x": 9,
+              "y": 10
+            }
+          ],
+          "minimum_child_max_height": 4,
+          "split_sections": 11,
+          "strictly_contracting_sections": 0,
+          "target_height": 0,
+          "x": 0,
+          "y": 2
+        },
+        {
+          "best_children": [
+            {
+              "x": 2,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 1
+            },
+            {
+              "x": 7,
+              "y": 5
+            },
+            {
+              "x": 10,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 4,
+          "split_sections": 11,
+          "strictly_contracting_sections": 0,
+          "target_height": 0,
+          "x": 0,
+          "y": 9
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 1,
+              "y": 10
+            },
+            {
+              "x": 2,
+              "y": 9
+            },
+            {
+              "x": 3,
+              "y": 10
+            }
+          ],
+          "minimum_child_max_height": 3,
+          "split_sections": 11,
+          "strictly_contracting_sections": 0,
+          "target_height": 1,
+          "x": 1,
+          "y": 1
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 9
+            },
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 3,
+          "split_sections": 11,
+          "strictly_contracting_sections": 0,
+          "target_height": 1,
+          "x": 1,
+          "y": 10
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 1
+            },
+            {
+              "x": 7,
+              "y": 6
+            },
+            {
+              "x": 9,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 4,
+          "split_sections": 9,
+          "strictly_contracting_sections": 0,
+          "target_height": 2,
+          "x": 2,
+          "y": 2
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 1
+            },
+            {
+              "x": 7,
+              "y": 5
+            },
+            {
+              "x": 10,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 4,
+          "split_sections": 9,
+          "strictly_contracting_sections": 0,
+          "target_height": 2,
+          "x": 2,
+          "y": 9
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 2,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 10
+            },
+            {
+              "x": 10,
+              "y": 10
+            }
+          ],
+          "minimum_child_max_height": 3,
+          "split_sections": 10,
+          "strictly_contracting_sections": 0,
+          "target_height": 3,
+          "x": 3,
+          "y": 1
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 9
+            },
+            {
+              "x": 2,
+              "y": 9
+            },
+            {
+              "x": 3,
+              "y": 1
+            },
+            {
+              "x": 10,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 3,
+          "split_sections": 10,
+          "strictly_contracting_sections": 0,
+          "target_height": 3,
+          "x": 3,
+          "y": 10
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 9
+            },
+            {
+              "x": 10,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 2,
+          "split_sections": 9,
+          "strictly_contracting_sections": 5,
+          "target_height": 5,
+          "x": 5,
+          "y": 1
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 9
+            },
+            {
+              "x": 1,
+              "y": 10
+            },
+            {
+              "x": 2,
+              "y": 2
+            },
+            {
+              "x": 10,
+              "y": 10
+            }
+          ],
+          "minimum_child_max_height": 2,
+          "split_sections": 9,
+          "strictly_contracting_sections": 5,
+          "target_height": 5,
+          "x": 5,
+          "y": 10
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 9
+            },
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 9,
+              "y": 10
+            },
+            {
+              "x": 10,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 2,
+          "split_sections": 9,
+          "strictly_contracting_sections": 4,
+          "target_height": 5,
+          "x": 6,
+          "y": 4
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 2
+            },
+            {
+              "x": 9,
+              "y": 10
+            }
+          ],
+          "minimum_child_max_height": 2,
+          "split_sections": 9,
+          "strictly_contracting_sections": 4,
+          "target_height": 5,
+          "x": 6,
+          "y": 7
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 2,
+              "y": 9
+            },
+            {
+              "x": 3,
+              "y": 1
+            },
+            {
+              "x": 9,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 3,
+          "split_sections": 9,
+          "strictly_contracting_sections": 2,
+          "target_height": 4,
+          "x": 7,
+          "y": 5
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 2,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 1
+            },
+            {
+              "x": 10,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 3,
+          "split_sections": 9,
+          "strictly_contracting_sections": 2,
+          "target_height": 4,
+          "x": 7,
+          "y": 6
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 10
+            },
+            {
+              "x": 9,
+              "y": 10
+            },
+            {
+              "x": 10,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 3,
+          "split_sections": 12,
+          "strictly_contracting_sections": 0,
+          "target_height": 2,
+          "x": 9,
+          "y": 1
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 9
+            },
+            {
+              "x": 3,
+              "y": 1
+            },
+            {
+              "x": 9,
+              "y": 1
+            },
+            {
+              "x": 10,
+              "y": 10
+            }
+          ],
+          "minimum_child_max_height": 3,
+          "split_sections": 12,
+          "strictly_contracting_sections": 0,
+          "target_height": 2,
+          "x": 9,
+          "y": 10
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 9
+            },
+            {
+              "x": 2,
+              "y": 9
+            },
+            {
+              "x": 3,
+              "y": 10
+            },
+            {
+              "x": 7,
+              "y": 6
+            }
+          ],
+          "minimum_child_max_height": 4,
+          "split_sections": 9,
+          "strictly_contracting_sections": 0,
+          "target_height": 1,
+          "x": 10,
+          "y": 1
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 2,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 1
+            },
+            {
+              "x": 7,
+              "y": 5
+            }
+          ],
+          "minimum_child_max_height": 4,
+          "split_sections": 9,
+          "strictly_contracting_sections": 0,
+          "target_height": 1,
+          "x": 10,
+          "y": 10
+        }
+      ],
+      "targets_with_a_strict_contraction": 6,
+      "thresholds": [
+        {
+          "candidate_distinct_x_words": 0,
+          "capacity_load_per_jacobian_class": 0.0,
+          "child_abscissae": 3,
+          "child_points": 6,
+          "direct_relations": 0,
+          "mixing_reference_per_target": 0.0,
+          "outside_targets": 12,
+          "outside_targets_reached_directly": 0,
+          "recursive_closure_targets": 6,
+          "threshold": 1,
+          "threshold_over_sqrt_p": 0.30151134457776363
+        },
+        {
+          "candidate_distinct_x_words": 80,
+          "capacity_load_per_jacobian_class": 0.34334763948497854,
+          "child_abscissae": 5,
+          "child_points": 10,
+          "direct_relations": 6,
+          "mixing_reference_per_target": 0.2906084438261194,
+          "outside_targets": 8,
+          "outside_targets_reached_directly": 4,
+          "recursive_closure_targets": 18,
+          "threshold": 2,
+          "threshold_over_sqrt_p": 0.6030226891555273
+        },
+        {
+          "candidate_distinct_x_words": 240,
+          "capacity_load_per_jacobian_class": 1.0300429184549356,
+          "child_abscissae": 6,
+          "child_points": 12,
+          "direct_relations": 22,
+          "mixing_reference_per_target": 0.6430083612892039,
+          "outside_targets": 6,
+          "outside_targets_reached_directly": 6,
+          "recursive_closure_targets": 18,
+          "threshold": 3,
+          "threshold_over_sqrt_p": 0.9045340337332909
+        },
+        {
+          "candidate_distinct_x_words": 560,
+          "capacity_load_per_jacobian_class": 2.40343347639485,
+          "child_abscissae": 7,
+          "child_points": 14,
+          "direct_relations": 52,
+          "mixing_reference_per_target": 0.9095929905471641,
+          "outside_targets": 4,
+          "outside_targets_reached_directly": 4,
+          "recursive_closure_targets": 18,
+          "threshold": 4,
+          "threshold_over_sqrt_p": 1.2060453783110545
+        },
+        {
+          "candidate_distinct_x_words": 2016,
+          "capacity_load_per_jacobian_class": 8.65236051502146,
+          "child_abscissae": 9,
+          "child_points": 18,
+          "direct_relations": 178,
+          "mixing_reference_per_target": 0.9998252860538757,
+          "outside_targets": 0,
+          "outside_targets_reached_directly": 0,
+          "recursive_closure_targets": 18,
+          "threshold": 5,
+          "threshold_over_sqrt_p": 1.507556722888818
+        }
+      ]
+    },
+    {
+      "accepted_split_relations": 1968,
+      "affine_rational_points": 38,
+      "falsifier_passed": true,
+      "falsifier_threshold": 2.7838821814150108,
+      "field_prime": 31,
+      "first_full_recursive_closure": {
+        "candidate_distinct_x_words": 80,
+        "capacity_load_per_jacobian_class": 0.06384676775738228,
+        "child_abscissae": 5,
+        "child_points": 10,
+        "direct_relations": 2,
+        "mixing_reference_per_target": 0.061851256846808256,
+        "outside_targets": 28,
+        "outside_targets_reached_directly": 2,
+        "recursive_closure_targets": 38,
+        "threshold": 2,
+        "threshold_over_sqrt_p": 0.3592106040535498
+      },
+      "jacobian_order": 1253,
+      "normalized_sections_tested": 36518,
+      "targets": [
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 29
+            },
+            {
+              "x": 24,
+              "y": 14
+            },
+            {
+              "x": 27,
+              "y": 9
+            },
+            {
+              "x": 30,
+              "y": 30
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 51,
+          "strictly_contracting_sections": 0,
+          "target_height": 0,
+          "x": 0,
+          "y": 2
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 24,
+              "y": 17
+            },
+            {
+              "x": 27,
+              "y": 22
+            },
+            {
+              "x": 30,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 51,
+          "strictly_contracting_sections": 0,
+          "target_height": 0,
+          "x": 0,
+          "y": 29
+        },
+        {
+          "best_children": [
+            {
+              "x": 1,
+              "y": 25
+            },
+            {
+              "x": 2,
+              "y": 25
+            },
+            {
+              "x": 28,
+              "y": 7
+            },
+            {
+              "x": 30,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 3,
+          "split_sections": 52,
+          "strictly_contracting_sections": 0,
+          "target_height": 1,
+          "x": 1,
+          "y": 6
+        },
+        {
+          "best_children": [
+            {
+              "x": 1,
+              "y": 6
+            },
+            {
+              "x": 2,
+              "y": 6
+            },
+            {
+              "x": 28,
+              "y": 24
+            },
+            {
+              "x": 30,
+              "y": 30
+            }
+          ],
+          "minimum_child_max_height": 3,
+          "split_sections": 52,
+          "strictly_contracting_sections": 0,
+          "target_height": 1,
+          "x": 1,
+          "y": 25
+        },
+        {
+          "best_children": [
+            {
+              "x": 6,
+              "y": 5
+            },
+            {
+              "x": 28,
+              "y": 24
+            },
+            {
+              "x": 29,
+              "y": 21
+            },
+            {
+              "x": 30,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 53,
+          "strictly_contracting_sections": 0,
+          "target_height": 2,
+          "x": 2,
+          "y": 6
+        },
+        {
+          "best_children": [
+            {
+              "x": 6,
+              "y": 26
+            },
+            {
+              "x": 28,
+              "y": 7
+            },
+            {
+              "x": 29,
+              "y": 10
+            },
+            {
+              "x": 30,
+              "y": 30
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 53,
+          "strictly_contracting_sections": 0,
+          "target_height": 2,
+          "x": 2,
+          "y": 25
+        },
+        {
+          "best_children": [
+            {
+              "x": 2,
+              "y": 6
+            },
+            {
+              "x": 28,
+              "y": 7
+            },
+            {
+              "x": 29,
+              "y": 10
+            },
+            {
+              "x": 30,
+              "y": 30
+            }
+          ],
+          "minimum_child_max_height": 3,
+          "split_sections": 51,
+          "strictly_contracting_sections": 1,
+          "target_height": 6,
+          "x": 6,
+          "y": 5
+        },
+        {
+          "best_children": [
+            {
+              "x": 2,
+              "y": 25
+            },
+            {
+              "x": 28,
+              "y": 24
+            },
+            {
+              "x": 29,
+              "y": 21
+            },
+            {
+              "x": 30,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 3,
+          "split_sections": 51,
+          "strictly_contracting_sections": 1,
+          "target_height": 6,
+          "x": 6,
+          "y": 26
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 2,
+              "y": 25
+            },
+            {
+              "x": 27,
+              "y": 9
+            },
+            {
+              "x": 30,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 4,
+          "split_sections": 51,
+          "strictly_contracting_sections": 2,
+          "target_height": 7,
+          "x": 7,
+          "y": 12
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 29
+            },
+            {
+              "x": 2,
+              "y": 6
+            },
+            {
+              "x": 27,
+              "y": 22
+            },
+            {
+              "x": 30,
+              "y": 30
+            }
+          ],
+          "minimum_child_max_height": 4,
+          "split_sections": 51,
+          "strictly_contracting_sections": 2,
+          "target_height": 7,
+          "x": 7,
+          "y": 19
+        },
+        {
+          "best_children": [
+            {
+              "x": 1,
+              "y": 6
+            },
+            {
+              "x": 6,
+              "y": 5
+            },
+            {
+              "x": 27,
+              "y": 9
+            },
+            {
+              "x": 28,
+              "y": 7
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 53,
+          "strictly_contracting_sections": 5,
+          "target_height": 9,
+          "x": 9,
+          "y": 12
+        },
+        {
+          "best_children": [
+            {
+              "x": 1,
+              "y": 25
+            },
+            {
+              "x": 6,
+              "y": 26
+            },
+            {
+              "x": 27,
+              "y": 22
+            },
+            {
+              "x": 28,
+              "y": 24
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 53,
+          "strictly_contracting_sections": 5,
+          "target_height": 9,
+          "x": 9,
+          "y": 19
+        },
+        {
+          "best_children": [
+            {
+              "x": 1,
+              "y": 25
+            },
+            {
+              "x": 6,
+              "y": 5
+            },
+            {
+              "x": 27,
+              "y": 22
+            },
+            {
+              "x": 29,
+              "y": 21
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 53,
+          "strictly_contracting_sections": 15,
+          "target_height": 11,
+          "x": 11,
+          "y": 7
+        },
+        {
+          "best_children": [
+            {
+              "x": 1,
+              "y": 6
+            },
+            {
+              "x": 6,
+              "y": 26
+            },
+            {
+              "x": 27,
+              "y": 9
+            },
+            {
+              "x": 29,
+              "y": 10
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 53,
+          "strictly_contracting_sections": 15,
+          "target_height": 11,
+          "x": 11,
+          "y": 24
+        },
+        {
+          "best_children": [
+            {
+              "x": 2,
+              "y": 25
+            },
+            {
+              "x": 6,
+              "y": 5
+            },
+            {
+              "x": 27,
+              "y": 22
+            },
+            {
+              "x": 30,
+              "y": 30
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 51,
+          "strictly_contracting_sections": 26,
+          "target_height": 13,
+          "x": 13,
+          "y": 15
+        },
+        {
+          "best_children": [
+            {
+              "x": 2,
+              "y": 6
+            },
+            {
+              "x": 6,
+              "y": 26
+            },
+            {
+              "x": 27,
+              "y": 9
+            },
+            {
+              "x": 30,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 51,
+          "strictly_contracting_sections": 26,
+          "target_height": 13,
+          "x": 13,
+          "y": 16
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 29
+            },
+            {
+              "x": 6,
+              "y": 5
+            },
+            {
+              "x": 7,
+              "y": 12
+            },
+            {
+              "x": 24,
+              "y": 14
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 52,
+          "strictly_contracting_sections": 35,
+          "target_height": 14,
+          "x": 14,
+          "y": 6
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 6,
+              "y": 26
+            },
+            {
+              "x": 7,
+              "y": 19
+            },
+            {
+              "x": 24,
+              "y": 17
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 52,
+          "strictly_contracting_sections": 35,
+          "target_height": 14,
+          "x": 14,
+          "y": 25
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 29
+            },
+            {
+              "x": 24,
+              "y": 17
+            },
+            {
+              "x": 27,
+              "y": 9
+            },
+            {
+              "x": 28,
+              "y": 24
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 50,
+          "strictly_contracting_sections": 43,
+          "target_height": 15,
+          "x": 16,
+          "y": 7
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 24,
+              "y": 14
+            },
+            {
+              "x": 27,
+              "y": 22
+            },
+            {
+              "x": 28,
+              "y": 7
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 50,
+          "strictly_contracting_sections": 43,
+          "target_height": 15,
+          "x": 16,
+          "y": 24
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 6,
+              "y": 5
+            },
+            {
+              "x": 26,
+              "y": 22
+            },
+            {
+              "x": 27,
+              "y": 22
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 54,
+          "strictly_contracting_sections": 24,
+          "target_height": 12,
+          "x": 19,
+          "y": 3
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 29
+            },
+            {
+              "x": 6,
+              "y": 26
+            },
+            {
+              "x": 26,
+              "y": 9
+            },
+            {
+              "x": 27,
+              "y": 9
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 54,
+          "strictly_contracting_sections": 24,
+          "target_height": 12,
+          "x": 19,
+          "y": 28
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 29
+            },
+            {
+              "x": 1,
+              "y": 6
+            },
+            {
+              "x": 2,
+              "y": 25
+            },
+            {
+              "x": 30,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 2,
+          "split_sections": 56,
+          "strictly_contracting_sections": 10,
+          "target_height": 11,
+          "x": 20,
+          "y": 15
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 1,
+              "y": 25
+            },
+            {
+              "x": 2,
+              "y": 6
+            },
+            {
+              "x": 30,
+              "y": 30
+            }
+          ],
+          "minimum_child_max_height": 2,
+          "split_sections": 56,
+          "strictly_contracting_sections": 10,
+          "target_height": 11,
+          "x": 20,
+          "y": 16
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 1,
+              "y": 6
+            },
+            {
+              "x": 27,
+              "y": 22
+            },
+            {
+              "x": 28,
+              "y": 24
+            }
+          ],
+          "minimum_child_max_height": 4,
+          "split_sections": 51,
+          "strictly_contracting_sections": 3,
+          "target_height": 8,
+          "x": 23,
+          "y": 12
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 29
+            },
+            {
+              "x": 1,
+              "y": 25
+            },
+            {
+              "x": 27,
+              "y": 9
+            },
+            {
+              "x": 28,
+              "y": 7
+            }
+          ],
+          "minimum_child_max_height": 4,
+          "split_sections": 51,
+          "strictly_contracting_sections": 3,
+          "target_height": 8,
+          "x": 23,
+          "y": 19
+        },
+        {
+          "best_children": [
+            {
+              "x": 1,
+              "y": 6
+            },
+            {
+              "x": 26,
+              "y": 22
+            },
+            {
+              "x": 27,
+              "y": 9
+            },
+            {
+              "x": 30,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 5,
+          "split_sections": 52,
+          "strictly_contracting_sections": 1,
+          "target_height": 7,
+          "x": 24,
+          "y": 14
+        },
+        {
+          "best_children": [
+            {
+              "x": 1,
+              "y": 25
+            },
+            {
+              "x": 26,
+              "y": 9
+            },
+            {
+              "x": 27,
+              "y": 22
+            },
+            {
+              "x": 30,
+              "y": 30
+            }
+          ],
+          "minimum_child_max_height": 5,
+          "split_sections": 52,
+          "strictly_contracting_sections": 1,
+          "target_height": 7,
+          "x": 24,
+          "y": 17
+        },
+        {
+          "best_children": [
+            {
+              "x": 6,
+              "y": 5
+            },
+            {
+              "x": 26,
+              "y": 22
+            },
+            {
+              "x": 28,
+              "y": 24
+            },
+            {
+              "x": 30,
+              "y": 30
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 50,
+          "strictly_contracting_sections": 0,
+          "target_height": 5,
+          "x": 26,
+          "y": 9
+        },
+        {
+          "best_children": [
+            {
+              "x": 6,
+              "y": 26
+            },
+            {
+              "x": 26,
+              "y": 9
+            },
+            {
+              "x": 28,
+              "y": 7
+            },
+            {
+              "x": 30,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 50,
+          "strictly_contracting_sections": 0,
+          "target_height": 5,
+          "x": 26,
+          "y": 22
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 29
+            },
+            {
+              "x": 2,
+              "y": 6
+            },
+            {
+              "x": 7,
+              "y": 12
+            },
+            {
+              "x": 30,
+              "y": 30
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 53,
+          "strictly_contracting_sections": 0,
+          "target_height": 4,
+          "x": 27,
+          "y": 9
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 2,
+              "y": 25
+            },
+            {
+              "x": 7,
+              "y": 19
+            },
+            {
+              "x": 30,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 53,
+          "strictly_contracting_sections": 0,
+          "target_height": 4,
+          "x": 27,
+          "y": 22
+        },
+        {
+          "best_children": [
+            {
+              "x": 1,
+              "y": 6
+            },
+            {
+              "x": 26,
+              "y": 9
+            },
+            {
+              "x": 28,
+              "y": 24
+            },
+            {
+              "x": 29,
+              "y": 10
+            }
+          ],
+          "minimum_child_max_height": 5,
+          "split_sections": 52,
+          "strictly_contracting_sections": 0,
+          "target_height": 3,
+          "x": 28,
+          "y": 7
+        },
+        {
+          "best_children": [
+            {
+              "x": 1,
+              "y": 25
+            },
+            {
+              "x": 26,
+              "y": 22
+            },
+            {
+              "x": 28,
+              "y": 7
+            },
+            {
+              "x": 29,
+              "y": 21
+            }
+          ],
+          "minimum_child_max_height": 5,
+          "split_sections": 52,
+          "strictly_contracting_sections": 0,
+          "target_height": 3,
+          "x": 28,
+          "y": 24
+        },
+        {
+          "best_children": [
+            {
+              "x": 1,
+              "y": 6
+            },
+            {
+              "x": 6,
+              "y": 5
+            },
+            {
+              "x": 26,
+              "y": 22
+            },
+            {
+              "x": 29,
+              "y": 21
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 51,
+          "strictly_contracting_sections": 0,
+          "target_height": 2,
+          "x": 29,
+          "y": 10
+        },
+        {
+          "best_children": [
+            {
+              "x": 1,
+              "y": 25
+            },
+            {
+              "x": 6,
+              "y": 26
+            },
+            {
+              "x": 26,
+              "y": 9
+            },
+            {
+              "x": 29,
+              "y": 10
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 51,
+          "strictly_contracting_sections": 0,
+          "target_height": 2,
+          "x": 29,
+          "y": 21
+        },
+        {
+          "best_children": [
+            {
+              "x": 2,
+              "y": 6
+            },
+            {
+              "x": 6,
+              "y": 26
+            },
+            {
+              "x": 28,
+              "y": 7
+            },
+            {
+              "x": 29,
+              "y": 10
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 48,
+          "strictly_contracting_sections": 0,
+          "target_height": 1,
+          "x": 30,
+          "y": 1
+        },
+        {
+          "best_children": [
+            {
+              "x": 2,
+              "y": 25
+            },
+            {
+              "x": 6,
+              "y": 5
+            },
+            {
+              "x": 28,
+              "y": 24
+            },
+            {
+              "x": 29,
+              "y": 21
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 48,
+          "strictly_contracting_sections": 0,
+          "target_height": 1,
+          "x": 30,
+          "y": 30
+        }
+      ],
+      "targets_with_a_strict_contraction": 22,
+      "thresholds": [
+        {
+          "candidate_distinct_x_words": 0,
+          "capacity_load_per_jacobian_class": 0.0,
+          "child_abscissae": 3,
+          "child_points": 6,
+          "direct_relations": 0,
+          "mixing_reference_per_target": 0.0,
+          "outside_targets": 32,
+          "outside_targets_reached_directly": 0,
+          "recursive_closure_targets": 6,
+          "threshold": 1,
+          "threshold_over_sqrt_p": 0.1796053020267749
+        },
+        {
+          "candidate_distinct_x_words": 80,
+          "capacity_load_per_jacobian_class": 0.06384676775738228,
+          "child_abscissae": 5,
+          "child_points": 10,
+          "direct_relations": 2,
+          "mixing_reference_per_target": 0.061851256846808256,
+          "outside_targets": 28,
+          "outside_targets_reached_directly": 2,
+          "recursive_closure_targets": 38,
+          "threshold": 2,
+          "threshold_over_sqrt_p": 0.3592106040535498
+        },
+        {
+          "candidate_distinct_x_words": 240,
+          "capacity_load_per_jacobian_class": 0.19154030327214686,
+          "child_abscissae": 6,
+          "child_points": 12,
+          "direct_relations": 6,
+          "mixing_reference_per_target": 0.1743136534256634,
+          "outside_targets": 26,
+          "outside_targets_reached_directly": 4,
+          "recursive_closure_targets": 38,
+          "threshold": 3,
+          "threshold_over_sqrt_p": 0.5388159060803247
+        },
+        {
+          "candidate_distinct_x_words": 560,
+          "capacity_load_per_jacobian_class": 0.44692737430167595,
+          "child_abscissae": 7,
+          "child_points": 14,
+          "direct_relations": 10,
+          "mixing_reference_per_target": 0.3604096427155763,
+          "outside_targets": 24,
+          "outside_targets_reached_directly": 8,
+          "recursive_closure_targets": 38,
+          "threshold": 4,
+          "threshold_over_sqrt_p": 0.7184212081070996
+        },
+        {
+          "candidate_distinct_x_words": 1120,
+          "capacity_load_per_jacobian_class": 0.8938547486033519,
+          "child_abscissae": 8,
+          "child_points": 16,
+          "direct_relations": 22,
+          "mixing_reference_per_target": 0.5909241748687832,
+          "outside_targets": 22,
+          "outside_targets_reached_directly": 10,
+          "recursive_closure_targets": 38,
+          "threshold": 5,
+          "threshold_over_sqrt_p": 0.8980265101338746
+        },
+        {
+          "candidate_distinct_x_words": 2016,
+          "capacity_load_per_jacobian_class": 1.6089385474860336,
+          "child_abscissae": 9,
+          "child_points": 18,
+          "direct_relations": 48,
+          "mixing_reference_per_target": 0.7999001020697002,
+          "outside_targets": 20,
+          "outside_targets_reached_directly": 16,
+          "recursive_closure_targets": 38,
+          "threshold": 6,
+          "threshold_over_sqrt_p": 1.0776318121606494
+        },
+        {
+          "candidate_distinct_x_words": 5280,
+          "capacity_load_per_jacobian_class": 4.213886671987231,
+          "child_abscissae": 11,
+          "child_points": 22,
+          "direct_relations": 162,
+          "mixing_reference_per_target": 0.985211222634736,
+          "outside_targets": 16,
+          "outside_targets_reached_directly": 16,
+          "recursive_closure_targets": 38,
+          "threshold": 7,
+          "threshold_over_sqrt_p": 1.2572371141874243
+        },
+        {
+          "candidate_distinct_x_words": 7920,
+          "capacity_load_per_jacobian_class": 6.320830007980846,
+          "child_abscissae": 12,
+          "child_points": 24,
+          "direct_relations": 228,
+          "mixing_reference_per_target": 0.9982015498414137,
+          "outside_targets": 14,
+          "outside_targets_reached_directly": 14,
+          "recursive_closure_targets": 38,
+          "threshold": 8,
+          "threshold_over_sqrt_p": 1.4368424162141993
+        },
+        {
+          "candidate_distinct_x_words": 11440,
+          "capacity_load_per_jacobian_class": 9.130087789305666,
+          "child_abscissae": 13,
+          "child_points": 26,
+          "direct_relations": 340,
+          "mixing_reference_per_target": 0.9998916439278226,
+          "outside_targets": 12,
+          "outside_targets_reached_directly": 12,
+          "recursive_closure_targets": 38,
+          "threshold": 9,
+          "threshold_over_sqrt_p": 1.6164477182409742
+        },
+        {
+          "candidate_distinct_x_words": 11440,
+          "capacity_load_per_jacobian_class": 9.130087789305666,
+          "child_abscissae": 13,
+          "child_points": 26,
+          "direct_relations": 340,
+          "mixing_reference_per_target": 0.9998916439278226,
+          "outside_targets": 12,
+          "outside_targets_reached_directly": 12,
+          "recursive_closure_targets": 38,
+          "threshold": 10,
+          "threshold_over_sqrt_p": 1.7960530202677492
+        },
+        {
+          "candidate_distinct_x_words": 21840,
+          "capacity_load_per_jacobian_class": 17.43016759776536,
+          "child_abscissae": 15,
+          "child_points": 30,
+          "direct_relations": 700,
+          "mixing_reference_per_target": 0.9999999730738418,
+          "outside_targets": 8,
+          "outside_targets_reached_directly": 8,
+          "recursive_closure_targets": 38,
+          "threshold": 11,
+          "threshold_over_sqrt_p": 1.975658322294524
+        },
+        {
+          "candidate_distinct_x_words": 29120,
+          "capacity_load_per_jacobian_class": 23.24022346368715,
+          "child_abscissae": 16,
+          "child_points": 32,
+          "direct_relations": 952,
+          "mixing_reference_per_target": 0.9999999999192952,
+          "outside_targets": 6,
+          "outside_targets_reached_directly": 6,
+          "recursive_closure_targets": 38,
+          "threshold": 12,
+          "threshold_over_sqrt_p": 2.155263624321299
+        },
+        {
+          "candidate_distinct_x_words": 38080,
+          "capacity_load_per_jacobian_class": 30.391061452513966,
+          "child_abscissae": 17,
+          "child_points": 34,
+          "direct_relations": 1228,
+          "mixing_reference_per_target": 0.9999999999999367,
+          "outside_targets": 4,
+          "outside_targets_reached_directly": 4,
+          "recursive_closure_targets": 38,
+          "threshold": 13,
+          "threshold_over_sqrt_p": 2.334868926348074
+        },
+        {
+          "candidate_distinct_x_words": 48960,
+          "capacity_load_per_jacobian_class": 39.074221867517956,
+          "child_abscissae": 18,
+          "child_points": 36,
+          "direct_relations": 1568,
+          "mixing_reference_per_target": 1.0,
+          "outside_targets": 2,
+          "outside_targets_reached_directly": 2,
+          "recursive_closure_targets": 38,
+          "threshold": 14,
+          "threshold_over_sqrt_p": 2.5144742283748487
+        },
+        {
+          "candidate_distinct_x_words": 62016,
+          "capacity_load_per_jacobian_class": 49.494014365522744,
+          "child_abscissae": 19,
+          "child_points": 38,
+          "direct_relations": 1968,
+          "mixing_reference_per_target": 1.0,
+          "outside_targets": 0,
+          "outside_targets_reached_directly": 0,
+          "recursive_closure_targets": 38,
+          "threshold": 15,
+          "threshold_over_sqrt_p": 2.694079530401624
+        }
+      ]
+    },
+    {
+      "accepted_split_relations": 3726,
+      "affine_rational_points": 50,
+      "falsifier_passed": false,
+      "falsifier_threshold": 3.640054944640259,
+      "field_prime": 53,
+      "first_full_recursive_closure": {
+        "candidate_distinct_x_words": 1120,
+        "capacity_load_per_jacobian_class": 0.4119161456417801,
+        "child_abscissae": 8,
+        "child_points": 16,
+        "direct_relations": 26,
+        "mixing_reference_per_target": 0.3376201828421266,
+        "outside_targets": 34,
+        "outside_targets_reached_directly": 12,
+        "recursive_closure_targets": 50,
+        "threshold": 7,
+        "threshold_over_sqrt_p": 0.9615239476408232
+      },
+      "jacobian_order": 2719,
+      "normalized_sections_tested": 140450,
+      "targets": [
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 51
+            },
+            {
+              "x": 7,
+              "y": 23
+            },
+            {
+              "x": 46,
+              "y": 12
+            },
+            {
+              "x": 50,
+              "y": 36
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 69,
+          "strictly_contracting_sections": 0,
+          "target_height": 0,
+          "x": 0,
+          "y": 2
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 7,
+              "y": 30
+            },
+            {
+              "x": 46,
+              "y": 41
+            },
+            {
+              "x": 50,
+              "y": 17
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 69,
+          "strictly_contracting_sections": 0,
+          "target_height": 0,
+          "x": 0,
+          "y": 51
+        },
+        {
+          "best_children": [
+            {
+              "x": 46,
+              "y": 12
+            },
+            {
+              "x": 47,
+              "y": 15
+            },
+            {
+              "x": 51,
+              "y": 43
+            },
+            {
+              "x": 52,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 76,
+          "strictly_contracting_sections": 0,
+          "target_height": 7,
+          "x": 7,
+          "y": 23
+        },
+        {
+          "best_children": [
+            {
+              "x": 46,
+              "y": 41
+            },
+            {
+              "x": 47,
+              "y": 38
+            },
+            {
+              "x": 51,
+              "y": 10
+            },
+            {
+              "x": 52,
+              "y": 52
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 76,
+          "strictly_contracting_sections": 0,
+          "target_height": 7,
+          "x": 7,
+          "y": 30
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 51
+            },
+            {
+              "x": 46,
+              "y": 41
+            },
+            {
+              "x": 47,
+              "y": 15
+            },
+            {
+              "x": 51,
+              "y": 10
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 78,
+          "strictly_contracting_sections": 1,
+          "target_height": 8,
+          "x": 8,
+          "y": 25
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 46,
+              "y": 12
+            },
+            {
+              "x": 47,
+              "y": 38
+            },
+            {
+              "x": 51,
+              "y": 43
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 78,
+          "strictly_contracting_sections": 1,
+          "target_height": 8,
+          "x": 8,
+          "y": 28
+        },
+        {
+          "best_children": [
+            {
+              "x": 41,
+              "y": 4
+            },
+            {
+              "x": 49,
+              "y": 45
+            },
+            {
+              "x": 50,
+              "y": 36
+            },
+            {
+              "x": 51,
+              "y": 43
+            }
+          ],
+          "minimum_child_max_height": 12,
+          "split_sections": 77,
+          "strictly_contracting_sections": 2,
+          "target_height": 16,
+          "x": 16,
+          "y": 10
+        },
+        {
+          "best_children": [
+            {
+              "x": 41,
+              "y": 49
+            },
+            {
+              "x": 49,
+              "y": 8
+            },
+            {
+              "x": 50,
+              "y": 17
+            },
+            {
+              "x": 51,
+              "y": 10
+            }
+          ],
+          "minimum_child_max_height": 12,
+          "split_sections": 77,
+          "strictly_contracting_sections": 2,
+          "target_height": 16,
+          "x": 16,
+          "y": 43
+        },
+        {
+          "best_children": [
+            {
+              "x": 44,
+              "y": 43
+            },
+            {
+              "x": 49,
+              "y": 45
+            },
+            {
+              "x": 51,
+              "y": 43
+            },
+            {
+              "x": 52,
+              "y": 52
+            }
+          ],
+          "minimum_child_max_height": 9,
+          "split_sections": 77,
+          "strictly_contracting_sections": 4,
+          "target_height": 17,
+          "x": 17,
+          "y": 24
+        },
+        {
+          "best_children": [
+            {
+              "x": 44,
+              "y": 10
+            },
+            {
+              "x": 49,
+              "y": 8
+            },
+            {
+              "x": 51,
+              "y": 10
+            },
+            {
+              "x": 52,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 9,
+          "split_sections": 77,
+          "strictly_contracting_sections": 4,
+          "target_height": 17,
+          "x": 17,
+          "y": 29
+        },
+        {
+          "best_children": [
+            {
+              "x": 46,
+              "y": 41
+            },
+            {
+              "x": 47,
+              "y": 15
+            },
+            {
+              "x": 49,
+              "y": 45
+            },
+            {
+              "x": 51,
+              "y": 43
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 76,
+          "strictly_contracting_sections": 11,
+          "target_height": 19,
+          "x": 19,
+          "y": 2
+        },
+        {
+          "best_children": [
+            {
+              "x": 46,
+              "y": 12
+            },
+            {
+              "x": 47,
+              "y": 38
+            },
+            {
+              "x": 49,
+              "y": 8
+            },
+            {
+              "x": 51,
+              "y": 10
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 76,
+          "strictly_contracting_sections": 11,
+          "target_height": 19,
+          "x": 19,
+          "y": 51
+        },
+        {
+          "best_children": [
+            {
+              "x": 7,
+              "y": 23
+            },
+            {
+              "x": 49,
+              "y": 45
+            },
+            {
+              "x": 50,
+              "y": 36
+            },
+            {
+              "x": 52,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 75,
+          "strictly_contracting_sections": 22,
+          "target_height": 21,
+          "x": 21,
+          "y": 25
+        },
+        {
+          "best_children": [
+            {
+              "x": 7,
+              "y": 30
+            },
+            {
+              "x": 49,
+              "y": 8
+            },
+            {
+              "x": 50,
+              "y": 17
+            },
+            {
+              "x": 52,
+              "y": 52
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 75,
+          "strictly_contracting_sections": 22,
+          "target_height": 21,
+          "x": 21,
+          "y": 28
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 51
+            },
+            {
+              "x": 46,
+              "y": 41
+            },
+            {
+              "x": 49,
+              "y": 8
+            },
+            {
+              "x": 50,
+              "y": 17
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 78,
+          "strictly_contracting_sections": 51,
+          "target_height": 23,
+          "x": 23,
+          "y": 2
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 46,
+              "y": 12
+            },
+            {
+              "x": 49,
+              "y": 45
+            },
+            {
+              "x": 50,
+              "y": 36
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 78,
+          "strictly_contracting_sections": 51,
+          "target_height": 23,
+          "x": 23,
+          "y": 51
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 51
+            },
+            {
+              "x": 46,
+              "y": 12
+            },
+            {
+              "x": 49,
+              "y": 8
+            },
+            {
+              "x": 52,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 70,
+          "strictly_contracting_sections": 51,
+          "target_height": 24,
+          "x": 24,
+          "y": 15
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 46,
+              "y": 41
+            },
+            {
+              "x": 49,
+              "y": 45
+            },
+            {
+              "x": 52,
+              "y": 52
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 70,
+          "strictly_contracting_sections": 51,
+          "target_height": 24,
+          "x": 24,
+          "y": 38
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 51
+            },
+            {
+              "x": 8,
+              "y": 25
+            },
+            {
+              "x": 49,
+              "y": 8
+            },
+            {
+              "x": 51,
+              "y": 43
+            }
+          ],
+          "minimum_child_max_height": 8,
+          "split_sections": 75,
+          "strictly_contracting_sections": 57,
+          "target_height": 24,
+          "x": 29,
+          "y": 25
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 8,
+              "y": 28
+            },
+            {
+              "x": 49,
+              "y": 45
+            },
+            {
+              "x": 51,
+              "y": 10
+            }
+          ],
+          "minimum_child_max_height": 8,
+          "split_sections": 75,
+          "strictly_contracting_sections": 57,
+          "target_height": 24,
+          "x": 29,
+          "y": 28
+        },
+        {
+          "best_children": [
+            {
+              "x": 7,
+              "y": 23
+            },
+            {
+              "x": 8,
+              "y": 25
+            },
+            {
+              "x": 46,
+              "y": 41
+            },
+            {
+              "x": 50,
+              "y": 17
+            }
+          ],
+          "minimum_child_max_height": 8,
+          "split_sections": 74,
+          "strictly_contracting_sections": 40,
+          "target_height": 22,
+          "x": 31,
+          "y": 11
+        },
+        {
+          "best_children": [
+            {
+              "x": 7,
+              "y": 30
+            },
+            {
+              "x": 8,
+              "y": 28
+            },
+            {
+              "x": 46,
+              "y": 12
+            },
+            {
+              "x": 50,
+              "y": 36
+            }
+          ],
+          "minimum_child_max_height": 8,
+          "split_sections": 74,
+          "strictly_contracting_sections": 40,
+          "target_height": 22,
+          "x": 31,
+          "y": 42
+        },
+        {
+          "best_children": [
+            {
+              "x": 8,
+              "y": 25
+            },
+            {
+              "x": 46,
+              "y": 41
+            },
+            {
+              "x": 47,
+              "y": 15
+            },
+            {
+              "x": 52,
+              "y": 52
+            }
+          ],
+          "minimum_child_max_height": 8,
+          "split_sections": 77,
+          "strictly_contracting_sections": 25,
+          "target_height": 21,
+          "x": 32,
+          "y": 16
+        },
+        {
+          "best_children": [
+            {
+              "x": 8,
+              "y": 28
+            },
+            {
+              "x": 46,
+              "y": 12
+            },
+            {
+              "x": 47,
+              "y": 38
+            },
+            {
+              "x": 52,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 8,
+          "split_sections": 77,
+          "strictly_contracting_sections": 25,
+          "target_height": 21,
+          "x": 32,
+          "y": 37
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 51
+            },
+            {
+              "x": 7,
+              "y": 30
+            },
+            {
+              "x": 8,
+              "y": 25
+            },
+            {
+              "x": 52,
+              "y": 52
+            }
+          ],
+          "minimum_child_max_height": 8,
+          "split_sections": 77,
+          "strictly_contracting_sections": 23,
+          "target_height": 20,
+          "x": 33,
+          "y": 24
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 7,
+              "y": 23
+            },
+            {
+              "x": 8,
+              "y": 28
+            },
+            {
+              "x": 52,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 8,
+          "split_sections": 77,
+          "strictly_contracting_sections": 23,
+          "target_height": 20,
+          "x": 33,
+          "y": 29
+        },
+        {
+          "best_children": [
+            {
+              "x": 44,
+              "y": 10
+            },
+            {
+              "x": 46,
+              "y": 41
+            },
+            {
+              "x": 47,
+              "y": 15
+            },
+            {
+              "x": 50,
+              "y": 36
+            }
+          ],
+          "minimum_child_max_height": 9,
+          "split_sections": 78,
+          "strictly_contracting_sections": 12,
+          "target_height": 19,
+          "x": 34,
+          "y": 3
+        },
+        {
+          "best_children": [
+            {
+              "x": 44,
+              "y": 43
+            },
+            {
+              "x": 46,
+              "y": 12
+            },
+            {
+              "x": 47,
+              "y": 38
+            },
+            {
+              "x": 50,
+              "y": 17
+            }
+          ],
+          "minimum_child_max_height": 9,
+          "split_sections": 78,
+          "strictly_contracting_sections": 12,
+          "target_height": 19,
+          "x": 34,
+          "y": 50
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 8,
+              "y": 25
+            },
+            {
+              "x": 49,
+              "y": 8
+            },
+            {
+              "x": 50,
+              "y": 17
+            }
+          ],
+          "minimum_child_max_height": 8,
+          "split_sections": 73,
+          "strictly_contracting_sections": 10,
+          "target_height": 18,
+          "x": 35,
+          "y": 5
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 51
+            },
+            {
+              "x": 8,
+              "y": 28
+            },
+            {
+              "x": 49,
+              "y": 45
+            },
+            {
+              "x": 50,
+              "y": 36
+            }
+          ],
+          "minimum_child_max_height": 8,
+          "split_sections": 73,
+          "strictly_contracting_sections": 10,
+          "target_height": 18,
+          "x": 35,
+          "y": 48
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 44,
+              "y": 10
+            },
+            {
+              "x": 49,
+              "y": 45
+            },
+            {
+              "x": 52,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 9,
+          "split_sections": 73,
+          "strictly_contracting_sections": 3,
+          "target_height": 15,
+          "x": 38,
+          "y": 12
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 51
+            },
+            {
+              "x": 44,
+              "y": 43
+            },
+            {
+              "x": 49,
+              "y": 8
+            },
+            {
+              "x": 52,
+              "y": 52
+            }
+          ],
+          "minimum_child_max_height": 9,
+          "split_sections": 73,
+          "strictly_contracting_sections": 3,
+          "target_height": 15,
+          "x": 38,
+          "y": 41
+        },
+        {
+          "best_children": [
+            {
+              "x": 7,
+              "y": 23
+            },
+            {
+              "x": 8,
+              "y": 25
+            },
+            {
+              "x": 46,
+              "y": 12
+            },
+            {
+              "x": 49,
+              "y": 45
+            }
+          ],
+          "minimum_child_max_height": 8,
+          "split_sections": 73,
+          "strictly_contracting_sections": 1,
+          "target_height": 14,
+          "x": 39,
+          "y": 24
+        },
+        {
+          "best_children": [
+            {
+              "x": 7,
+              "y": 30
+            },
+            {
+              "x": 8,
+              "y": 28
+            },
+            {
+              "x": 46,
+              "y": 41
+            },
+            {
+              "x": 49,
+              "y": 8
+            }
+          ],
+          "minimum_child_max_height": 8,
+          "split_sections": 73,
+          "strictly_contracting_sections": 1,
+          "target_height": 14,
+          "x": 39,
+          "y": 29
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 7,
+              "y": 23
+            },
+            {
+              "x": 50,
+              "y": 36
+            },
+            {
+              "x": 51,
+              "y": 43
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 70,
+          "strictly_contracting_sections": 2,
+          "target_height": 12,
+          "x": 41,
+          "y": 4
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 51
+            },
+            {
+              "x": 7,
+              "y": 30
+            },
+            {
+              "x": 50,
+              "y": 17
+            },
+            {
+              "x": 51,
+              "y": 10
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 70,
+          "strictly_contracting_sections": 2,
+          "target_height": 12,
+          "x": 41,
+          "y": 49
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 41,
+              "y": 4
+            },
+            {
+              "x": 47,
+              "y": 38
+            },
+            {
+              "x": 51,
+              "y": 10
+            }
+          ],
+          "minimum_child_max_height": 12,
+          "split_sections": 79,
+          "strictly_contracting_sections": 0,
+          "target_height": 9,
+          "x": 44,
+          "y": 10
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 51
+            },
+            {
+              "x": 41,
+              "y": 49
+            },
+            {
+              "x": 47,
+              "y": 15
+            },
+            {
+              "x": 51,
+              "y": 43
+            }
+          ],
+          "minimum_child_max_height": 12,
+          "split_sections": 79,
+          "strictly_contracting_sections": 0,
+          "target_height": 9,
+          "x": 44,
+          "y": 43
+        },
+        {
+          "best_children": [
+            {
+              "x": 7,
+              "y": 23
+            },
+            {
+              "x": 47,
+              "y": 38
+            },
+            {
+              "x": 51,
+              "y": 10
+            },
+            {
+              "x": 52,
+              "y": 52
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 75,
+          "strictly_contracting_sections": 0,
+          "target_height": 7,
+          "x": 46,
+          "y": 12
+        },
+        {
+          "best_children": [
+            {
+              "x": 7,
+              "y": 30
+            },
+            {
+              "x": 47,
+              "y": 15
+            },
+            {
+              "x": 51,
+              "y": 43
+            },
+            {
+              "x": 52,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 75,
+          "strictly_contracting_sections": 0,
+          "target_height": 7,
+          "x": 46,
+          "y": 41
+        },
+        {
+          "best_children": [
+            {
+              "x": 7,
+              "y": 23
+            },
+            {
+              "x": 46,
+              "y": 41
+            },
+            {
+              "x": 51,
+              "y": 10
+            },
+            {
+              "x": 52,
+              "y": 52
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 73,
+          "strictly_contracting_sections": 0,
+          "target_height": 6,
+          "x": 47,
+          "y": 15
+        },
+        {
+          "best_children": [
+            {
+              "x": 7,
+              "y": 30
+            },
+            {
+              "x": 46,
+              "y": 12
+            },
+            {
+              "x": 51,
+              "y": 43
+            },
+            {
+              "x": 52,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 73,
+          "strictly_contracting_sections": 0,
+          "target_height": 6,
+          "x": 47,
+          "y": 38
+        },
+        {
+          "best_children": [
+            {
+              "x": 7,
+              "y": 23
+            },
+            {
+              "x": 8,
+              "y": 25
+            },
+            {
+              "x": 39,
+              "y": 29
+            },
+            {
+              "x": 46,
+              "y": 12
+            }
+          ],
+          "minimum_child_max_height": 14,
+          "split_sections": 70,
+          "strictly_contracting_sections": 0,
+          "target_height": 4,
+          "x": 49,
+          "y": 8
+        },
+        {
+          "best_children": [
+            {
+              "x": 7,
+              "y": 30
+            },
+            {
+              "x": 8,
+              "y": 28
+            },
+            {
+              "x": 39,
+              "y": 24
+            },
+            {
+              "x": 46,
+              "y": 41
+            }
+          ],
+          "minimum_child_max_height": 14,
+          "split_sections": 70,
+          "strictly_contracting_sections": 0,
+          "target_height": 4,
+          "x": 49,
+          "y": 45
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 51
+            },
+            {
+              "x": 46,
+              "y": 41
+            },
+            {
+              "x": 50,
+              "y": 36
+            },
+            {
+              "x": 51,
+              "y": 43
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 75,
+          "strictly_contracting_sections": 0,
+          "target_height": 3,
+          "x": 50,
+          "y": 17
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 46,
+              "y": 12
+            },
+            {
+              "x": 50,
+              "y": 17
+            },
+            {
+              "x": 51,
+              "y": 10
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 75,
+          "strictly_contracting_sections": 0,
+          "target_height": 3,
+          "x": 50,
+          "y": 36
+        },
+        {
+          "best_children": [
+            {
+              "x": 7,
+              "y": 30
+            },
+            {
+              "x": 46,
+              "y": 12
+            },
+            {
+              "x": 47,
+              "y": 15
+            },
+            {
+              "x": 52,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 73,
+          "strictly_contracting_sections": 0,
+          "target_height": 2,
+          "x": 51,
+          "y": 10
+        },
+        {
+          "best_children": [
+            {
+              "x": 7,
+              "y": 23
+            },
+            {
+              "x": 46,
+              "y": 41
+            },
+            {
+              "x": 47,
+              "y": 38
+            },
+            {
+              "x": 52,
+              "y": 52
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 73,
+          "strictly_contracting_sections": 0,
+          "target_height": 2,
+          "x": 51,
+          "y": 43
+        },
+        {
+          "best_children": [
+            {
+              "x": 7,
+              "y": 23
+            },
+            {
+              "x": 46,
+              "y": 41
+            },
+            {
+              "x": 47,
+              "y": 38
+            },
+            {
+              "x": 51,
+              "y": 10
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 72,
+          "strictly_contracting_sections": 0,
+          "target_height": 1,
+          "x": 52,
+          "y": 1
+        },
+        {
+          "best_children": [
+            {
+              "x": 7,
+              "y": 30
+            },
+            {
+              "x": 46,
+              "y": 12
+            },
+            {
+              "x": 47,
+              "y": 15
+            },
+            {
+              "x": 51,
+              "y": 43
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 72,
+          "strictly_contracting_sections": 0,
+          "target_height": 1,
+          "x": 52,
+          "y": 52
+        }
+      ],
+      "targets_with_a_strict_contraction": 32,
+      "thresholds": [
+        {
+          "candidate_distinct_x_words": 0,
+          "capacity_load_per_jacobian_class": 0.0,
+          "child_abscissae": 2,
+          "child_points": 4,
+          "direct_relations": 0,
+          "mixing_reference_per_target": 0.0,
+          "outside_targets": 46,
+          "outside_targets_reached_directly": 0,
+          "recursive_closure_targets": 4,
+          "threshold": 1,
+          "threshold_over_sqrt_p": 0.13736056394868904
+        },
+        {
+          "candidate_distinct_x_words": 0,
+          "capacity_load_per_jacobian_class": 0.0,
+          "child_abscissae": 3,
+          "child_points": 6,
+          "direct_relations": 0,
+          "mixing_reference_per_target": 0.0,
+          "outside_targets": 44,
+          "outside_targets_reached_directly": 0,
+          "recursive_closure_targets": 6,
+          "threshold": 2,
+          "threshold_over_sqrt_p": 0.27472112789737807
+        },
+        {
+          "candidate_distinct_x_words": 16,
+          "capacity_load_per_jacobian_class": 0.005884516366311144,
+          "child_abscissae": 4,
+          "child_points": 8,
+          "direct_relations": 0,
+          "mixing_reference_per_target": 0.005867236511023388,
+          "outside_targets": 42,
+          "outside_targets_reached_directly": 0,
+          "recursive_closure_targets": 8,
+          "threshold": 3,
+          "threshold_over_sqrt_p": 0.4120816918460671
+        },
+        {
+          "candidate_distinct_x_words": 80,
+          "capacity_load_per_jacobian_class": 0.02942258183155572,
+          "child_abscissae": 5,
+          "child_points": 10,
+          "direct_relations": 0,
+          "mixing_reference_per_target": 0.028993951758825243,
+          "outside_targets": 40,
+          "outside_targets_reached_directly": 0,
+          "recursive_closure_targets": 10,
+          "threshold": 4,
+          "threshold_over_sqrt_p": 0.5494422557947561
+        },
+        {
+          "candidate_distinct_x_words": 80,
+          "capacity_load_per_jacobian_class": 0.02942258183155572,
+          "child_abscissae": 5,
+          "child_points": 10,
+          "direct_relations": 0,
+          "mixing_reference_per_target": 0.028993951758825243,
+          "outside_targets": 40,
+          "outside_targets_reached_directly": 0,
+          "recursive_closure_targets": 10,
+          "threshold": 5,
+          "threshold_over_sqrt_p": 0.6868028197434451
+        },
+        {
+          "candidate_distinct_x_words": 240,
+          "capacity_load_per_jacobian_class": 0.08826774549466716,
+          "child_abscissae": 6,
+          "child_points": 12,
+          "direct_relations": 0,
+          "mixing_reference_per_target": 0.0844842813041663,
+          "outside_targets": 38,
+          "outside_targets_reached_directly": 0,
+          "recursive_closure_targets": 12,
+          "threshold": 6,
+          "threshold_over_sqrt_p": 0.8241633836921342
+        },
+        {
+          "candidate_distinct_x_words": 1120,
+          "capacity_load_per_jacobian_class": 0.4119161456417801,
+          "child_abscissae": 8,
+          "child_points": 16,
+          "direct_relations": 26,
+          "mixing_reference_per_target": 0.3376201828421266,
+          "outside_targets": 34,
+          "outside_targets_reached_directly": 12,
+          "recursive_closure_targets": 50,
+          "threshold": 7,
+          "threshold_over_sqrt_p": 0.9615239476408232
+        },
+        {
+          "candidate_distinct_x_words": 2016,
+          "capacity_load_per_jacobian_class": 0.7414490621552041,
+          "child_abscissae": 9,
+          "child_points": 18,
+          "direct_relations": 50,
+          "mixing_reference_per_target": 0.523576951522136,
+          "outside_targets": 32,
+          "outside_targets_reached_directly": 22,
+          "recursive_closure_targets": 50,
+          "threshold": 8,
+          "threshold_over_sqrt_p": 1.0988845115895123
+        },
+        {
+          "candidate_distinct_x_words": 3360,
+          "capacity_load_per_jacobian_class": 1.2357484369253402,
+          "child_abscissae": 10,
+          "child_points": 20,
+          "direct_relations": 74,
+          "mixing_reference_per_target": 0.70938282767111,
+          "outside_targets": 30,
+          "outside_targets_reached_directly": 28,
+          "recursive_closure_targets": 50,
+          "threshold": 9,
+          "threshold_over_sqrt_p": 1.2362450755382013
+        },
+        {
+          "candidate_distinct_x_words": 3360,
+          "capacity_load_per_jacobian_class": 1.2357484369253402,
+          "child_abscissae": 10,
+          "child_points": 20,
+          "direct_relations": 74,
+          "mixing_reference_per_target": 0.70938282767111,
+          "outside_targets": 30,
+          "outside_targets_reached_directly": 28,
+          "recursive_closure_targets": 50,
+          "threshold": 10,
+          "threshold_over_sqrt_p": 1.3736056394868903
+        },
+        {
+          "candidate_distinct_x_words": 3360,
+          "capacity_load_per_jacobian_class": 1.2357484369253402,
+          "child_abscissae": 10,
+          "child_points": 20,
+          "direct_relations": 74,
+          "mixing_reference_per_target": 0.70938282767111,
+          "outside_targets": 30,
+          "outside_targets_reached_directly": 28,
+          "recursive_closure_targets": 50,
+          "threshold": 11,
+          "threshold_over_sqrt_p": 1.5109662034355793
+        },
+        {
+          "candidate_distinct_x_words": 5280,
+          "capacity_load_per_jacobian_class": 1.9418904008826774,
+          "child_abscissae": 11,
+          "child_points": 22,
+          "direct_relations": 104,
+          "mixing_reference_per_target": 0.8565674516861939,
+          "outside_targets": 28,
+          "outside_targets_reached_directly": 28,
+          "recursive_closure_targets": 50,
+          "threshold": 12,
+          "threshold_over_sqrt_p": 1.6483267673842683
+        },
+        {
+          "candidate_distinct_x_words": 5280,
+          "capacity_load_per_jacobian_class": 1.9418904008826774,
+          "child_abscissae": 11,
+          "child_points": 22,
+          "direct_relations": 104,
+          "mixing_reference_per_target": 0.8565674516861939,
+          "outside_targets": 28,
+          "outside_targets_reached_directly": 28,
+          "recursive_closure_targets": 50,
+          "threshold": 13,
+          "threshold_over_sqrt_p": 1.7856873313329573
+        },
+        {
+          "candidate_distinct_x_words": 7920,
+          "capacity_load_per_jacobian_class": 2.912835601324016,
+          "child_abscissae": 12,
+          "child_points": 24,
+          "direct_relations": 148,
+          "mixing_reference_per_target": 0.9456785227796889,
+          "outside_targets": 26,
+          "outside_targets_reached_directly": 26,
+          "recursive_closure_targets": 50,
+          "threshold": 14,
+          "threshold_over_sqrt_p": 1.9230478952816463
+        },
+        {
+          "candidate_distinct_x_words": 11440,
+          "capacity_load_per_jacobian_class": 4.2074292019124675,
+          "child_abscissae": 13,
+          "child_points": 26,
+          "direct_relations": 204,
+          "mixing_reference_per_target": 0.9851154155446697,
+          "outside_targets": 24,
+          "outside_targets_reached_directly": 24,
+          "recursive_closure_targets": 50,
+          "threshold": 15,
+          "threshold_over_sqrt_p": 2.0604084592303353
+        },
+        {
+          "candidate_distinct_x_words": 16016,
+          "capacity_load_per_jacobian_class": 5.890400882677455,
+          "child_abscissae": 14,
+          "child_points": 28,
+          "direct_relations": 272,
+          "mixing_reference_per_target": 0.9972341323138054,
+          "outside_targets": 22,
+          "outside_targets_reached_directly": 22,
+          "recursive_closure_targets": 50,
+          "threshold": 16,
+          "threshold_over_sqrt_p": 2.1977690231790246
+        },
+        {
+          "candidate_distinct_x_words": 21840,
+          "capacity_load_per_jacobian_class": 8.032364840014711,
+          "child_abscissae": 15,
+          "child_points": 30,
+          "direct_relations": 362,
+          "mixing_reference_per_target": 0.9996752207509189,
+          "outside_targets": 20,
+          "outside_targets_reached_directly": 20,
+          "recursive_closure_targets": 50,
+          "threshold": 17,
+          "threshold_over_sqrt_p": 2.3351295871277133
+        },
+        {
+          "candidate_distinct_x_words": 29120,
+          "capacity_load_per_jacobian_class": 10.709819786686282,
+          "child_abscissae": 16,
+          "child_points": 32,
+          "direct_relations": 512,
+          "mixing_reference_per_target": 0.9999776753651332,
+          "outside_targets": 18,
+          "outside_targets_reached_directly": 18,
+          "recursive_closure_targets": 50,
+          "threshold": 18,
+          "threshold_over_sqrt_p": 2.4724901510764026
+        },
+        {
+          "candidate_distinct_x_words": 48960,
+          "capacity_load_per_jacobian_class": 18.0066200809121,
+          "child_abscissae": 18,
+          "child_points": 36,
+          "direct_relations": 880,
+          "mixing_reference_per_target": 0.999999984870511,
+          "outside_targets": 14,
+          "outside_targets_reached_directly": 14,
+          "recursive_closure_targets": 50,
+          "threshold": 19,
+          "threshold_over_sqrt_p": 2.6098507150250914
+        },
+        {
+          "candidate_distinct_x_words": 62016,
+          "capacity_load_per_jacobian_class": 22.808385435821993,
+          "child_abscissae": 19,
+          "child_points": 38,
+          "direct_relations": 1138,
+          "mixing_reference_per_target": 0.9999999998757078,
+          "outside_targets": 12,
+          "outside_targets_reached_directly": 12,
+          "recursive_closure_targets": 50,
+          "threshold": 20,
+          "threshold_over_sqrt_p": 2.7472112789737806
+        },
+        {
+          "candidate_distinct_x_words": 95760,
+          "capacity_load_per_jacobian_class": 35.218830452372195,
+          "child_abscissae": 21,
+          "child_points": 42,
+          "direct_relations": 1748,
+          "mixing_reference_per_target": 0.9999999999999994,
+          "outside_targets": 8,
+          "outside_targets_reached_directly": 8,
+          "recursive_closure_targets": 50,
+          "threshold": 21,
+          "threshold_over_sqrt_p": 2.8845718429224694
+        },
+        {
+          "candidate_distinct_x_words": 117040,
+          "capacity_load_per_jacobian_class": 43.04523721956602,
+          "child_abscissae": 22,
+          "child_points": 44,
+          "direct_relations": 2154,
+          "mixing_reference_per_target": 1.0,
+          "outside_targets": 6,
+          "outside_targets_reached_directly": 6,
+          "recursive_closure_targets": 50,
+          "threshold": 22,
+          "threshold_over_sqrt_p": 3.0219324068711586
+        },
+        {
+          "candidate_distinct_x_words": 141680,
+          "capacity_load_per_jacobian_class": 52.10739242368518,
+          "child_abscissae": 23,
+          "child_points": 46,
+          "direct_relations": 2634,
+          "mixing_reference_per_target": 1.0,
+          "outside_targets": 4,
+          "outside_targets_reached_directly": 4,
+          "recursive_closure_targets": 50,
+          "threshold": 23,
+          "threshold_over_sqrt_p": 3.159292970819848
+        },
+        {
+          "candidate_distinct_x_words": 202400,
+          "capacity_load_per_jacobian_class": 74.43913203383597,
+          "child_abscissae": 25,
+          "child_points": 50,
+          "direct_relations": 3726,
+          "mixing_reference_per_target": 1.0,
+          "outside_targets": 0,
+          "outside_targets_reached_directly": 0,
+          "recursive_closure_targets": 50,
+          "threshold": 24,
+          "threshold_over_sqrt_p": 3.2966535347685366
+        },
+        {
+          "candidate_distinct_x_words": 202400,
+          "capacity_load_per_jacobian_class": 74.43913203383597,
+          "child_abscissae": 25,
+          "child_points": 50,
+          "direct_relations": 3726,
+          "mixing_reference_per_target": 1.0,
+          "outside_targets": 0,
+          "outside_targets_reached_directly": 0,
+          "recursive_closure_targets": 50,
+          "threshold": 25,
+          "threshold_over_sqrt_p": 3.434014098717226
+        },
+        {
+          "candidate_distinct_x_words": 202400,
+          "capacity_load_per_jacobian_class": 74.43913203383597,
+          "child_abscissae": 25,
+          "child_points": 50,
+          "direct_relations": 3726,
+          "mixing_reference_per_target": 1.0,
+          "outside_targets": 0,
+          "outside_targets_reached_directly": 0,
+          "recursive_closure_targets": 50,
+          "threshold": 26,
+          "threshold_over_sqrt_p": 3.5713746626659146
+        }
+      ]
+    },
+    {
+      "accepted_split_relations": 11442,
+      "affine_rational_points": 67,
+      "falsifier_passed": true,
+      "falsifier_threshold": 3.905124837953327,
+      "field_prime": 61,
+      "first_full_recursive_closure": {
+        "candidate_distinct_x_words": 80,
+        "capacity_load_per_jacobian_class": 0.019203072491598656,
+        "child_abscissae": 5,
+        "child_points": 10,
+        "direct_relations": 2,
+        "mixing_reference_per_target": 0.019019868065207612,
+        "outside_targets": 57,
+        "outside_targets_reached_directly": 2,
+        "recursive_closure_targets": 67,
+        "threshold": 3,
+        "threshold_over_sqrt_p": 0.3841106397986879
+      },
+      "jacobian_order": 4166,
+      "normalized_sections_tested": 249307,
+      "targets": [
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 59
+            },
+            {
+              "x": 6,
+              "y": 44
+            },
+            {
+              "x": 7,
+              "y": 37
+            },
+            {
+              "x": 57,
+              "y": 52
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 169,
+          "strictly_contracting_sections": 0,
+          "target_height": 0,
+          "x": 0,
+          "y": 2
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 6,
+              "y": 17
+            },
+            {
+              "x": 7,
+              "y": 24
+            },
+            {
+              "x": 57,
+              "y": 9
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 169,
+          "strictly_contracting_sections": 0,
+          "target_height": 0,
+          "x": 0,
+          "y": 59
+        },
+        {
+          "best_children": [
+            {
+              "x": 5,
+              "y": 22
+            },
+            {
+              "x": 55,
+              "y": 32
+            },
+            {
+              "x": 58,
+              "y": 27
+            },
+            {
+              "x": 59,
+              "y": 10
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 178,
+          "strictly_contracting_sections": 0,
+          "target_height": 3,
+          "x": 3,
+          "y": 7
+        },
+        {
+          "best_children": [
+            {
+              "x": 5,
+              "y": 39
+            },
+            {
+              "x": 55,
+              "y": 29
+            },
+            {
+              "x": 58,
+              "y": 34
+            },
+            {
+              "x": 59,
+              "y": 51
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 178,
+          "strictly_contracting_sections": 0,
+          "target_height": 3,
+          "x": 3,
+          "y": 54
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 7,
+              "y": 24
+            },
+            {
+              "x": 51,
+              "y": 29
+            },
+            {
+              "x": 59,
+              "y": 10
+            }
+          ],
+          "minimum_child_max_height": 10,
+          "split_sections": 170,
+          "strictly_contracting_sections": 0,
+          "target_height": 4,
+          "x": 4,
+          "y": 24
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 59
+            },
+            {
+              "x": 7,
+              "y": 37
+            },
+            {
+              "x": 51,
+              "y": 32
+            },
+            {
+              "x": 59,
+              "y": 51
+            }
+          ],
+          "minimum_child_max_height": 10,
+          "split_sections": 170,
+          "strictly_contracting_sections": 0,
+          "target_height": 4,
+          "x": 4,
+          "y": 37
+        },
+        {
+          "best_children": [
+            {
+              "x": 3,
+              "y": 7
+            },
+            {
+              "x": 55,
+              "y": 29
+            },
+            {
+              "x": 58,
+              "y": 34
+            },
+            {
+              "x": 59,
+              "y": 51
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 171,
+          "strictly_contracting_sections": 0,
+          "target_height": 5,
+          "x": 5,
+          "y": 22
+        },
+        {
+          "best_children": [
+            {
+              "x": 3,
+              "y": 54
+            },
+            {
+              "x": 55,
+              "y": 32
+            },
+            {
+              "x": 58,
+              "y": 27
+            },
+            {
+              "x": 59,
+              "y": 10
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 171,
+          "strictly_contracting_sections": 0,
+          "target_height": 5,
+          "x": 5,
+          "y": 39
+        },
+        {
+          "best_children": [
+            {
+              "x": 3,
+              "y": 54
+            },
+            {
+              "x": 5,
+              "y": 39
+            },
+            {
+              "x": 7,
+              "y": 37
+            },
+            {
+              "x": 60,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 172,
+          "strictly_contracting_sections": 0,
+          "target_height": 6,
+          "x": 6,
+          "y": 17
+        },
+        {
+          "best_children": [
+            {
+              "x": 3,
+              "y": 7
+            },
+            {
+              "x": 5,
+              "y": 22
+            },
+            {
+              "x": 7,
+              "y": 24
+            },
+            {
+              "x": 60,
+              "y": 60
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 172,
+          "strictly_contracting_sections": 0,
+          "target_height": 6,
+          "x": 6,
+          "y": 44
+        },
+        {
+          "best_children": [
+            {
+              "x": 3,
+              "y": 54
+            },
+            {
+              "x": 5,
+              "y": 39
+            },
+            {
+              "x": 6,
+              "y": 44
+            },
+            {
+              "x": 60,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 168,
+          "strictly_contracting_sections": 1,
+          "target_height": 7,
+          "x": 7,
+          "y": 24
+        },
+        {
+          "best_children": [
+            {
+              "x": 3,
+              "y": 7
+            },
+            {
+              "x": 5,
+              "y": 22
+            },
+            {
+              "x": 6,
+              "y": 17
+            },
+            {
+              "x": 60,
+              "y": 60
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 168,
+          "strictly_contracting_sections": 1,
+          "target_height": 7,
+          "x": 7,
+          "y": 37
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 59
+            },
+            {
+              "x": 5,
+              "y": 39
+            },
+            {
+              "x": 57,
+              "y": 9
+            },
+            {
+              "x": 58,
+              "y": 27
+            }
+          ],
+          "minimum_child_max_height": 5,
+          "split_sections": 168,
+          "strictly_contracting_sections": 2,
+          "target_height": 8,
+          "x": 8,
+          "y": 17
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 5,
+              "y": 22
+            },
+            {
+              "x": 57,
+              "y": 52
+            },
+            {
+              "x": 58,
+              "y": 34
+            }
+          ],
+          "minimum_child_max_height": 5,
+          "split_sections": 168,
+          "strictly_contracting_sections": 2,
+          "target_height": 8,
+          "x": 8,
+          "y": 44
+        },
+        {
+          "best_children": [
+            {
+              "x": 57,
+              "y": 9
+            },
+            {
+              "x": 58,
+              "y": 34
+            },
+            {
+              "x": 59,
+              "y": 51
+            },
+            {
+              "x": 60,
+              "y": 60
+            }
+          ],
+          "minimum_child_max_height": 4,
+          "split_sections": 166,
+          "strictly_contracting_sections": 1,
+          "target_height": 10,
+          "x": 10,
+          "y": 3
+        },
+        {
+          "best_children": [
+            {
+              "x": 57,
+              "y": 52
+            },
+            {
+              "x": 58,
+              "y": 27
+            },
+            {
+              "x": 59,
+              "y": 10
+            },
+            {
+              "x": 60,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 4,
+          "split_sections": 166,
+          "strictly_contracting_sections": 1,
+          "target_height": 10,
+          "x": 10,
+          "y": 58
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 59
+            },
+            {
+              "x": 7,
+              "y": 24
+            },
+            {
+              "x": 8,
+              "y": 17
+            },
+            {
+              "x": 60,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 8,
+          "split_sections": 168,
+          "strictly_contracting_sections": 7,
+          "target_height": 12,
+          "x": 12,
+          "y": 16
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 7,
+              "y": 37
+            },
+            {
+              "x": 8,
+              "y": 44
+            },
+            {
+              "x": 60,
+              "y": 60
+            }
+          ],
+          "minimum_child_max_height": 8,
+          "split_sections": 168,
+          "strictly_contracting_sections": 7,
+          "target_height": 12,
+          "x": 12,
+          "y": 45
+        },
+        {
+          "best_children": [
+            {
+              "x": 4,
+              "y": 37
+            },
+            {
+              "x": 5,
+              "y": 22
+            },
+            {
+              "x": 7,
+              "y": 24
+            },
+            {
+              "x": 58,
+              "y": 34
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 168,
+          "strictly_contracting_sections": 9,
+          "target_height": 13,
+          "x": 13,
+          "y": 19
+        },
+        {
+          "best_children": [
+            {
+              "x": 4,
+              "y": 24
+            },
+            {
+              "x": 5,
+              "y": 39
+            },
+            {
+              "x": 7,
+              "y": 37
+            },
+            {
+              "x": 58,
+              "y": 27
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 168,
+          "strictly_contracting_sections": 9,
+          "target_height": 13,
+          "x": 13,
+          "y": 42
+        },
+        {
+          "best_children": [
+            {
+              "x": 4,
+              "y": 24
+            },
+            {
+              "x": 6,
+              "y": 44
+            },
+            {
+              "x": 58,
+              "y": 27
+            },
+            {
+              "x": 60,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 172,
+          "strictly_contracting_sections": 17,
+          "target_height": 14,
+          "x": 14,
+          "y": 6
+        },
+        {
+          "best_children": [
+            {
+              "x": 4,
+              "y": 37
+            },
+            {
+              "x": 6,
+              "y": 17
+            },
+            {
+              "x": 58,
+              "y": 34
+            },
+            {
+              "x": 60,
+              "y": 60
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 172,
+          "strictly_contracting_sections": 17,
+          "target_height": 14,
+          "x": 14,
+          "y": 55
+        },
+        {
+          "best_children": [
+            {
+              "x": 4,
+              "y": 37
+            },
+            {
+              "x": 57,
+              "y": 52
+            },
+            {
+              "x": 58,
+              "y": 27
+            },
+            {
+              "x": 60,
+              "y": 60
+            }
+          ],
+          "minimum_child_max_height": 4,
+          "split_sections": 170,
+          "strictly_contracting_sections": 20,
+          "target_height": 15,
+          "x": 15,
+          "y": 23
+        },
+        {
+          "best_children": [
+            {
+              "x": 4,
+              "y": 24
+            },
+            {
+              "x": 57,
+              "y": 9
+            },
+            {
+              "x": 58,
+              "y": 34
+            },
+            {
+              "x": 60,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 4,
+          "split_sections": 170,
+          "strictly_contracting_sections": 20,
+          "target_height": 15,
+          "x": 15,
+          "y": 38
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 59
+            },
+            {
+              "x": 4,
+              "y": 37
+            },
+            {
+              "x": 5,
+              "y": 39
+            },
+            {
+              "x": 6,
+              "y": 44
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 169,
+          "strictly_contracting_sections": 22,
+          "target_height": 17,
+          "x": 17,
+          "y": 8
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 4,
+              "y": 24
+            },
+            {
+              "x": 5,
+              "y": 22
+            },
+            {
+              "x": 6,
+              "y": 17
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 169,
+          "strictly_contracting_sections": 22,
+          "target_height": 17,
+          "x": 17,
+          "y": 53
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 59
+            },
+            {
+              "x": 55,
+              "y": 32
+            },
+            {
+              "x": 59,
+              "y": 10
+            },
+            {
+              "x": 60,
+              "y": 60
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 164,
+          "strictly_contracting_sections": 25,
+          "target_height": 18,
+          "x": 18,
+          "y": 18
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 55,
+              "y": 29
+            },
+            {
+              "x": 59,
+              "y": 51
+            },
+            {
+              "x": 60,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 164,
+          "strictly_contracting_sections": 25,
+          "target_height": 18,
+          "x": 18,
+          "y": 43
+        },
+        {
+          "best_children": [
+            {
+              "x": 3,
+              "y": 7
+            },
+            {
+              "x": 55,
+              "y": 32
+            },
+            {
+              "x": 57,
+              "y": 9
+            },
+            {
+              "x": 60,
+              "y": 60
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 169,
+          "strictly_contracting_sections": 43,
+          "target_height": 19,
+          "x": 19,
+          "y": 28
+        },
+        {
+          "best_children": [
+            {
+              "x": 3,
+              "y": 54
+            },
+            {
+              "x": 55,
+              "y": 29
+            },
+            {
+              "x": 57,
+              "y": 52
+            },
+            {
+              "x": 60,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 169,
+          "strictly_contracting_sections": 43,
+          "target_height": 19,
+          "x": 19,
+          "y": 33
+        },
+        {
+          "best_children": [
+            {
+              "x": 4,
+              "y": 37
+            },
+            {
+              "x": 8,
+              "y": 17
+            },
+            {
+              "x": 55,
+              "y": 29
+            },
+            {
+              "x": 58,
+              "y": 34
+            }
+          ],
+          "minimum_child_max_height": 8,
+          "split_sections": 174,
+          "strictly_contracting_sections": 51,
+          "target_height": 20,
+          "x": 20,
+          "y": 11
+        },
+        {
+          "best_children": [
+            {
+              "x": 4,
+              "y": 24
+            },
+            {
+              "x": 8,
+              "y": 44
+            },
+            {
+              "x": 55,
+              "y": 32
+            },
+            {
+              "x": 58,
+              "y": 27
+            }
+          ],
+          "minimum_child_max_height": 8,
+          "split_sections": 174,
+          "strictly_contracting_sections": 51,
+          "target_height": 20,
+          "x": 20,
+          "y": 50
+        },
+        {
+          "best_children": [
+            {
+              "x": 3,
+              "y": 54
+            },
+            {
+              "x": 5,
+              "y": 22
+            },
+            {
+              "x": 58,
+              "y": 34
+            },
+            {
+              "x": 60,
+              "y": 60
+            }
+          ],
+          "minimum_child_max_height": 5,
+          "split_sections": 173,
+          "strictly_contracting_sections": 60,
+          "target_height": 21,
+          "x": 21,
+          "y": 15
+        },
+        {
+          "best_children": [
+            {
+              "x": 3,
+              "y": 7
+            },
+            {
+              "x": 5,
+              "y": 39
+            },
+            {
+              "x": 58,
+              "y": 27
+            },
+            {
+              "x": 60,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 5,
+          "split_sections": 173,
+          "strictly_contracting_sections": 60,
+          "target_height": 21,
+          "x": 21,
+          "y": 46
+        },
+        {
+          "best_children": [
+            {
+              "x": 3,
+              "y": 54
+            },
+            {
+              "x": 4,
+              "y": 37
+            },
+            {
+              "x": 6,
+              "y": 44
+            },
+            {
+              "x": 55,
+              "y": 29
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 173,
+          "strictly_contracting_sections": 90,
+          "target_height": 22,
+          "x": 22,
+          "y": 6
+        },
+        {
+          "best_children": [
+            {
+              "x": 3,
+              "y": 7
+            },
+            {
+              "x": 4,
+              "y": 24
+            },
+            {
+              "x": 6,
+              "y": 17
+            },
+            {
+              "x": 55,
+              "y": 32
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 173,
+          "strictly_contracting_sections": 90,
+          "target_height": 22,
+          "x": 22,
+          "y": 55
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 4,
+              "y": 37
+            },
+            {
+              "x": 6,
+              "y": 44
+            },
+            {
+              "x": 8,
+              "y": 44
+            }
+          ],
+          "minimum_child_max_height": 8,
+          "split_sections": 171,
+          "strictly_contracting_sections": 99,
+          "target_height": 23,
+          "x": 23,
+          "y": 19
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 59
+            },
+            {
+              "x": 4,
+              "y": 24
+            },
+            {
+              "x": 6,
+              "y": 17
+            },
+            {
+              "x": 8,
+              "y": 17
+            }
+          ],
+          "minimum_child_max_height": 8,
+          "split_sections": 171,
+          "strictly_contracting_sections": 99,
+          "target_height": 23,
+          "x": 23,
+          "y": 42
+        },
+        {
+          "best_children": [
+            {
+              "x": 3,
+              "y": 54
+            },
+            {
+              "x": 58,
+              "y": 34
+            },
+            {
+              "x": 59,
+              "y": 10
+            },
+            {
+              "x": 60,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 3,
+          "split_sections": 173,
+          "strictly_contracting_sections": 140,
+          "target_height": 28,
+          "x": 28,
+          "y": 18
+        },
+        {
+          "best_children": [
+            {
+              "x": 3,
+              "y": 7
+            },
+            {
+              "x": 58,
+              "y": 27
+            },
+            {
+              "x": 59,
+              "y": 51
+            },
+            {
+              "x": 60,
+              "y": 60
+            }
+          ],
+          "minimum_child_max_height": 3,
+          "split_sections": 173,
+          "strictly_contracting_sections": 140,
+          "target_height": 28,
+          "x": 28,
+          "y": 43
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 59
+            },
+            {
+              "x": 57,
+              "y": 9
+            },
+            {
+              "x": 58,
+              "y": 34
+            },
+            {
+              "x": 59,
+              "y": 10
+            }
+          ],
+          "minimum_child_max_height": 4,
+          "split_sections": 170,
+          "strictly_contracting_sections": 158,
+          "target_height": 29,
+          "x": 29,
+          "y": 28
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 57,
+              "y": 52
+            },
+            {
+              "x": 58,
+              "y": 27
+            },
+            {
+              "x": 59,
+              "y": 51
+            }
+          ],
+          "minimum_child_max_height": 4,
+          "split_sections": 170,
+          "strictly_contracting_sections": 158,
+          "target_height": 29,
+          "x": 29,
+          "y": 33
+        },
+        {
+          "best_children": [
+            {
+              "x": 6,
+              "y": 17
+            },
+            {
+              "x": 57,
+              "y": 9
+            },
+            {
+              "x": 58,
+              "y": 27
+            },
+            {
+              "x": 59,
+              "y": 10
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 162,
+          "strictly_contracting_sections": 134,
+          "target_height": 27,
+          "x": 34,
+          "y": 0
+        },
+        {
+          "best_children": [
+            {
+              "x": 4,
+              "y": 24
+            },
+            {
+              "x": 5,
+              "y": 22
+            },
+            {
+              "x": 7,
+              "y": 24
+            },
+            {
+              "x": 55,
+              "y": 32
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 175,
+          "strictly_contracting_sections": 118,
+          "target_height": 25,
+          "x": 36,
+          "y": 24
+        },
+        {
+          "best_children": [
+            {
+              "x": 4,
+              "y": 37
+            },
+            {
+              "x": 5,
+              "y": 39
+            },
+            {
+              "x": 7,
+              "y": 37
+            },
+            {
+              "x": 55,
+              "y": 29
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 175,
+          "strictly_contracting_sections": 118,
+          "target_height": 25,
+          "x": 36,
+          "y": 37
+        },
+        {
+          "best_children": [
+            {
+              "x": 6,
+              "y": 17
+            },
+            {
+              "x": 7,
+              "y": 37
+            },
+            {
+              "x": 55,
+              "y": 29
+            },
+            {
+              "x": 58,
+              "y": 34
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 175,
+          "strictly_contracting_sections": 63,
+          "target_height": 21,
+          "x": 40,
+          "y": 15
+        },
+        {
+          "best_children": [
+            {
+              "x": 6,
+              "y": 44
+            },
+            {
+              "x": 7,
+              "y": 24
+            },
+            {
+              "x": 55,
+              "y": 32
+            },
+            {
+              "x": 58,
+              "y": 27
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 175,
+          "strictly_contracting_sections": 63,
+          "target_height": 21,
+          "x": 40,
+          "y": 46
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 4,
+              "y": 24
+            },
+            {
+              "x": 58,
+              "y": 34
+            },
+            {
+              "x": 59,
+              "y": 10
+            }
+          ],
+          "minimum_child_max_height": 4,
+          "split_sections": 173,
+          "strictly_contracting_sections": 30,
+          "target_height": 18,
+          "x": 43,
+          "y": 19
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 59
+            },
+            {
+              "x": 4,
+              "y": 37
+            },
+            {
+              "x": 58,
+              "y": 27
+            },
+            {
+              "x": 59,
+              "y": 51
+            }
+          ],
+          "minimum_child_max_height": 4,
+          "split_sections": 173,
+          "strictly_contracting_sections": 30,
+          "target_height": 18,
+          "x": 43,
+          "y": 42
+        },
+        {
+          "best_children": [
+            {
+              "x": 3,
+              "y": 54
+            },
+            {
+              "x": 6,
+              "y": 17
+            },
+            {
+              "x": 58,
+              "y": 27
+            },
+            {
+              "x": 60,
+              "y": 60
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 171,
+          "strictly_contracting_sections": 10,
+          "target_height": 12,
+          "x": 49,
+          "y": 22
+        },
+        {
+          "best_children": [
+            {
+              "x": 3,
+              "y": 7
+            },
+            {
+              "x": 6,
+              "y": 44
+            },
+            {
+              "x": 58,
+              "y": 34
+            },
+            {
+              "x": 60,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 171,
+          "strictly_contracting_sections": 10,
+          "target_height": 12,
+          "x": 49,
+          "y": 39
+        },
+        {
+          "best_children": [
+            {
+              "x": 3,
+              "y": 7
+            },
+            {
+              "x": 55,
+              "y": 29
+            },
+            {
+              "x": 57,
+              "y": 9
+            },
+            {
+              "x": 60,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 168,
+          "strictly_contracting_sections": 7,
+          "target_height": 11,
+          "x": 50,
+          "y": 12
+        },
+        {
+          "best_children": [
+            {
+              "x": 3,
+              "y": 54
+            },
+            {
+              "x": 55,
+              "y": 32
+            },
+            {
+              "x": 57,
+              "y": 52
+            },
+            {
+              "x": 60,
+              "y": 60
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 168,
+          "strictly_contracting_sections": 7,
+          "target_height": 11,
+          "x": 50,
+          "y": 49
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 59
+            },
+            {
+              "x": 4,
+              "y": 24
+            },
+            {
+              "x": 7,
+              "y": 37
+            },
+            {
+              "x": 59,
+              "y": 51
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 169,
+          "strictly_contracting_sections": 5,
+          "target_height": 10,
+          "x": 51,
+          "y": 29
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 4,
+              "y": 37
+            },
+            {
+              "x": 7,
+              "y": 24
+            },
+            {
+              "x": 59,
+              "y": 10
+            }
+          ],
+          "minimum_child_max_height": 7,
+          "split_sections": 169,
+          "strictly_contracting_sections": 5,
+          "target_height": 10,
+          "x": 51,
+          "y": 32
+        },
+        {
+          "best_children": [
+            {
+              "x": 3,
+              "y": 54
+            },
+            {
+              "x": 8,
+              "y": 44
+            },
+            {
+              "x": 57,
+              "y": 9
+            },
+            {
+              "x": 59,
+              "y": 10
+            }
+          ],
+          "minimum_child_max_height": 8,
+          "split_sections": 175,
+          "strictly_contracting_sections": 2,
+          "target_height": 9,
+          "x": 52,
+          "y": 13
+        },
+        {
+          "best_children": [
+            {
+              "x": 3,
+              "y": 7
+            },
+            {
+              "x": 8,
+              "y": 17
+            },
+            {
+              "x": 57,
+              "y": 52
+            },
+            {
+              "x": 59,
+              "y": 51
+            }
+          ],
+          "minimum_child_max_height": 8,
+          "split_sections": 175,
+          "strictly_contracting_sections": 2,
+          "target_height": 9,
+          "x": 52,
+          "y": 48
+        },
+        {
+          "best_children": [
+            {
+              "x": 3,
+              "y": 54
+            },
+            {
+              "x": 5,
+              "y": 22
+            },
+            {
+              "x": 58,
+              "y": 27
+            },
+            {
+              "x": 59,
+              "y": 10
+            }
+          ],
+          "minimum_child_max_height": 5,
+          "split_sections": 169,
+          "strictly_contracting_sections": 1,
+          "target_height": 6,
+          "x": 55,
+          "y": 29
+        },
+        {
+          "best_children": [
+            {
+              "x": 3,
+              "y": 7
+            },
+            {
+              "x": 5,
+              "y": 39
+            },
+            {
+              "x": 58,
+              "y": 34
+            },
+            {
+              "x": 59,
+              "y": 51
+            }
+          ],
+          "minimum_child_max_height": 5,
+          "split_sections": 169,
+          "strictly_contracting_sections": 1,
+          "target_height": 6,
+          "x": 55,
+          "y": 32
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 7
+            },
+            {
+              "x": 8,
+              "y": 44
+            },
+            {
+              "x": 57,
+              "y": 52
+            }
+          ],
+          "minimum_child_max_height": 8,
+          "split_sections": 171,
+          "strictly_contracting_sections": 0,
+          "target_height": 4,
+          "x": 57,
+          "y": 9
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 59
+            },
+            {
+              "x": 3,
+              "y": 54
+            },
+            {
+              "x": 8,
+              "y": 17
+            },
+            {
+              "x": 57,
+              "y": 9
+            }
+          ],
+          "minimum_child_max_height": 8,
+          "split_sections": 171,
+          "strictly_contracting_sections": 0,
+          "target_height": 4,
+          "x": 57,
+          "y": 52
+        },
+        {
+          "best_children": [
+            {
+              "x": 3,
+              "y": 7
+            },
+            {
+              "x": 5,
+              "y": 39
+            },
+            {
+              "x": 55,
+              "y": 29
+            },
+            {
+              "x": 59,
+              "y": 51
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 171,
+          "strictly_contracting_sections": 0,
+          "target_height": 3,
+          "x": 58,
+          "y": 27
+        },
+        {
+          "best_children": [
+            {
+              "x": 3,
+              "y": 54
+            },
+            {
+              "x": 5,
+              "y": 22
+            },
+            {
+              "x": 55,
+              "y": 32
+            },
+            {
+              "x": 59,
+              "y": 10
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 171,
+          "strictly_contracting_sections": 0,
+          "target_height": 3,
+          "x": 58,
+          "y": 34
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 7
+            },
+            {
+              "x": 5,
+              "y": 22
+            },
+            {
+              "x": 59,
+              "y": 51
+            }
+          ],
+          "minimum_child_max_height": 5,
+          "split_sections": 173,
+          "strictly_contracting_sections": 0,
+          "target_height": 2,
+          "x": 59,
+          "y": 10
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 59
+            },
+            {
+              "x": 3,
+              "y": 54
+            },
+            {
+              "x": 5,
+              "y": 39
+            },
+            {
+              "x": 59,
+              "y": 10
+            }
+          ],
+          "minimum_child_max_height": 5,
+          "split_sections": 173,
+          "strictly_contracting_sections": 0,
+          "target_height": 2,
+          "x": 59,
+          "y": 51
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 55,
+              "y": 32
+            },
+            {
+              "x": 58,
+              "y": 27
+            },
+            {
+              "x": 60,
+              "y": 60
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 174,
+          "strictly_contracting_sections": 0,
+          "target_height": 1,
+          "x": 60,
+          "y": 1
+        },
+        {
+          "best_children": [
+            {
+              "x": 0,
+              "y": 59
+            },
+            {
+              "x": 55,
+              "y": 29
+            },
+            {
+              "x": 58,
+              "y": 34
+            },
+            {
+              "x": 60,
+              "y": 1
+            }
+          ],
+          "minimum_child_max_height": 6,
+          "split_sections": 174,
+          "strictly_contracting_sections": 0,
+          "target_height": 1,
+          "x": 60,
+          "y": 60
+        }
+      ],
+      "targets_with_a_strict_contraction": 49,
+      "thresholds": [
+        {
+          "candidate_distinct_x_words": 0,
+          "capacity_load_per_jacobian_class": 0.0,
+          "child_abscissae": 2,
+          "child_points": 4,
+          "direct_relations": 0,
+          "mixing_reference_per_target": 0.0,
+          "outside_targets": 63,
+          "outside_targets_reached_directly": 0,
+          "recursive_closure_targets": 4,
+          "threshold": 1,
+          "threshold_over_sqrt_p": 0.12803687993289598
+        },
+        {
+          "candidate_distinct_x_words": 0,
+          "capacity_load_per_jacobian_class": 0.0,
+          "child_abscissae": 3,
+          "child_points": 6,
+          "direct_relations": 0,
+          "mixing_reference_per_target": 0.0,
+          "outside_targets": 61,
+          "outside_targets_reached_directly": 0,
+          "recursive_closure_targets": 6,
+          "threshold": 2,
+          "threshold_over_sqrt_p": 0.25607375986579195
+        },
+        {
+          "candidate_distinct_x_words": 80,
+          "capacity_load_per_jacobian_class": 0.019203072491598656,
+          "child_abscissae": 5,
+          "child_points": 10,
+          "direct_relations": 2,
+          "mixing_reference_per_target": 0.019019868065207612,
+          "outside_targets": 57,
+          "outside_targets_reached_directly": 2,
+          "recursive_closure_targets": 67,
+          "threshold": 3,
+          "threshold_over_sqrt_p": 0.3841106397986879
+        },
+        {
+          "candidate_distinct_x_words": 560,
+          "capacity_load_per_jacobian_class": 0.13442150744119058,
+          "child_abscissae": 7,
+          "child_points": 14,
+          "direct_relations": 10,
+          "mixing_reference_per_target": 0.12577850393424006,
+          "outside_targets": 53,
+          "outside_targets_reached_directly": 10,
+          "recursive_closure_targets": 67,
+          "threshold": 4,
+          "threshold_over_sqrt_p": 0.5121475197315839
+        },
+        {
+          "candidate_distinct_x_words": 1120,
+          "capacity_load_per_jacobian_class": 0.26884301488238116,
+          "child_abscissae": 8,
+          "child_points": 16,
+          "direct_relations": 22,
+          "mixing_reference_per_target": 0.2357367758165445,
+          "outside_targets": 51,
+          "outside_targets_reached_directly": 16,
+          "recursive_closure_targets": 67,
+          "threshold": 5,
+          "threshold_over_sqrt_p": 0.6401843996644799
+        },
+        {
+          "candidate_distinct_x_words": 3360,
+          "capacity_load_per_jacobian_class": 0.8065290446471436,
+          "child_abscissae": 10,
+          "child_points": 20,
+          "direct_relations": 54,
+          "mixing_reference_per_target": 0.5535951684670665,
+          "outside_targets": 47,
+          "outside_targets_reached_directly": 31,
+          "recursive_closure_targets": 67,
+          "threshold": 6,
+          "threshold_over_sqrt_p": 0.7682212795973759
+        },
+        {
+          "candidate_distinct_x_words": 5280,
+          "capacity_load_per_jacobian_class": 1.2674027844455114,
+          "child_abscissae": 11,
+          "child_points": 22,
+          "direct_relations": 92,
+          "mixing_reference_per_target": 0.7184380499659299,
+          "outside_targets": 45,
+          "outside_targets_reached_directly": 37,
+          "recursive_closure_targets": 67,
+          "threshold": 7,
+          "threshold_over_sqrt_p": 0.8962581595302719
+        },
+        {
+          "candidate_distinct_x_words": 7920,
+          "capacity_load_per_jacobian_class": 1.901104176668267,
+          "child_abscissae": 12,
+          "child_points": 24,
+          "direct_relations": 138,
+          "mixing_reference_per_target": 0.8505964398130774,
+          "outside_targets": 43,
+          "outside_targets_reached_directly": 43,
+          "recursive_closure_targets": 67,
+          "threshold": 8,
+          "threshold_over_sqrt_p": 1.0242950394631678
+        },
+        {
+          "candidate_distinct_x_words": 11440,
+          "capacity_load_per_jacobian_class": 2.7460393662986076,
+          "child_abscissae": 13,
+          "child_points": 26,
+          "direct_relations": 200,
+          "mixing_reference_per_target": 0.9358184418831101,
+          "outside_targets": 41,
+          "outside_targets_reached_directly": 41,
+          "recursive_closure_targets": 67,
+          "threshold": 9,
+          "threshold_over_sqrt_p": 1.1523319193960637
+        },
+        {
+          "candidate_distinct_x_words": 21840,
+          "capacity_load_per_jacobian_class": 5.242438790206433,
+          "child_abscissae": 15,
+          "child_points": 30,
+          "direct_relations": 366,
+          "mixing_reference_per_target": 0.9947126536292356,
+          "outside_targets": 37,
+          "outside_targets_reached_directly": 37,
+          "recursive_closure_targets": 67,
+          "threshold": 10,
+          "threshold_over_sqrt_p": 1.2803687993289599
+        },
+        {
+          "candidate_distinct_x_words": 29120,
+          "capacity_load_per_jacobian_class": 6.989918386941911,
+          "child_abscissae": 16,
+          "child_points": 32,
+          "direct_relations": 498,
+          "mixing_reference_per_target": 0.9990788782958391,
+          "outside_targets": 35,
+          "outside_targets_reached_directly": 35,
+          "recursive_closure_targets": 67,
+          "threshold": 11,
+          "threshold_over_sqrt_p": 1.4084056792618558
+        },
+        {
+          "candidate_distinct_x_words": 48960,
+          "capacity_load_per_jacobian_class": 11.752280364858377,
+          "child_abscissae": 18,
+          "child_points": 36,
+          "direct_relations": 822,
+          "mixing_reference_per_target": 0.999992128645215,
+          "outside_targets": 31,
+          "outside_targets_reached_directly": 31,
+          "recursive_closure_targets": 67,
+          "threshold": 12,
+          "threshold_over_sqrt_p": 1.5364425591947517
+        },
+        {
+          "candidate_distinct_x_words": 62016,
+          "capacity_load_per_jacobian_class": 14.886221795487279,
+          "child_abscissae": 19,
+          "child_points": 38,
+          "direct_relations": 1018,
+          "mixing_reference_per_target": 0.9999996572353563,
+          "outside_targets": 29,
+          "outside_targets_reached_directly": 29,
+          "recursive_closure_targets": 67,
+          "threshold": 13,
+          "threshold_over_sqrt_p": 1.6644794391276478
+        },
+        {
+          "candidate_distinct_x_words": 77520,
+          "capacity_load_per_jacobian_class": 18.6077772443591,
+          "child_abscissae": 20,
+          "child_points": 40,
+          "direct_relations": 1278,
+          "mixing_reference_per_target": 0.999999991706363,
+          "outside_targets": 27,
+          "outside_targets_reached_directly": 27,
+          "recursive_closure_targets": 67,
+          "threshold": 14,
+          "threshold_over_sqrt_p": 1.7925163190605438
+        },
+        {
+          "candidate_distinct_x_words": 95760,
+          "capacity_load_per_jacobian_class": 22.98607777244359,
+          "child_abscissae": 21,
+          "child_points": 42,
+          "direct_relations": 1570,
+          "mixing_reference_per_target": 0.9999999998959426,
+          "outside_targets": 25,
+          "outside_targets_reached_directly": 25,
+          "recursive_closure_targets": 67,
+          "threshold": 15,
+          "threshold_over_sqrt_p": 1.9205531989934397
+        },
+        {
+          "candidate_distinct_x_words": 95760,
+          "capacity_load_per_jacobian_class": 22.98607777244359,
+          "child_abscissae": 21,
+          "child_points": 42,
+          "direct_relations": 1570,
+          "mixing_reference_per_target": 0.9999999998959426,
+          "outside_targets": 25,
+          "outside_targets_reached_directly": 25,
+          "recursive_closure_targets": 67,
+          "threshold": 16,
+          "threshold_over_sqrt_p": 2.0485900789263356
+        },
+        {
+          "candidate_distinct_x_words": 117040,
+          "capacity_load_per_jacobian_class": 28.094095055208832,
+          "child_abscissae": 22,
+          "child_points": 44,
+          "direct_relations": 1904,
+          "mixing_reference_per_target": 0.9999999999993706,
+          "outside_targets": 23,
+          "outside_targets_reached_directly": 23,
+          "recursive_closure_targets": 67,
+          "threshold": 17,
+          "threshold_over_sqrt_p": 2.1766269588592317
+        },
+        {
+          "candidate_distinct_x_words": 170016,
+          "capacity_load_per_jacobian_class": 40.810369659145465,
+          "child_abscissae": 24,
+          "child_points": 48,
+          "direct_relations": 2746,
+          "mixing_reference_per_target": 1.0,
+          "outside_targets": 19,
+          "outside_targets_reached_directly": 19,
+          "recursive_closure_targets": 67,
+          "threshold": 18,
+          "threshold_over_sqrt_p": 2.3046638387921274
+        },
+        {
+          "candidate_distinct_x_words": 202400,
+          "capacity_load_per_jacobian_class": 48.5837734037446,
+          "child_abscissae": 25,
+          "child_points": 50,
+          "direct_relations": 3264,
+          "mixing_reference_per_target": 1.0,
+          "outside_targets": 17,
+          "outside_targets_reached_directly": 17,
+          "recursive_closure_targets": 67,
+          "threshold": 19,
+          "threshold_over_sqrt_p": 2.4327007187250236
+        },
+        {
+          "candidate_distinct_x_words": 239200,
+          "capacity_load_per_jacobian_class": 57.41718674987998,
+          "child_abscissae": 26,
+          "child_points": 52,
+          "direct_relations": 3866,
+          "mixing_reference_per_target": 1.0,
+          "outside_targets": 15,
+          "outside_targets_reached_directly": 15,
+          "recursive_closure_targets": 67,
+          "threshold": 20,
+          "threshold_over_sqrt_p": 2.5607375986579197
+        },
+        {
+          "candidate_distinct_x_words": 327600,
+          "capacity_load_per_jacobian_class": 78.6365818530965,
+          "child_abscissae": 28,
+          "child_points": 56,
+          "direct_relations": 5334,
+          "mixing_reference_per_target": 1.0,
+          "outside_targets": 11,
+          "outside_targets_reached_directly": 11,
+          "recursive_closure_targets": 67,
+          "threshold": 21,
+          "threshold_over_sqrt_p": 2.6887744785908154
+        },
+        {
+          "candidate_distinct_x_words": 380016,
+          "capacity_load_per_jacobian_class": 91.21843494959194,
+          "child_abscissae": 29,
+          "child_points": 58,
+          "direct_relations": 6224,
+          "mixing_reference_per_target": 1.0,
+          "outside_targets": 9,
+          "outside_targets_reached_directly": 9,
+          "recursive_closure_targets": 67,
+          "threshold": 22,
+          "threshold_over_sqrt_p": 2.8168113585237116
+        },
+        {
+          "candidate_distinct_x_words": 438480,
+          "capacity_load_per_jacobian_class": 105.25204032645223,
+          "child_abscissae": 30,
+          "child_points": 60,
+          "direct_relations": 7176,
+          "mixing_reference_per_target": 1.0,
+          "outside_targets": 7,
+          "outside_targets_reached_directly": 7,
+          "recursive_closure_targets": 67,
+          "threshold": 23,
+          "threshold_over_sqrt_p": 2.9448482384566077
+        },
+        {
+          "candidate_distinct_x_words": 438480,
+          "capacity_load_per_jacobian_class": 105.25204032645223,
+          "child_abscissae": 30,
+          "child_points": 60,
+          "direct_relations": 7176,
+          "mixing_reference_per_target": 1.0,
+          "outside_targets": 7,
+          "outside_targets_reached_directly": 7,
+          "recursive_closure_targets": 67,
+          "threshold": 24,
+          "threshold_over_sqrt_p": 3.0728851183895034
+        },
+        {
+          "candidate_distinct_x_words": 503440,
+          "capacity_load_per_jacobian_class": 120.84493518963033,
+          "child_abscissae": 31,
+          "child_points": 62,
+          "direct_relations": 8270,
+          "mixing_reference_per_target": 1.0,
+          "outside_targets": 5,
+          "outside_targets_reached_directly": 5,
+          "recursive_closure_targets": 67,
+          "threshold": 25,
+          "threshold_over_sqrt_p": 3.2009219983223995
+        },
+        {
+          "candidate_distinct_x_words": 503440,
+          "capacity_load_per_jacobian_class": 120.84493518963033,
+          "child_abscissae": 31,
+          "child_points": 62,
+          "direct_relations": 8270,
+          "mixing_reference_per_target": 1.0,
+          "outside_targets": 5,
+          "outside_targets_reached_directly": 5,
+          "recursive_closure_targets": 67,
+          "threshold": 26,
+          "threshold_over_sqrt_p": 3.3289588782552957
+        },
+        {
+          "candidate_distinct_x_words": 539400,
+          "capacity_load_per_jacobian_class": 129.47671627460394,
+          "child_abscissae": 32,
+          "child_points": 63,
+          "direct_relations": 8860,
+          "mixing_reference_per_target": 1.0,
+          "outside_targets": 4,
+          "outside_targets_reached_directly": 4,
+          "recursive_closure_targets": 67,
+          "threshold": 27,
+          "threshold_over_sqrt_p": 3.4569957581881914
+        },
+        {
+          "candidate_distinct_x_words": 615040,
+          "capacity_load_per_jacobian_class": 147.63322131541045,
+          "child_abscissae": 33,
+          "child_points": 65,
+          "direct_relations": 10104,
+          "mixing_reference_per_target": 1.0,
+          "outside_targets": 2,
+          "outside_targets_reached_directly": 2,
+          "recursive_closure_targets": 67,
+          "threshold": 28,
+          "threshold_over_sqrt_p": 3.5850326381210875
+        },
+        {
+          "candidate_distinct_x_words": 698368,
+          "capacity_load_per_jacobian_class": 167.63514162265963,
+          "child_abscissae": 34,
+          "child_points": 67,
+          "direct_relations": 11442,
+          "mixing_reference_per_target": 1.0,
+          "outside_targets": 0,
+          "outside_targets_reached_directly": 0,
+          "recursive_closure_targets": 67,
+          "threshold": 29,
+          "threshold_over_sqrt_p": 3.713069518053983
+        },
+        {
+          "candidate_distinct_x_words": 698368,
+          "capacity_load_per_jacobian_class": 167.63514162265963,
+          "child_abscissae": 34,
+          "child_points": 67,
+          "direct_relations": 11442,
+          "mixing_reference_per_target": 1.0,
+          "outside_targets": 0,
+          "outside_targets_reached_directly": 0,
+          "recursive_closure_targets": 67,
+          "threshold": 30,
+          "threshold_over_sqrt_p": 3.8411063979868794
+        }
+      ]
+    }
+  ],
+  "larger_fixture_falsifier_passed": false,
+  "schema": "prime-field-arity-four-height/v1",
+  "scope": [
+    "Every normalized section parameter pair is tested for every rational affine target.",
+    "Every accepted split quartic has distinct roots and is replayed in the source Jacobian.",
+    "Recursive closure is the least fixed point from the stated height seed set.",
+    "The mixing row is a comparison model, not an asymptotic theorem.",
+    "No wall time is measured and no performance or faster-DLP claim is made."
+  ],
+  "section_family": "(y+b)/(x-a) + c*x + d for (c,d) in F_p^2"
+}

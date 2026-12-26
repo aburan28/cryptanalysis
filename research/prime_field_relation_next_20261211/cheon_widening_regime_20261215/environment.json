@@ -1,0 +1,25 @@
+{
+  "schema": "cheon-widening-regime.environment/v1",
+  "date_utc": "2026-12-15",
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "machine": "x86_64",
+  "python": "3.14.4",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "cpu": {
+    "vendor_id": "AuthenticAMD",
+    "cpu family": "26",
+    "model": "8",
+    "model name": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "stepping": "1"
+  },
+  "logical_cpu_count": 64,
+  "cgroup": {
+    "cpu.max": "max 100000",
+    "memory.max": "42949672960"
+  },
+  "memory_technology": "unknown",
+  "gpu": [],
+  "timing_measurement": false,
+  "note": "Local producer-side execution; the sequential panel ran under exp compute (~280 min under shared-machine contention); the byte replay ran as six independent per-prime processes and was reassembled by the committed merge script (byte-identity with the sequential run required and obtained). The rustup shim had been removed from ~/.cargo/bin earlier in the session; the stable toolchain under ~/.rustup was used directly, and rustup was reinstalled (1.29.3, default stable) as housekeeping. No isolation tier, timing ratio or hardware exclusivity is claimed."
+}

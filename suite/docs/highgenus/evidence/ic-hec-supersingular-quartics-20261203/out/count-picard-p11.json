@@ -1,0 +1,149 @@
+{
+  "f": [
+    1,
+    0,
+    0,
+    0,
+    1
+  ],
+  "field": 11,
+  "instance": {
+    "d1": {
+      "ideal_hnf": [
+        [
+          [
+            1
+          ],
+          [],
+          [
+            9,
+            0,
+            7
+          ]
+        ],
+        [
+          [],
+          [
+            1
+          ],
+          [
+            10,
+            0,
+            7
+          ]
+        ],
+        [
+          [],
+          [],
+          [
+            8,
+            1,
+            8,
+            1
+          ]
+        ]
+      ],
+      "mumford": {
+        "u": [
+          8,
+          1,
+          8,
+          1
+        ],
+        "v": [
+          0,
+          0,
+          4
+        ]
+      }
+    },
+    "d2": {
+      "ideal_hnf": [
+        [
+          [
+            1
+          ],
+          [],
+          [
+            2,
+            8,
+            10
+          ]
+        ],
+        [
+          [],
+          [
+            1
+          ],
+          [
+            2,
+            2,
+            5
+          ]
+        ],
+        [
+          [],
+          [],
+          [
+            8,
+            4,
+            0,
+            1
+          ]
+        ]
+      ],
+      "mumford": {
+        "u": [
+          8,
+          4,
+          0,
+          1
+        ],
+        "v": [
+          4,
+          10,
+          1
+        ]
+      }
+    },
+    "n": "12",
+    "n_bits": 4,
+    "planted_k": "10"
+  },
+  "note": null,
+  "operation": "hec-instance",
+  "order": "1728",
+  "order_source": "L-polynomial by point counting over F_{q^d}, d <= g (exact #Jac)",
+  "schema": "ic.hec.instance/v1",
+  "schema_version": 1,
+  "shape": {
+    "base_point": null,
+    "curve": "y^3 = (x^4 + 1) over F_11",
+    "deg_f": 4,
+    "equation": "y^3 = f(x), deg f = 4: smooth plane quartic, genus 3",
+    "ext_degree": 1,
+    "field": "F_11",
+    "genus": 3,
+    "h": null,
+    "line_degree": 1,
+    "line_residual_degree": 2,
+    "lines_beat_walk": true,
+    "m": 3,
+    "model": "picard",
+    "modulus": null,
+    "p": 11,
+    "plane_quartic": true,
+    "q": "11",
+    "source": "custom"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "7efaa35a05bce2a48987b87094ac04dce58290d05358ac705debbcebcce87c2d",
+    "git_commit": "347b8570f33b1b4cbdc713f816af41854cdede83",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": false,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete"
+}
