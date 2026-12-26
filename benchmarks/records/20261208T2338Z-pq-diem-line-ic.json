@@ -1,0 +1,131 @@
+{
+  "branch": "claude/pq-diem-lines-20261208",
+  "closed_utc": "2026-12-09T01:21:18+00:00",
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "pq_ab.sh",
+        "out/pilot"
+      ],
+      "cwd": "suite/docs/highgenus/evidence/pq-diem-20261208",
+      "exit": 0,
+      "started_utc": "2026-12-08T23:39:14+00:00",
+      "wall_s": 876.818
+    }
+  ],
+  "commit": "e0801d8ff1119c0597d7545c4ade2d72ad3386de",
+  "commit_dirty": true,
+  "created_utc": "2026-12-08T23:38:37+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cpus_online": 4,
+    "hostname": "vm",
+    "isolation": "unstated",
+    "platform": "Linux-6.18.44-fc-v1362-x86_64-with-glibc2.39"
+  },
+  "id": "20261208T2338Z-pq-diem-line-ic",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 3,
+      "name": "base_total_over_matched_rho_model_p40009",
+      "note": "distance to rho (distance remaining) at the top feasible size; IC above rho",
+      "reference": 1.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 133.3
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 3,
+      "name": "comb_total_ratio_vs_base_p40009",
+      "note": "H1: restart-comb does not improve base (null)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 12,
+      "name": "lp_total_ratio_vs_base",
+      "note": "H1: large-primes inert on full-base line path (0 large-prime columns), all feasible sizes",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 3,
+      "name": "base_end_to_end_seconds_p40009",
+      "note": "median end-to-end seconds, base arm, P=40009 nb30; 27x the measured rho walk",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 131.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 3,
+      "name": "base_total_fmul_p40009",
+      "note": "counted total = LA mulmods + ic field muls, base arm, P=40009",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "fmul",
+      "value": 18799360190.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 4,
+      "name": "base_total_log_slope_vs_q",
+      "note": "H3 Theta(q^2) full-base line IC; log-log OLS slope, seed bootstrap 95pct CI",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        1.9,
+        2.01
+      ],
+      "unit": "ratio",
+      "value": 1.99
+    }
+  ],
+  "problem": "ic:pq-diem-line-e2e",
+  "raw": [
+    {
+      "bytes": 42726,
+      "path": "suite/docs/highgenus/evidence/pq-diem-20261208/raw/measured-raw.tar.gz",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/b8/b806fc7c39cdbff7a5d78b0c08d79cbd2b70e8a72931928d128d85cf0bbd6659",
+      "sha256": "b806fc7c39cdbff7a5d78b0c08d79cbd2b70e8a72931928d128d85cf0bbd6659",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "suite/docs/highgenus/evidence/pq-diem-20261208/report.pdf",
+    "png": [],
+    "svg": [
+      "suite/docs/highgenus/evidence/pq-diem-20261208/report.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "pq-diem-line-ic",
+  "status": "measured",
+  "summary": "Pre-registered end-to-end plane-quartic Diem line IC (study pq-diem-20261208): E0 PASS at all 12 feasible cells over P in {2003,8009,20011,40009} x 3 seeds; 80021 dropped (auto-order does not plant at ~49-bit groups). H1 null: restart-comb does not improve base (ratio>=1.00) and large-primes inert (ratio=1.00, 0 large-prime columns). H2: base total 27-133x the matched-rho model, above rho at every size (distance remaining). H3: base total slope 1.99 [1.90,2.01] ~ Theta(q^2); rho-model slope CI too wide to assert 'grows more slowly'. A/A replay: counted units identical pass1<->pass2. No improvement over the baseline from carried-over levers; next levers: superelliptic fold, reduced-base GTTD double-large-prime. [pcc:unverified]",
+  "validation": null
+}

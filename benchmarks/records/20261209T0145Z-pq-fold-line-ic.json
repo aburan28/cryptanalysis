@@ -1,0 +1,107 @@
+{
+  "branch": "claude/pq-diem-lines-20261208",
+  "closed_utc": "2026-12-09T02:19:43+00:00",
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "suite/docs/highgenus/evidence/pq-fold-20261209/fold_ab.sh",
+        "out/pilot"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-09T01:46:38+00:00",
+      "wall_s": 281.052
+    }
+  ],
+  "commit": "966bfecb13f48c667729c383d55b277e93a9b62e",
+  "commit_dirty": false,
+  "created_utc": "2026-12-09T01:45:55+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cpus_online": 4,
+    "hostname": "vm",
+    "isolation": "unstated",
+    "platform": "Linux-6.18.44-fc-v1401-x86_64-with-glibc2.39"
+  },
+  "id": "20261209T0145Z-pq-fold-line-ic",
+  "metrics": [
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 3,
+      "name": "fold_total_ratio_vs_nofold_p8011",
+      "note": "ablation: folded total / nofold total at the top picard size (default fold buys x2.3 of total)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.43
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 15,
+      "name": "fold_column_ratio_picard",
+      "note": "fold cuts LA columns to 1/m exactly (m=3 picard), all sizes",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.333
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 5,
+      "name": "fold_total_log_slope_p",
+      "note": "H3: fold total scaling exponent in p over the measured range (nofold 1.11 [0.90,1.18]; disjoint)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.53,
+        0.79
+      ],
+      "unit": "ratio",
+      "value": 0.74
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 3,
+      "name": "la_share_of_total_nofold_p8011",
+      "note": "H4 mechanism: LA share of total at the top size; crosses rel-collection share at p~6007",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.758
+    }
+  ],
+  "problem": "ic:pq-fold-e2e",
+  "raw": [
+    {
+      "bytes": 47280,
+      "path": "suite/docs/highgenus/evidence/pq-fold-20261209/raw/fold-measured-raw.tar.gz",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/4a/4a2a17738741eacc3f6f319c2b1209ca0adcc7ee1913ca04b27273c25d2c5be3",
+      "sha256": "4a2a17738741eacc3f6f319c2b1209ca0adcc7ee1913ca04b27273c25d2c5be3",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "suite/docs/highgenus/evidence/pq-fold-20261209/report.pdf",
+    "png": [],
+    "svg": [
+      "suite/docs/highgenus/evidence/pq-fold-20261209/report.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "pq-fold-line-ic",
+  "status": "measured",
+  "summary": "Superelliptic-quartic automorphism fold ablation (study pq-fold-20261209): the fold is DEFAULT-ON, so this is a mechanism/ablation measurement (what the fold buys vs --no-fold), NOT an improvement over the baseline of record. E0 PASS at all 18 cells. Fold cuts LA columns /m exactly (picard /3, quartic-y4 /4); total ratio falls 1.00->0.43 along picard p=1009..8011, robust (S8,S32) at p>=2011, growing with p. H4 confirms the mechanism: LA share of total overtakes relation-collection share at p~6007. H3: fold total slope 0.74 [0.53,0.79] disjoint below nofold 1.11 [0.90,1.18] over the measured range (no extrapolation). Distance to rho reported per cell, nb-confounded (random largest-prime subgroup). A/A: counted units identical pass1<->pass2; wall +-20% contention. No improvement over baseline of record claimed. [pcc:unverified]",
+  "validation": null
+}
