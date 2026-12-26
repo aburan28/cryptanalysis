@@ -1,0 +1,5 @@
+name = "guruswami-sudan-johnson-ec-wall"
+defaultTargets = ["GuruswamiSudanJohnsonEcWall"]
+
+[[lean_lib]]
+name = "GuruswamiSudanJohnsonEcWall"

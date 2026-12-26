@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760">
+<style>
+  text { font-family: DejaVu Sans, Arial, Helvetica, sans-serif; fill: #18212b; }
+  .title { font-size: 15.8px; font-weight: 700; }
+  .subtitle { font-size: 9.5px; fill: #475569; }
+  .ptitle { font-size: 11.8px; font-weight: 700; fill: #0f172a; }
+  .axis { stroke: #334155; stroke-width: 1.1; }
+  .grid { stroke: #e2e8f0; stroke-width: 0.8; stroke-dasharray: 3,3; }
+  .tick { font-size: 8.8px; fill: #475569; }
+  .lbl { font-size: 9.4px; font-weight: 600; fill: #334155; }
+  .note { font-size: 8.6px; fill: #334155; }
+  .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+</style>
+<rect x="0" y="0" width="1120" height="760" fill="#f8fafc"/>
+<text x="22" y="27" class="title">Wave 90D: CSIDH/CRS Commutative Isogeny Actions &amp; Hidden-Shift vs Prime-Order E(F_p) ECDLP</text>
+<text x="22" y="44" class="subtitle">PRIME-COMMUTATIVE-ISOGENY-CSIDH-HIDDEN-SHIFT-VS-ECDLP-20261225 | P1: 14/14 CSIDH (10..20b) | P2: 12/12 CRS CM (12..18b) | P3-P4: 28 cold E(F_p) curves, 0/168 ell-torsion, 112/112 rho | P5: 156 Lean 4 theorems (0 sorry) [pcc:unverified]</text>
+<rect x="20" y="56" width="530" height="328" class="card"/>
+<rect x="570" y="56" width="530" height="328" class="card"/>
+<rect x="20" y="404" width="530" height="336" class="card"/>
+<rect x="570" y="404" width="530" height="336" class="card"/>
+<text x="34" y="78" class="ptitle">A. Scaling: CSIDH MITM &amp; Smooth-Cl vs Cold E(F_p) Pollard Rho</text>
+<line x1="96.5" y1="96" x2="96.5" y2="336" class="grid"/>
+<text x="96.5" y="350" text-anchor="middle" class="tick">10</text>
+<line x1="178.7" y1="96" x2="178.7" y2="336" class="grid"/>
+<text x="178.7" y="350" text-anchor="middle" class="tick">12</text>
+<line x1="260.9" y1="96" x2="260.9" y2="336" class="grid"/>
+<text x="260.9" y="350" text-anchor="middle" class="tick">14</text>
+<line x1="343.1" y1="96" x2="343.1" y2="336" class="grid"/>
+<text x="343.1" y="350" text-anchor="middle" class="tick">16</text>
+<line x1="425.3" y1="96" x2="425.3" y2="336" class="grid"/>
+<text x="425.3" y="350" text-anchor="middle" class="tick">18</text>
+<line x1="507.5" y1="96" x2="507.5" y2="336" class="grid"/>
+<text x="507.5" y="350" text-anchor="middle" class="tick">20</text>
+<line x1="76" y1="325.6" x2="528" y2="325.6" class="grid"/>
+<text x="69" y="328.6" text-anchor="end" class="tick">2</text>
+<line x1="76" y1="283.8" x2="528" y2="283.8" class="grid"/>
+<text x="69" y="286.8" text-anchor="end" class="tick">4</text>
+<line x1="76" y1="242.1" x2="528" y2="242.1" class="grid"/>
+<text x="69" y="245.1" text-anchor="end" class="tick">6</text>
+<line x1="76" y1="200.3" x2="528" y2="200.3" class="grid"/>
+<text x="69" y="203.3" text-anchor="end" class="tick">8</text>
+<line x1="76" y1="158.6" x2="528" y2="158.6" class="grid"/>
+<text x="69" y="161.6" text-anchor="end" class="tick">10</text>
+<line x1="76" y1="116.9" x2="528" y2="116.9" class="grid"/>
+<text x="69" y="119.9" text-anchor="end" class="tick">12</text>
+<line x1="76" y1="336" x2="528" y2="336" class="axis"/>
+<line x1="76" y1="96" x2="76" y2="336" class="axis"/>
+<path d="M96.5,263.0 L507.5,158.6" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,4"/>
+<path d="M84.7,308.7 L135.6,295.1 L139.1,304.7 L161.8,308.7 L217.8,295.1 L226.9,280.3 L281.3,259.4 L291.2,282.0 L328.8,274.2 L353.8,264.9 L403.0,256.2 L422.9,242.6 L449.2,263.0 L505.9,243.5" fill="none" stroke="#059669" stroke-width="2.0"/>
+<circle cx="84.7" cy="308.7" r="3.0" fill="#059669"/>
+<circle cx="135.6" cy="295.1" r="3.0" fill="#059669"/>
+<circle cx="139.1" cy="304.7" r="3.0" fill="#059669"/>
+<circle cx="161.8" cy="308.7" r="3.0" fill="#059669"/>
+<circle cx="217.8" cy="295.1" r="3.0" fill="#059669"/>
+<circle cx="226.9" cy="280.3" r="3.0" fill="#059669"/>
+<circle cx="281.3" cy="259.4" r="3.0" fill="#059669"/>
+<circle cx="291.2" cy="282.0" r="3.0" fill="#059669"/>
+<circle cx="328.8" cy="274.2" r="3.0" fill="#059669"/>
+<circle cx="353.8" cy="264.9" r="3.0" fill="#059669"/>
+<circle cx="403.0" cy="256.2" r="3.0" fill="#059669"/>
+<circle cx="422.9" cy="242.6" r="3.0" fill="#059669"/>
+<circle cx="449.2" cy="263.0" r="3.0" fill="#059669"/>
+<circle cx="505.9" cy="243.5" r="3.0" fill="#059669"/>
+<path d="M96.5,285.7 L507.5,210.5" fill="none" stroke="#0284c7" stroke-width="1.9" stroke-dasharray="5,3"/>
+<path d="M172.3,211.1 L204.3,204.2 L244.1,206.1 L291.0,188.3 L323.0,183.4 L367.3,162.4 L405.0,154.3" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+<rect x="169.3" y="208.1" width="6.0" height="6.0" fill="#dc2626"/>
+<rect x="201.3" y="201.2" width="6.0" height="6.0" fill="#dc2626"/>
+<rect x="241.1" y="203.1" width="6.0" height="6.0" fill="#dc2626"/>
+<rect x="288.0" y="185.3" width="6.0" height="6.0" fill="#dc2626"/>
+<rect x="320.0" y="180.4" width="6.0" height="6.0" fill="#dc2626"/>
+<rect x="364.3" y="159.4" width="6.0" height="6.0" fill="#dc2626"/>
+<rect x="402.0" y="151.3" width="6.0" height="6.0" fill="#dc2626"/>
+<text x="302.0" y="372" text-anchor="middle" class="lbl">Field / group bit length log2(p) or log2(N)</text>
+<text x="35" y="216.0" text-anchor="middle" transform="rotate(-90 35 216.0)" class="lbl">log2(ops / steps)</text>
+<rect x="84" y="100" width="268" height="62" fill="#ffffff" fill-opacity="0.93" stroke="#cbd5e1" rx="4"/>
+<rect x="91" y="110" width="6" height="6" fill="#dc2626"/>
+<text x="103" y="116" class="note">Cold E(F_p) W=16 rho: slope 0.5067 (112/112)</text>
+<line x1="90" y1="130" x2="99" y2="130" stroke="#0284c7" stroke-width="2" stroke-dasharray="3,2"/>
+<text x="103" y="133" class="note">CSIDH Cl(-4p) smooth: slope 0.3604 (14/14)</text>
+<circle cx="94" cy="147" r="3.0" fill="#059669"/>
+<text x="103" y="150" class="note">CSIDH MITM claw: slope 0.3261 (14/14)</text>
+<text x="584" y="78" class="ptitle">B. Pos. Control B: CRS Small-|D| Ordinary CM MITM vs sqrt(p)</text>
+<line x1="658.3" y1="96" x2="658.3" y2="336" class="grid"/>
+<text x="658.3" y="350" text-anchor="middle" class="tick">12</text>
+<line x1="722.9" y1="96" x2="722.9" y2="336" class="grid"/>
+<text x="722.9" y="350" text-anchor="middle" class="tick">13</text>
+<line x1="787.4" y1="96" x2="787.4" y2="336" class="grid"/>
+<text x="787.4" y="350" text-anchor="middle" class="tick">14</text>
+<line x1="852.0" y1="96" x2="852.0" y2="336" class="grid"/>
+<text x="852.0" y="350" text-anchor="middle" class="tick">15</text>
+<line x1="916.6" y1="96" x2="916.6" y2="336" class="grid"/>
+<text x="916.6" y="350" text-anchor="middle" class="tick">16</text>
+<line x1="981.1" y1="96" x2="981.1" y2="336" class="grid"/>
+<text x="981.1" y="350" text-anchor="middle" class="tick">17</text>
+<line x1="1045.7" y1="96" x2="1045.7" y2="336" class="grid"/>
+<text x="1045.7" y="350" text-anchor="middle" class="tick">18</text>
+<line x1="626" y1="336.0" x2="1078" y2="336.0" class="grid"/>
+<text x="619" y="339.0" text-anchor="end" class="tick">0</text>
+<line x1="626" y1="285.5" x2="1078" y2="285.5" class="grid"/>
+<text x="619" y="288.5" text-anchor="end" class="tick">2</text>
+<line x1="626" y1="234.9" x2="1078" y2="234.9" class="grid"/>
+<text x="619" y="237.9" text-anchor="end" class="tick">4</text>
+<line x1="626" y1="184.4" x2="1078" y2="184.4" class="grid"/>
+<text x="619" y="187.4" text-anchor="end" class="tick">6</text>
+<line x1="626" y1="133.9" x2="1078" y2="133.9" class="grid"/>
+<text x="619" y="136.9" text-anchor="end" class="tick">8</text>
+<line x1="626" y1="336" x2="1078" y2="336" class="axis"/>
+<line x1="626" y1="96" x2="626" y2="336" class="axis"/>
+<path d="M606.6,194.5 L627.4,190.5 L684.3,179.3 L709.9,174.3 L731.1,170.2 L737.0,169.0 L826.2,151.6 L829.7,150.9 L869.3,143.1 L904.9,136.2 L931.7,130.9 L988.5,119.8" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4,3"/>
+<path d="M606.6,277.3 L627.4,296.0 L684.3,296.0 L709.9,265.1 L731.1,296.0 L737.0,296.0 L826.2,277.3 L829.7,277.3 L869.3,277.3 L904.9,242.5 L931.7,265.1 L988.5,248.6" fill="none" stroke="#f59e0b" stroke-width="1.7"/>
+<path d="M606.6,336.0 L627.4,336.0 L684.3,336.0 L709.9,310.7 L731.1,336.0 L737.0,336.0 L826.2,285.5 L829.7,296.0 L869.3,310.7 L904.9,252.1 L931.7,310.7 L988.5,285.5" fill="none" stroke="#059669" stroke-width="2.2"/>
+<circle cx="606.6" cy="194.5" r="2.6" fill="#64748b"/>
+<circle cx="627.4" cy="190.5" r="2.6" fill="#64748b"/>
+<circle cx="684.3" cy="179.3" r="2.6" fill="#64748b"/>
+<circle cx="709.9" cy="174.3" r="2.6" fill="#64748b"/>
+<circle cx="731.1" cy="170.2" r="2.6" fill="#64748b"/>
+<circle cx="737.0" cy="169.0" r="2.6" fill="#64748b"/>
+<circle cx="826.2" cy="151.6" r="2.6" fill="#64748b"/>
+<circle cx="829.7" cy="150.9" r="2.6" fill="#64748b"/>
+<circle cx="869.3" cy="143.1" r="2.6" fill="#64748b"/>
+<circle cx="904.9" cy="136.2" r="2.6" fill="#64748b"/>
+<circle cx="931.7" cy="130.9" r="2.6" fill="#64748b"/>
+<circle cx="988.5" cy="119.8" r="2.6" fill="#64748b"/>
+<rect x="604.0" y="274.7" width="5.2" height="5.2" fill="#f59e0b"/>
+<rect x="624.8" y="293.4" width="5.2" height="5.2" fill="#f59e0b"/>
+<rect x="681.7" y="293.4" width="5.2" height="5.2" fill="#f59e0b"/>
+<rect x="707.3" y="262.5" width="5.2" height="5.2" fill="#f59e0b"/>
+<rect x="728.5" y="293.4" width="5.2" height="5.2" fill="#f59e0b"/>
+<rect x="734.4" y="293.4" width="5.2" height="5.2" fill="#f59e0b"/>
+<rect x="823.6" y="274.7" width="5.2" height="5.2" fill="#f59e0b"/>
+<rect x="827.1" y="274.7" width="5.2" height="5.2" fill="#f59e0b"/>
+<rect x="866.7" y="274.7" width="5.2" height="5.2" fill="#f59e0b"/>
+<rect x="902.3" y="239.9" width="5.2" height="5.2" fill="#f59e0b"/>
+<rect x="929.1" y="262.5" width="5.2" height="5.2" fill="#f59e0b"/>
+<rect x="985.9" y="246.0" width="5.2" height="5.2" fill="#f59e0b"/>
+<circle cx="606.6" cy="336.0" r="3.2" fill="#059669"/>
+<circle cx="627.4" cy="336.0" r="3.2" fill="#059669"/>
+<circle cx="684.3" cy="336.0" r="3.2" fill="#059669"/>
+<circle cx="709.9" cy="310.7" r="3.2" fill="#059669"/>
+<circle cx="731.1" cy="336.0" r="3.2" fill="#059669"/>
+<circle cx="737.0" cy="336.0" r="3.2" fill="#059669"/>
+<circle cx="826.2" cy="285.5" r="3.2" fill="#059669"/>
+<circle cx="829.7" cy="296.0" r="3.2" fill="#059669"/>
+<circle cx="869.3" cy="310.7" r="3.2" fill="#059669"/>
+<circle cx="904.9" cy="252.1" r="3.2" fill="#059669"/>
+<circle cx="931.7" cy="310.7" r="3.2" fill="#059669"/>
+<circle cx="988.5" cy="285.5" r="3.2" fill="#059669"/>
+<text x="852.0" y="372" text-anchor="middle" class="lbl">Ordinary CM prime bit length log2(p) (12 curves)</text>
+<text x="585" y="216.0" text-anchor="middle" transform="rotate(-90 585 216.0)" class="lbl">log2(steps / orbit size)</text>
+<rect x="634" y="100" width="268" height="62" fill="#ffffff" fill-opacity="0.93" stroke="#cbd5e1" rx="4"/>
+<line x1="640" y1="114" x2="649" y2="114" stroke="#64748b" stroke-width="2" stroke-dasharray="3,2"/>
+<text x="653" y="117" class="note">Generic sqrt(p) barrier (max 377)</text>
+<rect x="641" y="127" width="6" height="6" fill="#f59e0b"/>
+<text x="653" y="133" class="note">CRS orbit size &lt;= h(D) (max 13)</text>
+<circle cx="644" cy="147" r="3.2" fill="#059669"/>
+<text x="653" y="150" class="note">CRS MITM: mean 2.67 steps (71.7x vs sqrt(p))</text>
+<text x="34" y="426" class="ptitle">C. Cold Prime-Order E(F_p) Triple Obstruction (28 Curves, 28,000 Targets)</text>
+<text x="192" y="463" text-anchor="end" class="note">CSIDH rational ell-kernels</text>
+<rect x="200" y="448" width="320" height="22" fill="#f1f5f9" rx="3"/>
+<rect x="200" y="448" width="320.0" height="22" fill="#059669" rx="3"/>
+<text x="208.0" y="462.5" style="font-size:8.4px;font-weight:600;fill:#ffffff;">100.0% (all ell_i | p+1)</text>
+<text x="192" y="496" text-anchor="end" class="note">Cold E(F_p) ell-torsion (0/168)</text>
+<rect x="200" y="481" width="320" height="22" fill="#f1f5f9" rx="3"/>
+<rect x="200" y="481" width="2.0" height="22" fill="#dc2626" rx="3"/>
+<text x="208.0" y="495.5" style="font-size:8.4px;font-weight:600;fill:#1e293b;">0.0% (0/168 pairs)</text>
+<text x="192" y="529" text-anchor="end" class="note">Isogeny phi([k]G)=[k]phi(G)</text>
+<rect x="200" y="514" width="320" height="22" fill="#f1f5f9" rx="3"/>
+<rect x="200" y="514" width="320.0" height="22" fill="#2563eb" rx="3"/>
+<text x="208.0" y="528.5" style="font-size:8.4px;font-weight:600;fill:#ffffff;">100.0% (3,700/3,700)</text>
+<text x="192" y="562" text-anchor="end" class="note">Cold |Delta_pi|/(4p) vs CRS</text>
+<rect x="200" y="547" width="320" height="22" fill="#f1f5f9" rx="3"/>
+<rect x="200" y="547" width="247.6" height="22" fill="#7c3aed" rx="3"/>
+<text x="208.0" y="561.5" style="font-size:8.4px;font-weight:600;fill:#ffffff;">3.10p vs &lt;0.02p CRS</text>
+<text x="192" y="595" text-anchor="end" class="note">Twist-parity AUC (null 50%)</text>
+<rect x="200" y="580" width="320" height="22" fill="#f1f5f9" rx="3"/>
+<rect x="200" y="580" width="159.4" height="22" fill="#0ea5e9" rx="3"/>
+<text x="365.4" y="594.5" style="font-size:8.4px;font-weight:600;fill:#1e293b;">0.4982 (MI 1e-6b)</text>
+<text x="192" y="628" text-anchor="end" class="note">13-smooth x(Q) AUC (null 50%)</text>
+<rect x="200" y="613" width="320" height="22" fill="#f1f5f9" rx="3"/>
+<rect x="200" y="613" width="159.6" height="22" fill="#0ea5e9" rx="3"/>
+<text x="365.6" y="627.5" style="font-size:8.4px;font-weight:600;fill:#1e293b;">0.4986 (MI 0.0b)</text>
+<text x="192" y="661" text-anchor="end" class="note">Dihedral fold AUC (null 50%)</text>
+<rect x="200" y="646" width="320" height="22" fill="#f1f5f9" rx="3"/>
+<rect x="200" y="646" width="159.5" height="22" fill="#0ea5e9" rx="3"/>
+<text x="365.5" y="660.5" style="font-size:8.4px;font-weight:600;fill:#1e293b;">0.4984 (MI 1.1e-4b)</text>
+<text x="285.0" y="728" text-anchor="middle" class="lbl">Zero rational ell-torsion, Theta(p) discriminant, 0-bit isogeny k-reduction, null AUC</text>
+<text x="584" y="426" class="ptitle">D. End-to-End Solver Success Rates &amp; Formal Lean 4 Wall</text>
+<text x="746" y="463" text-anchor="end" class="note">CSIDH MITM claw (P1)</text>
+<rect x="754" y="448" width="316" height="22" fill="#f1f5f9" rx="3"/>
+<rect x="754" y="448" width="316.0" height="22" fill="#059669" rx="3"/>
+<text x="762.0" y="462.5" style="font-size:8.4px;font-weight:600;fill:#ffffff;">14/14 (slope 0.326)</text>
+<text x="746" y="496" text-anchor="end" class="note">CSIDH smooth Cl(-4p) (P1)</text>
+<rect x="754" y="481" width="316" height="22" fill="#f1f5f9" rx="3"/>
+<rect x="754" y="481" width="316.0" height="22" fill="#0284c7" rx="3"/>
+<text x="762.0" y="495.5" style="font-size:8.4px;font-weight:600;fill:#ffffff;">14/14 (slope 0.360)</text>
+<text x="746" y="529" text-anchor="end" class="note">CRS small-|D| MITM (P2)</text>
+<rect x="754" y="514" width="316" height="22" fill="#f1f5f9" rx="3"/>
+<rect x="754" y="514" width="316.0" height="22" fill="#10b981" rx="3"/>
+<text x="762.0" y="528.5" style="font-size:8.4px;font-weight:600;fill:#ffffff;">12/12 (71.7x vs sqrt(p))</text>
+<text x="746" y="562" text-anchor="end" class="note">Cold E(F_p) W=16 rho (P4)</text>
+<rect x="754" y="547" width="316" height="22" fill="#f1f5f9" rx="3"/>
+<rect x="754" y="547" width="316.0" height="22" fill="#2563eb" rx="3"/>
+<text x="762.0" y="561.5" style="font-size:8.4px;font-weight:600;fill:#ffffff;">112/112 (slope 0.507)</text>
+<text x="746" y="595" text-anchor="end" class="note">Cold CSIDH Velu probe (P4)</text>
+<rect x="754" y="580" width="316" height="22" fill="#f1f5f9" rx="3"/>
+<rect x="754" y="580" width="2.0" height="22" fill="#dc2626" rx="3"/>
+<text x="762.0" y="594.5" style="font-size:8.4px;font-weight:600;fill:#991b1b;">0/28 (0 rational kernels)</text>
+<text x="746" y="628" text-anchor="end" class="note">Cold isogeny k-probe (P4)</text>
+<rect x="754" y="613" width="316" height="22" fill="#f1f5f9" rx="3"/>
+<rect x="754" y="613" width="2.0" height="22" fill="#dc2626" rx="3"/>
+<text x="762.0" y="627.5" style="font-size:8.4px;font-weight:600;fill:#991b1b;">0/28 (k invariant)</text>
+<text x="746" y="661" text-anchor="end" class="note">Lean 4 v4.34.1 theorems (P5)</text>
+<rect x="754" y="646" width="316" height="22" fill="#f1f5f9" rx="3"/>
+<rect x="754" y="646" width="316.0" height="22" fill="#7c3aed" rx="3"/>
+<text x="762.0" y="660.5" style="font-size:8.4px;font-weight:600;fill:#ffffff;">156/156 (0 sorry, 1.68s)</text>
+<text x="835.0" y="728" text-anchor="middle" class="lbl">Positive controls succeed at sub-sqrt(p); cold E(F_p) stays locked at Omega(sqrt(N))</text>
+</svg>

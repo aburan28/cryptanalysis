@@ -1,0 +1,207 @@
+schema: crypto.experiment/v1
+id: EXP-PNPS-001
+version: 1
+title: Prime-field E(F_p) Ben-Or-Tiwari and Prony sparse polynomial interpolation vs maximal monomial density wall
+status: draft
+owner: antigravity-wave90a
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - ben-or-tiwari
+  - prony-sparse-interpolation
+  - berlekamp-massey
+  - hankel-rank
+  - monomial-sparsity
+  - lean4
+links:
+  protocol: research/prime_field_ben_or_tiwari_sparse_interp_20261225/PROTOCOL.md
+  results: research/prime_field_ben_or_tiwari_sparse_interp_20261225/REPORT.md
+question:
+  summary: >-
+    Determine whether the prime-field E(F_p) discrete-log interpolation polynomial
+    P_{DLP}(x) admits any t-sparse representation (t << sqrt(p)) in x or any shifted
+    basis (x - c) recoverable by Ben-Or-Tiwari / Prony sparse interpolation in
+    O(t^2 log p), or whether P_{DLP}(x) saturates maximal monomial density
+    (||P_{DLP}||_0 / M ~ 1 - 1/p >= 97%) and full Hankel rank across every basis
+    shift, forcing Omega(N^2) Prony cost vs O(sqrt(N)) Pollard rho [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does exact zero-dep Ben-Or-Tiwari / Prony sparse interpolation (Berlekamp-Massey
+        locator + Cantor-Zassenhaus roots + Pohlig-Hellman exponents + O(t^2) transposed
+        Vandermonde) recover 96/96 (100%) t-sparse degree-(p-2) polynomials (t in {4,8,12,16},
+        24 smooth-(p-1) primes 12..20b) in 2t queries with OLS < 0.15 << 0.50 and
+        50x..10,000x+ query speedup over dense O(p) interpolation [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does exact m=20 Hankel rank cleanly separate t=1 F_p^+ additive maps (rank 1,
+        2-query global recovery), t=4 and t=8 sparse polynomials (exact rank 4 and 8),
+        and dense random polynomials (full rank 20/20) across all 24 primes [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Do exact E(F_p) DLP interpolation polynomials P_{DLP}(x) across 16 prime-order
+        curves (p in [257, 1031]) saturate maximal monomial density ||P_{DLP}||_0 / M
+        in [0.97, 1.00] in standard and 4 shifted bases (64/64 shifted, OLS ~ 1.00),
+        and do 28 cold curves (12..18b) exhibit 84/84 full Hankel rank (m in {16,32,48})
+        and 0/28 cold Ben-Or-Tiwari recoveries (AUC in [0.493, 0.507], MI_bc <= 0.0002b) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        In head-to-head live E2E benchmarks across 28 cold curves (12..18b) and 24 sparse
+        controls, does W=16 negation Pollard rho (112/112 verified, OLS ~ 0.50, O(1) RAM)
+        beat both cold Ben-Or-Tiwari probe (0/28) and the dense Prony O(t^2) floor
+        (OLS ~ 2.00) on 28/28 curves while sparse controls run at OLS < 0.15 [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can the Prony annihilating recurrence theorem, Hankel-rank sparsity lower bound
+        and full-rank contrapositive, Vandermonde invertibility / interpolation uniqueness,
+        and monomial-density vs Pollard-rho lower bound be proved in zero-dep Lean 4
+        v4.34.1 (>= 105 public theorems, 0 sorry, < 15 s) [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        96/96 exact exponent and coefficient recovery in 2t queries with OLS < 0.15 << 0.50
+        and 50x..10,000x+ query speedup over dense O(p) interpolation [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        96/96 exact m=20 Hankel rank detections (24/24 each for t=1, t=4, t=8, dense=20)
+        and 24/24 (240/240 challenges) 2-query F_p^+ additive Prony solves [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        64/64 shifted and 16/16 standard P_{DLP} polynomials achieve density in [0.97, 1.00]
+        (OLS ~ 1.00 in log_2 N); 84/84 cold Hankel matrices achieve exact full rank m over
+        F_p and F_N; 0/28 cold Ben-Or-Tiwari recoveries with AUC in [0.493, 0.507] and
+        MI_bc <= 0.0002 bits across 14,000 held-out targets [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q4]
+      text: >-
+        W=16 negation Pollard rho (112/112 verified, OLS ~ 0.50) beats cold Ben-Or-Tiwari
+        probe (0/28) and dense Prony floor (OLS ~ 2.00, > 10^6x at 18b) on 28/28 curves,
+        while sparse and F_p^+ Prony controls achieve 100% recovery at OLS < 0.15 [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q5]
+      text: >-
+        Zero-dep Lean 4 v4.34.1 formalization builds in < 15 s with >= 105 public theorems,
+        0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-ben-or-tiwari-sparse-interp-20261225
+paths:
+  root: research/prime_field_ben_or_tiwari_sparse_interp_20261225
+  out: research/prime_field_ben_or_tiwari_sparse_interp_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_ben_or_tiwari_sparse_interp_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_ben_or_tiwari_sparse_interp_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1 through 4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_ben_or_tiwari_sparse_interp_20261225/native/target/release/prime_pnps_wall
+      - --seeds
+      - research/prime_field_ben_or_tiwari_sparse_interp_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-ben-or-tiwari-sparse-interp/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-ben-or-tiwari-sparse-interp/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        96/96 exact Ben-Or-Tiwari sparse recoveries pass with OLS < 0.15 and 50x..10,000x+
+        query speedup, and 96/96 exact m=20 Hankel rank detections plus 24/24 F_p^+ 2-query
+        Prony solves pass [pcc:unverified].
+      verdict: >-
+        Positive O(t^2 log p) sparse polynomial interpolation and exact Hankel-rank
+        detection controls certified [pcc:unverified].
+    - id: R2
+      about: [Q3, Q4]
+      when: >-
+        64/64 shifted and 16/16 standard P_{DLP}(x) polynomials saturate maximal monomial
+        density [0.97, 1.00] (OLS ~ 1.00), 84/84 cold Hankel matrices achieve exact full
+        rank over F_p and F_N, cold Ben-Or-Tiwari achieves 0/28 recoveries (AUC in
+        [0.493, 0.507], MI_bc <= 0.0002 bits), and W=16 negation Pollard rho beats cold
+        Prony arms on 28/28 curves [pcc:unverified].
+      verdict: >-
+        Closed obstruction on cold prime-field E(F_p) ECDLP: maximal monomial density
+        ||P_{DLP}||_0 ~ M across all shifted bases and full Hankel rank force Prony /
+        Ben-Or-Tiwari to Omega(N^2) vs O(sqrt(N)) Pollard rho [pcc:unverified].
+    - id: R3
+      about: [Q5]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 105 public theorems, 0 sorry,
+        and standard axioms only [pcc:unverified].
+      verdict: >-
+        Formal Ben-Or-Tiwari / Prony / Hankel-rank / Vandermonde / monomial-density wall
+        theorems certified [pcc:unverified].
+  invalidation:
+    - Any Ben-Or-Tiwari sparse recovery mismatch in Panel 1.
+    - Any Hankel rank calibration mismatch in Panel 2.
+    - Any exact interpolation point mismatch in Panel 3A.
+    - Any failed [k_rec]G == Q verification in Panel 4.
+    - Any sorry, custom axiom, or native_decide in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_ben_or_tiwari_sparse_interp_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_ben_or_tiwari_sparse_interp_20261225/REPORT.md
+    - research/prime_field_ben_or_tiwari_sparse_interp_20261225/REPORT.svg
+    - research/prime_field_ben_or_tiwari_sparse_interp_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-ben-or-tiwari-sparse-interp
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
