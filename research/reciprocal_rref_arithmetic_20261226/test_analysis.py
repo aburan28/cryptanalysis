@@ -42,4 +42,19 @@ class AnalysisTests(unittest.TestCase):
    baseline_path=Path(temporary)/'baseline.json';baseline_path.write_text(json.dumps({'rows':old}));fit_results.BASELINE_SHA256=hashlib.sha256(baseline_path.read_bytes()).hexdigest();out=Path(temporary)/'analysis/results.json'
    with mock.patch.object(sys,'argv',['fit_results.py',str(run),'--smoke','--baseline',str(baseline_path),'--out',str(out)]),contextlib.redirect_stdout(io.StringIO()):fit_results.main()
    result=json.loads(out.read_text());self.assertEqual(result['reproduction']['status'],'PASS');self.assertEqual(result['parity']['status'],'PASS');self.assertEqual(result['parity']['pairs'],1);self.assertEqual(result['paired_comparisons']['d0br_vs_d0bc']['pairs'],0);self.assertEqual(result['paired_comparisons']['p8br_vs_p8bc']['pairs'],1);self.assertEqual(result['paired_aggregate']['p8br_vs_p8bc']['scalar_ratio'],1.0);self.assertEqual(len(result['cap_transitions']),1);transition=result['cap_transitions'][0];self.assertEqual((transition['candidate'],transition['candidate_admitted'],transition['reference_admitted']),('d0br',False,True))
+ def test_missing_first_candidate_report_is_censored_without_suppressing_other_pair(self):
+  reports={arm:self.row(arm) for arm in fit_results.ARMS}
+  with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as temporary:
+   run=Path(temporary)/'run';run.mkdir();old=[]
+   with (run/'rows.jsonl').open('w') as handle:
+    for arm,report in reports.items():
+     runs=[{'exit_code':None,'timed_out':True,'report':None},{'exit_code':0,'timed_out':False,'report':copy.deepcopy(report)}] if arm=='d0br' else [{'exit_code':0,'timed_out':False,'report':copy.deepcopy(report)},{'exit_code':0,'timed_out':False,'report':copy.deepcopy(report)}]
+     raw={'cell':{'bits':12,'seed':11,'arm':arm},'runs':runs,'mathematical_json_equal':arm!='d0br','replay_json_equal':True};handle.write(json.dumps(raw)+'\n')
+     (run/f'b12-s11-{arm}.replay.json').write_text('same-'+('d0bc' if arm in ('d0bc','d0br') else 'p8bc'))
+     if arm in ('d0bc','p8bc'):
+      baseline=copy.deepcopy(report);del baseline['candidate_batches'];old.append(baseline)
+   baseline_path=Path(temporary)/'baseline.json';baseline_path.write_text(json.dumps({'rows':old}));fit_results.BASELINE_SHA256=hashlib.sha256(baseline_path.read_bytes()).hexdigest();out=Path(temporary)/'analysis/results.json'
+   with mock.patch.object(sys,'argv',['fit_results.py',str(run),'--smoke','--baseline',str(baseline_path),'--out',str(out)]),contextlib.redirect_stdout(io.StringIO()):fit_results.main()
+   result=json.loads(out.read_text());self.assertEqual(result['reproduction']['status'],'PASS');self.assertEqual(result['reproduction']['cells'],3);self.assertEqual(result['parity']['status'],'PASS');self.assertEqual(result['parity']['pairs'],1);self.assertEqual(result['paired_comparisons']['d0br_vs_d0bc']['pairs'],0);self.assertEqual(result['paired_comparisons']['p8br_vs_p8bc']['pairs'],1);self.assertEqual(len(result['cap_transitions']),1)
+   censored=next(r for r in result['censored_cells'] if r['arm']=='d0br');self.assertIsNone(censored['complete_work']);self.assertTrue(censored['timed_out'])
 if __name__=='__main__':unittest.main()

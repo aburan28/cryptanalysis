@@ -53,7 +53,7 @@ def main():
   assert row['natural_partials']==row['replay']['partials'];assert row['replay']['extra_terms']==row['total_extra_terms'];assert row['total_steps']==row['natural_steps']+row['base_steps'];assert row['max_extra_terms']<=row['base_budget'];assert row['base_steps']==row['base_budget'];assert 0<=row['candidate_batches']<=row['total_steps']
  digest=hashlib.sha256(a.baseline.read_bytes()).hexdigest()
  if digest!=BASELINE_SHA256:raise SystemExit('baseline digest mismatch')
- baseline=json.loads(a.baseline.read_text());old={(r['bits'],r['seed'],r['arm']):r for r in baseline['rows'] if r['arm'] in ('d0bc','p8bc')};new={(r['bits'],r['seed'],r['arm']):r for r in rows if r.get('work')};mismatches=[]
+ baseline=json.loads(a.baseline.read_text());old={(r['bits'],r['seed'],r['arm']):r for r in baseline['rows'] if r['arm'] in ('d0bc','p8bc')};new_all={(r['bits'],r['seed'],r['arm']):r for r in rows if r.get('work')};new={key:row for key,row in new_all.items() if key[2] in ('d0bc','p8bc')};mismatches=[]
  fields=['p','r','b','pool_size','pair_table_entries','accepted_edges','unique_edges','rank','independent','duplicates','trivial','failed_replay','failed_partial_replay','recovered','correct','complete','complete_work','work_sensitivity_0','work_sensitivity_32','null_analysis_work','work','producer_work','independent_replay_work','null_work','graph','signed_graph','nulls','base_period','base_budget','total_steps','natural_steps','base_steps','natural_partials','total_extra_terms','max_extra_terms']
  expected_keys={(r['bits'],r['seed'],r['arm']) for r in rows if r.get('arm') in ('d0bc','p8bc')};expected_cells=4 if a.smoke else 96
  for key in sorted(expected_keys):
@@ -62,11 +62,11 @@ def main():
   changed=[f for f in fields if old[key].get(f)!=new[key].get(f)]
   changed.extend(replay_reproduction_changes(old[key]['replay'],new[key]['replay']))
   if changed:mismatches.append({'cell':key,'fields':changed})
- reproduction={'status':'PASS' if not mismatches and (len(old)==48 or (a.smoke and len(old)==2)) and len(new)==expected_cells and len(expected_keys)==expected_cells//2 else 'FAIL','cells':len(new),'baseline_cells':len(expected_keys),'mismatches':mismatches,'baseline_sha256':digest}
+ reproduction={'status':'PASS' if not mismatches and (len(old)==48 or (a.smoke and len(old)==2)) and len(new)==expected_cells//2 and len(expected_keys)==expected_cells//2 else 'FAIL','cells':len(new_all),'baseline_cells':len(expected_keys),'mismatches':mismatches,'baseline_sha256':digest}
  parity_mismatches=[];parity_pairs=0;ignored={'schema','arm','complete','complete_work','work_sensitivity_0','work_sensitivity_32','work','producer_work','candidate_batches','clean_process','repeatable','replay_repeatable','admitted','timed_out'}
  for candidate,reference in PAIRS:
   for (bits,seed),base in sorted({(r['bits'],r['seed']):r for r in rows if r['arm']==reference and r['admitted']}.items()):
-   cand=new.get((bits,seed,candidate))
+   cand=new_all.get((bits,seed,candidate))
    if cand is None or not cand['admitted']:continue
    parity_pairs+=1;changed=[f for f in base if f not in ignored and base.get(f)!=cand.get(f)]
    left=a.run/f'b{bits}-s{seed}-{reference}.replay.json';right=a.run/f'b{bits}-s{seed}-{candidate}.replay.json'

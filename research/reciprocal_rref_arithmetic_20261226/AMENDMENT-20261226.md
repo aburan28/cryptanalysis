@@ -12,3 +12,12 @@ The protocol is corrected accordingly. The end-to-end control now requires equal
 savings, a positive smoke saving, exact documents/replay, and correct recovery. Explicit `{1,-1}`, generic
 nonunit, and dependent controls are mandatory. These are pre-outcome corrections discovered by the
 prescribed controls; no result or completed cell is changed or discarded.
+
+## Pre-ladder orchestration correction
+
+Independent review found that a missing first candidate report was excluded from the reproduction map and
+could abort all analysis instead of remaining a censored row. The analyzer now limits historical
+reproduction to baseline arms, retains all work-bearing rows separately for candidate parity, and admits
+remaining mutually admitted pairs when a candidate report is missing. A first-invocation timeout test was
+added. The corrected analyzer passes all six analysis tests and reproduces the smoke analysis byte-for-byte;
+the recorded smoke result is unchanged.
