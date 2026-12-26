@@ -1,0 +1,168 @@
+{
+  "branch": "research/prime-dual-ec-trapdoor-eclcg-wall-20261225",
+  "closed_utc": "2026-12-26T11:48:10+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_dual_ec_trapdoor_eclcg_wall_20261225/native/target/release/prime_dual_ec_eclcg_wall",
+        "--seeds",
+        "research/prime_field_dual_ec_trapdoor_eclcg_wall_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-dual-ec-trapdoor-eclcg-wall/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T11:45:40+00:00",
+      "wall_s": 0.379
+    }
+  ],
+  "commit": "16e17c62d538342e769220c350772bacf8f4ac64",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T11:45:40+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-dual-ec-trapdoor-eclcg-wall"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1145Z-prime-dual-ec-trapdoor-eclcg-wall",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p1_dual_ec_ols_ecops",
+      "note": "Dual_EC trapdoor backdoor OLS slope in EC ops (24/24 states, 240/240 future outputs, 0.0295 in lifts)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.064027
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 4,
+      "name": "p1_speedup_22b_lifts",
+      "note": "22b Dual_EC trapdoor valid-lift ratio vs cold W=16 <-1>-Pollard rho (15.13x in raw EC ops)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 905.5
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p2_eclcg_s3_ols_ecops",
+      "note": "EC-LCG S_3 truncated-LSB recovery OLS slope (28/28 states, 280/280 future outputs, 336/336 S_3 checks)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.002441
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28000,
+      "name": "p3a_cold_dual_ec_max_mi",
+      "note": "Max Miller-Madow MI_bc (bits) across 28,000 cold backdoor-free Dual_EC pairs (0/28 rec vs 28/28 & AUC=1.0000 trapdoor)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.000136
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28000,
+      "name": "p3b_cold_eclcg_max_mi",
+      "note": "Max Miller-Madow MI_bc (bits) across 28,000 cold 16-state EC-LCG prefixes against MSB/LSB/mod-3 of k_0 (0/28 rec)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.000181
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_cold_rho_mean_s",
+      "note": "Cold W=16 <-1>-Pollard rho normalized work S=ops/sqrt(N) across 112 targets (12b..18b, OLS=0.5043, O(1) RAM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "S",
+      "value": 1.672762
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_seeded_rho_mean_s",
+      "note": "16-prefix-seeded W=16 <-1>-Pollard rho normalized work S (112/112, OLS=0.5279, ratio 0.9237x, Welch Z=-0.977)",
+      "reference": 1.672762,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "S",
+      "value": 1.545161
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 112,
+      "name": "p4_welch_z_s",
+      "note": "Welch Z-statistic comparing 16-prefix-seeded vs cold W=16 <-1>-Pollard rho normalized work S (|Z| < 2.0)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": -0.977343
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1-4)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.3774
+    }
+  ],
+  "problem": "ecdlp:prime-dual-ec-trapdoor-eclcg-wall",
+  "raw": [
+    {
+      "bytes": 7815,
+      "path": "benchmarks/20261225-prime-dual-ec-trapdoor-eclcg-wall/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/40/4039e775d7bb06452b4394598f73e78efd3afb21a3ed16f0331a613f31863728",
+      "sha256": "4039e775d7bb06452b4394598f73e78efd3afb21a3ed16f0331a613f31863728",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_dual_ec_trapdoor_eclcg_wall_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_dual_ec_trapdoor_eclcg_wall_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-dual-ec-trapdoor-eclcg-wall",
+  "status": "measured",
+  "summary": "Wave 90C Dual_EC trapdoor (24/24, 240/240, OLS 0.030 lifts / 0.064 ecops, 905.5x lifts / 15.1x ecops at 22b) & EC-LCG S_3 (28/28, 280/280, OLS 0.002) vs cold Dual_EC (0/28, max MI 0.000136b) & 16-state EC-LCG prefix (0/28, max MI 0.000181b, seeded vs cold W=16 <-1>-rho 112/112+112/112 ratio 0.924x Welch Z=-0.977) + 147 Lean 4 theorems",
+  "validation": null
+}
