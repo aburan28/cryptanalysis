@@ -1,0 +1,25 @@
+\input{tree-common}
+\begin{document}
+\heading{FIVE MORE SUMS / DA--DD}{One fewer addition costs more}
+After a four-addition membership comparison, five more point additions are necessary and sufficient for projection with free signs and shifts. The first such witness loses on both measured coordinate panels.
+\subhead{From a missed sample to an exact witness}
+The \evidence{da/tests.stdout}{sample} missed in 2,293,760 triples. A \evidence{db/tests.stdout}{pair search} instead grouped the final four leaves into two sums. It matched their actions on the complementary subgroup up to sign and shift, requiring the difference to act as a unit $\pm1$ on the rational subgroup.
+\par
+Use the recorded classes $V_i$. Form $A=V_2+\pi^8 V_1$ and $B=A+\pi^7 V_3$. Return
+\[
+(B+\pi^2 B)-\pi^9(B+\pi^2 V_1).
+\]
+The \evidence{formal/CM19/Boundary.lean}{scalar checks} give zero on the complement and one on the rational subgroup. The \evidence{cz/tests.stdout}{four-step exclusion} gives the lower bound.
+\subhead{Why the addition saving disappears}
+For this key, the \evidence{dc2/tests.stdout}{schedule search} found thirteen shifts before the comparison and seven afterward. The resulting lift is $\rho+8T$. The \evidence{dd/tests.stdout}{coordinate replay} counts extension multiplications, including setup and generation in the totals.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Accepted path & 33 admitted & 330 rejected & Total\\
+\midrule
+10 sums, 15 shifts & 27,708 & 133,980 & 195,606\\
+9 sums, 20 shifts & 28,566 & 150,810 & 213,294\\
+\bottomrule\end{tabular}
+\end{center}
+With explicit seventh powering, the new graph costs 51 more multiplications per rejection and 26 more per admission on average. This result concerns the first witness. Other trees and other Frobenius implementations remain open.
+\finishreport
+\end{document}

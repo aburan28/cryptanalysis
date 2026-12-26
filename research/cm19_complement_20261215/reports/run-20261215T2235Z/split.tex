@@ -1,0 +1,27 @@
+\input{split-common}
+\begin{document}
+\heading{DEGREE ELEVEN / DE--DH}{Keep both components or test first?}
+The full group splits as $H=\langle S\rangle\oplus K$, with orders 121 and 16,341,293. Keeping both components preserves every scalar relation, including on points outside the domain of the rational retraction.
+\subhead{A unique projection among eleven lifts}
+The maps $\rho+jT$ kill $K$ and act by $56+11j$ modulo 121 on $S$. These scalars are units. An idempotent unit equals one, which forces $j=6$. The resulting map $e=\pi^3\rho$ satisfies
+\[
+Y=nX\quad\Longleftrightarrow\quad
+eY=n(eX)\quad\text{and}\quad(1-e)Y=n((1-e)X).
+\]
+Adding the two equations recovers the original relation. Outside the stable domain the first component need not be rational.
+\par
+The \evidence{df/tests.stdout}{coordinate checks} include subtraction and recomposition, setup and fixture generation. The scalar and normalized cofactor coincide because $16{,}341{,}293\equiv1\pmod{121}$.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Extension multiplications & 242 inputs & 363 inputs\\
+\midrule
+Leading-bit scalar & 519,208 & 855,582\\
+Rotated projection & 184,904 & 306,210\\
+\bottomrule\end{tabular}
+\end{center}
+\subhead{For rational output, input composition matters}
+The \evidence{de/tests.stdout}{admission search} found two keys with five-addition tree completions after four additions and ten shifts. The \evidence{dg/tests.stdout}{two schedules} need seven and nine further shifts. Both test membership before projecting.
+\par
+On the 363-input panel, the \evidence{dh/tests.stdout}{seventeen-shift graph} reduces the earlier 195,606 multiplications to 194,781. On the 242-input panel it raises 125,076 to 125,711. Rejection costs agree. Both panels admit one input in eleven. The composition of the admitted inputs changes the ranking.
+\finishreport
+\end{document}

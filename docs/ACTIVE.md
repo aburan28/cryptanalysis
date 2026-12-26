@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Construct the complementary CM19 cubic cover over F7 (Codex, started 2026-12-15, branch lane/cm19-complement-20261215, PR #2933)
 - [x] Quartic division and ordered S₄ border shifts (Codex, started 2026-12-13, branch research/s4-border-20261213, PR #2834)
 - [ ] Refresh crypto transfer-arithmetic source parity in the Rust suite:
   mirror the exact binary and odd producer-bound modules, add the missing
@@ -1000,6 +1001,7 @@
 - [x] Rule out the P-224 contact symmetry route and certify a conditional rank criterion (Codex, started 2026-12-13, branch codex/p224-actual-polynomial-20261213) PR #2768
 
 ## Blocked / questions
+- PR #2933 remains draft. Stable strict Clippy stopped on 41 identical library diagnostics on clean base ee8d0bdfb and feature f1be30b0e. See research/cm19_complement_20261215/merged-lint/compare-lint.sh. No lint waiver.
 
 - PR #3331: local `benchrec check` cannot regenerate global progress in this sparse checkout: 3,186 errors across 172 historical records, dominated by unavailable historical raw/report files (for example `prime_orbit_relation_filter_20261219`) and a stale global progress report. The new invalid and measured records were individually closed and schema-checked in an isolated root; keep the PR draft until the repository gate passes. [pcc:unverified]
 

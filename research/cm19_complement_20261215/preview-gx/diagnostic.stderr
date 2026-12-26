@@ -1,0 +1,85 @@
+error: using `chunks_exact` with a constant chunk size
+    --> suite/tests/cm19/kernels.rs:9528:7
+     |
+9528 |     x.chunks_exact(2)
+     |       ^^^^^^^^^^^^^^^ help: consider using `as_chunks` instead: `as_chunks::<2>().0.iter()`
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#chunks_exact_to_as_chunks
+     = note: `-D clippy::chunks-exact-to-as-chunks` implied by `-D warnings`
+     = help: to override `-D warnings` add `#[allow(clippy::chunks_exact_to_as_chunks)]`
+
+error: using `chunks_exact` with a constant chunk size
+    --> suite/tests/cm19/kernels.rs:9595:18
+     |
+9595 |                 .chunks_exact(2)
+     |                  ^^^^^^^^^^^^^^^ help: consider using `as_chunks` instead: `as_chunks::<2>().0.iter()`
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#chunks_exact_to_as_chunks
+
+error: using `chunks_exact` with a constant chunk size
+    --> suite/tests/cm19/kernels.rs:9596:27
+     |
+9596 |                 .zip(b[j].chunks_exact(2))
+     |                           ^^^^^^^^^^^^^^^
+     |
+help: consider using `as_chunks::<2>()` instead
+    --> suite/tests/cm19/kernels.rs:9596:27
+     |
+9596 |                 .zip(b[j].chunks_exact(2))
+     |                           ^^^^^^^^^^^^^^^
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#chunks_exact_to_as_chunks
+
+error: the loop variable `i` is used to index `g`
+    --> suite/tests/cm19/kernels.rs:9636:22
+     |
+9636 |             for i in 0..20 {
+     |                      ^^^^^
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#needless_range_loop
+     = note: `-D clippy::needless-range-loop` implied by `-D warnings`
+     = help: to override `-D warnings` add `#[allow(clippy::needless_range_loop)]`
+help: consider using an iterator and enumerate()
+     |
+9636 -             for i in 0..20 {
+9636 +             for (i, <item>) in g.iter_mut().enumerate() {
+     |
+
+error: the loop variable `i` is only used to index `mu`
+    --> suite/tests/cm19/kernels.rs:9643:22
+     |
+9643 |             for i in 0..j {
+     |                      ^^^^
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#needless_range_loop
+help: consider using an iterator
+     |
+9643 -             for i in 0..j {
+9643 +             for <item> in mu.iter_mut().take(j) {
+     |
+
+error: using `chunks_exact` with a constant chunk size
+    --> suite/tests/cm19/kernels.rs:9666:21
+     |
+9666 |     for (i, a) in x.chunks_exact(2).enumerate() {
+     |                     ^^^^^^^^^^^^^^^ help: consider using `as_chunks` instead: `as_chunks::<2>().0.iter()`
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#chunks_exact_to_as_chunks
+
+error: using `chunks_exact` with a constant chunk size
+    --> suite/tests/cm19/kernels.rs:9667:25
+     |
+9667 |         for (j, b) in x.chunks_exact(2).enumerate() {
+     |                         ^^^^^^^^^^^^^^^ help: consider using `as_chunks` instead: `as_chunks::<2>().0.iter()`
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#chunks_exact_to_as_chunks
+
+error: using `chunks_exact` with a constant chunk size
+    --> suite/tests/cm19/kernels.rs:9702:21
+     |
+9702 |     for (i, t) in x.chunks_exact(2).enumerate() {
+     |                     ^^^^^^^^^^^^^^^ help: consider using `as_chunks` instead: `as_chunks::<2>().0.iter()`
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#chunks_exact_to_as_chunks
+
+error: aborting due to 8 previous errors
+

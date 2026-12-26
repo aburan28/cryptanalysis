@@ -1,0 +1,22 @@
+/tmp/Next65.lean:8:28: warning: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/Next65.lean:8:36: warning: Variable name `k` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _k
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/Next65.lean:15:10: error(lean.unknownIdentifier): Unknown identifier `mul_assoc`
+/tmp/Next65.lean:16:10: error(lean.unknownIdentifier): Unknown identifier `mul_assoc`
+'CM19.orbitSets' depends on axioms: [propext, Quot.sound]
+'CM19.cosetSigns' depends on axioms: [propext, Quot.sound]
+'CM19.eigenlineRatio' depends on axioms: [sorryAx]
+'CM19.dualUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.imaginaryInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.rationalCorrection' does not depend on any axioms
+'CM19.polarizationDivision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.planeCorrection' does not depend on any axioms

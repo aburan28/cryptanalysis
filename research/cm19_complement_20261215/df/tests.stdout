@@ -1,0 +1,21 @@
+
+running 1 test
+test kernels::cm19_primary_idempotent ... {"actions":[56,67,78,89,100,111,1,12,23,34,45],"digits":[0,1,0,-2,3,4,-4,-2,5,0,-4],"idempotent":[6]}
+{"accepted":[19062,2487,1893,231],"arm":"CachedSeven","coeff":null,"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[192390,25080,19140,2310],"setup":[51,0,0,0],"total":[245370,32149,24467,3125]}
+{"eval":[272292,35487,26793,3267],"fresh":true,"inverse":1,"method":"Rotated","panel":[33867,4582,3434,584],"setup":[51,0,0,0],"total":[306210,40069,30227,3851]}
+{"eval":[272292,35487,26793,3267],"fresh":true,"inverse":1,"method":"Rotated","panel":[33867,4582,3434,584],"setup":[51,0,0,0],"total":[306210,40069,30227,3851]}
+{"eval":[821664,110283,83070,13794],"fresh":true,"inverse":1,"method":"Scalar","panel":[33867,4582,3434,584],"setup":[51,0,0,0],"total":[855582,114865,86504,14378]}
+{"eval":[821664,110283,83070,13794],"fresh":true,"inverse":1,"method":"Scalar","panel":[33867,4582,3434,584],"setup":[51,0,0,0],"total":[855582,114865,86504,14378]}
+{"eval":[821664,110283,83070,13794],"fresh":true,"inverse":1,"method":"Cofactor","panel":[33867,4582,3434,584],"setup":[51,0,0,0],"total":[855582,114865,86504,14378]}
+{"eval":[821664,110283,83070,13794],"fresh":true,"inverse":1,"method":"Cofactor","panel":[33867,4582,3434,584],"setup":[51,0,0,0],"total":[855582,114865,86504,14378]}
+{"accepted":[11024,1439,1091,154],"arm":"CachedSeven","coeff":null,"counts":[220,22],"fixture":[19169,2590,1940,451],"fresh":false,"k":16341293,"rejected":[128260,16720,12760,1540],"setup":[51,0,0,0],"total":[158504,20749,15791,2145]}
+{"eval":[165684,21639,16251,2178],"fresh":false,"inverse":1,"method":"Rotated","panel":[19169,2590,1940,451],"setup":[51,0,0,0],"total":[184904,24229,18191,2629]}
+{"eval":[165684,21639,16251,2178],"fresh":false,"inverse":1,"method":"Rotated","panel":[19169,2590,1940,451],"setup":[51,0,0,0],"total":[184904,24229,18191,2629]}
+{"eval":[499988,67331,50550,9196],"fresh":false,"inverse":1,"method":"Scalar","panel":[19169,2590,1940,451],"setup":[51,0,0,0],"total":[519208,69921,52490,9647]}
+{"eval":[499988,67331,50550,9196],"fresh":false,"inverse":1,"method":"Scalar","panel":[19169,2590,1940,451],"setup":[51,0,0,0],"total":[519208,69921,52490,9647]}
+{"eval":[499988,67331,50550,9196],"fresh":false,"inverse":1,"method":"Cofactor","panel":[19169,2590,1940,451],"setup":[51,0,0,0],"total":[519208,69921,52490,9647]}
+{"eval":[499988,67331,50550,9196],"fresh":false,"inverse":1,"method":"Cofactor","panel":[19169,2590,1940,451],"setup":[51,0,0,0],"total":[519208,69921,52490,9647]}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 102 filtered out; finished in 0.55s
+

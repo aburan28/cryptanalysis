@@ -1,0 +1,9 @@
+error[E0282]: type annotations needed
+   --> suite/tests/cm19/eleven.rs:830:17
+    |
+830 |     let both = |[p, q]| project(p).zip(project(q)).map(|(x, y)| [x, y]);
+    |                 ^^^^^^ cannot infer type
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0282`.

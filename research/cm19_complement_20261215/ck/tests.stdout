@@ -1,0 +1,21 @@
+
+running 1 test
+test kernels::cm19_scalar_controls ... {"covered":4,"depth":0,"states":1,"visited":1}
+{"covered":20,"depth":1,"states":4,"visited":5}
+{"covered":52,"depth":2,"states":20,"visited":25}
+{"covered":132,"depth":3,"states":114,"visited":139}
+{"covered":308,"depth":4,"states":801,"visited":940}
+{"covered":1028,"depth":5,"states":6780,"visited":7720}
+{"covered":1320,"depth":6,"states":67044,"visited":74764}
+{"classes":[795917,795917,793297],"matrix":[1,0,4,1],"split":[52490,52490,52490,52490,52490,49870]}
+{"classes":[796027,796027,793517],"matrix":[1,0,7,1],"split":[52600,52600,52600,52600,52600,50090]}
+{"classes":[921227,865237,843277],"matrix":[4,5,7,9],"split":[177800,122690,122690,121810,121810,99850]}
+{"classes":[921227,865237,843497],"matrix":[4,6,4,9],"split":[177800,122690,122690,121810,121810,100070]}
+{"classes":[938827,883717,822397],"matrix":[8,6,7,4],"split":[195400,140290,140290,157780,157780,78970]}
+{"classes":[921227,866117,846337],"matrix":[9,5,7,4],"split":[177800,122690,122690,140180,140180,102910]}
+{"classes":[921227,866117,846117],"matrix":[9,6,4,4],"split":[177800,122690,122690,140180,140180,102690]}
+{"conversion":743427,"independent_cached":[[[0,4,0],[4,4,8],[26,4,2],[80,0,0],[168,8,0],[720,0,0],[292,0,0]],[[0,4,0],[2,6,8],[26,4,2],[80,0,0],[160,16,0],[584,58,78],[292,0,0]]],"max_loss":[330,[10,1,10,0]]}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 81 filtered out; finished in 6.98s
+

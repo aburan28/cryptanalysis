@@ -1,0 +1,9 @@
+
+running 1 test
+test kernels::cm19_three_term_return ... {"eleven_f":[10,110],"exceptional_f":35167,"first":[351,[322,351],0],"options":9306,"scalar_order":31970}
+{"best":null,"matched_positive":0,"negative_keys":1,"weight":1}
+{"best":[351,[322,351],[0]],"matched_positive":1,"negative_keys":352,"weight":3}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 182 filtered out; finished in 0.03s
+

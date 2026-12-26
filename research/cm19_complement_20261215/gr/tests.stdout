@@ -1,0 +1,12 @@
+
+running 1 test
+test kernels::cm19_graph_orthogonality ... {"both":1,"first_only":2,"norm":4745}
+{"both":1,"first_only":2,"norm":13946}
+{"both":1,"first_only":2,"norm":11165}
+{"both":1,"first_only":2,"norm":1160}
+{"both":1,"first_only":2,"norm":18307}
+{"checked":95920,"false_if_drop_one":7058736013998,"point_degree":35167,"value_degree":3197}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 193 filtered out; finished in 0.02s
+

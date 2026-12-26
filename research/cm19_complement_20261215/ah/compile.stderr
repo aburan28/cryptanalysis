@@ -1,0 +1,9 @@
+error[E0689]: can't call method `rem_euclid` on ambiguous numeric type `{integer}`
+   --> suite/tests/cm19/eleven.rs:718:39
+    |
+718 |             .filter(|&[a, b]| (a + b).rem_euclid(11) == r)
+    |                                       ^^^^^^^^^^
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0689`.
