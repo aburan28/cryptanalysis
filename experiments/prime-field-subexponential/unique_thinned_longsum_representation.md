@@ -4789,6 +4789,23 @@ an index-calculus inverter or a generic fixed-genus
 algorithm, because no qualifying coordinate statistic
 has been constructed. [pcc:unverified]
 
+An exact **small-torsion control** shows why the restriction
+condition matters. On an odd-degree hyperelliptic model with a
+rational branch root `alpha`, put `W=(alpha,0)`; then
+`div(x-alpha)=2*(W-infinity)`. The rational two-Tate pairing
+with `[W-infinity]` gives a nontrivial order-two character
+`chi_W:J(F_p)->{+1,-1}`. For a reduced Mumford divisor
+`(u,v)` whose support avoids `W`, its value is the quadratic
+character of `(-1)^(deg u)*u(alpha)`; on exceptional classes
+use an equivalent disjoint divisor in the pairing. Thus a
+simple coordinate statistic can have **constant** global
+Fourier bias. But `chi_W` is trivial on every odd prime-order
+subgroup `K`, so `k |-> chi_W(U+[k]G)` is constant for every
+shift `U` and cannot recover a logarithm in `K`. Any helpful
+character for a prime-order `ell` target subgroup must itself
+have order divisible by `ell`. This is a restricted control,
+not an attack on the large-prime component. [pcc:unverified]
+
 For the **leading Mumford `u` coefficient on an odd-degree
 hyperelliptic model**, that proof obligation has a more specific
 route. Let `C:y^2=f(x)` have genus `g>=2`, `deg(f)=2g+1`, and rational
