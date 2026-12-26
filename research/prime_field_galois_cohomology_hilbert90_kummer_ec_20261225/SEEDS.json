@@ -1,0 +1,76 @@
+{
+  "study_id": "PRIME-GALOIS-COHOMOLOGY-HILBERT90-KUMMER-DESCENT-EC-WALL-20261225",
+  "experiment_id": "EXP-PKUM-001",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T14:40:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 2026122510102,
+  "streams": {
+    "panel1a_h90_primes": 2026122510111,
+    "panel1a_h90_elements": 2026122510112,
+    "panel1b_k2_curves": 2026122510113,
+    "panel1b_k2_targets": 2026122510114,
+    "panel1c_k3_curves": 2026122510115,
+    "panel1c_k3_targets": 2026122510116,
+    "panel2_crt6_curves": 2026122510121,
+    "panel2_crt6_targets": 2026122510122,
+    "panel3_cold_curves": 2026122510131,
+    "panel3a_div_targets": 2026122510132,
+    "panel3b_fp3_random_pts": 2026122510133,
+    "panel3b_fp3_cold_targets": 2026122510134,
+    "panel4_cold_rho_targets": 2026122510141,
+    "panel4_cold_rho_walks": 2026122510142
+  },
+  "panel1_bit_schedule": [
+    12, 12, 12,
+    13, 13, 13,
+    14, 14, 14,
+    15, 15, 15,
+    16, 16, 16,
+    17, 17, 17,
+    18, 18, 18,
+    20, 20, 20
+  ],
+  "panel2_bit_schedule": [
+    12, 12,
+    13, 13,
+    14, 14,
+    15, 15,
+    16, 16,
+    17, 17,
+    18, 18,
+    20, 20
+  ],
+  "panel3_cold_bit_schedule": [
+    12, 12, 12, 12,
+    13, 13, 13, 13,
+    14, 14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16,
+    17, 17, 17, 17,
+    18, 18, 18, 18
+  ],
+  "panel1_params": {
+    "h90_primes": 24,
+    "h90_elements_per_prime": 1000,
+    "k2_curves": 24,
+    "k2_targets_per_curve": 100,
+    "k3_curves": 24,
+    "k3_targets_per_curve": 100
+  },
+  "panel2_params": {
+    "crt6_curves": 16,
+    "targets_per_curve": 100
+  },
+  "panel3_params": {
+    "cold_curves": 28,
+    "div_ms": [2, 3, 4, 5, 7],
+    "targets_per_curve": 1000,
+    "fp3_random_points_per_curve": 100
+  },
+  "panel4_params": {
+    "cold_curves": 28,
+    "targets_per_curve": 4,
+    "rho_walk_width": 16
+  }
+}
