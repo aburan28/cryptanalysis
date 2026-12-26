@@ -1,0 +1,189 @@
+{
+  "branch": "research/prime-kangaroo-gpr-cheon-interval-20261225",
+  "closed_utc": "2026-12-26T02:48:32+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_kangaroo_gpr_cheon_interval_20261225/native/target/release/prime_kangaroo_gpr_cheon",
+        "--seeds",
+        "research/prime_field_kangaroo_gpr_cheon_interval_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-kangaroo-gpr-cheon-interval/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T02:46:19+00:00",
+      "wall_s": 1.112
+    }
+  ],
+  "commit": "82ffe7d7db7d67c280f4b1c6f35a1ba9e3eec3af",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T02:46:19+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-kangaroo-gpr-cheon-interval"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0246Z-prime-kangaroo-gpr-cheon-interval",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 21,
+      "name": "p1_cheon_steps_slope",
+      "note": "Panel 1 Cheon d|(N-1) exponentiation steps OLS slope across 21 curves 16..28b (R^2=0.9807)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.304,
+        0.345
+      ],
+      "unit": "ratio",
+      "value": 0.3245
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 21,
+      "name": "p1_cheon_ec_ops_slope",
+      "note": "Panel 1 Cheon d|(N-1) raw EC ops OLS slope (4-bit comb precomp charged, R^2=0.9841)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.292,
+        0.3274
+      ],
+      "unit": "ratio",
+      "value": 0.3097
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 21,
+      "name": "p1_rho_ec_ops_slope",
+      "note": "Panel 1 cold W=16 Pollard rho EC ops OLS slope (84/84 verified, R^2=0.9319)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4279,
+        0.5463
+      ],
+      "unit": "ratio",
+      "value": 0.4871
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 12,
+      "name": "p1_28b_step_speedup",
+      "note": "Panel 1 28b mean cold-rho/Cheon step speedup (3.87x raw EC-op speedup)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 24.6284
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 192,
+      "name": "p2_const_bsgs",
+      "note": "Panel 2 bsgs_centered_negation pooled S/sqrt(W) (alpha_W=0.5059, 49.2 KiB RAM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "S",
+      "value": 1.0284
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 192,
+      "name": "p2_const_gpr",
+      "note": "Panel 2 gpr_equivalence_kangaroo pooled S/sqrt(W) (alpha_W=0.5058, 7.5 KiB O(1) DP RAM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "S",
+      "value": 1.5045
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 192,
+      "name": "p2_const_4kang",
+      "note": "Panel 2 four_kangaroo pooled S/sqrt(W) (alpha_W=0.5072, 4.0 KiB O(1) DP RAM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "S",
+      "value": 1.7692
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 192,
+      "name": "p2_const_2kang",
+      "note": "Panel 2 pollard_2kangaroo pooled S/sqrt(W) (alpha_W=0.4877, 6.3 KiB O(1) DP RAM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "S",
+      "value": 2.0539
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 17431,
+      "name": "p3_max_abs_z_ec",
+      "note": "Panel 3 max |pooled Z| across 6 coordinate stats on W=N^0.50 (1.721) & W=N^0.25 (1.849) vs 223.22 sigma linear control",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.8494
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1+2+3)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 1.105
+    }
+  ],
+  "problem": "ecdlp:prime-kangaroo-gpr-cheon-interval",
+  "raw": [
+    {
+      "bytes": 19043,
+      "path": "benchmarks/20261225-prime-kangaroo-gpr-cheon-interval/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/29/297ad294da8e4b79824a0d3b5f493963f1458a7926b7e90314d71b4a5814ba95",
+      "sha256": "297ad294da8e4b79824a0d3b5f493963f1458a7926b7e90314d71b4a5814ba95",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_kangaroo_gpr_cheon_interval_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_kangaroo_gpr_cheon_interval_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-kangaroo-gpr-cheon-interval",
+  "status": "measured",
+  "summary": "Wave 64C bounded-interval ECDLP & Cheon O(N^(1/3)) frontier: P1 84/84 Cheon d|(N-1) slope 0.3245 steps / 0.3097 EC ops vs cold rho 0.4871 (24.63x steps / 3.87x ops at 28b); P2 768/768 solves strict hierarchy bsgs 1.028 < gpr 1.504 < 4k 1.769 < 2k 2.054 all locked at alpha_W 0.488..0.507 with O(1) kangaroo RAM < 7.5 KiB; P3 16384+1047 short-exp audit max |Z|=1.721/1.849 < 2.0 vs 223.2 sigma linear control; P4 95 Lean 4 theorems (0 sorry)",
+  "validation": null
+}
