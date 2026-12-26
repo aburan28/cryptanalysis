@@ -224,11 +224,23 @@ pub struct PinOutcome {
 
 /// The pinned ratios for `regime/instance`, or `None` when the table has
 /// no entry for it — a new size or a freshly generated curve.
+/// The pinned-ratios table, parsed once per process: every `pin` and
+/// every calibration skip consults it, and the parse is a full
+/// document build (btree objects included) — increment 60 caches it.
+static PINNED_DOC: std::sync::OnceLock<Option<serde_json::Value>> =
+    std::sync::OnceLock::new();
+
+fn pinned_doc() -> Option<&'static serde_json::Value> {
+    PINNED_DOC
+        .get_or_init(|| serde_json::from_str(PINNED_CALIBRATION).ok())
+        .as_ref()
+}
+
 fn pinned_ratios(
     regime: &str,
     instance: &str,
 ) -> Option<serde_json::Map<String, serde_json::Value>> {
-    let doc: serde_json::Value = serde_json::from_str(PINNED_CALIBRATION).ok()?;
+    let doc = pinned_doc()?;
     let row = doc.get("instances")?.get(format!("{regime}/{instance}"))?;
     Some(row.as_object()?.clone())
 }
