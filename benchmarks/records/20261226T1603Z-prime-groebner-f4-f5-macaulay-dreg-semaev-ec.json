@@ -1,0 +1,186 @@
+{
+  "branch": "research/prime-groebner-f4-f5-macaulay-dreg-semaev-ec-20261225",
+  "closed_utc": "2026-12-26T16:06:57+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/tmp/wave102d_target/release/prime_groebner_macaulay_ec",
+        "--seeds",
+        "research/prime_field_groebner_f4_f5_macaulay_dreg_semaev_ec_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-groebner-f4-f5-macaulay-dreg-semaev-ec/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T16:03:37+00:00",
+      "wall_s": 1.984
+    }
+  ],
+  "commit": "dc0c78c7f47decf8d82faf6164d704e298afd061",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T16:03:36+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-groebner-f4-f5-macaulay-dreg-semaev-ec"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1603Z-prime-groebner-f4-f5-macaulay-dreg-semaev-ec",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "p1_sparse_fmuls_slope",
+      "note": "Panel 1 low-degree F_p OLS sparse_fmuls slope vs log2(p) across 48/48 verified systems",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.0,
+        0.0
+      ],
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 32,
+      "name": "p2_f2_max_dsol",
+      "note": "Panel 2 F_2 x_i^2-x_i=0 max solving degree across 32/32 verified systems (multilinear cols <= 2^n)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 3.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "p3a_sparse_fmuls_vs_b_slope",
+      "note": "Panel 3A live S_3+Phi_B sparse_fmuls OLS slope vs log2(B) at exact D_sol=2B+1 (16/16 curves)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        4.1996,
+        4.3735
+      ],
+      "unit": "ratio",
+      "value": 4.2865
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "p3a_full_dense_vs_dsol_slope",
+      "note": "Panel 3A live S_3+Phi_B full dense Gaussian OLS slope vs log2(D_sol) (R^2=0.9997)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        5.348,
+        5.4481
+      ],
+      "unit": "ratio",
+      "value": 5.398
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p3b_m3_cols_slope",
+      "note": "Panel 3B m=3 Macaulay column count OLS slope vs log2(N) across 28 cold 12..18b curves",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.6302,
+        0.6451
+      ],
+      "unit": "ratio",
+      "value": 0.6377
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p3b_m3_sparse_la_slope",
+      "note": "Panel 3B m=3 sparse F4 (Cols^2) OLS slope vs log2(N) across 28 cold 12..18b curves",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        1.2605,
+        1.2903
+      ],
+      "unit": "ratio",
+      "value": 1.2754
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p4_rho_ops30_slope",
+      "note": "Panel 4 W=16 cycle-free negation Pollard rho OLS ops30 slope (112/112 verified, 1,664 B RAM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4379,
+        0.6287
+      ],
+      "unit": "ratio",
+      "value": 0.5333
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p4_rho_peak_ram",
+      "note": "Panel 4 W=16 cycle-free negation Pollard rho constant O(1) working memory (< 2 KiB)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "bytes",
+      "value": 1664.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 4,
+      "name": "p4_18b_m3_sparse_over_rho",
+      "note": "Panel 4 18b mean m=3 sparse F4 / W=16 Pollard rho ops30 ratio (0/28 cold curves beat rho)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 9704.54
+    }
+  ],
+  "problem": "ecdlp:prime_groebner_f4_f5_macaulay_dreg_semaev_ec",
+  "raw": [
+    {
+      "bytes": 48236,
+      "path": "benchmarks/20261225-prime-groebner-f4-f5-macaulay-dreg-semaev-ec/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/45/4518fc058a0f80ae5cf6ac73cccb32097652a466a949906ddd34fec5dee2fa68",
+      "sha256": "4518fc058a0f80ae5cf6ac73cccb32097652a466a949906ddd34fec5dee2fa68",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_groebner_f4_f5_macaulay_dreg_semaev_ec_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_groebner_f4_f5_macaulay_dreg_semaev_ec_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-groebner-f4-f5-macaulay-dreg-semaev-ec",
+  "status": "measured",
+  "summary": "Wave 102D (EXP-PGRB-001): Prime-field E(F_p) Groebner F4/F5 Macaulay d_reg wall confirmed (P1 48/48 slope 0.0000, P2 32/32 F_2 D<=3, P3A 16/16 D_sol=2B+1 sf slope 4.2865, P3B 28000/28000 irred S_3, P4 112/112 W=16 rho slope 0.5333 & 1664 B RAM beating F4 on 28/28 curves by 9704.5x at 18b, P5 225 zero-sorry Lean 4 theorems)",
+  "validation": null
+}
