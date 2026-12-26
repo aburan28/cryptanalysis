@@ -1,22 +1,22 @@
-# Prime-field weighted six-list component screen
+# Prime-field six-summand Plucker incidence screen
 
 ## Goal
-Test whether powers-of-two scalar images of one coordinate-derived factor base provide an explicit cold cube-root six-summand routine for ordinary prime-field ECDLP. Current result: scoped negative for the explicit 3+3 matcher, not the global goal.
+Find an explicit cold classical cube-root single-target ECDLP algorithm on general ordinary prime-field curves. This cycle tests a distinct exterior-algebra incidence mechanism for six-summand decomposition; the global goal remains open until a full solver and proof exist.
 
 ## Lead / hypothesis
-Six lists [1,2,4,8,16,32]F keep N logarithm columns and make each ordered six-tuple's coefficient vector unique. This might increase full-point support and usable rank versus unweighted six lists. Origin: user-mandated decomposition mechanism iteration. Distinct from PR #3235 Boolean-hypercube atomic base and PR #3236 chord-slope sieve.
+The seven-point L(7O) determinant is split into 35 Plucker coordinates of two triples and a target-dependent hyperplane contraction. Precomputing triple features might make natural six-summand incidence queries cheap enough to improve relation generation. Existing RR norm and raw determinant presentations were reviewed; this cycle tests a split feature index and exact cold cost, not their Gröbner encodings.
 
 ## Spec
-Frozen protocol research/prime_m6_weighted_base_20261221/PROTOCOL.md and seeds SEEDS.json, initially committed at 08a3bd04f8 before implementation and outcomes. Public toy ordinary prime-order curves; 128 paired sources per curve, one coordinate-only target per curve. Draft PR #3237, branch research/prime-m6-weighted-base-20261221, Conductor T-648 epoch 2. Worktree /Users/adamburan/.codex/worktrees/prime-m6-weighted-base/cryptanalysis. Run hash rh1-626fdb080f8211ee.
+Frozen PROTOCOL.md and SEEDS.json at research/prime_m6_plucker_incidence_20261221/, commit efa0ae2bc3. Four public toy p rungs 4099, 65519, 131071, 524287; first prime-order ordinary curve deterministically selected under HMAC seed; 128 paired uniform sources, one coordinate-only target per curve. Seed manifest SHA-256 40b9b982f01f408d46a586dc0b0b23c18763075d377f4df6557a630dafe4824e. Draft PR #3238, branch research/prime-m6-plucker-incidence-20261221, Conductor T-649. Worktree /Users/adamburan/.codex/worktrees/prime-m6-plucker-incidence/cryptanalysis. Run hash rh1-00234bd48cabeeef.
 
 ## State
-Rust harness and example completed. Two unit tests passed; 8 curve/arm cells passed independent scalar support replay; 1024 source records. Weighted arm increases toy support and rank but explicit matcher bound is Omega(N^3+r/N^2), optimum Omega(r^(3/5)). The initial failed independent replay command is retained as invalid benchrec; corrected final run is measured. PDF inspected visually. Benchrec global gate remains red on 3183 historical missing artifacts in sparse main checkout, no new-run failures. Work is currently uncommitted; finish PR.
+Frozen protocol and public seeds committed at efa0ae2bc3; deterministic fresh panel committed at 2dc9ebf178 before benchmark. Selected `(p,a,b,r,N)` = `(4099,3368,1303,4073,9)`, `(65519,35217,65113,65831,14)`, `(131071,35095,108302,131009,15)`, `(524287,45093,323012,524497,19)`; FactorDB p/r status P checked twice on 2026-12-21 UTC. One Python urllib TLS failure before panel creation was retained; the system-curl rerun succeeded. Rust candidate/direct screen has 3 passing focused tests, 256 direct determinant checks, 8 cells and 1024 case rows. Three successful mathematical replays are bitwise identical; final phase ledger, analysis, rank-cost data, vector and inspected one-page PDF are in the study directory. At the largest rung Plucker query cost 274,532,474 Fp operations versus direct 5,414,087 on 128 identical sources, both 5 hits; common rank 5/20. The explicit scan has Omega(Nr) relation term; no cold log recovery or rho speed claim. Measured benchrec record `benchmarks/records/20261221T2336Z-prime-m6-plucker-incidence.json` is closed. Focused prose lint, Rust -D warnings, research gate and progress report check pass. Full global benchrec gate remains red on 3,183 historical missing-artifact problems across 171 old records, none new.
 
 ## Next steps
-Stage only this task's files, run local checks, commit and push, update draft PR body, mark ready and auto-merge if allowed. Update scheduled PR heartbeat to include #3237. No need to rerun the experiment unless a defect is found.
+Stage only this task's files, commit and push; update draft PR body, mark ready and enable merge-commit auto-merge. Add #3238 to the scheduled PR heartbeat. No rerun is needed unless a defect is found. Report cost gate and negative ledger or verified positive evidence, then commit/push/update PR.
 
 ## Runs in flight
-None. Final measured benchrec benchmarks/records/20261221T2316Z-prime-m6-weighted-base-final.json. Initial invalid record benchmarks/records/20261221T2313Z-prime-m6-weighted-base.json.
+None. The final benchrec run exited 0; no process is live.
 
 ## Stop and success conditions
-This cycle succeeds with a reviewable scoped negative PR, complete data and cost bound. It does not complete the persistent cube-root algorithm goal. Do not claim ECDLP speedup or security extrapolation. Stop this mechanism because its explicit matcher fails the pre-registered exponent gate; a future cycle must test a distinct mechanism.
+Do not build full solver plumbing before field-cost/yield gate. If explicit scan cannot beat r^1/2 cold, log exact scoped negative. No end-to-end performance claim without coordinate-only cold held-out log recovery and matched rho. Keep global cube-root goal active unless fully achieved and verified.
