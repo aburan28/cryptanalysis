@@ -1,0 +1,6 @@
+name = "schoofElkiesTorsionAsymmetry"
+version = "0.1.0"
+defaultTargets = ["SchoofElkiesTorsionAsymmetry"]
+
+[[lean_lib]]
+name = "SchoofElkiesTorsionAsymmetry"
