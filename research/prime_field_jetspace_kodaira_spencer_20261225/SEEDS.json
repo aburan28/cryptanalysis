@@ -1,0 +1,60 @@
+{
+  "study_id": "PRIME-JETSPACE-KODAIRA-SPENCER-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T00:05:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612255901,
+  "streams": {
+    "panel1a_curve_gen": 202612255911,
+    "panel1a_axioms_rng": 202612255912,
+    "panel1a_dlp_rng": 202612255913,
+    "panel1b_anom_gen": 202612255914,
+    "panel1b_targets_rng": 202612255915,
+    "panel2_curve_gen": 202612255921,
+    "panel2a_split_rng": 202612255922,
+    "panel2a_coset_rng": 202612255923,
+    "panel2b_stat_rng": 202612255924,
+    "panel2b_yield_rng": 202612255925,
+    "panel2b_e2e_curves": 202612255926,
+    "panel2b_e2e_targets": 202612255927,
+    "panel2b_rho_rng": 202612255928,
+    "panel3_msolve_rng": 202612255931
+  },
+  "panel1a_params": {
+    "bit_schedule": [14, 16, 18, 20, 22],
+    "curves_per_bits": [5, 5, 5, 5, 4],
+    "total_curves": 24,
+    "jet_orders": [2, 3, 4],
+    "axiom_tuples_per_cell": 150,
+    "dlp_instances_per_cell": 3
+  },
+  "panel1b_params": {
+    "bit_schedule": [14, 16, 18, 20],
+    "curves_per_bits": 4,
+    "total_curves": 16,
+    "targets_per_curve": 4,
+    "total_instances": 64
+  },
+  "panel2_params": {
+    "bit_schedule": [12, 14, 16, 18, 20],
+    "curves_per_bits": [8, 8, 6, 6, 4],
+    "total_curves": 32,
+    "jet_orders": [2, 3, 4],
+    "split_points_per_cell": 180,
+    "coset_samples_per_curve": 256,
+    "x1_stat_samples_per_curve": 1024,
+    "yield_targets_per_curve": 512,
+    "yield_fb_size_small": 48,
+    "yield_fb_size_large": 64,
+    "e2e_bit_schedule": [12, 14, 16, 18],
+    "e2e_curves_per_bits": 4,
+    "e2e_targets_per_curve": 4,
+    "e2e_fb_sizes": [24, 48, 84, 144],
+    "rho_walk_width": 16
+  },
+  "panel3_params": {
+    "primes": [103, 307, 1009],
+    "fb_sizes": [4, 6, 8],
+    "targets_per_cell": 2
+  }
+}
