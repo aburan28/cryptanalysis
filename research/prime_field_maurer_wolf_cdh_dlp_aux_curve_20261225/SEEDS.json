@@ -1,0 +1,61 @@
+{
+  "study_id": "PRIME-MAURER-WOLF-CDH-DLP-AUXILIARY-CURVE-WALL-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T13:12:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612259602,
+  "streams": {
+    "panel1_curve_gen": 202612259611,
+    "panel1_aux_curve_gen": 202612259612,
+    "panel1_target_q": 202612259613,
+    "panel1_rho_walks": 202612259614,
+    "panel2_curve_gen": 202612259621,
+    "panel2_target_q": 202612259622,
+    "panel2_sqdh_triples": 202612259623,
+    "panel3_cold_curve_gen": 202612259631,
+    "panel3_cold_triples": 202612259632,
+    "panel3_ddh_tuples": 202612259633,
+    "panel3_k2_curve_gen": 202612259634,
+    "panel3_k2_ddh_tuples": 202612259635,
+    "panel4_rho_targets": 202612259641,
+    "panel4_rho_walks": 202612259642
+  },
+  "panel1_curve_bits": [
+    12, 12, 13, 13, 14, 14, 15, 15, 16, 16,
+    17, 17, 18, 18, 18, 19, 19, 19, 20, 20
+  ],
+  "panel1_params": {
+    "aux_smoothness_bound": 29,
+    "require_large_lpf_nm1_np1": true,
+    "rho_walk_width": 16
+  },
+  "panel2_curve_bits": [
+    12, 12, 13, 14, 14, 15, 15, 16, 16, 17,
+    17, 18, 18, 19, 19, 20
+  ],
+  "panel2_params": {
+    "nm1_smoothness_bound": 29,
+    "sqdh_triples_per_curve": 100
+  },
+  "panel3_cold_curve_bits": [
+    12, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14,
+    15, 15, 15, 15, 16, 16, 16, 16, 17, 17, 17, 17,
+    18, 18, 18, 18
+  ],
+  "panel3_k2_curve_bits": [
+    12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 18, 18
+  ],
+  "panel3_params": {
+    "triples_per_cold_curve": 1000,
+    "train_triples_per_cold_curve": 500,
+    "ddh_tuples_per_cold_curve": 1000,
+    "ddh_tuples_per_k2_curve": 100,
+    "affine_coeff_bound": 8,
+    "small_affine_coeff_bound": 2,
+    "min_cold_embedding_degree": 20
+  },
+  "panel4_params": {
+    "rho_targets_per_cold_curve": 4,
+    "rho_walk_width": 16
+  }
+}
