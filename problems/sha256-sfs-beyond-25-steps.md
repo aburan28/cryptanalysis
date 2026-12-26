@@ -132,3 +132,9 @@ verified through the IR, the crate `u32` reference and a standalone SHA-256.
   constraints, so they offered no observed pre-branch pruning. The full
   template remains open. See `GC14_EARLY_MOD_REPORT.md` and
   `GC14_ROOT_COMPARE_REPORT.md` in `research/sha2_sfs_local27_20261226/`.
+- 2026-12-26: the shifted `{3,11,12}` 13-step carry-aware local search for
+  a possible 26-step route passed its 9-step control but stopped `Budget`
+  after 120 seconds and 209,799 decisions without a pair. Seven required
+  modular differences remained individually compatible at the terminal
+  branch; this does not establish their joint feasibility. See
+  `research/sha2_sfs_local27_20261226/GC13_SHIFT26_REPORT.md`.
