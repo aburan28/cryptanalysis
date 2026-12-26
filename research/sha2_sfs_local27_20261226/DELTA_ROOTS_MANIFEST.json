@@ -1,0 +1,19 @@
+{
+  "schema": "sha2-sfs-delta-roots-manifest/v1",
+  "status": "source-and-binary-frozen-before-run",
+  "study_base_commit": "b1de2d6d3b8c82b835af6dd78cef1a0d6bc2246d",
+  "protocol_and_source_commit": "d6f9df9f3aa68017eaa04c9bacdbcc5c603cfe9c",
+  "hashes_sha256": {
+    "driver_source_and_copied_source": "832fe5f78a7ba253de43ab0eb8e20c066a355a88cfc364632a826a9c771fd39d",
+    "characteristic_search_source_and_copied_source": "2248d9b4c3c565df9595a5ae598866924dd57e87213613fba21447d9167088b5",
+    "binary": "278bb481691d554dcfd3a3d38a9566560e5b80e6417e53cebc2b5196e22e1dcc"
+  },
+  "cargo_locked": true,
+  "cargo_profile": "release",
+  "randomness": "none",
+  "delta_panel_order": [670311701, 1, 2147483648],
+  "selection_rule": "Among non-contradictory alternatives, fewest open primary bits, then fewer unsigned-difference bits, then smaller numeric delta",
+  "external_wall_cap_seconds": 30,
+  "workers": 1,
+  "run_command": "timeout 30 /workspace/cryptanalysis_study/suite/target/release/examples/sha2_sfs_delta_roots > research/sha2_sfs_local27_20261226/runs/delta_roots/stdout.jsonl 2> research/sha2_sfs_local27_20261226/runs/delta_roots/stderr.log"
+}
