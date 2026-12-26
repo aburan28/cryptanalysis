@@ -1,0 +1,11 @@
+shift 1 base size 751 elapsed 8.5
+shift 200000 base size 789 elapsed 17.3
+shift 400000 base size 741 elapsed 25.7
+shift 600000 base size 781 elapsed 34.7
+shift 800000 base size 795 elapsed 43.5
+shift 1: B=751 coverage=0.0307 E[r2]=0.2900 (poisson 0.1085) E[r3]=0.9328 (poisson 0.1290)
+shift 200000: B=789 coverage=0.0370 E[r2]=0.3591 (poisson 0.1276) E[r3]=1.1883 (poisson 0.1553)
+shift 400000: B=741 coverage=0.0319 E[r2]=0.3006 (poisson 0.1038) E[r3]=0.9558 (poisson 0.1227)
+shift 600000: B=781 coverage=0.0380 E[r2]=0.3622 (poisson 0.1234) E[r3]=1.1888 (poisson 0.1494)
+shift 800000: B=795 coverage=0.0371 E[r2]=0.3572 (poisson 0.1308) E[r3]=1.1680 (poisson 0.1599)
+Spearman(E[r^2], coverage) = 9/10

@@ -1,0 +1,330 @@
+{
+  "branch": "codex/prime-m6-height-lift-20261222",
+  "closed_utc": "2026-12-22T12:35:27.099980+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_height_lift_20261222/harness.py",
+        "--output",
+        "research/prime_m6_height_lift_20261222/candidate-repeat.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T12:34:57.778627+00:00",
+      "wall_s": 0.18398095799784642
+    }
+  ],
+  "commit": "2594fe930cfd846913a234a896244711dffc923b",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T12:31:17.143981+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T1231Z-prime-m6-height-lift",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 1,
+      "name": "nowrap_eligible_base_r4073",
+      "note": "Exact signed-coordinate no-wrap base count after charged complete x search.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 256,
+      "name": "nowrap_useful_relations_r4073",
+      "note": "Coordinate-only public-multiplier natural sources; zero useful six-sum rows.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 256,
+      "name": "relaxed_true_relations_r4073",
+      "note": "Auditor-only full-point six-sum truth; relaxed window does not satisfy no-wrap.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 256,
+      "name": "corrected_source_fp_ops_per_probe_r4073",
+      "note": "M+S+A including one previously omitted field subtraction per negation; inversion exponentiation included once.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 372.6171875
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "rho_reference_cold_fp_ops_r4073",
+      "note": "Byte-identical prior same-Q cold rho receipt, independently reverified; correctness control, not fresh performance arm.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 26394.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 1,
+      "name": "nowrap_eligible_base_r65831",
+      "note": "Exact signed-coordinate no-wrap base count after charged complete x search.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 256,
+      "name": "nowrap_useful_relations_r65831",
+      "note": "Coordinate-only public-multiplier natural sources; zero useful six-sum rows.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 256,
+      "name": "relaxed_true_relations_r65831",
+      "note": "Auditor-only full-point six-sum truth; relaxed window does not satisfy no-wrap.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 4.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 256,
+      "name": "corrected_source_fp_ops_per_probe_r65831",
+      "note": "M+S+A including one previously omitted field subtraction per negation; inversion exponentiation included once.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 832.44921875
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "rho_reference_cold_fp_ops_r65831",
+      "note": "Byte-identical prior same-Q cold rho receipt, independently reverified; correctness control, not fresh performance arm.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 116913.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 1,
+      "name": "nowrap_eligible_base_r131009",
+      "note": "Exact signed-coordinate no-wrap base count after charged complete x search.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 256,
+      "name": "nowrap_useful_relations_r131009",
+      "note": "Coordinate-only public-multiplier natural sources; zero useful six-sum rows.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 256,
+      "name": "relaxed_true_relations_r131009",
+      "note": "Auditor-only full-point six-sum truth; relaxed window does not satisfy no-wrap.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 256,
+      "name": "corrected_source_fp_ops_per_probe_r131009",
+      "note": "M+S+A including one previously omitted field subtraction per negation; inversion exponentiation included once.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 963.71484375
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "rho_reference_cold_fp_ops_r131009",
+      "note": "Byte-identical prior same-Q cold rho receipt, independently reverified; correctness control, not fresh performance arm.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 546145.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 1,
+      "name": "nowrap_eligible_base_r524497",
+      "note": "Exact signed-coordinate no-wrap base count after charged complete x search.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 256,
+      "name": "nowrap_useful_relations_r524497",
+      "note": "Coordinate-only public-multiplier natural sources; zero useful six-sum rows.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 256,
+      "name": "relaxed_true_relations_r524497",
+      "note": "Auditor-only full-point six-sum truth; relaxed window does not satisfy no-wrap.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 256,
+      "name": "corrected_source_fp_ops_per_probe_r524497",
+      "note": "M+S+A including one previously omitted field subtraction per negation; inversion exponentiation included once.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1209.7890625
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "rho_reference_cold_fp_ops_r524497",
+      "note": "Byte-identical prior same-Q cold rho receipt, independently reverified; correctness control, not fresh performance arm.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 6990283.0
+    }
+  ],
+  "problem": "classical:ordinary-prime-ECDLP-single-target-bounded-height-six-sum",
+  "raw": [
+    {
+      "bytes": 20834,
+      "path": "research/prime_m6_height_lift_20261222/candidate.json.gz",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/5d/5d33a16cb4b63471d895ed68b79898fbce76d84584238a2a86ebe65e41159c7a",
+      "sha256": "5d33a16cb4b63471d895ed68b79898fbce76d84584238a2a86ebe65e41159c7a",
+      "uploaded": false
+    },
+    {
+      "bytes": 504,
+      "path": "research/prime_m6_height_lift_20261222/candidate-freeze.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/ab/ab23ea7345f9d5c7592f71efc1de6b0ebc4bb138fb6c0eb3a2571ee5602ced4c",
+      "sha256": "ab23ea7345f9d5c7592f71efc1de6b0ebc4bb138fb6c0eb3a2571ee5602ced4c",
+      "uploaded": false
+    },
+    {
+      "bytes": 20835,
+      "path": "research/prime_m6_height_lift_20261222/candidate-repeat.json.gz",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/a4/a46f84ac46af4c5a58b140b9ebf7f5722ef387ab1664f02f10c3c8f524157d23",
+      "sha256": "a46f84ac46af4c5a58b140b9ebf7f5722ef387ab1664f02f10c3c8f524157d23",
+      "uploaded": false
+    },
+    {
+      "bytes": 632,
+      "path": "research/prime_m6_height_lift_20261222/repeat-command.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/b7/b77c46219df3c332f15b3f6c0fe84d3dc8c9d4fc3c83b88d5f9747affb9e5cba",
+      "sha256": "b77c46219df3c332f15b3f6c0fe84d3dc8c9d4fc3c83b88d5f9747affb9e5cba",
+      "uploaded": false
+    },
+    {
+      "bytes": 3271,
+      "path": "research/prime_m6_height_lift_20261222/audit.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/97/97bf78cec2407a7232ce1bf354adf659f53b9ce20e1b36d46053d9a8179b8899",
+      "sha256": "97bf78cec2407a7232ce1bf354adf659f53b9ce20e1b36d46053d9a8179b8899",
+      "uploaded": false
+    },
+    {
+      "bytes": 5522,
+      "path": "research/prime_m6_height_lift_20261222/rho-reference.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/f0/f0d2327362bec48fe0b44cbb229926fb48e221323b8569f893662fca6e5b9e66",
+      "sha256": "f0d2327362bec48fe0b44cbb229926fb48e221323b8569f893662fca6e5b9e66",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_height_lift_20261222/REPORT.pdf",
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-height-lift",
+  "status": "measured",
+  "summary": "Scoped negative: no-wrap height window contained zero base points on four ordinary toy rungs; exact target-window bound gives an Omega(r^(5/6)) one-hit cold target-test floor on r~p families, even with one Fp op per test. No DLP solve or speedup claim. [pcc:unverified]",
+  "validation": "research/prime_m6_height_lift_20261222/audit.json"
+}

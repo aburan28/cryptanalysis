@@ -1,0 +1,48 @@
+{
+  "f": [
+    1,
+    1,
+    2,
+    3,
+    0,
+    1
+  ],
+  "field": 211,
+  "instance": null,
+  "note": "the group order is not known before relations are collected (it comes from the relation lattice): `ic hec run --subgroup full` draws D1 inside the subgroup the factor base generates, at its full order",
+  "operation": "hec-instance",
+  "order": null,
+  "order_source": null,
+  "schema": "ic.hec.instance/v1",
+  "schema_version": 1,
+  "shape": {
+    "base_point": null,
+    "curve": "y^2 = x^5 + 3*x^3 + 2*x^2 + x + 1 over F_211",
+    "deg_f": 5,
+    "equation": "y^2 = f(x), deg f = 2g+1 (imaginary model)",
+    "ext_degree": 1,
+    "field": "F_211",
+    "genus": 2,
+    "h": null,
+    "line_degree": 2,
+    "line_residual_degree": 2,
+    "lines_beat_walk": false,
+    "m": 2,
+    "model": "hyperelliptic",
+    "modulus": null,
+    "p": 211,
+    "plane_quartic": false,
+    "q": "211",
+    "source": "custom"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "687d4258cde0547e0e91b6915852ec1f02109fe2cd3b426da53e3ba7c34b8be7",
+    "git_commit": "d1b74f521bcfaea24b90a1519ceec0da3aa0f7db",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": false,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "stopped"
+}

@@ -1,0 +1,17 @@
+{
+  "command": [
+    "python3",
+    "research/prime_m6_height_lift_20261222/harness.py",
+    "--output",
+    "research/prime_m6_height_lift_20261222/candidate-repeat.json"
+  ],
+  "discrete_outputs_matched": true,
+  "ended_utc": "2026-12-22T12:34:57.948086+00:00",
+  "exit": 0,
+  "repeat_gzip_sha256": "a46f84ac46af4c5a58b140b9ebf7f5722ef387ab1664f02f10c3c8f524157d23",
+  "schema": "prime-m6-height-repeat/1",
+  "started_utc": "2026-12-22T12:34:57.778627+00:00",
+  "stderr": "",
+  "stdout": "4073 0 0 0 371.6171875\n65831 1 0 0 831.44921875\n131009 1 0 0 962.71484375\n524497 1 0 0 1208.7890625\n",
+  "wall_s": 0.18398095799784642
+}
