@@ -339,6 +339,7 @@ pub mod prime_fp_m3_ir;
 pub mod prime_fp_trail_truth;
 pub mod prime_m3_pencil_ratchet;
 pub mod prime_m4_ratchet;
+pub mod precompute_tmd;
 pub mod prime_orbit_index_calculus;
 pub mod prime_rho_unified;
 pub mod prime_unified;
