@@ -1,0 +1,6 @@
+name = "heckeOperatorsModularCorrespondenceEcWall"
+version = "0.1.0"
+defaultTargets = ["HeckeOperatorsModularCorrespondenceEcWall"]
+
+[[lean_lib]]
+name = "HeckeOperatorsModularCorrespondenceEcWall"
