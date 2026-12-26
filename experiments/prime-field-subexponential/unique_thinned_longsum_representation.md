@@ -596,6 +596,54 @@ field-value tests, high-degree formulas, and
 adaptive coefficient extraction remain outside the
 screen. [pcc:unverified]
 
+The digit target condition has an exact **confluent
+AG-code** form when the sampled points are distinct.
+For a supplied digit vector `a`, put
+`D_a=sum_i a_i P_i` and `d=sum_i a_i`, and let
+`L_(T,d)=O_C(dP_0) tensor L_T`, where `L_T` is the
+degree-zero line bundle representing the effective
+target `T` after any known shift. For `d>=2g-1`,
+Riemann--Roch gives
+
+`r=h^0(C,L_(T,d))=d-g+1`.
+
+Evaluate sections into the length-`d` jet space
+`oplus_i L_(T,d)|_(a_i P_i)`, obtaining a `d x r`
+matrix `E_a`. Its kernel is
+`H^0(C,L_(T,d)(-D_a))`. This line bundle has degree
+zero, so its space of sections is one-dimensional
+exactly when `L_(T,d)~=O_C(D_a)`, and zero otherwise.
+Consequently
+
+`rank(E_a)=r-1 iff sum_i a_i[P_i-P_0]=T`,
+`rank(E_a)=r otherwise`.
+
+Every supplied-vector matrix has `d,r<=BH=p^o(1)`;
+the representation search still ranges over
+`H^B=Theta(N)=p^(g+o(1))` vectors. The matrix also
+changes its line bundle as `d` varies. This is a
+precise jet-rank oracle interface, not a way to
+find the exceptional vector or certify emptiness
+in `p^o(1)` total work. [pcc:unverified]
+
+The ordinary rank of a **partial** jet choice has
+no early witness signal. Keep `d` and `L_(T,d)`
+fixed and let `E` be any effective prefix divisor
+on the sampled points of degree `s<=d-2g+1`.
+The residual bundle `L_(T,d)(-E)` has degree at
+least `2g-1`, so Riemann--Roch gives
+
+`h^0(L_(T,d)(-E))=d-s-g+1`,
+`rank(jet_E)=h^0(L_(T,d))-h^0(L_(T,d)(-E))=s`.
+
+Thus **every** such partial jet matrix has full
+row rank, regardless of its digit prefix or target.
+Ordinary rank can first vary only when at most
+`2g-2` jet conditions remain to reach total degree
+`d`. A rank-only greedy walk gets no signal through
+the long prefix; entries, higher invariants, or an
+aggregate search might still help. [pcc:unverified]
+
 Five bounded-digit inversion leads now have concrete
 acceptance tests:
 
