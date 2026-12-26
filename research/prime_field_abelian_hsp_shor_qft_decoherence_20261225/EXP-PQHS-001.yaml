@@ -1,0 +1,198 @@
+schema: crypto.experiment/v1
+id: EXP-PQHS-001
+version: 1
+title: Abelian HSP, exact Shor QFT_(N x N) interference, phase decoherence collapse, and classical Omega(N^2) vs Pollard-rho Omega(sqrt(N)) wall on prime-field E(F_p)
+status: draft
+owner: antigravity-wave88c
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - abelian-hsp
+  - shor-qft
+  - phase-decoherence
+  - continued-fractions
+  - pollard-rho
+  - lean4
+links:
+  protocol: research/prime_field_abelian_hsp_shor_qft_decoherence_20261225/PROTOCOL.md
+  results: research/prime_field_abelian_hsp_shor_qft_decoherence_20261225/REPORT.md
+question:
+  summary: >-
+    Test rigorously why coherent quantum QFT_(N x N) over the Abelian HSP coset
+    f(a,b)=[a]G+[b]Q concentrates 100.0% mass onto the dual line v=k*u mod N yet yields
+    zero classical sub-rho speedup on prime-order E(F_p) due to phase decoherence collapse
+    (1 -> 1/N) and the Omega(N^2) classical statevector simulation wall [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        On 16 genuine prime-order E(F_p) curves (N in [17, 127]), does exact QFT_(N x N)
+        statevector simulation achieve 16/16 exact unitarity, 100.0% dual-line concentration
+        (max off-line < 1e-12), and 16/16 exact 1-shot key recovery with rate (N-1)/N [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On the same 16 curves, do power-of-2 QFT_(2^m x 2^m) and 1D QFT_(2^m) with pure
+        continued-fraction convergent extraction achieve 16/16 exact [k_rec]G==Q recovery with
+        single-shot rate > 80% matching the 4/pi^2 and 8/pi^2 Dirichlet-kernel peak laws [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Does continuous dephasing collapse P_dual(gamma) from 1.000 to 1/N with max error < 1e-12,
+        do K-query collision-free classical QFT probes on 28 cold 12b..18b curves yield 0/28
+        recoveries with AUC in [0.493, 0.507] and MI_bc <= 0.0002 bits, and does classical QFT
+        simulation scale as Omega(N^2..N^3) losing by 100x..10,000x+ to O(sqrt(N)) Pollard rho [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can HSP coset phase factorization, dual-line constructive interference & recovery,
+        cyclotomic off-line destructive cancellation, decoherence collapse (1 -> 1/N), and
+        Nat statevector-vs-birthday separation (N^4 > N) be proved in zero-dep core Lean 4
+        v4.34.1 with >= 105 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Exact QFT_(N x N) achieves 16/16 unitarity (< 1e-10), 16/16 dual-line concentration
+        (< 1e-10 err, max off-line < 1e-12), and 16/16 exact 1-shot recovery at rate (N-1)/N [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Power-of-2 QFT_(2^m x 2^m) and 1D QFT_(2^m) + continued-fraction recovery verify
+        16/16 exact [k_rec]G==Q with single-shot success rate > 80% matching Dirichlet peak laws [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q3]
+      text: >-
+        Continuous dephasing gamma in {0.0,0.2,0.4,0.6,0.8,1.0} matches (1-gamma)+gamma/N
+        to < 1e-12 across 96 evaluations, collapsing P_dual from 1.000 to 1/N at gamma=1 [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q3]
+      text: >-
+        Collision-free K-query classical QFT probes (K in {32,64,128,256}) on 28 cold 12b..18b
+        curves yield 0/28 key recoveries, AUC in [0.493, 0.507], and MI_bc <= 0.0002 bits [pcc:unverified].
+      confidence: 0.97
+    - id: P5
+      about: [Q3]
+      text: >-
+        Classical QFT simulation scales at OLS 2.000 (amplitudes) / 3.000 (direct ops), losing
+        by 100x..100,000x+ to W=16 negation-map Pollard rho (64/64 small + 112/112 cold verified,
+        cold OLS ~ 0.50, O(1) RAM < 2 KiB) while classical_k256_qft_probe gets 0/28 cold solves [pcc:unverified].
+      confidence: 0.98
+    - id: P6
+      about: [Q4]
+      text: >-
+        lean/AbelianHspShorQftDecoherence.lean compiles cleanly under leanprover/lean4:v4.34.1
+        in < 15 s with >= 105 public theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-abelian-hsp-shor-qft-decoherence-20261225
+paths:
+  root: research/prime_field_abelian_hsp_shor_qft_decoherence_20261225
+  out: research/prime_field_abelian_hsp_shor_qft_decoherence_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep HSP/QFT/decoherence/rho crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_abelian_hsp_shor_qft_decoherence_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_abelian_hsp_shor_qft_decoherence_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1..4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_abelian_hsp_shor_qft_decoherence_20261225/native/target/release/prime_hsp_shor_qft
+      - --seeds
+      - research/prime_field_abelian_hsp_shor_qft_decoherence_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-abelian-hsp-shor-qft-decoherence/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-abelian-hsp-shor-qft-decoherence/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        16/16 exact QFT_(N x N) curves verify unitarity (< 1e-10), dual-line mass 1.000
+        (off-line < 1e-12), and 1-shot recovery (N-1)/N, AND 16/16 power-of-2 QFT + CF
+        curves verify [k_rec]G==Q with single-shot rate > 80% [pcc:unverified].
+      verdict: >-
+        Quantum positive controls confirmed: coherent QFT over the Abelian HSP coset
+        solves prime-field ECDLP in 1 quantum query via constructive dual-line interference [pcc:unverified].
+    - id: R2
+      about: [Q3]
+      when: >-
+        96/96 decoherence sweeps match (1-gamma)+gamma/N to < 1e-12 (collapsing to 1/N at gamma=1),
+        28 cold 12b..18b curves yield 0/28 classical QFT recoveries with AUC in [0.493, 0.507]
+        and MI_bc <= 0.0002 bits, and W=16 negation-map Pollard rho verifies 64/64 small + 112/112
+        cold solves at OLS ~ 0.50 beating classical QFT simulation by 100x..100,000x+ [pcc:unverified].
+      verdict: >-
+        Classical-vs-quantum obstruction confirmed: dephasing destroys dual-line interference
+        (1 -> 1/N), collision-free classical sampling has zero Fourier signal, and classical
+        statevector simulation scales as Omega(N^2) vs O(sqrt(N)) Pollard rho [pcc:unverified].
+    - id: R3
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 105 public theorems, 0 sorry,
+        and standard axioms only [pcc:unverified].
+      verdict: >-
+        HSP phase factorization, dual-line recovery, cyclotomic off-line cancellation,
+        decoherence collapse, and statevector-vs-birthday separation certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1 curve fails exact coset verification, unitarity < 1e-10, off-line < 1e-12, or key recovery.
+    - Any Panel 2 curve fails FFT-vs-DFT parity, [k_rec]G==Q recovery, or > 80% single-shot rate.
+    - Any Panel 3A decoherence error >= 1e-12 or Panel 4 Pollard rho verification failure occurs.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_abelian_hsp_shor_qft_decoherence_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_abelian_hsp_shor_qft_decoherence_20261225/REPORT.md
+    - research/prime_field_abelian_hsp_shor_qft_decoherence_20261225/REPORT.svg
+    - research/prime_field_abelian_hsp_shor_qft_decoherence_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-abelian-hsp-shor-qft-decoherence
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

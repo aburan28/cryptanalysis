@@ -1,0 +1,162 @@
+{
+  "branch": "research/prime-abelian-hsp-shor-qft-decoherence-20261225",
+  "closed_utc": "2026-12-26T11:15:46+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_abelian_hsp_shor_qft_decoherence_20261225/native/target/release/prime_hsp_shor_qft",
+        "--seeds",
+        "research/prime_field_abelian_hsp_shor_qft_decoherence_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-abelian-hsp-shor-qft-decoherence/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T11:13:14+00:00",
+      "wall_s": 3.896
+    }
+  ],
+  "commit": "adac772936e1b6a61c2c54b3fd64a47291da20a2",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T11:13:13+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-abelian-hsp-shor-qft-decoherence"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1113Z-prime-abelian-hsp-shor-qft-decoherence",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 16,
+      "name": "p1_exact_qft_verified",
+      "note": "Panel 1 exact QFT_(N x N) 1-shot verified solves out of 16 (max off-line 1.31e-33)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 16.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 16,
+      "name": "p2_cf_min_single_shot",
+      "note": "Panel 2 minimum 1D power-of-2 QFT + Legendre CF single-shot recovery probability across 16 curves (mean 0.9208)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.8171
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "p3a_gamma1_n127_pdual",
+      "note": "Panel 3A classical dephasing (gamma=1) dual-line mass at N=127 (=1/127, max err 9.99e-16 across 96 sweeps)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.007874
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p3b_k256_cold_auc",
+      "note": "Panel 3B collision-free K=256 classical QFT AUC on 28 cold 12b..18b curves (MI_bc=0.0 bits, 0/28 blind recoveries)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4972,
+        0.5029
+      ],
+      "unit": "ratio",
+      "value": 0.501
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "p3c_sim_qft_ops_slope",
+      "note": "Panel 3C direct classical QFT_(N x N) ops (N^3) OLS slope (statevector amps slope 2.0000, wall slope 2.7166)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 3.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p4_cold_rho_ops30_slope",
+      "note": "Panel 4 W=16 negation-map Pollard rho ops30 OLS slope across 28 cold 12b..18b curves (112/112 verified, 784 B RAM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4484,
+        0.673
+      ],
+      "unit": "ratio",
+      "value": 0.5607
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 4,
+      "name": "p4_n127_sim_over_rho_steps",
+      "note": "Panel 4 N=127 classical QFT simulation ops over W=16 Pollard rho mean steps (2084.9x in ops30)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 143746.18
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p4_rho_peak_bytes",
+      "note": "Panel 4 O(1) peak working memory for W=16 negation-map Pollard rho",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "bytes",
+      "value": 784.0
+    }
+  ],
+  "problem": "ecdlp:prime-abelian-hsp-shor-qft-decoherence",
+  "raw": [
+    {
+      "bytes": 34198,
+      "path": "benchmarks/20261225-prime-abelian-hsp-shor-qft-decoherence/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/07/0739bd48c6e57772f0d7625e1297565e9d1b0f73f1d55c198160b79e5b44f737",
+      "sha256": "0739bd48c6e57772f0d7625e1297565e9d1b0f73f1d55c198160b79e5b44f737",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_abelian_hsp_shor_qft_decoherence_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_abelian_hsp_shor_qft_decoherence_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-abelian-hsp-shor-qft-decoherence",
+  "status": "measured",
+  "summary": "Wave 88C Abelian HSP Shor QFT interference, phase decoherence collapse, and classical Omega(N^2) vs Pollard-rho Omega(sqrt(N)) wall on prime-field E(F_p) [pcc:unverified]",
+  "validation": null
+}
