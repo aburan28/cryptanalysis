@@ -1,0 +1,6 @@
+name = "convexLpSdpGradientRelaxationEcWall"
+version = "0.1.0"
+defaultTargets = ["ConvexLpSdpGradientRelaxationEcWall"]
+
+[[lean_lib]]
+name = "ConvexLpSdpGradientRelaxationEcWall"
