@@ -53,12 +53,13 @@ def main():
  digest=hashlib.sha256(a.baseline.read_bytes()).hexdigest()
  if digest!=BASELINE_SHA256:raise SystemExit('baseline digest mismatch')
  baseline=json.loads(a.baseline.read_text());old={(r['bits'],r['seed'],r['arm']):r for r in baseline['rows'] if r['arm'] in ('d0','p8')};new={(r['bits'],r['seed'],r['arm']):r for r in rows if r.get('work')};mismatches=[]
- fields=['p','r','b','pool_size','pair_table_entries','accepted_edges','unique_edges','rank','independent','duplicates','trivial','failed_replay','failed_partial_replay','recovered','correct','complete','complete_work','work_sensitivity_0','work_sensitivity_32','null_analysis_work','work','producer_work','independent_replay_work','null_work','graph','signed_graph','nulls','replay','base_period','base_budget','total_steps','natural_steps','base_steps','natural_partials','total_extra_terms','max_extra_terms']
+ fields=['p','r','b','pool_size','pair_table_entries','accepted_edges','unique_edges','rank','independent','duplicates','trivial','failed_replay','failed_partial_replay','recovered','correct','complete','complete_work','work_sensitivity_0','work_sensitivity_32','null_analysis_work','work','producer_work','independent_replay_work','null_work','graph','signed_graph','nulls','base_period','base_budget','total_steps','natural_steps','base_steps','natural_partials','total_extra_terms','max_extra_terms']
  expected_keys={(r['bits'],r['seed'],r['arm']) for r in rows if r.get('arm') in ('d0','p8')};expected_cells=4 if a.smoke else 96
  for key in sorted(expected_keys):
   if key not in old:mismatches.append({'cell':key,'missing_baseline':True});continue
   if key not in new:mismatches.append({'cell':key,'missing':True});continue
   changed=[f for f in fields if old[key].get(f)!=new[key].get(f)]
+  changed.extend(f'replay.{k}' for k,v in old[key]['replay'].items() if new[key]['replay'].get(k)!=v)
   if changed:mismatches.append({'cell':key,'fields':changed})
  reproduction={'status':'PASS' if not mismatches and len(old)==48 and len(new)==expected_cells and len(expected_keys)==expected_cells//2 else 'FAIL','cells':len(new),'baseline_cells':len(expected_keys),'mismatches':mismatches,'baseline_sha256':digest}
  parity_mismatches=[];parity_pairs=0;ignored={'schema','arm','complete','complete_work','work_sensitivity_0','work_sensitivity_32','work','producer_work','candidate_batches','clean_process','repeatable','replay_repeatable','admitted','timed_out'}
@@ -72,7 +73,7 @@ def main():
    if not left.exists() or not right.exists() or left.read_bytes()!=right.read_bytes():changed.append('replay_document_bytes')
    if changed:parity_mismatches.append({'cell':[bits,seed,candidate],'fields':changed})
  parity={'status':'PASS' if not parity_mismatches and parity_pairs>0 else 'FAIL','scope':'every baseline-admitted pair; cap transitions reported separately','pairs':parity_pairs,'mismatches':parity_mismatches}
- if reproduction['status']!='PASS' or parity['status']!='PASS':raise SystemExit('reproduction or parity failed; comparisons suppressed')
+ if reproduction['status']!='PASS' or parity['status']!='PASS':raise SystemExit('reproduction or parity failed; comparisons suppressed\n'+json.dumps({'reproduction':reproduction,'parity':parity},indent=2))
  points=defaultdict(list)
  for row in rows:
   if row['admitted']:points[row['arm']].append((row['b'],row['complete_work']))
@@ -90,7 +91,7 @@ def main():
   for key in sorted({(r['bits'],r['seed']) for r in rows if r['arm'] in (candidate,reference)}):
    c=by[candidate].get(key);r=by[reference].get(key)
    if bool(c)!=bool(r):transitions.append({'bits':key[0],'seed':key[1],'candidate':candidate,'reference':reference,'candidate_admitted':bool(c),'reference_admitted':bool(r)})
- result={'schema':'batched-residuals-fit/v1','claim_status':'[pcc:unverified]','interpretation':'toy constant-factor engineering only; finite fits are descriptive and establish no asymptotic or sub-rho result','admission':'rank B+1, correct coordinate-only target, full replay, exact nonzero replay work, cap compliance, two clean repeats','reproduction':reproduction,'parity':parity,'fits':fits,'paired_comparisons':{f'{c}_vs_{r}':compare(c,r) for c,r in PAIRS},'paired_aggregate':{f'{c}_vs_{r}':aggregate(c,r) for c,r in PAIRS},'accounting_by_arm':{arm:accounting(arm) for arm in ARMS},'censored_cells':censored,'cap_transitions':transitions,'rows':rows};a.out.write_text(json.dumps(result,indent=2,sort_keys=True)+'\n')
+ a.out.parent.mkdir(parents=True,exist_ok=True);result={'schema':'batched-residuals-fit/v1','claim_status':'[pcc:unverified]','interpretation':'toy constant-factor engineering only; finite fits are descriptive and establish no asymptotic or sub-rho result','admission':'rank B+1, correct coordinate-only target, full replay, exact nonzero replay work, cap compliance, two clean repeats','reproduction':reproduction,'parity':parity,'fits':fits,'paired_comparisons':{f'{c}_vs_{r}':compare(c,r) for c,r in PAIRS},'paired_aggregate':{f'{c}_vs_{r}':aggregate(c,r) for c,r in PAIRS},'accounting_by_arm':{arm:accounting(arm) for arm in ARMS},'censored_cells':censored,'cap_transitions':transitions,'rows':rows};a.out.write_text(json.dumps(result,indent=2,sort_keys=True)+'\n')
  lines=['# Montgomery-batched candidate residual results','','All outcomes are `[pcc:unverified]`. Only admitted cells enter fits or ratios. This is toy engineering, with no asymptotic or sub-rho claim.',f"Baseline reproduction: {reproduction['status']}; document/replay parity: {parity['status']}.",'', '| bits | seed | arm | B | rank | producer work | replay work | total work | producer inverses | batches | admitted |','|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---|']
  for r in sorted(rows,key=lambda x:(x['bits'],x['seed'],x['arm'])):
   if not r.get('work'):lines.append(f"| {r['bits']} | {r['seed']} | {r['arm']} | {r.get('b')} | {r.get('rank')} | — | — | {r.get('complete_work')} | — | — | False |");continue
