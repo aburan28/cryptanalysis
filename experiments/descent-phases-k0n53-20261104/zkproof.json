@@ -1,0 +1,20 @@
+{
+ "artifacts": [
+  {
+   "bytes": 3715,
+   "path": "experiments/descent-phases-k0n53-20261104/REPORT.md",
+   "sha256": "201010c5ccc954bf6717779588e95e086ab8c090d1d4be7f26749569de953e83"
+  }
+ ],
+ "attestation_id": "5582e260b2186c5a7990d69bfde4eb08aab545f61fc7a9c6bb7049868bef42a0",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "descent-phases-k0n53-20261104",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/descent-phases-k0n53-20261104/spec.yaml",
+  "sha256": "95bc5040e9aaf80d2c69a585620b5b7bfc1af5b3b691c43607c4a08c36cab798"
+ },
+ "zk_proof": false
+}

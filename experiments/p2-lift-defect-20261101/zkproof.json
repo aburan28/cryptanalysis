@@ -1,0 +1,25 @@
+{
+ "artifacts": [
+  {
+   "bytes": 11694,
+   "path": "experiments/p2-lift-defect-20261101/PROTOCOL.md",
+   "sha256": "c7c869ed1daa41d07b9ee54a36fe56a7fff781cfcb41258596f04bd67daaeb45"
+  },
+  {
+   "bytes": 227808,
+   "path": "experiments/p2-lift-defect-20261101/results/p2-lift-defect-cocycle.json.gz",
+   "sha256": "a69d06462068b9ad5ac16d46d3d6e29b7e05cbad0bff7a75b3dce59c5cbee7d8"
+  }
+ ],
+ "attestation_id": "42054a3fbf290d88fbb199c12be61e25e405f32b97933de562453fc3545cbcc9",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "p2-lift-defect-20261101",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/p2-lift-defect-20261101/spec.yaml",
+  "sha256": "f408ef96cddcfbf79fab90dc131add61713fd579bca780a649295951399f83d5"
+ },
+ "zk_proof": false
+}

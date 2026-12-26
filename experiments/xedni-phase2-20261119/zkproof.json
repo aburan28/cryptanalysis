@@ -1,0 +1,20 @@
+{
+ "artifacts": [
+  {
+   "bytes": 22602,
+   "path": "experiments/xedni-phase2-20261119/REPORT.md",
+   "sha256": "7135edfd378739c91cf5405e69532eeccffe475031bbbdd58cc58b86242c6f38"
+  }
+ ],
+ "attestation_id": "0da1f070530a7bc24b2a385b7fd238326be2b2c3d0454aa2f18503e290c1ec83",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "xedni-phase2-20261119",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/xedni-phase2-20261119/spec.yaml",
+  "sha256": "e8940fa9060d0ba6cfd38c06cb09bce88b62f529da3df5168648df43895b6ec6"
+ },
+ "zk_proof": false
+}

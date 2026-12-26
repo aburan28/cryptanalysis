@@ -1,0 +1,25 @@
+{
+ "artifacts": [
+  {
+   "bytes": 3603,
+   "path": "experiments/examine-2isogeny-20261118/PROTOCOL.md",
+   "sha256": "1ff874476000e4ea5b5f9e63392cafedc7a93476dc05fd5bed4ffdeae90cc707"
+  },
+  {
+   "bytes": 8536,
+   "path": "experiments/examine-2isogeny-20261118/REPORT.md",
+   "sha256": "cd5a9ef80224176458044596157fec38115a6af261d6efc37f4839372f581fe2"
+  }
+ ],
+ "attestation_id": "a6bf2a6ebaf2879ea0eb544d5e2d822a41daac451a38f1c7f95cd26a289f903c",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "examine-2isogeny-20261118",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/examine-2isogeny-20261118/spec.yaml",
+  "sha256": "a8362e74162ba77a0c3adb4cb044a3af6bb0cf4115c16b0d098c70e80ccbd11d"
+ },
+ "zk_proof": false
+}

@@ -1,0 +1,20 @@
+{
+ "artifacts": [
+  {
+   "bytes": 2431,
+   "path": "experiments/proj-orbit-fast-20261104/REPORT.md",
+   "sha256": "cc6c7751f01e5cf7ee0dbb7bc27a8490b4414b957745689da644f13bcbfc33cc"
+  }
+ ],
+ "attestation_id": "6b166862ed24732fe65ac7fffba09adef1445c4974ba54f1c060aa7bd64af0ad",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "proj-orbit-fast-20261104",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/proj-orbit-fast-20261104/spec.yaml",
+  "sha256": "ee860d7e1bf33dd58639369065c4bc614d145f3f7a826cfcd7e22ac5532dbae3"
+ },
+ "zk_proof": false
+}

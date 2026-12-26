@@ -1,0 +1,20 @@
+{
+ "artifacts": [
+  {
+   "bytes": 5356,
+   "path": "experiments/glv-cycle-escape-20261018/REPORT.md",
+   "sha256": "1758ee215754edd9694d2c8b8ca66c1d09348b0e4ffed2d9cc5261fc49f5880c"
+  }
+ ],
+ "attestation_id": "2045e4fe69a81b76b363212e76bc96aead5d5bc32d4a1791674097f1141525dd",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "glv-cycle-escape-20261018",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/glv-cycle-escape-20261018/spec.yaml",
+  "sha256": "c949622405296685dc310416df40cc3409fd01cf4c3eb584311570111c27c14d"
+ },
+ "zk_proof": false
+}

@@ -1,0 +1,35 @@
+name: Experiment compliance
+# Every run study under experiments/ (results/ or REPORT.md) needs a YAML
+# spec (spec.yaml) and a verifying proof artifact (zkproof.json).
+# Attestations are hash-chain integrity attestations (zk_proof: false),
+# not zero-knowledge proofs.
+on:
+  pull_request:
+    paths:
+      - 'experiments/**'
+      - 'tools/experiment_compliance.py'
+      - '.github/workflows/experiment-compliance.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/**'
+      - 'tools/experiment_compliance.py'
+permissions:
+  contents: read
+jobs:
+  compliance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify every proof attestation
+        run: python3 tools/experiment_compliance.py --verify
+      - name: Compliance report (strict: every run study needs spec + attestation)
+        run: python3 tools/experiment_compliance.py --strict --json compliance-report.json --md compliance-report.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: experiment-compliance-report
+          path: compliance-report.*
+          if-no-files-found: ignore

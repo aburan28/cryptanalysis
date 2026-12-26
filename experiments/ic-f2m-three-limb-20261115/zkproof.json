@@ -1,0 +1,25 @@
+{
+ "artifacts": [
+  {
+   "bytes": 2654,
+   "path": "experiments/ic-f2m-three-limb-20261115/PROTOCOL.md",
+   "sha256": "85cda8c5550a4a73e0a57a81cf074d063dda6afd3bb1bb7ae906dbad534bd886"
+  },
+  {
+   "bytes": 5042,
+   "path": "experiments/ic-f2m-three-limb-20261115/REPORT.md",
+   "sha256": "37078e3fb50044ed11617289f063ed1b5eff2f15a56d41975515c48925f0d96e"
+  }
+ ],
+ "attestation_id": "c53aa9e9f41203d21cc81e5f7c700a0dc459f35a9d3daabc4a06f1c288b5a3a6",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "ic-f2m-three-limb-20261115",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/ic-f2m-three-limb-20261115/spec.yaml",
+  "sha256": "9b5a20cec8c2bb992aaa2c168e2e20d9d3b0bda29971ad74c140f42c82633aed"
+ },
+ "zk_proof": false
+}

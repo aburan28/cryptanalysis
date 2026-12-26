@@ -1,0 +1,25 @@
+{
+ "artifacts": [
+  {
+   "bytes": 5351,
+   "path": "experiments/descent-walks-k0n53-20261104/PROTOCOL.md",
+   "sha256": "da1a91d0cdf06beca60e72bfe1bccb2ea24071cb935a4a6df2323b88fc2370fe"
+  },
+  {
+   "bytes": 3799,
+   "path": "experiments/descent-walks-k0n53-20261104/REPORT.md",
+   "sha256": "4fdce75c618303b70e2d74736c2aa97b15e04370da70d5c93bbd101f3bd1e4df"
+  }
+ ],
+ "attestation_id": "5377d8eb603f52872d98128347306f59c6980d1002e1f932e1bfb66c9f560091",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "descent-walks-k0n53-20261104",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/descent-walks-k0n53-20261104/spec.yaml",
+  "sha256": "6a140f91138e53ec325eea6033dd806caa3cd675460d090a15f3abd374671912"
+ },
+ "zk_proof": false
+}

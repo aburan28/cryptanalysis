@@ -1,0 +1,90 @@
+{
+ "artifacts": [
+  {
+   "bytes": 55853,
+   "path": "experiments/frobenius-quotient-m4/results/budget.json",
+   "sha256": "65256837f18ec840e7f2522cb74f66d921a4b361a93757f500813b41e8a1b211"
+  },
+  {
+   "bytes": 1079,
+   "path": "experiments/frobenius-quotient-m4/results/budget.md",
+   "sha256": "dd6344ccc40198c737e03a8019f4060782fa06817792a8e20d30eec2301dcb8f"
+  },
+  {
+   "bytes": 2250,
+   "path": "experiments/frobenius-quotient-m4/results/cell_n11_w2.json",
+   "sha256": "ee67935e255f06f1c24dcdb463741a501c95ce092f864fde0054746c9ba72891"
+  },
+  {
+   "bytes": 414,
+   "path": "experiments/frobenius-quotient-m4/results/cell_n11_w2.log",
+   "sha256": "1b7a44564b0dbae1031e61f4ccb4de581ed790acf403516709cedccc6a83c6b3"
+  },
+  {
+   "bytes": 2256,
+   "path": "experiments/frobenius-quotient-m4/results/cell_n11_w3.json",
+   "sha256": "f67ccb9ded730a4042eb2df090c502daf7c718bbda0938ffbc9856b6a0112b3b"
+  },
+  {
+   "bytes": 415,
+   "path": "experiments/frobenius-quotient-m4/results/cell_n11_w3.log",
+   "sha256": "0d21e2473b146a7eca3643ae6426f6ecf5b330267223187b19aedc8fc6480263"
+  },
+  {
+   "bytes": 2237,
+   "path": "experiments/frobenius-quotient-m4/results/cell_n13_w2.json",
+   "sha256": "d9f7b0bbb087e566fdd69454eb400f95b1f3908cf3a6753c33ba36cfb83a893b"
+  },
+  {
+   "bytes": 425,
+   "path": "experiments/frobenius-quotient-m4/results/cell_n13_w2.log",
+   "sha256": "b0c228851faa60d06da28551097a2ecc62e520aba108a05df944f8b7ddc0f24b"
+  },
+  {
+   "bytes": 1228,
+   "path": "experiments/frobenius-quotient-m4/results/cell_n15_w2.json",
+   "sha256": "1a74b66e01e660365db02f27ec6b25c4e6db25ae02074f8d20f9b120a16826b7"
+  },
+  {
+   "bytes": 225,
+   "path": "experiments/frobenius-quotient-m4/results/cell_n15_w2.log",
+   "sha256": "d33fccc716e116d493929d27a4d4b321c91bda9fde72593af309572e47cb6b0e"
+  },
+  {
+   "bytes": 2251,
+   "path": "experiments/frobenius-quotient-m4/results/cell_n9_w2.json",
+   "sha256": "b2c00c05b4211d2bee742384b48fd0fde3e6482173d321c7dc9388661eb13368"
+  },
+  {
+   "bytes": 402,
+   "path": "experiments/frobenius-quotient-m4/results/cell_n9_w2.log",
+   "sha256": "a4ac5d864109a9f6b21b8abd6974b950fbf6ffdd5ebace35b157852d3a7cee1b"
+  },
+  {
+   "bytes": 4187,
+   "path": "experiments/frobenius-quotient-m4/results/factor_bases.json",
+   "sha256": "2ecb6bbeb51d5e8e14116bfac0b36679d94acbf524a806b1eeef22f282603561"
+  },
+  {
+   "bytes": 879,
+   "path": "experiments/frobenius-quotient-m4/results/smoke_n7.json",
+   "sha256": "81454937cc2432c345ddb72fd40d23dd350e76887530c7f890d22bf867301cd7"
+  },
+  {
+   "bytes": 950,
+   "path": "experiments/frobenius-quotient-m4/results/summary.md",
+   "sha256": "3b46983550c22f365e708b960b1c3b48645dfdb485ca3c3e436300ecfd64fa42"
+  }
+ ],
+ "attestation_id": "d67647dea8fe52084285f5991b6315c6f1513c7db85f67f6fcd79a994bca163a",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "frobenius-quotient-m4",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/frobenius-quotient-m4/spec.yaml",
+  "sha256": "47d09af044432ac6705a07389898480e05aea93b24ba8315612e75c7c050f497"
+ },
+ "zk_proof": false
+}

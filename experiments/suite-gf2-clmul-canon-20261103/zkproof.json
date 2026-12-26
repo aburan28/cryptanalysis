@@ -1,0 +1,20 @@
+{
+ "artifacts": [
+  {
+   "bytes": 6182,
+   "path": "experiments/suite-gf2-clmul-canon-20261103/REPORT.md",
+   "sha256": "8f4305770321d1f47f29788a79ad35694a76cafdfb1101a915dba554a487cf28"
+  }
+ ],
+ "attestation_id": "26da3d67da975da24a7d0dc36492e8a4968f87870a4466e290c1f3c4a87c1805",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "suite-gf2-clmul-canon-20261103",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/suite-gf2-clmul-canon-20261103/spec.yaml",
+  "sha256": "f3e834750d54f7b98aa3195d8156563cf3597a36c6b4cea00f0562a0ee7855f6"
+ },
+ "zk_proof": false
+}

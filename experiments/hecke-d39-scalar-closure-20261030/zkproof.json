@@ -1,0 +1,25 @@
+{
+ "artifacts": [
+  {
+   "bytes": 2886,
+   "path": "experiments/hecke-d39-scalar-closure-20261030/PROTOCOL.md",
+   "sha256": "2bca82d2d7fcc6ab1d4cb3ce5a10f80b6a880a7bd44fccad367540232f1b1e18"
+  },
+  {
+   "bytes": 6218,
+   "path": "experiments/hecke-d39-scalar-closure-20261030/REPORT.md",
+   "sha256": "e48b3d854569dc3aff7d23c56238cc17249c4b946e2b557e16f4f3b65f3b8b7e"
+  }
+ ],
+ "attestation_id": "ea2b862271d0fa3f37d895505d78dc6b235d789fb4f28f37f02d14f85c8bbe5b",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "hecke-d39-scalar-closure-20261030",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/hecke-d39-scalar-closure-20261030/spec.yaml",
+  "sha256": "cd70eaa6abcb219178d76b1c2191f4b23b250a756e69f4423246b9ce4089721b"
+ },
+ "zk_proof": false
+}

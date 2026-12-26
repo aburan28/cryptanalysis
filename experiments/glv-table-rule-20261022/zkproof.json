@@ -1,0 +1,25 @@
+{
+ "artifacts": [
+  {
+   "bytes": 5657,
+   "path": "experiments/glv-table-rule-20261022/PROTOCOL.md",
+   "sha256": "3b4fc57be99c65afe1e1863423d81d813088882754b049633cb5ad627ae0ff29"
+  },
+  {
+   "bytes": 5189,
+   "path": "experiments/glv-table-rule-20261022/REPORT.md",
+   "sha256": "ce81a7c4b3c6f6c3401efde2660ee751de0a064d45347355ea40ad6493c04b20"
+  }
+ ],
+ "attestation_id": "114761f962f390bf818a9d192dc8006de2220c59a52aeb5c1d506c65a3f23674",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "glv-table-rule-20261022",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/glv-table-rule-20261022/spec.yaml",
+  "sha256": "1b3428691f3a47429ab5375d25fa6abd2fd94089ad7dfe1ba62a488a4a7d7bdd"
+ },
+ "zk_proof": false
+}

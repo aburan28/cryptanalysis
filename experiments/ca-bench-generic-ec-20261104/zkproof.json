@@ -1,0 +1,20 @@
+{
+ "artifacts": [
+  {
+   "bytes": 5648,
+   "path": "experiments/ca-bench-generic-ec-20261104/REPORT.md",
+   "sha256": "09177e53b17c11700ccc2c468015ebd61ec5d6639426cf7d5c1394c4ee6dd509"
+  }
+ ],
+ "attestation_id": "169b1b1e17f1f10d834319f0f917b3fb88cc27d292559d8f12db2ecef9f6b27c",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "ca-bench-generic-ec-20261104",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/ca-bench-generic-ec-20261104/spec.yaml",
+  "sha256": "f3eeccd1ae1b48f74222e471cd1ddadb2fdcf52bcad3c858a1e5b442b21ffe9b"
+ },
+ "zk_proof": false
+}

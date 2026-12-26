@@ -1,0 +1,25 @@
+{
+ "artifacts": [
+  {
+   "bytes": 11340,
+   "path": "experiments/glv-cap-selection-20261105/PROTOCOL.md",
+   "sha256": "556c34f76e4e2580d2f0ccd4eed5188450e92365b71e1162092148f7121c82e1"
+  },
+  {
+   "bytes": 5076,
+   "path": "experiments/glv-cap-selection-20261105/REPORT.md",
+   "sha256": "df78b04e01a1e1fb85ddc34498f6929dfbb701b93df05efbd76a3727efd09a3b"
+  }
+ ],
+ "attestation_id": "59294d7bc096ac365ac04d8da2e251d92baee516f3f803cf67549b98d2c583c3",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "glv-cap-selection-20261105",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/glv-cap-selection-20261105/spec.yaml",
+  "sha256": "e29f54b98581b390cbafd4d818d135cb969155c427e35d59344a4b549e168551"
+ },
+ "zk_proof": false
+}

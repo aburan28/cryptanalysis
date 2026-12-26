@@ -1,0 +1,25 @@
+{
+ "artifacts": [
+  {
+   "bytes": 14133,
+   "path": "experiments/p192-bielliptic-line-sweep/PROTOCOL.md",
+   "sha256": "5703f0a3f3dc906389a56a8845dbecf8d723ce09b94f504ffcdac42b9c51413f"
+  },
+  {
+   "bytes": 16539,
+   "path": "experiments/p192-bielliptic-line-sweep/REPORT.md",
+   "sha256": "c72388ca515a858fd9229bc8647b75bff5623d432ae02eeadbc08a4d860173e8"
+  }
+ ],
+ "attestation_id": "da2e527ae1db955ecce04f0408bee2ff19a9dd21665f0b3de9af79bf7626549e",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "p192-bielliptic-line-sweep",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/p192-bielliptic-line-sweep/spec.yaml",
+  "sha256": "4dbda0e733a9bb1e856c414b72339b0d1babed79342b866280c4b0ce4cea8277"
+ },
+ "zk_proof": false
+}

@@ -1,0 +1,20 @@
+{
+ "artifacts": [
+  {
+   "bytes": 7079,
+   "path": "experiments/rho-zp-fused-20261103/REPORT.md",
+   "sha256": "e74799a24909e62b084901eecce1ddaadbeabb08da0955141b7d1eefe37f6cd0"
+  }
+ ],
+ "attestation_id": "1a5d2c47ea9b047c42d78cead47f58025008b359348ca628c3de833f4bcda21f",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "rho-zp-fused-20261103",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/rho-zp-fused-20261103/spec.yaml",
+  "sha256": "cf9e46b4ba6ac917720b455ef269961f38d9f942a62685e7fedb93d5b564854f"
+ },
+ "zk_proof": false
+}

@@ -1,0 +1,25 @@
+{
+ "artifacts": [
+  {
+   "bytes": 10704,
+   "path": "experiments/torsion-division-derivative-20261031/PROTOCOL.md",
+   "sha256": "204cb4f87437e65a0c63480098da9899658d76fe47a2d9becc00e7e7a02391ea"
+  },
+  {
+   "bytes": 139650,
+   "path": "experiments/torsion-division-derivative-20261031/results/torsion-division-derivative.json.gz",
+   "sha256": "f4f815d9938794f814b6f289c78729e1b571bb2ff4c897829d6d84d8508b5bf4"
+  }
+ ],
+ "attestation_id": "8a7d7e6fd01b50fa221cace0492ac75c5bb495babb0cda61d80c0a4d97474ff3",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "torsion-division-derivative-20261031",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/torsion-division-derivative-20261031/spec.yaml",
+  "sha256": "11dd5b858b6e7f0a64bec3cef7932d0a5d29663e54b5b9fc7521b476ed4e2d08"
+ },
+ "zk_proof": false
+}

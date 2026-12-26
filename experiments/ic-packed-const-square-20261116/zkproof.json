@@ -1,0 +1,25 @@
+{
+ "artifacts": [
+  {
+   "bytes": 5061,
+   "path": "experiments/ic-packed-const-square-20261116/PROTOCOL.md",
+   "sha256": "ff4d1b792fb54542ef2345c7a9343254318be768fa4c0a5cc6af3bdf7b3ec145"
+  },
+  {
+   "bytes": 12955,
+   "path": "experiments/ic-packed-const-square-20261116/REPORT.md",
+   "sha256": "87a6ed64fd7dc36c2f8b26ace2546ee314fa2f1831596be4d244401a8d8d8b6f"
+  }
+ ],
+ "attestation_id": "cd191e009b6edbf7206dad1621b727a611f50be106873c680663a7ea93e88b6a",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "ic-packed-const-square-20261116",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/ic-packed-const-square-20261116/spec.yaml",
+  "sha256": "2959c47deb273ae826e17869eae75d8e5b384ef0c17371b95f5fb898aeee0b22"
+ },
+ "zk_proof": false
+}

@@ -1,0 +1,125 @@
+{
+ "artifacts": [
+  {
+   "bytes": 3026,
+   "path": "experiments/n131-ref-walk-20261015/PROTOCOL.md",
+   "sha256": "4e7f1709433a41d501a659b077ab322415454fb8e02d7955bec3550cea35ce7e"
+  },
+  {
+   "bytes": 175,
+   "path": "experiments/n131-ref-walk-20261015/results/ci/run-38782995992-1/.artifacts.json",
+   "sha256": "d1ae1a0176fbdbdc670b59d5d99c5adb3f43a705e4a5c04487ff378f97b67a65"
+  },
+  {
+   "bytes": 144,
+   "path": "experiments/n131-ref-walk-20261015/results/ci/run-38782995992-1/.gitignore",
+   "sha256": "43d5c3129e4e24850e56458b2d6550c201dd4a3b93040614a697908ed8794440"
+  },
+  {
+   "bytes": 18863,
+   "path": "experiments/n131-ref-walk-20261015/results/ci/run-38782995992-1/analysis.json",
+   "sha256": "03623d443484861a9b4e71f16bc7d6ab8a227fff4597c1d1675d77bcf8661a2d"
+  },
+  {
+   "bytes": 3729,
+   "path": "experiments/n131-ref-walk-20261015/results/ci/run-38782995992-1/analysis.txt",
+   "sha256": "2406d8cd00536fe902090ae3cb0547b34427fda49cec862985d426b83bc04a00"
+  },
+  {
+   "bytes": 3729,
+   "path": "experiments/n131-ref-walk-20261015/results/ci/run-38782995992-1/analysis_stdout.txt",
+   "sha256": "2406d8cd00536fe902090ae3cb0547b34427fda49cec862985d426b83bc04a00"
+  },
+  {
+   "bytes": 18448,
+   "path": "experiments/n131-ref-walk-20261015/results/ci/run-38782995992-1/emit.json",
+   "sha256": "a28dc8fe7fcf945f8b10a92293aa16d083a5d66f0038f9342fa2ae83f64761ec"
+  },
+  {
+   "bytes": 1897,
+   "path": "experiments/n131-ref-walk-20261015/results/ci/run-38782995992-1/exactness.json",
+   "sha256": "c1ae9df2df89f9a56906ca1e7b8a5cf8e823ce6a269db480c612165e6114fdd1"
+  },
+  {
+   "bytes": 4133,
+   "path": "experiments/n131-ref-walk-20261015/results/ci/run-38782995992-1/figures/completion.svg",
+   "sha256": "9357c28b4fa1ac6b9b17fae8010aef1dd10da2196e9c9868c7a7686382eacd1c"
+  },
+  {
+   "bytes": 7863,
+   "path": "experiments/n131-ref-walk-20261015/results/ci/run-38782995992-1/figures/shares.svg",
+   "sha256": "e722f8f36169da3410898d5e0267f9e65fe0d66258099e6a712830afc830b728"
+  },
+  {
+   "bytes": 9945,
+   "path": "experiments/n131-ref-walk-20261015/results/ci/run-38782995992-1/figures/step_price.svg",
+   "sha256": "2f25dc42c6826177c05c5d841af7880210cf53879735edbb99cba54d5cf4d902"
+  },
+  {
+   "bytes": 150,
+   "path": "experiments/n131-ref-walk-20261015/results/ci/run-38782995992-1/independent_check_exact.json",
+   "sha256": "d616c3c883482b5eaeafbf61e9aab3b5136f887a62688b072858a798f3b85d6d"
+  },
+  {
+   "bytes": 151,
+   "path": "experiments/n131-ref-walk-20261015/results/ci/run-38782995992-1/independent_check_panel.json",
+   "sha256": "c22a7b3bad4a2bfd08e39f366533d82b16084b2aff650740557a7feed4feaa26"
+  },
+  {
+   "bytes": 4954,
+   "path": "experiments/n131-ref-walk-20261015/results/ci/run-38782995992-1/ir.json",
+   "sha256": "6a4d652b1529eacbbfdfa123fded33e097f752adff9803d1d23afa180d781657"
+  },
+  {
+   "bytes": 5036,
+   "path": "experiments/n131-ref-walk-20261015/results/ci/run-38782995992-1/known_logs.jsonl",
+   "sha256": "0fb4fef0cb15b97adedd2664182b8dc0aa6eb94452471b75b9934965393b3424"
+  },
+  {
+   "bytes": 6296,
+   "path": "experiments/n131-ref-walk-20261015/results/ci/run-38782995992-1/receipt_post.json",
+   "sha256": "4e3e2249a6fd347738ad3b856e5a73a7b04e1c67365cf68c06259fd4e381c7cc"
+  },
+  {
+   "bytes": 6294,
+   "path": "experiments/n131-ref-walk-20261015/results/ci/run-38782995992-1/receipt_pre.json",
+   "sha256": "452ef61b82c28f06a5546e7a20c638798b0134c522f3a76f679b2f8d4f9bd51d"
+  },
+  {
+   "bytes": 1901,
+   "path": "experiments/n131-ref-walk-20261015/results/ci/run-38782995992-1/tests.txt",
+   "sha256": "d01dc0527b5a2b3c08035b564a2ade913fd786efd4990be85e27056d91599762"
+  },
+  {
+   "bytes": 55000,
+   "path": "experiments/n131-ref-walk-20261015/results/ci/run-38782995992-1/timing_n131.jsonl",
+   "sha256": "c985c3bcefead5c3c1f2c3f199ed68e35d44704b86eff1f454d40d2257449088"
+  },
+  {
+   "bytes": 548,
+   "path": "experiments/n131-ref-walk-20261015/results/ci/run-38782995992-1/timing_n131.stderr.txt",
+   "sha256": "c3aa52da8b85b9b0b354ca63e4c7e0ff09bcb60aa9f9b1802a3f7f32d76259c9"
+  },
+  {
+   "bytes": 54690,
+   "path": "experiments/n131-ref-walk-20261015/results/ci/run-38782995992-1/timing_n83.jsonl",
+   "sha256": "0441b1f9ec148c621e84f61cde9d08566d1f8bed43078dc5d37aa3558527b70a"
+  },
+  {
+   "bytes": 517,
+   "path": "experiments/n131-ref-walk-20261015/results/ci/run-38782995992-1/timing_n83.stderr.txt",
+   "sha256": "5126d934fdfeefe4777d65b82b9b61af40800942a5f6ba5bde4c073d091d76e5"
+  }
+ ],
+ "attestation_id": "a53ff741adb6078c8dbd009f116146bf599056730e94df0a07cc7e2e29ce7718",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "n131-ref-walk-20261015",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/n131-ref-walk-20261015/spec.yaml",
+  "sha256": "ca44a58c0d36ea2bc2d552660c203f8ae184407185fba08cfb30eb5ec19ebb2f"
+ },
+ "zk_proof": false
+}

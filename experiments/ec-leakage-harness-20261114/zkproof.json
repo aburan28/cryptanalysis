@@ -1,0 +1,70 @@
+{
+ "artifacts": [
+  {
+   "bytes": 2149,
+   "path": "experiments/ec-leakage-harness-20261114/results/followup_mov.json",
+   "sha256": "55fa4d54bc6112bb028cd26993446683b38e39b72b8e3325edb375f085fa4d61"
+  },
+  {
+   "bytes": 13655,
+   "path": "experiments/ec-leakage-harness-20261114/results/followup_mov.png",
+   "sha256": "5ce1cd1affd1174ccfea8f6b6cc080fc9964fc4e4544e78ee729a395522021c6"
+  },
+  {
+   "bytes": 158958,
+   "path": "experiments/ec-leakage-harness-20261114/results/followup_population.json",
+   "sha256": "f1278df246ed3ab1c6488bf7b1b4f2d200e15a2c264c87d349025bc489fbc0fb"
+  },
+  {
+   "bytes": 31633,
+   "path": "experiments/ec-leakage-harness-20261114/results/followup_population.png",
+   "sha256": "3795191f2dd1c0d6689f105a7f35587160062c9a21c31cf08adee6cb59cbe82b"
+  },
+  {
+   "bytes": 5854,
+   "path": "experiments/ec-leakage-harness-20261114/results/followup_tiny.json",
+   "sha256": "45adb4154e79f772938b7988354b89412d0138db7c7fb69d8870ab68e2d4e923"
+  },
+  {
+   "bytes": 30004,
+   "path": "experiments/ec-leakage-harness-20261114/results/followup_tiny.png",
+   "sha256": "37981979540ab5a14d1ee6cb638d9be14a81ba78bd272c485aa1789a82255fbf"
+  },
+  {
+   "bytes": 53733,
+   "path": "experiments/ec-leakage-harness-20261114/results/output_bit_bias.png",
+   "sha256": "b0577e4b81980f4c806f1e20f38aa8f7102b723b3da46e26ca6baca692ab0e3b"
+  },
+  {
+   "bytes": 64989,
+   "path": "experiments/ec-leakage-harness-20261114/results/per_bit_advantage.png",
+   "sha256": "9cdbc6960a126c993b1c9a94cd4229037a9aa9ee7283d448ccc9738e8f4707dd"
+  },
+  {
+   "bytes": 80047,
+   "path": "experiments/ec-leakage-harness-20261114/results/results.json",
+   "sha256": "28802e7174b3aaec2cf655961363725d6814555f98791998ee0990eda790d5d0"
+  },
+  {
+   "bytes": 63135,
+   "path": "experiments/ec-leakage-harness-20261114/results/scale.json",
+   "sha256": "1c315c5d23818a96ca013f7e6b2dbd6dfc85aa9257962e99ec1d6e501ea4bd07"
+  },
+  {
+   "bytes": 39604,
+   "path": "experiments/ec-leakage-harness-20261114/results/scale.png",
+   "sha256": "5962584fa7966e8dd50bf8a88d87012a7f411a358792a981e8f02380c067eb5c"
+  }
+ ],
+ "attestation_id": "1a7f88fb7b1cec70c98821ce6a391ba4ec9db885fc31de7e5d8275dbe9ae561f",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "ec-leakage-harness-20261114",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/ec-leakage-harness-20261114/spec.yaml",
+  "sha256": "e91d87e5113fa44a83886c6a5e6bd9551359c0f54a17d02c5fd649076f2dd6d9"
+ },
+ "zk_proof": false
+}

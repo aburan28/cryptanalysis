@@ -1,0 +1,20 @@
+{
+ "artifacts": [
+  {
+   "bytes": 3882,
+   "path": "experiments/pair-filter-two-bit-20261104/REPORT.md",
+   "sha256": "55f62b51fd02469e67d7c3a518051c0d5ec042f6bcba0c19bb54d7d5f696ed6e"
+  }
+ ],
+ "attestation_id": "ef3ad3abf426e4962733454e7d8ecd40d42f11ed55e66c670b76163c25127b6f",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "pair-filter-two-bit-20261104",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/pair-filter-two-bit-20261104/spec.yaml",
+  "sha256": "bd71e419b222b99d43a3d2cc7110210eb4e0424b62224c85c60cc2e5167dfa91"
+ },
+ "zk_proof": false
+}

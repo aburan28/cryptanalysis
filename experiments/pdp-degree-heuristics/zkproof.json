@@ -1,0 +1,35 @@
+{
+ "artifacts": [
+  {
+   "bytes": 201632,
+   "path": "experiments/pdp-degree-heuristics/REPORT.md",
+   "sha256": "293ef33022073c2f1f2f2e2418c9ec524432605fbf3a528705823d6a15f9a4a8"
+  },
+  {
+   "bytes": 1231,
+   "path": "experiments/pdp-degree-heuristics/results/.artifacts.json",
+   "sha256": "30d121f1d165f8417a970cdafda68d9b0e29aae5e8950ab482c752f807b6ca48"
+  },
+  {
+   "bytes": 288,
+   "path": "experiments/pdp-degree-heuristics/results/.gitignore",
+   "sha256": "87937672a981c5b559fdec532d04f36f3d24c30f68ea9c48f1524ebe059ba9d8"
+  },
+  {
+   "bytes": 26536,
+   "path": "experiments/pdp-degree-heuristics/results/n131_structure.json",
+   "sha256": "ab442bbca7b112fdc6b160d0dec91539631c766718fcd1b5688db15788aa6518"
+  }
+ ],
+ "attestation_id": "28d396fcedea7e97b1c958e051e17c40e38707d04f566ed57649fd40028e335b",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "pdp-degree-heuristics",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/pdp-degree-heuristics/spec.yaml",
+  "sha256": "63854075e2bbdcab7da19a64bea1cc19e23b0bd546aa62ace336ccd5f279c752"
+ },
+ "zk_proof": false
+}

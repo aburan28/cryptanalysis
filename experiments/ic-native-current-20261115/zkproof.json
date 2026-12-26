@@ -1,0 +1,25 @@
+{
+ "artifacts": [
+  {
+   "bytes": 6471,
+   "path": "experiments/ic-native-current-20261115/PROTOCOL.md",
+   "sha256": "28cad42d5c0d459e7fee5abd3f2e0d36d199bf27b3f7f82527735956998dbbc6"
+  },
+  {
+   "bytes": 7030,
+   "path": "experiments/ic-native-current-20261115/REPORT.md",
+   "sha256": "4d0ad60687e92e1bd5bf5c3a79ea64e72a8118ae955f31fd12f979e72d872f56"
+  }
+ ],
+ "attestation_id": "83a04da6e5908ac19dd9ed3352fdb9b435aae4339e85b9af9d4e00e6ed67a005",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "ic-native-current-20261115",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/ic-native-current-20261115/spec.yaml",
+  "sha256": "902af2876bae63fbab6d97ed7f6db8965d333de636b1bebde09fabebbf7cf118"
+ },
+ "zk_proof": false
+}

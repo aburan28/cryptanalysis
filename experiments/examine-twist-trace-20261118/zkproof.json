@@ -1,0 +1,25 @@
+{
+ "artifacts": [
+  {
+   "bytes": 3655,
+   "path": "experiments/examine-twist-trace-20261118/PROTOCOL.md",
+   "sha256": "d2767b0b32e1e61dd23f3d2123564ff1539f6dc4d6a9bf83c4c4bf57c1005eac"
+  },
+  {
+   "bytes": 4907,
+   "path": "experiments/examine-twist-trace-20261118/REPORT.md",
+   "sha256": "d54f2068ceda64b7e31d62aa12ed4ee97fdde07286381aaedb60ab33d8f2682e"
+  }
+ ],
+ "attestation_id": "7925169a50927be9affce3e0352d5636bdcd39719d8bf024dbf58d0422c0ca94",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "examine-twist-trace-20261118",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/examine-twist-trace-20261118/spec.yaml",
+  "sha256": "4293892f65715d9b06336354356cb88dd7ca4b34e1300c1b573e5cf95add1850"
+ },
+ "zk_proof": false
+}

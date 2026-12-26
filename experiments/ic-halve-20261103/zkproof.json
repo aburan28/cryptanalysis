@@ -1,0 +1,20 @@
+{
+ "artifacts": [
+  {
+   "bytes": 8649,
+   "path": "experiments/ic-halve-20261103/REPORT.md",
+   "sha256": "56792d821183c076295e5d22a9f7ecd7541caf8ebe0ec9483ceb3db6039f3e94"
+  }
+ ],
+ "attestation_id": "9391bc320155dcd7931629ce6b8a3f3cb0cd9389ad4086cda91d3bbe670abcee",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "ic-halve-20261103",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/ic-halve-20261103/spec.yaml",
+  "sha256": "299d12a2c85a68e5a356c1ee1cd5a4c69a4f31539f4781088da232233af876a6"
+ },
+ "zk_proof": false
+}
