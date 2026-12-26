@@ -1,0 +1,8 @@
+[package]
+name = "prime_bilinear_tensor_rank"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "prime_bilinear_tensor_rank"
+path = "src/main.rs"

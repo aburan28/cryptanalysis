@@ -1,0 +1,6 @@
+name = "bilinearTensorStrassenRank"
+version = "0.1.0"
+defaultTargets = ["BilinearTensorStrassenRank"]
+
+[[lean_lib]]
+name = "BilinearTensorStrassenRank"
