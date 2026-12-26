@@ -385,6 +385,11 @@ impl FastCurve {
     /// to the target's) or this host has no AVX-512 SIMD path; the caller
     /// then takes [`Self::add_many_lazy`] on the point-array view, which
     /// handles degenerate sums one by one.
+    ///
+    /// Increment 33: on a `true` return, `mask_out` holds the block's
+    /// out-of-bound mask — bit `i` set ⟺ lane `i`'s sum abscissa is at or
+    /// above `bound` (a guaranteed miss for the prefix-subspace base);
+    /// padding lanes' bits are forced set.
     pub fn add_many_lazy_soa(
         &self,
         p: FastPoint,
@@ -393,11 +398,23 @@ impl FastCurve {
         out: &mut Vec<FastPoint>,
         lambdas: &mut Vec<u64>,
         scratch: &mut BatchScratch,
+        bound: u64,
+        mask_out: &mut Vec<u64>,
     ) -> bool {
         debug_assert_eq!(mx.len(), my.len());
         #[cfg(all(target_arch = "x86_64", suite_avx512))]
         if let Some(simd) = &self.simd {
-            return simd.add_many_lazy_soa(self, p, mx, my, out, lambdas, scratch);
+            return simd.add_many_lazy_soa(
+                self,
+                p,
+                mx,
+                my,
+                out,
+                lambdas,
+                scratch,
+                bound,
+                mask_out,
+            );
         }
         false
     }
@@ -2349,6 +2366,8 @@ mod simd512 {
             out: &mut Vec<FastPoint>,
             lambdas: &mut Vec<u64>,
             scratch: &mut BatchScratch,
+            bound: u64,
+            mask_out: &mut Vec<u64>,
         ) -> bool {
             if p.infinity || mx.is_empty() {
                 return false;
@@ -2399,6 +2418,27 @@ mod simd512 {
             // and vpclmulqdq; every slice holds at least `padded` words.
             unsafe { self.kernel(curve, p, dens, acc, qx, qy) };
             // `acc` now holds the abscissae and `dens` the slopes.
+            // Increment 33: the out-of-bound mask — one vector compare per
+            // eight lanes over the abscissae the kernel just produced; the
+            // padding lanes' bits are forced set so the caller's bulk scan
+            // never reads past `n`.
+            mask_out.clear();
+            let words = padded.div_ceil(64);
+            mask_out.resize(words, 0);
+            // SAFETY: as above — `Simd512` is only built after detecting
+            // avx512f/vpclmulqdq; `acc` holds `padded` words.
+            unsafe {
+                let boundv = _mm512_set1_epi64(bound as i64);
+                for g in (0..padded).step_by(8) {
+                    let x3 = _mm512_loadu_si512(acc.as_ptr().add(g) as *const _);
+                    let m = _mm512_cmpge_epu64_mask(x3, boundv) as u64;
+                    let wi = g >> 6;
+                    mask_out[wi] |= m << (g & 63);
+                }
+            }
+            if n & 63 != 0 {
+                mask_out[n >> 6] |= !0u64 << (n & 63);
+            }
             out.reserve(n);
             lambdas.reserve(n);
             out.extend(acc[..n].iter().map(|&x| FastPoint::affine(x, 0)));
