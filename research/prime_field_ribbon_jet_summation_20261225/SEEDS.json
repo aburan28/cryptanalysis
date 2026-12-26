@@ -1,0 +1,9 @@
+{
+  "experiment": "EXP-RIBBON-JET-SUMMATION-001",
+  "frozen_utc": "2026-12-25T00:00:00Z",
+  "streams": {
+    "A":      { "curve_seed": "0xRBJS2026A0000001", "triple_seed": "0xRBJS2026A0000002", "control_seed": "0xRBJS2026A0000003" },
+    "A_prime":{ "curve_seed": "0xRBJS2026A1000001", "triple_seed": "0xRBJS2026A1000002", "control_seed": "0xRBJS2026A1000003" }
+  },
+  "note": "Placeholder hex seeds; replace with the frozen 256-bit outputs of the repo seed-derivation tool at implementation freeze (commit 1). Any change after freeze invalidates the run."
+}

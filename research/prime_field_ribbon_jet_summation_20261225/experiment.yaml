@@ -1,0 +1,207 @@
+schema: crypto.experiment/v1
+id: EXP-RIBBON-JET-SUMMATION-001
+experiment_tag: RIBBON-JET-SUMMATION-20261225
+version: 1
+title: "Ribbon-Augmented Summation Systems: Do First-Order Jet Equations dS_3 Add Independent Macaulay Rank to the m = 3 Semaev Relation-Search System? (12..18-Bit Paired Rank Audit vs Direct PDP, Best IC, and Same-Target W = 16 Pollard Rho)"
+status: preregistered
+owner: codex
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - ribbon-jet-summation
+  - first-order-thickening
+  - dual-numbers
+  - semaev-summation
+  - macaulay-rank
+  - degree-of-first-fall
+  - pollard-rho-comparison
+links:
+  atlas_lead: LEAD-EXO-ideas-corpus-algebraic-transforms
+  conductor_task: T-14026
+  protocol: research/prime_field_ribbon_jet_summation_20261225/PROTOCOL.md
+  predictions: research/prime_field_ribbon_jet_summation_20261225/PREDICTIONS.md
+  seeds: research/prime_field_ribbon_jet_summation_20261225/SEEDS.json
+  results: research/prime_field_ribbon_jet_summation_20261225/REPORT.md
+  prior_evidence:
+    - research/prime_field_padic_valuation_jet_ramification_20261223/REPORT.md
+    - research/prime_field_fiber_product_shared_x_20261225/REPORT.md
+    - research/ribbons_pushforward_pullback_leads_20261218/RUN_REPORT.md
+question:
+  summary: >-
+    PADIC-VALUATION-JET-RAMIFICATION-20261223 showed cocycle-quotiented deformation-jet
+    invariants vanish (0/640, IDEA-004) but never tested the relation-search system itself.
+    Lift the m = 3 summation system S_3 to the first-order ribbon Spec F_p[e]/(e^2) by
+    attaching tangent coordinates v_i via formal-log parameters and augmenting with the
+    jet-extended equations dS_3 = 0. Do the jet equations add independent Macaulay rank
+    (lower degree of first fall, rank reduction on natural targets) at fully charged
+    per-relation cost <= direct S_3, or is dS_3 a pure differential (Taylor) consequence
+    of S_3 adding rows but zero independent rank?
+  questions:
+    - id: Q1
+      text: "Do all mandatory controls pass at 100%: planted colliding-triple recovery by both arms, dual-number unit fixtures, and 0 projective gauge drift?"
+    - id: Q2
+      text: "Across 8,192 paired instances per stream (32 curves x 64 triples x {12,14,16,18}b, streams A and A'), what are the paired rank_drop = first_fall_degree(BASE) - first_fall_degree(JET) and rank_reduction = 1 - rank(JET)/rank(BASE), and on what fraction of instances does exact differential_consequence (rank(JET) == rank(BASE) + n_jet_rows) hold?"
+    - id: Q3
+      text: "What is the fully charged per-relation cost of the JET arm (jet setup, factor base, rejected candidates, M/S/A/I, Macaulay assembly, exact GF(p) elimination, memory, verification) relative to direct S_3 PDP, the best same-curve IC arm, and same-target W = 16 cyclefree_pollard_rho at common certified rank at 18b?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "100% planted colliding-triple recovery in both arms; 100% dual-number unit controls; 0 gauge drift events."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "H0: differential_consequence holds on >= 95% of instances; mean rank_drop and rank_reduction 95% CIs contain 0."
+      confidence: 0.90
+    - id: P3
+      about: [Q3]
+      text: "Charged per-relation cost(JET) >= 1.5x cost(BASE) at 18b; both arms lose to same-target W = 16 cyclefree_pollard_rho in cold ops30."
+      confidence: 0.95
+    - id: P4
+      about: [Q2, Q3]
+      text: "Falsifier: mean rank_drop lower 95% CI >= 1 with charged cost(JET) <= cost(BASE); probability this fires <= 0.05."
+      confidence: 0.05
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-ribbon-jet-summation-20261225
+  frozen:
+    - path: research/prime_field_ribbon_jet_summation_20261225/PROTOCOL.md
+      sha256: d615423b02fe801abec99c2cd8c6f5b417d3d7eac31b25563d9a07be470ab4c7
+    - path: research/prime_field_ribbon_jet_summation_20261225/PREDICTIONS.md
+      sha256: 55ad2a17e9add263524f992aef3e3e1bc015ca76d46e5512a9c8030037c96901
+    - path: research/prime_field_ribbon_jet_summation_20261225/SEEDS.json
+      sha256: cbb586db9617689e34d31522ee27b14bab4fa9617ad8edb212e01af8a043bb64
+paths:
+  root: research/prime_field_ribbon_jet_summation_20261225
+  out: research/prime_field_ribbon_jet_summation_20261225/results
+matrix:
+  axes:
+    bits: [12, 14, 16, 18]
+    arm:
+      - base_s3
+      - jet_s3_ds3
+    macaulay_degree: [2, 3, 4, 5]
+    stream: [A, A_prime]
+  id_template: "b{{bits}}-{{arm}}-d{{macaulay_degree}}-{{stream}}"
+  instances_per_cell: "32 curves x 64 triples = 2,048 paired instances per bit size; 8,192 per stream"
+steps:
+  - id: rust_tests_and_clippy
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/prime_field_ribbon_jet_summation_20261225/native/Cargo.toml]
+    timeout_s: 60
+  - id: controls_gate
+    scope: once
+    runs_on: host
+    needs: [rust_tests_and_clippy]
+    argv:
+      - research/prime_field_ribbon_jet_summation_20261225/native/target/release/ribbon_jet_summation
+      - --controls-only
+      - --out
+      - research/prime_field_ribbon_jet_summation_20261225/results/controls.json
+    timeout_s: 40
+    outputs:
+      - research/prime_field_ribbon_jet_summation_20261225/results/controls.json
+  - id: lean_proofs
+    scope: once
+    runs_on: host
+    argv: [lake, --dir, research/prime_field_ribbon_jet_summation_20261225/lean, build]
+    timeout_s: 60
+  - id: measure_all
+    scope: once
+    runs_on: host
+    needs: [controls_gate, lean_proofs]
+    argv:
+      - research/prime_field_ribbon_jet_summation_20261225/native/target/release/ribbon_jet_summation
+      - --out
+      - research/prime_field_ribbon_jet_summation_20261225/results/measurements.json
+    timeout_s: 40
+    outputs:
+      - research/prime_field_ribbon_jet_summation_20261225/results/measurements.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.0111
+metrics:
+  - id: controls-pass-rate
+    kind: counted
+    unit: fraction
+    description: "Fraction of mandatory controls passing (planted colliding triples, dual-number unit fixtures, gauge drift == 0). Must equal 1.0 before any arm comparison is read."
+    primary: true
+  - id: rank-drop
+    kind: derived
+    unit: count
+    description: "Paired per-instance first_fall_degree(BASE) - first_fall_degree(JET); cluster-robust 95% CI, clusters = bit size -> curve -> triple. Primary endpoint."
+    primary: true
+  - id: rank-reduction
+    kind: derived
+    unit: fraction
+    description: "1 - rank(JET)/rank(BASE) at the first degree where BASE is underdetermined; cluster-robust 95% CI. Co-primary endpoint (Holm correction)."
+    primary: true
+  - id: differential-consequence-fraction
+    kind: counted
+    unit: fraction
+    description: "Fraction of instances with rank(JET) == rank(BASE) + n_jet_rows exactly (pure Taylor consequence)."
+    primary: true
+  - id: charged-cost-ratio-jet-over-base-18b
+    kind: derived
+    unit: ratio
+    description: "Fully charged per-relation cost(JET)/cost(BASE) at 18b (setup, factor base, rejected candidates, M/S/A/I, elimination, memory, verification; cold and amortized separate)."
+    primary: true
+  - id: e2e-18b-jet-over-rho-ops30
+    kind: derived
+    unit: ratio
+    description: "Median cold ops30 of the JET arm relative to same-target W = 16 cyclefree_pollard_rho at 18b, common certified rank."
+    primary: false
+outcome:
+  decision_rules:
+    - id: KEEP-JET-RANK-GAIN
+      about: [Q1, Q2, Q3]
+      when: "controls_pass_rate == 1.0 AND (ci_lower(rank_drop) >= 1 OR ci_lower(rank_reduction) >= 0.10) AND charged_cost_ratio_jet_over_base_18b <= 1.0"
+      verdict: "jet-augmentation-supported (jet equations add independent Macaulay rank at no charged cost penalty; follow-up end-to-end IC arm warranted; evidence class: natural mechanism, component gain)"
+    - id: KILL-DIFFERENTIAL-CONSEQUENCE
+      about: [Q1, Q2]
+      when: "controls_pass_rate == 1.0 AND differential_consequence_fraction >= 0.95"
+      verdict: "algebraic-identity (dS_3 lies in the differential ideal of S_3; jet augmentation adds rows but zero independent rank; extends IDEA-004 annihilation to the relation-search system; scoped negative)"
+    - id: KILL-COST-DOMINATED
+      about: [Q1, Q3]
+      when: "controls_pass_rate == 1.0 AND charged_cost_ratio_jet_over_base_18b >= 2.0"
+      verdict: "scoped-negative (any rank gain is charged-cost dominated; narrow obstruction = cost, not tautology)"
+    - id: INCONCLUSIVE
+      about: [Q2]
+      when: "controls_pass_rate == 1.0 AND none of the above gates met"
+      verdict: "inconclusive (CI contains null on both co-primary endpoints without meeting KILL gates; not equivalence)"
+  invalidation:
+    - "Any control failure (planted colliding triple, dual-number unit fixture, or nonzero gauge drift) voids the run; no arm comparison is reported."
+    - "Any discrete-log or relation verification failure on recovered instances."
+    - "Any sorry or non-standard axiom in the Lean 4 formalization."
+    - "Any change to PROTOCOL.md, PREDICTIONS.md, or SEEDS.json after the freeze commit (sha256 mismatch against source.frozen)."
+  censoring:
+    - "Total measurement suite runtime exceeding 40 s; instances not completed are recorded as censored, not as failures."
+reporting:
+  results_file: research/prime_field_ribbon_jet_summation_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_ribbon_jet_summation_20261225/results/controls.json
+    - research/prime_field_ribbon_jet_summation_20261225/results/measurements.json
+    - research/prime_field_ribbon_jet_summation_20261225/REPORT.md
+    - research/prime_field_ribbon_jet_summation_20261225/REPORT.svg
+    - research/prime_field_ribbon_jet_summation_20261225/REPORT.pdf
+  visuals: true
+agent:
+  executor_model: ember-1
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
