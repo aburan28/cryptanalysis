@@ -1,0 +1,198 @@
+schema: crypto.experiment/v1
+id: EXP-PWHH-001
+version: 1
+title: Prime-field E(F_p) Walsh-Hadamard bit-hardcore audit, 2*beta HNP conversion, and decompression-charged advice frontier
+status: draft
+owner: antigravity-wave51d
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - walsh-hadamard
+  - goldreich-levin
+  - hidden-number-problem
+  - advice-tradeoff
+  - lean4
+links:
+  protocol: research/prime_field_walsh_hardcore_hnp_20261225/PROTOCOL.md
+  results: research/prime_field_walsh_hardcore_hnp_20261225/REPORT.md
+question:
+  summary: >-
+    Audit exact F_2^b Walsh-Hadamard linear bias, low-degree Fourier weight, and
+    F_2-ANF algebraic degree across 36 prime-order E(F_p) curves (10..18b), verify
+    the live 2*beta HNP conversion threshold (IDEA-20260904-f68c7f) and
+    decompression-charged advice frontier (IDEA-20260904-d84512) resolving
+    LEAD-EXO-hnp-advice-leakage, and formalize the core theorems in zero-dep Lean 4 [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do inverse bit-extraction predicates f_j(x) = bit_j(dlog_G(x)) or forward
+        coordinate-bit predicates g_j(k) = bit_j(x([k]G)) on 36 prime-order E(F_p)
+        curves (10..18b) exhibit Goldreich-Levin linear bias, low-degree W^{<=3}
+        concentration, or F_2-ANF degree collapse relative to random_boolean_null [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does live shift-identity phase read-off + Kannan-LLL HNP conversion and
+        majority-vote random self-reduction reproduce the exact 2*beta < 1/2 (beta < 1/4)
+        sub-rho crossover across 16..26b E(F_p), and where do Panel 1 cold E(F_p)
+        bit predicates land relative to the threshold [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Does ordinary E(F_p) admit a positive polylog-query advice compression exponent
+        gamma_C(V) > 0 (against an anomalous #E(F_p)=p positive control), or can
+        checkpoint-stride table compression beat Corrigan-Gibbs-Kogan S*T^2 = Omega(N)
+        when decompression time T_decomp is charged across 20..28b and secp256k1 [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can F_2^b Walsh-Hadamard orthogonality, Parseval, involution, F_2 Mobius
+        involution, 2*beta < 1/2 <-> beta < 1/4 crossover, square-root bias obstruction,
+        and decompression-charged advice conservation be proved in zero-dep Lean 4
+        v4.34.1 with >= 35 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        All 360 cold E(F_p) curve-predicate cells match random_boolean_null in
+        max linear bias and W^{<=3} (mean |Z| < 1.5), achieve F_2-ANF degree >= b-2,
+        and scale with beta_ols in [0.43, 0.55] (2*beta_ols >= 0.86 >> 0.50) [pcc:unverified].
+      confidence: 0.96
+    - id: P2
+      about: [Q1]
+      text: >-
+        F_p* multiplicative positive control achieves exact eps_max = 1.0, W^{=1} = 1.0,
+        deg_{F_2} = 1, and > 50 sigma separation on all 36 primes; planted linear-bias
+        control exceeds 50 sigma at b=18, eps=0.25; planted quadratic control gives
+        exact deg_{F_2} = 2 [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q2]
+      text: >-
+        Live shift-identity phase read-off + Kannan-LLL HNP achieves >= 95% verified
+        [k_rec]G == Q recovery with OLS slopes matching 2*beta within +/- 0.08 across
+        beta in {0.05..0.35}, beating W=16 Pollard rho for beta <= 0.20, tying at
+        beta = 0.25, and losing for beta >= 0.30 [pcc:unverified].
+      confidence: 0.95
+    - id: P4
+      about: [Q3]
+      text: >-
+        Anomalous #E(F_p)=p positive control achieves gamma_C3 >= 0.90 across 12..18b
+        via Smart p-adic formal-group log, while ordinary T1 and NULL-1/2/3 stay at
+        |gamma_C| <= 0.05; live 20..28b stride-compressed DP solves keep
+        S_comp * (T_online + T_decomp)^2 / N >= 0.25 and secp256k1 stays >= 2^256 [pcc:unverified].
+      confidence: 0.96
+    - id: P5
+      about: [Q4]
+      text: >-
+        Zero-dep Lean 4 formalization compiles cleanly under v4.34.1 in < 5 s with
+        >= 35 theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-walsh-hardcore-hnp-20261225
+paths:
+  root: research/prime_field_walsh_hardcore_hnp_20261225
+  out: research/prime_field_walsh_hardcore_hnp_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_walsh_hardcore_hnp_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_walsh_hardcore_hnp_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1 and 2 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_walsh_hardcore_hnp_20261225/native/target/release/prime_walsh_hnp
+      - --seeds
+      - research/prime_field_walsh_hardcore_hnp_20261225/SEEDS.json
+      - --out
+      - research/prime_field_walsh_hardcore_hnp_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_walsh_hardcore_hnp_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        Positive controls separate by > 50 sigma, cold E(F_p) predicates match
+        random_boolean_null with 2*beta_ols >= 0.86 >> 0.50, and live HNP conversion
+        confirms the sharp beta = 0.25 crossover against W=16 Pollard rho [pcc:unverified].
+      verdict: >-
+        Negative bit-hardcore and conversion result: no F_2^b linear or low-degree
+        coordinate-bit bias exists on 10..18b prime-order E(F_p) anywhere near the
+        verified beta < 1/4 sub-rho conversion threshold, closing IDEA-20260904-f68c7f [pcc:unverified].
+    - id: R2
+      about: [Q3]
+      when: >-
+        Anomalous positive control achieves gamma_C3 >= 0.90 while ordinary E(F_p)
+        and NULL-1/2/3 stay within |gamma_C| <= 0.05 and decompression-charged DP
+        tradeoffs obey S_comp * (T_online + T_decomp)^2 = Omega(N) [pcc:unverified].
+      verdict: >-
+        Negative compressed-advice result: ordinary prime-order E(F_p) advice tables
+        are incompressible under declared polylog-query classes and decompression-charged
+        checkpointing preserves the Corrigan-Gibbs-Kogan frontier, closing IDEA-20260904-d84512 [pcc:unverified].
+    - id: R3
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly with >= 35 theorems, 0 sorry, standard axioms only [pcc:unverified].
+      verdict: >-
+        Formal Walsh-Hadamard, 2*beta crossover, and advice-conservation theorems certified [pcc:unverified].
+  invalidation:
+    - Any exact integer FWHT direct cross-check mismatch or nonzero Parseval error.
+    - Multiplicative F_p* positive control fails exact eps_max = 1.0 or separation <= 50 sigma.
+    - Anomalous #E(F_p) = p positive control fails gamma_C3 >= 0.90.
+    - Any reported ECDLP recovery in Panel 2A/2B fails [k_rec]G == Q verification.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_walsh_hardcore_hnp_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_walsh_hardcore_hnp_20261225/REPORT.md
+    - research/prime_field_walsh_hardcore_hnp_20261225/REPORT.svg
+    - research/prime_field_walsh_hardcore_hnp_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-walsh-hardcore-hnp
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

@@ -1,0 +1,129 @@
+{
+  "branch": "research/prime-hard-weak-gluing-20261225",
+  "closed_utc": "2026-12-25T18:06:29+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_hard_weak_gluing_20261225/native/target/release/hard-weak-gluing",
+        "--seeds",
+        "research/prime_field_hard_weak_gluing_20261225/SEEDS.json",
+        "--out-dir",
+        "research/prime_field_hard_weak_gluing_20261225/results"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T18:03:02+00:00",
+      "wall_s": 3.85
+    }
+  ],
+  "commit": "afd8cd651217d6dd1dc8900a085282f168bf4bbc",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T18:03:02+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1803Z-prime-hard-weak-gluing-20261225",
+  "metrics": [
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 224,
+      "name": "coset_over_rho_fmuls_ratio",
+      "note": "Glued free-R_aux coset solver vs W=16 Pollard rho across 12..18b (224 verified solves each); 10.62x more fmuls, no speedup [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 10.6225
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 224,
+      "name": "coset_over_rho_ops_ratio",
+      "note": "Group ops ratio (444678 coset vs 85748 rho); OLS alpha_ops 0.6401 vs 0.5534 [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 5.1859
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 156800,
+      "name": "coset_conservation_ratio",
+      "note": "Channel 3: 156800 smooth divisors audited, 0 violations, exact 1.000000 hit-rate ratio on both Anom (419/419) and SS (555/555) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    }
+  ],
+  "problem": "prime-field-ecdlp-hard-weak-gluing",
+  "raw": [
+    {
+      "bytes": 1801,
+      "path": "research/prime_field_hard_weak_gluing_20261225/results/summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/22/2217360d43a9195534326285d221a348e31d7e8e6f9db63020c238658179197e",
+      "sha256": "2217360d43a9195534326285d221a348e31d7e8e6f9db63020c238658179197e",
+      "uploaded": false
+    },
+    {
+      "bytes": 1752,
+      "path": "research/prime_field_hard_weak_gluing_20261225/results/panel1_gluing.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/1f/1f2d803ab209569bda0b5b06368aeb48ca7becefff344b9ebfeacd57e263ce6e",
+      "sha256": "1f2d803ab209569bda0b5b06368aeb48ca7becefff344b9ebfeacd57e263ce6e",
+      "uploaded": false
+    },
+    {
+      "bytes": 807,
+      "path": "research/prime_field_hard_weak_gluing_20261225/results/panel2_padic.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/33/33ea0af65b0294de415a19669dc9b832b277bf0c88cb7c84164f0b948a43a943",
+      "sha256": "33ea0af65b0294de415a19669dc9b832b277bf0c88cb7c84164f0b948a43a943",
+      "uploaded": false
+    },
+    {
+      "bytes": 673,
+      "path": "research/prime_field_hard_weak_gluing_20261225/results/panel3_pairing.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/75/7596582201e560f06afbde4d3b5303e5b0055fb6c4ab661126e2a487d3542557",
+      "sha256": "7596582201e560f06afbde4d3b5303e5b0055fb6c4ab661126e2a487d3542557",
+      "uploaded": false
+    },
+    {
+      "bytes": 1040,
+      "path": "research/prime_field_hard_weak_gluing_20261225/results/panel4_conservation.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/a1/a19412ae487650c6774f9d3b38b402f4fe72a9c3bdc368f5770c42a93edbc806",
+      "sha256": "a19412ae487650c6774f9d3b38b402f4fe72a9c3bdc368f5770c42a93edbc806",
+      "uploaded": false
+    },
+    {
+      "bytes": 16565,
+      "path": "research/prime_field_hard_weak_gluing_20261225/results/panel4_e2e.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/5b/5b052e7f489bda8b4b0da2e0f7064ec7ed5acb27cc1201374b11e16c01e0c28e",
+      "sha256": "5b052e7f489bda8b4b0da2e0f7064ec7ed5acb27cc1201374b11e16c01e0c28e",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_hard_weak_gluing_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_hard_weak_gluing_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-hard-weak-gluing-20261225",
+  "status": "measured",
+  "summary": "Wave 49C scoped negative: 28/28 smooth (2,2) Richelot genus-2 curves (12..18b), 100% weak-factor controls pass (1400/1400 anomalous 1-query DLP, 2800/2800 supersingular MOV DLP), 0 leakage on E_hard (0.000 bits MI, 2800/2800 Tate annihilation, 156800 smooth divisors with 0 conservation violations), E2E glued coset solver 10.62x more fmuls and 9.85x slower than W=16 Pollard rho; 65 Lean 4.34.1 theorems, 0 sorry [pcc:unverified].",
+  "validation": null
+}

@@ -59,4 +59,35 @@ extern const ca_gpu_backend_ops ca_gpu_cuda_ops;
 int ca_gpu_cuda_device_count_impl(void);
 int ca_gpu_cuda_device_name_impl(int device, char *buf, size_t len);
 
+/* Wide (two-limb, p < 2^128) backend interface: the same contract as above
+ * with ca_gpu_rho_wide_args; DP records are 6 words (hash, a[2], b[2],
+ * walk id). */
+typedef struct ca_gpu_wide_backend_ops {
+    const char *name;
+    ca_status (*create)(const ca_gpu_rho_wide_args *args, uint32_t tpb, int device, void **ctx);
+    ca_status (*launch)(void *ctx, const uint64_t **dps, uint32_t *count);
+    void (*restart)(void *ctx, uint32_t wid);
+    void (*destroy)(void *ctx);
+} ca_gpu_wide_backend_ops;
+
+extern const ca_gpu_wide_backend_ops ca_gpu_wide_emulate_ops;
+extern const ca_gpu_wide_backend_ops ca_gpu_wide_cuda_ops;
+
+/* Wide checkpoint wire layout (magic "CAGPUWD1"); the same identity,
+ * progress and resume rules as the narrow header above. */
+typedef struct gpu_wrho_checkpoint_header {
+    char magic[8];
+    uint64_t p[2];
+    uint64_t a[2], b[2];
+    uint64_t q[4];
+    uint64_t base[9], target[9];
+    uint32_t negmap, r, nthreads, dp_bits, tpb, requested_steps;
+    uint32_t walks_per_thread, aux_words, entry_size, resolved_steps;
+    uint64_t seed, resumes, ops, launches, dps, restarts, entries;
+    uint64_t result[4];
+    double elapsed_seconds;
+    uint32_t solved;
+    uint64_t checksum;
+} gpu_wrho_checkpoint_header;
+
 #endif

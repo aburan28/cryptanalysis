@@ -32,7 +32,7 @@ env:
 
 jobs:
   onetarget-tier1:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-24.04' }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@v7
@@ -188,4 +188,4 @@ jobs:
           name: n83-onetarget-tier1-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/n83-onetarget-tier1/
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 7

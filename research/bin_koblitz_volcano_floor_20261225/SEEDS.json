@@ -1,0 +1,76 @@
+{
+  "study_id": "EXP-BIN-KOBLITZ-VOLCANO-FLOOR-001",
+  "lead_id": "LEAD-STR-koblitz-volcano-descendants",
+  "goal_id": "GOAL-ENDO-001",
+  "created": "2026-12-25",
+  "prng": "splitmix64",
+  "note": "Frozen pre-registration seeds; NEVER modify after Commit 1.",
+  "panel1_volcano_construction": {
+    "m29_floor_scan_seed": "0x20261225_0029_0001",
+    "m37_torsion_seed": "0x20261225_0037_0001",
+    "m37_floor_scan_seed": "0x20261225_0037_0002",
+    "m41_torsion_seed": "0x20261225_0041_0001",
+    "m41_floor_scan_seed": "0x20261225_0041_0002",
+    "m51_torsion_seed": "0x20261225_0051_0001",
+    "m51_deep_velu_seed": "0x20261225_0051_0002",
+    "m51_pilot_excluded_bottom_b": "675235026289400"
+  },
+  "panel1_rho_and_aa": {
+    "m29": {
+      "aa_stream1_seed": "0x20261225_29AA_0001",
+      "aa_stream2_seed": "0x20261225_29AA_0002",
+      "level_rho_seed": "0x20261225_29LV_0001",
+      "tau_rho_seed": "0x20261225_29TA_0001",
+      "aa_solves_per_stream": 16384,
+      "solves_per_level": 4096,
+      "tau_solves": 4096
+    },
+    "m37": {
+      "aa_stream1_seed": "0x20261225_37AA_0001",
+      "aa_stream2_seed": "0x20261225_37AA_0002",
+      "level_rho_seed": "0x20261225_37LV_0001",
+      "tau_rho_seed": "0x20261225_37TA_0001",
+      "aa_solves_per_stream": 8192,
+      "solves_per_level": 2048,
+      "tau_solves": 2048
+    },
+    "m41": {
+      "aa_stream1_seed": "0x20261225_41AA_0001",
+      "aa_stream2_seed": "0x20261225_41AA_0002",
+      "level_rho_seed": "0x20261225_41LV_0001",
+      "tau_rho_seed": "0x20261225_41TA_0001",
+      "dp_sample_seed": "0x20261225_41DP_0001",
+      "solves_per_level": 256,
+      "tau_solves": 256,
+      "dp_steps_per_level": 4194304
+    },
+    "m51": {
+      "aa_stream1_seed": "0x20261225_51AA_0001",
+      "aa_stream2_seed": "0x20261225_51AA_0002",
+      "level_rho_seed": "0x20261225_51LV_0001",
+      "tau_rho_seed": "0x20261225_51TA_0001",
+      "dp_sample_seed": "0x20261225_51DP_0001",
+      "aa_solves_per_stream": 4096,
+      "solves_per_level": 2048,
+      "tau_solves": 2048,
+      "dp_steps_per_level": 4194304
+    }
+  },
+  "panel1_ic_relation_yield": {
+    "seed": "0x20261225_1C00_0001",
+    "m29_fb_dim": 11,
+    "m37_fb_dim": 13,
+    "m41_fb_dim": 14,
+    "m51_fb_dim": 15,
+    "probes_per_level": 2048
+  },
+  "panel2_floor_maps": {
+    "ecc2k130_torsion_seed": "0x20261225_0131_0001",
+    "k163_torsion_seed": "0x20261225_0163_0001",
+    "k283_torsion_seed": "0x20261225_0283_0001",
+    "homomorphism_test_seed": "0x20261225_0404_0001",
+    "homomorphism_pairs_per_curve": 256,
+    "planted_recovery_trials_per_curve": 64,
+    "cost_bench_iters": 4096
+  }
+}

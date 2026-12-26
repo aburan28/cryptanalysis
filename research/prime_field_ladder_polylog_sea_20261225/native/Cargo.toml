@@ -1,0 +1,7 @@
+[package]
+name = "prime_ladder_polylog_sea"
+version = "0.1.0"
+edition = "2021"
+description = "Wave 48A prime-field E(F_p) structural probe: radical Montgomery-ladder ideals, Bloch-Steinberg K_2 regulators, and SEA ell-torsion splitting"
+
+[dependencies]

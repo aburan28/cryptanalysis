@@ -1,0 +1,88 @@
+{
+  "experiment_id": "LANGE-WINTERHOF-INTERP-BOUND-20261223",
+  "policy": "isogeny-labs/experiment-seeds/v1",
+  "atlas_leads": [
+    "LEAD-EXO-lange-winterhof-interpolation",
+    "LEAD-EXO-low-degree-algebraic-query-bound"
+  ],
+  "source_papers": [
+    "Lange-Winterhof COCOON 2002 (LNCS 2387, pp. 137-143)",
+    "Lange-Winterhof AAECC 2003 (LNCS 2643, pp. 51-60, doi:10.1007/3-540-44828-4_7)",
+    "Kohel-Shparlinski (Bombieri-Weil character sums on elliptic curves)"
+  ],
+  "master_seed_hex": "0x4C57494220261223",
+  "prng": "SplitMix64 (exact 64-bit wrapping Weyl+avalanche stream, deterministic domain-keyed)",
+  "streams": [
+    "A",
+    "A_prime"
+  ],
+  "panel1_interp": {
+    "bit_rungs": [10, 12, 14, 16],
+    "curves_per_rung_per_stream": 6,
+    "curves_per_rung_total": 12,
+    "total_curves": 48,
+    "omission_counts": ["0", "1", "2", "4", "8", "floor(M/10)"],
+    "planted_degree": 4,
+    "maps": [
+      "ecdl_univariate_x",
+      "ecdl_bivariate_g0_g1",
+      "ecdh_square_x",
+      "planted_lowdeg_posctrl",
+      "rand_perm_null"
+    ]
+  },
+  "panel2_query_bias": {
+    "bit_rungs": [16, 18, 20, 22],
+    "curves_per_rung": [6, 6, 6, 4],
+    "total_ordinary_curves": 22,
+    "cofactor2_posctrl_curves": 4,
+    "degrees": [1, 2, 3, 4, 6, 8],
+    "tuple_len": 4,
+    "families": [
+      "single_leg_half",
+      "single_leg_lsb",
+      "single_thresh_lsb",
+      "single_leg_qrk",
+      "tuple4_leg_mean",
+      "tuple4_leg_lsb",
+      "tuple4_thresh_lsb"
+    ],
+    "total_ordinary_tests": 924,
+    "bonferroni_weil_c": 5.0
+  },
+  "panel3_cold_solvers": {
+    "bit_rungs": [12, 14, 16, 18],
+    "curves_per_rung_per_stream": 4,
+    "curves_per_rung_total": 8,
+    "total_instances": 32,
+    "ops_weights": {
+      "mul": 1,
+      "sqr": 1,
+      "inv_headline": 30,
+      "inv_sensitivity": 10
+    },
+    "rho_batch_lanes": 16,
+    "rho_walk_branches": 16,
+    "arms": [
+      "ecdl_bivariate_interp_solver",
+      "ecdh_square_interp_solver",
+      "bsgs_plain",
+      "cyclefree_pollard_rho_w16",
+      "cyclefree_pollard_rho_aa"
+    ]
+  },
+  "domains": {
+    "panel1_curves_a": "0x4C57494226122301",
+    "panel1_curves_a_prime": "0x4C57494226122302",
+    "panel1_subsets_and_controls": "0x4C57494226122303",
+    "panel2_curves_a": "0x4C57494226122311",
+    "panel2_curves_a_prime": "0x4C57494226122312",
+    "panel2_polynomials": "0x4C57494226122313",
+    "panel2_cofactor2_posctrl": "0x4C57494226122314",
+    "panel3_curves_a": "0x4C57494226122321",
+    "panel3_curves_a_prime": "0x4C57494226122322",
+    "panel3_rho_w16": "0x4C57494226122323",
+    "panel3_rho_aa": "0x4C57494226122324"
+  },
+  "falsifier": "LANGE-WINTERHOF-AND-LOWDEG-QUERY-BARRIERS-CONFIRMED iff: (1) Panel 1 planted_lowdeg_posctrl recovers exact degree 4 and sparsity <= 5 on 288/288 cells, while 288/288 ordinary ECDL univariate, bivariate g_1, and ECDH subsets satisfy d_min >= floor((M - 2s - 1)/4) with median d_min/(|S|-1) >= 0.99 and t_min/|S| >= 0.95; (2) Panel 2 planted algebraic-bias controls trigger z > 10.0 and rho_Weil > 5.0 on 24/24 cells, while 0/924 exhaustive ordinary prime-order degree-D tests across 16b..22b exceed 5.0 * D / sqrt(N); and (3) Panel 3 interpolation solvers verify 100% outputs and scale with alpha_lo > 1.75 (Omega(N^2)) strictly losing to W=16 cyclefree_pollard_rho (alpha ~ 0.50, A/A CI containing 1.00) at every rung 12b..18b."
+}

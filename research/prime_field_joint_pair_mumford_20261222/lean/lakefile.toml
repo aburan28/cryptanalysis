@@ -1,0 +1,5 @@
+name = "joint_pair_mumford_projection"
+defaultTargets = ["JointPairMumfordProjection"]
+
+[[lean_lib]]
+name = "JointPairMumfordProjection"

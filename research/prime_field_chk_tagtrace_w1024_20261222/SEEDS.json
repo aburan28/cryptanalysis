@@ -1,0 +1,40 @@
+{
+  "experiment": "CHK-TAGTRACE-W1024-SWEEP-20261222",
+  "schema_id": "EXP-CHK-TAGTRACE-W1024-001",
+  "lead_id": "LEAD-RHO-cheaper-step-primitives",
+  "frozen_date": "2026-12-22",
+  "prng": "SplitMix64",
+  "batch_widths": [8, 32, 128, 512, 1024],
+  "partition_branches_r": 16,
+  "chk_prefix_bits_default": 12,
+  "chk_oracle_sweep_bits": [8, 10, 12, 14],
+  "fp_star_256bit_sweep_bits": [10, 12, 14, 16],
+  "fp_star_256bit_steps_per_stream": 262144,
+  "fp_star_dlp_bit_lengths": [20, 22, 24],
+  "fp_star_dlp_targets_per_cell": 32,
+  "fp_star_dlp_sieve_bound": 128,
+  "fp_star_dlp_prefix_bits": 14,
+  "panel1_256bit_rounds": 7,
+  "panel1_256bit_steps_per_round": 65536,
+  "ecdlp_bit_lengths": [20, 22, 24],
+  "ecdlp_dp_zero_bits": [5, 6, 7],
+  "ecdlp_blind_targets_per_cell": 64,
+  "streams": {
+    "A": {
+      "root_seed_hex": "0x2026122243484b41",
+      "panel1_256bit_tag_hex": "0x50315f3235365f41",
+      "fp_star_ctrl_tag_hex": "0x4650535441525f41",
+      "ec_curve_gen_tag_hex": "0x45434352565f5341",
+      "ec_blind_target_tag_hex": "0x45435447545f5341",
+      "walker_seed_tag_hex": "0x57414c4b525f5341"
+    },
+    "A_prime": {
+      "root_seed_hex": "0x2026122243484b42",
+      "panel1_256bit_tag_hex": "0x50315f3235365f42",
+      "fp_star_ctrl_tag_hex": "0x4650535441525f42",
+      "ec_curve_gen_tag_hex": "0x45434352565f4150",
+      "ec_blind_target_tag_hex": "0x45435447545f4150",
+      "walker_seed_tag_hex": "0x57414c4b525f4150"
+    }
+  }
+}

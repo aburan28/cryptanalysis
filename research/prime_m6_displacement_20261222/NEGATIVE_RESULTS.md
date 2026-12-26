@@ -1,0 +1,5 @@
+# Negative-results ledger: quadratic displacement with explicit triples
+
+| Mechanism | Exact asymptotic failure term | Evidence and scope |
+| --- | --- | --- |
+| Compress the elliptic pair x-kernel using its four-term quadratic displacement, then materialize a balanced 3+3 full-point table for six-distinct relation lookup. | The explicit left table retains `C(N,3)=Theta(N³)` triple points; each source scans `Theta(N³)` right triples even granting pair reuse and free matching. N successful rows need `Theta(N⁴/p_rel)` probes. At fixed six-summand `N=Theta(r^(1/6))`, setup and space are `Theta(r^(1/2))` and scans are `Theta(r^(2/3)/p_rel)`; `p_rel<=1` cannot meet cube-root cold time or memory. | Four ordinary prime-field toy curves, exact natural full-point support, zero identity failures over 2,660 entries, independent Sage replay, measured Fp arithmetic for pair and triple construction. This only closes the **materialized triple-table** route. The four-term displacement identity and possible implicit Cauchy matvec remain valid component leads; neither is an explicit six-summand locator or an ECDLP speedup. [pcc:unverified] |

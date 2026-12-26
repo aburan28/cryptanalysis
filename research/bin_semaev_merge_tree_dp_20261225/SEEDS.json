@@ -1,0 +1,69 @@
+{
+  "study_id": "BIN-SEMAEV-MERGE-TREE-DP-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T19:35:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612255302,
+  "streams": {
+    "panel1_curve_gen": 202612255311,
+    "panel1_msolve_instances": 202612255312,
+    "panel1_closure_instances": 202612255313,
+    "panel1_closure_null": 202612255314,
+    "panel2_symbolic_dp": 202612255321,
+    "panel2_value_dp": 202612255322,
+    "panel3_cost_model": 202612255331
+  },
+  "curves_gf2n": [
+    {"n": 5, "poly_hex": "0x25", "a": 1, "b": 1},
+    {"n": 7, "poly_hex": "0x83", "a": 1, "b": 1},
+    {"n": 9, "poly_hex": "0x211", "a": 1, "b": 1},
+    {"n": 11, "poly_hex": "0x805", "a": 1, "b": 1}
+  ],
+  "panel1_msolve_cells": [
+    {"n": 5, "m": 4, "l": 2, "planted": 2, "random": 2},
+    {"n": 5, "m": 4, "l": 3, "planted": 2, "random": 0},
+    {"n": 7, "m": 4, "l": 2, "planted": 2, "random": 2},
+    {"n": 7, "m": 4, "l": 3, "planted": 2, "random": 0},
+    {"n": 9, "m": 4, "l": 2, "planted": 2, "random": 2},
+    {"n": 11, "m": 4, "l": 2, "planted": 2, "random": 2},
+    {"n": 5, "m": 5, "l": 2, "planted": 2, "random": 2},
+    {"n": 7, "m": 5, "l": 2, "planted": 2, "random": 2}
+  ],
+  "panel1_topologies": {
+    "4": ["m4_caterpillar", "m4_balanced"],
+    "5": ["m5_caterpillar", "m5_hybrid_2_3", "m5_balanced_2_2_1"]
+  },
+  "panel1_closure_params": {
+    "n_values": [5, 7, 9, 11],
+    "l_values": [2, 3, 4],
+    "m_values": [4, 5],
+    "instances_per_cell": 2,
+    "max_closure_degree": 4,
+    "null_replicates": 20
+  },
+  "panel2_params": {
+    "symbolic_n_values": [7, 11],
+    "symbolic_m_values": [2, 3, 4, 5, 6],
+    "symbolic_instances_per_cell": 3,
+    "value_dp_n_values": [5, 7, 9, 11],
+    "value_dp_l_values": [2, 3, 4],
+    "value_dp_m_values": [4, 5],
+    "value_dp_instances_per_cell": 2
+  },
+  "panel3_params": {
+    "n_min": 250,
+    "n_max": 600,
+    "n_step_report": 10,
+    "nist_certicom_primes": [131, 163, 233, 283, 409, 571],
+    "m_min": 2,
+    "m_max": 20,
+    "m_max_ext": 30,
+    "omega_values": [2.376, 2.807, 3.0],
+    "degree_values": [4, 5],
+    "vow_grid_max_log2": 60,
+    "vow_record_store_log2": 30,
+    "search_floors": [100, 250],
+    "proves_too_much_reward_bits": 10.0,
+    "proves_too_much_n": [250, 300, 409, 500, 571]
+  }
+}

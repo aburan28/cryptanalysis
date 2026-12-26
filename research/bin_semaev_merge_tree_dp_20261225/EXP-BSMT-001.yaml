@@ -1,0 +1,208 @@
+schema: crypto.experiment/v1
+id: EXP-BSMT-001
+version: 1
+title: Binary Semaev merge-tree topology invariance, transfer-matrix DP elimination, chain length t <= m, and memory-charged vOW crossover
+status: draft
+owner: antigravity-wave53b
+created: "2026-12-25"
+tags:
+  - binary-ecdlp
+  - semaev-chaining
+  - merge-tree-topology
+  - transfer-matrix-dp
+  - groebner-f4
+  - vow-memory-cost
+  - lean4
+links:
+  protocol: research/bin_semaev_merge_tree_dp_20261225/PROTOCOL.md
+  results: research/bin_semaev_merge_tree_dp_20261225/REPORT.md
+question:
+  summary: >-
+    Resolve LEAD-ICE-semaev-chain-cost-model (IDEA-20261016-7a138a, GOAL-SEMBIN-cbf422,
+    EV-SEMBIN-1d36a3, EV-SEMBIN-4125ec) by testing all binary merge-tree topologies at
+    m=4 (2 trees) and m=5 (3 trees) via live msolve 0.11.0 F4 and exact GF(2) cut-closure
+    degree, evaluating symbolic and value-table transfer-matrix DP elimination, independently
+    replicating t*=m* and memory-charged vOW 6nW crossovers across n in [250, 600], and
+    formalizing the structural invariants in zero-dep Lean 4 v4.34.1 [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does any non-caterpillar full binary merge tree at m=4 (2 trees) or m=5 (3 trees)
+        reduce live msolve 0.11.0 F4 degree d_F4 or peak Macaulay cells below the caterpillar
+        chain on identical Weil-descended binary S_3 systems over n in {5, 7, 9, 11} [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does symbolic resultant DP conserve exact S_{m+1} degree 2^{m-1} (2->4->8->16->32)
+        across all merge trees, and does finite-state value-table DP / GF(2) cut-closure
+        (IDEA-20261016-7a138a) suffer generic cut entropy and Omega(2^n) state width [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Does independent re-optimization over 2 <= t <= m replicate t*=m* at 100% of
+        n in [250, 600] and NIST/Certicom primes, confirm T x Mem = 6nW vOW invariance,
+        verify dense/sparse crossovers under M0/M1/M2, and confirm transfers_to_prime_field_fp=false [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can the binary merge-tree invariants, resultant degree conservation 2^{m-1},
+        vOW 6nW ray optimality, yield-loss ratio, and prime-field non-transfer be proved
+        in zero-dep Lean 4 v4.34.1 with >= 35 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        All 64 live msolve 0.11.0 F4 solves preserve exact N=(m-2)n+ml and 100% planted-SAT
+        witness parity across topologies, and no merge tree consistently lowers d_F4 below
+        caterpillar [pcc:unverified].
+      confidence: 0.95
+    - id: P2
+      about: [Q2]
+      text: >-
+        Symbolic resultant DP reproduces exact degree 2^{m-1} (2->4->8->16->32) and
+        bit-for-bit identical monic polynomials across all 13 merge-tree topologies at
+        m=2..6 with 100% planted root recovery [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q2]
+      text: >-
+        Value-table DP recovers 100% of toy planted solutions with Omega(2^n) full state-vector
+        width; affine leaf positive controls give d_zero=1 on 100% of cells while internal-link
+        cut closures track random-subset nulls (H_gen cut-entropy obstruction) [pcc:unverified].
+      confidence: 0.95
+    - id: P4
+      about: [Q3]
+      text: >-
+        t*=m* holds at 100% (351/351 integers in [250, 600] and 6/6 NIST/Certicom primes)
+        under all three solving-cost readings with 0 saturated cells and 5/5 proves-too-much
+        flip agreement [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q3]
+      text: >-
+        vOW satisfies T x Mem >= 6nW with equality on w=M and +29.0-bit record-point excess;
+        coherent block_n4w crossovers match 520 (dense) / 460 (sparse), macaulay4 memory-charged
+        crossovers exceed 571, and transfers_to_prime_field_fp is false [pcc:unverified].
+      confidence: 0.99
+    - id: P6
+      about: [Q4]
+      text: >-
+        lean/BinSemaevMergeTreeDp.lean compiles in < 5 s under Lean 4 v4.34.1 with >= 35
+        theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/bin-semaev-merge-tree-dp-20261225
+paths:
+  root: research/bin_semaev_merge_tree_dp_20261225
+  out: research/bin_semaev_merge_tree_dp_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/bin_semaev_merge_tree_dp_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/bin_semaev_merge_tree_dp_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/bin_semaev_merge_tree_dp_20261225/native/target/release/bin_semaev_merge_tree_dp
+      - --seeds
+      - research/bin_semaev_merge_tree_dp_20261225/SEEDS.json
+      - --out
+      - research/bin_semaev_merge_tree_dp_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/bin_semaev_merge_tree_dp_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        All 64 live msolve 0.11.0 F4 solves preserve N=(m-2)n+ml and 100% planted-SAT
+        witness parity, and no non-caterpillar merge tree reduces d_F4 strictly below
+        caterpillar consistently [pcc:unverified].
+      verdict: >-
+        Negative topology result: binary merge-tree shape leaves variable count invariant
+        and does not reduce F4 solving degree below the caterpillar chain [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Symbolic resultant DP reproduces exact degree 2^{m-1} (2->4->8->16->32) across
+        all 13 trees at m=2..6, value-table DP recovers 100% of toy witnesses at Omega(2^n)
+        state width, and internal-link GF(2) cut-closure tracks random-subset nulls while
+        affine leaf positive controls give d_zero=1 [pcc:unverified].
+      verdict: >-
+        Transfer-matrix DP obstruction confirmed: symbolic elimination conserves 2^{m-1}
+        degree and value-table/cut-closure DP faces Omega(2^n) cut entropy [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        t*=m* holds at 100% of n in [250, 600] and NIST/Certicom primes with 5/5 proves-too-much
+        agreement, vOW T x Mem = 6nW invariance holds with +29.0-bit record excess, coherent
+        crossovers replicate EV-SEMBIN-4125ec, and transfers_to_prime_field_fp is false [pcc:unverified].
+      verdict: >-
+        Cost-model replication confirmed: LEAD-ICE-semaev-chain-cost-model closes with no
+        sub-rho route and transfers_to_prime_field_fp=false [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 5 s with >= 35 theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      verdict: >-
+        Formal merge-tree, resultant-degree, vOW 6nW, and non-transfer theorems certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any planted-SAT witness fails reduced-GB evaluation or DP backtracking recovery.
+    - Any affine leaf positive control fails d_zero = 1 or phi_1 = 0.
+    - Any symbolic resultant elimination fails deg = 2^{m-1} or monic polynomial equality across topologies.
+    - Proves-too-much 10-bit/link shortening-reward control fails 5/5 flip match.
+  censoring:
+    - Any msolve call exceeding per-call timeout is explicitly recorded censored and never dropped.
+reporting:
+  results_file: research/bin_semaev_merge_tree_dp_20261225/REPORT.md
+  required_artifacts:
+    - research/bin_semaev_merge_tree_dp_20261225/REPORT.md
+    - research/bin_semaev_merge_tree_dp_20261225/REPORT.svg
+    - research/bin_semaev_merge_tree_dp_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-bin-semaev-merge-tree-dp
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: ask
+    open_pr: ask

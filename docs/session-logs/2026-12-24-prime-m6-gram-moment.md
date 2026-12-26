@@ -1,0 +1,9 @@
+# Session log — six-minor Gram moment
+
+2026-12-24 UTC. Conductor T-661 reserved `docs/ACTIVE.md`, this session log, and `research/prime_m6_gram_moment_20261224/`. Created branch `codex/prime-m6-gram-moment-20261224` from current `upstream/main`, then standalone task commit `635752f7f3` and draft PR #3437. Froze the protocol in `825bf71d43` before outcomes, and committed source and exact development census in `05241ea05d` before final held-outs. [pcc:unverified]
+
+The proposed `Θ(N)` Gram second moment of Riemann-Roch six-minors failed exact selection: no useful score-zero flags among 7,594 eligible points on three development curves. Direct-minor audits confirmed false negatives, false positives and score collisions. The two family-disjoint final curves yielded 64 arbitrary coordinate-only targets; plain and negation rho recovered and verified every log cold, while the candidate flagged none. No end-to-end gain or exponent claim was made. `NEGATIVE_RESULTS.md` records the exact `Θ(r^{7/6})` exhaustive and `Θ(r^{2/3})` cached meet-in-the-middle fallback terms. [pcc:unverified]
+
+Ran four directed Python unit tests, deterministic replay with byte-identical JSON/JSONL, full GCS upload/download hash round trips, prose lint, artifact check, and prepush research gate. FactorDB API was checked on 2026-12-24 UTC: all ten p/r values had status `P` and fid equal to the integer. Peak measured process RSS was below 25 MB. [pcc:unverified]
+
+Post-review arithmetic correction: the optimistic perfect-selector floor now includes the cold factor-base setup cost. The three floor values and the development summary GCS digest changed; raw rows, truth labels, final held-outs and the negative decision did not. The corrected summary was rerun byte-identically and downloaded from GCS for a byte match. [pcc:unverified]
