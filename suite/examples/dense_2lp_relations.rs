@@ -1055,15 +1055,13 @@ fn main() {
         Some("replay") => {
             let bytes = fs::read(&args[2]).unwrap();
             let replay: ReplayDocument = serde_json::from_slice(&bytes).unwrap();
-            let mode = match args.get(3).map(String::as_str) {
-                Some("closure") => ReplayMode::ClosedRelations,
-                None => ReplayMode::Full,
-                _ => panic!("replay mode must be closure when present"),
+            let outcome = match args.get(3).map(String::as_str) {
+                None => replay.verify(),
+                Some("full") => replay.verify_with_mode(ReplayMode::Full),
+                Some("closure") => replay.verify_with_mode(ReplayMode::ClosedRelations),
+                _ => panic!("replay mode must be full or closure when present"),
             };
-            println!(
-                "{}",
-                serde_json::to_string(&replay.verify_with_mode(mode)).unwrap()
-            );
+            println!("{}", serde_json::to_string(&outcome).unwrap());
         }
         Some("controls") => {
             println!("{{\"controls\":\"use focused Rust library tests\"}}");
