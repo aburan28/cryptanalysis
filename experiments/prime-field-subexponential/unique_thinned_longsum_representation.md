@@ -328,10 +328,30 @@ at most `1/t+1/H+delta`. The Fourier error is
 bounded by
 `(M/N)*(N*delta^B+H^O_g(1)*(1/2+o(1))^B)=o(1)`.
 We have **not** established a fixed-target second
-factorial moment or an efficient positive/empty digit
-solver. In particular, the smaller point base does
-not bypass the generic-group inversion barrier or
-prove a faster DLP algorithm. [pcc:unverified]
+factorial moment for the unshifted digit count or an
+efficient positive/empty digit solver. In particular,
+the smaller point base does not bypass the
+generic-group inversion barrier or prove a faster
+DLP algorithm. [pcc:unverified]
+
+A constant-size **known random shift** nevertheless
+transfers unique-witness supply to every prescribed
+target. Independently sample `s=2g+2` more curve
+points and set `U=sum_(j=1)^s [R_j-P_0]`. Its law is
+`nu^(*s)`. The nontrivial character bound gives
+
+`TV(law(U), uniform(J)) <= N*delta^s/2=O_g(p^(-1))`.
+
+For any fixed `T`, independent of the digit base,
+count solutions of `U+sum_i a_i Q_i=T`. Conditional
+on the base, the effective target `T-U` is within
+that total-variation distance of a uniform target;
+averaging gives unique-witness probability at least
+`1/4-o(1)`. The shift is explicitly known as a sum
+of only `O_g(1)` sampled point classes, so it adds
+only constant many columns to a possible relation
+base. This supplies no locator, relation-rank proof,
+or end-to-end DLP algorithm. [pcc:unverified]
 
 Five bounded-digit inversion leads now have concrete
 acceptance tests:
@@ -357,13 +377,14 @@ acceptance tests:
    Establish a `poly(B,H)*2^O(B)` bound on every
    intermediate state space, including empty inputs;
    exact group-label DP has `p^(g+o(1))` states.
-4. **Fixed-target second moment.** Extend the
+4. **Unshifted fixed-target pairs.** The known random
+   shift already gives fixed-target supply. Extend the
    two-character collision calculation to each
-   prescribed target, separating diagonal pairs
-   `a=b` from other short character relations. A
-   uniform `E[X_T(X_T-1)]<=1/4+o(1)` would give
-   a constant unique-witness probability for every
-   target, conditional only on a later inverter.
+   prescribed target without that shift, separating
+   diagonal pairs `a=b` from other short character
+   relations. This would remove the extra sampled
+   point columns and test how uniform digit sums
+   really are at the second-moment level.
 5. **Relation-rank audit.** If digit witnesses can be
    extracted, test whether their coefficient rows
    span the `B` factor-base logs with `p^o(1)`
