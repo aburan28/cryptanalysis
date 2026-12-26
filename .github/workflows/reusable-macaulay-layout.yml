@@ -1,9 +1,15 @@
 name: Reusable Macaulay layouts
 on:
+  workflow_dispatch:
   push:
     branches: [main]
+    paths:
+      - 'experiments/groebner-perf-20260924/round92/**'
+      - '.github/workflows/reusable-macaulay-layout.yml'
   pull_request:
     branches: [main]
+    paths:
+      - 'experiments/groebner-perf-20260924/round92/**'
 permissions:
   contents: read
 # A newer push to the same pull request cancels this workflow's run for the

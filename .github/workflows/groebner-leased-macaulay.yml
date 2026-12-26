@@ -1,9 +1,15 @@
 name: Groebner leased Macaulay queries
 on:
+  workflow_dispatch:
   push:
     branches: [main]
+    paths:
+      - 'experiments/groebner-perf-20260924/round101/**'
+      - '.github/workflows/groebner-leased-macaulay.yml'
   pull_request:
     branches: [main]
+    paths:
+      - 'experiments/groebner-perf-20260924/round101/**'
 permissions:
   contents: read
 # A newer push to the same pull request cancels this workflow's run for the

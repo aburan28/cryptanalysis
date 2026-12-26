@@ -1,9 +1,21 @@
 name: Groebner certified F4 bounded bitset
 on:
+  workflow_dispatch:
   push:
     branches: [main]
+    paths:
+      - 'experiments/groebner-perf-20260924/round112/**'
+      - 'experiments/groebner-perf-20260924/round118/**'
+      - 'experiments/groebner-perf-20260924/round119/**'
+      - 'experiments/groebner-perf-20260924/round120/**'
+      - '.github/workflows/groebner-bitset-normal.yml'
   pull_request:
     branches: [main]
+    paths:
+      - 'experiments/groebner-perf-20260924/round112/**'
+      - 'experiments/groebner-perf-20260924/round118/**'
+      - 'experiments/groebner-perf-20260924/round119/**'
+      - 'experiments/groebner-perf-20260924/round120/**'
 permissions:
   contents: read
 # A newer push to the same pull request cancels this workflow's run for the
