@@ -1,0 +1,1314 @@
+[
+ {
+  "id": "pf-anomalous-b13",
+  "family": "anomalous",
+  "tags": [
+   "anomalous",
+   "prime-field",
+   "smart",
+   "j-generic"
+  ],
+  "bits": 13,
+  "non_anomalous": {
+   "fail": "curve is anomalous: #E(F_p) = p \u2014 Smart's attack solves ECDLP in O(1) p-adic operations"
+  },
+  "non_supersingular": "pass",
+  "embedding_degree_corpus": null,
+  "fold": 2,
+  "j": "8535",
+  "failed": [
+   "non_anomalous"
+  ]
+ },
+ {
+  "id": "pf-anomalous-b17",
+  "family": "anomalous",
+  "tags": [
+   "anomalous",
+   "prime-field",
+   "smart",
+   "j-generic"
+  ],
+  "bits": 17,
+  "non_anomalous": {
+   "fail": "curve is anomalous: #E(F_p) = p \u2014 Smart's attack solves ECDLP in O(1) p-adic operations"
+  },
+  "non_supersingular": "pass",
+  "embedding_degree_corpus": null,
+  "fold": 2,
+  "j": "223220",
+  "failed": [
+   "non_anomalous"
+  ]
+ },
+ {
+  "id": "pf-anomalous-b21",
+  "family": "anomalous",
+  "tags": [
+   "anomalous",
+   "prime-field",
+   "smart",
+   "j-generic"
+  ],
+  "bits": 21,
+  "non_anomalous": {
+   "fail": "curve is anomalous: #E(F_p) = p \u2014 Smart's attack solves ECDLP in O(1) p-adic operations"
+  },
+  "non_supersingular": "pass",
+  "embedding_degree_corpus": null,
+  "fold": 2,
+  "j": "1218988",
+  "failed": [
+   "non_anomalous"
+  ]
+ },
+ {
+  "id": "pf-anomalous-b25",
+  "family": "anomalous",
+  "tags": [
+   "anomalous",
+   "prime-field",
+   "smart",
+   "j-generic"
+  ],
+  "bits": 25,
+  "non_anomalous": {
+   "fail": "curve is anomalous: #E(F_p) = p \u2014 Smart's attack solves ECDLP in O(1) p-adic operations"
+  },
+  "non_supersingular": "pass",
+  "embedding_degree_corpus": null,
+  "fold": 2,
+  "j": "3973923",
+  "failed": [
+   "non_anomalous"
+  ]
+ },
+ {
+  "id": "pf-anomalous-b9",
+  "family": "anomalous",
+  "tags": [
+   "anomalous",
+   "prime-field",
+   "smart",
+   "j-generic"
+  ],
+  "bits": 9,
+  "non_anomalous": {
+   "fail": "curve is anomalous: #E(F_p) = p \u2014 Smart's attack solves ECDLP in O(1) p-adic operations"
+  },
+  "non_supersingular": "pass",
+  "embedding_degree_corpus": null,
+  "fold": 2,
+  "j": "223",
+  "failed": [
+   "non_anomalous"
+  ]
+ },
+ {
+  "id": "pf-generic-b15",
+  "family": "generic",
+  "tags": [
+   "j-generic",
+   "ordinary",
+   "prime-field"
+  ],
+  "bits": 15,
+  "non_anomalous": "pass",
+  "non_supersingular": "pass",
+  "embedding_degree_corpus": 29,
+  "fold": 2,
+  "j": "25895",
+  "failed": [
+   "order_size",
+   "order_smoothness",
+   "orbit_brittleness"
+  ]
+ },
+ {
+  "id": "pf-generic-b23",
+  "family": "generic",
+  "tags": [
+   "j-generic",
+   "ordinary",
+   "prime-field"
+  ],
+  "bits": 23,
+  "non_anomalous": "pass",
+  "non_supersingular": "pass",
+  "embedding_degree_corpus": 726,
+  "fold": 2,
+  "j": "1795715",
+  "failed": []
+ },
+ {
+  "id": "pf-generic-b31",
+  "family": "generic",
+  "tags": [
+   "j-generic",
+   "ordinary",
+   "prime-field"
+  ],
+  "bits": 31,
+  "non_anomalous": "pass",
+  "non_supersingular": "pass",
+  "embedding_degree_corpus": 10031928,
+  "fold": 2,
+  "j": "1848125044",
+  "failed": []
+ },
+ {
+  "id": "pf-generic-b39",
+  "family": "generic",
+  "tags": [
+   "j-generic",
+   "ordinary",
+   "prime-field"
+  ],
+  "bits": 39,
+  "non_anomalous": "pass",
+  "non_supersingular": "pass",
+  "embedding_degree_corpus": 1753875820,
+  "fold": 2,
+  "j": "533346339808",
+  "failed": []
+ },
+ {
+  "id": "pf-generic-b60",
+  "family": "generic",
+  "tags": [
+   "j-generic",
+   "ordinary",
+   "prime-field"
+  ],
+  "bits": 60,
+  "non_anomalous": "pass",
+  "non_supersingular": "pass",
+  "embedding_degree_corpus": null,
+  "fold": 2,
+  "j": "1233861748099855277",
+  "failed": []
+ },
+ {
+  "id": "pf-generic-b7",
+  "family": "generic",
+  "tags": [
+   "j-generic",
+   "ordinary",
+   "prime-field"
+  ],
+  "bits": 7,
+  "non_anomalous": "pass",
+  "non_supersingular": {
+   "fail": "embedding degree k = 3 \u2264 6 \u2014 MOV/Frey\u2013R\u00fcck reduces ECDLP to DLP in F_{p^3}, solvable by index calculus"
+  },
+  "embedding_degree_corpus": 3,
+  "fold": 2,
+  "j": "15",
+  "failed": [
+   "order_size",
+   "order_smoothness",
+   "non_supersingular",
+   "orbit_brittleness"
+  ]
+ },
+ {
+  "id": "pf-j0-b127",
+  "family": "j0-ordinary",
+  "tags": [
+   "j0",
+   "ordinary",
+   "cm",
+   "prime-field",
+   "glv"
+  ],
+  "bits": 127,
+  "non_anomalous": "pass",
+  "non_supersingular": "pass",
+  "embedding_degree_corpus": null,
+  "fold": 6,
+  "j": "0",
+  "failed": []
+ },
+ {
+  "id": "pf-j0-b15",
+  "family": "j0-ordinary",
+  "tags": [
+   "j0",
+   "ordinary",
+   "cm",
+   "prime-field",
+   "glv"
+  ],
+  "bits": 15,
+  "non_anomalous": "pass",
+  "non_supersingular": "pass",
+  "embedding_degree_corpus": 180,
+  "fold": 6,
+  "j": "0",
+  "failed": [
+   "orbit_brittleness"
+  ]
+ },
+ {
+  "id": "pf-j0-b255",
+  "family": "j0-ordinary",
+  "tags": [
+   "j0",
+   "ordinary",
+   "cm",
+   "prime-field",
+   "glv"
+  ],
+  "bits": 255,
+  "non_anomalous": "pass",
+  "non_supersingular": "pass",
+  "embedding_degree_corpus": null,
+  "fold": 6,
+  "j": "0",
+  "failed": []
+ },
+ {
+  "id": "pf-j0-b27",
+  "family": "j0-ordinary",
+  "tags": [
+   "j0",
+   "ordinary",
+   "cm",
+   "prime-field",
+   "glv"
+  ],
+  "bits": 27,
+  "non_anomalous": "pass",
+  "non_supersingular": "pass",
+  "embedding_degree_corpus": 188,
+  "fold": 6,
+  "j": "0",
+  "failed": []
+ },
+ {
+  "id": "pf-j0-b39",
+  "family": "j0-ordinary",
+  "tags": [
+   "j0",
+   "ordinary",
+   "cm",
+   "prime-field",
+   "glv"
+  ],
+  "bits": 39,
+  "non_anomalous": "pass",
+  "non_supersingular": "pass",
+  "embedding_degree_corpus": 125,
+  "fold": 6,
+  "j": "0",
+  "failed": []
+ },
+ {
+  "id": "pf-j0-b60",
+  "family": "j0-ordinary",
+  "tags": [
+   "j0",
+   "ordinary",
+   "cm",
+   "prime-field",
+   "glv"
+  ],
+  "bits": 60,
+  "non_anomalous": "pass",
+  "non_supersingular": "pass",
+  "embedding_degree_corpus": 492699000,
+  "fold": 6,
+  "j": "0",
+  "failed": []
+ },
+ {
+  "id": "pf-j0-b767",
+  "family": "j0-ordinary",
+  "tags": [
+   "j0",
+   "ordinary",
+   "cm",
+   "prime-field",
+   "glv"
+  ],
+  "bits": 767,
+  "non_anomalous": "pass",
+  "non_supersingular": "pass",
+  "embedding_degree_corpus": null,
+  "fold": 6,
+  "j": "0",
+  "failed": []
+ },
+ {
+  "id": "pf-j0-b95",
+  "family": "j0-ordinary",
+  "tags": [
+   "j0",
+   "ordinary",
+   "cm",
+   "prime-field",
+   "glv"
+  ],
+  "bits": 95,
+  "non_anomalous": "pass",
+  "non_supersingular": "pass",
+  "embedding_degree_corpus": null,
+  "fold": 6,
+  "j": "0",
+  "failed": []
+ },
+ {
+  "id": "pf-j0-twist-b15",
+  "family": "j0-ordinary-twist",
+  "tags": [
+   "j0",
+   "ordinary",
+   "cm",
+   "prime-field",
+   "glv",
+   "quadratic-twist"
+  ],
+  "bits": 15,
+  "non_anomalous": "pass",
+  "non_supersingular": "pass",
+  "embedding_degree_corpus": 12,
+  "fold": 6,
+  "j": "0",
+  "failed": [
+   "order_smoothness",
+   "orbit_brittleness"
+  ]
+ },
+ {
+  "id": "pf-j0-twist-b27",
+  "family": "j0-ordinary-twist",
+  "tags": [
+   "j0",
+   "ordinary",
+   "cm",
+   "prime-field",
+   "glv",
+   "quadratic-twist"
+  ],
+  "bits": 27,
+  "non_anomalous": "pass",
+  "non_supersingular": "pass",
+  "embedding_degree_corpus": 432,
+  "fold": 6,
+  "j": "0",
+  "failed": []
+ },
+ {
+  "id": "pf-j0-twist-b39",
+  "family": "j0-ordinary-twist",
+  "tags": [
+   "j0",
+   "ordinary",
+   "cm",
+   "prime-field",
+   "glv",
+   "quadratic-twist"
+  ],
+  "bits": 39,
+  "non_anomalous": "pass",
+  "non_supersingular": "pass",
+  "embedding_degree_corpus": 1951173891,
+  "fold": 6,
+  "j": "0",
+  "failed": []
+ },
+ {
+  "id": "pf-j0-twist-b60",
+  "family": "j0-ordinary-twist",
+  "tags": [
+   "j0",
+   "ordinary",
+   "cm",
+   "prime-field",
+   "glv",
+   "quadratic-twist"
+  ],
+  "bits": 60,
+  "non_anomalous": "pass",
+  "non_supersingular": "pass",
+  "embedding_degree_corpus": null,
+  "fold": 6,
+  "j": "0",
+  "failed": []
+ },
+ {
+  "id": "pf-j0-twist-b95",
+  "family": "j0-ordinary-twist",
+  "tags": [
+   "j0",
+   "ordinary",
+   "cm",
+   "prime-field",
+   "glv",
+   "quadratic-twist"
+  ],
+  "bits": 95,
+  "non_anomalous": "pass",
+  "non_supersingular": "pass",
+  "embedding_degree_corpus": null,
+  "fold": 6,
+  "j": "0",
+  "failed": []
+ },
+ {
+  "id": "pf-j1728-b127",
+  "family": "j1728-ordinary",
+  "tags": [
+   "j1728",
+   "ordinary",
+   "cm",
+   "prime-field",
+   "glv"
+  ],
+  "bits": 127,
+  "non_anomalous": "pass",
+  "non_supersingular": "pass",
+  "embedding_degree_corpus": null,
+  "fold": 4,
+  "j": "1728",
+  "failed": []
+ },
+ {
+  "id": "pf-j1728-b15",
+  "family": "j1728-ordinary",
+  "tags": [
+   "j1728",
+   "ordinary",
+   "cm",
+   "prime-field",
+   "glv"
+  ],
+  "bits": 15,
+  "non_anomalous": "pass",
+  "non_supersingular": "pass",
+  "embedding_degree_corpus": 256,
+  "fold": 4,
+  "j": "1728",
+  "failed": [
+   "orbit_brittleness"
+  ]
+ },
+ {
+  "id": "pf-j1728-b255",
+  "family": "j1728-ordinary",
+  "tags": [
+   "j1728",
+   "ordinary",
+   "cm",
+   "prime-field",
+   "glv"
+  ],
+  "bits": 255,
+  "non_anomalous": "pass",
+  "non_supersingular": "pass",
+  "embedding_degree_corpus": null,
+  "fold": 4,
+  "j": "1728",
+  "failed": []
+ },
+ {
+  "id": "pf-j1728-b31",
+  "family": "j1728-ordinary",
+  "tags": [
+   "j1728",
+   "ordinary",
+   "cm",
+   "prime-field",
+   "glv"
+  ],
+  "bits": 31,
+  "non_anomalous": "pass",
+  "non_supersingular": "pass",
+  "embedding_degree_corpus": 5196,
+  "fold": 4,
+  "j": "1728",
+  "failed": []
+ },
+ {
+  "id": "pf-j1728-b47",
+  "family": "j1728-ordinary",
+  "tags": [
+   "j1728",
+   "ordinary",
+   "cm",
+   "prime-field",
+   "glv"
+  ],
+  "bits": 47,
+  "non_anomalous": "pass",
+  "non_supersingular": "pass",
+  "embedding_degree_corpus": null,
+  "fold": 4,
+  "j": "1728",
+  "failed": []
+ },
+ {
+  "id": "pf-j1728-b511",
+  "family": "j1728-ordinary",
+  "tags": [
+   "j1728",
+   "ordinary",
+   "cm",
+   "prime-field",
+   "glv"
+  ],
+  "bits": 511,
+  "non_anomalous": "pass",
+  "non_supersingular": "pass",
+  "embedding_degree_corpus": null,
+  "fold": 4,
+  "j": "1728",
+  "failed": []
+ },
+ {
+  "id": "pf-j1728-b63",
+  "family": "j1728-ordinary",
+  "tags": [
+   "j1728",
+   "ordinary",
+   "cm",
+   "prime-field",
+   "glv"
+  ],
+  "bits": 63,
+  "non_anomalous": "pass",
+  "non_supersingular": "pass",
+  "embedding_degree_corpus": null,
+  "fold": 4,
+  "j": "1728",
+  "failed": []
+ },
+ {
+  "id": "pf-mov-b15",
+  "family": "mov-smooth",
+  "tags": [
+   "j0",
+   "supersingular",
+   "prime-field",
+   "mov",
+   "smooth-order"
+  ],
+  "bits": 15,
+  "non_anomalous": "pass",
+  "non_supersingular": {
+   "fail": "embedding degree k = 2 \u2264 6 \u2014 MOV/Frey\u2013R\u00fcck reduces ECDLP to DLP in F_{p^2}, solvable by index calculus"
+  },
+  "embedding_degree_corpus": 8,
+  "fold": 2,
+  "j": "0",
+  "failed": [
+   "order_smoothness",
+   "non_supersingular",
+   "orbit_brittleness"
+  ]
+ },
+ {
+  "id": "pf-mov-b24",
+  "family": "mov-smooth",
+  "tags": [
+   "j0",
+   "supersingular",
+   "prime-field",
+   "mov",
+   "smooth-order"
+  ],
+  "bits": 24,
+  "non_anomalous": "pass",
+  "non_supersingular": {
+   "fail": "embedding degree k = 2 \u2264 6 \u2014 MOV/Frey\u2013R\u00fcck reduces ECDLP to DLP in F_{p^2}, solvable by index calculus"
+  },
+  "embedding_degree_corpus": 2,
+  "fold": 2,
+  "j": "0",
+  "failed": [
+   "non_supersingular"
+  ]
+ },
+ {
+  "id": "pf-mov-b31",
+  "family": "mov-smooth",
+  "tags": [
+   "j0",
+   "supersingular",
+   "prime-field",
+   "mov",
+   "smooth-order"
+  ],
+  "bits": 31,
+  "non_anomalous": "pass",
+  "non_supersingular": {
+   "fail": "embedding degree k = 2 \u2264 6 \u2014 MOV/Frey\u2013R\u00fcck reduces ECDLP to DLP in F_{p^2}, solvable by index calculus"
+  },
+  "embedding_degree_corpus": 2,
+  "fold": 2,
+  "j": "0",
+  "failed": [
+   "non_supersingular"
+  ]
+ },
+ {
+  "id": "pf-mov-b47",
+  "family": "mov-smooth",
+  "tags": [
+   "j0",
+   "supersingular",
+   "prime-field",
+   "mov",
+   "smooth-order"
+  ],
+  "bits": 47,
+  "non_anomalous": "pass",
+  "non_supersingular": {
+   "fail": "embedding degree k = 2 \u2264 6 \u2014 MOV/Frey\u2013R\u00fcck reduces ECDLP to DLP in F_{p^2}, solvable by index calculus"
+  },
+  "embedding_degree_corpus": 2,
+  "fold": 2,
+  "j": "0",
+  "failed": [
+   "non_supersingular"
+  ]
+ },
+ {
+  "id": "pf-mov-b64",
+  "family": "mov-smooth",
+  "tags": [
+   "j0",
+   "supersingular",
+   "prime-field",
+   "mov",
+   "smooth-order"
+  ],
+  "bits": 64,
+  "non_anomalous": "pass",
+  "non_supersingular": {
+   "fail": "embedding degree k = 2 \u2264 6 \u2014 MOV/Frey\u2013R\u00fcck reduces ECDLP to DLP in F_{p^2}, solvable by index calculus"
+  },
+  "embedding_degree_corpus": 4,
+  "fold": 2,
+  "j": "0",
+  "failed": [
+   "non_supersingular"
+  ]
+ },
+ {
+  "id": "pf-ssj0-b127",
+  "family": "supersingular-j0",
+  "tags": [
+   "j0",
+   "supersingular",
+   "prime-field",
+   "mov"
+  ],
+  "bits": 127,
+  "non_anomalous": "pass",
+  "non_supersingular": {
+   "fail": "embedding degree k = 2 \u2264 6 \u2014 MOV/Frey\u2013R\u00fcck reduces ECDLP to DLP in F_{p^2}, solvable by index calculus"
+  },
+  "embedding_degree_corpus": null,
+  "fold": 2,
+  "j": "0",
+  "failed": [
+   "non_supersingular"
+  ]
+ },
+ {
+  "id": "pf-ssj0-b19",
+  "family": "supersingular-j0",
+  "tags": [
+   "j0",
+   "supersingular",
+   "prime-field",
+   "mov"
+  ],
+  "bits": 19,
+  "non_anomalous": "pass",
+  "non_supersingular": {
+   "fail": "embedding degree k = 2 \u2264 6 \u2014 MOV/Frey\u2013R\u00fcck reduces ECDLP to DLP in F_{p^2}, solvable by index calculus"
+  },
+  "embedding_degree_corpus": 16,
+  "fold": 2,
+  "j": "0",
+  "failed": [
+   "non_supersingular",
+   "orbit_brittleness"
+  ]
+ },
+ {
+  "id": "pf-ssj0-b255",
+  "family": "supersingular-j0",
+  "tags": [
+   "j0",
+   "supersingular",
+   "prime-field",
+   "mov"
+  ],
+  "bits": 255,
+  "non_anomalous": "pass",
+  "non_supersingular": {
+   "fail": "embedding degree k = 2 \u2264 6 \u2014 MOV/Frey\u2013R\u00fcck reduces ECDLP to DLP in F_{p^2}, solvable by index calculus"
+  },
+  "embedding_degree_corpus": null,
+  "fold": 2,
+  "j": "0",
+  "failed": [
+   "non_supersingular"
+  ]
+ },
+ {
+  "id": "pf-ssj0-b31",
+  "family": "supersingular-j0",
+  "tags": [
+   "j0",
+   "supersingular",
+   "prime-field",
+   "mov"
+  ],
+  "bits": 31,
+  "non_anomalous": "pass",
+  "non_supersingular": {
+   "fail": "embedding degree k = 2 \u2264 6 \u2014 MOV/Frey\u2013R\u00fcck reduces ECDLP to DLP in F_{p^2}, solvable by index calculus"
+  },
+  "embedding_degree_corpus": 4,
+  "fold": 2,
+  "j": "0",
+  "failed": [
+   "non_supersingular"
+  ]
+ },
+ {
+  "id": "pf-ssj0-b60",
+  "family": "supersingular-j0",
+  "tags": [
+   "j0",
+   "supersingular",
+   "prime-field",
+   "mov"
+  ],
+  "bits": 60,
+  "non_anomalous": "pass",
+  "non_supersingular": {
+   "fail": "embedding degree k = 2 \u2264 6 \u2014 MOV/Frey\u2013R\u00fcck reduces ECDLP to DLP in F_{p^2}, solvable by index calculus"
+  },
+  "embedding_degree_corpus": 2,
+  "fold": 2,
+  "j": "0",
+  "failed": [
+   "non_supersingular"
+  ]
+ },
+ {
+  "id": "pf-ssj0-b7",
+  "family": "supersingular-j0",
+  "tags": [
+   "j0",
+   "supersingular",
+   "prime-field",
+   "mov"
+  ],
+  "bits": 7,
+  "non_anomalous": "pass",
+  "non_supersingular": {
+   "fail": "embedding degree k = 2 \u2264 6 \u2014 MOV/Frey\u2013R\u00fcck reduces ECDLP to DLP in F_{p^2}, solvable by index calculus"
+  },
+  "embedding_degree_corpus": 2,
+  "fold": 2,
+  "j": "0",
+  "failed": [
+   "order_smoothness",
+   "non_supersingular",
+   "orbit_brittleness"
+  ]
+ },
+ {
+  "id": "pf-ssj0-b767",
+  "family": "supersingular-j0",
+  "tags": [
+   "j0",
+   "supersingular",
+   "prime-field",
+   "mov"
+  ],
+  "bits": 767,
+  "non_anomalous": "pass",
+  "non_supersingular": {
+   "fail": "embedding degree k = 2 \u2264 6 \u2014 MOV/Frey\u2013R\u00fcck reduces ECDLP to DLP in F_{p^2}, solvable by index calculus"
+  },
+  "embedding_degree_corpus": null,
+  "fold": 2,
+  "j": "0",
+  "failed": [
+   "non_supersingular"
+  ]
+ },
+ {
+  "id": "pf-ssj1728-b191",
+  "family": "supersingular-j1728",
+  "tags": [
+   "j1728",
+   "supersingular",
+   "prime-field",
+   "mov"
+  ],
+  "bits": 191,
+  "non_anomalous": "pass",
+  "non_supersingular": {
+   "fail": "embedding degree k = 2 \u2264 6 \u2014 MOV/Frey\u2013R\u00fcck reduces ECDLP to DLP in F_{p^2}, solvable by index calculus"
+  },
+  "embedding_degree_corpus": null,
+  "fold": 2,
+  "j": "1728",
+  "failed": [
+   "non_supersingular"
+  ]
+ },
+ {
+  "id": "pf-ssj1728-b23",
+  "family": "supersingular-j1728",
+  "error": "timeout>25s (screen cost grows with curve size; not a result)"
+ },
+ {
+  "id": "pf-ssj1728-b383",
+  "family": "supersingular-j1728",
+  "tags": [
+   "j1728",
+   "supersingular",
+   "prime-field",
+   "mov"
+  ],
+  "bits": 383,
+  "non_anomalous": "pass",
+  "non_supersingular": {
+   "fail": "embedding degree k = 2 \u2264 6 \u2014 MOV/Frey\u2013R\u00fcck reduces ECDLP to DLP in F_{p^2}, solvable by index calculus"
+  },
+  "embedding_degree_corpus": null,
+  "fold": 2,
+  "j": "1728",
+  "failed": [
+   "non_supersingular"
+  ]
+ },
+ {
+  "id": "pf-ssj1728-b47",
+  "family": "supersingular-j1728",
+  "tags": [
+   "j1728",
+   "supersingular",
+   "prime-field",
+   "mov"
+  ],
+  "bits": 47,
+  "non_anomalous": "pass",
+  "non_supersingular": {
+   "fail": "embedding degree k = 2 \u2264 6 \u2014 MOV/Frey\u2013R\u00fcck reduces ECDLP to DLP in F_{p^2}, solvable by index calculus"
+  },
+  "embedding_degree_corpus": null,
+  "fold": 2,
+  "j": "1728",
+  "failed": [
+   "non_supersingular"
+  ]
+ },
+ {
+  "id": "pf-ssj1728-b520",
+  "family": "supersingular-j1728",
+  "tags": [
+   "j1728",
+   "supersingular",
+   "prime-field",
+   "mov"
+  ],
+  "bits": 520,
+  "non_anomalous": "pass",
+  "non_supersingular": {
+   "fail": "embedding degree k = 2 \u2264 6 \u2014 MOV/Frey\u2013R\u00fcck reduces ECDLP to DLP in F_{p^2}, solvable by index calculus"
+  },
+  "embedding_degree_corpus": null,
+  "fold": 2,
+  "j": "1728",
+  "failed": [
+   "non_supersingular"
+  ]
+ },
+ {
+  "id": "pf-ssj1728-b7",
+  "family": "supersingular-j1728",
+  "tags": [
+   "j1728",
+   "supersingular",
+   "prime-field",
+   "mov"
+  ],
+  "bits": 7,
+  "non_anomalous": "pass",
+  "non_supersingular": {
+   "fail": "embedding degree k = 2 \u2264 6 \u2014 MOV/Frey\u2013R\u00fcck reduces ECDLP to DLP in F_{p^2}, solvable by index calculus"
+  },
+  "embedding_degree_corpus": 2,
+  "fold": 2,
+  "j": "139",
+  "failed": [
+   "order_smoothness",
+   "non_supersingular",
+   "orbit_brittleness"
+  ]
+ },
+ {
+  "id": "pf-ssj1728-b95",
+  "family": "supersingular-j1728",
+  "tags": [
+   "j1728",
+   "supersingular",
+   "prime-field",
+   "mov"
+  ],
+  "bits": 95,
+  "non_anomalous": "pass",
+  "non_supersingular": {
+   "fail": "embedding degree k = 2 \u2264 6 \u2014 MOV/Frey\u2013R\u00fcck reduces ECDLP to DLP in F_{p^2}, solvable by index calculus"
+  },
+  "embedding_degree_corpus": null,
+  "fold": 2,
+  "j": "1728",
+  "failed": [
+   "non_supersingular"
+  ]
+ },
+ {
+  "id": "pf-twist-main-b19",
+  "family": "twist-insecure",
+  "error": "timeout>25s (screen cost grows with curve size; not a result)"
+ },
+ {
+  "id": "pf-twist-main-b27",
+  "family": "twist-insecure",
+  "tags": [
+   "j-generic",
+   "ordinary",
+   "prime-field",
+   "twist-insecure"
+  ],
+  "bits": 27,
+  "non_anomalous": "pass",
+  "non_supersingular": "pass",
+  "embedding_degree_corpus": 9181510,
+  "fold": 2,
+  "j": "174145152",
+  "failed": []
+ },
+ {
+  "id": "pf-twist-smooth-b19",
+  "family": "twist-insecure-twist",
+  "error": "timeout>25s (screen cost grows with curve size; not a result)"
+ },
+ {
+  "id": "pf-twist-smooth-b27",
+  "family": "twist-insecure-twist",
+  "tags": [
+   "j-generic",
+   "ordinary",
+   "prime-field",
+   "smooth-order",
+   "quadratic-twist"
+  ],
+  "bits": 27,
+  "non_anomalous": "pass",
+  "non_supersingular": "pass",
+  "embedding_degree_corpus": 228,
+  "fold": 2,
+  "j": "174145152",
+  "failed": []
+ },
+ {
+  "id": "ter-j-generic-m1",
+  "family": "ternary",
+  "tags": [
+   "j-generic",
+   "char-3",
+   "prime-field",
+   "ordinary"
+  ],
+  "bits": 1,
+  "non_anomalous": {
+   "fail": "curve is anomalous: #E(F_p) = p \u2014 Smart's attack solves ECDLP in O(1) p-adic operations"
+  },
+  "non_supersingular": "pass",
+  "embedding_degree_corpus": null,
+  "fold": 2,
+  "j": "0",
+  "failed": [
+   "order_size",
+   "order_smoothness",
+   "non_anomalous"
+  ]
+ },
+ {
+  "id": "ter-j0-m1",
+  "family": "ternary",
+  "tags": [
+   "j0",
+   "char-3",
+   "prime-field",
+   "supersingular"
+  ],
+  "bits": 1,
+  "non_anomalous": "pass",
+  "non_supersingular": {
+   "fail": "embedding degree k = 2 \u2264 6 \u2014 MOV/Frey\u2013R\u00fcck reduces ECDLP to DLP in F_{p^2}, solvable by index calculus"
+  },
+  "embedding_degree_corpus": null,
+  "fold": 2,
+  "j": "0",
+  "failed": [
+   "order_size",
+   "order_smoothness",
+   "non_supersingular",
+   "orbit_brittleness"
+  ]
+ },
+ {
+  "id": "volcano-l2-h2-p61-d0-crater",
+  "family": "isogeny-volcano",
+  "tags": [
+   "volcano",
+   "volcano-crater",
+   "ell-2",
+   "prime-field",
+   "ordinary"
+  ],
+  "bits": 5,
+  "non_anomalous": "pass",
+  "non_supersingular": {
+   "fail": "embedding degree k = 1 \u2264 6 \u2014 MOV/Frey\u2013R\u00fcck reduces ECDLP to DLP in F_{p^1}, solvable by index calculus"
+  },
+  "embedding_degree_corpus": 1,
+  "fold": 2,
+  "j": "32",
+  "failed": [
+   "order_size",
+   "order_smoothness",
+   "non_supersingular",
+   "orbit_brittleness"
+  ]
+ },
+ {
+  "id": "volcano-l2-h2-p61-d1-interior",
+  "family": "isogeny-volcano",
+  "tags": [
+   "volcano",
+   "volcano-interior",
+   "ell-2",
+   "prime-field",
+   "ordinary"
+  ],
+  "bits": 5,
+  "non_anomalous": "pass",
+  "non_supersingular": "pass",
+  "embedding_degree_corpus": null,
+  "fold": 2,
+  "j": "4",
+  "failed": [
+   "order_size",
+   "order_smoothness",
+   "orbit_brittleness"
+  ]
+ },
+ {
+  "id": "volcano-l2-h2-p61-d2-floor",
+  "family": "isogeny-volcano",
+  "tags": [
+   "volcano",
+   "volcano-floor",
+   "ell-2",
+   "prime-field",
+   "ordinary"
+  ],
+  "bits": 5,
+  "non_anomalous": "pass",
+  "non_supersingular": "pass",
+  "embedding_degree_corpus": null,
+  "fold": 2,
+  "j": "13",
+  "failed": [
+   "order_size",
+   "order_smoothness",
+   "orbit_brittleness"
+  ]
+ },
+ {
+  "id": "volcano-l2-h3-p73-d0-crater",
+  "family": "isogeny-volcano",
+  "tags": [
+   "volcano",
+   "volcano-crater",
+   "ell-2",
+   "prime-field",
+   "ordinary"
+  ],
+  "bits": 6,
+  "non_anomalous": "pass",
+  "non_supersingular": {
+   "fail": "embedding degree k = 4 \u2264 6 \u2014 MOV/Frey\u2013R\u00fcck reduces ECDLP to DLP in F_{p^4}, solvable by index calculus"
+  },
+  "embedding_degree_corpus": 4,
+  "fold": 4,
+  "j": "49",
+  "failed": [
+   "order_size",
+   "order_smoothness",
+   "non_supersingular",
+   "orbit_brittleness"
+  ]
+ },
+ {
+  "id": "volcano-l2-h3-p73-d1-interior",
+  "family": "isogeny-volcano",
+  "tags": [
+   "volcano",
+   "volcano-interior",
+   "ell-2",
+   "prime-field",
+   "ordinary"
+  ],
+  "bits": 6,
+  "non_anomalous": "pass",
+  "non_supersingular": {
+   "fail": "embedding degree k = 4 \u2264 6 \u2014 MOV/Frey\u2013R\u00fcck reduces ECDLP to DLP in F_{p^4}, solvable by index calculus"
+  },
+  "embedding_degree_corpus": 4,
+  "fold": 2,
+  "j": "22",
+  "failed": [
+   "order_size",
+   "order_smoothness",
+   "non_supersingular",
+   "orbit_brittleness"
+  ]
+ },
+ {
+  "id": "volcano-l2-h3-p73-d2-interior",
+  "family": "isogeny-volcano",
+  "tags": [
+   "volcano",
+   "volcano-interior",
+   "ell-2",
+   "prime-field",
+   "ordinary"
+  ],
+  "bits": 6,
+  "non_anomalous": "pass",
+  "non_supersingular": "pass",
+  "embedding_degree_corpus": 16,
+  "fold": 2,
+  "j": "52",
+  "failed": [
+   "order_size",
+   "order_smoothness",
+   "orbit_brittleness"
+  ]
+ },
+ {
+  "id": "volcano-l2-h3-p73-d3-floor",
+  "family": "isogeny-volcano",
+  "tags": [
+   "volcano",
+   "volcano-floor",
+   "ell-2",
+   "prime-field",
+   "ordinary"
+  ],
+  "bits": 6,
+  "non_anomalous": "pass",
+  "non_supersingular": {
+   "fail": "embedding degree k = 4 \u2264 6 \u2014 MOV/Frey\u2013R\u00fcck reduces ECDLP to DLP in F_{p^4}, solvable by index calculus"
+  },
+  "embedding_degree_corpus": 4,
+  "fold": 2,
+  "j": "7",
+  "failed": [
+   "order_size",
+   "order_smoothness",
+   "non_supersingular",
+   "orbit_brittleness"
+  ]
+ },
+ {
+  "id": "volcano-l3-h2-p61-d0-crater",
+  "family": "isogeny-volcano",
+  "tags": [
+   "volcano",
+   "volcano-crater",
+   "ell-3",
+   "prime-field",
+   "ordinary"
+  ],
+  "bits": 5,
+  "non_anomalous": "pass",
+  "non_supersingular": {
+   "fail": "embedding degree k = 1 \u2264 6 \u2014 MOV/Frey\u2013R\u00fcck reduces ECDLP to DLP in F_{p^1}, solvable by index calculus"
+  },
+  "embedding_degree_corpus": 1,
+  "fold": 6,
+  "j": "0",
+  "failed": [
+   "order_size",
+   "order_smoothness",
+   "non_supersingular",
+   "orbit_brittleness"
+  ]
+ },
+ {
+  "id": "volcano-l3-h2-p61-d1-interior",
+  "family": "isogeny-volcano",
+  "tags": [
+   "volcano",
+   "volcano-interior",
+   "ell-3",
+   "prime-field",
+   "ordinary"
+  ],
+  "bits": 5,
+  "non_anomalous": "pass",
+  "non_supersingular": {
+   "fail": "embedding degree k = 6 \u2264 6 \u2014 MOV/Frey\u2013R\u00fcck reduces ECDLP to DLP in F_{p^6}, solvable by index calculus"
+  },
+  "embedding_degree_corpus": 6,
+  "fold": 2,
+  "j": "23",
+  "failed": [
+   "order_size",
+   "order_smoothness",
+   "non_supersingular",
+   "orbit_brittleness"
+  ]
+ },
+ {
+  "id": "volcano-l3-h2-p61-d2-floor",
+  "family": "isogeny-volcano",
+  "tags": [
+   "volcano",
+   "volcano-floor",
+   "ell-3",
+   "prime-field",
+   "ordinary"
+  ],
+  "bits": 5,
+  "non_anomalous": "pass",
+  "non_supersingular": {
+   "fail": "embedding degree k = 6 \u2264 6 \u2014 MOV/Frey\u2013R\u00fcck reduces ECDLP to DLP in F_{p^6}, solvable by index calculus"
+  },
+  "embedding_degree_corpus": 6,
+  "fold": 2,
+  "j": "7",
+  "failed": [
+   "order_size",
+   "order_smoothness",
+   "non_supersingular",
+   "orbit_brittleness"
+  ]
+ }
+]
