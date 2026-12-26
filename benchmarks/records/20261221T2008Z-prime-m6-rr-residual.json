@@ -1,0 +1,73 @@
+{
+  "branch": "codex/prime-m6-rr-residual-20261221",
+  "closed_utc": "2026-12-21T20:19:27+00:00",
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "/usr/bin/time -l -o experiments/prime-m6-rr-residual-20261221/rss.txt python3 experiments/prime-m6-rr-residual-20261221/screen.py > experiments/prime-m6-rr-residual-20261221/raw.jsonl"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T20:09:03+00:00",
+      "wall_s": 3.1
+    }
+  ],
+  "commit": "d14aa96185e642f476b82b0f92326d4fe561899f",
+  "commit_dirty": false,
+  "created_utc": "2026-12-21T20:08:43+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261221T2008Z-prime-m6-rr-residual",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 24576,
+      "name": "independently_replayed_residual_parity",
+      "note": "All frozen toy-panel roots and transcript hashes match an independent Riemann-Roch norm implementation; no ECDLP performance claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 24576.0
+    }
+  ],
+  "problem": "ic:prime-m6-rr-residual",
+  "raw": [
+    {
+      "bytes": 7204,
+      "path": "experiments/prime-m6-rr-residual-20261221/raw.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/f1/f1e0d0d48049c5e6758300bb899be59b63aabf8a9ee189f1758708e6005d340c",
+      "sha256": "f1e0d0d48049c5e6758300bb899be59b63aabf8a9ee189f1758708e6005d340c",
+      "uploaded": false
+    },
+    {
+      "bytes": 777,
+      "path": "experiments/prime-m6-rr-residual-20261221/rss.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/d9/d9ac0085893c4739dfbc6014e211d9301437096528cf171ca3c630396a8b3437",
+      "sha256": "d9ac0085893c4739dfbc6014e211d9301437096528cf171ca3c630396a8b3437",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "experiments/prime-m6-rr-residual-20261221/REPORT.pdf",
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-rr-residual",
+  "status": "measured",
+  "summary": "An explicit L(7O) norm-cofactor residual-root routine matches direct subtraction on all 24576 probes but costs 3.1-4.0 times as many Fp M+S in the optimistic B-hit proxy; enumerative B-hit probes retain an Omega(r) term.",
+  "validation": null
+}

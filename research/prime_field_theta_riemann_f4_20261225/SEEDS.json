@@ -1,0 +1,90 @@
+{
+  "experiment-seeds/v1": {
+    "created": "2026-12-25T17:30:00Z",
+    "study_id": "PRIME-THETA-RIEMANN-F4-20261225",
+    "protocol": "PROTOCOL.md",
+    "prng": {
+      "name": "splitmix64",
+      "version": "1"
+    },
+    "root": "c4f19e82b7a035d6e1084c2f95a3d7106b8e24a1f3c9d0572a6e81b4c3d5902f",
+    "derivation": "every child stream is seeded by the first 8 bytes, big-endian, of SHA256(\"<stream-name>\" || root)",
+    "streams": {
+      "panel1_pairs": "SHA256(\"panel1_pairs:<model>:<p>\" || root) -> splitmix64; 1000 random subgroup pairs (P, Q) in (G\\{O})^2",
+      "panel2_instances": "SHA256(\"panel2_instances:<model>:<p>:<B>:<rep>\" || root) -> splitmix64; |B| distinct subgroup base points and planted target Q = P1 + P2 + P3 not in F_B",
+      "panel2_rho": "SHA256(\"panel2_rho:<model>:<p>\" || root) -> splitmix64; W=16 branch table and 30 cycle-free Pollard rho targets",
+      "panel3_yield": "SHA256(\"panel3_yield:<model>:<p>\" || root) -> splitmix64; 2000 random subgroup targets and 5 uniform random subgroup base nulls",
+      "panel3_e2e": "SHA256(\"panel3_e2e:<model>:<p>\" || root) -> splitmix64; cold DLP target scalar k in [2, N-2] and relation search stream"
+    },
+    "panel1_pairs_per_curve": 1000,
+    "panel2_primes": [103, 307, 1009, 4099],
+    "panel2_fb_sizes": [4, 6, 8],
+    "panel2_replicates_by_fb": {
+      "4": 2,
+      "6": 2,
+      "8": 1
+    },
+    "panel2_rho_trials": 30,
+    "panel2_rho_walks_w": 16,
+    "panel3_targets": 2000,
+    "panel3_null_draws": 5,
+    "curves_panel2": [
+      {
+        "p": 103,
+        "bits": 7,
+        "hessian": { "d": 5, "cofactor": 9, "n": 13, "order": 117, "a": 70, "b": 90, "j": 3 },
+        "mumford4": { "a_th": 1, "c_th": 3, "beta": 18, "cofactor": 8, "n": 11, "order": 88, "a": 69, "b": 12, "j": 99 }
+      },
+      {
+        "p": 307,
+        "bits": 9,
+        "hessian": { "d": 10, "cofactor": 9, "n": 37, "order": 333, "a": 149, "b": 136, "j": 199 },
+        "mumford4": { "a_th": 1, "c_th": 7, "beta": 215, "cofactor": 8, "n": 41, "order": 328, "a": 29, "b": 41, "j": 258 }
+      },
+      {
+        "p": 1009,
+        "bits": 10,
+        "hessian": { "d": 2, "cofactor": 9, "n": 109, "order": 981, "a": 145, "b": 438, "j": 935 },
+        "mumford4": { "a_th": 1, "c_th": 31, "beta": 190, "cofactor": 16, "n": 61, "order": 976, "a": 719, "b": 492, "j": 782 }
+      },
+      {
+        "p": 4099,
+        "bits": 13,
+        "hessian": { "d": 3, "cofactor": 9, "n": 467, "order": 4203, "a": 1264, "b": 1576, "j": 3683 },
+        "mumford4": { "a_th": 1, "c_th": 9, "beta": 1230, "cofactor": 8, "n": 509, "order": 4072, "a": 3395, "b": 3835, "j": 18 }
+      }
+    ],
+    "curves_ladder_10_18b": [
+      {
+        "p": 1019,
+        "bits": 10,
+        "hessian": { "d": 3, "cofactor": 3, "n": 337, "order": 1011, "a": 222, "b": 603, "j": 532 },
+        "mumford4": { "a_th": 1, "c_th": 27, "beta": 94, "cofactor": 8, "n": 127, "order": 1016, "a": 839, "b": 574, "j": 219 }
+      },
+      {
+        "p": 4079,
+        "bits": 12,
+        "hessian": { "d": 8, "cofactor": 3, "n": 1373, "order": 4119, "a": 1892, "b": 2998, "j": 2566 },
+        "mumford4": { "a_th": 1, "c_th": 46, "beta": 1181, "cofactor": 8, "n": 509, "order": 4072, "a": 2426, "b": 1169, "j": 1035 }
+      },
+      {
+        "p": 16319,
+        "bits": 14,
+        "hessian": { "d": 19, "cofactor": 3, "n": 5417, "order": 16251, "a": 2133, "b": 1604, "j": 1502 },
+        "mumford4": { "a_th": 1, "c_th": 53, "beta": 4463, "cofactor": 8, "n": 2063, "order": 16504, "a": 14114, "b": 10378, "j": 412 }
+      },
+      {
+        "p": 65519,
+        "bits": 16,
+        "hessian": { "d": 56, "cofactor": 3, "n": 21871, "order": 65613, "a": 5019, "b": 52154, "j": 41198 },
+        "mumford4": { "a_th": 1, "c_th": 29, "beta": 8567, "cofactor": 8, "n": 8191, "order": 65528, "a": 29134, "b": 36129, "j": 8850 }
+      },
+      {
+        "p": 262139,
+        "bits": 18,
+        "hessian": { "d": 2, "cofactor": 3, "n": 87587, "order": 262761, "a": 261275, "b": 256523, "j": 22450 },
+        "mumford4": { "a_th": 1, "c_th": 35, "beta": 74546, "cofactor": 8, "n": 32833, "order": 262664, "a": 109325, "b": 180788, "j": 207211 }
+      }
+    ]
+  }
+}

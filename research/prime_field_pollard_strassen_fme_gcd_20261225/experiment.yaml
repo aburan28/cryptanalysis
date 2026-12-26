@@ -1,0 +1,192 @@
+schema: crypto.experiment/v1
+id: EXP-PSFG-001
+version: 1
+title: Pollard-Strassen O(N^(1/4)) subproduct-tree FME and Half-GCD vs prime-order E(F_p) BSGS and S_3 batching
+status: draft
+owner: antigravity-wave54c
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - pollard-strassen
+  - subproduct-tree
+  - fast-multipoint-evaluation
+  - half-gcd
+  - semaev-s3
+  - lean4
+links:
+  protocol: research/prime_field_pollard_strassen_fme_gcd_20261225/PROTOCOL.md
+  results: research/prime_field_pollard_strassen_fme_gcd_20261225/REPORT.md
+question:
+  summary: >-
+    Test rigorously why Pollard-Strassen subproduct-tree FME and polynomial Half-GCD
+    achieve O(N^(1/4) log^2 N) on integer factoring yet fail to beat O(N^(1/2)) hash BSGS
+    or W=16 Pollard rho on prime-order E(F_p) ECDLP and S_3 m=2 batching [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does our zero-dep Rust subproduct-tree FME Pollard-Strassen engine factor 20/20
+        balanced 24..40b semiprimes with OLS ops slope in [0.24, 0.35] vs ~0.50 for trial
+        division and beat trial division on 32..40b semiprimes [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 20 NTT-friendly prime-order E(F_p) curves (14..22b), do fme_bsgs_poly, fme_gcd_poly,
+        sub_sqrt_fme (B=N^(1/4)), and s3_fme_m2 all fail to beat hash_bsgs and W=16 Pollard rho
+        in ops30, wall time, and OLS scaling exponent [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Can the AM-GM square-root gap between N^(1/4) factoring and N^(1/2) prime-order ECDLP,
+        subproduct-tree degree conservation, and bidirectional GCD root characterization be
+        proved in zero-dep core Lean 4 v4.34.1 with >= 35 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Pollard-Strassen FME recovers 20/20 exact semiprime factors (24..40b) with OLS ops
+        slope in [0.24, 0.35] vs [0.47, 0.53] for trial division and beats trial division
+        on 32..40b semiprimes [pcc:unverified].
+      confidence: 0.96
+    - id: P2
+      about: [Q2]
+      text: >-
+        Both fme_bsgs_poly and fme_gcd_poly verify 20/20 solves on 14..22b NTT-friendly E(F_p)
+        curves with OLS ops30 slopes >= 0.50 (specifically [0.52, 0.68]) and lose strictly to
+        hash_bsgs and pollard_rho_w16 in ops30 and wall time on all 20/20 curves [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q2]
+      text: >-
+        Sub-sqrt(N) B=N^(1/4) sub_sqrt_fme forces M=ceil(N/B) ~ N^(3/4) giant steps with
+        OLS ops30 slope in [0.72, 0.85], strictly worse than balanced sqrt(N) [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q2]
+      text: >-
+        NTT-batched Semaev S_3 m=2 decomposition (s3_fme_m2) verifies 20/20 solves and
+        S_3(x_1,r,x_Q)=0 with OLS ops30 slope >= 0.50 and loses strictly to hash_bsgs and
+        pollard_rho_w16 on all 20/20 curves [pcc:unverified].
+      confidence: 0.97
+    - id: P5
+      about: [Q2]
+      text: >-
+        hash_bsgs (20/20) and W=16 pollard_rho_w16 (80/80 across 4 targets/curve) both scale
+        with OLS ops30 slope in [0.46, 0.54], with rho using O(1) memory (< 2 KiB) [pcc:unverified].
+      confidence: 0.98
+    - id: P6
+      about: [Q3]
+      text: >-
+        lean/PollardStrassenFmeGcd.lean compiles cleanly under leanprover/lean4:v4.34.1 in
+        < 5 s with >= 35 theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-pollard-strassen-fme-gcd-20261225
+paths:
+  root: research/prime_field_pollard_strassen_fme_gcd_20261225
+  out: research/prime_field_pollard_strassen_fme_gcd_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep NTT/FME/Half-GCD crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_pollard_strassen_fme_gcd_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_pollard_strassen_fme_gcd_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1 and 2 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_pollard_strassen_fme_gcd_20261225/native/target/release/prime_ps_fme_gcd
+      - --seeds
+      - research/prime_field_pollard_strassen_fme_gcd_20261225/SEEDS.json
+      - --out
+      - research/prime_field_pollard_strassen_fme_gcd_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_pollard_strassen_fme_gcd_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        20/20 balanced 24..40b semiprimes factor cleanly, Pollard-Strassen OLS ops slope
+        is in [0.24, 0.35] vs ~0.50 trial division, and Pollard-Strassen beats trial
+        division on 32..40b semiprimes [pcc:unverified].
+      verdict: >-
+        Positive control confirmed: subproduct-tree FME genuinely achieves O(N^(1/4) log^2 N)
+        when the target search space has size sqrt(N) [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        All 120 matched ECDLP solves and 80 Pollard rho solves verify [k_rec]G==Q,
+        fme_bsgs_poly, fme_gcd_poly, and s3_fme_m2 all scale >= 0.50 and lose strictly
+        to hash_bsgs and pollard_rho_w16 on 20/20 curves, and sub_sqrt_fme scales in
+        [0.72, 0.85] [pcc:unverified].
+      verdict: >-
+        Negative ECDLP result confirmed: Pollard-Strassen FME and Half-GCD cannot break
+        the O(N^(1/2)) prime-order ECDLP barrier and incur strict polylogarithmic overhead
+        over hash BSGS and O(1)-memory Pollard rho [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 5 s with >= 35 theorems, 0 sorry, and standard
+        axioms only [pcc:unverified].
+      verdict: >-
+        AM-GM square-root gap, subproduct-tree degree conservation, and GCD root
+        characterization certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1 semiprime fails exact factor recovery p*q==N.
+    - Any NTT vs schoolbook, FME vs Horner, or Half-GCD vs Euclidean GCD discrepancy occurs.
+    - Any Panel 2 ECDLP solve fails [k_rec]G==Q or S_3(x_1,r,x_Q)==0 verification.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_pollard_strassen_fme_gcd_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_pollard_strassen_fme_gcd_20261225/REPORT.md
+    - research/prime_field_pollard_strassen_fme_gcd_20261225/REPORT.svg
+    - research/prime_field_pollard_strassen_fme_gcd_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-pollard-strassen-fme-gcd
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

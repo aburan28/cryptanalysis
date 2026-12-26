@@ -1,4 +1,10 @@
 # Keep hashed source snapshots and raw logs byte-identical to their receipts.
+research/prime_m6_displacement_20261222/**/*.pdf binary
+research/prime_m6_displacement_20261222/*.pdf binary
+research/prime_m6_displacement_20261222/**/*.png binary
+research/prime_m6_displacement_20261222/*.png binary
+research/prime_m6_displacement_20261222/**/*.svg -whitespace
+research/prime_m6_displacement_20261222/*.svg -whitespace
 experiments/factor-base-yield/run-002/sources/toy_group.py whitespace=-blank-at-eof
 experiments/shifted-base-geometry/autolab-followup-20260924/s3-root-tests.stdout.txt whitespace=-blank-at-eof
 ecc2k130/runner/research/kernelagent-20261014/*.log whitespace=-blank-at-eol
@@ -10,8 +16,10 @@ experiments/shifted-base-geometry/solver-smoke.json linguist-generated=true
 
 # The generated hashed-ECDL report contains PDF binary streams.
 docs/hashed-ecdl.pdf binary
+research/prime_m6_multiplier_closure_20261222/REPORT.pdf binary
 research/xedni_lift_relations_20261209/*.pdf binary
 research/xedni_rank_controlled_relations_20261210/*.pdf binary
+research/prime_m6_local_swap_20261222/*.pdf binary
 
 # Immutable Git protocol byte captures pinned by PCC-20261113-0aa36b.
 # Their original space/tab records and server trailing spaces are data.
@@ -145,6 +153,7 @@ experiments/chained-transfer-lp-presentation-01/historical-01/src/original_count
 experiments/chained-transfer-relation-diagnostics-03/evidence/exact-source-publication-01/normal-branch/push.log -whitespace
 
 experiments/chained-transfer-lp-presentation-01/report-historical-adapter-01/REPORT.pdf binary
+research/prime_m6_dual_line_20261222/REPORT.pdf binary
 experiments/chained-transfer-lp-presentation-01/report-historical-adapter-01/adapter.svg -whitespace
 experiments/chained-transfer-lp-presentation-01/evidence/complete-CI-runtime-normal-publication-03/push.log -whitespace
 experiments/chained-transfer-lp-presentation-01/evidence/population-driver-metadata-and-input-bytes-02/entire-actual-population-source/phases-01.sh -whitespace
@@ -160,4 +169,13 @@ experiments/chained-transfer-lp-presentation-01/evidence/whole-compiler-source-s
 
 experiments/chained-transfer-lp-presentation-01/evidence/portable-runtime-source-primary-review-03/installed-checkout-help.txt -whitespace
 
+research/prime_m6_streaming_tree_20261222/REPORT.pdf binary
+
 experiments/chained-transfer-lp-presentation-01/evidence/portable-runtime-source-primary-review-03/installed-sparse-checkout-help.txt -whitespace
+
+# Generated artifacts for the explicit triple-sum materialization gate.
+benchmarks/progress/progress.pdf binary
+benchmarks/progress/progress.svg -whitespace
+research/prime_m6_triple_sum_materialization_20261222/*.pdf binary
+research/prime_m6_triple_sum_materialization_20261222/*.png binary
+research/prime_m6_triple_sum_materialization_20261222/*.svg -whitespace

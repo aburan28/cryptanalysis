@@ -1,0 +1,135 @@
+schema: crypto.experiment/v1
+id: EXP-ODD-PRIME-GHS-COVER-FLOOR-001
+version: 1
+title: "Odd-Characteristic Prime-Degree GHS Cover Genus Floors, 2-Torsion Classification, Stratified Census, & Charged Isogeny-Walk Reach"
+status: draft
+owner: wave50c-odd-prime-ghs-cover-floor
+created: "2026-12-25"
+tags:
+  - ecdlp
+  - weil-descent
+  - ghs-cover
+  - genus-floor
+  - isogeny-walk
+  - lean4
+links:
+  protocol: research/odd_prime_ghs_cover_floor_20261225/PROTOCOL.md
+  results: research/odd_prime_ghs_cover_floor_20261225/REPORT.md
+question:
+  summary: >-
+    Resolve LEAD-TRF-odd-prime-ghs-cover-floor (EXP-PEXT-212d5c, H-PEXT-d536a1,
+    IDEA-20261024-7be1c6, IDEA-20261024-d84f20) by certifying exact odd-char
+    prime-degree (n in {3, 5, 7, 11}) GHS cover genus floors across all 2-torsion
+    and T != 0 degree-2 branch types, completing the n = 7 exhaustive/stratified
+    census (q in {3, 5, 7, 11}) and q = 3 exact full-structure verification,
+    charging the isogeny walk against Pollard rho under M0/M1/M2, and proving
+    non-transfer to prime-field E(F_p) in core Lean 4.
+  questions:
+    - id: Q1
+      text: "What are the exact F_2[x]/(x^n - 1) cyclic-module spectra and Riemann-Hurwitz genus floors for n in {3, 5, 7, 11} across split, Z/2, odd, and T != 0 branch types, and does the char-2 control match?"
+    - id: Q2
+      text: "Do exhaustive n = 7 enumerations (q in {3, 5, 7, 11}), the 50,000-class stratified q = 11 census, and the exact q = 3 stratified full-structure census confirm g >= 7, Theta(q^-3) density, and 0 floor violations?"
+    - id: Q3
+      text: "When the isogeny-walk reach cost is charged on live n = 5, 7 isogeny graphs and priced under M0/M1/M2 at 259b (q = 2^37, n = 7), what are the exact obstructions and does any gain transfer to prime-field E(F_p)?"
+    - id: Q4
+      text: "Can the F_2[x] factorizations, orbit dichotomies, cyclic-code non-hyperellipticity, genus floors, prime-field n = 1 non-descent, and M0/M1/M2 inequalities be machine-checked with 0 sorry in core Lean 4?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "Exact split floors g = 3, 5, 7, 1793 at n = 3, 5, 7, 11; non-x-line T != 0 floors 3, 25, 161, 4609; char-2 magic-number counts exact across all 2,113,661 elements at N = 7, 14, 21 [pcc:unverified]."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "Exact n = 7 split hits 147/365 (q=3), 1253/13021 (q=5), 4782/137258 (q=7), and Theta(q^-3) at q = 11 with 0 non-split hits, 0 covers with g < 7, 100% P7 agreement, and 0% hyperelliptic (3,7) covers [pcc:unverified]."
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: "0 hits when 4 does not divide #E(K); v_2 = 2 parity obstruction at q = 3 mod 4; charged walk O(q^3) loses to rho at n = 5 and dominates genus-7 IC by > 40 bits at 259b; transfers_to_prime_field_fp: false [pcc:unverified]."
+      confidence: 0.98
+    - id: P4
+      about: [Q4]
+      text: "OddPrimeGhsCoverFloor.lean builds cleanly with >= 40 constructive theorems, 0 sorry, and standard axioms only [pcc:unverified]."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/odd-prime-ghs-cover-floor-20261225
+paths:
+  root: research/odd_prime_ghs_cover_floor_20261225
+  out: research/odd_prime_ghs_cover_floor_20261225/results
+steps:
+  - id: build-native
+    title: "Build release Rust harness for Panels 1-3"
+    scope: once
+    runs_on: controller
+    cwd: research/odd_prime_ghs_cover_floor_20261225/native
+    argv: ["cargo", "build", "--release"]
+    timeout_s: 180
+  - id: run-panels
+    title: "Execute Panels 1-3 and emit JSON/CSV artifacts"
+    scope: once
+    runs_on: controller
+    needs: [build-native]
+    argv:
+      - research/odd_prime_ghs_cover_floor_20261225/native/target/release/odd-prime-ghs-cover-floor
+      - "--seeds"
+      - research/odd_prime_ghs_cover_floor_20261225/SEEDS.json
+      - "--out-dir"
+      - research/odd_prime_ghs_cover_floor_20261225/results
+    timeout_s: 120
+    evidence: true
+    outputs:
+      - research/odd_prime_ghs_cover_floor_20261225/results/summary.json
+  - id: verify-lean
+    title: "Build core Lean 4 formalization"
+    scope: once
+    runs_on: controller
+    cwd: research/odd_prime_ghs_cover_floor_20261225/lean
+    argv: ["lake", "build"]
+    timeout_s: 180
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-cpu
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+      est_hourly_usd: 0
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2, Q3, Q4]
+      when: "All positive controls pass at 100%, 0 floor violations across all panels, Theta(q^-3) density confirmed across q in {3,5,7,11}, charged walk/obstruction accounting complete, Lean builds with 0 sorry, and transfers_to_prime_field_fp is false [pcc:unverified]."
+      verdict: "floors-certified-and-prime-transfer-refuted"
+    - id: R2
+      about: [Q1, Q2]
+      when: "Any reproducible counterexample violates a derived genus floor or exhibits a non-split genus-7 cover [pcc:unverified]."
+      verdict: "floor-counterexample-detected"
+  censoring:
+    - "Any single live isogeny walk exceeding 4,096 steps is recorded censored at 4,096."
+reporting:
+  results_file: research/odd_prime_ghs_cover_floor_20261225/REPORT.md
+  required_artifacts:
+    - research/odd_prime_ghs_cover_floor_20261225/REPORT.md
+    - research/odd_prime_ghs_cover_floor_20261225/REPORT.svg
+    - research/odd_prime_ghs_cover_floor_20261225/REPORT.pdf
+    - research/odd_prime_ghs_cover_floor_20261225/results/summary.json
+  visuals: true
+agent:
+  executor_model: gemini-2.5-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

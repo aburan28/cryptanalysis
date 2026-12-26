@@ -38,7 +38,7 @@ env:
 
 jobs:
   bl-arm:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-24.04' }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@v7
@@ -121,11 +121,13 @@ jobs:
           sha256sum "$EXPERIMENT/protocol.json" | tee "$N83_RECEIPT_DIR/frozen.sha256"
           python3 "$EXPERIMENT/run_job.py" --print-schedule > "$N83_RECEIPT_DIR/schedule.jsonl"
 
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.RUSTUP_TOOLCHAIN }}
       - name: Install the pinned toolchain, build and test
         shell: bash
         run: |
           set -euo pipefail
-          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
           rustc --version | tee "$N83_RECEIPT_DIR/rustc.txt"
           (cd "$EXPERIMENT" && cargo test --release --locked --bins 2>&1 | tee "$N83_RECEIPT_DIR/cargo-test.txt")
           (cd "$EXPERIMENT" && cargo build --release --locked)
@@ -220,7 +222,7 @@ jobs:
           name: n83-bl-arm-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/n83-bl-arm/
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 7
 
       - name: Preserve the stored BL table (table.bin, SHA-256 in the receipt)
         if: always()
@@ -229,5 +231,5 @@ jobs:
           name: n83-bl-arm-table-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/n83-bl-arm-table/
           if-no-files-found: ignore
-          retention-days: 30
+          retention-days: 7
           compression-level: 0

@@ -1,0 +1,8 @@
+'NonAutQuotient.charged_work_sq_ge' depends on axioms: [propext]
+'NonAutQuotient.charged_work_div_ge' depends on axioms: [propext]
+'NonAutQuotient.charged_work_strictly_worse' does not depend on any axioms
+'NonAutQuotient.aut_unit_cost_strictly_better' does not depend on any axioms
+'NonAutQuotient.charged_work_ge_sqrtN' depends on axioms: [propext]
+'NonAutQuotient.invariant_poly_deg_ge_half_H' does not depend on any axioms
+'NonAutQuotient.no_deg8_invariant_above_17' depends on axioms: [propext, Quot.sound]
+'NonAutQuotient.root_budget_le_deg' depends on axioms: [propext, Quot.sound]

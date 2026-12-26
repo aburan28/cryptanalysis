@@ -25,7 +25,7 @@ env:
 
 jobs:
   diag:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-24.04' }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
@@ -50,6 +50,9 @@ jobs:
           fi
           python3 tools/artifacts/artifacts.py pull --jobs 16 experiments/volcano-n19-native-tau6-v2-20261019
 
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.RUSTUP_TOOLCHAIN }}
       - name: Build and test the v2 native library
         shell: bash
         run: |
@@ -58,7 +61,6 @@ jobs:
           mkdir -p "$rd/lib"
           echo "N19_DIAG=$rd" >> "$GITHUB_ENV"
           export CARGO_TARGET_DIR="$RUNNER_TEMP/n19diag-cargo"
-          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
           rustc --version | tee "$rd/rustc.txt"
           (cd "$V2/native" && cargo test --release --locked 2>&1 | tee "$rd/cargo-test.txt")
           (cd "$V2/native" && cargo build --release --locked)
@@ -84,4 +86,4 @@ jobs:
           name: n19-native-s0-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/n19diag
           if-no-files-found: warn
-          retention-days: 90
+          retention-days: 7

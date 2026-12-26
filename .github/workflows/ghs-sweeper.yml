@@ -5,7 +5,6 @@ on:
     branches: [main]
     paths:
       - 'experiments/ghs-sweeper/**'
-      - '.github/workflows/ghs-sweeper.yml'
   push:
     branches: [main]
     paths:
@@ -16,9 +15,16 @@ on:
 permissions:
   contents: read
 
+# A newer push to the same pull request cancels this workflow's run for the
+# older commit. Every other event (push, schedule, dispatch) gets a group of
+# its own and is never cancelled, so a run that records results is never lost.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   check:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
@@ -30,9 +36,12 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.ARTIFACTS_AWS_SECRET_ACCESS_KEY }}
           AWS_REGION: ${{ vars.ARTIFACTS_AWS_REGION || 'us-west-2' }}
         run: python3 tools/artifacts/artifacts.py pull --jobs 16 experiments/ghs-sweeper
-      - name: Install stable Rust with formatting and lint tools
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+          components: rustfmt,clippy
+      - name: Pin RUSTUP_TOOLCHAIN for later steps
         run: |
-          rustup toolchain install stable --profile minimal --component rustfmt --component clippy
           echo 'RUSTUP_TOOLCHAIN=stable' >> "$GITHUB_ENV"
       - name: Formatting
         run: cargo fmt --manifest-path experiments/ghs-sweeper/Cargo.toml -- --check

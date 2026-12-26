@@ -1,0 +1,57 @@
+{
+  "study_id": "PRIME-BGG-TROPICAL-BSG-20261225",
+  "seed_version": 1,
+  "master_seed": 202612254803,
+  "rng": "splitmix64",
+  "panel1_bgg": {
+    "seed": 480301,
+    "curve_count": 32,
+    "bit_bands": [10, 12, 14, 16, 18],
+    "j_stratification": {
+      "j0_prime_order": 8,
+      "j1728_min_cofactor": 8,
+      "generic_prime_order": 16
+    },
+    "fb_degree": 2,
+    "s3_max_strand": 6,
+    "s4_sym_max_strand": 5,
+    "s4_raw_max_strand": 14
+  },
+  "panel2_tropical_bkk": {
+    "seed": 480302,
+    "primes": [307, 1009, 4099],
+    "fb_sizes": [4, 6, 8],
+    "j_classes": ["j0", "j1728", "generic"],
+    "cayley_lift_seed": 48030299,
+    "toric_ctrl_degree": 8,
+    "monomial_orders": ["x_123", "x_312", "e_123", "e_321"]
+  },
+  "panel3_bsg_energy": {
+    "seed": 480303,
+    "curve_count": 48,
+    "bit_plan": [
+      {"bits": 12, "curves": 10},
+      {"bits": 14, "curves": 10},
+      {"bits": 16, "curves": 10},
+      {"bits": 18, "curves": 10},
+      {"bits": 20, "curves": 8}
+    ],
+    "regimes": ["n_pow_1_3", "n_pow_1_2"],
+    "null_draws_per_cell": 8,
+    "families": [
+      "interval_x",
+      "arith_prog_x",
+      "qr_subgroup_x",
+      "small_y",
+      "velu_isogeny_image",
+      "planted_group_ap",
+      "random_subset_null"
+    ],
+    "rho_branches": 16,
+    "rho_seed": 48030316
+  },
+  "panel4_lean": {
+    "toolchain": "leanprover/lean4:v4.34.1",
+    "min_theorems": 32
+  }
+}

@@ -1,0 +1,5 @@
+name = "odd_ghs_floor"
+defaultTargets = ["OddGhsFloor"]
+
+[[lean_lib]]
+name = "OddGhsFloor"

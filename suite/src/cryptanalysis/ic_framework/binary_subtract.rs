@@ -24,6 +24,10 @@ pub struct BinarySubtractOracle {
     /// test only when this holds.
     soa: bool,
     sums: Vec<FastPoint>,
+    /// Increment 16: the SoA path's block abscissae as a contiguous
+    /// `u64` vector — the probe scans it directly instead of scanning
+    /// constructed `FastPoint`s.
+    sums_x: Vec<u64>,
     slopes: Vec<u64>,
     scratch: BatchScratch,
     block: usize,
@@ -60,6 +64,7 @@ impl BinarySubtractOracle {
             minus_y: Vec::new(),
             soa: false,
             sums: Vec::new(),
+            sums_x: Vec::new(),
             slopes: Vec::new(),
             scratch: BatchScratch::default(),
             block: 32,
@@ -178,6 +183,7 @@ impl DecompositionOracle<BinaryGroup<'_>> for BinarySubtractOracle {
         // scratch growth still occurs inside the charged decomposition phase.
         self.sums.reserve(self.block.min(fb.points.len()));
         self.slopes.reserve(self.block.min(fb.points.len()));
+        self.sums_x.reserve(self.block.min(fb.points.len()));
         self.blocks = 0;
         self.lanes = 0;
         self.x_tests = 0;

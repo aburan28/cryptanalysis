@@ -1,0 +1,6 @@
+name = "walshHardcoreHnpConversion"
+version = "0.1.0"
+defaultTargets = ["WalshHardcoreHnpConversion"]
+
+[[lean_lib]]
+name = "WalshHardcoreHnpConversion"

@@ -3,7 +3,6 @@ name: CT141 admitted original/reuse native pricing (manual only)
 on:
   pull_request:
     paths:
-      - '.github/workflows/ct141-admitted-price.yml'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/ct141_admitted_run.sh'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/CT141_ADMITTED_NATIVE_PROTOCOL.md'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/CT142_RECEIPT_PROTOCOL.md'
@@ -22,10 +21,17 @@ on:
         default: DENIED
 permissions:
   contents: read
+# A newer push to the same pull request cancels this workflow's run for the
+# older commit. Every other event (push, schedule, dispatch) gets a group of
+# its own and is never cancelled, so a run that records results is never lost.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   source-guard:
     if: ${{ github.event_name == 'pull_request' }}
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-24.04' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 3
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
@@ -79,7 +85,7 @@ jobs:
           echo 'SOURCE GATE ONLY: no Cargo execution or scientific result'
   admitted-native-price:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.admission == 'APPROVED_CPU_ONLY_CT141' }}
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-24.04' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 50
     steps:
       - name: Require owner-controlled approval before any checkout
@@ -184,6 +190,9 @@ jobs:
             --out experiments/chained-transfer-public-target/fixed-jacobian-chain-reuse-01 > ct141-evidence/derivative.json
           python3 -S experiments/chained-transfer-public-target/norm-point-reuse-01/compare_norm_reuse.py --self-test \
             > ct141-evidence/reuse-self-test.txt
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.99.1
       - name: Pinned toolchain and admitted bounded four-process native pricing
         shell: bash
         env:
@@ -191,8 +200,6 @@ jobs:
           CT126_BENCH_ADMITTED: 'yes'
         run: |
           set -euo pipefail
-          rustup toolchain install 1.99.1 --profile minimal
-          rustup default 1.99.1
           p="$GITHUB_WORKSPACE/experiments/chained-transfer-public-target/primitive-pricing-01/ct141_admitted_run.sh"
           bash -n "$p"
           bash "$p" "$GITHUB_WORKSPACE/ct141-evidence/native"
@@ -203,4 +210,4 @@ jobs:
         with:
           name: ct141-original-reuse-native-pricing-unsigned
           path: ct141-evidence/
-          retention-days: 30
+          retention-days: 7

@@ -1,0 +1,6 @@
+name = "pollardStrassenFmeGcd"
+version = "0.1.0"
+defaultTargets = ["PollardStrassenFmeGcd"]
+
+[[lean_lib]]
+name = "PollardStrassenFmeGcd"

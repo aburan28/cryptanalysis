@@ -1,0 +1,156 @@
+{
+  "branch": "research/prime-coppersmith-semaev-roots-20261225",
+  "closed_utc": "2026-12-25T19:58:46+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_coppersmith_semaev_roots_20261225/native/target/release/prime_coppersmith_semaev",
+        "--seeds",
+        "research/prime_field_coppersmith_semaev_roots_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-coppersmith-semaev-roots/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T19:55:48+00:00",
+      "wall_s": 11.344
+    }
+  ],
+  "commit": "4801fc562e7f55e53e955300d509f56717a1e8ff",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T19:55:48+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-coppersmith-semaev-roots"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1955Z-prime-coppersmith-semaev-roots",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 60,
+      "name": "s3_sym_pos_control_rate",
+      "note": "Live S_3^sym Coppersmith LLL + resultant/CZ recovery at delta=0.08 across 12 curves (28..40b), t in {2,3,4}",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 300,
+      "name": "s3_sym_ge_0165_recovered",
+      "note": "Zero S_3^sym recoveries across all 300 trials at delta >= 0.165 (asymptotic ceiling 1/6)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 180,
+      "name": "s3_raw_ge_0145_recovered",
+      "note": "Zero S_3^raw recoveries across all 180 trials at delta >= 0.145",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "s4_sym_live_zero_polys",
+      "note": "Zero vanishing polynomials in live S_4^sym t=1 (dim=35) LLL across 16 instances (35/35 nonzero, monic e_3^4)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 8,
+      "name": "pollard_rho_20b_s",
+      "note": "20b W=16 cycle-free Brent Pollard rho S_rho (56/56 verified) vs idealized 1-op S_3^sym IC at delta=1/3 (9325 calls = 10.81*sqrt(N))",
+      "reference": 10.81,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "S",
+      "value": 1.911
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "ic_delta_one_third_ols_slope",
+      "note": "Verified 14..20b E2E S_3^sym IC (1-op idealized oracle) OLS slope at uniqueness ceiling delta=1/3 (theory 2/3=0.6667)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.6453
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "ic_delta_one_third_live_lll_ops30",
+      "note": "30b projected log2 ops for S_3^sym IC at delta=1/3 priced with live t=2 LLL (398000x worse than matched W=16 rho 2^14.78)",
+      "reference": 14.78,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "log2_gae",
+      "value": 33.38
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end Rust zero-dep probe wall time (Panels 1+2A+2B)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 11.344
+    }
+  ],
+  "problem": "ecdlp:prime-coppersmith-semaev-roots",
+  "raw": [
+    {
+      "bytes": 38543,
+      "path": "benchmarks/20261225-prime-coppersmith-semaev-roots/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/93/93591dbfb7f9cb0ea8d791debecd33ef75b5befff9ad0aa52bee32114c368c20",
+      "sha256": "93591dbfb7f9cb0ea8d791debecd33ef75b5befff9ad0aa52bee32114c368c20",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_coppersmith_semaev_roots_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_coppersmith_semaev_roots_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-coppersmith-semaev-roots",
+  "status": "measured",
+  "summary": "Wave 53C prime-field Coppersmith/Howgrave-Graham LLL on Semaev polynomials: 900 live BigInt LLL runs (100% pos ctrl, exact collapse at (4t-1)/(24t+12)->1/6, 0/300 sym>=0.165, 0/180 raw>=0.145), exact m=2..5 delta_HG=2/(m(m+1)2^(m-1)) + 16/16 live S_4^sym, verified 14..20b E2E 56/56 W=16 rho vs 104/104 S_3^sym IC (398000x worse at 30b with live LLL), and 50 zero-dep Lean 4 theorems (0 sorry)",
+  "validation": null
+}

@@ -9,7 +9,6 @@ on:
       - 'experiments/sage-binary-point-construction/**'
       - 'experiments/sage-binary-native-frobenius/**'
       - 'experiments/sage-binary-storage/**'
-      - '.github/workflows/sage-binary-batch.yml'
   push:
     branches: [main]
     paths:
@@ -31,7 +30,7 @@ permissions:
 
 jobs:
   recorded-evidence:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
