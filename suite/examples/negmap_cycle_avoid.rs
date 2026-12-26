@@ -1,8 +1,10 @@
-//! **Does 2/4-step cycle-avoidance recover the negation-map restart penalty?**
+//! **Does sterile-collision avoidance recover the negation-map restart penalty?**
 //!
 //! Three arms of single-walk full-table Pollard rho on generic prime-order
-//! curves: `base` (fold off), `neg` (fold on), `avoid` (fold on + the 2-/4-back
-//! fruitless-cycle escape of [`negation_rho_ops_opt`]). On #3099 the `neg` arm
+//! curves: `base` (fold off), `neg` (fold on), `avoid` (fold on + the
+//! sterile-collision escape of [`negation_rho_ops_opt`] — it re-steps only
+//! when the candidate class would close a same-`b` fruitless cycle, never
+//! dodging a fruitful solving collision). On #3099 the `neg` arm
 //! realises ~98% of √2 and its restarts grow with size but do not track the
 //! speedup; this asks whether escaping those fruitless cycles (at the honest
 //! cost of the extra look-ahead additions, which ARE counted) reduces restarts
@@ -43,7 +45,56 @@ fn seeds() -> u64 {
         .unwrap_or(1024)
 }
 
+/// Extract an unsigned integer field `"key":N` from one flat JSON line.
+fn json_u64(line: &str, key: &str) -> Option<u64> {
+    let pat = format!("\"{key}\":");
+    let start = line.find(&pat)? + pat.len();
+    let rest = &line[start..];
+    let end = rest.find(|c: char| !c.is_ascii_digit()).unwrap_or(rest.len());
+    if end == 0 {
+        return None;
+    }
+    rest[..end].parse().ok()
+}
+
+/// Offline self-verification: for each solved row in `NEGMAP_VERIFY`, re-derive
+/// the instance from `(bits, seed)`, match its `fp`, and confirm every recorded
+/// recovered log satisfies `[recovered]·G == Q` by the group law.
+fn verify_raw(path: &str) {
+    let text = std::fs::read_to_string(path).expect("open NEGMAP_VERIFY raw");
+    let (mut checked, mut rows) = (0u64, 0u64);
+    for line in text.lines() {
+        if line.trim().is_empty() {
+            continue;
+        }
+        rows += 1;
+        if line.contains("\"censored\":true") {
+            continue;
+        }
+        let bits = json_u64(line, "bits").expect("bits") as u32;
+        let seed = json_u64(line, "seed").expect("seed");
+        let inst = generate_instance(bits, 1_000 + seed);
+        if let Some(fp) = json_u64(line, "fp") {
+            assert_eq!(fp, fingerprint(&inst), "fp mismatch bits={bits} seed={seed}");
+        }
+        for key in ["base_recovered", "neg_recovered", "avoid_recovered"] {
+            if let Some(d) = json_u64(line, key) {
+                assert!(
+                    inst.curve.mul(&inst.curve.g, d) == inst.q,
+                    "{key} is NOT a valid log ([d]G != Q) at bits={bits} seed={seed}"
+                );
+                checked += 1;
+            }
+        }
+    }
+    println!("verify: {checked} recovered logs over {rows} rows all satisfy [recovered]·G == Q");
+}
+
 fn main() {
+    if let Ok(path) = std::env::var("NEGMAP_VERIFY") {
+        verify_raw(&path);
+        return;
+    }
     let sizes: Vec<u32> = std::env::args()
         .skip(1)
         .filter_map(|s| s.parse().ok())
@@ -96,8 +147,10 @@ fn main() {
                 }
                 continue;
             };
+            // Independent group-law verification: [recovered]·G == Q (not just
+            // == inst.d), so each raw row is a self-contained solve certificate.
             for (name, r) in [("base", &base), ("neg", &neg), ("avoid", &avoid)] {
-                if r.recovered != inst.d {
+                if inst.curve.mul(&inst.curve.g, r.recovered) != inst.q {
                     eprintln!("WRONG LOG {name} bits={bits} seed={seed} — aborting");
                     std::process::exit(1);
                 }
