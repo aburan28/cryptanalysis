@@ -137,6 +137,8 @@ pub mod coordinate_quotients;
 pub mod coordinate_search;
 pub mod cover_search;
 pub mod crossbred;
+pub mod cubic_fiber_cuberoot_ic;
+pub mod cubic_fiber_wiedemann;
 pub mod curve_catalog;
 pub(crate) mod curve_traits;
 pub mod degree_reduction;
