@@ -1002,6 +1002,30 @@ impl PlaneCubicGroup {
         combine_projective(&restriction[3], p, &(-&restriction[2]), &auxiliary)
     }
 
+    /// Find the residual ninth point of a cubic pencil from eight base points
+    /// using seven exact chord or tangent intersections.
+    ///
+    /// If `T(P,Q)` is the third point on their line and `H` is the hyperplane
+    /// divisor class, then `T(P,Q) = H - P - Q`. Pairing eight points, then
+    /// the four results, then the final two gives `3H - sum(P_i)`. No chosen
+    /// flex or group origin enters the calculation. The caller must check
+    /// incidence with its second cubic and account for repeated-point
+    /// intersection multiplicities separately.
+    pub fn ninth_intersection_chord_tree(
+        &self,
+        points: &[PlaneCubicPoint; 8],
+    ) -> Result<PlaneCubicPoint, String> {
+        let mut layer = points.to_vec();
+        while layer.len() > 1 {
+            let mut next = Vec::with_capacity(layer.len() / 2);
+            for pair in layer.chunks_exact(2) {
+                next.push(self.third_intersection(&pair[0], &pair[1])?);
+            }
+            layer = next;
+        }
+        Ok(layer.remove(0))
+    }
+
     pub fn add(&self, p: &PlaneCubicPoint, q: &PlaneCubicPoint) -> Result<PlaneCubicPoint, String> {
         let residual = self.third_intersection(p, q)?;
         self.third_intersection(&residual, &self.origin)
@@ -2556,6 +2580,39 @@ mod tests {
                 .unwrap();
             assert_eq!(&actual, expected, "incorrect multiple {}", index + 1);
         }
+    }
+
+    #[test]
+    fn seven_chords_equal_negative_sum_without_a_flex_origin() {
+        let coefficients = bi(&[1, 0, 0, 0, 0, 0, -1, -1, 0, 1]);
+        let multiples = plane_cubic_test_multiples();
+        let eight: [PlaneCubicPoint; 8] = multiples[..8].to_vec().try_into().unwrap();
+        let infinity = plane_cubic_test_point("0", "1", "0");
+        let flex_group = PlaneCubicGroup::new(coefficients.clone(), infinity.clone()).unwrap();
+        let nonflex_group = PlaneCubicGroup::new(coefficients, multiples[0].clone()).unwrap();
+        let ninth = nonflex_group.ninth_intersection_chord_tree(&eight).unwrap();
+        assert_eq!(
+            ninth,
+            flex_group.ninth_intersection_chord_tree(&eight).unwrap()
+        );
+        let total = eight
+            .iter()
+            .try_fold(infinity, |sum, point| flex_group.add(&sum, point))
+            .unwrap();
+        assert_eq!(ninth, flex_group.negate(&total).unwrap());
+        let mut nine = eight.to_vec();
+        nine.push(ninth);
+        let rows = nine
+            .iter()
+            .map(|point| {
+                plane_cubic_incidence_row(
+                    &point.coordinates[0],
+                    &point.coordinates[1],
+                    &point.coordinates[2],
+                )
+            })
+            .collect::<Vec<_>>();
+        assert_eq!(rational_rank(&rows), 8);
     }
 
     #[test]
