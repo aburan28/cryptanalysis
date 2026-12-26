@@ -1,0 +1,6 @@
+name = "verifiableDelayVdfAsymmetryEcWall"
+version = "0.1.0"
+defaultTargets = ["VerifiableDelayVdfAsymmetryEcWall"]
+
+[[lean_lib]]
+name = "VerifiableDelayVdfAsymmetryEcWall"
