@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/aburan28/cryptanalysis.git",
+  "branch": "codex/ecc2k130-isogeny-port-20261226",
+  "branch_key": "codex__ecc2k130-isogeny-port-20261226",
+  "head": "b9404480380a1fcbd71eb4859148c08c201da931",
+  "upstream": "isogeny-labs/main",
+  "unpushed_commits": 0,
+  "worktree": "/workspace/scratch/cryptanalysis-isogeny",
+  "host": "ed61014a20cc",
+  "user": "agent",
+  "created_utc": "20261226T013633Z",
+  "stamp": "20261226T013633Z-b9404480380a",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/aburan28/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__ecc2k130-isogeny-port-20261226:snapshots/20261226T013633Z-b9404480380a/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/codex__ecc2k130-isogeny-port-20261226/20261226T013633Z-b9404480380a",
+  "share": "git+https://github.com/aburan28/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__ecc2k130-isogeny-port-20261226:snapshots/20261226T013633Z-b9404480380a/",
+  "git": {
+    "remote": "https://github.com/aburan28/cryptanalysis.git",
+    "ref": "refs/heads/checkpoints/cryptanalysis/codex__ecc2k130-isogeny-port-20261226"
+  }
+}
