@@ -1,0 +1,73 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >> endobj
+4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
+6 0 obj << /Length 3492 >> stream
+BT
+/F2 12.5 Tf
+1 0 0 1 36 758.0 Tm (Wave 74D \(EXP-PMCH-001\): Modular Curves, Heegner Lift & Serre Galois Audit [pcc:unverified]) Tj
+/F1 8.5 Tf
+1 0 0 1 36 738.0 Tm (Branch: research/prime-modular-curve-param-heegner-lift-20261225 | Benchrec: 0.67 s \(commit_dirty=false\) | Lean 4: 112 thms \(0 sorry\)) Tj
+/F2 10 Tf
+1 0 0 1 36 724.7 Tm (1. Live Positive Controls A, B, C \(All Exact 100%\) [pcc:unverified]) Tj
+/F1 8.5 Tf
+1 0 0 1 36 707.2 Tm (  Control A \(Cremona 11a1..53a1, q<=250\): 424/424 Hasse & bad-Euler exact; 750/750 eta-product terms exact.) Tj
+/F1 8.5 Tf
+1 0 0 1 36 693.9 Tm (  Live Heegner Phi_E\(tau_-7\) on 37a1/43a1/53a1: 3/3 exact to <=1.05e-15 \(Atkin-Lehner diff <=2.03e-14\).) Tj
+/F1 8.5 Tf
+1 0 0 1 36 680.6 Tm (  Planted O\(1\) lift control \(12b..18b\): 12/12 verified, lift OLS=-0.1221 vs rho OLS=0.5658, 18b speedup=51.12x.) Tj
+/F1 8.5 Tf
+1 0 0 1 36 667.3 Tm (  Control B \(X_0\(ell\) Velu, ell in {2,3,5}\): 36/36 Phi_ell=0, 36/36 Tate #E'=#E, 36/36 hom, 36/36 kernel exact.) Tj
+/F1 8.5 Tf
+1 0 0 1 36 654.0 Tm (  Control C \(Serre eig-1 PH\): 12/12 single-ell \(ell=2: 1.61x, ell=3: 1.65x, ell=5: 1.89x\), 12/12 composite \(4.58x\).) Tj
+/F1 8.5 Tf
+1 0 0 1 36 640.7 Tm (  Sato-Tate moments \(n=414\): m1=-0.0267, m2=0.2304 \(0.25\), m4=0.1044 \(0.125\).) Tj
+/F2 10 Tf
+1 0 0 1 36 627.4 Tm (2. Cold Prime-Order E\(F_p\) Conductor-Blowup Wall \(60 curves, 12b..20b\) [pcc:unverified]) Tj
+/F1 8.5 Tf
+1 0 0 1 36 609.9 Tm (  Naive centered lift:  log2|Delta| slope = 2.8187 [2.497, 3.141], rad slope = 2.9846.) Tj
+/F1 8.5 Tf
+1 0 0 1 36 596.6 Tm (  2D-LLL short-box lift: log2|Delta| slope = 2.8122 [2.478, 3.147].) Tj
+/F1 8.5 Tf
+1 0 0 1 36 583.3 Tm (  Exhaustive Global-Min \(over all p-1 models\): min|Delta| slope = 1.1195, min rad = 1.1849 \(~6/5=1.20\).) Tj
+/F1 8.5 Tf
+1 0 0 1 36 570.0 Tm (  q-expansion truncation M=sqrt\(rad_min\): slope = 0.5938 \(>0.50 rho floor even BEFORE Omega\(p\) lift search\).) Tj
+/F2 10 Tf
+1 0 0 1 36 556.7 Tm (3. Serre Prime-Order Exclusion & X_0\(ell\) Correspondence Nullity \(60 curves\) [pcc:unverified]) Tj
+/F1 8.5 Tf
+1 0 0 1 36 539.2 Tm (  Serre eig-1 on cold prime-order curves: 0/180 \(0.0%\); ell=2 100% inert \(60/60\), ell=3 38/60 inert 22/60 ramified.) Tj
+/F1 8.5 Tf
+1 0 0 1 36 525.9 Tm (  X_0\(ell\) correspondences: 0 cold 2-isos, 31 cold 3-isos, 33 cold 5-isos \(64 checked\).) Tj
+/F1 8.5 Tf
+1 0 0 1 36 512.6 Tm (  Verification: 64/64 Phi_ell=0, 64/64 Tate exact, 64/64 hom, 64/64 pushed rels hold, TOTAL RANK GAIN = 0/64.) Tj
+/F2 10 Tf
+1 0 0 1 36 499.3 Tm (4. Matched End-to-End Live ECDLP Benchmarks \(48 cold curves, 12b..18b\) [pcc:unverified]) Tj
+/F1 8.5 Tf
+1 0 0 1 36 481.8 Tm (  100% exact [k]G==Q: 48/48 rho, 48/48 rho-AA, 48/48 cold_mod, 48/48 x0_ic \(0 extra E' hits\), 12/12 planted.) Tj
+/F1 8.5 Tf
+1 0 0 1 36 468.5 Tm (  OLS ops30 slopes: <-1>-Rho=0.5557 | A/A=0.4895 \(18b ratio 1.0334x\) | ColdMod=0.9265 \(237.2x\) | X0-IC=0.8273 \(487.9x\).) Tj
+/F1 8.5 Tf
+1 0 0 1 36 455.2 Tm (  OLS gops slopes:  <-1>-Rho=0.5487 | ColdMod=0.9943 \(R^2=1.0000\) | X0-IC=0.8086.) Tj
+/F2 10 Tf
+1 0 0 1 36 441.9 Tm (5. Core Lean 4 Formalization & Verdict [pcc:unverified]) Tj
+/F1 8.5 Tf
+1 0 0 1 36 424.4 Tm (  lean/ModularCurveHeegnerLift.lean \(leanprover/lean4:v4.34.1\): 112 constructive theorems, 0 sorry, 0 axioms, 1.84 s clean build.) Tj
+/F1 8.5 Tf
+1 0 0 1 36 411.1 Tm (  Verdict: CLOSED_OBSTRUCTED \(falsifier_triggered=false, transfers_to_prime_field_fp=false\). Modular curves cannot bypass Omega\(sqrt\(p\)\).) Tj
+ET
+endstream endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer << /Size 7 /Root 1 0 R >>
+startxref
+3940
+%%EOF
