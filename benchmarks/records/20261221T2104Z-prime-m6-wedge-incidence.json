@@ -1,0 +1,47 @@
+{
+  "branch": "codex/prime-m6-wedge-incidence-20261221",
+  "closed_utc": "2026-12-21T21:04:38+00:00",
+  "commands": [
+    {
+      "argv": [
+        "sh",
+        "-c",
+        "python3 experiments/prime-m6-wedge-incidence-20261221/run.py > benchmarks/20261221-prime-m6-wedge-incidence/raw.json"
+      ],
+      "cwd": ".",
+      "exit": 1,
+      "started_utc": "2026-12-21T21:04:30+00:00",
+      "wall_s": 0.006
+    }
+  ],
+  "commit": "0e70f90d8ceb0cd8f5f335a9ea694a87a5b8ba18",
+  "commit_dirty": false,
+  "created_utc": "2026-12-21T21:04:26+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261221-prime-m6-wedge-incidence"
+  ],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261221T2104Z-prime-m6-wedge-incidence",
+  "metrics": [],
+  "problem": "ic:prime-m6-wedge-incidence",
+  "raw": [],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": null,
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-wedge-incidence",
+  "status": "invalid",
+  "summary": "Launcher failed before source execution because the reserved raw-output directory did not exist.",
+  "validation": null
+}

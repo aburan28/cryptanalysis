@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Screen L(7O) exterior-algebra incidence for prime-field six-summand decomposition at N near r^(1/6): 360 exact toy relations independently replayed; explicit feature materialization has an Omega(r^(1/2)) cold floor, so this mechanism is scoped negative (Codex, started and completed 2026-12-21, branch codex/prime-m6-wedge-incidence-20261221, PR #3226)
 - [x] Screen coordinate-prefix collision trees for prime-field six-summand relations against matched random thinning and exact cold cost (Codex, completed 2026-12-21, branch codex/prime-m6-coordinate-prefix-20261221, PR #3224). RESULT: exact x-bucket hit density matched equal-length random thinning on three ordinary toy curves; independent replay verified 17,426 full six-point hits; explicit `3B²` pair construction leaves an `Omega(r^(2/3))` cold relation-work floor. Scoped negative, no cold ECDLP speed claim [pcc:unverified].
 - [ ] Analyze hyperelliptic discrete logarithm leads for genus 2 through 9 with genus-specific structures and discriminating experiments (OpenCode, branch opencode/hyperelliptic-genus-2-9-20261219, Conductor T-14048).
 - [ ] Mythos-designed optimized PDP evaluator experiments: resultants, Horner, shared tables, and singularity (OpenCode, branch opencode/optimized-pdp-evaluator-20261218, Conductor T-14030).
