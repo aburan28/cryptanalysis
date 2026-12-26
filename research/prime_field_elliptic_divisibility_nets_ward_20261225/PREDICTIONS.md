@@ -1,0 +1,23 @@
+# Pre-Registered Predictions (`PRIME-ELLIPTIC-DIVISIBILITY-NETS-STANGE-WARD-EC-WALL-20261225`)
+
+All thresholds and expected ranges below are frozen before implementation and measurement (`[pcc:unverified]`).
+
+- **P1 (Panel 1 — Exact Ward `EDS` & Shipsey $O(\log k)$ Double-and-Add Control A):** Across all `24` prime-order curves (`12b..20b`), exact `EDS` satisfies `480/480` (`100.0%`) Ward recurrence checks and `240/240` (`100.0%`) affine coordinate identities $x([k]G) = x_1 - W_{k-1} W_{k+1} / W_k^2 \pmod p$; Shipsey's 8-term double-and-add matches sequential `EDS` and direct `[k]G` on `24/24` (`100.0%`) curves in $O(\log N)$ operations (`OLS < 0.15` vs linear scan `OLS ~ 1.0`), and confirms exact rank of apparition $W_N \equiv 0 \pmod p$ on `24/24` curves (`[pcc:unverified]`).
+  - *Instrument failure threshold:* Any failed Ward recurrence check, coordinate mismatch, Shipsey parity mismatch, non-zero $W_N \bmod p$, or Shipsey forward `OLS >= 0.20` (`[pcc:unverified]`).
+
+- **P2 (Panel 2A — Live `k = 2` Stange Elliptic Net Tate Pairing Control):** Across all `16` supersingular `k = 2` curves (`12b..20b`, $p \equiv 3 \pmod 4$), the 2D Stange Elliptic Net pairing matches Miller's algorithm on `16/16` (`100.0%`) curves, satisfies exact bilinearity $e_N(G, \phi([k]G)) = e_N(G, \phi(G))^k$ on `16/16` (`100.0%`) curves, and recovers `16/16` (`100.0%`) verified discrete logs via $T_2(\mathbb{F}_p)$ Gaussian-integer index calculus with strictly sub-$\rho$ scaling (`OLS < 0.35 << 0.50`) (`[pcc:unverified]`).
+  - *Instrument failure threshold:* Any Miller mismatch, bilinearity failure, unverified discrete log, or `OLS >= 0.35` (`[pcc:unverified]`).
+
+- **P3 (Panel 2B — Over-$\mathbb{Z}$ Ward `EDS` Quadratic Height Control on `37a1`):** On `37a1` ($Y^2 = X^3 - 16X + 16$, $P = (0, 4)$), exact arbitrary-precision `BigInt` terms $W_1, \dots, W_{25} \in \mathbb{Z}$ satisfy the Ward recurrence and gauge identity $W_n = 2^{n^2 - 1} w_n$ `100.0%`, exhibit quadratic bit growth $\log_2 |W_k| = c k^2 + O(1)$ with $R^2 > 0.995$, and allow $O(1)$ index recovery from $|W_k|$ (`23/23` exact on $k = 3..25$) before mod-$p$ reduction (`[pcc:unverified]`).
+  - *Instrument failure threshold:* Any integer Ward mismatch, $R^2 \le 0.995$, or missed `O(1)` index recovery (`[pcc:unverified]`).
+
+- **P4 (Panel 3A — Rank-of-Apparition, Quasi-Periodicity & Berlekamp–Massey Wall):** Across `16` cold prime-order curves (`8b..11b`), `16/16` curves exhibit exact rank of apparition $r = N$ (`0/16` intermediate zeros in $1..N-1$), `100.0%` exact Ayad–Ward quasi-periodicity $W_{n+N} \equiv a b^n W_n \pmod p$, and exact $\mathbb{F}_p$ Berlekamp–Massey linear complexity $L \ge N/2$ with `OLS in [0.95, 1.05]` and $R^2 > 0.999$ (`[pcc:unverified]`).
+  - *Falsification of null / positive lead:* Any non-trivial intermediate zero $W_j \equiv 0 \pmod p$ for $1 \le j < N$ or Berlekamp–Massey complexity $L < N/2$ or `OLS < 0.85` (`[pcc:unverified]`).
+
+- **P5 (Panel 3B & 3C — Gauge Underdetermination, $\mathbb{F}_p$ Self-Pairing Triviality & Zero Leakage):** Across `28` cold prime-order curves (`12b..18b`, `28,000` targets), gauge scaling $W'_n = c^{n^2-1} W_n$ holds `100.0%`, the reduced $\mathbb{F}_p$ Stange net self-pairing collapses identically to `1` on `28,000/28,000` (`100.0%`) targets while matching $b^k (W_k/W_{k+1})^N \bmod p$ `100.0%`, and both $R_k = x_1 - x([k]G)$ and unreduced $\Omega(N+1,1)/\Omega(N+1,0)$ leak zero statistical bits about $k$ or $W_k$ (`AUC in [0.493, 0.507]`, `|Z_AUC| < 2.5`, `MI_bc <= 0.0002` bits) (`[pcc:unverified]`).
+  - *Falsification of null / positive lead:* Any non-trivial reduced $\mathbb{F}_p$ pairing, or any cold `EDS`/Stange observable achieving `AUC > 0.52` or `MI_bc > 0.005` bits (`[pcc:unverified]`).
+
+- **P6 (Panel 4 — Head-to-Head End-to-End Benchmarks):** `stange_net_k2_tate_subrho_control` (`16/16`, `OLS < 0.35`) and `shipsey_eds_forward_ologn_control` (`24/24`, $O(\log N)$) succeed `100.0%`, `cold_ec_pollard_rho_w16_neg` verifies `112/112` solves (`OLS in [0.42, 0.58]`, $O(1)$ RAM), while `cold_ec_eds_ratio_probe` and `cold_ec_stange_fp_net_probe` both yield `0/28` cold solves (`[pcc:unverified]`).
+  - *Falsification of null / positive lead:* Either cold `EDS`/Stange probe achieving any verified sub-$\rho$ cold solve (`[pcc:unverified]`).
+
+- **P7 (Panel 5 — Core Lean 4 Formalization):** `lean/EllipticDivisibilityNetsWardWall.lean` builds cleanly under `leanprover/lean4:v4.34.1` in `< 15 s` with zero external dependencies, `>= 120` public theorems, `0 sorry`, `0 axiom`, `0 native_decide`, and standard core axioms `[propext, Quot.sound]` only (`[pcc:unverified]`).

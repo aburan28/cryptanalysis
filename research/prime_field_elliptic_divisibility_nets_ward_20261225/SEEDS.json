@@ -1,0 +1,62 @@
+{
+  "study_id": "PRIME-ELLIPTIC-DIVISIBILITY-NETS-STANGE-WARD-EC-WALL-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T12:05:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612259202,
+  "streams": {
+    "panel1_curve_gen": 202612259211,
+    "panel1_ward_pairs": 202612259212,
+    "panel1_coord_indices": 202612259213,
+    "panel2a_k2_curve_gen": 202612259221,
+    "panel2a_k2_targets": 202612259222,
+    "panel2a_k2_ic_rng": 202612259223,
+    "panel3a_small_curve_gen": 202612259231,
+    "panel3_cold_curve_gen": 202612259232,
+    "panel3b_gauge_rng": 202612259233,
+    "panel3c_leakage_targets": 202612259234,
+    "panel4_rho_targets": 202612259241,
+    "panel4_rho_walk_rng": 202612259242,
+    "panel4_probe_rng": 202612259243
+  },
+  "panel1_params": {
+    "bit_schedule": [12, 14, 16, 18, 20],
+    "curves_per_bits": [4, 5, 5, 5, 5],
+    "total_curves": 24,
+    "ward_pairs_per_curve": 20,
+    "coord_checks_per_curve": 10
+  },
+  "panel2a_params": {
+    "bit_schedule": [12, 15, 18, 20],
+    "curves_per_bits": 4,
+    "total_curves": 16,
+    "rho_walk_width": 16
+  },
+  "panel2b_params": {
+    "curve_label": "37a1",
+    "a": -16,
+    "b": 16,
+    "gx": 0,
+    "gy": 4,
+    "max_n": 25
+  },
+  "panel3a_params": {
+    "bit_schedule": [8, 9, 10, 11],
+    "curves_per_bits": 4,
+    "total_curves": 16
+  },
+  "panel3bc_params": {
+    "bit_schedule": [12, 13, 14, 15, 16, 17, 18],
+    "curves_per_bits": 4,
+    "total_curves": 28,
+    "targets_per_curve": 1000,
+    "total_targets": 28000,
+    "mi_bins": 8
+  },
+  "panel4_params": {
+    "cold_curves": 28,
+    "rho_seeds_per_curve": 4,
+    "total_rho_targets": 112,
+    "rho_walk_width": 16
+  }
+}
