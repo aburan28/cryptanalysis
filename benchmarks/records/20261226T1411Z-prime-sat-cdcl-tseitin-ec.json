@@ -1,0 +1,171 @@
+{
+  "branch": "research/prime-sat-cdcl-tseitin-ec-20261225",
+  "closed_utc": "2026-12-26T14:15:01+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_sat_cdcl_tseitin_algebraic_degree_ec_20261225/native/target/release/prime_sat_cdcl_ec",
+        "--seeds",
+        "research/prime_field_sat_cdcl_tseitin_algebraic_degree_ec_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-sat-cdcl-tseitin-ec/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T14:11:59+00:00",
+      "wall_s": 9.827
+    }
+  ],
+  "commit": "01286699ea8d0392e0ce6cb60c00cb3e30ba2717",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T14:11:58+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-sat-cdcl-tseitin-ec"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1411Z-prime-sat-cdcl-tseitin-ec",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 48,
+      "name": "p1a_xorsat_slope_vs_n",
+      "note": "Panel 1A GF(2) XOR-SAT log2(ops) OLS slope vs n (48/48 verified, deg 2.9868 vs log2 n)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.1367,
+        0.1516
+      ],
+      "unit": "ratio",
+      "value": 0.1442
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p2_leaky_r4_slope",
+      "note": "Panel 2 leaky-bit r=4 collapse OLS slope vs log2(N) across 24 curves (72/72 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        -0.3268,
+        0.3462
+      ],
+      "unit": "ratio",
+      "value": 0.0097
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 21,
+      "name": "p3a_cold_cdcl_conf_slope",
+      "note": "Panel 3A unconstrained cold CDCL conflicts OLS slope vs log2(N) (4..10b, 0/216 forced k-bits)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.6717,
+        1.4282
+      ],
+      "unit": "ratio",
+      "value": 1.05
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 27,
+      "name": "p3a_tseitin_vars_slope_b",
+      "note": "Panel 3A Tseitin variable count log2(V) OLS slope vs log2(b) (4..12b, R^2=0.9906)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        3.6298,
+        3.9327
+      ],
+      "unit": "ratio",
+      "value": 3.7812
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p3b_cold_max_z_global",
+      "note": "Panel 3B cold max |Z| across 158,928 deg-1/deg-2 tests on 28,000 targets (0/28 vs Z_crit=5.4103; 28/28 controls Z>=31.62)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 5.22
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p4_rho_w16_steps_slope",
+      "note": "Panel 4 W=16 negation Pollard rho steps OLS slope across 28 curves (112/112 verified, 0 restarts, 720 B RAM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4001,
+        0.5458
+      ],
+      "unit": "ratio",
+      "value": 0.473
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 4,
+      "name": "p4_18b_proj_conf_over_rho",
+      "note": "Panel 4 18b projected CDCL conflicts over W=16 Pollard rho steps (0/28 cold 12..18b CDCL solves)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 172.18
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 21,
+      "name": "p4_secp256k1_log2_gap",
+      "note": "Panel 4 secp256k1 projected CDCL conflicts log2 gap above W=16 Pollard rho (2^266.6 vs 2^127.8)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "log2_gae",
+      "value": 138.79
+    }
+  ],
+  "problem": "ecdlp:prime_sat_cdcl_tseitin_ec",
+  "raw": [
+    {
+      "bytes": 52025,
+      "path": "benchmarks/20261225-prime-sat-cdcl-tseitin-ec/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/64/642dcc75fa87b187eeb709370c9d6df3a71a953f66d548947e90d9949cb6e605",
+      "sha256": "642dcc75fa87b187eeb709370c9d6df3a71a953f66d548947e90d9949cb6e605",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_sat_cdcl_tseitin_algebraic_degree_ec_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_sat_cdcl_tseitin_algebraic_degree_ec_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-sat-cdcl-tseitin-ec",
+  "status": "measured",
+  "summary": "Wave 98D CLOSED_OBSTRUCTED: P1A 48/48 GF(2) XOR-SAT (slope_n=0.1442), P1B 16/16 tiny EC-DLP + 140/140 checks, P2 72/72 leaky collapse (slopes 0.01..0.06), P3A 0/216 forced k-bits & cold CDCL slope 1.0500, P3B 0/28 cold vs 28/28 ctrl across 28k targets, P4 112/112 W=16 rho (slope 0.4730, 720 B) vs 0/28 CDCL, P5 189 Lean 4 theorems (0 sorry).",
+  "validation": null
+}
