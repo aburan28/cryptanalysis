@@ -1,6 +1,6 @@
 # Reciprocal RREF normalization
 
-Status: smoke complete; full ladder awaits independent arithmetic review. All empirical results are
+Status: smoke complete; independent review cleared the full ladder. All empirical results are
 `[pcc:unverified]`. Implementation commit: `9e7e5084b2042c32fb38b428f35e2f889b7d0e16`; draft PR #3699.
 
 ## Question and frozen experiment
@@ -41,5 +41,9 @@ Analysis SHA-256 is `3d022cf93cb0b5759837884507b59d749d604ee58a6acc6cddeacb38dd1
 is `91e97881f8367ef52d486e19b3583e5b5716c4f8e087da79f56a9e9f7f873f9b`.
 
 This is one-cell scalar implementation evidence, not scaling evidence, an asymptotic result, a wall-time
-result, or a sub-rho algorithm. The next gate is independent arithmetic and wiring review before the full
-96-cell ladder.
+result, or a sub-rho algorithm.
+
+Independent agent-48 cleared the arithmetic and wiring, then identified missing-report suppression in the
+analyzer. Symmetric candidate/baseline censoring fixes now preserve unrelated admitted comparisons. Seven
+analysis tests pass, and the corrected analyzer reproduces the smoke analysis byte-for-byte. The same
+reviewer explicitly cleared the full 96-cell ladder at `ee5281f9fa080d2f0378965053c9c07e703fd672`.
