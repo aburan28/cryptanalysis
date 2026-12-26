@@ -1,0 +1,13 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "EXP-NF-NERON-20261225-V1",
+  "master_seed": "0x0000000000000000",
+  "seed_panel": [],
+  "replicate_ids": ["deterministic-replay-1", "deterministic-replay-2"],
+  "prng": {"algorithm": "none", "library": "none", "version": "none", "seed_width_bits": 0, "initialization": "no PRNG is constructed"},
+  "child_stream_derivation": "none; parameters, primes, roots, targets and pairs are exhaustively enumerated in frozen lexicographic order",
+  "randomized_stages": [],
+  "shared_streams": "not applicable",
+  "target_custody": "evaluator retains d=1,...,12; target transfer receives source coordinates only",
+  "replay": "two complete deterministic invocations; mathematical payloads must be byte-identical"
+}

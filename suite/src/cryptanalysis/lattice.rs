@@ -158,6 +158,17 @@ pub fn lll_reduce_hp(basis: &mut [Vec<BigInt>], delta: f64) -> Result<(), &'stat
     certify_reduced(basis, delta)
 }
 
+pub fn lll_reduce_hp_with_checkpoint(
+    basis: &mut [Vec<BigInt>],
+    delta: f64,
+    checkpoint: &mut dyn FnMut() -> Result<(), &'static str>,
+) -> Result<(), &'static str> {
+    checkpoint()?;
+    lll_reduce_hp_impl_with_checkpoint(basis, delta, HP_PREC, None, checkpoint)?;
+    checkpoint()?;
+    certify_reduced(basis, delta)
+}
+
 /// The exit check shared by [`lll_reduce`] and [`lll_reduce_hp`]: the exact
 /// [`is_lll_reduced`] test, as an `Err` instead of a bool.
 ///
@@ -190,7 +201,17 @@ fn lll_reduce_hp_impl(
     basis: &mut [Vec<BigInt>],
     delta: f64,
     prec: usize,
+    transform: Option<&mut Vec<Vec<BigInt>>>,
+) -> Result<(), &'static str> {
+    lll_reduce_hp_impl_with_checkpoint(basis, delta, prec, transform, &mut || Ok(()))
+}
+
+fn lll_reduce_hp_impl_with_checkpoint(
+    basis: &mut [Vec<BigInt>],
+    delta: f64,
+    prec: usize,
     mut transform: Option<&mut Vec<Vec<BigInt>>>,
+    checkpoint: &mut dyn FnMut() -> Result<(), &'static str>,
 ) -> Result<(), &'static str> {
     if !(0.25 < delta && delta < 1.0) {
         return Err("delta must be in (1/4, 1)");
@@ -228,6 +249,7 @@ fn lll_reduce_hp_impl(
     let mut k = 1usize;
 
     while k < n {
+        checkpoint()?;
         iter += 1;
         if iter > max_iter {
             return Err("LLL exceeded iteration cap (degenerate input?)");
@@ -235,6 +257,7 @@ fn lll_reduce_hp_impl(
 
         // ── Size reduction ───────────────────────────────────────────
         for j in (0..k).rev() {
+            checkpoint()?;
             // Check |μ_{k,j}| > 1/2 using fixed-point arithmetic
             let mu_abs = if mu[k][j].is_negative() {
                 -mu[k][j].clone()

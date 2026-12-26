@@ -10,9 +10,11 @@
   supplied-lift relation-row interface in
   `research/xedni_lift_relations_20261209/` (PR #2559); coordinate-only E2E
   control and held-out relation screens in
-  `research/prime_lifting_e2e_20261220/` (PR #3108)
+  `research/prime_lifting_e2e_20261220/` (PR #3108); target-dependent rational
+  curves and height-pairing completion in `research/mw_basis_completion_20261222/` (PR #3388); auxiliary-prime
+  global-torsion/nodal transport in `research/neron_degeneration_20261223/` (PR #3415)
 - **Next action owner:** unassigned
-- **Last updated:** 2026-12-21
+- **Last updated:** 2026-12-23
 
 ## Problem
 
@@ -77,7 +79,10 @@ rather than for one-shot solves? [pcc:unverified]
   not linear-algebraic mod p. For target recovery, the relation must also be
   non-tautological in the independently selected source points and carry an
   invertible target coefficient; a geometrically derived ninth point whose
-  source sum is already known does not meet this condition.
+  source sum is already known does not meet this condition. For basis completion specifically, numerical
+  duplication-limit height pairings do not prove independence or saturation. A full MW basis requires rigorous
+  local/canonical-height intervals and determinant bounds, plus descent/saturation and torsion certification;
+  those capabilities are absent from the current Rust implementation. `[pcc:unverified]`
 - **What this evidence does not establish:**
   - nothing about rank ≥ 3 lifts (counting no longer excludes them);
   - nothing about number-field lifts of growing degree;
@@ -156,4 +161,49 @@ rho would remain to be measured.
   the2,301-operation cold periodic control; the next algorithm discriminator is a coordinate-only EDS
   Association solution with total o(sqrt(r)) work. Repeating K1/K2 without one of those inputs is not a new
   experiment. Raw hashes are84026bb4…ad6e8 and36e40848…1b06; artifacts are NAS-verified.
+  `[pcc:unverified]`
+- **2026-12-22 MW basis completion:** PR #3388 implements a target-dependent rational short-Weierstrass lift,
+  bounded additional rational points, numerical height-pairing proposals, exact global certificates and full
+  auxiliary-log RREF. The initial F7 and F67 residual-relation classifications were withdrawn after exact review
+  showed negation-closure representatives and duplicate quotient classes. Amendment 06 replaces them with exact
+  rational negation/line/conic quotienting and projective residual deduplication; corrected replay counts are
+  reported separately. Both original F67 reports stopped at3/52 targets under the300-second cap with one forced
+  replayed recovery and zero honest positives, leaving the other49 targets unresolved. Full canonical-height
+  intervals, MW descent/saturation and a charged useful-lift construction remain open. `[pcc:unverified]`
+- **2026-12-22 corrected quotient replay:** the exact-quotient F7 panel completed all12 targets twice byte-
+  identically, retaining15 relations with exactly2 residual classes. Both residuals are target-free at d=3/8;
+  the d=10 candidate is known-sum closure. Non-forced recoveries are0 and corrected work is8,640 diagnostic
+  operations. Two byte-identical corrected F67 runs each reached5/52 targets before the300-second cap, retained55
+  relations entirely explained by negation/lines/conics/known sums, and had zero residual classes and zero
+  non-forced recoveries. Their work is6,756 diagnostic operations; the remaining47 targets are unresolved.
+  `[pcc:unverified]`
+- **2026-12-22 independent review, Amendments 07–08:** repeated `2P+R` tangent lines and degree-three
+  multiplicities now enter exact tautology RREF, every modular representative is retained, CM models are refused
+  before honest residual admission, and setup-inclusive checks fire inside target work. The complete review-07-v2
+  F7 panel has zero residual classes: the two former residuals are tangent closure. It retains10 negation,2
+  tangent/line,2 conic and5 known-sum closure, with two forced recoveries and10,565 diagnostic operations. Two
+  resource-limited F67 runs stopped at4/52 and3/52 targets with zero residuals and one forced recovery each;
+  repeatability is unresolved and48/49 targets remain unevaluated. Exact invocation, elapsed, binary and source
+  receipts are retained. `[pcc:unverified]`
+- **2026-12-22 Amendment 09:** checkpoints now cover HNF/intersection, fixed-point LLL, exact/modular RREF,
+  classification and replay, with setup admission and final invocation checks. Review-09 F7 again has zero
+  residuals. Both F67 runs stopped inside d=5 with zero residuals, one forced recovery and exactly one aggregate
+  error. Stop operations equal aggregate work:7,047 and7,059, including current target generation. Stop rows have
+  explicit resource/complete flags and185/197 partial operations;47 targets remain unevaluated and repeatability is
+  unresolved. `[pcc:unverified]`
+- **2026-12-22 Amendment 10:** the original failed review-09 MW qualification receipt is preserved. A local
+  reproduction confirmed zero-budget admission incorrectly passed exact RREF, so `max_operations=0` is now rejected
+  immediately. The new source-bound qualification passes 8/8 MW, 14/14 Xedni, 2/2 Hilbert and 1/1 CLI at
+  `51d50de88c`. Affected F7 has zero residuals. Affected F67 runs stop inside d=5 with zero residuals and exact
+  stop/aggregate operations7,067 and7,066, one error each and205/204 partial operations;47 targets remain
+  unevaluated and repeatability is unresolved. `[pcc:unverified]`
+- **2026-12-23 auxiliary-prime Néron degeneration:** PR #3415 constructs an exact order-five example on
+  `E/Q:y^2-y=x^3-x^2`, with good reduction at5 and split multiplicative I1 reduction at11. Global rational
+  torsion gives the exact homomorphism `[d]P -> 3^d` in `F_11^*`, with inverse, all-pairs, coordinate-only and
+  source-replay certificates. This does not remove the present obstruction: target transport scans the global
+  section table and the destination is ordinary finite-field DLP, with both charged. For the tested r=13 and
+  r=53 source controls, Mazur proves that the required global rational-r-torsion sections do not exist; that
+  conclusion is restricted to elliptic curves over Q and does not cover number-field or function-field models.
+  The next discriminating requirement is a compatible global construction beyond rational small torsion together
+  with a sublinear coordinate-only section selector and a separately charged destination mechanism. Unresolved.
   `[pcc:unverified]`

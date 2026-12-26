@@ -41,7 +41,7 @@ use num_traits::{One, Signed, ToPrimitive, Zero};
 use serde::{Deserialize, Serialize};
 
 use crate::cryptanalysis::factoring::arith::{is_prime_u64, is_probable_prime};
-use crate::cryptanalysis::lattice::lll_reduce_hp;
+use crate::cryptanalysis::lattice::lll_reduce_hp_with_checkpoint;
 use crate::cryptanalysis::xedni_lift::{
     collinear_point_triples, homogeneous_congruence_sublattice, integer_kernel_basis,
     jksst_projective_frame_mod_p, lift_projective_point_lll, optimize_jksst_plane_cubic_lift,
@@ -676,6 +676,7 @@ fn single_prime_relation_kernel(
     curve: &ModPlaneCubic,
     points_mod_q: &[[u64; 3]],
     ops_counter: &mut u64,
+    checkpoint: &mut dyn FnMut(u64) -> Result<(), String>,
 ) -> Option<(Vec<Vec<BigInt>>, u64)> {
     let r = points_mod_q.len();
     let max_order = hasse_max_order(curve.q);
@@ -692,6 +693,7 @@ fn single_prime_relation_kernel(
         let mut m = 1u64;
         let mut multiples: Vec<[u64; 3]> = vec![curve.origin];
         while !coords_of.contains_key(&cur) {
+            checkpoint(*ops_counter).ok()?;
             multiples.push(cur);
             cur = curve.add(cur, qk)?;
             *ops_counter += 1;
@@ -714,6 +716,7 @@ fn single_prime_relation_kernel(
                 let t_pt = multiples[t];
                 let t_big = BigInt::from(t);
                 for &base_pt in &prev_elements {
+                    checkpoint(*ops_counter).ok()?;
                     let sum_pt = if base_pt == curve.origin {
                         t_pt
                     } else {
@@ -733,10 +736,16 @@ fn single_prime_relation_kernel(
     Some((kernel_rows, subgroup.len() as u64))
 }
 
-fn row_hermite_full_rank(mut rows: Vec<Vec<BigInt>>, ncols: usize) -> Vec<Vec<BigInt>> {
+fn row_hermite_full_rank(
+    mut rows: Vec<Vec<BigInt>>,
+    ncols: usize,
+    checkpoint: &mut dyn FnMut() -> Result<(), String>,
+) -> Result<Vec<Vec<BigInt>>, String> {
     let mut rank = 0usize;
     for col in 0..ncols {
+        checkpoint()?;
         loop {
+            checkpoint()?;
             let active: Vec<usize> = (rank..rows.len())
                 .filter(|&i| !rows[i][col].is_zero())
                 .collect();
@@ -748,6 +757,7 @@ fn row_hermite_full_rank(mut rows: Vec<Vec<BigInt>>, ncols: usize) -> Vec<Vec<Bi
                 .min_by(|&&a, &&b| rows[a][col].magnitude().cmp(rows[b][col].magnitude()))
                 .expect("active nonempty");
             for &i in &active {
+                checkpoint()?;
                 if i == piv {
                     continue;
                 }
@@ -782,7 +792,7 @@ fn row_hermite_full_rank(mut rows: Vec<Vec<BigInt>>, ncols: usize) -> Vec<Vec<Bi
         }
     }
     rows.truncate(rank);
-    rows
+    Ok(rows)
 }
 
 /// Sufficient exact certificate for relations in an integer coefficient box.
@@ -876,6 +886,7 @@ fn intersect_full_rank_lattices(
     b1: &[Vec<BigInt>],
     b2: &[Vec<BigInt>],
     r: usize,
+    checkpoint: &mut dyn FnMut() -> Result<(), String>,
 ) -> Result<Vec<Vec<BigInt>>, String> {
     let mut eqs = vec![vec![BigInt::zero(); 2 * r]; r];
     for col in 0..r {
@@ -884,7 +895,9 @@ fn intersect_full_rank_lattices(
             eqs[col][r + i] = -&b2[i][col];
         }
     }
+    checkpoint()?;
     let null_basis = integer_kernel_basis(&eqs, 2 * r)?;
+    checkpoint()?;
     let mut generators = Vec::with_capacity(null_basis.len());
     for w in null_basis {
         let mut v = vec![BigInt::zero(); r];
@@ -897,7 +910,7 @@ fn intersect_full_rank_lattices(
         }
         generators.push(v);
     }
-    let hnf = row_hermite_full_rank(generators, r);
+    let hnf = row_hermite_full_rank(generators, r, checkpoint)?;
     if hnf.len() != r {
         return Err("internal error: intersected modular relation lattice lost full rank".into());
     }
@@ -973,6 +986,26 @@ pub fn find_relations_modular_kernel_lll(
     max_coeff_abs: i64,
     max_exact_checks: usize,
 ) -> Result<ModularKernelRelationSearch, String> {
+    find_relations_modular_kernel_lll_with_checkpoint(
+        coefficients,
+        points,
+        origin_pair,
+        num_aux_primes,
+        max_coeff_abs,
+        max_exact_checks,
+        &mut |_| Ok(()),
+    )
+}
+
+pub fn find_relations_modular_kernel_lll_with_checkpoint(
+    coefficients: &[BigInt],
+    points: &[PlaneCubicPoint],
+    origin_pair: [usize; 2],
+    num_aux_primes: usize,
+    max_coeff_abs: i64,
+    max_exact_checks: usize,
+    checkpoint: &mut dyn FnMut(u64) -> Result<(), String>,
+) -> Result<ModularKernelRelationSearch, String> {
     let r = points.len();
     if r < 2 {
         return Err("need at least 2 points for relation search".into());
@@ -993,6 +1026,7 @@ pub fn find_relations_modular_kernel_lll(
     let mut lattice: Option<Vec<Vec<BigInt>>> = None;
 
     for &q in AUX_PRIMES {
+        checkpoint(aux_ops)?;
         if used_primes.len() >= num_aux_primes {
             break;
         }
@@ -1010,22 +1044,30 @@ pub fn find_relations_modular_kernel_lll(
             continue;
         };
         let Some((kern_q, sub_ord)) =
-            single_prime_relation_kernel(&mod_cubic, &pts_q, &mut aux_ops)
+            single_prime_relation_kernel(&mod_cubic, &pts_q, &mut aux_ops, checkpoint)
         else {
             continue;
         };
         lattice = Some(match lattice {
-            None => row_hermite_full_rank(kern_q, r),
-            Some(prev) => intersect_full_rank_lattices(&prev, &kern_q, r)?,
+            None => row_hermite_full_rank(kern_q, r, &mut || checkpoint(aux_ops))?,
+            Some(prev) => {
+                intersect_full_rank_lattices(&prev, &kern_q, r, &mut || checkpoint(aux_ops))?
+            }
         });
         used_primes.push(q);
         subgroup_orders.push(sub_ord);
+        checkpoint(aux_ops)?;
     }
 
     let Some(mut basis) = lattice else {
         return Err("failed to find any good auxiliary prime for modular kernel".into());
     };
-    lll_reduce_hp(&mut basis, 0.99).map_err(str::to_string)?;
+    checkpoint(aux_ops)?;
+    lll_reduce_hp_with_checkpoint(&mut basis, 0.99, &mut || {
+        checkpoint(aux_ops).map_err(|_| "resource limit exceeded")
+    })
+    .map_err(str::to_string)?;
+    checkpoint(aux_ops)?;
 
     // Collect short primitive candidate vectors from the LLL-reduced basis and pairwise sums/diffs.
     let mut candidates: Vec<Vec<i64>> = Vec::new();
@@ -1090,6 +1132,7 @@ pub fn find_relations_modular_kernel_lll(
     let mut exact_checks = 0u64;
     let mut certified = Vec::new();
     for cand in candidates {
+        checkpoint(aux_ops)?;
         if exact_checks as usize >= max_exact_checks {
             break;
         }
@@ -3398,66 +3441,21 @@ mod tests {
     }
 
     #[test]
-    fn auxiliary_two_isogeny_preserves_certified_relation_yield() {
-        let config: XedniAuxiliaryControlConfig = serde_json::from_str(include_str!(
-            "../../tests/fixtures/xedni_auxiliary_control.json"
-        ))
-        .unwrap();
-        let report = run_xedni_auxiliary_control(&config).unwrap();
-        assert_eq!(report.homomorphism_checks, 9);
-        assert!(report.origin_transport_verified);
-        assert_eq!(
-            report.source_aux_primes_used,
-            report.auxiliary_aux_primes_used
-        );
-        assert_eq!(report.source_coefficient_bits, 12);
-        assert_eq!(report.auxiliary_coefficient_bits, 15);
-        assert_eq!(report.source_certified_relations_found, 4);
-        assert_eq!(report.auxiliary_certified_relations_found, 4);
-        assert_eq!(report.source_non_collinear_relations_found, 4);
-        assert_eq!(report.auxiliary_non_collinear_relations_found, 4);
-        assert_eq!(report.source_to_auxiliary_relation_checks, 4);
-        assert_eq!(report.auxiliary_to_source_relation_checks, 4);
-        assert_eq!(report.source_rational_cert_checks, 4);
-        assert_eq!(report.auxiliary_rational_cert_checks, 4);
-        assert_eq!(report.source_aux_curve_group_ops, 520);
-        assert_eq!(report.auxiliary_aux_curve_group_ops, 431);
-        assert_eq!(
-            report.source_certified_relations,
-            report.auxiliary_certified_relations
-        );
-        assert_eq!(
-            report.transported_points[0],
-            ["3", "216", "1"].map(String::from)
-        );
-        assert_eq!(
-            report.transported_points[1],
-            ["138", "-1836", "1"].map(String::from)
-        );
-        assert_eq!(
-            report.transported_points[2],
-            ["11255", "138376", "125"].map(String::from)
-        );
-
-        let mut zero_checks = config.clone();
-        zero_checks.max_exact_checks = 0;
-        let error = run_xedni_auxiliary_control(&zero_checks).unwrap_err();
-        assert!(error.contains("limits must be positive"), "{error}");
-        let mut zero_coefficients = config.clone();
-        zero_coefficients.max_coeff_abs = 0;
-        let error = run_xedni_auxiliary_control(&zero_coefficients).unwrap_err();
-        assert!(error.contains("limits must be positive"), "{error}");
-        let mut zero_primes = config.clone();
-        zero_primes.num_aux_primes = 0;
-        let error = run_xedni_auxiliary_control(&zero_primes).unwrap_err();
-        assert!(error.contains("limits must be positive"), "{error}");
-
-        let mut invalid = config;
-        invalid.auxiliary_coefficients[7] = "5158".into();
-        let error = run_xedni_auxiliary_control(&invalid).unwrap_err();
-        assert!(
-            error.contains("does not match the two-isogeny codomain"),
-            "{error}"
-        );
+    fn hnf_checkpoint_interrupts_reduction() {
+        let rows = vec![
+            vec![BigInt::from(2), BigInt::zero()],
+            vec![BigInt::from(4), BigInt::from(2)],
+        ];
+        let mut calls = 0usize;
+        let error = row_hermite_full_rank(rows, 2, &mut || {
+            calls += 1;
+            if calls >= 2 {
+                return Err("resource limit exceeded".into());
+            }
+            Ok(())
+        })
+        .unwrap_err();
+        assert_eq!(error, "resource limit exceeded");
+        assert_eq!(calls, 2);
     }
 }

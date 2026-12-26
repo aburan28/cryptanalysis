@@ -1,0 +1,19 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "EXP-NERON-NODAL-20261223-V1",
+  "master_seed": "0x0000000000000000",
+  "seed_panel": [],
+  "replicate_ids": ["deterministic-replay-1", "deterministic-replay-2"],
+  "prng": {
+    "algorithm": "none",
+    "library": "none",
+    "version": "none",
+    "seed_width_bits": 0,
+    "initialization": "no PRNG is constructed"
+  },
+  "child_stream_derivation": "none; all targets, pairs and certificates are exhaustively enumerated in increasing scalar/lexicographic order",
+  "randomized_stages": [],
+  "shared_streams": "not applicable",
+  "target_custody": "the evaluator computes d=1,2,3,4 and retains d; target transfer receives coordinates only",
+  "replay": "two complete deterministic invocations; mathematical payloads must be byte-identical"
+}

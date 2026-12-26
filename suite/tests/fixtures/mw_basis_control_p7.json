@@ -1,0 +1,17 @@
+{
+  "modulus": "7",
+  "a": "0",
+  "b": "3",
+  "generator": ["1", "2"],
+  "subgroup_order": "13",
+  "target": ["2", "2"],
+  "max_x_numerator_abs": 2,
+  "max_x_denominator": 2,
+  "max_points": 4,
+  "height_duplications": 4,
+  "height_residual_tolerance": 0.02,
+  "height_rational_denominator_bound": 12,
+  "num_aux_primes": 2,
+  "max_coeff_abs": 64,
+  "max_exact_checks": 8
+}

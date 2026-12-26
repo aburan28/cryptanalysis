@@ -1,0 +1,27 @@
+{
+  "schema": "nf-neron-inputs/v1",
+  "protocol": "EXP-NF-NERON-20261225-V1",
+  "base_commit": "8e73e2859b82a3744301e13f038912a7bc0431bb",
+  "family": {
+    "modular_curve": "s^2=t^6-2*t^5+t^4-2*t^3+6*t^2-4*t+1",
+    "curve": "y^2+a*x*y+c*y=x^3+b*x^2",
+    "generator": [0, 0],
+    "subgroup_order": 13,
+    "parameter_numerator_min": -4,
+    "parameter_numerator_max": 4,
+    "parameter_denominator_min": 1,
+    "parameter_denominator_max": 4,
+    "reduced_fractions_only": true,
+    "excluded_parameters": [0, 1],
+    "quadratic_squarefree_D_required": true
+  },
+  "source_primes": {"min": 3, "max": 97, "split_in_K": true, "good": true, "ordinary": true},
+  "auxiliary_primes": {"min": 3, "max": 199, "split_in_K": true, "type": "split multiplicative I_1", "smooth_section": true},
+  "selection": "lexicographic (n,m,D,p,source_root,ell,auxiliary_root); first complete certificate",
+  "target_scalars_in_evaluator_custody": [1,2,3,4,5,6,7,8,9,10,11,12],
+  "torus_formula": "u=(tangent_slope-s1)/(tangent_slope-s2)",
+  "inverse_formula": "tangent_slope=(s1-u*s2)/(1-u), then residual line-cubic intersection",
+  "destination_dlp": "ordinary bounded exhaustive finite-field logarithm with power replay",
+  "randomness": "none",
+  "production_targets": false
+}

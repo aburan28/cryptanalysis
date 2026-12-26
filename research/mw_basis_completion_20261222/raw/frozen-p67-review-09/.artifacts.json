@@ -1,0 +1,11 @@
+{
+ "schema": "artifacts.manifest/v1",
+ "files": {
+  "run1.json": {"sha256": "d6aff5acbd798ac88591234d1fb78e2315b4b4ab8e8f2fcf6d8ecb46f1e1934a", "bytes": 51254},
+  "run1.result.json": {"sha256": "4cc0bfc6b1496433ce1f815546b7a3689973a363e940eb6db5a1f6c2cacd9d78", "bytes": 46027},
+  "run1.stderr.log": {"sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "bytes": 0},
+  "run2.json": {"sha256": "a72208cddc02e4e913a3201a407671854fd79d51912bac1cd95420d9922d4493", "bytes": 51254},
+  "run2.result.json": {"sha256": "a3ab8784cc1fa56bd7f647be85c34ac85e2015a0699d41cdd516b31f7a30a932", "bytes": 46027},
+  "run2.stderr.log": {"sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "bytes": 0}
+ }
+}

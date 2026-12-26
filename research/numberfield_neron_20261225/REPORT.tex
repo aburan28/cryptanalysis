@@ -1,0 +1,85 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.68in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref,xurl}
+\setlength{\parskip}{0.55em}
+\setlength{\parindent}{0pt}
+\begin{document}
+
+{\Large\bfseries Order-13 Néron degeneration over a quadratic field}\par
+{\small Exact quadratic-field torsion, split nodal torus map and coordinate-only replay. All statements are [pcc:unverified].}
+
+\section*{Global model and explicit map}
+The Kamienny--Najman/Najman family satisfies $s^2=t^6-2t^5+t^4-2t^3+6t^2-4t+1$ and
+$E_t:y^2+axy+cy=x^3+bx^2$, with $\widetilde P=(0,0)$ of order 13. The first frozen Farey candidate already qualifies:
+$t=-4$, $s=\sqrt{6641}$, and
+\[
+ a=\frac{21477+275s}{2},\qquad b=1673950+30450s,\qquad c=-1714124800-31180800s.
+\]
+Exact number-field arithmetic certifies $[d]\widetilde P\ne O$ for $1\le d<13$ and $[13]\widetilde P=O$.
+
+At $\mathfrak p=(31,s-10)$ the residue field is $\mathbb F_{31}$. The source has good reduction, 26 points and trace
+$6\not\equiv0\pmod{31}$, hence is ordinary. The 13 global section images are distinct. At the distinct auxiliary prime
+$\mathfrak l=(131,s-22)$, exact reduction certifies $v_{\mathfrak l}(\Delta)=1$ and $c_4\not\equiv0$, with split
+multiplicative $I_1$ reduction, node $N=(106,32)$ and rational tangent slopes $10,47$.
+
+With $X=x-106$, $Y=y-32$ and $t=Y/X$, the torus coordinate and inverse slope are
+\[
+ u=\frac{t-10}{t-47},\qquad t=\frac{10-47u}{1-u},\qquad O\longleftrightarrow1.
+\]
+The generator maps to $113$, which has exact order 13 in $\mathbb F_{131}^{\times}$. Therefore
+\[
+ \boxed{\Phi([d]P)=113^d\quad\text{in }\mathbb F_{131}^{\times},\qquad d\bmod13.}
+\]
+The images for $d=0,\ldots,12$ are $1,113,62,63,45,107,39,84,60,99,52,112,80$. All 169 reduction pairs, 169 torus
+homomorphism pairs and 13 inverse round trips pass.
+
+\section*{Coordinate transfer, controls and charged work}
+For each evaluator-held $d=1,\ldots,12$, transfer receives only the coordinates of $Q=[d]P$, finds a unique public
+section reduction, discards its index and emits $u(Q)$. Destination receives $(113,u(Q),13,131)$ and performs ordinary
+bounded finite-field DLP with power replay. Return independently computes $[d]P=Q$. All 12 recoveries pass. Wrong and
+duplicate sections, non-split primes, nonsplit/cuspidal nodes, wrong torus targets, singular inputs and wrong returns
+reject. The non-torsion control $y^2=x^3+x+1$, $R=(0,1)$ over $\mathbb Q(\sqrt2)$ has reduction order 5 at $p=7$
+and 18 at $p=17$. If $R$ had finite order $N$, the pro-$7$ and pro-$17$ good-reduction kernels would give
+$N=5\cdot7^a$ and $N=18\cdot17^b$. The first is odd and the second even, so nonidentity $R$ has infinite order.
+
+The following are exact deterministic operation counts. KGrp/KMul/KInv count quadratic-field work, FGrp finite-group
+work, RMul/RInv residue-field work, TMul torus work, and Eq/Cert equality/certificate checks. Search is included in
+model construction.
+
+{\scriptsize
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Phase & KGrp & KMul & KInv & FGrp & RMul & RInv & TMul & Eq & Cert \\
+\midrule
+Model & 208 & 6010 & 162 & 363 & 1561896 & 3071 & 0 & 396 & 136967 \\
+Transport & 0 & 0 & 0 & 171 & 11715 & 481 & 182 & 376 & 223 \\
+Destination & 0 & 0 & 0 & 0 & 125 & 0 & 78 & 102 & 0 \\
+Return & 0 & 0 & 0 & 47 & 1428 & 35 & 0 & 12 & 0 \\
+\midrule
+Cold total & 208 & 6010 & 162 & 581 & 1575164 & 3587 & 260 & 886 & 137190 \\
+\bottomrule
+\end{tabular}}
+
+The search breakdown within model construction is $(19,605,15,0,1262813,1360,0,14,118281)$ in the same units. These
+counts are not timings. The linear section scan and ordinary destination DLP are fully charged; no sublinear selector,
+charged destination gain or performance claim is present.
+
+\section*{Proof map and qualification}
+Lean 4.35.0 proves the split roots, complete image homomorphism table, exact order, generic inverse identity and all
+subgroup round trips in \texttt{NumberfieldCertificates.lean}. \texttt{\#print axioms} reports only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; standalone \texttt{leanchecker} exits 0. Global
+quadratic point arithmetic, discriminant valuation, source enumeration and node discovery remain Rust-certified.
+
+At code commit \texttt{4e0a8492bb4262495d115fba93dc0c32b778e5f7}, Rust 1.101.0 passes all four focused release
+tests and all eight unchanged rational Néron tests. Two release invocations are byte-identical, SHA-256
+\path{b5f61ca36127975a947889bcffb10e8697e9a0f192fbb0cb8ea8c0008f26bee9}.
+The research pre-push gate passes with zero claims. Strict Clippy has no finding in the new module and stops on 42
+inherited findings elsewhere. PCC ledger checking retains the inherited keyring-parity blocker;
+GitHub jobs did not start because of the repository Actions budget. Sources and complete coordinates are linked in
+\texttt{REPORT.md} and \texttt{CERTIFICATE.json}; PR \#3458 contains the frozen protocol and raw replay.
+
+\clearpage
+\begin{center}
+\includegraphics[width=\textwidth,height=0.88\textheight,keepaspectratio]{REPORT.png}
+\end{center}
+\end{document}

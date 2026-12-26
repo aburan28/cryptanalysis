@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+  <rect width="1200" height="720" fill="#fbfaf7"/>
+  <style>
+    .title { font: 700 28px sans-serif; fill: #18232d; }
+    .head { font: 700 19px sans-serif; fill: #18232d; }
+    .body { font: 16px sans-serif; fill: #263642; }
+    .small { font: 14px sans-serif; fill: #40515e; }
+    .box { fill: #ffffff; stroke: #41657c; stroke-width: 2; rx: 12; }
+    .good { fill: #edf6ef; stroke: #3f7750; }
+    .bad { fill: #fff3e8; stroke: #9a5d27; }
+    .arrow { stroke: #315c77; stroke-width: 3; fill: none; marker-end: url(#arrowhead); }
+    .limit { stroke: #9a5d27; stroke-width: 2; fill: none; marker-end: url(#orangehead); }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0,10 3.5,0 7" fill="#315c77"/></marker>
+    <marker id="orangehead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0,10 3.5,0 7" fill="#9a5d27"/></marker>
+  </defs>
+  <text x="48" y="52" class="title">Quadratic-field Néron degeneration: exact order-13 map</text>
+  <text x="48" y="82" class="body">Kamienny–Najman family at t = −4, K = ℚ(√6641), with distinct split source and auxiliary primes</text>
+
+  <rect x="48" y="120" width="380" height="180" class="box good"/>
+  <text x="70" y="153" class="head">Global order-13 sections</text>
+  <text x="70" y="185" class="body">Eₜ: y² + axy + cy = x³ + bx²</text>
+  <text x="70" y="215" class="body">P̃ = (0,0), 13P̃ = O, P̃ ≠ O</text>
+  <text x="70" y="245" class="small">a = 21477/2 + (275/2)√6641</text>
+  <text x="70" y="273" class="small">b = 1673950 + 30450√6641, c = (−4)⁵b</text>
+
+  <rect x="48" y="370" width="380" height="155" class="box good"/>
+  <text x="70" y="403" class="head">Good ordinary source fibre</text>
+  <text x="70" y="435" class="body">p = 31, √6641 ↦ 10</text>
+  <text x="70" y="465" class="body">#E(F₃₁) = 26, trace = 6 ≠ 0</text>
+  <text x="70" y="495" class="small">13 distinct global section reductions</text>
+
+  <rect x="490" y="120" width="330" height="180" class="box"/>
+  <text x="512" y="153" class="head">Split nodal I₁ fibre</text>
+  <text x="512" y="185" class="body">ℓ = 131, √6641 ↦ 22</text>
+  <text x="512" y="215" class="body">Node N = (106,32)</text>
+  <text x="512" y="245" class="body">Tangent slopes s₁ = 10, s₂ = 47</text>
+  <text x="512" y="275" class="small">v(Δ) = 1, c₄ ≠ 0; u = (t−10)/(t−47)</text>
+
+  <rect x="850" y="120" width="300" height="180" class="box"/>
+  <text x="872" y="153" class="head">Split torus</text>
+  <text x="872" y="190" class="body">u(P̃ mod 131) = 113</text>
+  <text x="872" y="225" class="body">113¹³ = 1, 113 ≠ 1 in F₁₃₁*</text>
+  <text x="872" y="260" class="small">[d]P ↦ 113ᵈ for every d mod 13</text>
+
+  <path d="M428 200 L490 200" class="arrow"/>
+  <path d="M820 200 L850 200" class="arrow"/>
+  <path d="M238 370 L238 300" class="arrow"/>
+  <text x="250" y="340" class="small">reduce at p = 31</text>
+
+  <rect x="490" y="370" width="660" height="155" class="box bad"/>
+  <text x="512" y="403" class="head">Charged coordinate transfer, destination and return</text>
+  <text x="512" y="437" class="body">coordinates Q → unique public section reduction → u(Q)</text>
+  <text x="512" y="467" class="body">bounded log in ⟨113⟩ → d → independent [d]P = Q</text>
+  <text x="512" y="497" class="small">12 targets; 169 torus pairs; 13 inverse round trips</text>
+  <text x="512" y="519" class="small">Linear section scan and ordinary finite-field DLP remain fully charged</text>
+  <path d="M1000 300 L1000 370" class="limit"/>
+
+  <rect x="48" y="575" width="1102" height="95" class="box bad"/>
+  <text x="70" y="608" class="head">Certificate scope and negative controls</text>
+  <text x="70" y="638" class="body">Wrong/duplicate sections, non-split primes, non-torsion, nonsplit/cuspidal nodes and wrong targets reject.</text>
+  <text x="70" y="662" class="small">Exact toy map only; no sublinear selector, destination gain, benchmark or performance claim.</text>
+</svg>
