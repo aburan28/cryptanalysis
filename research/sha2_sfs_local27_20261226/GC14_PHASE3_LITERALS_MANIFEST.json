@@ -1,0 +1,23 @@
+{
+  "schema": "sha2-sfs-gc14-phase3-literals/v1",
+  "status": "source-input-and-binary-frozen-before-search",
+  "study_base_commit": "b1de2d6d3b8c82b835af6dd78cef1a0d6bc2246d",
+  "protocol_and_source_commit": "781f907f5646fbe0d71a477d9db053f9f942a5ac",
+  "hashes_sha256": {
+    "driver_source_and_copied_source": "2c4d6a765b09f9752b20243debd1d3bf7d00ac3bbb089bc41ca327214922d23c",
+    "characteristic_search_source_and_copied_source": "2248d9b4c3c565df9595a5ae598866924dd57e87213613fba21447d9167088b5",
+    "phase3_input": "46a320f7b21937ba06f9801d17ae37eec2a20d0cebb132ba20ba4e5e0028e88d",
+    "binary": "f882039f3d496fcfab95e28149fa528e2e98b20b22ce7133b879089b0b7f2989"
+  },
+  "cargo_locked": true,
+  "cargo_profile": "release",
+  "master_seed_u64_hex": "0x0000000000000001",
+  "seed_use": "9-step positive control only",
+  "prng": "StdRng, rand 0.8.8, rand_chacha 0.3.1 (suite/Cargo.lock)",
+  "target_words": "A0,E0,W0,...,A13,E13,W13",
+  "target_bits": "0..31",
+  "internal_cap_seconds": 120,
+  "external_wall_cap_seconds": 150,
+  "workers": 1,
+  "run_command": "timeout 150 /workspace/cryptanalysis_study/suite/target/release/examples/sha2_sfs_gc14_phase3_literals research/sha2_sfs_local27_20261226/runs/gc14_delta1_trace/phase3_start.txt > research/sha2_sfs_local27_20261226/runs/gc14_phase3_literals/stdout.jsonl 2> research/sha2_sfs_local27_20261226/runs/gc14_phase3_literals/stderr.log"
+}
