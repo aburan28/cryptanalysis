@@ -1,0 +1,12 @@
+{
+  "artifact_manifest_sha256": "c35b65f1cba3d6318369d42fc311971b6d820dc11b3662d214b598b3f71dd90c",
+  "created_utc": "2026-12-26T14:14:08.706811+00:00",
+  "failures": [],
+  "objects_checked": 23,
+  "raw_bytes": 395748,
+  "raw_objects": 22,
+  "remote": "gs://clyde-frog/artifacts/batched-pair-table-20261226/v1",
+  "run": "smoke-v1-20261226T141209Z",
+  "schema": "batched-pair-table-gcs-readback/v1",
+  "status": "PASS"
+}
