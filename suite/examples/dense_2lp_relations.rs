@@ -24,6 +24,8 @@ enum DenseArm {
     D0,
     M2,
     M4,
+    B4,
+    B8,
 }
 
 #[derive(Clone, Debug, Default, Serialize)]
@@ -75,6 +77,7 @@ struct Report {
     replay: ReplayOutcome,
     independent_replay_group_ops: u64,
     base_period: usize,
+    base_budget: usize,
     total_steps: usize,
     natural_steps: usize,
     base_steps: usize,
@@ -128,17 +131,31 @@ struct TrackedWalk {
     walk: Walk,
     coefficients: Vec<i64>,
     base_period: usize,
+    base_budget: usize,
     steps: usize,
     base_steps: usize,
     base_stream: u64,
 }
 
 impl TrackedWalk {
+    #[cfg(test)]
     fn new(public: &PublicInstance, b: usize, bits: u32, seed: u64, base_period: usize) -> Self {
+        Self::with_budget(public, b, bits, seed, base_period, usize::MAX)
+    }
+
+    fn with_budget(
+        public: &PublicInstance,
+        b: usize,
+        bits: u32,
+        seed: u64,
+        base_period: usize,
+        base_budget: usize,
+    ) -> Self {
         Self {
             walk: Walk::new(public, stream(0x64656e7365, bits, seed)),
             coefficients: vec![0; b],
             base_period,
+            base_budget,
             steps: 0,
             base_steps: 0,
             base_stream: stream(0x6261736573746570, bits, seed),
@@ -147,7 +164,10 @@ impl TrackedWalk {
 
     fn step(&mut self, public: &PublicInstance, base: &FactorBase) {
         self.steps += 1;
-        if self.base_period > 0 && self.steps % self.base_period == 0 {
+        if self.base_period > 0
+            && self.steps % self.base_period == 0
+            && self.base_steps < self.base_budget
+        {
             let z = splitmix64(&public.curve.work, &mut self.base_stream);
             let index = z as usize % base.len();
             let sign = if z >> 63 == 0 { 1 } else { -1 };
@@ -437,6 +457,7 @@ fn dense_arm(
     bits: u32,
     seed: u64,
     base_period: usize,
+    base_budget: usize,
 ) -> (Dense2lpCollector, usize, MultiBaseStats) {
     let base = FactorBase::build(&public.curve, b).expect("frozen factor base");
     let pool = build_disjoint_pool(&public.curve, &base, pool_size).expect("frozen pool");
@@ -463,7 +484,14 @@ fn dense_arm(
     }
     let table_entries = table.values().map(Vec::len).sum();
     let mut collector = Dense2lpCollector::new(public, base, pool);
-    let mut walk = TrackedWalk::new(&collector.base.public, b, bits, seed, base_period);
+    let mut walk = TrackedWalk::with_budget(
+        &collector.base.public,
+        b,
+        bits,
+        seed,
+        base_period,
+        base_budget,
+    );
     let mut stats = MultiBaseStats::default();
     while !collector.base.complete() && collector.base.public.curve.work.complete_work() <= CAP {
         walk.step(&collector.base.public, &collector.base.base);
@@ -777,6 +805,7 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
     let pool_size = ((b as f64).powf(1.10).ceil() as usize).max(2);
     let mut multi_stats = MultiBaseStats::default();
     let mut base_period = 0;
+    let mut base_budget = 0;
     let (
         collector,
         pool,
@@ -828,10 +857,21 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
                 OperationCounts::default(),
             )
         }
-        DenseArm::Dense2lp | DenseArm::D0 | DenseArm::M2 | DenseArm::M4 => {
+        DenseArm::Dense2lp
+        | DenseArm::D0
+        | DenseArm::M2
+        | DenseArm::M4
+        | DenseArm::B4
+        | DenseArm::B8 => {
             base_period = match arm {
-                DenseArm::M2 => 2,
+                DenseArm::M2 | DenseArm::B4 | DenseArm::B8 => 2,
                 DenseArm::M4 => 4,
+                _ => 0,
+            };
+            base_budget = match arm {
+                DenseArm::B4 => 4,
+                DenseArm::B8 => 8,
+                DenseArm::M2 | DenseArm::M4 | DenseArm::Dense2lp => usize::MAX,
                 _ => 0,
             };
             let (dense, table_entries, stats) = dense_arm(
@@ -841,6 +881,7 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
                 bits,
                 seed,
                 base_period,
+                base_budget,
             );
             multi_stats = stats;
             let (graph_summary, nulls, null_work) = null_analysis(&dense, bits, seed);
@@ -882,7 +923,9 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
         && replay_outcome.target_replayed;
     let unique_edges = graph.as_ref().map(|summary| summary.edges).unwrap_or(0);
     let report = Report {
-        schema: if matches!(arm, DenseArm::D0 | DenseArm::M2 | DenseArm::M4) {
+        schema: if matches!(arm, DenseArm::B4 | DenseArm::B8) {
+            "budgeted-multibase-walk-row/v1"
+        } else if matches!(arm, DenseArm::D0 | DenseArm::M2 | DenseArm::M4) {
             "multibase-2lp-walk-row/v1"
         } else {
             "dense-2lp-relations-row/v1"
@@ -920,6 +963,7 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
         replay: replay_outcome.clone(),
         independent_replay_group_ops: replay_outcome.independent_group_ops,
         base_period,
+        base_budget,
         total_steps: multi_stats.total_steps,
         natural_steps: multi_stats.natural_steps,
         base_steps: multi_stats.base_steps,
@@ -938,6 +982,8 @@ fn parse_arm(value: &str) -> DenseArm {
         "d0" => DenseArm::D0,
         "m2" => DenseArm::M2,
         "m4" => DenseArm::M4,
+        "b4" => DenseArm::B4,
+        "b8" => DenseArm::B8,
         _ => panic!("unknown arm"),
     }
 }
@@ -1110,5 +1156,32 @@ mod multibase_tests {
         let mut zero = document;
         zero.partials[0].extra_base_coefficients[2].1 = 0;
         assert_eq!(zero.verify().partials_failed, 1);
+    }
+
+    #[test]
+    fn budget_exhaustion_freezes_coefficients_and_base_stream() {
+        let raw = generate_instance(12, 11);
+        let public = PublicInstance::from_raw(&raw);
+        let base = FactorBase::build(&public.curve, 4).unwrap();
+        for budget in [4, 8] {
+            let mut walk = TrackedWalk::with_budget(&public, 4, 12, 11, 2, budget);
+            let mut frozen = None;
+            for step in 1..=30 {
+                walk.step(&public, &base);
+                assert_tracked_point(&public, &base, &walk);
+                assert_eq!(walk.base_steps, (step / 2).min(budget));
+                if step == 2 * budget {
+                    frozen = Some((walk.coefficients.clone(), walk.base_stream));
+                }
+                if step > 2 * budget {
+                    let (coefficients, stream) = frozen.as_ref().unwrap();
+                    assert_eq!(&walk.coefficients, coefficients);
+                    assert_eq!(walk.base_stream, *stream);
+                }
+                assert!(walk.extra_coefficients(&public).len() <= budget);
+            }
+            assert_eq!(walk.base_steps, budget);
+            assert_eq!(walk.steps - walk.base_steps, 30 - budget);
+        }
     }
 }
