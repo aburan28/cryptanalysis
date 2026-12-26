@@ -1,0 +1,68 @@
+{
+  "study_id": "PRIME-GALOIS-DESCENT-ARTIN-SCHREIER-TRACE-ZERO-VARIETY-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T11:45:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612259102,
+  "streams": {
+    "panel1_efp3_curve_gen": 202612259111,
+    "panel1_efp3_decomp_points": 202612259112,
+    "panel1_t3_rho_targets": 202612259113,
+    "panel1_t3_rho_walks": 202612259114,
+    "panel1_efp3_ic_targets": 202612259115,
+    "panel1_efp3_bare_rho_walks": 202612259116,
+    "panel1_mnt_k3_control": 202612259117,
+    "panel2_efp5_curve_gen": 202612259121,
+    "panel2_efp5_decomp_points": 202612259122,
+    "panel3_cold_curve_gen": 202612259131,
+    "panel3_cold_targets": 202612259132,
+    "panel3_mask_points": 202612259133,
+    "panel4_cold_rho_targets": 202612259141,
+    "panel4_cold_rho_walks": 202612259142
+  },
+  "panel1_bit_schedule": [
+    5, 5, 6, 6,
+    7, 7, 8, 8,
+    9, 9, 10, 10,
+    11, 11, 11, 11
+  ],
+  "panel1_ic_bit_schedule": [
+    5, 5, 6, 6,
+    7, 7, 8, 8,
+    9, 9
+  ],
+  "panel2_bit_schedule": [
+    5, 5, 6, 6,
+    7, 7, 8, 8
+  ],
+  "panel3_cold_bit_schedule": [
+    12, 12, 12, 12,
+    13, 13, 13, 13,
+    14, 14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16,
+    17, 17, 17, 17,
+    18, 18, 18, 18
+  ],
+  "panel1_params": {
+    "decomp_points_per_curve": 100,
+    "s3_cubic_decomp_checks_per_curve": 20,
+    "t3_rho_curves": 12,
+    "t3_rho_targets_per_curve": 8,
+    "ic_curves": 10,
+    "ic_targets_per_curve": 2,
+    "rho_walk_width": 16
+  },
+  "panel2_params": {
+    "decomp_points_per_curve": 50
+  },
+  "panel3_params": {
+    "cold_targets_per_curve": 1000,
+    "mi_bins_x": 16,
+    "mi_bins_y": 16
+  },
+  "panel4_params": {
+    "cold_rho_targets_per_curve": 4,
+    "rho_walk_width": 16
+  }
+}
