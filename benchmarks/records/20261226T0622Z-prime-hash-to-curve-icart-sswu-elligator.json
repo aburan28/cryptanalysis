@@ -1,0 +1,192 @@
+{
+  "branch": "research/prime-hash-to-curve-icart-sswu-elligator-20261225",
+  "closed_utc": "2026-12-26T06:26:23+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_hash_to_curve_icart_sswu_elligator_20261225/native/target/release/prime_hash_to_curve",
+        "--seeds",
+        "research/prime_field_hash_to_curve_icart_sswu_elligator_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-hash-to-curve-icart-sswu-elligator/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T06:22:10+00:00",
+      "wall_s": 4.498
+    }
+  ],
+  "commit": "156382722d026d0521b21b3943351893ff192da2",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T06:22:10+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-hash-to-curve-icart-sswu-elligator"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0622Z-prime-hash-to-curve-icart-sswu-elligator",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end Rust zero-dep probe wall time (Panels 1+2+3)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 4.498
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "single_map_min_z_chi2",
+      "note": "Min single-map non-uniformity chi^2 Z-score across all 12 exhaustive 10..14b curves (Icart/SSWU/Ell2)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 242.3512
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "two_map_max_tvd",
+      "note": "Max exact two-map sum f(u1)+f(u2) TVD across 9/9 exhaustive 10..12b convolutions (100% coverage)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.036306
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "planted_leakage_z",
+      "note": "Planted 10%-noisy LSB(k) leakage-detector positive control Z-score (AUC=0.9034, MI=0.5418 bits)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 144.3137
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "cold_leakage_mean_abs_z",
+      "note": "Mean Stouffer |Z| across all 72 cold (map, obs, scalar_prop) cells (AUC in [0.4899, 0.5137])",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.9223
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "bu_bx_pooled_ratio",
+      "note": "Pooled m=2 Semaev relation ratio hits(B_u)/hits(B_x) across 24,000 targets (24,117/24,117 S_3=0, Z=+1.31)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.017
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "closure_max_abs_z",
+      "note": "Max |Z| of Im(f) additive closure vs independent rho_f across 160,000 pairs/map",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0078
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "std_rho_w16_s",
+      "note": "Standard cold W=16 Pollard rho mean S = ops/sqrt(N) on 64/64 verified 12..20b SW targets",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "S",
+      "value": 1.9358
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "icart_filt_rho_s",
+      "note": "Icart Im(f)-filtered W=16 Pollard rho (64/64 verified, 1.52x EC / 42.65x fmul slower)",
+      "reference": 1.9358,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "S",
+      "value": 2.7996
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "sswu_filt_rho_s",
+      "note": "SSWU Im(f)-filtered W=16 Pollard rho (64/64 verified, 1.97x EC / 8.22x fmul slower)",
+      "reference": 1.9358,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "S",
+      "value": 3.6903
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "ell2_filt_rho_s",
+      "note": "Elligator 2 Im(f)-filtered W=16 Pollard rho (64/64 verified, 1.23x EC / 2.79x fmul slower)",
+      "reference": 2.0952,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "S",
+      "value": 2.4841
+    }
+  ],
+  "problem": "ecdlp:prime-hash-to-curve-icart-sswu-elligator",
+  "raw": [
+    {
+      "bytes": 27454,
+      "path": "benchmarks/20261225-prime-hash-to-curve-icart-sswu-elligator/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/b3/b325a08f4768a9703703b08b5634595712e6e57047ddb79f9f95c9803a9cf71a",
+      "sha256": "b325a08f4768a9703703b08b5634595712e6e57047ddb79f9f95c9803a9cf71a",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_hash_to_curve_icart_sswu_elligator_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_hash_to_curve_icart_sswu_elligator_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-hash-to-curve-icart-sswu-elligator",
+  "status": "measured",
+  "summary": "Wave 74B RFC 9380 prime-field hash-to-curve (Icart, SSWU, Elligator 2) audit: 229,810/229,810 on-curve, single-map Z>=242.4 sigma vs 9/9 two-map 100% coverage & TVD<=0.0363; 96,376/96,376 exact preimage round-trips, 72 cold leakage cells mean|Z|=0.922 vs planted +144.3 sigma; B_u/B_x pooled 1.017x (24,117/24,117 S_3=0); S_3 o f degree inflation 4->8/16/22/96; Im(f) closure max|Z|=1.008; 320/320 live 12..20b W=16 rho solves (filtered 1.23x-1.97x EC / 2.79x-42.65x fmul slower); 93 Lean 4 theorems (0 sorry)",
+  "validation": null
+}

@@ -1,0 +1,180 @@
+{
+  "branch": "research/prime-glv-secp256k1-mu6-mu4-orbit-ic-20261225",
+  "closed_utc": "2026-12-26T06:21:53+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_glv_secp256k1_mu6_mu4_orbit_ic_20261225/native/target/release/prime_glv_orbit_ic",
+        "--seeds",
+        "research/prime_field_glv_secp256k1_mu6_mu4_orbit_ic_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-glv-secp256k1-mu6-mu4-orbit-ic/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T06:19:30+00:00",
+      "wall_s": 0.884
+    }
+  ],
+  "commit": "5578d57d46d6c5f07468fffa55710adf936767fd",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T06:19:30+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-glv-secp256k1-mu6-mu4-orbit-ic"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0619Z-prime-glv-secp256k1-mu6-mu4-orbit-ic",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "j0_mu6_rho_speedup_vs_raw",
+      "note": "Panel 1 mean W=16 mu_6-rho speedup vs raw rho across 20 j=0 curves (12b..20b, 960 solves)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.2181
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "j0_mu6_rho_speedup_vs_mu2",
+      "note": "Panel 1 mean W=16 mu_6-rho speedup vs mu_2 negation-rho across 20 j=0 curves (12b..20b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.898
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "j1728_mu4_rho_speedup_vs_raw",
+      "note": "Panel 1 mean W=16 mu_4-rho speedup vs raw rho across 20 j=1728 curves (12b..20b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.0488
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p1_ols_j0_mu6_rho",
+      "note": "Panel 1 OLS ops scaling exponent for j=0 mu_6-rho (R^2=0.983)",
+      "reference": 0.5,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.5025
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p2_j0_short_bsgs_slope",
+      "note": "Panel 2 planted short-box 2D-BSGS slope (12b..32b, 859.7x faster than mu_6-rho at 32b)",
+      "reference": 0.25,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.2659
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p2_j0_cold_bsgs_slope",
+      "note": "Panel 2 cold uniform 2D-BSGS slope (12b..20b, O(sqrt(N)) RAM)",
+      "reference": 0.5,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.4882
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "p3_j0_ic_orbit_compression",
+      "note": "Panel 3B mean mu_6-IC compression over unquotiented mu_2-IC across 16 j=0 curves (12b..18b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.9138
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "p3_j1728_ic_orbit_compression",
+      "note": "Panel 3B mean mu_4-IC compression over unquotiented mu_2-IC across 16 j=1728 curves (12b..18b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.9773
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p3_ols_j0_mu6_ic",
+      "note": "Panel 3B j=0 mu_6-IC OLS ops exponent vs matched mu_6-rho (loses 48/48 curves)",
+      "reference": 0.515,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.6379
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1+2+3A+3B)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.8829
+    }
+  ],
+  "problem": "ecdlp:prime-glv-secp256k1-mu6-mu4-orbit-ic",
+  "raw": [
+    {
+      "bytes": 81840,
+      "path": "benchmarks/20261225-prime-glv-secp256k1-mu6-mu4-orbit-ic/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/63/63a0dd0211def9f8a54797923d048ba05a49a60b06ba9d96d8459d5be3b19912",
+      "sha256": "63a0dd0211def9f8a54797923d048ba05a49a60b06ba9d96d8459d5be3b19912",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_glv_secp256k1_mu6_mu4_orbit_ic_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_glv_secp256k1_mu6_mu4_orbit_ic_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-glv-secp256k1-mu6-mu4-orbit-ic",
+  "status": "measured",
+  "summary": "Wave 75B secp256k1-family j=0 (mu_6) and j=1728 (mu_4) GLV audit: P1 60 curves (3840/3840 alg, 2880/2880 rho, mu_6 2.22x/1.90x at alpha=0.503, mu_4 2.05x/1.63x at alpha=0.480); P2 13312/13312 Gauss, 200/200 short-box 2D-BSGS (alpha=0.266, 859.7x at 32b) vs 160/160 cold uniform (alpha=0.488); P3A 20000/20000 S_3 diag + 99.98% indep non-inv + deg inflation (6/4); P3B 48 curves 192/192 orbit S_3 IC (14876/14876 S_3=0, comp 2.91x/1.98x, alpha=0.638 losing 48/48 to matched rho, secp256k1 +42.65b deficit); 119 Lean 4 theorems (0 sorry); 0.883s",
+  "validation": null
+}
