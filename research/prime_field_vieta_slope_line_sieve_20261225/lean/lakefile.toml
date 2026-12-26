@@ -1,0 +1,6 @@
+name = "vietaSlopeLineSieve"
+version = "0.1.0"
+defaultTargets = ["VietaSlopeLineSieve"]
+
+[[lean_lib]]
+name = "VietaSlopeLineSieve"
