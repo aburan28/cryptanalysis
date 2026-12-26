@@ -1,0 +1,156 @@
+{
+  "branch": "research/prime-threshold-shamir-feldman-dkg-20261225",
+  "closed_utc": "2026-12-26T12:01:01+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_threshold_shamir_feldman_dkg_20261225/native/target/release/prime_threshold_shamir_dkg",
+        "--seeds",
+        "research/prime_field_threshold_shamir_feldman_dkg_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-threshold-shamir-feldman-dkg/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T11:58:14+00:00",
+      "wall_s": 0.638
+    }
+  ],
+  "commit": "c9787288a4719ddef7cbccb2e8066aa903cbbdc6",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T11:58:13+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-threshold-shamir-feldman-dkg"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1158Z-prime-threshold-shamir-feldman-dkg",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 384,
+      "name": "p1_lagrange_22b_speedup",
+      "note": "22b matched W=16 Pollard rho / O(t^2) Shamir Lagrange ops (OLS -0.0000 vs 0.4603)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 131.122
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 96,
+      "name": "p2_biased_kangaroo_ols",
+      "note": "Biased a_{t-1} < sqrt(N) live Pollard Kangaroo OLS slope across 12b..22b (96/96 verified, 41.3x faster than rho at 22b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.253344
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 28000,
+      "name": "p3_simulator_exact_rate",
+      "note": "Exact Feldman simulator identity C_j == [a_j^(0)]G + [ell_j]Q across 28,000 cold transcripts (28 curves 12b..18b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28000,
+      "name": "p3_feldman_x_auc_lsb",
+      "note": "ROC-AUC predicting LSB(k) from Feldman C_1..C_{t-1} x-sum (MI_bc=0.000000 vs t-share control AUC=1.0000)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.493816
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_rho_bare_mean_s",
+      "note": "Cold bare (G, Q) W=16 negation-map Pollard rho mean S across 28 curves 12b..18b (112/112 verified, OLS=0.4863)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "S",
+      "value": 1.676771
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_rho_feldman_mean_s",
+      "note": "Cold (t-1)-share Feldman-augmented W=16 negation-map Pollard rho (112/112 verified, OLS=0.4898, ratio=1.0364x, Welch Z=+0.44)",
+      "reference": 1.676771,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "S",
+      "value": 1.737854
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_feldman_over_bare_ratio",
+      "note": "Feldman-augmented rho / bare (G, Q) rho S ratio (Welch Z=+0.44, zero sub-rho win)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.036429
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "Clean-tree zero-dep Rust probe wall time (Panels 1-4)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.638
+    }
+  ],
+  "problem": "ecdlp:prime-threshold-shamir-feldman-dkg",
+  "raw": [
+    {
+      "bytes": 5828,
+      "path": "benchmarks/20261225-prime-threshold-shamir-feldman-dkg/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/ce/ce3b52c862b8189956c42dbeedde18a8f91fcf7e8e9b776023c780a2c3fa0ca9",
+      "sha256": "ce3b52c862b8189956c42dbeedde18a8f91fcf7e8e9b776023c780a2c3fa0ca9",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_threshold_shamir_feldman_dkg_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_threshold_shamir_feldman_dkg_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-threshold-shamir-feldman-dkg",
+  "status": "measured",
+  "summary": "Wave 91A threshold Shamir/Feldman/Pedersen VSS & DKG vs cold prime-field E(F_p) ECDLP: P1 2304/2304 VSS & 384/384 O(t^2) Lagrange (131.1x rho @22b); P2 96/96 degree-drop & 96/96 biased Kangaroo (OLS=0.2533); P3 28000/28000 exact Feldman simulator (AUC=0.4938, MI_bc=0.000000 vs ctrl 1.0000), 2800/2800 Pedersen ZK & additive DKG; P4 112/112 bare vs Feldman rho parity (1.0364x, Z=+0.44, 0/28 extrap); 134 Lean 4 theorems (0 sorry)",
+  "validation": null
+}
