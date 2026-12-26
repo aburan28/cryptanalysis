@@ -1,6 +1,6 @@
 # Batched dense pair-table inversion
 
-Status: smoke complete; full ladder awaits independent arithmetic review. All empirical results are
+Status: smoke complete; independent review cleared the full ladder. All empirical results are
 `[pcc:unverified]`. Implementation commit: `ac920382f589a8bc78f6e136b2002068815aacf0`; draft PR #3721.
 
 ## Question and frozen experiment
@@ -47,5 +47,6 @@ the manifest, with zero failures.
 - Artifact manifest SHA-256: `c35b65f1cba3d6318369d42fc311971b6d820dc11b3662d214b598b3f71dd90c`.
 
 This is one-cell engineering evidence, not scaling evidence, an asymptotic result, a wall-time result, or
-a sub-rho algorithm. The next gate is independent arithmetic and wiring review before the full 96-cell
-ladder.
+a sub-rho algorithm. Independent agent-48 reviewed the arithmetic, charged inversion accounting, insertion
+order, arm wiring, and the completed inverse/singleton differentials, and explicitly cleared the full
+96-cell ladder at `b68a92b9b419d81d82eec8b0a51c3c583709f8a3`.
