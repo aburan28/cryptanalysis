@@ -1,0 +1,6 @@
+name = "additionChainSlpGgmWall"
+version = "0.1.0"
+defaultTargets = ["AdditionChainSlpGgmWall"]
+
+[[lean_lib]]
+name = "AdditionChainSlpGgmWall"
