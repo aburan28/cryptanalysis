@@ -771,8 +771,24 @@ impl Gf2 {
     #[inline(always)]
     fn batch_inv_body(&self, xs: &mut [u64], scratch: &mut Vec<u64>) {
         const LANES: usize = 4;
+        // Increment 39: size the scratch without zero-filling it.  The
+        // callgrind profile pinned one libc memset per batch inside this
+        // body (6,180 of them on the degree-23 run, ~2.3M instructions),
+        // and a further 373 whenever a batch outgrew the buffer.  The
+        // zero-fill was never observable: the first pass below writes every
+        // scratch element (`*prefix = *a`) before the second pass reads any
+        // of them, so stale or unset contents are overwritten in place.
+        // `reserve_exact` + `set_len` expose the same length contract as
+        // `clear` + `resize(n, 0)` at ~10 instructions per call instead of
+        // a memset per call; increment 38's A/B had shown the safe
+        // `resize`-only form nets *negative* because its per-call grow/
+        // truncate logic plus the codegen relayout ate the saved memsets.
         scratch.clear();
-        scratch.resize(xs.len(), 0);
+        scratch.reserve_exact(xs.len());
+        // SAFETY: the first pass writes every element of `scratch[0..xs.len())`
+        // through `chunks_mut` before the second pass reads any of them, so
+        // no read of the exposed (unset) elements ever happens.
+        unsafe { scratch.set_len(xs.len()) };
         let mut acc = [1u64; LANES];
         for (xc, pc) in xs.chunks(LANES).zip(scratch.chunks_mut(LANES)) {
             for ((&x, prefix), a) in xc.iter().zip(pc.iter_mut()).zip(acc.iter_mut()) {
