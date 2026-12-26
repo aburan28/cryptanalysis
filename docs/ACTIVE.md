@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Certicom prime-challenge structural screen: ECCp-79 + ECCp-131 (the two Certicom curves with authoritative in-repo params) both clean, only lever is the √2 negation fold; other 7 ECCp curves sourcing-blocked (no in-repo params, ecdb token unavailable) (Claude Code, 2026-12-26, branch feat/gracious-mayer-in10fp, PR #3784) [pcc:unverified]
 - [ ] Benchmark all index-calculus code for relation throughput and solve time on ECCp-131, ECC2K-130, ECC2-131 and matched smaller P/K/B controls (Codex, started 2026-12-26, branch bench/ic-pkb-all-20261226, PR #3777)
 - [ ] Pursue a verified SHA-2 semi-free-start collision record, starting from the SHA-256 lab baseline at 25 steps (Codex, started 2026-12-26, branch research/sha2-sfs-next-20261226, draft PR #3755; frozen local-path panel, schedule-pinned 27-step, shifted 26-step, and prefix-free local-suffix attempts in research/sha2_sfs_local27_20261226/; all bounded searches returned no witness, next: construct a feasible two-perturbation register path) [pcc:unverified]
 - [x] Improve the SHA-256 semi-free-start lab count beyond 25 steps (Codex, started and completed 2026-12-26, merged PR #3755; merged PR #3776; continuation branch research/sha2-sfs-phase1-learning-20261226, PR #3779; a shared-chaining pair collides at 26 and diverges at 27 in standalone SHA-256, crate direct/IR and a pinned test; `docs/results/sha256-sfs-26-local.json`; PCC-20261226-d1126c pending signed standing) [pcc:unverified]

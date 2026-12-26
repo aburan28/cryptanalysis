@@ -1,0 +1,91 @@
+{
+  "screened": [
+    {
+      "name": "ECCp-79",
+      "provenance": {
+        "repo": "isogeny-labs/crypto",
+        "commit": "e16a40df903f977ecc87cc9fb9a81f64f6630801",
+        "path": "examples/eccp79_rho.rs",
+        "sha256": "2bcd976dc2f0c56787f378f0bd0c294c470416173957d30531eb9c14615aacc2"
+      },
+      "input_decimal": {
+        "p": "466597814832700741754101",
+        "a": "272889489420752861360956",
+        "b": "146814790063452342456017",
+        "gx": "233116918217145689900413",
+        "gy": "15924004798469701256458",
+        "n": "466597814831947642887217"
+      },
+      "ecc_safety": {
+        "status": "ok",
+        "all_pass": true,
+        "failed_checks": [],
+        "report": {
+          "order_size": "pass",
+          "order_smoothness": "pass",
+          "effective_security": "pass",
+          "generator_on_curve": "pass",
+          "non_singular": "pass",
+          "non_supersingular": "pass",
+          "non_anomalous": "pass",
+          "multi_target_margin": "pass",
+          "no_weil_descent": "pass",
+          "orbit_brittleness": "pass"
+        },
+        "automorphism": {
+          "j_invariant": "36124310540984600638317",
+          "rho_automorphism_fold": 2,
+          "rho_speedup": 1.4142135623730951
+        }
+      }
+    },
+    {
+      "name": "ECCp-131",
+      "provenance": {
+        "repo": "isogeny-labs/crypto",
+        "commit": "e16a40df903f977ecc87cc9fb9a81f64f6630801",
+        "path": "docs/curves/sources/certicom-prime-models.json (record ECCp-131; src/ecc/curve_zoo.rs)",
+        "sha256": "b6caa9330b5fac162a2e23956dc7e68e96bbaa6eb58ece65d2a237066b840648"
+      },
+      "input_decimal": {
+        "p": "1550031797834347859248576414813139942411",
+        "a": "1399267573763578815877905235971153316710",
+        "b": "1009296542191532464076260367525816293976",
+        "gx": "1317953763239595888465524145589872695690",
+        "gy": "434829348619031278460656303481105428081",
+        "n": "1550031797834347859219047037805205710577"
+      },
+      "ecc_safety": {
+        "status": "ok",
+        "all_pass": true,
+        "failed_checks": [],
+        "report": {
+          "order_size": "pass",
+          "order_smoothness": "pass",
+          "effective_security": "pass",
+          "generator_on_curve": "pass",
+          "non_singular": "pass",
+          "non_supersingular": "pass",
+          "non_anomalous": "pass",
+          "multi_target_margin": "pass",
+          "no_weil_descent": "pass",
+          "orbit_brittleness": "pass"
+        },
+        "automorphism": {
+          "j_invariant": "424712279079156405453899315082070930793",
+          "rho_automorphism_fold": 2,
+          "rho_speedup": 1.4142135623730951
+        }
+      }
+    }
+  ],
+  "blocked": {
+    "ECCp-89": "no in-repo params; ecdb token unavailable",
+    "ECCp-97": "no in-repo params; ecdb token unavailable",
+    "ECCp-109": "no in-repo params; ecdb token unavailable",
+    "ECCp-163": "no in-repo params; ecdb token unavailable",
+    "ECCp-191": "no in-repo params; ecdb token unavailable",
+    "ECCp-239": "no in-repo params; ecdb token unavailable",
+    "ECCp-359": "no in-repo params; ecdb token unavailable"
+  }
+}
