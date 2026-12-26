@@ -1,0 +1,224 @@
+schema: crypto.experiment/v1
+id: EXP-PCHD-001
+version: 1
+title: Prime-field Ritt theorem trichotomy — live Chebyshev/Dickson and power-map sub-rho breaks vs E(F_p) Lattes non-polynomiality and genus-1 wall
+status: draft
+owner: antigravity-wave94d
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - ritt-theorem
+  - lattes-maps
+  - chebyshev-dickson
+  - index-calculus
+  - pollard-rho
+  - lean4
+links:
+  protocol: research/prime_field_ritt_lattes_chebyshev_dickson_20261225/PROTOCOL.md
+  results: research/prime_field_ritt_lattes_chebyshev_dickson_20261225/REPORT.md
+question:
+  summary: >-
+    Verify Ritt's 1922 commuting-map trichotomy across prime fields: live
+    sub-rho L_p[1/2] breaks of both polynomial/genus-0 classes (Chebyshev /
+    Dickson D_k(x, 1) via T_2(F_p) Z[i] index calculus and power maps x^k via
+    F_p^* index calculus + Kozen-Landau decomposition) versus the elliptic-curve
+    Lattes rational-map wall on cold prime-order E(F_p) where gcd(phi_k, psi_k^2)
+    = 1, deg(psi_k^2) = k^2 - 1, genus g = 1 blocks genus-0 lifts, and ECDLP
+    remains at Omega(sqrt(N)) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        On 20 primes (12b..22b) with N = (p+1)/4 prime, does Dickson D_k(x, 1)
+        satisfy 2,000/2,000 exact commutation and genus-0 covering checks, and
+        does live Bergamo-D'Arco-De Santis-Kocarev T_2(F_p) Z[i] Gauss-lattice
+        index calculus recover 20/20 keys at strictly sub-rho OLS < 0.32 << 0.50
+        vs matched T_2 Pollard rho [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 20 primes (12b..20b) with q = (p-1)/2 prime, does live F_p^* L_p[1/2]
+        index calculus recover 20/20 x^k keys at strictly sub-rho OLS < 0.32 <<
+        0.50 vs matched F_p^* Pollard rho, while Kozen-Landau polynomial
+        decomposition recovers D_2(D_3(x,1),1) == D_6(x,1) and (x^2)^3 == x^6 in
+        O(1) ops on 20/20 primes [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On 28 cold prime-order E(F_p) curves (12b..18b), do exact univariate
+        Lattes maps L_k(x) = phi_k(x) / psi_k(x)^2 (k in {2,3,4,5}) pass 280/280
+        commutation checks, 112/112 coprimality gcd(phi_k, psi_k^2) == 1 checks,
+        112/112 denominator degree k^2 - 1 checks, 28/28 squarefree discriminant
+        (4 branch points, genus g = 1) checks, and 0/28 Chebyshev lift matches
+        with AUC ~ 0.50 and MI_bc <= 0.0002 bits across 28,000 targets [pcc:unverified]?
+    - id: Q4
+      text: >-
+        In end-to-end live benchmarks, do chebyshev_dickson_t2_ic_break (20/20)
+        and fp_star_power_ic_break (20/20) scale at OLS < 0.32 while
+        cold_ec_pollard_rho_w16_neg verifies 112/112 solves at O(sqrt(N)) and
+        both cold_ec_chebyshev_lift_probe and cold_ec_ritt_poly_decomp_probe
+        achieve 0/28 cold solves [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can the Dickson recurrence, covering identity D_k(u+v, u*v) = u^k + v^k,
+        commutation theorem, exact Lattes L_2 Bezout resultant identity
+        A(x)*phi_2(x) + B(x)*f(x) = 4a^3 + 27b^2, Riemann-Hurwitz genus-0 vs
+        genus-1 branch count, and Omega(sqrt(N)) wall be formally proved in
+        zero-dep Lean 4 v4.34.1 (>= 120 public theorems, 0 sorry, < 15 s build)
+        [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Chebyshev/Dickson T_2(F_p) Z[i] index calculus recovers 20/20 exact keys
+        (2,000/2,000 commutation & covering checks) with strictly sub-rho
+        OLS < 0.32 vs matched T_2 Pollard rho (~0.50) [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        F_p^* power-map index calculus recovers 20/20 exact keys at OLS < 0.32
+        and Kozen-Landau decomposition recovers 20/20 D_6 and x^6 factorizations
+        in O(1) field ops [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        All 28 cold curves pass 280/280 Lattes commutation, 112/112
+        gcd(phi_k, psi_k^2) == 1, 112/112 deg(psi_k^2) == k^2 - 1, 28/28
+        Delta != 0 / 4 branch points, and 0/28 Chebyshev lift matches with
+        pooled ROC-AUC in [0.490, 0.510] and MI_bc <= 0.0002 bits [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q4]
+      text: >-
+        cold_ec_pollard_rho_w16_neg verifies 112/112 solves with OLS in
+        [0.42, 0.58] and O(1) RAM, while cold_ec_chebyshev_lift_probe and
+        cold_ec_ritt_poly_decomp_probe record 0/28 cold solves [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q5]
+      text: >-
+        Zero-dep Lean 4 v4.34.1 formalization builds in < 15 s with >= 120
+        public constructive theorems, 0 sorry, and [propext, Quot.sound] axioms
+        only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-ritt-lattes-chebyshev-dickson-20261225
+paths:
+  root: research/prime_field_ritt_lattes_chebyshev_dickson_20261225
+  out: research/prime_field_ritt_lattes_chebyshev_dickson_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_ritt_lattes_chebyshev_dickson_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_ritt_lattes_chebyshev_dickson_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_ritt_lattes_chebyshev_dickson_20261225/native/target/release/prime_ritt_lattes_chebyshev_dickson_wall
+      - --seeds
+      - research/prime_field_ritt_lattes_chebyshev_dickson_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-ritt-lattes-chebyshev-dickson-wall/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-ritt-lattes-chebyshev-dickson-wall/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        Both chebyshev_dickson_t2_ic_break (20/20, 2,000/2,000 commutation and
+        covering) and fp_star_power_ic_break (20/20, 20/20 Kozen-Landau) verify
+        100% with strictly sub-rho OLS < 0.32 << 0.50 [pcc:unverified].
+      verdict: >-
+        Both genus-0 polynomial Ritt classes (power maps x^k and Chebyshev /
+        Dickson D_k(x,1)) collapse to sub-rho L_p[1/2] index calculus and O(1)
+        functional decomposition [pcc:unverified].
+    - id: R2
+      about: [Q3]
+      when: >-
+        All 28 cold prime-order curves pass 280/280 Lattes commutation, 112/112
+        gcd(phi_k, psi_k^2) == 1 and deg(psi_k^2) == k^2 - 1, 28/28 Delta != 0
+        (4 branch points, genus 1), and 0/28 Chebyshev lift matches with
+        AUC in [0.490, 0.510] and MI_bc <= 0.0002 bits [pcc:unverified].
+      verdict: >-
+        Prime-order E(F_p) Lattes maps are strictly non-polynomial and genus-1,
+        blocking both polynomial functional decomposition and Bergamo-Dickson
+        genus-0 torus lifts [pcc:unverified].
+    - id: R3
+      about: [Q4]
+      when: >-
+        cold_ec_pollard_rho_w16_neg verifies 112/112 solves with OLS in
+        [0.42, 0.58] while cold_ec_chebyshev_lift_probe and
+        cold_ec_ritt_poly_decomp_probe record 0/28 cold solves [pcc:unverified].
+      verdict: >-
+        Ritt trichotomy isolates prime-order E(F_p) ECDLP at Omega(sqrt(N))
+        [pcc:unverified].
+    - id: R4
+      about: [Q5]
+      when: >-
+        Lean 4 v4.34.1 builds in < 15 s with >= 120 public theorems, 0 sorry,
+        and standard axioms [propext, Quot.sound] only [pcc:unverified].
+      verdict: >-
+        Formal Dickson covering/commutation, Lattes L_2 Bezout non-polynomiality,
+        and genus-0 vs genus-1 obstruction certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any prime fails N=(p+1)/4 or q=(p-1)/2 primality, or any cold curve fails prime-order verification.
+    - Any solver claims an unverified key or misses any commutation/covering/coprimality identity.
+    - Lean build fails or contains sorry, axiom, or native_decide.
+  censoring:
+    - No censoring permitted; all 20 T_2 IC, 20 T_2 rho, 20 F_p^* IC, 20 F_p^* rho, and 112 cold EC rho solves must terminate and verify 100%.
+reporting:
+  results_file: research/prime_field_ritt_lattes_chebyshev_dickson_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_ritt_lattes_chebyshev_dickson_20261225/REPORT.md
+    - research/prime_field_ritt_lattes_chebyshev_dickson_20261225/REPORT.svg
+    - research/prime_field_ritt_lattes_chebyshev_dickson_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-ritt-lattes-chebyshev-dickson-wall
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: ask
+    open_pr: ask
