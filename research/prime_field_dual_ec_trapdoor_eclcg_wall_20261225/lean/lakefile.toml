@@ -1,0 +1,6 @@
+name = "dualEcTrapdoorEclcgWall"
+version = "0.1.0"
+defaultTargets = ["DualEcTrapdoorEclcgWall"]
+
+[[lean_lib]]
+name = "DualEcTrapdoorEclcgWall"
