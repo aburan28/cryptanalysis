@@ -1,0 +1,6 @@
+name = "isogenyVolcanoModularPolyWall"
+version = "0.1.0"
+defaultTargets = ["IsogenyVolcanoModularPolyWall"]
+
+[[lean_lib]]
+name = "IsogenyVolcanoModularPolyWall"
