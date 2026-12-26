@@ -4738,6 +4738,43 @@ the uniform exceptional-locus bound, and the sheaf argument
 still require independent verification before treating this
 as a formal theorem. [pcc:unverified]
 
+The **second elementary symmetric coordinate** also has a
+trace-based screen, including the other `u` coefficient in
+genus two. For the same unique degree-`g` divisor `D_A`, put
+`s_1=sum_D f`, `s_2=sum_D f^2`, and
+`e_2=(s_1^2-s_2)/2 in F_p` (assume odd `p>2*(g+1)`).
+For `t!=0`, the finite-field quadratic Gauss identity writes
+
+`psi(t*s_1^2/2)=sum_(v in F_p) c_(v,t)*psi(v*s_1)`,
+`|c_(v,t)|=p^(-1/2)`.
+
+Apply this expansion to the **full effective-divisor sum first**.
+Each inner sum for
+`chi([D-g*P_0])*psi(sum_D(v*f-t*f^2/2))` is the degree-`g`
+coefficient of a rank-one curve `L`-function. Its pole order
+at `P_0` is `2d<=2g+2<p`, so its conductor and polynomial
+degree are bounded in `g`, uniformly in `v,t,chi`; the
+coefficient is `O_g(p^(g/2))`. Since
+`sum_v |c_(v,t)|=sqrt(p)`, the full effective-divisor
+sum is `O_g(p^((g+1)/2))`. Comparing it with unique
+representatives only afterwards adds `O_g(p^(g-1))`, not
+`sqrt(p)*O_g(p^(g-1))`.
+
+Consequently interval buckets of `e_2` with
+`H_0=p^o(1)` have nontrivial normalized group Fourier
+coefficients at most
+`O_g(H_0*log(p)*(p^(-(g-1)/2)+p^(-1)))`.
+Their squared bias times `H_0` tends to zero, so the
+cross-energy gate again gives almost-full cross-sumsets.
+On an odd-degree hyperelliptic model with `f=x`,
+`e_2` is the coefficient `u_(g-2)` of the full-degree
+Mumford polynomial, while `s_1=-u_(g-1)`. In genus two
+these are **both** `u` coefficients, and their ordinary
+interval buckets fail this constant-carry test. This does not screen `v`
+coefficients, nonlinear digit-dependent filters, or all
+possible bucket encodings; the sheaf and exceptional-locus
+steps remain unverified prose. [pcc:unverified]
+
 The [frozen additive-energy companion](wagner_ambiguity_limit.md)
 tests the already studied eight-bucket Mumford labels on prime-order
 toy subgroups of sizes 233, 179, and 2719. On the largest fixture,
