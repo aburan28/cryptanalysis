@@ -1,0 +1,359 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760">
+<style>
+  text { font-family: DejaVu Sans, Arial, Helvetica, sans-serif; fill: #18212b; }
+  .title { font-size: 15.5px; font-weight: 700; }
+  .subtitle { font-size: 9.5px; fill: #475569; }
+  .ptitle { font-size: 11.8px; font-weight: 700; fill: #0f172a; }
+  .axis { stroke: #334155; stroke-width: 1.1; }
+  .grid { stroke: #e2e8f0; stroke-width: 0.8; stroke-dasharray: 3,3; }
+  .ref { stroke: #94a3b8; stroke-width: 1.0; stroke-dasharray: 4,3; }
+  .tick { font-size: 9px; fill: #475569; }
+  .lbl { font-size: 9.5px; font-weight: 600; fill: #334155; }
+  .note { font-size: 8.5px; fill: #334155; }
+  .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+</style>
+<rect x="0" y="0" width="1120" height="760" fill="#f8fafc"/>
+<text x="24" y="27" class="title">Wave 107A: RNS, CRT &amp; Garner Decomposition Wall on Prime-Order E(F_p)</text>
+<text x="24" y="44" class="subtitle">EXP-PRNS-001 | P1: 24/24 smooth PH+Garner (OLS 0.153) | P2: 24000/24000 RNS field &amp; 2400/2400 EC parity | P3A: 420/420 gcd=1, 0/28 leak | P3B: 99.77% lift break | P4: 112/112 exact 1.000000x step parity (31.5x wall) | 224 Lean 4 thms</text>
+<rect x="20" y="58" width="530" height="332" class="card"/>
+<rect x="570" y="58" width="530" height="332" class="card"/>
+<rect x="20" y="408" width="530" height="332" class="card"/>
+<rect x="570" y="408" width="530" height="332" class="card"/>
+<text x="34" y="80" class="ptitle">A. Group-Order CRT Split (Smooth) vs Prime-Order Pollard Rho Floor</text>
+<line x1="116.4" y1="102" x2="116.4" y2="342" class="grid"/>
+<text x="116.4" y="356" text-anchor="middle" class="tick">12b</text>
+<line x1="212.3" y1="102" x2="212.3" y2="342" class="grid"/>
+<text x="212.3" y="356" text-anchor="middle" class="tick">14b</text>
+<line x1="308.2" y1="102" x2="308.2" y2="342" class="grid"/>
+<text x="308.2" y="356" text-anchor="middle" class="tick">16b</text>
+<line x1="404.1" y1="102" x2="404.1" y2="342" class="grid"/>
+<text x="404.1" y="356" text-anchor="middle" class="tick">18b</text>
+<line x1="500.0" y1="102" x2="500.0" y2="342" class="grid"/>
+<text x="500.0" y="356" text-anchor="middle" class="tick">20b</text>
+<line x1="78" y1="308.7" x2="524" y2="308.7" class="grid"/>
+<text x="71" y="311.7" text-anchor="end" class="tick">2^6</text>
+<line x1="78" y1="242.0" x2="524" y2="242.0" class="grid"/>
+<text x="71" y="245.0" text-anchor="end" class="tick">2^8</text>
+<line x1="78" y1="175.3" x2="524" y2="175.3" class="grid"/>
+<text x="71" y="178.3" text-anchor="end" class="tick">2^10</text>
+<line x1="78" y1="108.7" x2="524" y2="108.7" class="grid"/>
+<text x="71" y="111.7" text-anchor="end" class="tick">2^12</text>
+<polyline fill="none" stroke="#059669" stroke-width="1.8" points="87.6,268.6 500.0,224.7"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,3" points="87.6,323.4 500.0,138.8"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.8" points="87.6,309.1 413.7,190.3"/>
+<circle cx="94.9" cy="273.5" r="3.3" fill="#059669" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="94.9" cy="297.3" r="3.0" fill="#dc2626" opacity="0.78"/>
+<circle cx="104.5" cy="263.7" r="3.3" fill="#059669" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="104.5" cy="295.0" r="3.0" fill="#dc2626" opacity="0.78"/>
+<circle cx="104.9" cy="269.0" r="3.3" fill="#059669" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="104.9" cy="279.2" r="3.0" fill="#dc2626" opacity="0.78"/>
+<circle cx="130.9" cy="271.0" r="3.3" fill="#059669" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="130.9" cy="303.0" r="3.0" fill="#dc2626" opacity="0.78"/>
+<circle cx="140.4" cy="255.8" r="3.3" fill="#059669" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="140.4" cy="378.4" r="3.0" fill="#dc2626" opacity="0.78"/>
+<circle cx="160.0" cy="265.5" r="3.3" fill="#059669" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="160.0" cy="324.5" r="3.0" fill="#dc2626" opacity="0.78"/>
+<circle cx="186.8" cy="274.2" r="3.3" fill="#059669" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="186.8" cy="278.0" r="3.0" fill="#dc2626" opacity="0.78"/>
+<circle cx="205.3" cy="249.3" r="3.3" fill="#059669" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="205.3" cy="244.9" r="3.0" fill="#dc2626" opacity="0.78"/>
+<circle cx="171.7" cy="249.1" r="3.3" fill="#059669" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="171.7" cy="246.3" r="3.0" fill="#dc2626" opacity="0.78"/>
+<circle cx="234.0" cy="241.3" r="3.3" fill="#059669" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="234.0" cy="262.8" r="3.0" fill="#dc2626" opacity="0.78"/>
+<circle cx="223.4" cy="261.7" r="3.3" fill="#059669" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="223.4" cy="261.1" r="3.0" fill="#dc2626" opacity="0.78"/>
+<circle cx="242.0" cy="256.1" r="3.3" fill="#059669" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="242.0" cy="258.1" r="3.0" fill="#dc2626" opacity="0.78"/>
+<circle cx="279.1" cy="248.9" r="3.3" fill="#059669" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="279.1" cy="192.6" r="3.0" fill="#dc2626" opacity="0.78"/>
+<circle cx="265.5" cy="244.7" r="3.3" fill="#059669" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="265.5" cy="293.9" r="3.0" fill="#dc2626" opacity="0.78"/>
+<circle cx="292.7" cy="249.7" r="3.3" fill="#059669" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="292.7" cy="285.8" r="3.0" fill="#dc2626" opacity="0.78"/>
+<circle cx="351.5" cy="229.8" r="3.3" fill="#059669" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="351.5" cy="206.8" r="3.0" fill="#dc2626" opacity="0.78"/>
+<circle cx="342.7" cy="235.3" r="3.3" fill="#059669" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="342.7" cy="199.7" r="3.0" fill="#dc2626" opacity="0.78"/>
+<circle cx="330.1" cy="244.7" r="3.3" fill="#059669" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="330.1" cy="222.0" r="3.0" fill="#dc2626" opacity="0.78"/>
+<circle cx="402.2" cy="227.1" r="3.3" fill="#059669" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="402.2" cy="204.2" r="3.0" fill="#dc2626" opacity="0.78"/>
+<circle cx="398.6" cy="238.2" r="3.3" fill="#059669" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="398.6" cy="188.0" r="3.0" fill="#dc2626" opacity="0.78"/>
+<circle cx="401.2" cy="233.7" r="3.3" fill="#059669" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="401.2" cy="147.2" r="3.0" fill="#dc2626" opacity="0.78"/>
+<circle cx="461.3" cy="231.7" r="3.3" fill="#059669" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="461.3" cy="157.2" r="3.0" fill="#dc2626" opacity="0.78"/>
+<circle cx="477.8" cy="232.8" r="3.3" fill="#059669" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="477.8" cy="132.7" r="3.0" fill="#dc2626" opacity="0.78"/>
+<circle cx="487.7" cy="233.3" r="3.3" fill="#059669" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="487.7" cy="139.5" r="3.0" fill="#dc2626" opacity="0.78"/>
+<rect x="88.1" y="280.8" width="5.6" height="5.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="106.0" y="295.6" width="5.6" height="5.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="68.6" y="299.0" width="5.6" height="5.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="107.0" y="317.5" width="5.6" height="5.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="120.8" y="288.5" width="5.6" height="5.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="138.2" y="273.2" width="5.6" height="5.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="155.8" y="246.3" width="5.6" height="5.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="131.7" y="279.5" width="5.6" height="5.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="193.0" y="254.8" width="5.6" height="5.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="203.0" y="245.0" width="5.6" height="5.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="182.7" y="258.4" width="5.6" height="5.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="165.2" y="307.0" width="5.6" height="5.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="251.7" y="260.0" width="5.6" height="5.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="252.5" y="252.2" width="5.6" height="5.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="248.5" y="228.8" width="5.6" height="5.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="251.3" y="238.5" width="5.6" height="5.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="297.5" y="229.5" width="5.6" height="5.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="294.3" y="221.1" width="5.6" height="5.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="300.2" y="214.9" width="5.6" height="5.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="269.2" y="224.2" width="5.6" height="5.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="347.2" y="190.4" width="5.6" height="5.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="315.6" y="224.6" width="5.6" height="5.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="338.6" y="221.1" width="5.6" height="5.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="334.1" y="196.6" width="5.6" height="5.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="400.0" y="162.3" width="5.6" height="5.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="373.1" y="202.9" width="5.6" height="5.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="396.9" y="178.1" width="5.6" height="5.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="391.6" y="196.4" width="5.6" height="5.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<text x="84" y="116" class="note" style="fill:#dc2626;font-weight:700">Smooth Full Rho (24/24): OLS 0.644</text>
+<text x="84" y="128" class="note" style="fill:#2563eb;font-weight:700">Cold Prime Rho (112/112, Native=RNS): OLS 0.524</text>
+<text x="84" y="140" class="note" style="fill:#059669;font-weight:700">Smooth PH+Garner (24/24, q&lt;=37): OLS 0.153 (20b: 6.59x ops, 18.1x wall)</text>
+<line x1="78" y1="342" x2="524" y2="342" class="axis"/>
+<line x1="78" y1="102" x2="78" y2="342" class="axis"/>
+<text x="301.0" y="362" text-anchor="middle" class="lbl">Subgroup / Prime Order Bit-Length log2(N)</text>
+<text x="82" y="379" class="note">Smooth composite N splits via Garner CRT; prime N has 420/420 gcd(N,q)=1 &amp; 0/28 splits</text>
+<text x="36" y="222.0" text-anchor="middle" class="lbl" transform="rotate(-90 36 222.0)">Group Operations / Steps (log2)</text>
+<text x="584" y="80" class="ptitle">B. Panel 3A: RNS-Channel Zero-Information Wall (28 Cold Curves, 28k Targets)</text>
+<line x1="626" y1="342.0" x2="1074" y2="342.0" class="grid"/>
+<text x="619" y="345.0" text-anchor="end" class="tick">0.0</text>
+<line x1="626" y1="302.0" x2="1074" y2="302.0" class="grid"/>
+<text x="619" y="305.0" text-anchor="end" class="tick">0.1</text>
+<line x1="626" y1="262.0" x2="1074" y2="262.0" class="grid"/>
+<text x="619" y="265.0" text-anchor="end" class="tick">0.2</text>
+<line x1="626" y1="222.0" x2="1074" y2="222.0" class="grid"/>
+<text x="619" y="225.0" text-anchor="end" class="tick">0.3</text>
+<line x1="626" y1="182.0" x2="1074" y2="182.0" class="grid"/>
+<text x="619" y="185.0" text-anchor="end" class="tick">0.4</text>
+<line x1="626" y1="142.0" x2="1074" y2="142.0" class="grid"/>
+<text x="619" y="145.0" text-anchor="end" class="tick">0.5</text>
+<line x1="626" y1="102.0" x2="1074" y2="102.0" class="grid"/>
+<text x="619" y="105.0" text-anchor="end" class="tick">0.6</text>
+<line x1="626" y1="142.0" x2="1074" y2="142.0" stroke="#7c3aed" stroke-width="1.1" stroke-dasharray="5,3"/>
+<text x="1070" y="137.0" text-anchor="end" class="note" style="fill:#7c3aed;font-weight:700">Null ROC-AUC = 0.500 (obs x=0.5005, y=0.5000)</text>
+<rect x="635.3" y="208.7" width="17.5" height="133.3" fill="#94a3b8" rx="1.5"/>
+<rect x="654.0" y="207.5" width="17.5" height="134.5" fill="#0d9488" rx="1.5"/>
+<rect x="672.7" y="209.7" width="17.5" height="132.3" fill="#2563eb" rx="1.5"/>
+<text x="663.3" y="356" text-anchor="middle" class="tick">m=3</text>
+<rect x="710.0" y="262.0" width="17.5" height="80.0" fill="#94a3b8" rx="1.5"/>
+<rect x="728.7" y="262.0" width="17.5" height="80.0" fill="#0d9488" rx="1.5"/>
+<rect x="747.3" y="262.1" width="17.5" height="79.9" fill="#2563eb" rx="1.5"/>
+<text x="738.0" y="356" text-anchor="middle" class="tick">m=5</text>
+<rect x="784.7" y="284.9" width="17.5" height="57.1" fill="#94a3b8" rx="1.5"/>
+<rect x="803.3" y="284.9" width="17.5" height="57.1" fill="#0d9488" rx="1.5"/>
+<rect x="822.0" y="284.5" width="17.5" height="57.5" fill="#2563eb" rx="1.5"/>
+<text x="812.7" y="356" text-anchor="middle" class="tick">m=7</text>
+<rect x="859.3" y="305.6" width="17.5" height="36.4" fill="#94a3b8" rx="1.5"/>
+<rect x="878.0" y="306.1" width="17.5" height="35.9" fill="#0d9488" rx="1.5"/>
+<rect x="896.7" y="305.8" width="17.5" height="36.2" fill="#2563eb" rx="1.5"/>
+<text x="887.3" y="356" text-anchor="middle" class="tick">m=11</text>
+<rect x="934.0" y="311.2" width="17.5" height="30.8" fill="#94a3b8" rx="1.5"/>
+<rect x="952.7" y="311.4" width="17.5" height="30.6" fill="#0d9488" rx="1.5"/>
+<rect x="971.3" y="312.1" width="17.5" height="29.9" fill="#2563eb" rx="1.5"/>
+<text x="962.0" y="356" text-anchor="middle" class="tick">m=13</text>
+<rect x="1008.7" y="318.5" width="17.5" height="23.5" fill="#94a3b8" rx="1.5"/>
+<rect x="1027.3" y="318.9" width="17.5" height="23.1" fill="#0d9488" rx="1.5"/>
+<rect x="1046.0" y="318.1" width="17.5" height="23.9" fill="#2563eb" rx="1.5"/>
+<text x="1036.7" y="356" text-anchor="middle" class="tick">m=17</text>
+<polyline fill="none" stroke="#7c3aed" stroke-width="1.6" points="663.3,143.0 738.0,140.7 812.7,141.8 887.3,142.3 962.0,143.3 1036.7,139.7"/>
+<polyline fill="none" stroke="#c026d3" stroke-width="1.4" stroke-dasharray="3,2" points="663.3,139.8 738.0,143.1 812.7,143.1 887.3,141.0 962.0,144.2 1036.7,140.7"/>
+<circle cx="663.3" cy="143.0" r="3.2" fill="#7c3aed"/>
+<circle cx="663.3" cy="139.8" r="2.8" fill="#c026d3"/>
+<circle cx="738.0" cy="140.7" r="3.2" fill="#7c3aed"/>
+<circle cx="738.0" cy="143.1" r="2.8" fill="#c026d3"/>
+<circle cx="812.7" cy="141.8" r="3.2" fill="#7c3aed"/>
+<circle cx="812.7" cy="143.1" r="2.8" fill="#c026d3"/>
+<circle cx="887.3" cy="142.3" r="3.2" fill="#7c3aed"/>
+<circle cx="887.3" cy="141.0" r="2.8" fill="#c026d3"/>
+<circle cx="962.0" cy="143.3" r="3.2" fill="#7c3aed"/>
+<circle cx="962.0" cy="144.2" r="2.8" fill="#c026d3"/>
+<circle cx="1036.7" cy="139.7" r="3.2" fill="#7c3aed"/>
+<circle cx="1036.7" cy="140.7" r="2.8" fill="#c026d3"/>
+<text x="1070" y="237.0" text-anchor="end" class="note" style="fill:#475569">Gray: null 1/m | Teal: x%m==k%m | Blue: y%m==k%m</text>
+<text x="1070" y="250.0" text-anchor="end" class="note" style="fill:#0f172a;font-weight:700">0/28 leaking | max|Z|_pooled=1.666 | MI_bc=0.0045 b</text>
+<line x1="626" y1="342" x2="1074" y2="342" class="axis"/>
+<line x1="626" y1="102" x2="626" y2="342" class="axis"/>
+<text x="850.0" y="362" text-anchor="middle" class="lbl">RNS Residue Channel Modulus m_j</text>
+<text x="630" y="379" class="note">Exact match rates track 1/m_j identically; LSB(k) ROC-AUC locks flat at 0.500 across all channels</text>
+<text x="586" y="222.0" text-anchor="middle" class="lbl" transform="rotate(-90 586 222.0)">Match Rate / ROC-AUC</text>
+<text x="34" y="430" class="ptitle">C. Panel 3B: Naive Ring-Lift Breakdown E(Z/pZ) -/-&gt; E(Z/m_i Z)</text>
+<line x1="76" y1="692.0" x2="524" y2="692.0" class="grid"/>
+<text x="69" y="695.0" text-anchor="end" class="tick">0%</text>
+<line x1="76" y1="647.6" x2="524" y2="647.6" class="grid"/>
+<text x="69" y="650.6" text-anchor="end" class="tick">20%</text>
+<line x1="76" y1="603.1" x2="524" y2="603.1" class="grid"/>
+<text x="69" y="606.1" text-anchor="end" class="tick">40%</text>
+<line x1="76" y1="558.7" x2="524" y2="558.7" class="grid"/>
+<text x="69" y="561.7" text-anchor="end" class="tick">60%</text>
+<line x1="76" y1="514.2" x2="524" y2="514.2" class="grid"/>
+<text x="69" y="517.2" text-anchor="end" class="tick">80%</text>
+<line x1="76" y1="469.8" x2="524" y2="469.8" class="grid"/>
+<text x="69" y="472.8" text-anchor="end" class="tick">100%</text>
+<line x1="76" y1="492.0" x2="524" y2="492.0" stroke="#b91c1c" stroke-width="1.1" stroke-dasharray="5,3"/>
+<text x="82" y="488.0" class="note" style="fill:#b91c1c;font-weight:700">90% catastrophic breakdown threshold (28/28 curves exceed; min 99.20%)</text>
+<rect x="90.6" y="521.1" width="28.7" height="170.9" fill="#f59e0b" rx="2"/>
+<rect x="122.3" y="471.7" width="28.7" height="220.3" fill="#dc2626" rx="2"/>
+<text x="105.0" y="517.1" text-anchor="middle" class="note" style="fill:#b45309;font-weight:700">76.9%</text>
+<text x="136.6" y="467.7" text-anchor="middle" class="note" style="fill:#b91c1c;font-weight:700">99.13%</text>
+<text x="120.8" y="706" text-anchor="middle" class="tick">m=5 (25c)</text>
+<rect x="180.2" y="498.2" width="28.7" height="193.8" fill="#f59e0b" rx="2"/>
+<rect x="211.9" y="470.4" width="28.7" height="221.6" fill="#dc2626" rx="2"/>
+<text x="194.6" y="494.2" text-anchor="middle" class="note" style="fill:#b45309;font-weight:700">87.2%</text>
+<text x="226.2" y="466.4" text-anchor="middle" class="note" style="fill:#b91c1c;font-weight:700">99.71%</text>
+<text x="210.4" y="706" text-anchor="middle" class="tick">m=7 (27c)</text>
+<rect x="269.8" y="489.8" width="28.7" height="202.2" fill="#f59e0b" rx="2"/>
+<rect x="301.5" y="469.9" width="28.7" height="222.1" fill="#dc2626" rx="2"/>
+<text x="284.2" y="485.8" text-anchor="middle" class="note" style="fill:#b45309;font-weight:700">91.0%</text>
+<text x="315.8" y="465.9" text-anchor="middle" class="note" style="fill:#b91c1c;font-weight:700">99.96%</text>
+<text x="300.0" y="706" text-anchor="middle" class="tick">m=11 (28c)</text>
+<rect x="359.4" y="487.6" width="28.7" height="204.4" fill="#f59e0b" rx="2"/>
+<rect x="391.1" y="469.8" width="28.7" height="222.2" fill="#dc2626" rx="2"/>
+<text x="373.8" y="483.6" text-anchor="middle" class="note" style="fill:#b45309;font-weight:700">92.0%</text>
+<text x="405.4" y="465.8" text-anchor="middle" class="note" style="fill:#b91c1c;font-weight:700">99.98%</text>
+<text x="389.6" y="706" text-anchor="middle" class="tick">m=13 (26c)</text>
+<rect x="449.0" y="482.6" width="28.7" height="209.4" fill="#f59e0b" rx="2"/>
+<rect x="480.7" y="469.8" width="28.7" height="222.2" fill="#dc2626" rx="2"/>
+<text x="463.4" y="478.6" text-anchor="middle" class="note" style="fill:#b45309;font-weight:700">94.2%</text>
+<text x="495.0" y="465.8" text-anchor="middle" class="note" style="fill:#b91c1c;font-weight:700">99.99%</text>
+<text x="479.2" y="706" text-anchor="middle" class="tick">m=17 (27c)</text>
+<text x="520" y="682.0" text-anchor="end" class="note" style="fill:#0f172a;font-weight:700">Amber: Q mod m off-curve (88.4%) | Red: hom mismatch (99.77%) | 0/28 solves</text>
+<line x1="76" y1="692" x2="524" y2="692" class="axis"/>
+<line x1="76" y1="452" x2="76" y2="692" class="axis"/>
+<text x="300.0" y="712" text-anchor="middle" class="lbl">Lift-Reduction Modulus m_i (Non-Singular Reduced Curves)</text>
+<text x="80" y="729" class="note">Zero ring homomorphisms Z/pZ -&gt; Z/m_i Z (gcd(p,m_i)=1) destroys curve equation &amp; group law</text>
+<text x="36" y="572.0" text-anchor="middle" class="lbl" transform="rotate(-90 36 572.0)">Breakdown Rate (%)</text>
+<text x="584" y="430" class="ptitle">D. Panel 4: Exact Representation Invariance (112/112) vs RNS Wall Cost</text>
+<line x1="668.1" y1="452" x2="668.1" y2="692" class="grid"/>
+<text x="668.1" y="706" text-anchor="middle" class="tick">12b</text>
+<line x1="731.5" y1="452" x2="731.5" y2="692" class="grid"/>
+<text x="731.5" y="706" text-anchor="middle" class="tick">13b</text>
+<line x1="794.9" y1="452" x2="794.9" y2="692" class="grid"/>
+<text x="794.9" y="706" text-anchor="middle" class="tick">14b</text>
+<line x1="858.3" y1="452" x2="858.3" y2="692" class="grid"/>
+<text x="858.3" y="706" text-anchor="middle" class="tick">15b</text>
+<line x1="921.8" y1="452" x2="921.8" y2="692" class="grid"/>
+<text x="921.8" y="706" text-anchor="middle" class="tick">16b</text>
+<line x1="985.2" y1="452" x2="985.2" y2="692" class="grid"/>
+<text x="985.2" y="706" text-anchor="middle" class="tick">17b</text>
+<line x1="1048.6" y1="452" x2="1048.6" y2="692" class="grid"/>
+<text x="1048.6" y="706" text-anchor="middle" class="tick">18b</text>
+<line x1="630" y1="692.0" x2="1074" y2="692.0" class="grid"/>
+<text x="623" y="695.0" text-anchor="end" class="tick">2^4 us</text>
+<line x1="630" y1="646.3" x2="1074" y2="646.3" class="grid"/>
+<text x="623" y="649.3" text-anchor="end" class="tick">2^6 us</text>
+<line x1="630" y1="600.6" x2="1074" y2="600.6" class="grid"/>
+<text x="623" y="603.6" text-anchor="end" class="tick">2^8 us</text>
+<line x1="630" y1="554.9" x2="1074" y2="554.9" class="grid"/>
+<text x="623" y="557.9" text-anchor="end" class="tick">2^10 us</text>
+<line x1="630" y1="509.1" x2="1074" y2="509.1" class="grid"/>
+<text x="623" y="512.1" text-anchor="end" class="tick">2^12 us</text>
+<line x1="630" y1="463.4" x2="1074" y2="463.4" class="grid"/>
+<text x="623" y="466.4" text-anchor="end" class="tick">2^14 us</text>
+<line x1="634.3" y1="650.3" x2="634.3" y2="558.9" stroke="#cbd5e1" stroke-width="1.0"/>
+<circle cx="634.3" cy="650.3" r="3.4" fill="#0f766e" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="634.3" cy="558.9" r="3.4" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<line x1="658.1" y1="652.7" x2="658.1" y2="546.4" stroke="#cbd5e1" stroke-width="1.0"/>
+<circle cx="658.1" cy="652.7" r="3.4" fill="#0f766e" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="658.1" cy="546.4" r="3.4" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<line x1="608.5" y1="650.2" x2="608.5" y2="556.7" stroke="#cbd5e1" stroke-width="1.0"/>
+<circle cx="608.5" cy="650.2" r="3.4" fill="#0f766e" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="608.5" cy="556.7" r="3.4" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<line x1="659.4" y1="654.2" x2="659.4" y2="548.9" stroke="#cbd5e1" stroke-width="1.0"/>
+<circle cx="659.4" cy="654.2" r="3.4" fill="#0f766e" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="659.4" cy="548.9" r="3.4" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<line x1="677.6" y1="649.9" x2="677.6" y2="544.3" stroke="#cbd5e1" stroke-width="1.0"/>
+<circle cx="677.6" cy="649.9" r="3.4" fill="#0f766e" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="677.6" cy="544.3" r="3.4" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<line x1="700.7" y1="641.3" x2="700.7" y2="534.9" stroke="#cbd5e1" stroke-width="1.0"/>
+<circle cx="700.7" cy="641.3" r="3.4" fill="#0f766e" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="700.7" cy="534.9" r="3.4" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<line x1="723.9" y1="636.1" x2="723.9" y2="529.0" stroke="#cbd5e1" stroke-width="1.0"/>
+<circle cx="723.9" cy="636.1" r="3.4" fill="#0f766e" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="723.9" cy="529.0" r="3.4" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<line x1="692.0" y1="643.2" x2="692.0" y2="536.3" stroke="#cbd5e1" stroke-width="1.0"/>
+<circle cx="692.0" cy="643.2" r="3.4" fill="#0f766e" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="692.0" cy="536.3" r="3.4" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<line x1="773.2" y1="630.3" x2="773.2" y2="525.3" stroke="#cbd5e1" stroke-width="1.0"/>
+<circle cx="773.2" cy="630.3" r="3.4" fill="#0f766e" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="773.2" cy="525.3" r="3.4" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<line x1="786.4" y1="634.4" x2="786.4" y2="526.9" stroke="#cbd5e1" stroke-width="1.0"/>
+<circle cx="786.4" cy="634.4" r="3.4" fill="#0f766e" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="786.4" cy="526.9" r="3.4" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<line x1="759.5" y1="642.4" x2="759.5" y2="535.6" stroke="#cbd5e1" stroke-width="1.0"/>
+<circle cx="759.5" cy="642.4" r="3.4" fill="#0f766e" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="759.5" cy="535.6" r="3.4" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<line x1="736.4" y1="650.3" x2="736.4" y2="543.4" stroke="#cbd5e1" stroke-width="1.0"/>
+<circle cx="736.4" cy="650.3" r="3.4" fill="#0f766e" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="736.4" cy="543.4" r="3.4" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<line x1="850.8" y1="638.2" x2="850.8" y2="528.8" stroke="#cbd5e1" stroke-width="1.0"/>
+<circle cx="850.8" cy="638.2" r="3.4" fill="#0f766e" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="850.8" cy="528.8" r="3.4" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<line x1="851.9" y1="633.8" x2="851.9" y2="526.9" stroke="#cbd5e1" stroke-width="1.0"/>
+<circle cx="851.9" cy="633.8" r="3.4" fill="#0f766e" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="851.9" cy="526.9" r="3.4" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<line x1="846.5" y1="626.9" x2="846.5" y2="519.7" stroke="#cbd5e1" stroke-width="1.0"/>
+<circle cx="846.5" cy="626.9" r="3.4" fill="#0f766e" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="846.5" cy="519.7" r="3.4" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<line x1="850.2" y1="628.7" x2="850.2" y2="520.5" stroke="#cbd5e1" stroke-width="1.0"/>
+<circle cx="850.2" cy="628.7" r="3.4" fill="#0f766e" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="850.2" cy="520.5" r="3.4" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<line x1="911.4" y1="628.8" x2="911.4" y2="511.8" stroke="#cbd5e1" stroke-width="1.0"/>
+<circle cx="911.4" cy="628.8" r="3.4" fill="#0f766e" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="911.4" cy="511.8" r="3.4" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<line x1="907.1" y1="618.7" x2="907.1" y2="500.1" stroke="#cbd5e1" stroke-width="1.0"/>
+<circle cx="907.1" cy="618.7" r="3.4" fill="#0f766e" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="907.1" cy="500.1" r="3.4" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<line x1="914.8" y1="620.2" x2="914.8" y2="501.0" stroke="#cbd5e1" stroke-width="1.0"/>
+<circle cx="914.8" cy="620.2" r="3.4" fill="#0f766e" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="914.8" cy="501.0" r="3.4" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<line x1="873.9" y1="627.0" x2="873.9" y2="523.4" stroke="#cbd5e1" stroke-width="1.0"/>
+<circle cx="873.9" cy="627.0" r="3.4" fill="#0f766e" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="873.9" cy="523.4" r="3.4" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<line x1="977.1" y1="594.4" x2="977.1" y2="475.0" stroke="#cbd5e1" stroke-width="1.0"/>
+<circle cx="977.1" cy="594.4" r="3.4" fill="#0f766e" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="977.1" cy="475.0" r="3.4" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<line x1="935.3" y1="615.3" x2="935.3" y2="499.6" stroke="#cbd5e1" stroke-width="1.0"/>
+<circle cx="935.3" cy="615.3" r="3.4" fill="#0f766e" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="935.3" cy="499.6" r="3.4" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<line x1="965.7" y1="618.9" x2="965.7" y2="502.4" stroke="#cbd5e1" stroke-width="1.0"/>
+<circle cx="965.7" cy="618.9" r="3.4" fill="#0f766e" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="965.7" cy="502.4" r="3.4" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<line x1="959.7" y1="596.0" x2="959.7" y2="481.7" stroke="#cbd5e1" stroke-width="1.0"/>
+<circle cx="959.7" cy="596.0" r="3.4" fill="#0f766e" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="959.7" cy="481.7" r="3.4" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<line x1="1047.0" y1="587.0" x2="1047.0" y2="466.9" stroke="#cbd5e1" stroke-width="1.0"/>
+<circle cx="1047.0" cy="587.0" r="3.4" fill="#0f766e" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="1047.0" cy="466.9" r="3.4" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<line x1="1011.4" y1="610.3" x2="1011.4" y2="492.0" stroke="#cbd5e1" stroke-width="1.0"/>
+<circle cx="1011.4" cy="610.3" r="3.4" fill="#0f766e" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="1011.4" cy="492.0" r="3.4" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<line x1="1042.8" y1="603.3" x2="1042.8" y2="486.7" stroke="#cbd5e1" stroke-width="1.0"/>
+<circle cx="1042.8" cy="603.3" r="3.4" fill="#0f766e" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="1042.8" cy="486.7" r="3.4" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<line x1="1035.7" y1="610.8" x2="1035.7" y2="493.3" stroke="#cbd5e1" stroke-width="1.0"/>
+<circle cx="1035.7" cy="610.8" r="3.4" fill="#0f766e" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="1035.7" cy="493.3" r="3.4" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="638" y="458" width="290" height="58" fill="#fff7ed" stroke="#fdba74" stroke-width="1" rx="4"/>
+<text x="644" y="472" class="note" style="fill:#9a3412;font-weight:700">Exact RNS/Garner W=16 Rho: 112/112 verified</text>
+<text x="644" y="485" class="note" style="fill:#0f766e;font-weight:700">Step Parity: 112/112 (1.000000x, Welch Z=0.0000)</text>
+<text x="644" y="498" class="note" style="fill:#334155">Wall Overhead: 31.54x (35.2 RNS ops/step)</text>
+<text x="644" y="510" class="note" style="fill:#334155">RAM: 720 B (native) / 648 B (RNS) | 0/28 sub-rho</text>
+<text x="1070" y="490.9" text-anchor="end" class="note" style="fill:#ea580c;font-weight:700">Orange: Exact RNS/Garner Rho (461.4 ms total)</text>
+<text x="1070" y="664.6" text-anchor="end" class="note" style="fill:#0f766e;font-weight:700">Teal: Native u128 Rho (14.6 ms total)</text>
+<line x1="630" y1="692" x2="1074" y2="692" class="axis"/>
+<line x1="630" y1="452" x2="630" y2="692" class="axis"/>
+<text x="852.0" y="712" text-anchor="middle" class="lbl">Cold Prime-Order Curve Bit-Length log2(N)</text>
+<text x="634" y="729" class="note">RNS isomorphism changes 0 group steps (1.000000x) while adding 31.54x channel/Garner overhead</text>
+<text x="586" y="572.0" text-anchor="middle" class="lbl" transform="rotate(-90 586 572.0)">Mean Solve Wall Time (log2 us)</text>
+</svg>
