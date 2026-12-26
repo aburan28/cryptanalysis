@@ -1,0 +1,330 @@
+{
+  "asymptotic_claimed": false,
+  "control_keys": [
+    "doubling-orbit-control-0",
+    "doubling-orbit-control-1"
+  ],
+  "fixtures": [
+    {
+      "base_histogram": {
+        "-1": 100,
+        "0": 0,
+        "1": 79
+      },
+      "base_sequence_sha256": "f9602231c973bb3cbb6e3308833f0a1f2e969f89a791bae948c51d12dd000206",
+      "field_prime": 31,
+      "generator": {
+        "u": [
+          22,
+          13,
+          1
+        ],
+        "v": [
+          2,
+          27
+        ]
+      },
+      "jacobian_order": 1253,
+      "lengths": [
+        {
+          "candidate": {
+            "max_nonzero_frequency": 92,
+            "max_nonzero_magnitude": 0.2031723804791941,
+            "mean": -0.11731843575418995,
+            "sequence_sha256": "f9602231c973bb3cbb6e3308833f0a1f2e969f89a791bae948c51d12dd000206",
+            "zero_fraction": 0.0
+          },
+          "candidate_over_max_control": 1.0264349550023897,
+          "controls": {
+            "doubling-orbit-control-0": {
+              "max_nonzero_frequency": 26,
+              "max_nonzero_magnitude": 0.19793984946539656,
+              "mean": -0.11731843575418995,
+              "sequence_sha256": "dfc79a9861d7182ae503f4b38c964e05cb533721f8673101e25f3a2ca351407d",
+              "zero_fraction": 0.0
+            },
+            "doubling-orbit-control-1": {
+              "max_nonzero_frequency": 144,
+              "max_nonzero_magnitude": 0.1793078156460426,
+              "mean": -0.11731843575418995,
+              "sequence_sha256": "afe6ff1053bd702777b01ea8900515a83645f9d068aea6f503e6d53c8ed356d2",
+              "zero_fraction": 0.0
+            }
+          },
+          "length": 1
+        },
+        {
+          "candidate": {
+            "max_nonzero_frequency": 2,
+            "max_nonzero_magnitude": 0.190994354329038,
+            "mean": 0.061452513966480445,
+            "sequence_sha256": "2e5ed0f5b385b9af3ea26f56598866cb6d35f9c6e3092cde5ba7bf80385bcfbc",
+            "zero_fraction": 0.0
+          },
+          "candidate_over_max_control": 0.8409685471197841,
+          "controls": {
+            "doubling-orbit-control-0": {
+              "max_nonzero_frequency": 50,
+              "max_nonzero_magnitude": 0.17031386676448604,
+              "mean": -0.07262569832402235,
+              "sequence_sha256": "484c4f0010161ac21a85e945908a301497638acf772b8e0d181106c0d758565b",
+              "zero_fraction": 0.0
+            },
+            "doubling-orbit-control-1": {
+              "max_nonzero_frequency": 99,
+              "max_nonzero_magnitude": 0.22711236345660088,
+              "mean": 0.03910614525139665,
+              "sequence_sha256": "ba97bde083f1e201b19358616a07f02ffd669ceab73aca7f7b12c8c6df410bca",
+              "zero_fraction": 0.0
+            }
+          },
+          "length": 2
+        },
+        {
+          "candidate": {
+            "max_nonzero_frequency": 151,
+            "max_nonzero_magnitude": 0.22527331826034733,
+            "mean": 0.15083798882681565,
+            "sequence_sha256": "4668a01a5a3662aaedd166f842b4dd12b6832c52a412bc9b7bde9aa46e440dfa",
+            "zero_fraction": 0.0
+          },
+          "candidate_over_max_control": 1.1898830515374994,
+          "controls": {
+            "doubling-orbit-control-0": {
+              "max_nonzero_frequency": 37,
+              "max_nonzero_magnitude": 0.14565704908914154,
+              "mean": 0.12849162011173185,
+              "sequence_sha256": "af8e70878a590e81b2aa9c8209e09f96e8c91a5b2ed58a1b705e797f70894015",
+              "zero_fraction": 0.0
+            },
+            "doubling-orbit-control-1": {
+              "max_nonzero_frequency": 11,
+              "max_nonzero_magnitude": 0.18932391546317257,
+              "mean": 0.08379888268156424,
+              "sequence_sha256": "9e8ad71b3651cca5e4b7612365331fa8d519bfcd72ec846f2aba15cf58c6425a",
+              "zero_fraction": 0.0
+            }
+          },
+          "length": 4
+        },
+        {
+          "candidate": {
+            "max_nonzero_frequency": 111,
+            "max_nonzero_magnitude": 0.1728575178067692,
+            "mean": -0.027932960893854747,
+            "sequence_sha256": "ade69903c3414f38957a4a2f3b030dba1435816125a8ff9e1692b343aad991a5",
+            "zero_fraction": 0.0
+          },
+          "candidate_over_max_control": 1.060474654945183,
+          "controls": {
+            "doubling-orbit-control-0": {
+              "max_nonzero_frequency": 72,
+              "max_nonzero_magnitude": 0.1630001405509351,
+              "mean": 0.03910614525139665,
+              "sequence_sha256": "6dfc73d984089bc5deb80bc37375597b41522fa49fe92fa64917b537e61de6b8",
+              "zero_fraction": 0.0
+            },
+            "doubling-orbit-control-1": {
+              "max_nonzero_frequency": 77,
+              "max_nonzero_magnitude": 0.16141985965777228,
+              "mean": 0.01675977653631285,
+              "sequence_sha256": "63c775c098548d88ed97e9265f21e0f21d86fc5241782be8957b8b2c307a1c3e",
+              "zero_fraction": 0.0
+            }
+          },
+          "length": 8
+        },
+        {
+          "candidate": {
+            "max_nonzero_frequency": 69,
+            "max_nonzero_magnitude": 0.24890126437613566,
+            "mean": -0.16201117318435754,
+            "sequence_sha256": "768871ab1c8ea3faf9fdea9b44e158d02b84347e1bc9285542e80b37a950db37",
+            "zero_fraction": 0.0
+          },
+          "candidate_over_max_control": 1.2300721094656104,
+          "controls": {
+            "doubling-orbit-control-0": {
+              "max_nonzero_frequency": 56,
+              "max_nonzero_magnitude": 0.20234688882123156,
+              "mean": 0.10614525139664804,
+              "sequence_sha256": "545fbae4e28ed18f61b64e323cc24a46a1bd7093543318262fc3d9049a241b8b",
+              "zero_fraction": 0.0
+            },
+            "doubling-orbit-control-1": {
+              "max_nonzero_frequency": 144,
+              "max_nonzero_magnitude": 0.15705505939444622,
+              "mean": -0.05027932960893855,
+              "sequence_sha256": "32e11bbf82bf4ef5ff3809c1ac9877d8bddefdb464d38658e624dcdcfb85ca42",
+              "zero_fraction": 0.0
+            }
+          },
+          "length": 16
+        }
+      ],
+      "subgroup_order": 179
+    },
+    {
+      "base_histogram": {
+        "-1": 1327,
+        "0": 44,
+        "1": 1348
+      },
+      "base_sequence_sha256": "dfa65e4967dae51cf4eec3eb82ecf8a401b934412136e2bcabcc4b94dd3262b8",
+      "field_prime": 53,
+      "generator": {
+        "u": [
+          0,
+          1
+        ],
+        "v": [
+          2
+        ]
+      },
+      "jacobian_order": 2719,
+      "lengths": [
+        {
+          "candidate": {
+            "max_nonzero_frequency": 1513,
+            "max_nonzero_magnitude": 0.06551316207101543,
+            "mean": 0.007723427730783376,
+            "sequence_sha256": "dfa65e4967dae51cf4eec3eb82ecf8a401b934412136e2bcabcc4b94dd3262b8",
+            "zero_fraction": 0.016182420007355647
+          },
+          "candidate_over_max_control": 1.1583139907195794,
+          "controls": {
+            "doubling-orbit-control-0": {
+              "max_nonzero_frequency": 968,
+              "max_nonzero_magnitude": 0.05655906998957743,
+              "mean": 0.007723427730783376,
+              "sequence_sha256": "c624fefb71c11b22c19841c624691f69169f4aa654874367b31d944ec15bad44",
+              "zero_fraction": 0.016182420007355647
+            },
+            "doubling-orbit-control-1": {
+              "max_nonzero_frequency": 1721,
+              "max_nonzero_magnitude": 0.05313132855638899,
+              "mean": 0.007723427730783376,
+              "sequence_sha256": "cd0b59a27cf39a611adfd14671a7086d38e47d7fd76218b28e367a6db9850e90",
+              "zero_fraction": 0.016182420007355647
+            }
+          },
+          "length": 1
+        },
+        {
+          "candidate": {
+            "max_nonzero_frequency": 1995,
+            "max_nonzero_magnitude": 0.06622523858817149,
+            "mean": -0.01360794409709452,
+            "sequence_sha256": "cad85cb413a5ee5fe708b7d9be373b9da60de2afcccea76a20cf5edc52e4e35f",
+            "zero_fraction": 0.032364840014711294
+          },
+          "candidate_over_max_control": 1.256638931610794,
+          "controls": {
+            "doubling-orbit-control-0": {
+              "max_nonzero_frequency": 1387,
+              "max_nonzero_magnitude": 0.049158482445853045,
+              "mean": 0.002206693637366679,
+              "sequence_sha256": "a974a895debf80d7fc817557aaeb95de9e9f78feab6a9846b345c9752d5b53e7",
+              "zero_fraction": 0.031997057741816846
+            },
+            "doubling-orbit-control-1": {
+              "max_nonzero_frequency": 1302,
+              "max_nonzero_magnitude": 0.05270029196316731,
+              "mean": -0.029790364104450167,
+              "sequence_sha256": "0a1b8f329342a9bf36f6c6ef8f5b64e894f626d79f4c5a6c46e3e3439ed2e5df",
+              "zero_fraction": 0.032364840014711294
+            }
+          },
+          "length": 2
+        },
+        {
+          "candidate": {
+            "max_nonzero_frequency": 843,
+            "max_nonzero_magnitude": 0.062349582994665406,
+            "mean": -0.007723427730783376,
+            "sequence_sha256": "c8dbfdbef8fa98259162cfcb2dd0396c1b80e6fa669e735d5d15319619214c70",
+            "zero_fraction": 0.0632585509378448
+          },
+          "candidate_over_max_control": 1.1650683269580757,
+          "controls": {
+            "doubling-orbit-control-0": {
+              "max_nonzero_frequency": 2006,
+              "max_nonzero_magnitude": 0.049076206996408855,
+              "mean": 0.029054799558661273,
+              "sequence_sha256": "4b25ebc1c94fce47e584ae46b1080d40f731eaf9b9864938966dd84a5c8dab12",
+              "zero_fraction": 0.0632585509378448
+            },
+            "doubling-orbit-control-1": {
+              "max_nonzero_frequency": 2606,
+              "max_nonzero_magnitude": 0.053515816670989994,
+              "mean": -0.017285766826038985,
+              "sequence_sha256": "dbee30826c64c638a3171732b8eb78e96dbf0fc03c14bf256340c1395de4fc78",
+              "zero_fraction": 0.06399411548363369
+            }
+          },
+          "length": 4
+        },
+        {
+          "candidate": {
+            "max_nonzero_frequency": 202,
+            "max_nonzero_magnitude": 0.05738962539512432,
+            "mean": 0.03714600956233909,
+            "sequence_sha256": "c9c56ed2b050b58b5412ac3bb4c4fdaf5e4aa672028a91ea2d1138baf1ca0dab",
+            "zero_fraction": 0.11989702096358955
+          },
+          "candidate_over_max_control": 1.106774811202765,
+          "controls": {
+            "doubling-orbit-control-0": {
+              "max_nonzero_frequency": 4,
+              "max_nonzero_magnitude": 0.048635815862225006,
+              "mean": -0.005884516366311144,
+              "sequence_sha256": "3bda717546f34a79e776d20c87399a38e44aab7b91be7ab88954cc709c301efb",
+              "zero_fraction": 0.12247149687385069
+            },
+            "doubling-orbit-control-1": {
+              "max_nonzero_frequency": 2641,
+              "max_nonzero_magnitude": 0.05185302810854297,
+              "mean": -0.036410445016550205,
+              "sequence_sha256": "c9ee37e96e048e594b1bb36a4e89bfa06d5d1958b203531ca15212820ddf07cb",
+              "zero_fraction": 0.1257815373299007
+            }
+          },
+          "length": 8
+        },
+        {
+          "candidate": {
+            "max_nonzero_frequency": 1205,
+            "max_nonzero_magnitude": 0.06397334979530302,
+            "mean": -0.010665685913938948,
+            "sequence_sha256": "8f782d56ecb431148424f7f9b63a13b2526b7505010cb902716bf40fe3a44b68",
+            "zero_fraction": 0.21772710555351232
+          },
+          "candidate_over_max_control": 1.389438783545864,
+          "controls": {
+            "doubling-orbit-control-0": {
+              "max_nonzero_frequency": 74,
+              "max_nonzero_magnitude": 0.04574270826150724,
+              "mean": -0.02721588819418904,
+              "sequence_sha256": "45480b418043910aaf11459f5686baf24e8af90f492c62bd5827e3faf80f9795",
+              "zero_fraction": 0.23280617874218462
+            },
+            "doubling-orbit-control-1": {
+              "max_nonzero_frequency": 2232,
+              "max_nonzero_magnitude": 0.04604258248214598,
+              "mean": 0.006987863184994484,
+              "sequence_sha256": "8231ddee55d0428fe4bb717009bd1ab5922302ab9a222decc9b94cc37a5ee378",
+              "zero_fraction": 0.24126517101875689
+            }
+          },
+          "length": 16
+        }
+      ],
+      "subgroup_order": 2719
+    }
+  ],
+  "numpy_version": "2.3.5",
+  "prior_source_sha256": "da3118a19f67d1cf8049bc6b9fe41109e5ae8ab00b4e5f4ef00f6455bccf426b",
+  "prng": "none",
+  "retained_lengths": [],
+  "schema": "prime-field-doubling-orbit-product-control/v1"
+}

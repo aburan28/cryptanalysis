@@ -1,0 +1,15 @@
+{
+  "schema": "prime-field-orbit-product-seeds/v1",
+  "prng": "none",
+  "control_permutation": "sort scalar indices by SHA-256(key UTF-8 || field prime as two big-endian bytes || scalar index as four big-endian bytes)",
+  "keys": [
+    "orbit-product-control-0",
+    "orbit-product-control-1"
+  ],
+  "logical_streams": [
+    {"field_prime": 31, "subgroup_order": 179, "lengths": [1, 2, 4, 8, 16]},
+    {"field_prime": 53, "subgroup_order": 2719, "lengths": [1, 2, 4, 8, 16]}
+  ],
+  "paired_input": "Each candidate and both controls use the same complete scalar index set; each control preserves the base statistic histogram.",
+  "outcome_independent": true
+}

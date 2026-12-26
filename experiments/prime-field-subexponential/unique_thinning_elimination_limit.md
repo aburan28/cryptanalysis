@@ -221,6 +221,77 @@ class has `K/m` growing subexponentially, while these toy classes
 have size at most two. No `p^o(1)` bound for the colored solver or its
 empty instances follows. [pcc:unverified]
 
+The [frozen Hasse-multiplicity control](unique_thinning_hasse_protocol.md)
+used the `p=31, K=9, m=4` signed target without coloring. All ten
+Hasse derivatives of the product of signed point evaluations through
+order three vanished at `(b,c)=(6,10)`. The order-three Jacobian had
+rank two, and the exact `30*31` regular chart grid had only that one
+zero. SymPy Buchberger returned the linear basis `b-6, c-10` after
+115 S-pairs; its ten expanded input equations had 350 terms and
+maximum total degree nine, while the largest raw S-polynomial had
+degree 91 and 98 terms. On this same panel the prior signed equations
+took 38 S-pairs and the designed positive colored equations took
+five. The [raw JSON](unique_thinning_hasse.json) and
+[stage log](unique_thinning_hasse.stderr) replayed byte-for-byte;
+their SHA-256 digests are
+`6ff80066fd005400adb21ac62e5cbacf4aa893d370dbcdc9cdbbfcf5553b4e1c`
+and
+`8436bd846a611e42535032ec9de4669bc813d125b97621150ae700b42268dd70`.
+This validates one finite multiplicity and tangent calculation, while
+the larger expanded SymPy input gives no evidence of an elimination
+speedup. It does not bound a circuit-aware solver as parameters grow.
+[pcc:unverified]
+
+The [frozen directional Hasse control](unique_thinning_directional_protocol.md)
+used the same `p=31, K=9, m=4` signed target. A deterministic scan
+found the first transversal direction `(1,1)`. Its four Taylor
+coefficient equations had 155 expanded terms and maximum degree
+nine; their sole regular grid zero was `(6,10)`, but the local
+Jacobian had rank one. SymPy Buchberger returned
+`b-8*c+12, c^2+11*c+7` after 199 S-pairs, with maximum raw
+S-polynomial degree 143 and 184 terms. Over `F_31` the quadratic is
+`(c-10)^2`, so this is one nonreduced geometric point, as the
+one-direction tangent calculation predicts. The
+[single-arm JSON](unique_thinning_directional_single.json) SHA-256
+is `229ecdce39994dae9b4bd4d85a3510441ccaa8c29893dd4865cd0a79463277eb`.
+[pcc:unverified]
+
+The first four transversal directions were `(1,1),(1,3),(1,4),(1,5)`.
+Their sixteen equations had 629 expanded terms and maximum degree
+nine. They retained the same sole chart zero, restored Jacobian rank
+two, and returned the reduced basis `b-6, c-10` after 111 S-pairs;
+the maximum raw S-polynomial had degree 99 and 106 terms. The
+[four-arm JSON](unique_thinning_directional_four.json) SHA-256 is
+`8474f5f23040c3875a70d9b01272921a0fd3c00885764598bd03c6f843520afa`.
+Both arm outputs and stage logs replayed byte-for-byte. The full
+ten-equation Hasse baseline took 115 S-pairs with 350 input terms;
+the four-direction arm has a slightly lower finite S-pair count but
+a larger expanded input. No growing-parameter solver conclusion
+follows. [pcc:unverified]
+
+The [frozen empty-target directional control](unique_thinning_directional_empty_protocol.md)
+shifted that same target by the first panel point and selected the
+first regular target absent from all 126 four-subset sums. It selected
+shift two, target `u=(4,12,1), v=(19,18)`; all 126 subset sums were
+distinct. The exact 930-point regular chart grid was empty for both
+arms. The single-direction system had four equations, 157 expanded
+terms and maximum input degree nine; Buchberger returned the unit
+basis after 197 S-pairs, with maximum raw S-polynomial degree 143 and
+186 terms. The four-direction system had sixteen equations, 631
+expanded terms and the same maximum input degree; it returned the
+unit basis after 123 S-pairs, with maximum raw degree 105 and 120
+terms. Positive controls on the same base had 199 and 111 S-pairs.
+Both arms exited zero within the 120-second cap; their
+[single JSON](unique_thinning_directional_empty_single.json) and
+[four JSON](unique_thinning_directional_empty_four.json), stderr and
+status files replayed byte-for-byte. The JSON SHA-256 digests are
+`f64f36b65a8aab23e1a5dc59da5eaee0e52458ba76de16646eed305940ee994a`
+and `641862885f9e52a402143a0773d2bc358b4f08261b302f00ff01f8c3dd7e0be8`.
+The finite empty certificate completes at a similar S-pair count to
+the positive solve. This does not bound empty-instance solving cost
+as `p,K,m` grow, and no improved end-to-end exponent follows.
+[pcc:unverified]
+
 ~~~sh
 timeout 120s python3 experiments/prime-field-subexponential/unique_thinning_elimination.py > /tmp/unique_thinning_elimination_replay.json
 cmp experiments/prime-field-subexponential/unique_thinning_elimination.json /tmp/unique_thinning_elimination_replay.json

@@ -970,6 +970,98 @@ meet-in-the-middle uses `p^{g/2+o(1)}` time and memory. These are
 algorithm-specific screens, not lower bounds on structured decoding.
 [pcc:unverified]
 
+A second compact oracle uses the product `P(s)` of all oriented point
+evaluation forms. Its Hasse derivatives of order below `m` vanish
+exactly at sections with `m` sampled zeros. There are
+`binom(2m-g-1,m-g)=4^{m+o(m)}` such equations, constructible as a
+`p^{o(1)}` truncated-Taylor circuit; the regular unique solution has
+full-rank Jacobian. Finding or excluding roots of that circuit in
+`p^{o(1)}` total work is still open. [pcc:unverified]
+
+The [frozen Hasse control](unique_thinning_elimination_limit.md) on the
+`p=31, K=9, m=4` signed panel confirmed its unique chart point and
+rank-two local Jacobian. Expanded SymPy Buchberger needed 115 S-pairs
+and 350 input terms, versus 38 S-pairs for the earlier signed
+equations and five for the designed colored equations. This finite
+expanded-input result gives no growing-parameter solver bound.
+[pcc:unverified]
+
+A fresh random linear normalization of the target-conditioned
+Riemann--Roch space misses any fixed witness line with probability
+`1/p`. Together with direct evaluation and Jacobian verification,
+this makes the Hasse-circuit root-finding requirement an explicit
+conditional input to the order-free end-to-end DLP reduction.
+The root finder, including empty-instance cost, remains missing.
+[pcc:unverified]
+
+A generalized-birthday tree for `N=#J` would need lists of size
+`N^(1/(log_2 m+1))=p^{o(1)}` and nested sum filters that survive
+addition. The unique-thinning base is too small to feed those lists
+directly; replacing the filters with arbitrary coordinate hashes
+leaves at most `H^2/N` final-target coverage for `H` retained entries
+per side. A coordinate-aware additive or controlled-carry filter is
+an open alternative. [pcc:unverified]
+
+For the Hasse oracle, one direction nonorthogonal to all nonconstant
+evaluation forms gives `m` one-variable Taylor equations with exactly
+the full geometric zero set, in `O(Km)` circuit gates. Such a
+direction is found in expected `O(K(m-g))` work because `K=o(p)`.
+Using `m-g+2` independently accepted directions also preserves full
+local tangent rank at a fixed regular witness with failure
+`p^{-2+o(1)}`. Finding or excluding the roots in `p^{o(1)}` total
+work remains unresolved. [pcc:unverified]
+
+A [frozen directional control](unique_thinning_elimination_limit.md)
+on the `p=31, K=9, m=4` signed panel found the same sole chart point
+with one transversal direction, but its basis had a double root and
+Jacobian rank one. Four directions restored rank two and a reduced
+linear basis. SymPy used 199 and 111 S-pairs respectively, versus
+115 for the full Hasse system; no asymptotic solver follows.
+[pcc:unverified]
+
+The [frozen empty-target companion](unique_thinning_elimination_limit.md)
+selected a regular target outside all 126 four-subset sums of that
+base. One and four directions returned the unit basis in 197 and 123
+S-pairs respectively, with byte-identical replay. This establishes a
+finite negative control, not a bound on empty-call elimination cost.
+[pcc:unverified]
+
+The [balanced-gate degree control](unique_thinning_gate_degree_limit.md)
+encoded the same one-direction positive and empty targets with 28
+auxiliary gates and 32 equations of maximum degree two. Exact sparse
+Macaulay reduction found no unit in either degree-two or degree-three
+row space; both arms had rank 4,496 after 6,572 degree-three rows.
+The separately frozen degree-four follow-up also found no unit in
+either arm after 75,392 rows, with rank 42,380 in each. These finite
+empty-certificate thresholds do not bound the growing-parameter
+circuit-solving degree.
+[pcc:unverified]
+
+At a regular witness, the one-direction local ideal is a linear
+restriction of the symmetric-group coinvariant ideal, so its length
+is at most `m!`. If the system has `Y` geometric roots, its final
+quotient dimension is at most `Y*m!=p^{o(1)}` when `Y=p^{o(1)}`.
+The frozen single-direction toy has length two. Constructing that
+quotient or certifying an empty system may still cost `p^{Omega(1)}`.
+[pcc:unverified]
+
+The expanded one-direction equations have exact degrees
+`K,K-1,...,K-m+1` on a generic affine chart (`K<p`). A standard
+dense Macaulay matrix first acquires rows at degree `K-m+1`, where
+its monomial basis already has `p^{g-o(1)}` columns under the
+explicit schedule. The small final quotient does not make that
+expanded solver subexponential; a circuit-aware construction remains
+the open requirement. [pcc:unverified]
+
+An alternate supply schedule with `log B=(log p)^(1/3)` and
+`m~g*(log p)^(2/3)` still gives a constant-density unique-witness
+event. Using `m-g+2` transversal balanced product trees gives
+`O(Km^2)` quadratic gate variables, reduced regular roots with high
+probability, and depth `O((log p)^(1/3))`. **If** a complete circuit
+solver, including empty instances, had solving degree at most that
+depth, its Macaulay matrix would have `p^{o(1)}` size. No such degree
+bound is proved; depth alone does not imply it. [pcc:unverified]
+
 The [weighted-elimination holdout](unique_thinning_elimination_limit.md)
 on the frozen `p=31, K=9, m=4` panel timed out after equation
 construction at 120 seconds, without a basis or S-pair count. A
