@@ -1,0 +1,156 @@
+{
+  "branch": "research/prime-monsky-washnitzer-coleman-lift-20261225",
+  "closed_utc": "2026-12-26T06:01:11+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_monsky_washnitzer_coleman_lift_20261225/native/target/release/prime_monsky_washnitzer_coleman",
+        "--seeds",
+        "research/prime_field_monsky_washnitzer_coleman_lift_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-monsky-washnitzer-coleman-lift/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T05:57:58+00:00",
+      "wall_s": 0.824
+    }
+  ],
+  "commit": "4526b333ce7252cec5b67c1db4660347ec83bb3e",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T05:57:57+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-monsky-washnitzer-coleman-lift"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0557Z-prime-monsky-washnitzer-coleman-lift",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 20,
+      "name": "p1a_kedlaya_exact",
+      "note": "Control 1A Kedlaya 2x2 M_F mod p^3 exact Tr/det/unit-root/Cayley-Hamilton (20/20 curves p in [11,251])",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 20.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 120,
+      "name": "p1b_anomalous_solves",
+      "note": "Control 1B anomalous #E(F_p)=p Coleman O(1) verified solves (12 curves 10..20b, 1200/1200 additivity)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 120.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 8192,
+      "name": "p2_torsion_annihil_exact",
+      "note": "Panel 2A exact Coleman torsion annihilation L(tau(P))==0 mod p^3 (16 ordinary curves 10..18b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 8192.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 24576,
+      "name": "p2_perturb_decomp_exact",
+      "note": "Panel 2B exact perturbation-only decomposition L(tilde{P})==L(e_P) mod p^3 across 3 lift recipes",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 24576.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 24576,
+      "name": "p2_pooled_auc",
+      "note": "Panel 2B pooled ROC-AUC of L(tilde{P})/p mod p vs k<N/2 (MI_bc=0.00000 bits, max|Z|=1.196)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.50284086
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 64,
+      "name": "p3_rho_solves",
+      "note": "Panel 3 cold W=16 Pollard rho verified solves (16 curves 12..20b, 0 restarts, 720B O(1) RAM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 64.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 64,
+      "name": "p3_rho_mean_s",
+      "note": "Panel 3 cold W=16 Pollard rho mean S = steps/sqrt(N) (OLS slope alpha_rho=0.5320 [0.4349,0.6291])",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "S",
+      "value": 3.05012956
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_total",
+      "note": "Clean-tree total wall time for Panels 1A, 1B, 2, and 3",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.824
+    }
+  ],
+  "problem": "ecdlp:prime_monsky_washnitzer_coleman_lift",
+  "raw": [
+    {
+      "bytes": 15859,
+      "path": "benchmarks/20261225-prime-monsky-washnitzer-coleman-lift/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/31/3100be652d27d367b782193de30098816ed12ebed4eddf949d28769d38b7b1c4",
+      "sha256": "3100be652d27d367b782193de30098816ed12ebed4eddf949d28769d38b7b1c4",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_monsky_washnitzer_coleman_lift_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_monsky_washnitzer_coleman_lift_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-monsky-washnitzer-coleman-lift",
+  "status": "measured",
+  "summary": "Wave 74C CLOSED_OBSTRUCTION: 20/20 Kedlaya M_F mod p^3, 120/120 anomalous Coleman O(1), 8192/8192 L(tau)=0, 24576/24576 L(tilde)=L(e) (MI_bc=0.00000, AUC=0.5028, max|Z|=1.196), 64/64 W=16 Rho (alpha=0.5320, 720B RAM), 121 Lean 4 theorems (0 sorry) [pcc:unverified]",
+  "validation": null
+}
