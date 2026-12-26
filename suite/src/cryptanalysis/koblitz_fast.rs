@@ -2361,6 +2361,103 @@ mod invert8_tests {
     }
 }
 
+/// One Montgomery tree over eight values and a single inversion
+/// (increment 45), with the same zero semantics as [`Gf2::batch_inv`]:
+/// zero factors are skipped — so every product is non-zero — and zero
+/// lanes map to zero.  For eight values the four-lane batch spends 42
+/// multiplications and two inversions (two chunks); this tree spends
+/// 24 and one.  The SIMD batch-add kernel's eight lane products are
+/// all non-zero by construction (the padding denominator is 1), so the
+/// skips never fire on that path; they are kept for parity with
+/// `batch_inv`.
+///
+/// `#[inline]`: the callers are feature-carrying kernels, where the
+/// inlined `Gf2::mul` chain (pclmulqdq / PMULL) folds into them; a
+/// stand-alone symbol would turn each multiplication into a call.
+#[inline]
+fn invert8(field: &Gf2, xs: &mut [u64; 8]) {
+    // p[i] = product of the non-zero xs[0..i] (batch_inv's prefixes).
+    let mut p = [1u64; 8];
+    for i in 0..7 {
+        p[i + 1] = if xs[i] != 0 {
+            field.mul(p[i], xs[i])
+        } else {
+            p[i]
+        };
+    }
+    // The product of every non-zero element; its inverse seeds the
+    // backward walk, which recovers each lane's inverse as
+    // `inv_acc · p[i]` and re-arms `inv_acc` for the next lane.
+    let full = if xs[7] != 0 {
+        field.mul(p[7], xs[7])
+    } else {
+        p[7]
+    };
+    let mut inv_acc = field.inv(full);
+    for i in (0..8).rev() {
+        if xs[i] != 0 {
+            let xi = xs[i];
+            xs[i] = field.mul(inv_acc, p[i]);
+            inv_acc = field.mul(inv_acc, xi);
+        }
+    }
+}
+
+#[cfg(test)]
+mod invert8_tests {
+    use super::*;
+    use crate::binary_ecc::IrreduciblePoly;
+
+    /// `invert8` must match `batch_inv` element for element, on the
+    /// patterns where the skip semantics matter (increment 45's
+    /// control): all-zero, all-one, random, and every zero/non-zero
+    /// placement.
+    #[test]
+    fn invert8_matches_batch_inv() {
+        let field = Gf2::new(&IrreduciblePoly {
+            degree: 23,
+            low_terms: vec![0, 5],
+        });
+        let mut s = 0xDEAD_BEEF_1234_5678u64;
+        let mut word = || {
+            s ^= s << 13;
+            s ^= s >> 7;
+            s ^= s << 17;
+            s & field.mask
+        };
+        let mut patterns: Vec<[u64; 8]> = vec![[0u64; 8], [1u64; 8]];
+        for _ in 0..64 {
+            patterns.push([
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+            ]);
+        }
+        for k in 0u32..32 {
+            let mut xs = [0u64; 8];
+            for (i, x) in xs.iter_mut().enumerate() {
+                if (k >> i) & 1 == 1 {
+                    *x = word();
+                }
+            }
+            patterns.push(xs);
+        }
+        for xs in patterns {
+            let mut mine = xs;
+            invert8(&field, &mut mine);
+            let mut theirs = xs;
+            let mut scratch = Vec::new();
+            field.batch_inv(&mut theirs, &mut scratch);
+            assert_eq!(mine, theirs, "xs = {xs:x?}");
+        }
+    }
+}
+
 /// Four-lane cached pair arithmetic for AVX2/PCLMUL hosts; VPCLMUL where available.
 /// Reuses the same two-fold sparse-tail reduction as the existing AVX-512
 /// kernel, without requiring AVX-512. Runtime dispatch keeps other hosts safe.
@@ -3333,9 +3430,17 @@ mod simd512 {
             // `mask_out` holds `words` zeroed words for the kernel's
             // RMW (the highest word it touches is `(groups - 1) >> 3`).
             // On the direct path `mx`/`my` hold exactly `padded` words.
-            unsafe {
+            // Increment 54: the kernel reports a degenerate block (a
+            // zero chain product) instead of the extraction testing
+            // every lane; the block falls back to the point-array path.
+            let kernel_ok = unsafe {
                 self.kernel(curve, p, lambdas, out, qx_r, qy_r, bound, mask_out.as_mut_ptr())
             };
+            if !kernel_ok {
+                out.set_len(0);
+                lambdas.set_len(0);
+                return false;
+            }
             if n & 63 != 0 {
                 mask_out[n >> 6] |= !0u64 << (n & 63);
             }
@@ -3401,35 +3506,17 @@ mod simd512 {
         /// group's scratch instead.  `dens` holds at least `mx.len()`
         /// words; the caller pads.
         ///
-        /// Increment 53: no per-group branch.  The degeneracy masks
-        /// accumulate over sixteen-lane chunks and the block is rejected
-        /// at the end; the denominators are stored unconditionally — a
-        /// rejected block's `dens` is never read (the caller resets the
-        /// output vectors to length 0), so the extra stores are harmless
-        /// and the per-group `test`/`jne` — the function's hottest line —
-        /// is gone.
+        /// Increment 54: no degeneracy test here at all — the kernel
+        /// checks its chain product for zeros once per block, so this
+        /// only forms the denominators (load, xor, store).  A rejected
+        /// block's `dens` is never read (the caller resets the output
+        /// vectors to length 0).
         #[target_feature(enable = "avx512f")]
         unsafe fn extract_soa_direct(&self, px: u64, mx: &[u64], dens: &mut Vec<u64>) -> bool {
             let pxv = _mm512_set1_epi64(px as i64);
-            let mut acc: u8 = 0;
             let mut i = 0;
-            while i + 16 <= mx.len() {
-                let m0 = _mm512_loadu_si512(mx.as_ptr().add(i) as *const _);
-                let m1 = _mm512_loadu_si512(mx.as_ptr().add(i + 8) as *const _);
-                acc |= _mm512_cmpeq_epi64_mask(m0, pxv) | _mm512_cmpeq_epi64_mask(m1, pxv);
-                _mm512_storeu_si512(
-                    dens.as_mut_ptr().add(i) as *mut _,
-                    _mm512_xor_si512(m0, pxv),
-                );
-                _mm512_storeu_si512(
-                    dens.as_mut_ptr().add(i + 8) as *mut _,
-                    _mm512_xor_si512(m1, pxv),
-                );
-                i += 16;
-            }
             while i + 8 <= mx.len() {
                 let m = _mm512_loadu_si512(mx.as_ptr().add(i) as *const _);
-                acc |= _mm512_cmpeq_epi64_mask(m, pxv);
                 _mm512_storeu_si512(
                     dens.as_mut_ptr().add(i) as *mut _,
                     _mm512_xor_si512(m, pxv),
@@ -3437,12 +3524,9 @@ mod simd512 {
                 i += 8;
             }
             for j in i..mx.len() {
-                if mx[j] == px {
-                    return false;
-                }
                 dens[j] = px ^ mx[j];
             }
-            acc == 0
+            true
         }
 
         /// Montgomery's trick across eight lanes, then the slope and
@@ -3454,6 +3538,12 @@ mod simd512 {
         /// re-loaded the abscissae.  `mask` holds `dens.len() / 64`
         /// words, zero-initialised by the caller; the point-array path
         /// passes null and gets no mask.
+        ///
+        /// Increment 54: returns `false` — and skips the inversion and
+        /// the backward pass — when any lane's chain product is zero:
+        /// a zero denominator somewhere in the block.  One check per
+        /// block replaces the per-lane test the extraction used to
+        /// run; the caller falls back to the point-array path.
         #[target_feature(enable = "avx512f,vpclmulqdq")]
         unsafe fn kernel(
             &self,
@@ -3465,7 +3555,7 @@ mod simd512 {
             qy: &[u64],
             bound: u64,
             mask: *mut u64,
-        ) {
+        ) -> bool {
             let groups = dens.len() / 8;
             let ld = |s: &[u64], g: usize| _mm512_loadu_si512(s.as_ptr().add(8 * g) as *const _);
             let mut acc = _mm512_set1_epi64(1);
@@ -3473,11 +3563,21 @@ mod simd512 {
                 _mm512_storeu_si512(pre.as_mut_ptr().add(8 * g) as *mut _, acc);
                 acc = self.mul(acc, ld(dens, g));
             }
-            // The eight lane products are non-zero (the padding
-            // denominator is 1); invert them with the eight-value tree
-            // (increment 45): one inversion and 24 multiplications
-            // where the four-lane batch spent two inversions and 42,
-            // and no per-block scratch allocation.
+            // Increment 54: the degeneracy check.  A lane's chain
+            // product is zero exactly when one of its denominators
+            // was zero — the stride cancellation makes each lane's
+            // chain contribute its own `1/D_j` at every step, so a
+            // zero denominator zeroes that lane's chain and nothing
+            // else.  The padding denominator is 1, so only a real
+            // degenerate lane trips this.
+            if _mm512_cmpeq_epi64_mask(acc, _mm512_setzero_si512()) != 0 {
+                return false;
+            }
+            // The eight lane products are non-zero (the check above,
+            // and the padding denominator is 1); invert them with the
+            // eight-value tree (increment 45): one inversion and 24
+            // multiplications where the four-lane batch spent two
+            // inversions and 42, and no per-block scratch allocation.
             let mut lanes = [0u64; 8];
             _mm512_storeu_si512(lanes.as_mut_ptr() as *mut _, acc);
             invert8(&curve.field, &mut lanes);
@@ -3505,6 +3605,7 @@ mod simd512 {
                     *mask.add(g >> 3) |= m << ((g & 7) << 3);
                 }
             }
+            true
         }
 
         /// Eight field multiplications: two `vpclmulqdq` for the 128-bit
