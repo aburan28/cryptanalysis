@@ -747,6 +747,9 @@ pub struct Characteristic {
     bits: Vec<Gc>,
     /// Groups of word ids of which at least one bit must differ.
     pub differ: Vec<Vec<usize>>,
+    /// Exact modular differences: member 2 of word `id` is member 1 plus
+    /// `delta` modulo the word width.
+    modular_differences: Vec<(usize, u64)>,
     edges: Vec<(u32, u32, bool)>,
     edge_set: HashMap<(u32, u32), bool>,
     edge_count: Vec<u16>,
@@ -762,6 +765,7 @@ impl Characteristic {
             model,
             bits: vec![Gc::ANY; size],
             differ: Vec::new(),
+            modular_differences: Vec::new(),
             edges: Vec::new(),
             edge_set: HashMap::new(),
             edge_count: vec![0; size],
@@ -848,6 +852,18 @@ impl Characteristic {
         self.bits[id * w + b] = g;
     }
 
+    /// Require `word_id` in member 2 to equal member 1 plus `delta` modulo
+    /// `2^width`. Carries are propagated across all bits at every fixpoint.
+    pub fn add_modular_difference(&mut self, word_id: usize, delta: u64) {
+        assert!(word_id < self.model.nwords);
+        let masked = if self.model.w == 64 {
+            delta
+        } else {
+            delta & ((1u64 << self.model.w) - 1)
+        };
+        self.modular_differences.push((word_id, masked));
+    }
+
     /// Number of two-bit edges currently recorded.
     pub fn two_bit_edges(&self) -> usize {
         self.edges.len()
@@ -888,6 +904,9 @@ impl Characteristic {
             let names: Vec<String> = g.iter().map(|&i| self.word_name(i)).collect();
             out.push(format!("differ {}", names.join(" ")));
         }
+        for &(id, delta) in &self.modular_differences {
+            out.push(format!("moddiff {} {delta:016x}", self.word_name(id)));
+        }
         for t in -4..n as isize {
             let mut line = format!(
                 "{:>3} {} {}",
@@ -916,6 +935,7 @@ impl Characteristic {
     pub fn parse(p: &Sha2Params, text: &str) -> Result<Characteristic, String> {
         let mut rows: Vec<(isize, Vec<&str>)> = Vec::new();
         let mut differ_lines: Vec<Vec<&str>> = Vec::new();
+        let mut modular_lines: Vec<(&str, &str)> = Vec::new();
         for line in text.lines() {
             let line = line.trim();
             if line.is_empty() || line.starts_with('#') {
@@ -924,6 +944,13 @@ impl Characteristic {
             let toks: Vec<&str> = line.split_whitespace().collect();
             if toks[0] == "differ" {
                 differ_lines.push(toks[1..].to_vec());
+                continue;
+            }
+            if toks[0] == "moddiff" {
+                if toks.len() != 3 {
+                    return Err(format!("bad modular difference line `{line}`"));
+                }
+                modular_lines.push((toks[1], toks[2]));
                 continue;
             }
             let t: isize = toks[0]
@@ -964,6 +991,12 @@ impl Characteristic {
                 .map(|s| ch.word_id(s).ok_or(format!("unknown word `{s}`")))
                 .collect::<Result<Vec<_>, _>>()?;
             ch.differ.push(ids);
+        }
+        for (name, hex_delta) in modular_lines {
+            let id = ch.word_id(name).ok_or(format!("unknown word `{name}`"))?;
+            let delta = u64::from_str_radix(hex_delta, 16)
+                .map_err(|_| format!("bad modular difference `{hex_delta}`"))?;
+            ch.add_modular_difference(id, delta);
         }
         Ok(ch)
     }
@@ -1260,6 +1293,70 @@ impl Characteristic {
         Ok(())
     }
 
+    fn check_modular_differences(
+        &mut self,
+        dirty: &mut Vec<usize>,
+        st: &mut Stats,
+    ) -> Result<(), Contradiction> {
+        let w = self.model.w;
+        for (id, delta) in self.modular_differences.clone() {
+            st.revisions += 1;
+            let word = &self.bits[id * w..(id + 1) * w];
+            let mut forward = vec![[false; 2]; w + 1];
+            forward[0][0] = true;
+            for i in 0..w {
+                let d = ((delta >> i) & 1) as usize;
+                for carry in 0..2 {
+                    if !forward[i][carry] {
+                        continue;
+                    }
+                    for x in 0..2 {
+                        let sum = x + d + carry;
+                        let y = sum & 1;
+                        if word[i].contains(x == 1, y == 1) {
+                            forward[i + 1][sum >> 1] = true;
+                        }
+                    }
+                }
+                if !forward[i + 1][0] && !forward[i + 1][1] {
+                    return Err(self.contra(id, i, "modular difference unsatisfiable"));
+                }
+            }
+            // The final carry is discarded by modular arithmetic.
+            let mut backward = vec![[false; 2]; w + 1];
+            backward[w] = [true, true];
+            let mut keep = vec![Gc::NONE; w];
+            for i in (0..w).rev() {
+                let d = ((delta >> i) & 1) as usize;
+                for carry in 0..2 {
+                    if !forward[i][carry] {
+                        continue;
+                    }
+                    for x in 0..2 {
+                        let sum = x + d + carry;
+                        let y = sum & 1;
+                        if word[i].contains(x == 1, y == 1) && backward[i + 1][sum >> 1] {
+                            backward[i][carry] = true;
+                            keep[i] = keep[i].union(Gc::pair(x == 1, y == 1));
+                        }
+                    }
+                }
+                if keep[i].is_empty() {
+                    return Err(self.contra(id, i, "modular difference has no viable carry path"));
+                }
+            }
+            if !backward[0][0] {
+                return Err(self.contra(id, 0, "modular difference has no viable carry path"));
+            }
+            for (i, &g) in keep.iter().enumerate() {
+                if self.narrow(id * w + i, g, st)? && !dirty.contains(&id) {
+                    dirty.push(id);
+                }
+            }
+        }
+        Ok(())
+    }
+
     fn check_groups(
         &mut self,
         dirty: &mut Vec<usize>,
@@ -1523,6 +1620,7 @@ impl Characteristic {
                 }
             }
             dirty.clear();
+            self.check_modular_differences(&mut dirty, &mut st)?;
             self.check_groups(&mut dirty, &mut st)?;
             if cfg.two_bit && dirty.is_empty() {
                 self.extract_edges(&mut st, cfg.schedule_only)?;
@@ -1711,6 +1809,7 @@ pub fn from_pair2(
 pub fn differences_only(ch: &Characteristic) -> Characteristic {
     let mut out = Characteristic::new(&ch.params, ch.steps());
     out.differ = ch.differ.clone();
+    out.modular_differences = ch.modular_differences.clone();
     let w = ch.width();
     for id in 0..ch.num_words() {
         if !ch.model.is_primary(id) {
@@ -1749,6 +1848,10 @@ pub fn satisfies2(
     vals.iter()
         .enumerate()
         .all(|(id, v)| ch.word(id).contains_pair(v[0], v[1]))
+        && ch
+            .modular_differences
+            .iter()
+            .all(|&(id, delta)| vals[id][1] == (vals[id][0].wrapping_add(delta) & ch.params.mask()))
 }
 
 /// Big-endian bytes of words of width `w`.
@@ -2794,6 +2897,76 @@ mod tests {
         embed, LocalCollision, LocalCollisionSpec,
     };
     use crate::cryptanalysis::sym_techniques::hash::semi_free_start::sfs_by_local_collision;
+
+    #[test]
+    fn modular_difference_carry_projection_and_roundtrip() {
+        let p = toy(4);
+        let mut ch = Characteristic::new(&p, 1);
+        let id = ch.id_w(0);
+        ch.add_modular_difference(id, 1);
+        ch.set_bit(id, 0, Gc::DIFF);
+        ch.set_bit(id, 1, Gc::EQ);
+        ch.check_modular_differences(&mut Vec::new(), &mut Stats::default())
+            .unwrap();
+        assert_eq!(ch.bit(id, 0), Gc::UP);
+        let parsed = Characteristic::parse(&p, &ch.render()).unwrap();
+        assert_eq!(parsed.modular_differences, vec![(id, 1)]);
+        assert_eq!(parsed.bit(id, 0), Gc::UP);
+
+        let mut bad = Characteristic::new(&p, 1);
+        let bad_id = bad.id_w(0);
+        bad.add_modular_difference(bad_id, 1);
+        bad.set_bit(bad_id, 0, Gc::DOWN);
+        bad.set_bit(bad_id, 1, Gc::EQ);
+        assert!(bad
+            .check_modular_differences(&mut Vec::new(), &mut Stats::default())
+            .is_err());
+    }
+
+    #[test]
+    fn modular_difference_projection_matches_bruteforce_at_four_bits() {
+        let p = toy(4);
+        let choices = [
+            Gc::ANY,
+            Gc::EQ,
+            Gc::DIFF,
+            Gc::ZERO,
+            Gc::ONE,
+            Gc::UP,
+            Gc::DOWN,
+        ];
+        for delta in 0..16u64 {
+            let mut ch = Characteristic::new(&p, 1);
+            let id = ch.id_w(0);
+            ch.add_modular_difference(id, delta);
+            for mut code in 0..7usize.pow(4) {
+                let mut bits = vec![Gc::NONE; 4];
+                for bit in &mut bits {
+                    *bit = choices[code % choices.len()];
+                    code /= choices.len();
+                }
+                ch.set_word(id, &GcWord { bits: bits.clone() });
+                let mut expected = vec![Gc::NONE; 4];
+                let mut count = 0;
+                for x in 0..16u64 {
+                    let y = (x + delta) & 15;
+                    if (0..4).all(|i| bits[i].contains((x >> i) & 1 == 1, (y >> i) & 1 == 1)) {
+                        count += 1;
+                        for (i, e) in expected.iter_mut().enumerate() {
+                            *e = e.union(Gc::pair((x >> i) & 1 == 1, (y >> i) & 1 == 1));
+                        }
+                    }
+                }
+                let result = ch.check_modular_differences(&mut Vec::new(), &mut Stats::default());
+                if count == 0 {
+                    assert!(result.is_err());
+                } else {
+                    result.unwrap();
+                    assert_eq!(ch.word(id).bits, expected);
+                }
+            }
+        }
+    }
 
     fn toy(w: usize) -> Sha2Params {
         Sha2Params {
