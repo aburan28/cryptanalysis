@@ -1,0 +1,45 @@
+{
+  "study_id": "PRIME-HGJ-REPRESENTATION-TECHNIQUE-SUBSETSUM-QUOTIENT-EC-20261225",
+  "experiment_id": "EXP-PHGJ-001",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T13:50:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612259803,
+  "streams": {
+    "panel1_subsetsum_instances": 202612259811,
+    "panel1_hgj_solver": 202612259812,
+    "panel2_rep_scalars": 202612259821,
+    "panel3_cold_curves": 202612259831,
+    "panel3b_point_pairs": 202612259832,
+    "panel3c_hgj_ec_probe": 202612259833,
+    "panel4_pollard_rho": 202612259841
+  },
+  "panel1_params": {
+    "n_schedule": [12, 16, 20, 24],
+    "instances_per_n": 16,
+    "max_hgj_trials": 200
+  },
+  "panel2_params": {
+    "curve_count": 24,
+    "scalars_per_curve": 10,
+    "decomps_per_scalar": 10
+  },
+  "panel3_params": {
+    "bit_schedule": [
+      12, 12, 12, 12,
+      13, 13, 13, 13,
+      14, 14, 14, 14,
+      15, 15, 15, 15,
+      16, 16, 16, 16,
+      17, 17, 17, 17,
+      18, 18, 18, 18
+    ],
+    "pairs_per_curve": 1000,
+    "t_schedule": [3, 4, 5, 6],
+    "probe_t_bits": 6
+  },
+  "panel4_params": {
+    "rho_walk_width": 16,
+    "rho_seeds_per_curve": 4
+  }
+}
