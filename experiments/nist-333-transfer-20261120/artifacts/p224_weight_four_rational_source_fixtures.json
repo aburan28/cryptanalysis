@@ -1,0 +1,1207 @@
+{
+  "checks": {
+    "all_coordinates_on_source_curve": true,
+    "all_fixtures_in_declared_subgroup_product": true,
+    "all_orientation_relations_hold_on_source_scalars": true,
+    "all_twenty_three_source_arguments_distinct": true,
+    "fifteen_training_inputs_have_weight_four_feature_rank_thirteen": true,
+    "fresh_heldout_inputs_excluded_from_rank_and_future_fit": true,
+    "orientation_inputs_are_previously_selected": true,
+    "previously_exposed_heldout_inputs_excluded": true
+  },
+  "curve": "P-224",
+  "excluded_exposed_heldout_names": [
+    "two_P_plus_R",
+    "P_plus_two_R",
+    "two_Q_plus_R",
+    "P_plus_Q_plus_two_R"
+  ],
+  "fixtures": [
+    {
+      "construction_scalars": [
+        9,
+        15,
+        21
+      ],
+      "map_evaluator_input": "source_argument coordinates only",
+      "name": "three_Q",
+      "role": "training",
+      "source_argument": [
+        [
+          [
+            {
+              "a": [
+                "0x2fdcccfee720a77ef6cb3bfbb447f9383117e3daa4a07e36ed15f78d"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ],
+          [
+            {
+              "a": [
+                "0x371732e4f41bf4f7883035e6a79fcedc0e196eb07b48171697517463"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "a": [
+                "0xbaa4d8635511a7d288aebeedd12ce529ff102c91f97f867e21916bf9"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ],
+          [
+            {
+              "a": [
+                "0x979a5f4759f80f4fb4ec2e34f5566d595680a11735e7b61046127989"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "a": [
+                "0xa3d482c3e7eec18c534d4ceb1c9b8cefecb369a68a85a4e826165174"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ],
+          [
+            {
+              "a": [
+                "0x64ee005983efaa9e4cb63478dbf7202272506f8e5c6263c701167bf9"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ]
+        ]
+      ],
+      "source_argument_sha256": "e13b76a1b2f591022832326d0c74a0d85ae86eb19fd739c94f2e9dcb144128c3"
+    },
+    {
+      "construction_scalars": [
+        4,
+        8,
+        16
+      ],
+      "map_evaluator_input": "source_argument coordinates only",
+      "name": "four_P",
+      "role": "training",
+      "source_argument": [
+        [
+          [
+            {
+              "a": [
+                "0xae99feebb5d26945b54892092a8aee02912930fa41cd114e40447301"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ],
+          [
+            {
+              "a": [
+                "0x482580a0ec5bc47e88bc8c378632cd196cb3fa058a7114eb03054c9"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "a": [
+                "0x858e6f9cc6c12c31f5df124aa77767b05c8bc021bd683d2b55571550"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ],
+          [
+            {
+              "a": [
+                "0x46dcd3ea5c43898c5c5fc4fdac7db39c2f02ebee4e3541d1e78047a"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "a": [
+                "0xb6ec4fe1777382404ef679997ba8d1cc5cd8e85349259f590c4c66d"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ],
+          [
+            {
+              "a": [
+                "0x3399d464345906b11b00e363ef429221f2ec720d2f665d7dead5b482"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ]
+        ]
+      ],
+      "source_argument_sha256": "8cfbb1fd435659daf84db0086a21ab6ed78490f80624ce43866a4da6aabf3c54"
+    },
+    {
+      "construction_scalars": [
+        33,
+        39,
+        51
+      ],
+      "map_evaluator_input": "source_argument coordinates only",
+      "name": "three_R",
+      "role": "heldout",
+      "source_argument": [
+        [
+          [
+            {
+              "a": [
+                "0x224c4a62c8b1028606603cce1d451409b23d680bb063a8e6875d3b5c"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ],
+          [
+            {
+              "a": [
+                "0x3568f963dca1014ff5fa8d6206ee8e2d89facdf6af5e315d1b602ee8"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "a": [
+                "0x9a89bcce6f9b400618997c1184c5099a154a07954cb15d5c9f4492ca"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ],
+          [
+            {
+              "a": [
+                "0xb714595eeffce17e571af5f3c1a3ebd1c5992ed10fbf1d32c93b034"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "a": [
+                "0x5b4ce687825f6a00f83cd3bbc77c67dc14d91bd78d4e47f7e2ce7b0f"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ],
+          [
+            {
+              "a": [
+                "0x95794dbae2b417bf6213fc866097f37e943caa1867a6e7a80471222b"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ]
+        ]
+      ],
+      "source_argument_sha256": "e9ec88aa3fa087dec686729b5f8a8f1617dcddb23b19fc46cabc291ee1bc6499"
+    },
+    {
+      "construction_scalars": [
+        34,
+        41,
+        55
+      ],
+      "map_evaluator_input": "source_argument coordinates only",
+      "name": "P_plus_three_R",
+      "role": "heldout",
+      "source_argument": [
+        [
+          [
+            {
+              "a": [
+                "0xf8188c7623f76642286b8e9e4d4c5d58b8eaf7265b3b0e816076e7e4"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ],
+          [
+            {
+              "a": [
+                "0x439037f48775fa725b78c1ab5338cc23f6efa5988a404c05593ab652"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "a": [
+                "0xc772baaa90a968d497e0adbf116453e4f8c21c0acbea0ee34502317c"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ],
+          [
+            {
+              "a": [
+                "0x21df18adf8caa6f9126a853bfd9feb6f258b4653096605f9350f759f"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "a": [
+                "0xa3168f507cc5ca03ec9507ff1fbe5ca00f3a1410948250749639b32a"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ],
+          [
+            {
+              "a": [
+                "0x827c4ff86b635e6d442d596e3df701a0f5253411f2a437f8303bb563"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ]
+        ]
+      ],
+      "source_argument_sha256": "43b7d3f158fb98960013bb67f289d403a8334eb77151f25e4f7d1f8c4bd50073"
+    },
+    {
+      "construction_scalars": [
+        25,
+        31,
+        41
+      ],
+      "map_evaluator_input": "source_argument coordinates only",
+      "name": "Q_plus_two_R",
+      "role": "heldout",
+      "source_argument": [
+        [
+          [
+            {
+              "a": [
+                "0xf1a7ae364dba054b51dff5d5ce16fb28965fb3777dca1ce3c1ad6ad0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ],
+          [
+            {
+              "a": [
+                "0x4ea00597eac6dbaba4c68ccec78311fc0793680ae04b2d75e8d246a4"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "a": [
+                "0xecf1b60836e92b7af968bccd69ff8300d55a42b0e855a4ff3546eab"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ],
+          [
+            {
+              "a": [
+                "0xb42895c4f2e16a4f9c2dd076f3971401dcd81c50ed9ee3709943e2e0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "a": [
+                "0xc772baaa90a968d497e0adbf116453e4f8c21c0acbea0ee34502317c"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ],
+          [
+            {
+              "a": [
+                "0x21df18adf8caa6f9126a853bfd9feb6f258b4653096605f9350f759f"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ]
+        ]
+      ],
+      "source_argument_sha256": "c9055f5249a20da11c903dd60b623ff86a97f903cb51285f41f5da122e2366f6"
+    },
+    {
+      "construction_scalars": [
+        19,
+        27,
+        39
+      ],
+      "map_evaluator_input": "source_argument coordinates only",
+      "name": "two_P_plus_two_Q_plus_R",
+      "role": "heldout",
+      "source_argument": [
+        [
+          [
+            {
+              "a": [
+                "0xa1e81c04f30ce201c7c9ace785ed44cc33b455a022f2acdbc6cae83c"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ],
+          [
+            {
+              "a": [
+                "0xdcf1f6c3db09c70acc25391d492fe25b4a180babd6cea356c04719cd"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "a": [
+                "0x1989153b5f6636b610854bcc50afc929e914c03da51a4a8239f4865b"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ],
+          [
+            {
+              "a": [
+                "0xb9381e6dc79b58e0443cdb009164837ad450a68c19192f126542796c"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "a": [
+                "0x9a89bcce6f9b400618997c1184c5099a154a07954cb15d5c9f4492ca"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ],
+          [
+            {
+              "a": [
+                "0xb714595eeffce17e571af5f3c1a3ebd1c5992ed10fbf1d32c93b034"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ]
+        ]
+      ],
+      "source_argument_sha256": "24b6c4aee6c0f19bf3e1cbdf79e4f13a498ae71affa1a2cac422e300d9330aa3"
+    }
+  ],
+  "format": "nist-p224-weight-four-rational-source-fixtures-v1",
+  "fresh_heldout_names": [
+    "three_R",
+    "P_plus_three_R",
+    "Q_plus_two_R",
+    "two_P_plus_two_Q_plus_R"
+  ],
+  "global_interpolation_verified": false,
+  "heldout_names": [
+    "three_R",
+    "P_plus_three_R",
+    "Q_plus_two_R",
+    "two_P_plus_two_Q_plus_R"
+  ],
+  "input_sha256": {
+    "WEIGHT_FOUR_RATIONAL_PROTOCOL.md": "9ee50b57a56fcd2c854139b28b4807fd338701626abf240ed2258a0cb2f2ab96",
+    "p224_additive_source_fixtures.json": "ba474a51272c9733e0a454e3221877128518ac55baaa00e67249adb369e47d00",
+    "p224_descended_quartic.json": "9443194d25b7090998946b1486276ba245b88c254668e1a04cb701d7dcad1365",
+    "p224_finite_field_theta.json": "6efda6ea41ce8e544a0c59a88b1f802889b96f131852cb07675d054f94256805",
+    "p224_interpolation_destination_orientation.json": "7ec52f2adf0b26dbb53836725388a5eba47d9a113dc07cdac3b695c22ce564f4",
+    "p224_interpolation_source_fixtures.json": "8d87ac16a0f1af293acc193ab5e58c372ab3ee96fdb59897957497b185aa7326",
+    "p224_jacobian_prerequisites.json": "23eb32da9768c8b34ca936f4b9e7544762a1056824d8cc4b0b6214c3de3616f6",
+    "p224_marking_descent_verification.json": "36b377107a9adf5be4d00d6e72f27832824a593e26a0de8b46c783aa41f02ca7",
+    "p224_weight_four_polynomial_interpolation.json": "91d4872191ade0bf357ef076464f1520002b98a49eb603639b185bf73645e113",
+    "p224_weight_three_interpolation.json": "3ce999cf74f223649a53e4e08f9cc4342bfcc679b3bcc1e66ec22576b8f13156",
+    "symmetric_lift_space.json": "bb356afc5fc90c8f7ee5ea98eacfb4d6a35dd62321b07f80e26675bd69f6bc5e"
+  },
+  "model": {
+    "equations_per_fixture": 6,
+    "feature_count": 13,
+    "homogeneous_coefficient_count": 91,
+    "maximum_elliptic_weight": 4,
+    "minimum_generic_training_samples": 15,
+    "numerator_count": 6,
+    "projective_degrees_of_freedom": 90,
+    "shared_denominator_count": 1
+  },
+  "new_tian_solve_count": 6,
+  "new_training_names": [
+    "three_Q",
+    "four_P"
+  ],
+  "orientation_relations": [
+    {
+      "acceptance": "exactly one compatible destination sign assignment",
+      "left": "two_Q",
+      "result": "three_Q",
+      "right": "Q",
+      "selects": [
+        "three_Q"
+      ]
+    },
+    {
+      "acceptance": "exactly one compatible destination sign assignment",
+      "left": "three_P",
+      "result": "four_P",
+      "right": "P",
+      "selects": [
+        "four_P"
+      ]
+    },
+    {
+      "acceptance": "exactly one compatible destination sign assignment",
+      "left": "two_R",
+      "result": "three_R",
+      "right": "R",
+      "selects": [
+        "three_R"
+      ]
+    },
+    {
+      "acceptance": "exactly one compatible destination sign assignment",
+      "left": "P_plus_R",
+      "result": "P_plus_three_R",
+      "right": "two_R",
+      "selects": [
+        "P_plus_three_R"
+      ]
+    },
+    {
+      "acceptance": "exactly one compatible destination sign assignment",
+      "left": "Q",
+      "result": "Q_plus_two_R",
+      "right": "two_R",
+      "selects": [
+        "Q_plus_two_R"
+      ]
+    },
+    {
+      "acceptance": "exactly one compatible destination sign assignment",
+      "left": "two_P_plus_Q",
+      "result": "two_P_plus_two_Q_plus_R",
+      "right": "Q_plus_R",
+      "selects": [
+        "two_P_plus_two_Q_plus_R"
+      ]
+    }
+  ],
+  "retained_training_names": [
+    "P",
+    "Q",
+    "P_plus_Q",
+    "two_P",
+    "R",
+    "P_plus_R",
+    "Q_plus_R",
+    "two_R",
+    "P_plus_Q_plus_R",
+    "two_Q",
+    "P_plus_two_Q",
+    "two_P_plus_Q",
+    "three_P"
+  ],
+  "scope": "six new deterministic source inputs for a shared-denominator weight-four rung; no new Tian root, signed divisor, interpolation, exceptional-chart coverage, transpose, DLP reduction, or speed claim",
+  "signed_destination_fixtures_acquired": false,
+  "standing": "producer-unverified",
+  "subgroup_order": "0xffffffffffffffffffffffffffff16a2e0b8f03e13dd29455c5c2a3d",
+  "training_evaluation_rank": 13,
+  "training_names": [
+    "P",
+    "Q",
+    "P_plus_Q",
+    "two_P",
+    "R",
+    "P_plus_R",
+    "Q_plus_R",
+    "two_R",
+    "P_plus_Q_plus_R",
+    "two_Q",
+    "P_plus_two_Q",
+    "two_P_plus_Q",
+    "three_P",
+    "three_Q",
+    "four_P"
+  ],
+  "weight_four_rational_interpolation_verified": false
+}

@@ -1,0 +1,4 @@
+ci=0 p=4099 r=4073 n=11 order=4073 pair_entries=55 pair_keys=55 hits=[40, 55, 299, 324] rows=4096 all verified
+ci=1 p=65519 r=65831 n=17 order=65831 pair_entries=136 pair_keys=136 hits=[26, 24, 288, 318] rows=4096 all verified
+ci=2 p=131071 r=131009 n=19 order=131009 pair_entries=171 pair_keys=171 hits=[15, 18, 277, 278] rows=4096 all verified
+ci=3 p=524287 r=524497 n=24 order=524497 pair_entries=276 pair_keys=276 hits=[11, 13, 205, 220] rows=4096 all verified
