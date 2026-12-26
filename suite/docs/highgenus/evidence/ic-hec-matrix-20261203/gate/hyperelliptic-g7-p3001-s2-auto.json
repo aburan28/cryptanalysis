@@ -1,0 +1,131 @@
+{
+  "bound_lines": null,
+  "bound_walk": null,
+  "cartier_manin": null,
+  "counting_cap": "300000000",
+  "counting_work": "10636204676139892558841627508",
+  "line_relations": {
+    "degree": 7,
+    "note": "lines leave as many points as the walk: no smoothness gain, but no group operation per trial",
+    "residual_degree": 7,
+    "walk_degree": 7
+  },
+  "operation": "hec-inspect",
+  "order": null,
+  "order_bits": null,
+  "order_source": null,
+  "pcc": "unverified",
+  "plan_lattice": {
+    "fb_cap": 2000,
+    "note": "the order comes from the relation lattice: each candidate's score adds its order phase, as in run",
+    "order_bits": 80.85859322518802,
+    "places_by_degree": null
+  },
+  "plan_lines": [
+    {
+      "admissible": false,
+      "bound": 1,
+      "lattice": {
+        "mulmods": 608107702522.5,
+        "products": 20635463589.940933,
+        "trials": 15243341.154606206,
+        "walk_trial_products": 3288.0203051526323
+      },
+      "line_capacity": 7165469232570115.0,
+      "line_smooth_probability": 0.00019844730688100559,
+      "places_estimate": 3001.0,
+      "predicted_trials": 7682140.029817244,
+      "score": 191287824.18415475,
+      "use_lines": false,
+      "walk_smooth_probability": 0.00019844730688100559
+    },
+    {
+      "admissible": false,
+      "bound": 2,
+      "lattice": {
+        "mulmods": 2.362702335734195e+24,
+        "products": 829268190241.2153,
+        "trials": 97917353.40921433,
+        "walk_trial_products": 4420.040610305265
+      },
+      "line_capacity": 7.400949248982712e+22,
+      "line_smooth_probability": 0.04600333692818243,
+      "places_estimate": 4504501.0,
+      "predicted_trials": 48958937.55524978,
+      "score": 5.345431285352329e+20,
+      "use_lines": false,
+      "walk_smooth_probability": 0.04600333692818243
+    }
+  ],
+  "plan_walk": [
+    {
+      "admissible": false,
+      "bound": 1,
+      "lattice": {
+        "mulmods": 608107702522.5,
+        "products": 50512412252.96909,
+        "trials": 15243341.154606206,
+        "walk_trial_products": 3288.0203051526323
+      },
+      "line_capacity": null,
+      "line_smooth_probability": null,
+      "places_estimate": 3001.0,
+      "predicted_trials": 7682140.029817244,
+      "score": 200374431.28819492,
+      "use_lines": false,
+      "walk_smooth_probability": 0.00019844730688100559
+    },
+    {
+      "admissible": false,
+      "bound": 2,
+      "lattice": {
+        "mulmods": 2.362702335734195e+24,
+        "products": 1021186202923.2754,
+        "trials": 97917353.40921433,
+        "walk_trial_products": 4420.040610305265
+      },
+      "line_capacity": null,
+      "line_smooth_probability": null,
+      "places_estimate": 4504501.0,
+      "predicted_trials": 48958937.55524978,
+      "score": 5.345431285352763e+20,
+      "use_lines": false,
+      "walk_smooth_probability": 0.04600333692818243
+    }
+  ],
+  "reduced_factor_base": null,
+  "rho": null,
+  "schema": "ic.hec.inspect/v1",
+  "schema_version": 1,
+  "shape": {
+    "base_point": null,
+    "curve": "y^2 = x^15 + 2280*x^14 + 1258*x^13 + 2463*x^12 + 1236*x^11 + 420*x^10 + 263*x^9 + 90*x^8 + 1072*x^7 + 2464*x^6 + 2526*x^5 + 885*x^4 + 2830*x^3 + 1841*x^2 + 960*x + 138 over F_3001",
+    "deg_f": 15,
+    "equation": "y^2 = f(x), deg f = 2g+1 (imaginary model)",
+    "ext_degree": 1,
+    "field": "F_3001",
+    "genus": 7,
+    "h": null,
+    "line_degree": 7,
+    "line_residual_degree": 7,
+    "lines_beat_walk": false,
+    "m": 2,
+    "model": "hyperelliptic",
+    "modulus": null,
+    "p": 3001,
+    "plane_quartic": false,
+    "q": "3001",
+    "source": "random"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "215ed6dad0f4fa1fe6becd77103e0a974e9174836189e4e80a1c7057975ae519",
+    "git_commit": "ef96c4c29d180a1998b98d9500499613c6dded06",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": true,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete",
+  "subgroup": null
+}

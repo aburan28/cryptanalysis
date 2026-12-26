@@ -1,0 +1,4 @@
+{"stage": "constructed", "arm": "fplll_lll_reference", "dim": 41, "lattice_sha256": "5b9803ee766ab642cc261189ccbde6b75eeaa1ff083deaafef917a706058f519", "max_entry_bits": 10235, "matrix_conversion_wall_s": 0.0023871230000622745, "fpylll": "0.6.4", "fplll_version": "?"}
+{"stage": "reduced", "arm": "fplll_lll_reference", "status": "ok", "reduce_wall_s": 3.039953213999979, "reduce_cpu_s": 3.0540897350000002, "delta": 0.99, "eta": 0.51}
+{"stage": "certified", "arm": "fplll_lll_reference", "lll_reduced_exact_fplll_is_reduced": true, "reduced_sha256": "7281f56f2dd97157b59ad919a83f69d86318857f36fcf90d247d859cd52740e9"}
+{"stage": "recovered", "arm": "fplll_lll_reference", "first_vector_exact_poly": true, "first_vector_vanishes_at_true_x0": true, "note": "known-answer check, not an independent root search; p*q=N recovery is only run for the Rust arms", "b0_log2": 5060.447256273295, "ru_maxrss_kb": 49680}

@@ -1,0 +1,3 @@
+# 2026-12-22: cross-row resultant separability
+
+PR #3287 screens an exact separable value-table representation of the target-dependent six-summand resultant. The protocol and source were pushed before the definitive run. Four ordinary prime-field toy grids have full ranks 28, 66, 91, and 153. Sage independently confirms the first two ranks, natural support and sample actual resultants. The optimistic factor-table/yield gate fails by over 28,000 times sqrt(r) on each rung. This is a scoped negative; implicit zero-pattern and subresultant circuits remain open. See [the report](../../research/prime_m6_cross_row_resultant_rank_20261222/REPORT.md) and [negative-results ledger](../../research/prime_m6_cross_row_resultant_rank_20261222/NEGATIVE_RESULTS.md). [pcc:unverified]

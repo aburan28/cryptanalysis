@@ -1,0 +1,41 @@
+warning: struct `BitSampleIndex` is never constructed
+  --> /tmp/crax-frobenius-chart-control/bindings/rust/hashed-ecdl-tensor/src/factor_base_lsh.rs:14:19
+   |
+14 | pub(crate) struct BitSampleIndex {
+   |                   ^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: associated items `new`, `signature`, and `contains_exact` are never used
+  --> /tmp/crax-frobenius-chart-control/bindings/rust/hashed-ecdl-tensor/src/factor_base_lsh.rs:21:19
+   |
+20 | impl BitSampleIndex {
+   | ------------------- associated items in this implementation
+21 |     pub(crate) fn new(
+   |                   ^^^
+...
+79 |     fn signature(&self, point: &Point) -> Option<u32> {
+   |        ^^^^^^^^^
+...
+97 |     pub(crate) fn contains_exact(
+   |                   ^^^^^^^^^^^^^^
+
+warning: `hashed-ecdl-tensor` (lib) generated 2 warnings
+   Compiling cryptanalysis-suite v0.1.0 (/tmp/crax-frobenius-chart-control/suite)
+    Finished `release` profile [optimized] target(s) in 3m 52s
+     Running unittests src/lib.rs (/home/adamburan/cryptanalysis-make-install/suite/target/release/build/cryptanalysis-suite/36e5cb8caa6a6198/out/cryptanalysis_suite-36e5cb8caa6a6198)
+
+running 1 test
+target=challenge arm=geometric_same sum_dim=16 product_dim=31 resolved=Some(2) rows=131 cols=289 rank=48 refuted=true pinned=0 occurring=32 total_ns=607587
+target=challenge arm=geometric_shift_one sum_dim=24 product_dim=46 resolved=Some(2) rows=131 cols=289 rank=71 refuted=true pinned=16 occurring=32 total_ns=385752
+target=challenge arm=unrelated sum_dim=32 product_dim=131 resolved=None rows=131 cols=289 rank=131 refuted=false pinned=0 occurring=32 total_ns=454226
+target=synthetic_3 arm=geometric_same sum_dim=16 product_dim=31 resolved=Some(2) rows=131 cols=289 rank=48 refuted=true pinned=0 occurring=32 total_ns=334576
+target=synthetic_3 arm=geometric_shift_one sum_dim=24 product_dim=46 resolved=Some(2) rows=131 cols=289 rank=71 refuted=true pinned=16 occurring=32 total_ns=334585
+target=synthetic_3 arm=unrelated sum_dim=32 product_dim=131 resolved=None rows=131 cols=289 rank=131 refuted=false pinned=0 occurring=32 total_ns=473615
+target=synthetic_11 arm=geometric_same sum_dim=16 product_dim=31 resolved=Some(2) rows=131 cols=289 rank=48 refuted=true pinned=0 occurring=32 total_ns=357430
+target=synthetic_11 arm=geometric_shift_one sum_dim=24 product_dim=46 resolved=Some(2) rows=131 cols=289 rank=71 refuted=true pinned=16 occurring=32 total_ns=367335
+target=synthetic_11 arm=unrelated sum_dim=32 product_dim=131 resolved=None rows=131 cols=289 rank=131 refuted=false pinned=0 occurring=32 total_ns=453965
+test cryptanalysis::frobenius_geometric_charts::tests::ecc2k130_matched_degree_two_control ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3944 filtered out; finished in 0.01s
+
