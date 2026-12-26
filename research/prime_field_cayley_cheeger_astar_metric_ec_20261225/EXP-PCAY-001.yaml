@@ -1,0 +1,201 @@
+schema: crypto.experiment/v1
+id: EXP-PCAY-001
+version: 1
+title: Cayley-Graph Cheeger Conductance, Min-Cut Bisection, A* Heuristic Search, and ALT Landmark Metric Distortion vs Prime-Order E(F_p)
+status: draft
+owner: antigravity-wave97a
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - cayley-graph
+  - cheeger-conductance
+  - astar-search
+  - alt-landmarks
+  - metric-distortion
+  - lean4
+links:
+  protocol: research/prime_field_cayley_cheeger_astar_metric_ec_20261225/PROTOCOL.md
+  results: research/prime_field_cayley_cheeger_astar_metric_ec_20261225/REPORT.md
+question:
+  summary: >-
+    Audit whether classical graph algorithms — A* heuristic shortest-path search,
+    16-landmark ALT triangulation, Cheeger spectral Fiedler bisection / min-cut
+    community detection, or low-diameter Cayley-graph traversal on
+    Cay(E(F_p), {+/- [2^j]G}) — can locate a short path to Q = [k]G in sub-rho
+    (< O(sqrt(N))) node expansions on cold prime-order E(F_p), certified against
+    2D torus A*/Cheeger controls, Cayley bidirectional-BFS MITM controls, matched
+    W=16 negation-map Pollard rho, and >= 120 zero-dep Lean 4 theorems [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        On 16 2D torus grids (Z/mZ)^2 (N in [256, 65536], 64 queries), does exact
+        Manhattan A* achieve 100.0% shortest-path recovery at O(sqrt(N)) expansions
+        (OLS ~ 0.50 vs 1.00 BFS, > 100x speedup at 65,536) while Fiedler Cheeger
+        sweep cut detects the exact 1/m bottleneck (OLS ~ -0.50) [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 16 prime-order curves (8b..14b) with S = {+/- [2^j]G}, does exact BFS
+        confirm logarithmic diameter <= ceil(log2 N)/2 + 1 (<= 8 hops at 14b) while
+        unidirectional BFS scales at OLS ~ 1.00 vs bidirectional BFS MITM achieving
+        64/64 verified [k_rec]G == Q recovery at OLS ~ 0.50 [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On 16 prime-order curves (8b..11b) and 28 cold curves (12b..18b, 28,000
+        pairs), does Cay(E(F_p), S) maintain high Cheeger conductance bounded away
+        from O(1/sqrt(N)) bottlenecks while all 4 coordinate/ALT heuristics exhibit
+        |r| ~ 0.00, AUC ~ 0.50, MI_bc ~ 0.000 bits and maximal metric distortion [pcc:unverified]?
+    - id: Q4
+      text: >-
+        In live 12b..18b end-to-end benchmarks (28 cold curves, 112 targets), do
+        both coordinate A* and 16-landmark ALT probes achieve 0/28 sub-rho curve
+        solves while W=16 negation-map Pollard rho achieves 112/112 verified solves
+        at OLS ~ 0.50 and O(1) RAM (dominating bidir-BFS on memory) [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can Cayley vertex-transitivity, binary-power logarithmic diameter,
+        bidirectional ball-intersection AM-GM Omega(sqrt(N)) floor, A*/ALT metric
+        axioms, discrete Cheeger conductance, and 2^256 secp256k1 bounds be
+        formalized in zero-dep Lean 4 v4.34.1 with >= 120 public theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        16/16 2D torus grids (64/64 queries) verify exact shortest paths via A*
+        with OLS slope in [0.42, 0.58] vs BFS [0.90, 1.10] (> 100x speedup at
+        65,536) and exact Fiedler sweep conductance Phi = 1/m (OLS in [-0.52, -0.48]) [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        16/16 prime-order 8b..14b curves verify diam <= ceil(log2 N)/2 + 1 and
+        64/64 bidirectional-BFS [k_rec]G == Q solves at OLS in [0.42, 0.58] vs
+        unidirectional BFS OLS in [0.90, 1.10] [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        16/16 8b..11b curves verify Phi_lb >= 0.14 and Phi_sweep >= 0.17 (S_rand
+        Phi_sweep >= 0.30); 28/28 cold 12b..18b curves (28,000 pairs) yield pooled
+        |r| <= 0.02, AUC in [0.490, 0.510], and MI_bc <= 0.001 bits across all 4 heuristics [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q4]
+      text: >-
+        Both cold A* coordinate and 16-landmark ALT probes achieve 0/28 sub-rho
+        curve solves, while W=16 negation-map Pollard rho verifies 112/112 solves
+        at OLS in [0.42, 0.58] and O(1) RAM (<= 1 KiB) [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q5]
+      text: >-
+        lean/CayleyGraphCheegerAstarMetricEcWall.lean compiles under Lean 4 v4.34.1
+        in < 15 s with >= 120 public theorems, 0 sorry, 0 axiom, and 0 native_decide [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-cayley-cheeger-astar-metric-ec-20261225
+paths:
+  root: research/prime_field_cayley_cheeger_astar_metric_ec_20261225
+  out: benchmarks/20261225-prime-cayley-cheeger-astar-metric-ec
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_cayley_cheeger_astar_metric_ec_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_cayley_cheeger_astar_metric_ec_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1 through 4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_cayley_cheeger_astar_metric_ec_20261225/native/target/release/prime_cayley_cheeger_astar_ec
+      - --seeds
+      - research/prime_field_cayley_cheeger_astar_metric_ec_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-cayley-cheeger-astar-metric-ec/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-cayley-cheeger-astar-metric-ec/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2, Q3, Q4]
+      when: >-
+        Positive controls verify 64/64 torus A* shortest paths with Phi = 1/m
+        (OLS ~ -0.50) and 64/64 Cayley bidir-BFS MITM solves (diam <= 8 at 14b,
+        OLS ~ 0.50 vs 1.00 BFS), while 16/16 8b..11b curves hold high Cheeger
+        conductance, 28,000 cold 12b..18b pairs yield |r| ~ 0 / AUC ~ 0.50 /
+        MI_bc ~ 0 across all 4 heuristics, cold A*/ALT yield 0/28 sub-rho solves,
+        and 112/112 W=16 Pollard rho solves match O(sqrt(N)) at O(1) RAM [pcc:unverified].
+      verdict: >-
+        Decisive negative obstruction: despite logarithmic O(log N) Cayley
+        diameter, prime-order E(F_p) exhibits high Cheeger expansion and maximal
+        coordinate/landmark metric distortion, locking all blind graph traversal
+        to Omega(sqrt(N)) time (and bidir-BFS to Omega(sqrt(N)) RAM vs O(1) Pollard rho) [pcc:unverified].
+    - id: R2
+      about: [Q5]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 120 public theorems,
+        0 sorry, and standard core axioms [propext, Quot.sound] only [pcc:unverified].
+      verdict: >-
+        Cayley vertex-transitivity, binary-power logarithmic diameter, AM-GM
+        bidirectional ball-intersection Omega(sqrt(N)) lower bound, A*/ALT metric
+        axioms, discrete Cheeger inequalities, and secp256k1 2^256 bounds formally certified [pcc:unverified].
+  invalidation:
+    - Any Panel 1 torus A* shortest-path error or Cheeger inequality violation.
+    - Any Panel 2 or Panel 4 ECDLP solve failing exact [k_rec]G == Q verification.
+    - Any Panel 3A eigenvector residual >= 1e-10 or Cheeger inequality violation.
+    - Any Panel 3B pair violating dist_{Cay}(P, Q) <= wt_{NAF}(k_P - k_Q).
+  censoring:
+    - Any step exceeding timeout is recorded censored and never silently dropped.
+reporting:
+  results_file: research/prime_field_cayley_cheeger_astar_metric_ec_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_cayley_cheeger_astar_metric_ec_20261225/REPORT.md
+    - research/prime_field_cayley_cheeger_astar_metric_ec_20261225/REPORT.svg
+    - research/prime_field_cayley_cheeger_astar_metric_ec_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-cayley-cheeger-astar-metric-ec
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
