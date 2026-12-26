@@ -1,0 +1,132 @@
+{
+  "branch": "research/prime-multi-target-batch-ecdlp-kuhn-struik-20261225",
+  "closed_utc": "2026-12-26T16:28:22+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_multi_target_batch_ecdlp_kuhn_struik_20261225/native/target/release/prime_multi_target_batch",
+        "--seeds",
+        "research/prime_field_multi_target_batch_ecdlp_kuhn_struik_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-multi-target-batch-ecdlp-kuhn-struik/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T16:25:33+00:00",
+      "wall_s": 0.626
+    }
+  ],
+  "commit": "42f0952e3dfa205c5cca33eac33941d349273311",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T16:25:33+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-multi-target-batch-ecdlp-kuhn-struik"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1625Z-prime-multi-target-batch-ecdlp-kuhn-struik",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "p1_t64_amortized_speedup",
+      "note": "Panel 1 T=64 multi-target DP negation Pollard rho amortized speedup vs T=1 (2040/2040 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 8.9901
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p1_ols_tot_vs_log2_t",
+      "note": "Panel 1 W_tot OLS slope vs log2(T) (Kuhn-Struik theory +0.50)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.5325
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p2_bsgs_max_ratio_sqrt_tn",
+      "note": "Panel 2 Batch BSGS max W_tot/sqrt(T*N) across 64 cells (1360/1360 verified, <= 2.0)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.9346
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p3a_12b_t256_degradation",
+      "note": "Panel 3A self-shifted 12b T=256 work ratio vs T=1 (Welch Z=+18.43, 560/560 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 3.2234
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p3b_cold_max_abs_z",
+      "note": "Panel 3B cold E(F_p) max |Z| across 28 curves, 56448 pairs, 168 tests (0/28 leaked)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 3.2334
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p4_single_rho_ols_n",
+      "note": "Panel 4 O(1)-RAM W=16 BKL negation Pollard rho OLS vs log2(N) (112/112 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.5546
+    }
+  ],
+  "problem": "ecdlp:prime-multi-target-batch",
+  "raw": [
+    {
+      "bytes": 56649,
+      "path": "benchmarks/20261225-prime-multi-target-batch-ecdlp-kuhn-struik/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/62/627f8ac3842e65751d5b34927c3ca588da0e6a2ec7a9d3bb7be2ee120def8583",
+      "sha256": "627f8ac3842e65751d5b34927c3ca588da0e6a2ec7a9d3bb7be2ee120def8583",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_multi_target_batch_ecdlp_kuhn_struik_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_multi_target_batch_ecdlp_kuhn_struik_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-multi-target-batch-ecdlp-kuhn-struik",
+  "status": "measured",
+  "summary": "Wave 104B clean-tree run (0.626s): P1 2040/2040 DP rho (8.99x at T=64, OLS_T=+0.533), P2 1360/1360 BSGS (max ratio 1.935), P3A 560/560 self-shift refuted (0 speedup, 3.22x slower at 12b T=256), P3B 0/28 leaked across 56448 pairs (max|Z|=3.23), P4 112/112 O(1) rho (OLS=0.555), 177 zero-sorry Lean 4 theorems",
+  "validation": null
+}

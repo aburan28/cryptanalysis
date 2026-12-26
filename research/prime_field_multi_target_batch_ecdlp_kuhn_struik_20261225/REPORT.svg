@@ -1,0 +1,246 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760">
+<style>
+  text { font-family: DejaVu Sans, Arial, Helvetica, sans-serif; fill: #18212b; }
+  .title { font-size: 15.8px; font-weight: 700; }
+  .subtitle { font-size: 9.6px; fill: #4a5568; }
+  .ptitle { font-size: 11.8px; font-weight: 700; fill: #0f172a; }
+  .axis { stroke: #334155; stroke-width: 1.1; }
+  .grid { stroke: #e2e8f0; stroke-width: 0.8; stroke-dasharray: 3,3; }
+  .tick { font-size: 9.2px; fill: #475569; }
+  .lbl { font-size: 9.8px; font-weight: 600; fill: #334155; }
+  .note { font-size: 8.9px; fill: #334155; }
+  .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+</style>
+<rect x="0" y="0" width="1120" height="760" fill="#f8fafc"/>
+<text x="24" y="26" class="title">Wave 104B: Prime-Field E(F_p) Multi-Target Batch ECDLP (Kuhn-Struik) &amp; Self-Shifted Single-Target Wall</text>
+<text x="24" y="43" class="subtitle">PRIME-MULTI-TARGET-BATCH-ECDLP-KUHN-STRUIK-20261225 (EXP-PBAT-001) | P1 2040/2040 DP rho (8.99x at T=64) | P2 1360/1360 BSGS | P3A 560/560 self-shift | P3B 0/28 leaked (56,448 pairs) | 177 Lean 4 theorems (0 sorry) [pcc:unverified]</text>
+<rect x="20" y="56" width="530" height="328" class="card"/>
+<rect x="570" y="56" width="530" height="328" class="card"/>
+<rect x="20" y="404" width="530" height="336" class="card"/>
+<rect x="570" y="404" width="530" height="336" class="card"/>
+<text x="34" y="77" class="ptitle">A. Amortized Work/Target (W/T/sqrt(N)) vs Batch Size T (log2-log2)</text>
+<line x1="76.0" y1="324.8" x2="528.0" y2="324.8" class="grid"/>
+<text x="70.0" y="327.8" text-anchor="end" class="tick">-3</text>
+<line x1="76.0" y1="278.6" x2="528.0" y2="278.6" class="grid"/>
+<text x="70.0" y="281.6" text-anchor="end" class="tick">-2</text>
+<line x1="76.0" y1="232.5" x2="528.0" y2="232.5" class="grid"/>
+<text x="70.0" y="235.5" text-anchor="end" class="tick">-1</text>
+<line x1="76.0" y1="186.3" x2="528.0" y2="186.3" class="grid"/>
+<text x="70.0" y="189.3" text-anchor="end" class="tick">0</text>
+<line x1="76.0" y1="140.2" x2="528.0" y2="140.2" class="grid"/>
+<text x="70.0" y="143.2" text-anchor="end" class="tick">1</text>
+<line x1="76.0" y1="94.0" x2="528.0" y2="94.0" class="grid"/>
+<text x="70.0" y="97.0" text-anchor="end" class="tick">2</text>
+<line x1="91.8" y1="94.0" x2="91.8" y2="334.0" class="grid"/>
+<text x="91.8" y="348.0" text-anchor="middle" class="tick">T=1</text>
+<line x1="196.9" y1="94.0" x2="196.9" y2="334.0" class="grid"/>
+<text x="196.9" y="348.0" text-anchor="middle" class="tick">T=4</text>
+<line x1="302.0" y1="94.0" x2="302.0" y2="334.0" class="grid"/>
+<text x="302.0" y="348.0" text-anchor="middle" class="tick">T=16</text>
+<line x1="407.1" y1="94.0" x2="407.1" y2="334.0" class="grid"/>
+<text x="407.1" y="348.0" text-anchor="middle" class="tick">T=64</text>
+<line x1="512.2" y1="94.0" x2="512.2" y2="334.0" class="grid"/>
+<text x="512.2" y="348.0" text-anchor="middle" class="tick">T=256</text>
+<line x1="76" y1="334" x2="528" y2="334" class="axis"/>
+<line x1="76" y1="94" x2="76" y2="334" class="axis"/>
+<text x="302.0" y="366.0" text-anchor="middle" class="lbl">Batch / Shift Count T (log2 scale)</text>
+<text x="36" y="214.0" text-anchor="middle" transform="rotate(-90 36 214.0)" class="lbl">log2(Work / sqrt(N))</text>
+<line x1="91.8" y1="162.4" x2="407.1" y2="300.9" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="5,4"/>
+<circle cx="91.8" cy="162.4" r="4.2" fill="#0f766e"/>
+<circle cx="196.9" cy="221.2" r="4.2" fill="#0f766e"/>
+<circle cx="302.0" cy="264.0" r="4.2" fill="#0f766e"/>
+<circle cx="407.1" cy="308.6" r="4.2" fill="#0f766e"/>
+<polyline fill="none" stroke="#0f766e" stroke-width="2.2" points="91.8,162.4 196.9,221.2 302.0,264.0 407.1,308.6"/>
+<rect x="88.3" y="153.1" width="7" height="7" fill="#2563eb"/>
+<rect x="193.4" y="202.1" width="7" height="7" fill="#2563eb"/>
+<rect x="298.5" y="249.8" width="7" height="7" fill="#2563eb"/>
+<rect x="403.6" y="295.4" width="7" height="7" fill="#2563eb"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.0" points="91.8,156.6 196.9,205.6 302.0,253.3 407.1,298.9"/>
+<circle cx="91.8" cy="160.6" r="4.0" fill="#dc2626"/>
+<circle cx="196.9" cy="167.4" r="4.0" fill="#dc2626"/>
+<circle cx="302.0" cy="165.3" r="4.0" fill="#dc2626"/>
+<circle cx="407.1" cy="151.6" r="4.0" fill="#dc2626"/>
+<circle cx="512.2" cy="119.5" r="4.0" fill="#dc2626"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.2" points="91.8,160.6 196.9,167.4 302.0,165.3 407.1,151.6 512.2,119.5"/>
+<rect x="86" y="232" width="225" height="68" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" rx="4"/>
+<line x1="94" y1="246" x2="112" y2="246" stroke="#0f766e" stroke-width="2.2"/>
+<text x="118" y="249" class="note">P1 DP Rho/Target (slope -0.468)</text>
+<line x1="94" y1="262" x2="112" y2="262" stroke="#2563eb" stroke-width="2.0"/>
+<text x="118" y="265" class="note">P2 Batch BSGS/Target (slope -0.511)</text>
+<line x1="94" y1="278" x2="112" y2="278" stroke="#dc2626" stroke-width="2.2"/>
+<text x="118" y="281" class="note">P3A Self-Shift 1-Target (0 speedup!)</text>
+<line x1="94" y1="292" x2="112" y2="292" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="5,4"/>
+<text x="118" y="295" class="note">Exact Kuhn-Struik T^(-1/2) law</text>
+<text x="584" y="77" class="ptitle">B. Self-Shifted Fallacy Q_i = Q + [r_i]G: Work Ratio W(T)/W(1)</text>
+<line x1="626.0" y1="334.0" x2="1078.0" y2="334.0" class="grid"/>
+<text x="620.0" y="337.0" text-anchor="end" class="tick">0.5x</text>
+<line x1="626.0" y1="295.3" x2="1078.0" y2="295.3" class="grid"/>
+<text x="620.0" y="298.3" text-anchor="end" class="tick">1.0x</text>
+<line x1="626.0" y1="256.6" x2="1078.0" y2="256.6" class="grid"/>
+<text x="620.0" y="259.6" text-anchor="end" class="tick">1.5x</text>
+<line x1="626.0" y1="217.9" x2="1078.0" y2="217.9" class="grid"/>
+<text x="620.0" y="220.9" text-anchor="end" class="tick">2.0x</text>
+<line x1="626.0" y1="179.2" x2="1078.0" y2="179.2" class="grid"/>
+<text x="620.0" y="182.2" text-anchor="end" class="tick">2.5x</text>
+<line x1="626.0" y1="140.5" x2="1078.0" y2="140.5" class="grid"/>
+<text x="620.0" y="143.5" text-anchor="end" class="tick">3.0x</text>
+<line x1="626.0" y1="101.7" x2="1078.0" y2="101.7" class="grid"/>
+<text x="620.0" y="104.7" text-anchor="end" class="tick">3.5x</text>
+<line x1="641.8" y1="94.0" x2="641.8" y2="334.0" class="grid"/>
+<text x="641.8" y="348.0" text-anchor="middle" class="tick">T=1</text>
+<line x1="746.9" y1="94.0" x2="746.9" y2="334.0" class="grid"/>
+<text x="746.9" y="348.0" text-anchor="middle" class="tick">T=4</text>
+<line x1="852.0" y1="94.0" x2="852.0" y2="334.0" class="grid"/>
+<text x="852.0" y="348.0" text-anchor="middle" class="tick">T=16</text>
+<line x1="957.1" y1="94.0" x2="957.1" y2="334.0" class="grid"/>
+<text x="957.1" y="348.0" text-anchor="middle" class="tick">T=64</text>
+<line x1="1062.2" y1="94.0" x2="1062.2" y2="334.0" class="grid"/>
+<text x="1062.2" y="348.0" text-anchor="middle" class="tick">T=256</text>
+<line x1="626.0" y1="295.3" x2="1078.0" y2="295.3" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="4,3"/>
+<line x1="626" y1="334" x2="1078" y2="334" class="axis"/>
+<line x1="626" y1="94" x2="626" y2="334" class="axis"/>
+<text x="852.0" y="366.0" text-anchor="middle" class="lbl">Synthesized Self-Shifted Copies T (log2 scale)</text>
+<text x="586" y="214.0" text-anchor="middle" transform="rotate(-90 586 214.0)" class="lbl">Total Work Ratio W(T) / W(1)</text>
+<circle cx="641.8" cy="295.3" r="3.6" fill="#dc2626"/>
+<circle cx="746.9" cy="305.7" r="3.6" fill="#dc2626"/>
+<circle cx="852.0" cy="293.2" r="3.6" fill="#dc2626"/>
+<circle cx="957.1" cy="275.8" r="3.6" fill="#dc2626"/>
+<circle cx="1062.2" cy="123.2" r="3.6" fill="#dc2626"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.0" points="641.8,295.3 746.9,305.7 852.0,293.2 957.1,275.8 1062.2,123.2"/>
+<circle cx="641.8" cy="295.3" r="3.6" fill="#ea580c"/>
+<circle cx="746.9" cy="283.4" r="3.6" fill="#ea580c"/>
+<circle cx="852.0" cy="303.5" r="3.6" fill="#ea580c"/>
+<circle cx="957.1" cy="268.2" r="3.6" fill="#ea580c"/>
+<circle cx="1062.2" cy="223.5" r="3.6" fill="#ea580c"/>
+<polyline fill="none" stroke="#ea580c" stroke-width="2.0" points="641.8,295.3 746.9,283.4 852.0,303.5 957.1,268.2 1062.2,223.5"/>
+<circle cx="641.8" cy="295.3" r="3.6" fill="#7c3aed"/>
+<circle cx="746.9" cy="310.6" r="3.6" fill="#7c3aed"/>
+<circle cx="852.0" cy="294.4" r="3.6" fill="#7c3aed"/>
+<circle cx="957.1" cy="289.6" r="3.6" fill="#7c3aed"/>
+<circle cx="1062.2" cy="270.8" r="3.6" fill="#7c3aed"/>
+<polyline fill="none" stroke="#7c3aed" stroke-width="2.0" points="641.8,295.3 746.9,310.6 852.0,294.4 957.1,289.6 1062.2,270.8"/>
+<circle cx="641.8" cy="295.3" r="3.6" fill="#0284c7"/>
+<circle cx="746.9" cy="309.0" r="3.6" fill="#0284c7"/>
+<circle cx="852.0" cy="309.9" r="3.6" fill="#0284c7"/>
+<circle cx="957.1" cy="300.5" r="3.6" fill="#0284c7"/>
+<circle cx="1062.2" cy="297.2" r="3.6" fill="#0284c7"/>
+<polyline fill="none" stroke="#0284c7" stroke-width="2.0" points="641.8,295.3 746.9,309.0 852.0,309.9 957.1,300.5 1062.2,297.2"/>
+<text x="1052.2" y="127.2" text-anchor="end" class="note" fill="#dc2626">12b T=256: 3.22x (Z=+18.4)</text>
+<rect x="636" y="102" width="182" height="72" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" rx="4"/>
+<line x1="644" y1="117" x2="662" y2="117" stroke="#dc2626" stroke-width="2.2"/>
+<text x="668" y="120" class="note">12b curves (sqrt(N)~64)</text>
+<line x1="644" y1="132" x2="662" y2="132" stroke="#ea580c" stroke-width="2.2"/>
+<text x="668" y="135" class="note">14b curves (sqrt(N)~128)</text>
+<line x1="644" y1="147" x2="662" y2="147" stroke="#7c3aed" stroke-width="2.2"/>
+<text x="668" y="150" class="note">16b curves (sqrt(N)~256)</text>
+<line x1="644" y1="162" x2="662" y2="162" stroke="#0284c7" stroke-width="2.2"/>
+<text x="668" y="165" class="note">18b curves (sqrt(N)~512)</text>
+<text x="34" y="425" class="ptitle">C. Cold E(F_p) Pairwise Leakage Wall (28 Curves, 56,448 Pairs)</text>
+<line x1="76.0" y1="686.0" x2="528.0" y2="686.0" class="grid"/>
+<text x="70.0" y="689.0" text-anchor="end" class="tick">0</text>
+<line x1="76.0" y1="637.2" x2="528.0" y2="637.2" class="grid"/>
+<text x="70.0" y="640.2" text-anchor="end" class="tick">1</text>
+<line x1="76.0" y1="588.4" x2="528.0" y2="588.4" class="grid"/>
+<text x="70.0" y="591.4" text-anchor="end" class="tick">2</text>
+<line x1="76.0" y1="539.6" x2="528.0" y2="539.6" class="grid"/>
+<text x="70.0" y="542.6" text-anchor="end" class="tick">3</text>
+<line x1="76.0" y1="515.2" x2="528.0" y2="515.2" class="grid"/>
+<line x1="76.0" y1="490.8" x2="528.0" y2="490.8" class="grid"/>
+<text x="70.0" y="493.8" text-anchor="end" class="tick">4</text>
+<line x1="76.0" y1="442.0" x2="528.0" y2="442.0" class="grid"/>
+<text x="70.0" y="445.0" text-anchor="end" class="tick">5</text>
+<line x1="76.0" y1="515.2" x2="528.0" y2="515.2" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="5,3"/>
+<text x="524.0" y="510.2" text-anchor="end" class="note" fill="#dc2626">Leak threshold |Z| = 3.5 (0/28 exceed)</text>
+<line x1="76" y1="686" x2="528" y2="686" class="axis"/>
+<line x1="76" y1="442" x2="76" y2="686" class="axis"/>
+<text x="302.0" y="718.0" text-anchor="middle" class="lbl">28 Cold Prime-Order E(F_p) Curves (12..18b) + Additive Control</text>
+<text x="36" y="564.0" text-anchor="middle" transform="rotate(-90 36 564.0)" class="lbl">Max Channel |Z| (6 channels/curve)</text>
+<rect x="77.4" y="611.3" width="12.6" height="74.7" fill="#3b82f6" opacity="0.85"/>
+<rect x="92.7" y="632.9" width="12.6" height="53.1" fill="#3b82f6" opacity="0.85"/>
+<rect x="108.0" y="536.2" width="12.6" height="149.8" fill="#3b82f6" opacity="0.85"/>
+<rect x="123.3" y="614.5" width="12.6" height="71.5" fill="#3b82f6" opacity="0.85"/>
+<rect x="138.7" y="618.7" width="12.6" height="67.3" fill="#3b82f6" opacity="0.85"/>
+<rect x="154.0" y="580.2" width="12.6" height="105.8" fill="#3b82f6" opacity="0.85"/>
+<rect x="169.3" y="578.8" width="12.6" height="107.2" fill="#3b82f6" opacity="0.85"/>
+<rect x="184.6" y="616.8" width="12.6" height="69.2" fill="#3b82f6" opacity="0.85"/>
+<rect x="200.0" y="595.7" width="12.6" height="90.3" fill="#3b82f6" opacity="0.85"/>
+<rect x="215.3" y="569.0" width="12.6" height="117.0" fill="#3b82f6" opacity="0.85"/>
+<rect x="230.6" y="571.0" width="12.6" height="115.0" fill="#3b82f6" opacity="0.85"/>
+<rect x="245.9" y="627.8" width="12.6" height="58.2" fill="#3b82f6" opacity="0.85"/>
+<rect x="261.2" y="577.7" width="12.6" height="108.3" fill="#3b82f6" opacity="0.85"/>
+<rect x="276.6" y="591.0" width="12.6" height="95.0" fill="#3b82f6" opacity="0.85"/>
+<rect x="291.9" y="528.2" width="12.6" height="157.8" fill="#3b82f6" opacity="0.85"/>
+<rect x="307.2" y="554.3" width="12.6" height="131.7" fill="#3b82f6" opacity="0.85"/>
+<rect x="322.5" y="611.5" width="12.6" height="74.5" fill="#3b82f6" opacity="0.85"/>
+<rect x="337.9" y="586.7" width="12.6" height="99.3" fill="#3b82f6" opacity="0.85"/>
+<rect x="353.2" y="623.8" width="12.6" height="62.2" fill="#3b82f6" opacity="0.85"/>
+<rect x="368.5" y="616.1" width="12.6" height="69.9" fill="#3b82f6" opacity="0.85"/>
+<rect x="383.8" y="606.1" width="12.6" height="79.9" fill="#3b82f6" opacity="0.85"/>
+<rect x="399.1" y="547.9" width="12.6" height="138.1" fill="#3b82f6" opacity="0.85"/>
+<rect x="414.5" y="623.2" width="12.6" height="62.8" fill="#3b82f6" opacity="0.85"/>
+<rect x="429.8" y="635.7" width="12.6" height="50.3" fill="#3b82f6" opacity="0.85"/>
+<rect x="445.1" y="588.9" width="12.6" height="97.1" fill="#3b82f6" opacity="0.85"/>
+<rect x="460.4" y="594.9" width="12.6" height="91.1" fill="#3b82f6" opacity="0.85"/>
+<rect x="475.8" y="568.2" width="12.6" height="117.8" fill="#3b82f6" opacity="0.85"/>
+<rect x="491.1" y="619.5" width="12.6" height="66.5" fill="#3b82f6" opacity="0.85"/>
+<rect x="514.1" y="442.0" width="15.1" height="244.0" fill="#16a34a"/>
+<text x="520.3" y="456.0" text-anchor="end" class="note" fill="#15803d">Pos ctrl: |Z|&gt;=38.8, AUC=1.000</text>
+<text x="84.0" y="456.0" class="note">Cold E(F_p): mean AUC=0.5012, mean MI_bc=0.00066b, max |Z|=3.23</text>
+<text x="129.6" y="700.0" text-anchor="middle" class="tick">12b</text>
+<text x="236.9" y="700.0" text-anchor="middle" class="tick">14b</text>
+<text x="344.1" y="700.0" text-anchor="middle" class="tick">16b</text>
+<text x="451.4" y="700.0" text-anchor="middle" class="tick">18b</text>
+<text x="520.3" y="700.0" text-anchor="middle" class="tick">Ctrl</text>
+<text x="584" y="425" class="ptitle">D. E2E Head-to-Head Scaling: log2(Ops/Target) vs log2(N)</text>
+<line x1="626.0" y1="686.0" x2="1078.0" y2="686.0" class="grid"/>
+<text x="620.0" y="689.0" text-anchor="end" class="tick">3</text>
+<line x1="626.0" y1="625.0" x2="1078.0" y2="625.0" class="grid"/>
+<text x="620.0" y="628.0" text-anchor="end" class="tick">5</text>
+<line x1="626.0" y1="564.0" x2="1078.0" y2="564.0" class="grid"/>
+<text x="620.0" y="567.0" text-anchor="end" class="tick">7</text>
+<line x1="626.0" y1="503.0" x2="1078.0" y2="503.0" class="grid"/>
+<text x="620.0" y="506.0" text-anchor="end" class="tick">9</text>
+<line x1="626.0" y1="442.0" x2="1078.0" y2="442.0" class="grid"/>
+<text x="620.0" y="445.0" text-anchor="end" class="tick">11</text>
+<line x1="663.7" y1="442.0" x2="663.7" y2="686.0" class="grid"/>
+<text x="663.7" y="700.0" text-anchor="middle" class="tick">12b</text>
+<line x1="789.2" y1="442.0" x2="789.2" y2="686.0" class="grid"/>
+<text x="789.2" y="700.0" text-anchor="middle" class="tick">14b</text>
+<line x1="914.8" y1="442.0" x2="914.8" y2="686.0" class="grid"/>
+<text x="914.8" y="700.0" text-anchor="middle" class="tick">16b</text>
+<line x1="1040.3" y1="442.0" x2="1040.3" y2="686.0" class="grid"/>
+<text x="1040.3" y="700.0" text-anchor="middle" class="tick">18b</text>
+<line x1="626" y1="686" x2="1078" y2="686" class="axis"/>
+<line x1="626" y1="442" x2="626" y2="686" class="axis"/>
+<text x="852.0" y="718.0" text-anchor="middle" class="lbl">Curve Prime Bit-Length b = log2(N)</text>
+<text x="586" y="564.0" text-anchor="middle" transform="rotate(-90 586 564.0)" class="lbl">log2(Mean Group Ops / Target)</text>
+<circle cx="663.7" cy="590.8" r="3.8" fill="#1e293b"/>
+<circle cx="789.2" cy="548.1" r="3.8" fill="#1e293b"/>
+<circle cx="914.8" cy="506.6" r="3.8" fill="#1e293b"/>
+<circle cx="1040.3" cy="492.2" r="3.8" fill="#1e293b"/>
+<polyline fill="none" stroke="#1e293b" stroke-width="2.1" points="663.7,590.8 789.2,548.1 914.8,506.6 1040.3,492.2"/>
+<circle cx="663.7" cy="533.1" r="3.8" fill="#dc2626"/>
+<circle cx="789.2" cy="527.9" r="3.8" fill="#dc2626"/>
+<circle cx="914.8" cy="513.9" r="3.8" fill="#dc2626"/>
+<circle cx="1040.3" cy="489.3" r="3.8" fill="#dc2626"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.1" points="663.7,533.1 789.2,527.9 914.8,513.9 1040.3,489.3"/>
+<circle cx="663.7" cy="688.0" r="3.8" fill="#0f766e"/>
+<circle cx="789.2" cy="651.8" r="3.8" fill="#0f766e"/>
+<circle cx="914.8" cy="620.6" r="3.8" fill="#0f766e"/>
+<circle cx="1040.3" cy="590.1" r="3.8" fill="#0f766e"/>
+<polyline fill="none" stroke="#0f766e" stroke-width="2.1" points="663.7,688.0 789.2,651.8 914.8,620.6 1040.3,590.1"/>
+<circle cx="663.7" cy="678.8" r="3.8" fill="#2563eb"/>
+<circle cx="789.2" cy="645.7" r="3.8" fill="#2563eb"/>
+<circle cx="914.8" cy="613.0" r="3.8" fill="#2563eb"/>
+<circle cx="1040.3" cy="584.8" r="3.8" fill="#2563eb"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.1" points="663.7,678.8 789.2,645.7 914.8,613.0 1040.3,584.8"/>
+<rect x="634" y="448" width="248" height="72" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" rx="4"/>
+<line x1="642" y1="463" x2="660" y2="463" stroke="#1e293b" stroke-width="2.2"/>
+<text x="666" y="466" class="note">Single W=16 O(1) Rho (OLS 0.555)</text>
+<line x1="642" y1="478" x2="660" y2="478" stroke="#dc2626" stroke-width="2.2"/>
+<text x="666" y="481" class="note">Self-Shift T=256 (1-target, degraded)</text>
+<line x1="642" y1="493" x2="660" y2="493" stroke="#0f766e" stroke-width="2.2"/>
+<text x="666" y="496" class="note">Multi-Target T=64 DP Rho/Tgt (OLS 0.519)</text>
+<line x1="642" y1="508" x2="660" y2="508" stroke="#2563eb" stroke-width="2.2"/>
+<text x="666" y="511" class="note">Batch BSGS T=64/Tgt (OLS 0.489)</text>
+</svg>
