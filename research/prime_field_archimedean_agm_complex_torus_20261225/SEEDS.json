@@ -1,0 +1,54 @@
+{
+  "study_id": "PRIME-ARCHIMEDEAN-AGM-COMPLEX-TORUS-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T01:50:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612256301,
+  "streams": {
+    "panel1a_real_curves": 202612256311,
+    "panel1a_real_pairs": 202612256312,
+    "panel1c_primes": 202612256313,
+    "panel2_curve_gen": 202612256321,
+    "panel2_pairs": 202612256322,
+    "panel2_perm_null": 202612256323,
+    "panel3_curve_gen": 202612256331,
+    "panel3_yield_targets": 202612256332,
+    "panel3_solve_targets": 202612256333,
+    "panel3_rho_walks": 202612256334
+  },
+  "panel1_params": {
+    "num_real_curves": 12,
+    "pairs_per_real_curve": 400,
+    "hom_tol_strict": 1e-11,
+    "eq_curves": ["37a1", "43a1", "53a1"],
+    "eq_max_multiple": 20,
+    "control1c_num_primes": 16,
+    "control1c_primes": [
+      1009, 1297, 1601, 2003, 2503, 3001, 4001, 5003,
+      6553, 8191, 10007, 15013, 20011, 30011, 45007, 65521
+    ]
+  },
+  "panel2_curve_bits": [
+    12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 16, 17,
+    17, 17, 18, 18, 18, 19, 19, 19, 20, 20, 20, 20
+  ],
+  "panel2_params": {
+    "points_per_curve": 1024,
+    "pairs_per_curve": 1024,
+    "fwht_len": 512,
+    "mi_bins": 8,
+    "num_permutations": 200,
+    "hom_tol_fp": 1e-6,
+    "lift_schemes": ["centered", "positive", "normalized"]
+  },
+  "panel3_curve_bits": [
+    12, 12, 13, 13, 14, 14, 15, 15,
+    16, 16, 16, 17, 17, 17, 18, 18
+  ],
+  "panel3_params": {
+    "yield_targets_per_curve": 4096,
+    "cold_targets_per_curve": 4,
+    "agm_pool_multiplier": 4,
+    "rho_walk_width": 16
+  }
+}
