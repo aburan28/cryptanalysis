@@ -1,0 +1,55 @@
+{
+  "study_id": "PRIME-KUPERBERG-COLLIMATION-PHASE-BARRIER-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T02:00:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612256304,
+  "streams": {
+    "panel1a_kuperberg_sieve": 202612256311,
+    "panel1a_kuperberg_full_s": 202612256312,
+    "panel1b_wagner_4tree": 202612256313,
+    "panel2_prime_curves": 202612256321,
+    "panel2_even_curves": 202612256322,
+    "panel2_parity_targets": 202612256323,
+    "panel2_perm_null": 202612256324,
+    "panel3_lsb_pairs": 202612256331,
+    "panel3_unmatched_null": 202612256332,
+    "panel3_cold_targets": 202612256333,
+    "panel3_cold_rho": 202612256334,
+    "panel3_cold_collim": 202612256335
+  },
+  "panel1a_kuperberg_bits": [12, 16, 20, 24, 28],
+  "panel1a_full_s_bits": [12, 16, 20],
+  "panel1a_params": {
+    "single_bit_trials_per_b": 16,
+    "full_s_trials_per_b": 16
+  },
+  "panel1b_wagner_bits": [18, 21, 24, 27],
+  "panel1b_params": {
+    "trials_per_b": 16,
+    "list_multiplier": 2
+  },
+  "panel2_prime_curve_bits": [
+    12, 12, 13, 13, 14, 14, 15, 15, 15, 16, 16, 16,
+    17, 17, 17, 18, 18, 18, 19, 19, 19, 20, 20, 20
+  ],
+  "panel2_even_curve_bits": [
+    12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 18
+  ],
+  "panel2_params": {
+    "max_doubling_m_bijectivity": 32,
+    "bijectivity_sample_points": 2048,
+    "leakage_samples_per_curve": 1024,
+    "mi_bins": 8,
+    "fwht_log2_n": 10,
+    "perm_null_reps": 200,
+    "even_control_targets_per_curve": 64
+  },
+  "panel3_params": {
+    "lsb_m_values": [4, 6, 8, 10],
+    "pairs_per_curve_per_m": 3000,
+    "cold_curve_indices": [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 12, 13, 14, 15, 16, 17],
+    "cold_targets_per_curve": 4,
+    "rho_walk_width": 16
+  }
+}
