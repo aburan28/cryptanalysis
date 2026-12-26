@@ -552,6 +552,22 @@ positions. A useful compact evaluator must exploit
 curve coordinates while avoiding that full array.
 [pcc:unverified]
 
+The bounded digits do not automatically supply a
+standard balanced Wagner tree. Split the `B` digit
+positions into `t=2^a` disjoint blocks. Across all
+blocks there are only `M=H^B=Theta(N)` tuple
+choices; balanced blocks each have at most
+`N^(1/t+o(1))` choices. An ideal `t`-list Wagner
+tree at group size `N` requires leaf lists of scale
+`N^(1/(a+1))`. For `a>=2`, `t=2^a>a+1`, so
+even the product of the required leaf supplies,
+`N^(t/(a+1))`, exceeds the entire `Theta(N)`
+digit representation budget. The `t=2` boundary
+is ordinary `N^(1/2)` meet-in-the-middle. This
+screens that standard filtering schedule only;
+coordinate-aware filters or a different merge
+invariant remain possible. [pcc:unverified]
+
 Five bounded-digit inversion leads now have concrete
 acceptance tests:
 
