@@ -1,0 +1,48 @@
+{
+  "schema": "a3-pkm-export-validation/v1",
+  "accepted": true,
+  "json_objects": 37,
+  "data_rows": 36,
+  "summary_objects": 1,
+  "schema_rows": 36,
+  "solver_invoked_false_rows": 36,
+  "rows_with_forbidden_solver_fields": 0,
+  "cell_counts": {
+    "kummer-t3": 6,
+    "kummer-t4": 6,
+    "kummer-t5": 6,
+    "isogeny-t3": 6,
+    "isogeny-t4": 6,
+    "isogeny-t5": 6
+  },
+  "target_counts": {
+    "planted": 18,
+    "random": 18
+  },
+  "planted_ok_true": 18,
+  "raw_ms_files": 36,
+  "sidecar_files": 36,
+  "total_system_files": 72,
+  "row_ms_hash_matches": 36,
+  "sidecar_hash_matches": 36,
+  "summary": {
+    "p": 786433,
+    "seed": 1347112276,
+    "planted_per_cell": 3,
+    "random_per_cell": 3,
+    "rows": 36,
+    "planted_violations": 0,
+    "budget_seconds": 60,
+    "wall_seconds": 2.538040332
+  },
+  "watchdog": {
+    "status": "ok",
+    "exit_code": 0,
+    "wall_seconds": 2.769,
+    "peak_rss_gib": 0.0151,
+    "killed_by": null,
+    "memory_ceiling_gib": 4.0,
+    "wall_budget_seconds": 1800.0
+  },
+  "errors": []
+}

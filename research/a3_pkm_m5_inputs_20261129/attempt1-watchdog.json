@@ -1,0 +1,9 @@
+{
+  "status": "ok",
+  "exit_code": 0,
+  "wall_seconds": 2.771,
+  "peak_rss_gib": 0.0151,
+  "killed_by": null,
+  "memory_ceiling_gib": 4.0,
+  "wall_budget_seconds": 1800.0
+}
