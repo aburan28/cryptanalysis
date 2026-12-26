@@ -1,0 +1,202 @@
+schema: crypto.experiment/v1
+id: EXP-PXED-001
+version: 1
+title: Silverman Xedni calculus JKSSST height blowup, generic rank-r independence wall, and Mestre-Nagao filtering on cold prime-order E(F_p)
+status: draft
+owner: antigravity-wave89d
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - silverman-xedni
+  - jkssst-height-blowup
+  - mordell-weil-rank
+  - mestre-nagao
+  - lll-reduction
+  - lean4
+links:
+  protocol: research/prime_field_silverman_xedni_height_rank_20261225/PROTOCOL.md
+  results: research/prime_field_silverman_xedni_height_rank_20261225/REPORT.md
+question:
+  summary: >-
+    Test rigorously why Silverman's Xedni calculus succeeds in O(1) on planted small-height
+    dependent lifts (37a1) yet yields 0% recoveries on cold prime-order E(F_p) due to JKSSST
+    discriminant/coefficient height blowup and multi-prime-certified Z-linear independence
+    (rank >= 4) despite Mestre-Nagao filtering [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does our zero-dep BigInt 4-point general-Weierstrass Xedni lifter achieve 280/280
+        (100%) exact lift parity on 28 cold curves (12..18b) and 28/28 (100%) O(1) verified
+        [k_rec]G==Q recoveries (OLS < 0.10) on planted 37a1 dependent lifts [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does our exact zero-dep Mestre-Nagao sum S(E, B) monotonically order LMFDB 11a1 (r=0)
+        < 37a1 (r=1) < 389a1 (r=2) < 5077a1 (r=3) across B in {100, 250, 500} [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 280 cold r=4 lifts and 28 LLL-reduced r=5 lifts (12..18b), do log2(max|a_i|)
+        and log2|Delta| explode linearly with b (log2|Delta|/log2 p >> 4.0), do 0/336,000
+        canonical candidate relations in [-3,3]^4\{0} survive 8 good primes, and does
+        Mestre-Nagao filtering still yield 0/28 cold recoveries [pcc:unverified]?
+    - id: Q4
+      text: >-
+        In head-to-head live benchmarks across 28 curves (12..18b), does W=16 negation
+        Pollard rho (112/112 verified, OLS ~ 0.50, O(1) RAM) beat all cold Xedni arms (0/28)
+        while planted 37a1 Xedni recovers 28/28 in O(1) [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can Xedni global-to-mod-p relation soundness, good-prime local-obstruction soundness,
+        Z-linear independence zero-relation obstruction, and exact general-Weierstrass weight-12
+        discriminant scaling be proved in zero-dep core Lean 4 v4.34.1 (>= 105 theorems,
+        0 sorry, < 15 s) [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Exact 4-point Xedni lifter hits 280/280 (100%) exact lift parity on cold curves and
+        28/28 (100%) verified O(1) recoveries (OLS < 0.10) on planted 37a1 lifts [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Exact Mestre-Nagao sum S(E, B) satisfies S(11a1) < S(37a1) < S(389a1) < S(5077a1)
+        at all three bounds B in {100, 250, 500} [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        Cold r=4 lifts exhibit linear-in-b height blowup with log2(max|a_i|)/log2 p in
+        [5.5, 8.0] and log2|Delta|/log2 p >> 4.0 on 280/280 lifts; r=5 LLL plane-cubic
+        lifts still scale linearly in b (slope [3.0, 5.0]) [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q3]
+      text: >-
+        0/336,000 candidate relations survive 8 good primes across 280 cold r=4 lifts
+        (0/28 curves), mean S(E_lift, 200) > 0, and Mestre-Nagao filtering still yields
+        0/28 cold relations across 91,840 checked vectors [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q4]
+      text: >-
+        cold_pollard_rho_w16_neg verifies 112/112 solves with OLS slope in [0.42, 0.58] and
+        < 2 KiB RAM, winning all cold arms while cold Xedni probes verify 0/28 [pcc:unverified].
+      confidence: 0.99
+    - id: P6
+      about: [Q5]
+      text: >-
+        lean/SilvermanXedniHeightRankWall.lean builds cleanly under leanprover/lean4:v4.34.1
+        in < 15 s with >= 105 theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-silverman-xedni-height-rank-20261225
+paths:
+  root: research/prime_field_silverman_xedni_height_rank_20261225
+  out: research/prime_field_silverman_xedni_height_rank_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep BigInt Xedni/Mestre-Nagao/LLL/Rho crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_silverman_xedni_height_rank_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization (>= 105 theorems, 0 sorry)
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_silverman_xedni_height_rank_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_silverman_xedni_height_rank_20261225/native/target/release/prime_xedni_height_rank
+      - --seeds
+      - research/prime_field_silverman_xedni_height_rank_20261225/SEEDS.json
+      - --out
+      - research/prime_field_silverman_xedni_height_rank_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_silverman_xedni_height_rank_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        280/280 exact cold Xedni lifts verify E_lift(X_i,Y_i)==0 and mod-p parity, 28/28
+        planted 37a1 controls recover [k_rec]G==Q with OLS < 0.10, and Mestre-Nagao S(E,B)
+        strictly orders 11a1 < 37a1 < 389a1 < 5077a1 at B in {100, 250, 500} [pcc:unverified].
+      verdict: >-
+        Both positive controls confirmed: exact Xedni lifting recovers O(1) ECDLP when a
+        low-height Mordell-Weil relation exists, and S(E,B) cleanly discriminates rank [pcc:unverified].
+    - id: R2
+      about: [Q3, Q4]
+      when: >-
+        Cold r=4 lifts show linear-in-b blowup with log2|Delta|/log2 p >> 4.0 on 280/280
+        lifts, 0/336,000 candidate relations survive 8 good primes (0/28 curves), mean
+        S(E_lift,200) > 0, Mestre-Nagao filtering yields 0/28 cold relations, and
+        cold_pollard_rho_w16_neg verifies 112/112 with OLS ~ 0.50 [pcc:unverified].
+      verdict: >-
+        JKSSST double obstruction confirmed: cold Xedni lifts explode in height and force
+        generic Z-linear independence (rank >= 4) defeating both raw and Mestre-filtered probes [pcc:unverified].
+    - id: R3
+      about: [Q5]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 105 theorems, 0 sorry, and standard
+        axioms only [pcc:unverified].
+      verdict: >-
+        Xedni relation soundness, good-prime local obstruction, Z-linear independence wall,
+        and weight-12 Weierstrass discriminant scaling certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Xedni lift fails E_lift(X_i,Y_i)==0 in Z or E_lift mod p == E(F_p).
+    - Any planted 37a1 control or Pollard rho solve fails [k_rec]G==Q verification.
+    - Any Mestre-Nagao rank ordering inversion occurs across 11a1, 37a1, 389a1, 5077a1.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_silverman_xedni_height_rank_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_silverman_xedni_height_rank_20261225/REPORT.md
+    - research/prime_field_silverman_xedni_height_rank_20261225/REPORT.svg
+    - research/prime_field_silverman_xedni_height_rank_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-silverman-xedni-height-rank
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never
