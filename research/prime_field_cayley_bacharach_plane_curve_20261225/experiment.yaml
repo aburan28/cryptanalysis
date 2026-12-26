@@ -1,0 +1,197 @@
+schema: crypto.experiment/v1
+id: EXP-PPCB-001
+version: 1
+title: Projective plane-curve interpolation (d=1,2,3), Cayley-Bacharach rigidity, and Omega(p)/S_3 reduction on prime-field E(F_p)
+status: draft
+owner: antigravity-wave87b
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - plane-curve-interpolation
+  - cayley-bacharach
+  - bezout-theorem
+  - semaev-s3
+  - index-calculus
+  - lean4
+links:
+  protocol: research/prime_field_cayley_bacharach_plane_curve_20261225/PROTOCOL.md
+  results: research/prime_field_cayley_bacharach_plane_curve_20261225/REPORT.md
+question:
+  summary: >-
+    Test rigorously whether higher-degree P^2 plane-curve interpolation (d=2 conics through
+    5 FB points, d=3 Cayley-Bacharach cubics through 8 FB points, or 1-parameter pencils)
+    generates 3d-ary index-calculus relations faster than O(sqrt(N)) on cold prime-order
+    E(F_p), or whether Bezout/Cayley-Bacharach rigidity locks 1-residual hits at |B|/p
+    (Omega(p) harvest) and 2-residual pencils at (|B|/p)^2/2 (exact S_3 equivalence) while
+    inflating interpolation and sparse LA density [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does exact zero-dep F_p plane-curve interpolation achieve 100% geometric-algebraic
+        parity across 28 prime-order 12b..18b curves (2800 lines, 1400 conics, 560 cubics,
+        560 Cayley-Bacharach 9-point uniqueness checks) and 12/12 dense-FB ECDLP recovery
+        for all three degrees d in {1,2,3} [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 28 cold prime-order E(F_p) curves (12b..18b), are 1-residual hit rates degree-invariant
+        at |B|/p (obs/thy in [0.95, 1.05], max |Z| < 2.0), 2-residual pencils 100% equivalent
+        to S_3(x_a,x_b,x_sum)=0 with rate (|B|/p)^2/2, and 3d row-weight plus 2-core survival
+        strictly increasing with d [pcc:unverified]?
+    - id: Q3
+      text: >-
+        In end-to-end cold ECDLP benchmarks across 28 curves (12b..18b), does W=16 <-1>-Pollard
+        rho (112/112 verified, OLS ~0.50, O(1) RAM) beat d=1,2,3 plane-curve IC on 28/28
+        curves with strict ordering rho < d=1 < d=2 < d=3 [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can the Bezout/Riemann-Roch 3d dimension identity, Cayley-Bacharach uniqueness,
+        degree-independent Omega(p) harvest wall, 2-residual S_3 reduction, and 3d LA density
+        monotonicity be proved in zero-dep core Lean 4 v4.34.1 (>=105 theorems, 0 sorry) [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Panel 1 achieves 2800/2800 d=1 line, 1400/1400 d=2 conic, 560/560 d=3 cubic parity
+        and 560/560 Cayley-Bacharach 9-point uniqueness; Panel 2 recovers 12/12 dense-FB
+        ECDLP solves for each of d=1,2,3 (36/36 total) [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Panel 3A 1-residual hit rates across 84,000 trials match |B|/p for all d in {1,2,3}
+        (obs/thy in [0.95, 1.05], max |Z| < 2.0) with strictly rising per-trial ops30 d=1<d=2<d=3 [pcc:unverified].
+      confidence: 0.97
+    - id: P3
+      about: [Q2]
+      text: >-
+        Panel 3B 2-residual pencils verify 2800/2800 exact P_a+P_b=-Q_fixed and S_3=0 identities
+        with unconditional hit rates matching (|B|/p)^2/2 [pcc:unverified].
+      confidence: 0.97
+    - id: P4
+      about: [Q2]
+      text: >-
+        Panel 3C matched-dimension matrices exhibit row weight ~3, ~6, ~9 and strictly rising
+        2-core survival fraction d=1 < d=2 < d=3 [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q3]
+      text: >-
+        Panel 4 verifies 112/112 pollard_rho_w16_neg (OLS [0.45, 0.55], O(1) RAM < 2 KiB) and
+        28/28 each for d=1,2,3 IC (OLS [0.80, 1.10]), with rho < d=1 < d=2 < d=3 on 28/28 curves [pcc:unverified].
+      confidence: 0.98
+    - id: P6
+      about: [Q4]
+      text: >-
+        lean/CayleyBacharachPlaneCurveWall.lean compiles under leanprover/lean4:v4.34.1 in
+        < 15 s with >= 105 public theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-cayley-bacharach-plane-curve-20261225
+paths:
+  root: research/prime_field_cayley_bacharach_plane_curve_20261225
+  out: research/prime_field_cayley_bacharach_plane_curve_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep plane-curve interpolation crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_cayley_bacharach_plane_curve_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_cayley_bacharach_plane_curve_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_cayley_bacharach_plane_curve_20261225/native/target/release/prime_cb_plane_curve
+      - --seeds
+      - research/prime_field_cayley_bacharach_plane_curve_20261225/SEEDS.json
+      - --out
+      - research/prime_field_cayley_bacharach_plane_curve_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_cayley_bacharach_plane_curve_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        Panel 1 passes 2800/2800 d=1, 1400/1400 d=2, 560/560 d=3, 560/560 CB uniqueness and
+        Panel 2 passes 36/36 dense-FB ECDLP solves [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: exact zero-dep P^2 plane-curve interpolation and
+        geometric index-calculus pipeline calibrated cleanly [pcc:unverified].
+    - id: R2
+      about: [Q2, Q3]
+      when: >-
+        1-residual hit rates match |B|/p for d=1,2,3 (obs/thy in [0.95, 1.05], max |Z| < 2.0),
+        2-residual pencils verify 2800/2800 S_3=0 with rate ~(|B|/p)^2/2, 2-core survival and
+        row weight rise with d, and rho beats d=1 < d=2 < d=3 on 28/28 curves [pcc:unverified].
+      verdict: >-
+        Negative prime-field obstruction confirmed: higher-degree plane-curve interpolation
+        remains locked at Omega(p) / S_3 while strictly worsening per-trial and LA costs [pcc:unverified].
+    - id: R3
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 105 public theorems, 0 sorry, and
+        standard axioms only [pcc:unverified].
+      verdict: >-
+        Bezout/Riemann-Roch 3d dimension, Cayley-Bacharach uniqueness, Omega(p) harvest wall,
+        S_3 pencil reduction, and 3d LA density monotonicity certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1 parity or Cayley-Bacharach uniqueness check fails.
+    - Any Panel 2 or Panel 4 ECDLP solve fails [k_rec]G==Q verification.
+    - Any Panel 3B split pair fails P_a+P_b==-Q_fixed or S_3==0.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_cayley_bacharach_plane_curve_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_cayley_bacharach_plane_curve_20261225/REPORT.md
+    - research/prime_field_cayley_bacharach_plane_curve_20261225/REPORT.svg
+    - research/prime_field_cayley_bacharach_plane_curve_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-cayley-bacharach-plane-curve
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

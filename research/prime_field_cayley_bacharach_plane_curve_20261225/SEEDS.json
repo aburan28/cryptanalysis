@@ -1,0 +1,62 @@
+{
+  "study_id": "PRIME-CAYLEY-BACHARACH-PLANE-CURVE-INTERPOLATION-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T10:35:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612258702,
+  "streams": {
+    "panel1_curve_gen": 202612258711,
+    "panel1_interp_trials": 202612258712,
+    "panel2_small_curve_gen": 202612258721,
+    "panel2_small_targets": 202612258722,
+    "panel2_small_harvest": 202612258723,
+    "panel3a_hit_rate": 202612258731,
+    "panel3b_pencil_s3": 202612258732,
+    "panel3c_twocore": 202612258733,
+    "panel4_targets": 202612258741,
+    "panel4_rho_seeds": 202612258742,
+    "panel4_ic_harvest": 202612258743,
+    "panel4_bootstrap": 202612258744
+  },
+  "panel1_curve_bits": [
+    12, 12, 12, 12,
+    13, 13, 13, 13,
+    14, 14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16,
+    17, 17, 17, 17,
+    18, 18, 18, 18
+  ],
+  "panel1_params": {
+    "d1_checks_per_curve": 100,
+    "d2_checks_per_curve": 50,
+    "d3_checks_per_curve": 20
+  },
+  "panel2_small_bits": [
+    9, 9, 9, 9,
+    10, 10, 10, 10,
+    11, 11, 11, 11
+  ],
+  "panel2_params": {
+    "dense_fb_denom": 8,
+    "min_fb_x_count": 24
+  },
+  "panel3_params": {
+    "p3a_fb_denom": 32,
+    "p3a_trials_per_curve_deg": 1000,
+    "p3b_fb_denom": 12,
+    "p3b_tuples_per_curve_deg": 20,
+    "p3b_t_per_tuple": 100,
+    "p3b_algebraic_checks_per_curve_deg": 50,
+    "p3c_matched_cols": 128,
+    "p3c_row_ratio": 0.85
+  },
+  "panel4_params": {
+    "rho_walk_width": 16,
+    "rho_seeds_per_curve": 4,
+    "d1_fb_sqrt_mult": 1.25,
+    "d2_d3_fb_cbrt_mult": 2.0,
+    "d2_d3_min_fb_x": 36,
+    "bootstrap_resamples": 1000
+  }
+}
