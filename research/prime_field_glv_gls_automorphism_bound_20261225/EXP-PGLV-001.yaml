@@ -1,0 +1,212 @@
+schema: crypto.experiment/v1
+id: EXP-PGLV-001
+version: 1
+title: Prime-field GLV/GLS automorphism constant-factor speedup ceiling (|Aut(E)| <= 6) and 2D Gauss lattice area-conservation wall on E(F_p)
+status: draft
+owner: antigravity-wave93a
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - glv-endomorphism
+  - gls-endomorphism
+  - secp256k1
+  - weierstrass-automorphism
+  - gauss-lattice-reduction
+  - pollard-rho
+  - lean4
+links:
+  protocol: research/prime_field_glv_gls_automorphism_bound_20261225/PROTOCOL.md
+  results: research/prime_field_glv_gls_automorphism_bound_20261225/REPORT.md
+question:
+  summary: >-
+    Test rigorously whether GLV/GLS efficiently computable automorphisms on j=0
+    (secp256k1-family, |Aut(E)|=6) or j=1728 (|Aut(E)|=4) prime-order E(F_p) curves,
+    or 2D Lagrange-Gauss lattice scalar decomposition k = k_1 + k_2 * lambda mod N,
+    can break the Theta(sqrt(N)) asymptotic ECDLP barrier, or whether |Aut(E)| <= 6
+    imposes a strict constant-factor ceiling (<= sqrt(6) = 2.4495x, <= 1.2925 bits)
+    with Theta(N) 2D box-area conservation [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        On 24 prime-order curves (12 j=0 p=1 mod 3 + 12 j=1728 p=1 mod 4 minimal h=2,
+        12b..22b), do exact phi(P)=[lambda]P and psi(P)=[mu]P hold on 24,000/24,000 points
+        with exact orbit sizes 6 and 4 and 100.0% 2D Gauss lattice Babai reconstruction
+        halving forward scalar bit-length [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 12 j=0 curves (12b..22b, 48 targets), when faulty scalar generation restricts
+        |k_1|, |k_2| <= floor(N^{1/4}), does live 2D BSGS achieve 48/48 verified recovery
+        at sub-rho OLS slope ~ 0.25 << 0.50 (> 10x faster than GLV-6 rho at 22b) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On 28 cold prime-order curves (12b..18b: 10 j=0, 10 j=1728, 8 generic), does
+        matched O(1)-RAM W=16 quotient Pollard rho confirm strict constant-factor speedups
+        (~sqrt(2), ~2.0x, ~sqrt(6)) at OLS ~ 0.50, while 20,000 cold GLV decompositions
+        conserve Theta(N) box area (AUC ~ 0.50, MI_bc ~ 0.000 bits) and 8/8 generic curves
+        have exact |Aut(E)| == 2 [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can the j=0 and j=1728 endomorphism algebra, Weierstrass char>=5 automorphism
+        classification bound |Aut(E)| <= 6, 2D GLV box-counting / AM-GM area-conservation
+        wall, and exact secp256k1 2^{256} certification (6*(2^{126})^2 < secp256k1_N) be
+        proved in zero-dep core Lean 4 v4.34.1 with >= 120 public theorems and 0 sorry
+        in < 15 s [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Panel 1 verifies 24,000/24,000 exact GLV identities, 12,000/12,000 orbit-size-6
+        (j=0), 12,000/12,000 orbit-size-4 (j=1728), 24/24 |det|==N, and 24,000/24,000
+        exact 2D Babai reconstructions with ~50% scalar bit-length halving [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Panel 2 verifies 48/48 faulty short-2D-GLV recoveries via live 2D BSGS at OLS
+        slope in [0.20, 0.31] << 0.50, achieving >= 10x speedup over GLV-6 rho at 22b
+        [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q3]
+      text: >-
+        Panel 3A verifies 100% of solves across bare, <-1>, GLV-4, and GLV-6 O(1)-RAM
+        W=16 rho with OLS slopes in [0.42, 0.58] and constant ratios ~1.41x / ~2.00x /
+        ~2.45x (<= 1.2925 bits asymptotic); Panel 3B shows Theta(N) box area, AUC ~ 0.50,
+        MI_bc <= 0.010 bits across 20,000 cold scalars; Panel 3C confirms 8/8 generic
+        curves have exact |Aut(E)| == 2 and |Delta_pi|/p ~ 3.0 [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q3]
+      text: >-
+        Panel 4 confirms 48/48 biased 2D BSGS (sub-rho), 40/40 j=0 GLV-6 rho, 40/40 j=1728
+        GLV-4 rho, 32/32 generic neg-2 rho (all O(1) RAM, OLS ~ 0.50), and 0/20 cold
+        curves solved by the short-box probe [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q4]
+      text: >-
+        lean/GlvGlsAutomorphismSpeedupWall.lean builds in < 15 s under leanprover/lean4:v4.34.1
+        with >= 120 public theorems, 0 sorry, and standard axioms [propext, Quot.sound] only
+        [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-glv-gls-automorphism-bound-20261225
+paths:
+  root: research/prime_field_glv_gls_automorphism_bound_20261225
+  out: research/prime_field_glv_gls_automorphism_bound_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust GLV/GLS automorphism engine and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_glv_gls_automorphism_bound_20261225/native/Cargo.toml
+    timeout_s: 60
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization (>= 120 theorems, 0 sorry)
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_glv_gls_automorphism_bound_20261225/lean
+    timeout_s: 60
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_glv_gls_automorphism_bound_20261225/native/target/release/prime_glv_automorphism_bound
+      - --seeds
+      - research/prime_field_glv_gls_automorphism_bound_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-glv-gls-automorphism-bound/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-glv-gls-automorphism-bound/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        Panel 1 verifies 24,000/24,000 GLV identities, exact orbit sizes 6 (j=0) and 4
+        (j=1728), 24/24 |det|==N, and 24,000/24,000 exact 2D Gauss Babai reconstructions
+        [pcc:unverified].
+      verdict: >-
+        Positive control A confirmed: exact GLV endomorphisms and 2D Lagrange-Gauss
+        decomposition halve forward scalar bit-length on j=0 and j=1728 curves [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Panel 2 verifies 48/48 faulty short-2D-GLV recoveries with 2D BSGS OLS slope in
+        [0.20, 0.31] << 0.50 and >= 10x speedup over GLV-6 rho at 22b [pcc:unverified].
+      verdict: >-
+        Positive control B confirmed: shrinking 2D GLV scalar box area to O(sqrt(N))
+        genuinely breaks sqrt(N) via O(N^{1/4}) 2D BSGS [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Panel 3A confirms 100% verified O(1)-RAM W=16 quotient rho with OLS in [0.42, 0.58]
+        and constant-factor ratios ~sqrt(2)/~2.0x/~sqrt(6); Panel 3B confirms Theta(N) box
+        area, AUC ~ 0.50, and MI_bc <= 0.010 bits on 20,000 cold scalars; Panel 3C confirms
+        8/8 generic curves have |Aut(E)|==2 and |Delta_pi|/p ~ 3.0 [pcc:unverified].
+      verdict: >-
+        Core obstruction confirmed: |Aut(E)| <= 6 is strictly a constant-factor ceiling
+        (<= sqrt(6) = 2.4495x, <= 1.2925 bits) and 2D GLV decomposition conserves Theta(N)
+        search area on cold prime-field E(F_p) targets [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        lean/GlvGlsAutomorphismSpeedupWall.lean builds in < 15 s under v4.34.1 with
+        >= 120 public theorems, 0 sorry, and standard axioms [propext, Quot.sound] only
+        [pcc:unverified].
+      verdict: >-
+        Formal automorphism ceiling, 2D area-conservation wall, and secp256k1 2^{256}
+        bound machine-checked in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any recovered discrete logarithm fails [k_rec]G == Q verification.
+    - Any GLV identity phi(P) == [lambda]P, psi(P) == [mu]P, or Babai reconstruction fails.
+    - Any sorry, custom axiom, or native_decide appears in the Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_glv_gls_automorphism_bound_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_glv_gls_automorphism_bound_20261225/REPORT.md
+    - research/prime_field_glv_gls_automorphism_bound_20261225/REPORT.svg
+    - research/prime_field_glv_gls_automorphism_bound_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-glv-gls-automorphism-bound
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

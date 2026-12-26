@@ -1,0 +1,45 @@
+{
+  "study_id": "PRIME-AUTOMORPHISM-GLV-GLS-ENDOMORPHISM-SPEEDUP-BOUND-20261225",
+  "experiment_id": "EXP-PGLV-001",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T12:15:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612259301,
+  "streams": {
+    "panel1_curve_gen_j0": 202612259311,
+    "panel1_curve_gen_j1728": 202612259312,
+    "panel1_point_samples": 202612259313,
+    "panel2_short_targets": 202612259321,
+    "panel2_glv6_rho": 202612259322,
+    "panel3_curve_gen_j0": 202612259331,
+    "panel3_curve_gen_j1728": 202612259332,
+    "panel3_curve_gen_generic": 202612259333,
+    "panel3a_targets": 202612259334,
+    "panel3a_walks": 202612259335,
+    "panel3a_calib_walks": 202612259336,
+    "panel3b_cold_scalars": 202612259337,
+    "panel4_cold_short_probe": 202612259341,
+    "bootstrap_ci": 202612259399
+  },
+  "panel1_bits_j0_12": [12, 12, 14, 14, 16, 16, 18, 18, 20, 20, 22, 22],
+  "panel1_bits_j1728_12": [12, 12, 14, 14, 16, 16, 18, 18, 20, 20, 22, 22],
+  "panel1_points_per_curve": 1000,
+  "panel2_targets_per_curve": 4,
+  "panel2_walk_width": 16,
+  "panel3_bits_j0_10": [12, 13, 14, 14, 15, 16, 16, 17, 18, 18],
+  "panel3_bits_j1728_10": [12, 13, 14, 14, 15, 16, 16, 17, 18, 18],
+  "panel3_bits_generic_8": [12, 13, 14, 15, 16, 17, 18, 18],
+  "panel3a_params": {
+    "walk_width": 16,
+    "primary_seeds_per_curve": 4,
+    "calibration_seeds_per_curve": 16
+  },
+  "panel3b_params": {
+    "scalars_per_curve": 1000,
+    "mi_coord_bins": 16
+  },
+  "panel4_params": {
+    "cold_probe_targets_per_curve": 1,
+    "bootstrap_resamples": 1000
+  }
+}
