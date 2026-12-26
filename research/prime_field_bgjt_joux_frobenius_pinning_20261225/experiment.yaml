@@ -1,0 +1,215 @@
+schema: crypto.experiment/v1
+id: EXP-BGJT-001
+version: 1
+title: Joux (2013) Frobenius-representation PGL_2 pinning and BGJT (2014) bilinear descent vs prime-field E(F_p)
+status: draft
+owner: antigravity-wave79b
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - joux-frobenius-pinning
+  - bgjt-bilinear-descent
+  - small-characteristic-dlp
+  - pgl2-pinning
+  - semaev-s3
+  - lean4
+links:
+  protocol: research/prime_field_bgjt_joux_frobenius_pinning_20261225/PROTOCOL.md
+  results: research/prime_field_bgjt_joux_frobenius_pinning_20261225/REPORT.md
+question:
+  summary: >-
+    Contrast exact Joux (2013) Frobenius-representation PGL_2 pinning and BGJT (2014)
+    bilinear degree-2 to degree-1 descent in small-characteristic F_{q^{2n}}^* against
+    prime-field E(F_p) where n=1, Frob_p=id, P_B(x) is dense, and PGL_2(F_p) pinning
+    produces zero systematic relations [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does exact Joux (2013) PGL_2 Frobenius-representation pinning with BGJT quadratic
+        descent solve 42/42 F_{q^{2n}}^* DLP targets across 12..29b prime subgroups with
+        sub-rho OLS slope alpha_joux < 0.30 vs ~0.50 for matched W=16 Pollard rho and beat
+        rho in both ops and wall time on 25..29b subgroups [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does the exact 4x4 F_q-linear BGJT bilinear descent solver express 336/336
+        irreducible quadratics Q(X) as exact products of FB_1 linear factors in F_{q^{2n}}^*
+        with 100% multiplicative and discrete-log verification [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 36 cold prime-order E(F_p) curves (12..20b), do n=1 Frobenius triviality
+        (100% Frob_p(x)==x), the binomial-vs-dense P_B(x) sparsity chasm (>99.5% dense vs
+        2-term X^q-X), PGL_2(F_p) pinning null (0/46,080 relations, uniform hit rate,
+        ~1.00x S_3 2-split yield), and m=2 S_3 IC (alpha >= 0.65 losing 36/36 to W=16
+        <-1>-rho) confirm the prime-field obstruction [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can Freshman's Dream, exact 2-term binomial collapse X^q-X, Joux PGL_2 degree
+        collapse, prime-field n=1 Fermat triviality, PGL_2 cardinality preservation, and
+        the m=2 Omega(r^(2/3)) vs O(sqrt(r)) barrier be proved constructively in zero-dep
+        core Lean 4 v4.34.1 with >= 80 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        All 14 small-characteristic fields verify h_1(X) X^q == h_0(X) mod I(X), 100% of
+        smooth PGL_2 pinning relations verify exact product equality, and 14/14 achieve
+        full factor-base rank q^2 - 1 mod ell [pcc:unverified].
+      confidence: 0.98
+    - id: P2
+      about: [Q1]
+      text: >-
+        All 42/42 Joux+BGJT solves and 42/42 matched F_{q^{2n}}^* W=16 rho solves verify
+        g^{k_rec}==h; OLS ops slope alpha_joux < 0.30 vs alpha_fq_rho in [0.45, 0.55],
+        beating matched rho in both ops and wall time on 25..29b subgroups [pcc:unverified].
+      confidence: 0.96
+    - id: P3
+      about: [Q2]
+      text: >-
+        Exact 4x4 F_q-linear BGJT degree-2 to degree-1 descent verifies 336/336 exact
+        multiplicative identities and 336/336 discrete-log matches mod ell [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q3]
+      text: >-
+        On 36/36 cold prime-order E(F_p) curves, 9,216/9,216 probes satisfy Frob_p(x)==x,
+        X^q-X has exactly 2 nonzero terms on 11/11 primes while 288 prime-field P_B(x)
+        polynomials have mean density > 0.995 [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q3]
+      text: >-
+        Across 46,080 PGL_2(F_p) pinning probes on 36 cold curves, 0 systematic group
+        relations occur, pooled hit-rate |Z| < 2.0, and S_3 2-split yield ratio lies in
+        [0.95, 1.05] [pcc:unverified].
+      confidence: 0.97
+    - id: P6
+      about: [Q3]
+      text: >-
+        All 108/108 E(F_p) W=16 <-1>-rho solves (alpha in [0.45, 0.55]) and 36/36 m=2 S_3
+        IC solves (alpha >= 0.65) verify [k_rec]G==Q, with m=2 S_3 IC losing strictly to
+        E(F_p) rho on 36/36 curves [pcc:unverified].
+      confidence: 0.98
+    - id: P7
+      about: [Q4]
+      text: >-
+        lean/BgjtJouxFrobeniusPinning.lean builds cleanly under leanprover/lean4:v4.34.1
+        in < 15 s with >= 80 constructive theorems, 0 sorry, and standard axioms only
+        [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-bgjt-joux-frobenius-pinning-20261225
+paths:
+  root: research/prime_field_bgjt_joux_frobenius_pinning_20261225
+  out: research/prime_field_bgjt_joux_frobenius_pinning_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust Joux/BGJT vs prime-field E(F_p) crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_bgjt_joux_frobenius_pinning_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_bgjt_joux_frobenius_pinning_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels A, B, C, and D under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_bgjt_joux_frobenius_pinning_20261225/native/target/release/prime_bgjt_joux_pinning
+      - --seeds
+      - research/prime_field_bgjt_joux_frobenius_pinning_20261225/SEEDS.json
+      - --out
+      - research/prime_field_bgjt_joux_frobenius_pinning_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_bgjt_joux_frobenius_pinning_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        14/14 Joux fields verify Frobenius representation and full rank q^2-1, 42/42
+        Joux+BGJT and 42/42 matched rho solves verify g^{k_rec}==h, alpha_joux < 0.30 vs
+        alpha_fq_rho in [0.45, 0.55], Joux+BGJT beats rho in ops and wall time on 25..29b,
+        and 336/336 BGJT degree-2 to degree-1 descents verify exactly [pcc:unverified].
+      verdict: >-
+        Positive controls A and B confirmed: exact Joux PGL_2 Frobenius pinning and BGJT
+        bilinear descent achieve genuine sub-rho scaling in small characteristic
+        [pcc:unverified].
+    - id: R2
+      about: [Q3]
+      when: >-
+        36/36 cold prime-order E(F_p) curves verify 100% Frob_p(x)==x, dense P_B(x) mean
+        support density > 0.995 vs 2-term X^q-X, 0/46,080 PGL_2(F_p) systematic relations
+        with uniform hit rate and ~1.00x S_3 2-split yield, 108/108 E(F_p) rho solves
+        (alpha in [0.45, 0.55]), and 36/36 m=2 S_3 IC solves (alpha >= 0.65) losing 36/36
+        to E(F_p) rho [pcc:unverified].
+      verdict: >-
+        Prime-field obstruction confirmed: n=1 Frobenius triviality, dense P_B(x) absence
+        of binomial collapse, and PGL_2(F_p) pinning invariance block Joux/BGJT transfer
+        to prime-order E(F_p) [pcc:unverified].
+    - id: R3
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 80 constructive theorems, 0 sorry,
+        0 native_decide, and standard axioms only [pcc:unverified].
+      verdict: >-
+        Frobenius binomial collapse, Joux PGL_2 degree collapse, prime-field n=1 collapse,
+        and m=2 Omega(r^(2/3)) vs O(sqrt(r)) barrier certified in core Lean 4
+        [pcc:unverified].
+  invalidation:
+    - Any Joux Frobenius representation, pinning product identity, or BGJT descent identity fails exact equality in F_{q^{2n}}^*.
+    - Any Panel A or Panel D DLP solve fails g^{k_rec}==h or [k_rec]G==Q verification.
+    - Any Panel D S_3 relation fails S_3(x_1, x_2, x_R)==0 mod p verification.
+    - Any sorry, custom axiom, or native_decide appears in the Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_bgjt_joux_frobenius_pinning_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_bgjt_joux_frobenius_pinning_20261225/REPORT.md
+    - research/prime_field_bgjt_joux_frobenius_pinning_20261225/REPORT.svg
+    - research/prime_field_bgjt_joux_frobenius_pinning_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-bgjt-joux-frobenius-pinning
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

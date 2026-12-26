@@ -1,0 +1,238 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760">
+<style>
+  text { font-family: DejaVu Sans, Arial, Helvetica, sans-serif; fill: #18212b; }
+  .title { font-size: 15.2px; font-weight: 700; }
+  .subtitle { font-size: 9.2px; fill: #4a5568; }
+  .ptitle { font-size: 11.4px; font-weight: 700; fill: #0f172a; }
+  .axis { stroke: #334155; stroke-width: 1.1; }
+  .grid { stroke: #e2e8f0; stroke-width: 0.8; stroke-dasharray: 3,3; }
+  .tick { font-size: 9.0px; fill: #475569; }
+  .lbl { font-size: 9.6px; font-weight: 600; fill: #334155; }
+  .note { font-size: 8.6px; fill: #334155; }
+  .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+</style>
+<rect x="0" y="0" width="1120" height="760" fill="#f8fafc"/>
+<text x="24" y="26" class="title">Wave 97B: Cauchy-Pade EEA Rational Function Interpolation vs Prime-Field E(F_p) Maximal Rational-Degree Wall</text>
+<text x="24" y="43" class="subtitle">PRIME-CAUCHY-PADE-RATIONAL-INTERPOLATION-EC-WALL-20261225 (EXP-PPAD-001) | P1: 96/96 (9600/9600, OLS -0.000) | P2: L2 24/24 + L3 24/24 (4800/4800) | P3A: 16/16 sum&gt;=M-2 | P3B: 0/28 DLP &amp; SQDH | Lean 4: 190 thms (0 sorry) [pcc:unverified]</text>
+<rect x="20" y="56" width="530" height="328" class="card"/>
+<rect x="570" y="56" width="530" height="328" class="card"/>
+<rect x="20" y="404" width="530" height="336" class="card"/>
+<rect x="570" y="404" width="530" height="336" class="card"/>
+<text x="34" y="78" class="ptitle">A. Positive O(1) Controls vs Cold E(F_p) Scaling Slopes (OLS vs log2 p / N)</text>
+<line x1="226.0" y1="98" x2="226.0" y2="338" class="grid"/>
+<text x="226.0" y="352" text-anchor="middle" class="tick">0.0</text>
+<line x1="291.8" y1="98" x2="291.8" y2="338" class="grid"/>
+<text x="291.8" y="352" text-anchor="middle" class="tick">0.5</text>
+<line x1="357.6" y1="98" x2="357.6" y2="338" class="grid"/>
+<text x="357.6" y="352" text-anchor="middle" class="tick">1.0</text>
+<line x1="423.3" y1="98" x2="423.3" y2="338" class="grid"/>
+<text x="423.3" y="352" text-anchor="middle" class="tick">1.5</text>
+<line x1="489.1" y1="98" x2="489.1" y2="338" class="grid"/>
+<text x="489.1" y="352" text-anchor="middle" class="tick">2.0</text>
+<line x1="291.8" y1="94" x2="291.8" y2="338" stroke="#7c3aed" stroke-width="1.3" stroke-dasharray="4,2"/>
+<text x="294.8" y="107" class="note" fill="#6d28d9">rho 0.50</text>
+<text x="220" y="120.0" text-anchor="end" class="note">P1: Random Rational d=2..8 (96/96)</text>
+<rect x="226" y="104.0" width="2.0" height="22.3" fill="#059669" rx="2"/>
+<text x="233.0" y="120.0" class="tick">0.0000</text>
+<text x="220" y="154.3" text-anchor="end" class="note">P2: Lattes L_2 (4,3) (24/24)</text>
+<rect x="226" y="138.3" width="2.0" height="22.3" fill="#10b981" rx="2"/>
+<text x="233.0" y="154.3" class="tick">0.0000</text>
+<text x="220" y="188.6" text-anchor="end" class="note">P2: Lattes L_3 (9,8) (24/24)</text>
+<rect x="226" y="172.6" width="2.0" height="22.3" fill="#0ea5e9" rx="2"/>
+<text x="233.0" y="188.6" class="tick">0.0001</text>
+<text x="220" y="222.9" text-anchor="end" class="note">P4: Pollard rho W=16 neg (steps)</text>
+<rect x="226" y="206.9" width="70.6" height="22.3" fill="#7c3aed" rx="2"/>
+<text x="301.6" y="222.9" class="tick">0.5370</text>
+<text x="220" y="257.2" text-anchor="end" class="note">P3A: Minimal rdeg(DLP_G) vs M</text>
+<rect x="226" y="241.1" width="131.4" height="22.3" fill="#d97706" rx="2"/>
+<text x="362.4" y="257.2" class="tick">0.9987</text>
+<text x="220" y="291.5" text-anchor="end" class="note">P3A: Min sum_deg(DLP_G) vs M</text>
+<rect x="226" y="275.4" width="133.2" height="22.3" fill="#ea580c" rx="2"/>
+<text x="364.2" y="291.5" class="tick">1.0123</text>
+<text x="220" y="325.8" text-anchor="end" class="note">P4: Full-domain EEA O(M^2) floor</text>
+<rect x="226" y="309.7" width="263.1" height="22.3" fill="#dc2626" rx="2"/>
+<text x="494.1" y="325.8" class="tick">2.0001</text>
+<line x1="226" y1="98" x2="226" y2="338" class="axis"/>
+<line x1="226" y1="338" x2="522" y2="338" class="axis"/>
+<text x="374.0" y="372" text-anchor="middle" class="lbl">OLS Scaling Exponent in log2(p) or log2(N)</text>
+<text x="584" y="78" class="ptitle">B. Panel 3A: Exhaustive Minimal Rational Degree vs Domain Size M (16 Curves)</text>
+<line x1="626" y1="338.0" x2="1078" y2="338.0" class="grid"/>
+<text x="620" y="341.0" text-anchor="end" class="tick">0</text>
+<line x1="626" y1="292.2" x2="1078" y2="292.2" class="grid"/>
+<text x="620" y="295.2" text-anchor="end" class="tick">50</text>
+<line x1="626" y1="246.5" x2="1078" y2="246.5" class="grid"/>
+<text x="620" y="249.5" text-anchor="end" class="tick">100</text>
+<line x1="626" y1="200.7" x2="1078" y2="200.7" class="grid"/>
+<text x="620" y="203.7" text-anchor="end" class="tick">150</text>
+<line x1="626" y1="154.9" x2="1078" y2="154.9" class="grid"/>
+<text x="620" y="157.9" text-anchor="end" class="tick">200</text>
+<line x1="626" y1="109.2" x2="1078" y2="109.2" class="grid"/>
+<text x="620" y="112.2" text-anchor="end" class="tick">250</text>
+<line x1="647.5" y1="100" x2="647.5" y2="338" class="grid"/>
+<text x="647.5" y="352" text-anchor="middle" class="tick">60</text>
+<line x1="733.6" y1="100" x2="733.6" y2="338" class="grid"/>
+<text x="733.6" y="352" text-anchor="middle" class="tick">100</text>
+<line x1="819.7" y1="100" x2="819.7" y2="338" class="grid"/>
+<text x="819.7" y="352" text-anchor="middle" class="tick">140</text>
+<line x1="905.8" y1="100" x2="905.8" y2="338" class="grid"/>
+<text x="905.8" y="352" text-anchor="middle" class="tick">180</text>
+<line x1="991.9" y1="100" x2="991.9" y2="338" class="grid"/>
+<text x="991.9" y="352" text-anchor="middle" class="tick">220</text>
+<line x1="1078.0" y1="100" x2="1078.0" y2="338" class="grid"/>
+<text x="1078.0" y="352" text-anchor="middle" class="tick">260</text>
+<line x1="647.5" y1="284.0" x2="1056.5" y2="110.1" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4,2"/>
+<line x1="647.5" y1="310.5" x2="1056.5" y2="223.6" stroke="#d97706" stroke-width="1.3" stroke-dasharray="4,2"/>
+<line x1="647.5" y1="331.6" x2="1056.5" y2="331.6" stroke="#059669" stroke-width="1.8"/>
+<circle cx="658.3" cy="280.3" r="3.4" fill="#dc2626"/>
+<circle cx="658.3" cy="308.7" r="3.2" fill="#d97706"/>
+<circle cx="658.3" cy="331.6" r="2.8" fill="#059669"/>
+<circle cx="686.3" cy="267.5" r="3.4" fill="#dc2626"/>
+<circle cx="686.3" cy="300.5" r="3.2" fill="#d97706"/>
+<circle cx="686.3" cy="331.6" r="2.8" fill="#059669"/>
+<circle cx="709.9" cy="258.4" r="3.4" fill="#dc2626"/>
+<circle cx="709.9" cy="296.8" r="3.2" fill="#d97706"/>
+<circle cx="709.9" cy="331.6" r="2.8" fill="#059669"/>
+<circle cx="703.5" cy="260.2" r="3.4" fill="#dc2626"/>
+<circle cx="703.5" cy="298.6" r="3.2" fill="#d97706"/>
+<circle cx="703.5" cy="331.6" r="2.8" fill="#059669"/>
+<circle cx="763.8" cy="234.6" r="3.4" fill="#dc2626"/>
+<circle cx="763.8" cy="285.8" r="3.2" fill="#d97706"/>
+<circle cx="763.8" cy="331.6" r="2.8" fill="#059669"/>
+<circle cx="800.3" cy="219.0" r="3.4" fill="#dc2626"/>
+<circle cx="800.3" cy="277.6" r="3.2" fill="#d97706"/>
+<circle cx="800.3" cy="331.6" r="2.8" fill="#059669"/>
+<circle cx="806.8" cy="217.2" r="3.4" fill="#dc2626"/>
+<circle cx="806.8" cy="276.7" r="3.2" fill="#d97706"/>
+<circle cx="806.8" cy="331.6" r="2.8" fill="#059669"/>
+<circle cx="852.0" cy="197.0" r="3.4" fill="#dc2626"/>
+<circle cx="852.0" cy="267.5" r="3.2" fill="#d97706"/>
+<circle cx="852.0" cy="331.6" r="2.8" fill="#059669"/>
+<circle cx="858.5" cy="194.3" r="3.4" fill="#dc2626"/>
+<circle cx="858.5" cy="265.7" r="3.2" fill="#d97706"/>
+<circle cx="858.5" cy="331.6" r="2.8" fill="#059669"/>
+<circle cx="897.2" cy="178.7" r="3.4" fill="#dc2626"/>
+<circle cx="897.2" cy="257.4" r="3.2" fill="#d97706"/>
+<circle cx="897.2" cy="331.6" r="2.8" fill="#059669"/>
+<circle cx="968.2" cy="147.6" r="3.4" fill="#dc2626"/>
+<circle cx="968.2" cy="241.9" r="3.2" fill="#d97706"/>
+<circle cx="968.2" cy="331.6" r="2.8" fill="#059669"/>
+<circle cx="970.4" cy="147.6" r="3.4" fill="#dc2626"/>
+<circle cx="970.4" cy="241.0" r="3.2" fill="#d97706"/>
+<circle cx="970.4" cy="331.6" r="2.8" fill="#059669"/>
+<circle cx="994.1" cy="136.6" r="3.4" fill="#dc2626"/>
+<circle cx="994.1" cy="236.4" r="3.2" fill="#d97706"/>
+<circle cx="994.1" cy="331.6" r="2.8" fill="#059669"/>
+<circle cx="1000.5" cy="133.9" r="3.4" fill="#dc2626"/>
+<circle cx="1000.5" cy="231.8" r="3.2" fill="#d97706"/>
+<circle cx="1000.5" cy="331.6" r="2.8" fill="#059669"/>
+<circle cx="1045.7" cy="115.6" r="3.4" fill="#dc2626"/>
+<circle cx="1045.7" cy="226.3" r="3.2" fill="#d97706"/>
+<circle cx="1045.7" cy="331.6" r="2.8" fill="#059669"/>
+<circle cx="1032.8" cy="121.1" r="3.4" fill="#dc2626"/>
+<circle cx="1032.8" cy="228.2" r="3.2" fill="#d97706"/>
+<circle cx="1032.8" cy="331.6" r="2.8" fill="#059669"/>
+<line x1="626" y1="100" x2="626" y2="338" class="axis"/>
+<line x1="626" y1="338" x2="1078" y2="338" class="axis"/>
+<rect x="634" y="106" width="248" height="58" fill="#ffffff" fill-opacity="0.9" stroke="#cbd5e1" rx="4"/>
+<circle cx="644" cy="118" r="3.4" fill="#dc2626"/><text x="652" y="121" class="note">min(deg P+deg Q) >= M-2 (16/16, R2=0.9999)</text>
+<circle cx="644" cy="134" r="3.2" fill="#d97706"/><text x="652" y="137" class="note">min rdeg >= M/2-1 (16/16, OLS=0.999)</text>
+<circle cx="644" cy="150" r="2.8" fill="#059669"/><text x="652" y="153" class="note">Lattes L_2(x) control: exact deg sum = 7 (16/16)</text>
+<text x="852.0" y="372" text-anchor="middle" class="lbl">Full x-Domain Size M = (N - 1)/2 (p in [151, 509])</text>
+<text x="586" y="219.0" text-anchor="middle" class="lbl" transform="rotate(-90 586 219.0)">Exact Minimal Rational Degree</text>
+<text x="34" y="426" class="ptitle">C. Panel 3B: Held-Out Generalization — Controls (100%) vs Cold DLP &amp; SQDH (0%)</text>
+<line x1="208.0" y1="448" x2="208.0" y2="692" class="grid"/>
+<text x="208.0" y="706" text-anchor="middle" class="tick">0%</text>
+<line x1="286.5" y1="448" x2="286.5" y2="692" class="grid"/>
+<text x="286.5" y="706" text-anchor="middle" class="tick">25%</text>
+<line x1="365.0" y1="448" x2="365.0" y2="692" class="grid"/>
+<text x="365.0" y="706" text-anchor="middle" class="tick">50%</text>
+<line x1="443.5" y1="448" x2="443.5" y2="692" class="grid"/>
+<text x="443.5" y="706" text-anchor="middle" class="tick">75%</text>
+<line x1="522.0" y1="448" x2="522.0" y2="692" class="grid"/>
+<text x="522.0" y="706" text-anchor="middle" class="tick">100%</text>
+<text x="202" y="478.3" text-anchor="end" class="note">P1: Random Rational (9600/9600)</text>
+<rect x="208" y="456.0" width="314.0" height="32.8" fill="#059669" rx="2"/>
+<text x="517.0" y="478.3" text-anchor="end" class="tick" style="fill:#ffffff;font-weight:700">100.0%</text>
+<text x="202" y="527.1" text-anchor="end" class="note">P2: Lattes L_2 (2400/2400)</text>
+<rect x="208" y="504.8" width="314.0" height="32.8" fill="#10b981" rx="2"/>
+<text x="517.0" y="527.1" text-anchor="end" class="tick" style="fill:#ffffff;font-weight:700">100.0%</text>
+<text x="202" y="575.9" text-anchor="end" class="note">P2: Lattes L_3 (2400/2400)</text>
+<rect x="208" y="553.6" width="314.0" height="32.8" fill="#0ea5e9" rx="2"/>
+<text x="517.0" y="575.9" text-anchor="end" class="tick" style="fill:#ffffff;font-weight:700">100.0%</text>
+<text x="202" y="624.7" text-anchor="end" class="note">P3B: Cold DLP_G d=4..24 (112k)</text>
+<rect x="208" y="602.4" width="2.5" height="32.8" fill="#dc2626" rx="2"/>
+<text x="215.5" y="624.7" text-anchor="start" class="tick" style="fill:#18212b;font-weight:700">0.0116% (AUC 0.4998)</text>
+<text x="202" y="673.5" text-anchor="end" class="note">P3B: Cold SQDH d=4..16 (84k)</text>
+<rect x="208" y="651.2" width="2.5" height="32.8" fill="#f97316" rx="2"/>
+<text x="215.5" y="673.5" text-anchor="start" class="tick" style="fill:#18212b;font-weight:700">0.0071% (AUC 0.5049)</text>
+<line x1="208" y1="448" x2="208" y2="692" class="axis"/>
+<line x1="208" y1="692" x2="522" y2="692" class="axis"/>
+<text x="365.0" y="712" text-anchor="middle" class="note">Pooled MI_bc (28,000 targets): DLP max=0.000078b, SQDH max=0.000413b</text>
+<text x="365.0" y="728" text-anchor="middle" class="lbl">Held-Out Exact Coordinate/Scalar Prediction Accuracy (%)</text>
+<text x="584" y="426" class="ptitle">D. Panel 4: Live E2E Work (log2 fmuls) — Controls vs Rho vs Full-EEA Floor</text>
+<line x1="626" y1="678.6" x2="1078" y2="678.6" class="grid"/>
+<text x="620" y="681.6" text-anchor="end" class="tick">8</text>
+<line x1="626" y1="632.5" x2="1078" y2="632.5" class="grid"/>
+<text x="620" y="635.5" text-anchor="end" class="tick">14</text>
+<line x1="626" y1="586.4" x2="1078" y2="586.4" class="grid"/>
+<text x="620" y="589.4" text-anchor="end" class="tick">20</text>
+<line x1="626" y1="540.2" x2="1078" y2="540.2" class="grid"/>
+<text x="620" y="543.2" text-anchor="end" class="tick">26</text>
+<line x1="626" y1="494.1" x2="1078" y2="494.1" class="grid"/>
+<text x="620" y="497.1" text-anchor="end" class="tick">32</text>
+<line x1="626" y1="448.0" x2="1078" y2="448.0" class="grid"/>
+<text x="620" y="451.0" text-anchor="end" class="tick">38</text>
+<line x1="646.5" y1="448" x2="646.5" y2="694" class="grid"/>
+<text x="646.5" y="708" text-anchor="middle" class="tick">12b</text>
+<line x1="715.0" y1="448" x2="715.0" y2="694" class="grid"/>
+<text x="715.0" y="708" text-anchor="middle" class="tick">13b</text>
+<line x1="783.5" y1="448" x2="783.5" y2="694" class="grid"/>
+<text x="783.5" y="708" text-anchor="middle" class="tick">14b</text>
+<line x1="852.0" y1="448" x2="852.0" y2="694" class="grid"/>
+<text x="852.0" y="708" text-anchor="middle" class="tick">15b</text>
+<line x1="920.5" y1="448" x2="920.5" y2="694" class="grid"/>
+<text x="920.5" y="708" text-anchor="middle" class="tick">16b</text>
+<line x1="989.0" y1="448" x2="989.0" y2="694" class="grid"/>
+<text x="989.0" y="708" text-anchor="middle" class="tick">17b</text>
+<line x1="1057.5" y1="448" x2="1057.5" y2="694" class="grid"/>
+<text x="1057.5" y="708" text-anchor="middle" class="tick">18b</text>
+<line x1="646.5" y1="680.0" x2="1057.5" y2="680.0" stroke="#059669" stroke-width="1.8" stroke-dasharray="5,2"/>
+<line x1="646.5" y1="664.0" x2="1057.5" y2="664.0" stroke="#0ea5e9" stroke-width="1.8" stroke-dasharray="5,2"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.2" points="646.5,564.1 715.0,555.1 783.5,536.8 852.0,520.6 920.5,505.6 989.0,489.4 1057.5,472.9"/>
+<circle cx="646.5" cy="564.1" r="3.0" fill="#dc2626"/>
+<circle cx="715.0" cy="555.1" r="3.0" fill="#dc2626"/>
+<circle cx="783.5" cy="536.8" r="3.0" fill="#dc2626"/>
+<circle cx="852.0" cy="520.6" r="3.0" fill="#dc2626"/>
+<circle cx="920.5" cy="505.6" r="3.0" fill="#dc2626"/>
+<circle cx="989.0" cy="489.4" r="3.0" fill="#dc2626"/>
+<circle cx="1057.5" cy="472.9" r="3.0" fill="#dc2626"/>
+<polyline fill="none" stroke="#f97316" stroke-width="2.2" points="646.5,643.0 715.0,643.0 783.5,643.0 852.0,643.0 920.5,643.0 989.0,643.0 1057.5,643.0"/>
+<circle cx="646.5" cy="643.0" r="3.0" fill="#f97316"/>
+<circle cx="715.0" cy="643.0" r="3.0" fill="#f97316"/>
+<circle cx="783.5" cy="643.0" r="3.0" fill="#f97316"/>
+<circle cx="852.0" cy="643.0" r="3.0" fill="#f97316"/>
+<circle cx="920.5" cy="643.0" r="3.0" fill="#f97316"/>
+<circle cx="989.0" cy="643.0" r="3.0" fill="#f97316"/>
+<circle cx="1057.5" cy="643.0" r="3.0" fill="#f97316"/>
+<polyline fill="none" stroke="#7c3aed" stroke-width="2.2" points="646.5,683.9 715.0,681.8 783.5,674.8 852.0,672.8 920.5,669.8 989.0,663.7 1057.5,659.4"/>
+<circle cx="646.5" cy="683.9" r="3.0" fill="#7c3aed"/>
+<circle cx="715.0" cy="681.8" r="3.0" fill="#7c3aed"/>
+<circle cx="783.5" cy="674.8" r="3.0" fill="#7c3aed"/>
+<circle cx="852.0" cy="672.8" r="3.0" fill="#7c3aed"/>
+<circle cx="920.5" cy="669.8" r="3.0" fill="#7c3aed"/>
+<circle cx="989.0" cy="663.7" r="3.0" fill="#7c3aed"/>
+<circle cx="1057.5" cy="659.4" r="3.0" fill="#7c3aed"/>
+<line x1="626" y1="448" x2="626" y2="694" class="axis"/>
+<line x1="626" y1="694" x2="1078" y2="694" class="axis"/>
+<rect x="634" y="452" width="295" height="66" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" rx="4"/>
+<line x1="640" y1="461" x2="654" y2="461" stroke="#dc2626" stroke-width="2.2"/>
+<text x="659" y="464" class="note">Full-domain EEA O(M^2) floor (OLS 2.00, 20.1M x rho @18b)</text>
+<line x1="640" y1="475" x2="654" y2="475" stroke="#f97316" stroke-width="2.2"/>
+<text x="659" y="478" class="note">Cold Cauchy-Pade d=24 probe (0/28 solved!)</text>
+<line x1="640" y1="489" x2="654" y2="489" stroke="#7c3aed" stroke-width="2.2"/>
+<text x="659" y="492" class="note">Pollard rho W=16 neg (112/112, OLS 0.54, O(1) RAM)</text>
+<line x1="640" y1="503" x2="654" y2="503" stroke="#059669" stroke-width="1.8" stroke-dasharray="5,2"/>
+<text x="659" y="506" class="note">Lattes L_2 (226) &amp; L_3 (961 fmuls, 48/48 O(1))</text>
+<text x="852.0" y="728" text-anchor="middle" class="lbl">Prime-Order Curve Bit-Length b (12b..18b)</text>
+<text x="586" y="571.0" text-anchor="middle" class="lbl" transform="rotate(-90 586 571.0)">Field Multiplications log2(fmuls)</text>
+</svg>

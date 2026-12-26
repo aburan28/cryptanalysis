@@ -1,0 +1,12 @@
+union_short_xor_lowering rows=4287 clauses=18846 conversion_s=0.094
+union_circuit vars=228178 clauses=647955 xors=12599 build_s=4.564
+sat_telemetry elapsed_s=0.004 phase=cnf phase_s=0.000 progress=0/6703 decisions=0 conflicts=0 clause_visits=0 xor_passes=0 xor_row_ops=0 xor_row_scans=0 cnf_ns=0 xor_ns=0
+sat_telemetry elapsed_s=1.004 phase=xor-pivot phase_s=0.214 progress=33941395/158734801 decisions=0 conflicts=0 clause_visits=267883 xor_passes=1 xor_row_ops=3458 xor_row_scans=0 cnf_ns=65863664 xor_ns=0
+sat_telemetry elapsed_s=2.005 phase=xor-pivot phase_s=1.214 progress=156492179/158734801 decisions=0 conflicts=0 clause_visits=267883 xor_passes=1 xor_row_ops=23240 xor_row_scans=0 cnf_ns=65863664 xor_ns=0
+lazy_three_leaf activation=1 roots=4 guard=16 clauses=516
+lazy_bridge_positive_stats=LazyBridgeStats { activations: 1, blocked_pairs: 0, guarded_clauses: 516, group_ns: 1125810 }
+sat_telemetry elapsed_s=0.004 phase=cnf phase_s=0.000 progress=0/6703 decisions=0 conflicts=0 clause_visits=0 xor_passes=0 xor_row_ops=0 xor_row_scans=0 cnf_ns=0 xor_ns=0
+sat_telemetry elapsed_s=1.004 phase=xor-pivot phase_s=0.179 progress=26991154/158734801 decisions=0 conflicts=0 clause_visits=267883 xor_passes=1 xor_row_ops=2467 xor_row_scans=0 cnf_ns=64014459 xor_ns=0
+sat_telemetry elapsed_s=2.004 phase=xor-pivot phase_s=1.179 progress=155862229/158734801 decisions=0 conflicts=0 clause_visits=267883 xor_passes=1 xor_row_ops=19567 xor_row_scans=0 cnf_ns=64014459 xor_ns=0
+lazy_bridge_negative_unsat=true stats=LazyBridgeStats { activations: 0, blocked_pairs: 0, guarded_clauses: 0, group_ns: 0 }
+union_fixed_control_total_s=13.496

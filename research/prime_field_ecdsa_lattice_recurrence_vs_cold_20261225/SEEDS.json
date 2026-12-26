@@ -1,0 +1,58 @@
+{
+  "study_id": "PRIME-ECDSA-LATTICE-RECURRENCE-VS-COLD-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T03:32:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612256704,
+  "streams": {
+    "panel1a_curve_gen": 202612256711,
+    "panel1a_recurrence_keys": 202612256712,
+    "panel1a_matched_rho": 202612256713,
+    "panel1b_hnp_curve_gen": 202612256721,
+    "panel1b_hnp_instances": 202612256722,
+    "panel2a_cliff_instances": 202612256731,
+    "panel2b_curve_gen": 202612256741,
+    "panel2b_multitarget_trials": 202612256742,
+    "panel3_curve_gen": 202612256751,
+    "panel3_batch_rho_targets": 202612256752,
+    "panel3_montgomery_crosscheck": 202612256753
+  },
+  "panel1a_curve_bits": [
+    16, 16, 18, 18, 20, 20, 22, 22, 24, 24, 25, 25,
+    26, 26, 27, 27, 28, 28, 29, 29, 30, 30, 32, 32
+  ],
+  "panel1a_params": {
+    "targets_per_curve": 5,
+    "matched_rho_targets_per_curve": 2,
+    "rho_walk_width": 16
+  },
+  "panel1b_and_2a_curve_bits": [
+    16, 16, 18, 18, 20, 20, 22, 22, 24, 24, 25, 26, 26, 27, 28, 28
+  ],
+  "panel1b_and_2a_params": {
+    "instances_per_curve": 4,
+    "control_leakages": [6, 4, 3],
+    "cliff_leakages": [6, 4, 3, 2, 1, 0],
+    "lll_delta": 0.99,
+    "sig_margin_bits": 10,
+    "sig_extra_rows": 3
+  },
+  "panel2b_curve_bits": [
+    16, 16, 18, 18, 20, 20, 22, 22
+  ],
+  "panel2b_params": {
+    "target_counts": [1, 4, 16, 64],
+    "trials_per_curve": 8,
+    "rho_walk_width": 16
+  },
+  "panel3_curve_bits": [
+    16, 16, 18, 18, 20, 20, 22, 22, 24, 24
+  ],
+  "panel3_params": {
+    "batch_sizes": [1, 4, 16, 64],
+    "targets_per_curve": 4,
+    "timing_repeats": 3,
+    "exactness_checks_per_curve": 256,
+    "rho_walk_width": 16
+  }
+}

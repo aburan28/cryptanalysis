@@ -1,0 +1,329 @@
+{
+  "asymptotic_claimed": false,
+  "control_keys": [
+    "orbit-product-control-0",
+    "orbit-product-control-1"
+  ],
+  "fixtures": [
+    {
+      "base_histogram": {
+        "-1": 100,
+        "0": 0,
+        "1": 79
+      },
+      "base_sequence_sha256": "f9602231c973bb3cbb6e3308833f0a1f2e969f89a791bae948c51d12dd000206",
+      "field_prime": 31,
+      "generator": {
+        "u": [
+          22,
+          13,
+          1
+        ],
+        "v": [
+          2,
+          27
+        ]
+      },
+      "jacobian_order": 1253,
+      "lengths": [
+        {
+          "candidate": {
+            "max_nonzero_frequency": 92,
+            "max_nonzero_magnitude": 0.20317238047919414,
+            "mean": -0.11731843575418995,
+            "sequence_sha256": "bd4cfb754b477b35c2d9ceb24eb763dcab898ee9029a036c9ce6ed157db284ff",
+            "zero_fraction": 0.0
+          },
+          "candidate_over_max_control": 1.188529064688902,
+          "controls": {
+            "orbit-product-control-0": {
+              "max_nonzero_frequency": 49,
+              "max_nonzero_magnitude": 0.17094439380190893,
+              "mean": -0.11731843575418995,
+              "sequence_sha256": "6821c6f0065d7b4c054eef634bf45eb940dd55dd6cc396416c9c8062ded823eb",
+              "zero_fraction": 0.0
+            },
+            "orbit-product-control-1": {
+              "max_nonzero_frequency": 117,
+              "max_nonzero_magnitude": 0.15717853383878924,
+              "mean": -0.11731843575418995,
+              "sequence_sha256": "b21f3420f168fe24b5f81bcbb6e476e7c1b0f636819c411b06aa7dd8b09d5685",
+              "zero_fraction": 0.0
+            }
+          },
+          "length": 1
+        },
+        {
+          "candidate": {
+            "max_nonzero_frequency": 48,
+            "max_nonzero_magnitude": 0.2109269974802409,
+            "mean": -0.00558659217877095,
+            "sequence_sha256": "6ff75c05126ae1e4f4c93e2de61f3a5fe3bc7a6f1a791ca8f09dfef83ff8d1ff",
+            "zero_fraction": 0.0
+          },
+          "candidate_over_max_control": 1.17776895908418,
+          "controls": {
+            "orbit-product-control-0": {
+              "max_nonzero_frequency": 79,
+              "max_nonzero_magnitude": 0.15580347361481195,
+              "mean": -0.00558659217877095,
+              "sequence_sha256": "5a6622faa5e3e25fff4884528dc29776374a64602ef4e682f2a469335cb0c56d",
+              "zero_fraction": 0.0
+            },
+            "orbit-product-control-1": {
+              "max_nonzero_frequency": 24,
+              "max_nonzero_magnitude": 0.1790903010759049,
+              "mean": 0.01675977653631285,
+              "sequence_sha256": "43ae013c50671b498de5cf85861a48ed1035360c5139067abe5c1d2690c9d288",
+              "zero_fraction": 0.0
+            }
+          },
+          "length": 2
+        },
+        {
+          "candidate": {
+            "max_nonzero_frequency": 157,
+            "max_nonzero_magnitude": 0.15251339641182185,
+            "mean": 0.03910614525139665,
+            "sequence_sha256": "f3e347326a15819f0a52619b95987f15e5ee2cedc3347c345720b37c8bfeb95b",
+            "zero_fraction": 0.0
+          },
+          "candidate_over_max_control": 0.8282717522879205,
+          "controls": {
+            "orbit-product-control-0": {
+              "max_nonzero_frequency": 89,
+              "max_nonzero_magnitude": 0.17001671338572258,
+              "mean": -0.027932960893854747,
+              "sequence_sha256": "236ebe163dbbb7eb0c9d9bcc1bcadbecc0bcae18eddded98b380ee8c9954d9c5",
+              "zero_fraction": 0.0
+            },
+            "orbit-product-control-1": {
+              "max_nonzero_frequency": 21,
+              "max_nonzero_magnitude": 0.18413448966542295,
+              "mean": 0.01675977653631285,
+              "sequence_sha256": "115751d6aa4a5c212ad64d82ae3088c28eefa26fad8fadab37e26e2af90d159a",
+              "zero_fraction": 0.0
+            }
+          },
+          "length": 4
+        },
+        {
+          "candidate": {
+            "max_nonzero_frequency": 74,
+            "max_nonzero_magnitude": 0.18946212474465612,
+            "mean": -0.07262569832402235,
+            "sequence_sha256": "f251c13f44cd75b6a015850a080ffd352214bb8fd9101c9c973e0a62f8ab9e96",
+            "zero_fraction": 0.0
+          },
+          "candidate_over_max_control": 1.09294795302217,
+          "controls": {
+            "orbit-product-control-0": {
+              "max_nonzero_frequency": 20,
+              "max_nonzero_magnitude": 0.15593309970762292,
+              "mean": -0.11731843575418995,
+              "sequence_sha256": "e152071c714a973716117d214889db58ba75ad4aa93308083a38ec86895bd119",
+              "zero_fraction": 0.0
+            },
+            "orbit-product-control-1": {
+              "max_nonzero_frequency": 153,
+              "max_nonzero_magnitude": 0.17334963135322598,
+              "mean": -0.00558659217877095,
+              "sequence_sha256": "272380b540d7003cd2e88945989e3c839fc6487de0374400ffa1027975dcd898",
+              "zero_fraction": 0.0
+            }
+          },
+          "length": 8
+        },
+        {
+          "candidate": {
+            "max_nonzero_frequency": 10,
+            "max_nonzero_magnitude": 0.16769312445738788,
+            "mean": -0.00558659217877095,
+            "sequence_sha256": "3f1846c48a3c2c67b136a35bb4849d5c84331685c7da4d27a348f4620fe9858a",
+            "zero_fraction": 0.0
+          },
+          "candidate_over_max_control": 0.8355051058306321,
+          "controls": {
+            "orbit-product-control-0": {
+              "max_nonzero_frequency": 49,
+              "max_nonzero_magnitude": 0.20070867704712925,
+              "mean": -0.027932960893854747,
+              "sequence_sha256": "8f29fd59ab1b14384c8226347ca04cc370d03c37e4407511907a72d9ee55f5c4",
+              "zero_fraction": 0.0
+            },
+            "orbit-product-control-1": {
+              "max_nonzero_frequency": 170,
+              "max_nonzero_magnitude": 0.19675226273015312,
+              "mean": 0.12849162011173185,
+              "sequence_sha256": "fd06f951ad9cd5d6824480396bc80634bb84fc0a2642a8e7ec6e3dba697537f5",
+              "zero_fraction": 0.0
+            }
+          },
+          "length": 16
+        }
+      ],
+      "subgroup_order": 179
+    },
+    {
+      "base_histogram": {
+        "-1": 1327,
+        "0": 44,
+        "1": 1348
+      },
+      "base_sequence_sha256": "dfa65e4967dae51cf4eec3eb82ecf8a401b934412136e2bcabcc4b94dd3262b8",
+      "field_prime": 53,
+      "generator": {
+        "u": [
+          0,
+          1
+        ],
+        "v": [
+          2
+        ]
+      },
+      "jacobian_order": 2719,
+      "lengths": [
+        {
+          "candidate": {
+            "max_nonzero_frequency": 1206,
+            "max_nonzero_magnitude": 0.06551316207101544,
+            "mean": 0.007723427730783376,
+            "sequence_sha256": "181ad09af8018bfd2a984de117d7470c248b5bee2f3cfe18577755a32852a2a7",
+            "zero_fraction": 0.016182420007355647
+          },
+          "candidate_over_max_control": 1.162276242734198,
+          "controls": {
+            "orbit-product-control-0": {
+              "max_nonzero_frequency": 21,
+              "max_nonzero_magnitude": 0.05177198270303491,
+              "mean": 0.007723427730783376,
+              "sequence_sha256": "b95e477de6ad92f775356e403872a79476458f658ab8732337392b19b1a150ed",
+              "zero_fraction": 0.016182420007355647
+            },
+            "orbit-product-control-1": {
+              "max_nonzero_frequency": 1313,
+              "max_nonzero_magnitude": 0.056366257574790433,
+              "mean": 0.007723427730783376,
+              "sequence_sha256": "f6bc61cb50a9383d230a577d8702ecbf47b6d0f134ad810508190b8bb227d484",
+              "zero_fraction": 0.016182420007355647
+            }
+          },
+          "length": 1
+        },
+        {
+          "candidate": {
+            "max_nonzero_frequency": 412,
+            "max_nonzero_magnitude": 0.06469402990576167,
+            "mean": -0.0018389113644722325,
+            "sequence_sha256": "aab026e2839e8f97d380964877b16d1c595b2f2f4d6f9a770a8eff81090d10d2",
+            "zero_fraction": 0.032364840014711294
+          },
+          "candidate_over_max_control": 1.058247402459761,
+          "controls": {
+            "orbit-product-control-0": {
+              "max_nonzero_frequency": 1176,
+              "max_nonzero_magnitude": 0.06113318091345054,
+              "mean": 0.009930121368150056,
+              "sequence_sha256": "ac4633b03bff884acf7aad7685337ac10544f5e65dc73a9d90afe1abfa116cfa",
+              "zero_fraction": 0.032364840014711294
+            },
+            "orbit-product-control-1": {
+              "max_nonzero_frequency": 605,
+              "max_nonzero_magnitude": 0.05033687591317045,
+              "mean": 0.02206693637366679,
+              "sequence_sha256": "5e769c69b5bce8b36b6c47b02244c1f41ccefe4dd86fd8007b4178d6ce731827",
+              "zero_fraction": 0.031997057741816846
+            }
+          },
+          "length": 2
+        },
+        {
+          "candidate": {
+            "max_nonzero_frequency": 1681,
+            "max_nonzero_magnitude": 0.04577353262631896,
+            "mean": -0.029054799558661273,
+            "sequence_sha256": "4903d9aaf4b15f3dbeac2ae71bcb9cf66a1af1e6374396b57ba8389cdf40c84f",
+            "zero_fraction": 0.06399411548363369
+          },
+          "candidate_over_max_control": 0.7768229376691792,
+          "controls": {
+            "orbit-product-control-0": {
+              "max_nonzero_frequency": 195,
+              "max_nonzero_magnitude": 0.058924022974476395,
+              "mean": 0.0066200809121000365,
+              "sequence_sha256": "8e1b92dda0810d43f7ebbcfd59dbf401eba460d03685ad407872e27657a4ba46",
+              "zero_fraction": 0.06362633321073924
+            },
+            "orbit-product-control-1": {
+              "max_nonzero_frequency": 2435,
+              "max_nonzero_magnitude": 0.05101611664926335,
+              "mean": 0.012136815005516733,
+              "sequence_sha256": "165a695cc2ad0654c2de627962a4f40b2fbf26da7a0695a98e4ea7aa9e07c197",
+              "zero_fraction": 0.0632585509378448
+            }
+          },
+          "length": 4
+        },
+        {
+          "candidate": {
+            "max_nonzero_frequency": 802,
+            "max_nonzero_magnitude": 0.049590525273815154,
+            "mean": 0.013975726369988967,
+            "sequence_sha256": "4671f1a3cc62244a885a0dafc6ae207928e826742b096e007155989f17a0a2fe",
+            "zero_fraction": 0.12320706141963958
+          },
+          "candidate_over_max_control": 0.867263021680955,
+          "controls": {
+            "orbit-product-control-0": {
+              "max_nonzero_frequency": 1365,
+              "max_nonzero_magnitude": 0.051695830464638194,
+              "mean": -0.005884516366311144,
+              "sequence_sha256": "4cb022260a4b3d52096de1e2243b90293a8f93cd63b25dfd3241a82af9bbcea1",
+              "zero_fraction": 0.12247149687385069
+            },
+            "orbit-product-control-1": {
+              "max_nonzero_frequency": 624,
+              "max_nonzero_magnitude": 0.057180490847744576,
+              "mean": -0.030525928650239058,
+              "sequence_sha256": "5900df4d6330007df5fd0aa9e4fb1da8fe68db8faf2abc6add6986177c8d443a",
+              "zero_fraction": 0.12431040823832291
+            }
+          },
+          "length": 8
+        },
+        {
+          "candidate": {
+            "max_nonzero_frequency": 1008,
+            "max_nonzero_magnitude": 0.0434945890935767,
+            "mean": -0.02280250091945568,
+            "sequence_sha256": "a4bf669c99d0ae960f38a04dc5413be1b87258366442a0821e423dcfdee5e6f9",
+            "zero_fraction": 0.23280617874218462
+          },
+          "candidate_over_max_control": 0.9239672310763617,
+          "controls": {
+            "orbit-product-control-0": {
+              "max_nonzero_frequency": 2082,
+              "max_nonzero_magnitude": 0.04707373555110644,
+              "mean": -0.007723427730783376,
+              "sequence_sha256": "b47a3790e3095b4363e51a8746b268f27c1abcfd6c868a0df4f72bf1fd3dd4a3",
+              "zero_fraction": 0.2302317028319235
+            },
+            "orbit-product-control-1": {
+              "max_nonzero_frequency": 2369,
+              "max_nonzero_magnitude": 0.04176842587699922,
+              "mean": 0.03310040456050018,
+              "sequence_sha256": "0ea48eb51959bdfdf64b7e07d7f7db448ac5057e84221531fc29e571c388e2cf",
+              "zero_fraction": 0.22839279146745126
+            }
+          },
+          "length": 16
+        }
+      ],
+      "subgroup_order": 2719
+    }
+  ],
+  "numpy_version": "2.3.5",
+  "prng": "none",
+  "retained_lengths": [],
+  "schema": "prime-field-nonlinear-orbit-product-control/v1"
+}

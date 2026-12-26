@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="450" viewBox="0 0 980 450">
+<defs><style>
+text { font-family: DejaVu Sans, Arial, sans-serif; fill: #1f2937; }
+.title { font-size: 14.5px; font-weight: bold; }
+.sub { font-size: 10.5px; fill: #4b5563; }
+.axis { font-size: 10px; fill: #374151; }
+.lbl { font-size: 10.5px; font-weight: bold; }
+.grid { stroke: #e5e7eb; stroke-width: 1; }
+</style></defs>
+<rect width="980" height="450" fill="#ffffff"/>
+<text x="20" y="26" class="title">EXP-PCYC-001: Cyclotomic Norm Descent &amp; Small-k BK Controls vs Cold E(F_p) Torsion Wall [pcc:unverified]</text>
+<text x="20" y="43" class="sub">Left: Panel 1B F_p* L_p[1/2] Index Calculus (OLS 0.3379) vs sqrt(q) | Right: Panel 3/4 Cold E(F_p) Single-Element Bits vs Pollard Rho W=16 (12b..18b)</text>
+<rect x="62" y="76" width="405" height="295" fill="#f9fafb" stroke="#d1d5db"/>
+<text x="264.5" y="66" text-anchor="middle" class="lbl">Panel 1B: F_p* Sub-Rho L_p[1/2] Control (log2 ops vs log2 q)</text>
+<line x1="62" y1="344.2" x2="467" y2="344.2" class="grid"/>
+<text x="56" y="347.2" text-anchor="end" class="axis">2^7</text>
+<line x1="62" y1="290.5" x2="467" y2="290.5" class="grid"/>
+<text x="56" y="293.5" text-anchor="end" class="axis">2^9</text>
+<line x1="62" y1="236.9" x2="467" y2="236.9" class="grid"/>
+<text x="56" y="239.9" text-anchor="end" class="axis">2^11</text>
+<line x1="62" y1="183.3" x2="467" y2="183.3" class="grid"/>
+<text x="56" y="186.3" text-anchor="end" class="axis">2^13</text>
+<line x1="62" y1="129.6" x2="467" y2="129.6" class="grid"/>
+<text x="56" y="132.6" text-anchor="end" class="axis">2^15</text>
+<line x1="62" y1="76.0" x2="467" y2="76.0" class="grid"/>
+<text x="56" y="79.0" text-anchor="end" class="axis">2^17</text>
+<line x1="90.9" y1="76" x2="90.9" y2="371" class="grid"/>
+<text x="90.9" y="386" text-anchor="middle" class="axis">13b</text>
+<line x1="177.7" y1="76" x2="177.7" y2="371" class="grid"/>
+<text x="177.7" y="386" text-anchor="middle" class="axis">16b</text>
+<line x1="264.5" y1="76" x2="264.5" y2="371" class="grid"/>
+<text x="264.5" y="386" text-anchor="middle" class="axis">19b</text>
+<line x1="351.3" y1="76" x2="351.3" y2="371" class="grid"/>
+<text x="351.3" y="386" text-anchor="middle" class="axis">22b</text>
+<line x1="438.1" y1="76" x2="438.1" y2="371" class="grid"/>
+<text x="438.1" y="386" text-anchor="middle" class="axis">25b</text>
+<text x="264.5" y="401" text-anchor="middle" class="axis">Subgroup order log2(q) (20 safe primes)</text>
+<circle cx="71.7" cy="269.4" r="2.6" fill="#0284c7" opacity="0.45"/>
+<circle cx="75.9" cy="222.0" r="2.6" fill="#0284c7" opacity="0.45"/>
+<circle cx="79.7" cy="256.9" r="2.6" fill="#0284c7" opacity="0.45"/>
+<circle cx="83.8" cy="252.4" r="2.6" fill="#0284c7" opacity="0.45"/>
+<circle cx="158.2" cy="189.7" r="2.6" fill="#0284c7" opacity="0.45"/>
+<circle cx="162.2" cy="213.5" r="2.6" fill="#0284c7" opacity="0.45"/>
+<circle cx="165.9" cy="205.0" r="2.6" fill="#0284c7" opacity="0.45"/>
+<circle cx="169.2" cy="236.5" r="2.6" fill="#0284c7" opacity="0.45"/>
+<circle cx="244.9" cy="198.8" r="2.6" fill="#0284c7" opacity="0.45"/>
+<circle cx="248.9" cy="187.9" r="2.6" fill="#0284c7" opacity="0.45"/>
+<circle cx="252.5" cy="162.3" r="2.6" fill="#0284c7" opacity="0.45"/>
+<circle cx="255.9" cy="205.1" r="2.6" fill="#0284c7" opacity="0.45"/>
+<circle cx="331.7" cy="168.4" r="2.6" fill="#0284c7" opacity="0.45"/>
+<circle cx="335.7" cy="152.1" r="2.6" fill="#0284c7" opacity="0.45"/>
+<circle cx="339.3" cy="182.7" r="2.6" fill="#0284c7" opacity="0.45"/>
+<circle cx="342.6" cy="186.6" r="2.6" fill="#0284c7" opacity="0.45"/>
+<circle cx="418.5" cy="132.1" r="2.6" fill="#0284c7" opacity="0.45"/>
+<circle cx="422.4" cy="151.5" r="2.6" fill="#0284c7" opacity="0.45"/>
+<circle cx="426.1" cy="118.1" r="2.6" fill="#0284c7" opacity="0.45"/>
+<circle cx="429.4" cy="131.6" r="2.6" fill="#0284c7" opacity="0.45"/>
+<path d="M77.8,254.6 L164.0,209.2 L250.7,193.4 L337.5,175.5 L424.2,131.9" fill="none" stroke="#0284c7" stroke-width="2.4"/>
+<path d="M77.8,354.9 L164.0,315.0 L250.7,274.8 L337.5,234.6 L424.2,194.4" fill="none" stroke="#6b7280" stroke-width="1.8" stroke-dasharray="5,3"/>
+<circle cx="77.8" cy="254.6" r="3.8" fill="#0284c7"/>
+<circle cx="164.0" cy="209.2" r="3.8" fill="#0284c7"/>
+<circle cx="250.7" cy="193.4" r="3.8" fill="#0284c7"/>
+<circle cx="337.5" cy="175.5" r="3.8" fill="#0284c7"/>
+<circle cx="424.2" cy="131.9" r="3.8" fill="#0284c7"/>
+<rect x="72" y="86" width="10" height="10" fill="#0284c7" rx="1"/>
+<text x="86" y="95" class="axis">F_p* Rational-Recon IC (OLS = 0.3379 &lt;&lt; 0.50)</text>
+<rect x="72" y="102" width="10" height="10" fill="#6b7280" rx="1"/>
+<text x="86" y="111" class="axis">Reference O(sqrt(q)) Slope = 0.5000</text>
+<rect x="548" y="76" width="405" height="295" fill="#f9fafb" stroke="#d1d5db"/>
+<text x="750.5" y="66" text-anchor="middle" class="lbl">Panels 3/4: Cold E(F_p) BK Field Wall vs Rho W=16 (log2)</text>
+<line x1="548" y1="354.6" x2="953" y2="354.6" class="grid"/>
+<text x="542" y="357.6" text-anchor="end" class="axis">2^6</text>
+<line x1="548" y1="289.1" x2="953" y2="289.1" class="grid"/>
+<text x="542" y="292.1" text-anchor="end" class="axis">2^10</text>
+<line x1="548" y1="223.5" x2="953" y2="223.5" class="grid"/>
+<text x="542" y="226.5" text-anchor="end" class="axis">2^14</text>
+<line x1="548" y1="157.9" x2="953" y2="157.9" class="grid"/>
+<text x="542" y="160.9" text-anchor="end" class="axis">2^18</text>
+<line x1="548" y1="92.4" x2="953" y2="92.4" class="grid"/>
+<text x="542" y="95.4" text-anchor="end" class="axis">2^22</text>
+<line x1="594.3" y1="76" x2="594.3" y2="371" class="grid"/>
+<text x="594.3" y="386" text-anchor="middle" class="axis">12b</text>
+<line x1="652.1" y1="76" x2="652.1" y2="371" class="grid"/>
+<text x="652.1" y="386" text-anchor="middle" class="axis">13b</text>
+<line x1="710.0" y1="76" x2="710.0" y2="371" class="grid"/>
+<text x="710.0" y="386" text-anchor="middle" class="axis">14b</text>
+<line x1="767.9" y1="76" x2="767.9" y2="371" class="grid"/>
+<text x="767.9" y="386" text-anchor="middle" class="axis">15b</text>
+<line x1="825.7" y1="76" x2="825.7" y2="371" class="grid"/>
+<text x="825.7" y="386" text-anchor="middle" class="axis">16b</text>
+<line x1="883.6" y1="76" x2="883.6" y2="371" class="grid"/>
+<text x="883.6" y="386" text-anchor="middle" class="axis">17b</text>
+<line x1="941.4" y1="76" x2="941.4" y2="371" class="grid"/>
+<text x="941.4" y="386" text-anchor="middle" class="axis">18b</text>
+<text x="750.5" y="401" text-anchor="middle" class="axis">Cold prime-order E(F_p) size log2(N) (28 curves)</text>
+<path d="M567.3,215.6 L625.7,227.9 L682.2,177.2 L740.3,180.3 L798.4,134.0 L856.0,154.9 L913.9,105.6" fill="none" stroke="#dc2626" stroke-width="2.3"/>
+<circle cx="567.3" cy="215.6" r="3.4" fill="#dc2626"/>
+<circle cx="625.7" cy="227.9" r="3.4" fill="#dc2626"/>
+<circle cx="682.2" cy="177.2" r="3.4" fill="#dc2626"/>
+<circle cx="740.3" cy="180.3" r="3.4" fill="#dc2626"/>
+<circle cx="798.4" cy="134.0" r="3.4" fill="#dc2626"/>
+<circle cx="856.0" cy="154.9" r="3.4" fill="#dc2626"/>
+<circle cx="913.9" cy="105.6" r="3.4" fill="#dc2626"/>
+<path d="M567.3,274.4 L625.7,288.6 L682.2,239.6 L740.3,244.3 L798.4,199.6 L856.0,221.9 L913.9,173.9" fill="none" stroke="#d97706" stroke-width="2.3"/>
+<circle cx="567.3" cy="274.4" r="3.4" fill="#d97706"/>
+<circle cx="625.7" cy="288.6" r="3.4" fill="#d97706"/>
+<circle cx="682.2" cy="239.6" r="3.4" fill="#d97706"/>
+<circle cx="740.3" cy="244.3" r="3.4" fill="#d97706"/>
+<circle cx="798.4" cy="199.6" r="3.4" fill="#d97706"/>
+<circle cx="856.0" cy="221.9" r="3.4" fill="#d97706"/>
+<circle cx="913.9" cy="173.9" r="3.4" fill="#d97706"/>
+<path d="M567.3,344.3 L625.7,324.6 L682.2,330.2 L740.3,314.3 L798.4,309.8 L856.0,303.3 L913.9,297.0" fill="none" stroke="#059669" stroke-width="2.3"/>
+<circle cx="567.3" cy="344.3" r="3.4" fill="#059669"/>
+<circle cx="625.7" cy="324.6" r="3.4" fill="#059669"/>
+<circle cx="682.2" cy="330.2" r="3.4" fill="#059669"/>
+<circle cx="740.3" cy="314.3" r="3.4" fill="#059669"/>
+<circle cx="798.4" cy="309.8" r="3.4" fill="#059669"/>
+<circle cx="856.0" cy="303.3" r="3.4" fill="#059669"/>
+<circle cx="913.9" cy="297.0" r="3.4" fill="#059669"/>
+<rect x="558" y="85" width="10" height="10" fill="#dc2626" rx="1"/>
+<text x="572" y="93" class="axis">BK Single-Element Bits k*log2(p) (OLS 1.18, 3496x rho @18b)</text>
+<rect x="558" y="101" width="10" height="10" fill="#d97706" rx="1"/>
+<text x="572" y="109" class="axis">Torsion Degree k = ord_N(p) (OLS 1.08, med k/N=0.50)</text>
+<rect x="558" y="117" width="10" height="10" fill="#059669" rx="1"/>
+<text x="572" y="125" class="axis">Pollard Rho W=16 Steps (OLS 0.48, O(1) RAM)</text>
+<text x="20" y="434" class="sub">All controls 100%: P1A 160/160 periods | P1B 2,000/2,000 F_p6 norms &amp; 20/20 CRT | P2 16/16 BK Weil pairings | P3 28,000/28,000 norm triviality, 0/336 Phi_d hits | Lean 4: 154 thms (0 sorry)</text>
+</svg>

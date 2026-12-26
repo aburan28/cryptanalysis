@@ -1,0 +1,9 @@
+{
+  "measurements_file": "measurements.json",
+  "measurements_sha256": "aae31c847b2ea5a5fb07ea44cd521dd4c20bcfc993dadff2cd3abcac6031c3fc",
+  "lean_file": "CyclotomicBkTorsionFieldEcWall.lean",
+  "lean_sha256": "a30d5bb91dc035c39538cc539364d32e4f6f30c90d3bbcab00bee848f672301b",
+  "lean_theorems": 154,
+  "falsifier_triggered": false,
+  "transfers_to_prime_field_fp": false
+}

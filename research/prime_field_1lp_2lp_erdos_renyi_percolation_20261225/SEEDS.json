@@ -1,0 +1,54 @@
+{
+  "study_id": "PRIME-1LP-2LP-ERDOS-RENYI-PERCOLATION-COLLAPSE-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T07:55:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612257904,
+  "streams": {
+    "control_er_graphs": 202612257911,
+    "control_fpstar_primes": 202612257912,
+    "control_fpstar_targets": 202612257913,
+    "control_fpstar_harvest": 202612257914,
+    "control_fpstar_rho": 202612257915,
+    "ec_curve_gen": 202612257921,
+    "ec_target_q": 202612257922,
+    "ec_rho_walks": 202612257923,
+    "ec_1lp_sweep": 202612257924,
+    "ec_2lp_percolation": 202612257925,
+    "ec_e2e_solvers": 202612257926
+  },
+  "control_er": {
+    "vertex_counts": [256, 512, 1024, 2048],
+    "edge_ratios": [0.25, 0.35, 0.45, 0.50, 0.55, 0.65, 0.75, 0.90, 1.05, 1.25],
+    "trials_per_cell": 8
+  },
+  "control_fpstar": {
+    "prime_bits": [16, 16, 18, 18, 20, 20, 22, 22, 24, 24, 26, 26, 28, 28],
+    "require_safe_prime": true,
+    "fb_bound_by_bits": {
+      "16": 29,
+      "18": 37,
+      "20": 47,
+      "22": 67,
+      "24": 83,
+      "26": 109,
+      "28": 139
+    },
+    "lp1_max_factor_exponent": 2.0,
+    "lp2_prime_bound_exponent": 1.5,
+    "extra_relations_slack": 6
+  },
+  "ec_panel": {
+    "curve_bits": [
+      12, 12, 12, 12, 12, 12, 12, 12,
+      14, 14, 14, 14, 14, 14, 14, 14,
+      16, 16, 16, 16, 16, 16, 16, 16,
+      18, 18, 18, 18, 18, 18, 18, 18
+    ],
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4,
+    "lp1_bl_labels": ["1xB", "2xB", "4xB", "sqrtN", "halfN", "fullN"],
+    "lp2_v_multipliers_of_sqrt_n": [0.25, 0.50, 1.00, 2.00],
+    "extra_relations_slack": 4
+  }
+}

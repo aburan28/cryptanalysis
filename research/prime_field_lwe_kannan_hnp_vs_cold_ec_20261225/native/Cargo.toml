@@ -1,0 +1,12 @@
+[package]
+name = "prime_lwe_kannan_hnp"
+version = "0.1.0"
+edition = "2021"
+description = "Wave 93C zero-dep Kannan-embedding LLL & Babai CVP on small-error LWE and biased-nonce ECDSA HNP vs cold prime-order E(F_p) coordinate lattices"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

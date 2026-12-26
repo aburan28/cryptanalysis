@@ -1,0 +1,64 @@
+{
+  "study_id": "BIN-PRIME-PDP-SAT-F4-CLOSURE-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T00:30:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612255902,
+  "streams": {
+    "panel1a_linear_xor": 202612255911,
+    "panel1a_planted_ec": 202612255912,
+    "panel1b_side_classified": 202612255913,
+    "panel2_binary_race": 202612255921,
+    "panel2_twist_ablation": 202612255922,
+    "panel3_prime_field": 202612255931,
+    "panel3_pollard_rho": 202612255932
+  },
+  "solver_limits": {
+    "cadical_timeout_ms": 8000,
+    "kissat_timeout_ms": 8000,
+    "msolve_timeout_ms": 8000,
+    "sat_conflict_cap": 1000000,
+    "worker_threads": 8
+  },
+  "binary_curves": [
+    {"id": "k11", "family": "koblitz", "n": 11, "poly_hex": "0x805", "a": 1, "b": 1, "order": 1982},
+    {"id": "g11", "family": "generic", "n": 11, "poly_hex": "0x805", "a": 1, "b": 3, "order": 2110},
+    {"id": "k13", "family": "koblitz", "n": 13, "poly_hex": "0x201B", "a": 0, "b": 1, "order": 8012},
+    {"id": "g13", "family": "generic", "n": 13, "poly_hex": "0x201B", "a": 1, "b": 3, "order": 8246},
+    {"id": "k17", "family": "koblitz", "n": 17, "poly_hex": "0x20009", "a": 1, "b": 1, "order": 131174},
+    {"id": "g17", "family": "generic", "n": 17, "poly_hex": "0x20009", "a": 1, "b": 3, "order": 130982}
+  ],
+  "panel1_params": {
+    "linear_xor_dims": [8, 12, 16, 20],
+    "linear_xor_draws_per_dim": 3,
+    "planted_s3_l_values": [4, 5, 6],
+    "planted_s4_l_values": [3, 4],
+    "side_classified_curves": ["k11", "k13", "k17"],
+    "side_classified_s3_l_values": [3, 4, 5, 6],
+    "side_classified_s4_l_values": [3, 4, 5]
+  },
+  "panel2_params": {
+    "encodings": ["direct", "sym", "emem", "sym_emem"],
+    "s3_l_values": [3, 4, 5, 6],
+    "s3_unsat_draws_per_cell": 2,
+    "s4_l_values_n11_n13": [3, 4, 5],
+    "s4_unsat_draws_n11_n13": 2,
+    "s4_l_values_n17": [3, 4, 5],
+    "s4_unsat_draws_n17_l3_l4": 2,
+    "s4_unsat_draws_n17_l5": 1,
+    "twist_ablation_s3_l": [4, 5],
+    "twist_ablation_s4_l": [3, 4]
+  },
+  "panel3_params": {
+    "prime_curves": [
+      {"id": "fp_6b", "bits": 6, "p": 53, "a": 1, "b": 8, "order": 61, "fb_size": 8},
+      {"id": "fp_7b", "bits": 7, "p": 101, "a": 1, "b": 46, "order": 109, "fb_size": 11},
+      {"id": "fp_8b", "bits": 8, "p": 211, "a": 1, "b": 1, "order": 223, "fb_size": 16},
+      {"id": "fp_9b", "bits": 9, "p": 467, "a": 1, "b": 1, "order": 443, "fb_size": 22},
+      {"id": "fp_10b", "bits": 10, "p": 1009, "a": 1, "b": 14, "order": 1013, "fb_size": 32}
+    ],
+    "sat_draws_per_curve": 2,
+    "unsat_draws_per_curve": 3,
+    "rho_draws_per_curve": 4
+  }
+}

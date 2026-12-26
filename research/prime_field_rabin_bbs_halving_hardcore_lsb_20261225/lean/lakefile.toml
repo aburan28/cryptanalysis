@@ -1,0 +1,6 @@
+name = "rabinBbsHalvingHardcoreLsbEcWall"
+version = "0.1.0"
+defaultTargets = ["RabinBbsHalvingHardcoreLsbEcWall"]
+
+[[lean_lib]]
+name = "RabinBbsHalvingHardcoreLsbEcWall"

@@ -1,0 +1,110 @@
+{
+  "branch": "research/prime-optimal-ate-miller-loop-ec-20261225",
+  "closed_utc": "2026-12-26T14:54:07+00:00",
+  "commands": [
+    {
+      "argv": [
+        "timeout",
+        "30",
+        "research/prime_field_optimal_ate_miller_loop_wall_20261225/native/target/release/prime_optimal_ate_miller_wall",
+        "--seeds",
+        "research/prime_field_optimal_ate_miller_loop_wall_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-optimal-ate-miller-loop/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T14:51:41+00:00",
+      "wall_s": 0.623
+    }
+  ],
+  "commit": "43fd25e040d2c5a4a717bf895a6060327a9ee0c4",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T14:51:41+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-optimal-ate-miller-loop"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1451Z-prime-optimal-ate-miller-loop",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "panel1_k3_ate_miller_op_ratio",
+      "note": "k=3 MNT shortened Ate vs full Tate Miller-loop ops ratio across 12/12 curves (600/600 Ate=Tate)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.516146
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "panel3a_cold_nth_power_pass",
+      "note": "28,000/28,000 cold E(F_p) Miller outputs are already N-th powers in F_p^* (28/28 coprime d<=12, med k/N=0.5000)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 28000.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "panel4_cold_fpk_over_rho_18b",
+      "note": "Cold F_{p^k} 1-element bit-width k*log2(p) OLS=1.0410 (1,750.3x Pollard rho ops at 18b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1750.33
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "panel5_lean4_theorems",
+      "note": "Zero-dep Core Lean 4 v4.34.1 theorems, 0 sorry, [propext, Quot.sound], secp256k1 & P-256 d<=12 certified",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 234.0
+    }
+  ],
+  "problem": "prime-ecdlp",
+  "raw": [
+    {
+      "bytes": 32968,
+      "path": "benchmarks/20261225-prime-optimal-ate-miller-loop/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/98/984f76731f23975c6ae2ce3429accac41fa5a7331f0f863e9668f483b5eedf5c",
+      "sha256": "984f76731f23975c6ae2ce3429accac41fa5a7331f0f863e9668f483b5eedf5c",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_optimal_ate_miller_loop_wall_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_optimal_ate_miller_loop_wall_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-optimal-ate-miller-loop",
+  "status": "measured",
+  "summary": "Wave 100D (EXP-PATE-001): CLOSED_OBSTRUCTION on cold prime-order E(F_p). P1 k=2 bilin 1600/1600 & T2 IC 16/16 (OLS 0.3152), k=3 MNT Ate=Tate 600/600 (0.516x Miller ops); P2 DDH 1600/1600 (OLS 0.0973) & k=3 600/600; P3A/B 28/28 coprime d<=12 (med k/N 0.5000), 28k/28k N-th powers, 99.99% raw fail, 0/28 leaks (0.00000b MI), 50.04% cold DDH; P4 112/112 W=16 rho (OLS 0.5185, 576 B) vs F_p^k bits (OLS 1.0410, 1750.3x at 18b); P5 234 Lean 4 theorems (0 sorry).",
+  "validation": null
+}

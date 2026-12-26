@@ -1,0 +1,18 @@
+# Pre-Registered Predictions (`PRIME-VELUSQRT-BIQUADRATIC-RESULTANT-20261225`)
+
+All quantitative bands and falsification criteria below are frozen before implementation and measurement (`[pcc:unverified]`).
+
+- **P1 (Positive Control — Live `VeluSqrt` vs Classical Vélu Isogeny Evaluation):** Across all `7` odd prime degrees $\ell \in \{13, 29, 53, 101, 197, 389, 769\}$ (`200` points/degree = `1,400` evaluations), `velu_sqrt` matches `velu_classic` with `100.0%` (`1,400/1,400`) exact $x$-coordinate equality and `100.0%` codomain $E_{A'}(\mathbb{F}_p)$ membership. The OLS log-log `fmul` scaling exponent of `velu_sqrt` falls in `[0.50, 0.65]` (sub-linear, cleanly separated from `[0.95, 1.05]` for `velu_classic`), and `velu_sqrt` strictly beats `velu_classic` in `fmul` at $\ell \in \{197, 389, 769\}$ (`[pcc:unverified]`).
+  - *Instrument failure threshold:* Any point-for-point mismatch, codomain violation, or `velu_sqrt` `fmul` OLS slope `>= 0.72` `[pcc:unverified]`.
+
+- **P2 (Structured $B_{\text{AP}}$ Positive Control vs Cold $B_x$ Zero-Compression Obstruction):** Across all `24` prime-order curves (`12..18b`, `100%` NTT parity):
+  - **2A:** $B_{\text{AP}}$ achieves `100.0%` (`480/480`) exact parity between $O(\sqrt{L}\log^2 L)$ biquadratic $S_3$ resultant membership testing and exhaustive $\pm B_{\text{AP}} \pm B_{\text{AP}}$ membership, with generator compression $(|I|+|J|)/|B_{\text{AP}}| = 2/\sqrt{m}$ (`0.125` at `18b`, `87.5%` compression) `[pcc:unverified]`.
+  - **2B:** Size-matched cold $x$-interval bases $B_x$ exhibit Sidon-like additive energy ratio $E(B_x)/(2 m^2 - m) \in [0.95, 1.35]$ (vs `> 10x..85x` for $B_{\text{AP}}$), tiny max shift overlap $M_x / |B_x| < 0.15$ (dropping below `0.03` at `18b`), and greedy additive-rectangle cover cost $\ge 0.85\,|B_x|$ (`< 15%` savings, converging toward `0%` compression as $N$ grows) `[pcc:unverified]`.
+  - *Falsification of obstruction / positive lead:* If cold $B_x$ exhibited greedy cover cost `< 0.50 |B_x|` or additive energy ratio `> 3.0` on `>= 4` curves at `16..18b` `[pcc:unverified]`.
+
+- **P3 (Polynomial Resultant BSGS Loses to Hash-BSGS and $W = 16$ Pollard $\rho$):** Across `64/64` verified cold ECDLP solves (`16` curves `12..18b` $\times$ `4` targets), `poly_resultant_bsgs` (`gcd(h_I, h_J)`) exhibits OLS `ops30` scaling slope `>= 0.55` (expected `[0.58, 0.75]` from $\sqrt{N}\log^2 N$) and is strictly slower in BOTH `ops30` and wall time than BOTH `hash_bsgs` (slope `[0.45, 0.55]`) and $O(1)$-memory `pollard_rho_w16` (slope `[0.44, 0.58]`, `< 2 KiB` RAM) on `64/64` instances (`[pcc:unverified]`).
+  - *Falsification of obstruction:* If `poly_resultant_bsgs` achieved OLS `ops30` slope `< 0.48` or beat `hash_bsgs` or `pollard_rho_w16` at `16..18b` `[pcc:unverified]`.
+
+- **P4 (Hypothetical `O(sqrt(|B|))`-Oracle Cannot Beat $\Omega(\sqrt{N})$):** Live `12..18b` cold $B_x$ $m = 2$ and $m = 3$ hit rates agree with $|B|^m / (m! \, N)$ (median ratio within `[0.80, 1.25]`), and even a hypothetical free $O(\sqrt{|B|})$ per-target `VeluSqrt` oracle over $N \in [2^{16}, 2^{256}]$ yields exact scaling exponents `0.8000` ($m = 2$, $B^2$ LA), `0.6667` ($m = 2$, linear $B$ LA), and `0.5714` ($m = 3$ magic $\sqrt{B}$ oracle, $B^2$ LA) — exceeding $0.5000$ Pollard $\rho$ by `2^{77.6}x`, `2^{43.3}x`, and `2^{19.8}x` respectively at $N = 2^{256}$ (`[pcc:unverified]`).
+
+- **P5 (Zero-Dependency Core Lean 4 Formalization):** `lean/VeluSqrtBiquadraticResultant.lean` builds cleanly under `leanprover/lean4:v4.34.1` in `< 15 s` with `>= 55` constructive theorems, `0 sorry`, and standard axioms only (`propext`, `Classical.choice`, `Quot.sound` at most) `[pcc:unverified]`.

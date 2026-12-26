@@ -1,0 +1,12 @@
+[package]
+name = "prime_fgraph_fo"
+version = "0.1.0"
+edition = "2021"
+description = "Zero-dependency exact prime-field E(F_p) functional-graph analyzer and Flajolet-Odlyzko optimality engine (Wave 65C)"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

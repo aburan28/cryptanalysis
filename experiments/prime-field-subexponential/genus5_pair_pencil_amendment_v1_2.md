@@ -1,0 +1,5 @@
+# Genus-five finite control amendment v1.2
+
+The corrected v1.1 source was frozen and pushed at `eab5013365`, then its 120-second command exited 0 with `curve_point_count: 0` and `pairs: 0`. Inspection immediately exposed an independent implementation defect: its kernel right-hand side used `-s0-s1` for all three rows, although the `s0` coefficient is `t0^k`, equal to zero for `k=1,2`. Thus the zero-point output is invalid evidence about the actual curve; the exact JSON is retained in `genus5_pair_pencil_control_run2.invalid.json`. This defect was found before any point-pair or candidate outcome was seen.
+
+Version 1.2 corrects those two coefficients and asserts that each enumerated square-coordinate tuple satisfies all three linear equations, even when it yields no square roots. It does not change the field, curve, pair order, cap, candidate or success rule. Freeze and push this correction, update and push the resume checkpoint, pass the gate, then run the same 120-second command once. Preserve both prior failures and all subsequent outcomes. [pcc:unverified]

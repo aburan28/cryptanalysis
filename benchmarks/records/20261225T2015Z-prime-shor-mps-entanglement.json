@@ -1,0 +1,96 @@
+{
+  "branch": "research/prime-shor-mps-entanglement-20261225",
+  "closed_utc": "2026-12-25T20:18:30+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_shor_mps_entanglement_20261225/native/target/release/prime_shor_mps",
+        "--seeds",
+        "research/prime_field_shor_mps_entanglement_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-shor-mps-entanglement/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T20:15:24+00:00",
+      "wall_s": 12.328
+    }
+  ],
+  "commit": "b867f2c1aedf7e924394b3346e6175e3da8d2849",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T20:15:24+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-shor-mps-entanglement"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T2015Z-prime-shor-mps-entanglement",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "b18_mps_quad_over_rho",
+      "note": "18b single-bond MPS quad cost chi_50^2 divided by matched W=16 Pollard rho ops (sweep ratio 15642x)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 10.744
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "mean_s_rho_w16",
+      "note": "144/144 verified W=16 cycle-free Pollard rho solves (10..18b, 0 restarts)",
+      "reference": 10.744,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "S",
+      "value": 1.2777
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "Clean-tree zero-dep Rust Jacobi probe wall time (Panels 1+2)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 12.32
+    }
+  ],
+  "problem": "ecdlp:prime-shor-mps-entanglement",
+  "raw": [
+    {
+      "bytes": 130746,
+      "path": "benchmarks/20261225-prime-shor-mps-entanglement/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/48/484379918e2efc119bf2dc0268834ca9aa6abaa8be3547ce5f181dc2ac710d5d",
+      "sha256": "484379918e2efc119bf2dc0268834ca9aa6abaa8be3547ce5f181dc2ac710d5d",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_shor_mps_entanglement_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_shor_mps_entanglement_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-shor-mps-entanglement",
+  "status": "measured",
+  "summary": "Wave 54D Shor MPS entanglement barrier (20 P1 + 36 P2 prime-order curves 6..18b, exact Jacobi norm_err=1.49e-14, pow2 chi=2 exact, anomalous lift chi<=14, |psi_E> inter chi_99 slope +0.955, |phi_E> 36/36 full rank chi_50 slope +0.483 & chi_99 +0.501, 144/144 verified W=16 rho S=1.278 vs MPS 10.7x..15642x at 18b) + 51 Lean 4 theorems",
+  "validation": null
+}

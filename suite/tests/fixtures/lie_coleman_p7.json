@@ -1,0 +1,10 @@
+{
+  "modulus": 7,
+  "a": 0,
+  "b": 3,
+  "generator": [1, 2],
+  "subgroup_order": 13,
+  "precision": 6,
+  "series_terms": 1,
+  "formal_control_scalar": 5
+}

@@ -1,0 +1,68 @@
+{
+  "study_id": "PRIME-BGJT-JOUX-FROBENIUS-PINNING-VS-EC-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T07:38:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612257902,
+  "streams": {
+    "panel_a_joux_targets": 202612257911,
+    "panel_a_rho_walks": 202612257912,
+    "panel_b_bgjt_quadratics": 202612257921,
+    "panel_c_curve_gen": 202612257931,
+    "panel_c_frobenius_probes": 202612257932,
+    "panel_c_sparsity_subsets": 202612257933,
+    "panel_c_pgl2_pinning": 202612257934,
+    "panel_d_ec_targets": 202612257941,
+    "panel_d_ec_rho_walks": 202612257942,
+    "panel_d_ec_s3_ic": 202612257943
+  },
+  "panel_a_joux_fields": [
+    { "q": 7,  "n": 5,  "ell": 2801 },
+    { "q": 7,  "n": 7,  "ell": 4733 },
+    { "q": 11, "n": 5,  "ell": 13421 },
+    { "q": 13, "n": 5,  "ell": 30941 },
+    { "q": 17, "n": 5,  "ell": 88741 },
+    { "q": 7,  "n": 8,  "ell": 169553 },
+    { "q": 19, "n": 8,  "ell": 563377 },
+    { "q": 11, "n": 7,  "ell": 1623931 },
+    { "q": 13, "n": 7,  "ell": 5229043 },
+    { "q": 11, "n": 8,  "ell": 6304673 },
+    { "q": 17, "n": 7,  "ell": 25646167 },
+    { "q": 11, "n": 10, "ell": 212601841 },
+    { "q": 13, "n": 8,  "ell": 407865361 }
+  ],
+  "panel_a_extra_control_q5": { "q": 5, "n": 5, "ell": 521 },
+  "panel_a_params": {
+    "targets_per_field": 3,
+    "rho_walk_width": 16,
+    "timing_repeats": 1
+  },
+  "panel_b_params": {
+    "quadratics_per_field": 24,
+    "verify_multiplicative_identity": true,
+    "verify_dlog_consistency": true
+  },
+  "panel_c_curve_bits": [
+    12, 12, 12, 12,
+    13, 13, 13, 13,
+    14, 14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16,
+    17, 17, 17, 17,
+    18, 18, 18, 18,
+    19, 19, 19, 19,
+    20, 20, 20, 20
+  ],
+  "panel_c_params": {
+    "frobenius_probes_per_curve": 256,
+    "binomial_collapse_primes": [5, 7, 11, 13, 17, 19, 23, 29, 31, 61, 127],
+    "vanishing_poly_sizes": [16, 32, 64, 128],
+    "pgl2_probes_per_curve": 1280,
+    "s3_pinning_targets_per_curve": 1280
+  },
+  "panel_d_params": {
+    "ec_rho_targets_per_curve": 3,
+    "ec_rho_walk_width": 16,
+    "ec_s3_ic_targets_per_curve": 1
+  }
+}

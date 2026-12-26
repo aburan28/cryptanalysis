@@ -1,0 +1,56 @@
+{
+  "schema": "ecc2k130.dual_endpoint_costs/v1",
+  "stage_wall_s": {
+    "build": 582.1229105829989,
+    "rebuild": 464.5882397480018,
+    "root_clauses": 0.00947050200193189,
+    "control": 5.827709643999697,
+    "guards": 0.007897429997683503,
+    "rootless": 2.3097555749991443,
+    "root_clauses_final": 0.010662697997759096,
+    "control_final": 4.045002016995568,
+    "ordinary-build": 321.31397953699343,
+    "panel": 0.016509309003595263
+  },
+  "ordinary_branch_wall_s": 280.2732403590053,
+  "ordinary_branch_child_user_s": 274.899546,
+  "ordinary_branch_child_sys_s": 4.4305959999999995,
+  "ordinary_branch_peak_rss_kb": 306692,
+  "ordinary_setup_logged_s": 8.868186,
+  "ordinary_attempts": 8,
+  "timeouts": 8,
+  "logged_first_activation_lower_bound_per_branch": {
+    "blind-0-branch-0": 4,
+    "blind-0-branch-1": 4,
+    "blind-0-branch-2": 4,
+    "blind-0-branch-3": 4,
+    "blind-1-branch-0": 4,
+    "blind-1-branch-1": 4,
+    "blind-1-branch-2": 4,
+    "blind-1-branch-3": 4
+  },
+  "logged_target_activation_lower_bound_per_branch": {
+    "blind-0-branch-0": 1,
+    "blind-0-branch-1": 1,
+    "blind-0-branch-2": 1,
+    "blind-0-branch-3": 1,
+    "blind-1-branch-0": 1,
+    "blind-1-branch-1": 1,
+    "blind-1-branch-2": 1,
+    "blind-1-branch-3": 1
+  },
+  "verified_ordinary_relations": 0,
+  "independent_new_rank": 0,
+  "factor_base_prior": {
+    "signed_frobenius_columns": 1181807,
+    "signed_original_points": 309633434,
+    "shard_wall_s": 546.91,
+    "merge_wall_s": 2.461,
+    "audit_wall_s_approx": 0.958,
+    "outputs_bytes": 133704268
+  },
+  "isolated_build_dir_bytes_before_final_qa": 486920425,
+  "tracked_run_dir_bytes_before_report": 33897,
+  "local_raw_bytes_before_report": 29812,
+  "summed_candidate_process_wall_s_through_queries": 1660.5253774019948
+}

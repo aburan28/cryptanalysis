@@ -1,0 +1,8 @@
+{
+  "measurements_file": "measurements.json",
+  "measurements_sha256": "ce3b52c862b8189956c42dbeedde18a8f91fcf7e8e9b776023c780a2c3fa0ca9",
+  "lean_file": "ThresholdShamirFeldmanDkgEcWall.lean",
+  "lean_sha256": "0fec14acaa2b8f6bcae497a863fe76779561908c84bdf2c6fc9dcfda10220174",
+  "lean_theorems": 134,
+  "falsifier_triggered": false
+}

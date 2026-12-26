@@ -1,0 +1,62 @@
+{
+  "study_id": "PRIME-GROEBNER-F4-F5-MACAULAY-DEGREE-OF-REGULARITY-SEMAEV-EC-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T15:08:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612251024,
+  "streams": {
+    "panel1_prime_gen": 202612251031,
+    "panel1_system_gen": 202612251032,
+    "panel2_boolean_gen": 202612251041,
+    "panel3a_small_curve_gen": 202612251051,
+    "panel3a_fb_target_gen": 202612251052,
+    "panel3b_cold_curve_gen": 202612251061,
+    "panel3b_cold_target_gen": 202612251062,
+    "panel3b_fb_gen": 202612251063,
+    "panel4_rho_targets": 202612251071,
+    "panel4_rho_walks": 202612251072
+  },
+  "panel1_prime_bits": [
+    12, 12, 13, 13, 14, 14, 15, 15,
+    16, 16, 17, 17, 18, 18, 20, 20
+  ],
+  "panel1_params": {
+    "total_systems": 48,
+    "two_var_quadratic_count": 16,
+    "two_var_cubic_count": 8,
+    "three_var_quadratic_count": 16,
+    "three_var_bilinear_count": 8,
+    "max_dreg": 4
+  },
+  "panel2_params": {
+    "n_values": [3, 4, 5, 6],
+    "systems_per_n": 8,
+    "total_systems": 32,
+    "max_degree": 3
+  },
+  "panel3a_params": {
+    "curve_count": 16,
+    "p_min": 41,
+    "p_max": 251,
+    "b_schedule": [3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 7, 7, 7, 7]
+  },
+  "panel3b_curve_bits": [
+    12, 12, 12, 12,
+    13, 13, 13, 13,
+    14, 14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16,
+    17, 17, 17, 17,
+    18, 18, 18, 18
+  ],
+  "panel3b_params": {
+    "targets_per_curve": 1000,
+    "m_values": [3, 4, 5]
+  },
+  "panel4_params": {
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4,
+    "rho_teske_branches": 16,
+    "ops30_inv_weight": 30
+  }
+}

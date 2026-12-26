@@ -1,0 +1,253 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="470" viewBox="0 0 760 470">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="380.0" y="18" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.2" font-weight="bold" fill="#0f172a">Wave 81D: Weil Zeta Towers, Native E(F_p^3) Gaudry-Diem Sub-Rho &amp; Base-Change Collapse [pcc:unverified]</text>
+<rect x="16" y="28" width="356" height="210" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.9" rx="3"/>
+<text x="194.0" y="41.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.6" font-weight="bold" fill="#1e293b">A. Weil Zeta Cofactor Blowup (20b Cold Curves, n = 2..6)</text>
+<line x1="60" y1="208.0" x2="356" y2="208.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="56" y="210.8" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#475569">0</text>
+<line x1="60" y1="180.0" x2="356" y2="180.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="56" y="182.8" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#475569">1</text>
+<line x1="60" y1="152.0" x2="356" y2="152.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="56" y="154.8" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#475569">2</text>
+<line x1="60" y1="124.0" x2="356" y2="124.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="56" y="126.8" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#475569">3</text>
+<line x1="60" y1="96.0" x2="356" y2="96.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="56" y="98.8" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#475569">4</text>
+<line x1="60" y1="68.0" x2="356" y2="68.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="56" y="70.8" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#475569">5</text>
+<rect x="72.6" y="180.0" width="34" height="28.0" fill="#2563eb" opacity="0.85" rx="2"/>
+<text x="89.6" y="177.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.2" font-weight="bold" fill="#1e3a8a">1.000</text>
+<text x="89.6" y="219.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#334155">n=2</text>
+<rect x="131.8" y="152.0" width="34" height="56.0" fill="#2563eb" opacity="0.85" rx="2"/>
+<text x="148.8" y="149.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.2" font-weight="bold" fill="#1e3a8a">2.000</text>
+<text x="148.8" y="219.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#334155">n=3</text>
+<rect x="191.0" y="124.0" width="34" height="84.0" fill="#2563eb" opacity="0.85" rx="2"/>
+<text x="208.0" y="121.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.2" font-weight="bold" fill="#1e3a8a">3.000</text>
+<text x="208.0" y="219.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#334155">n=4</text>
+<rect x="250.2" y="96.0" width="34" height="112.0" fill="#2563eb" opacity="0.85" rx="2"/>
+<text x="267.2" y="93.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.2" font-weight="bold" fill="#1e3a8a">4.000</text>
+<text x="267.2" y="219.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#334155">n=5</text>
+<rect x="309.4" y="68.0" width="34" height="140.0" fill="#2563eb" opacity="0.85" rx="2"/>
+<text x="326.4" y="65.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.2" font-weight="bold" fill="#1e3a8a">5.000</text>
+<text x="326.4" y="219.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#334155">n=6</text>
+<text x="208.0" y="233.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#0f766e">24/24 small exact | 192/192 N|M_n | 0/160 gcd&gt;1 | 384/384 [M_n]P=O</text>
+<rect x="388" y="28" width="356" height="210" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.9" rx="3"/>
+<text x="566.0" y="41.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.6" font-weight="bold" fill="#1e293b">B. Positive Control B: Native E(F_p^3) (j not in F_p) Scaling</text>
+<line x1="434" y1="200.7" x2="728" y2="200.7" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="430" y="203.5" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">2^10</text>
+<line x1="434" y1="164.0" x2="728" y2="164.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="430" y="166.8" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">2^15</text>
+<line x1="434" y1="127.3" x2="728" y2="127.3" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="430" y="130.1" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">2^20</text>
+<line x1="434" y1="90.7" x2="728" y2="90.7" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="430" y="93.5" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">2^25</text>
+<line x1="434" y1="61.3" x2="728" y2="61.3" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="430" y="64.1" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">2^29</text>
+<text x="434.0" y="219.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">10b</text>
+<text x="502.4" y="219.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">12b</text>
+<text x="570.7" y="219.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">14b</text>
+<text x="639.1" y="219.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">16b</text>
+<text x="707.5" y="219.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">18b</text>
+<line x1="444.3" y1="83.6" x2="717.7" y2="69.6" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="4,2"/>
+<line x1="444.3" y1="197.4" x2="717.7" y2="163.7" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,2"/>
+<circle cx="446.9" cy="82.9" r="3.0" fill="#0f766e"/>
+<circle cx="471.6" cy="84.3" r="3.0" fill="#0f766e"/>
+<circle cx="511.3" cy="71.4" r="3.0" fill="#0f766e"/>
+<circle cx="527.8" cy="83.1" r="3.0" fill="#0f766e"/>
+<circle cx="556.1" cy="78.7" r="3.0" fill="#0f766e"/>
+<circle cx="590.4" cy="75.2" r="3.0" fill="#0f766e"/>
+<circle cx="600.2" cy="77.8" r="3.0" fill="#0f766e"/>
+<circle cx="626.4" cy="77.0" r="3.0" fill="#0f766e"/>
+<circle cx="648.6" cy="76.5" r="3.0" fill="#0f766e"/>
+<circle cx="679.6" cy="72.1" r="3.0" fill="#0f766e"/>
+<circle cx="700.4" cy="66.1" r="3.0" fill="#0f766e"/>
+<circle cx="714.3" cy="68.6" r="3.0" fill="#0f766e"/>
+<circle cx="446.9" cy="198.4" r="3.0" fill="#dc2626"/>
+<circle cx="471.6" cy="190.7" r="3.0" fill="#dc2626"/>
+<circle cx="511.3" cy="188.5" r="3.0" fill="#dc2626"/>
+<circle cx="527.8" cy="187.1" r="3.0" fill="#dc2626"/>
+<circle cx="556.1" cy="186.1" r="3.0" fill="#dc2626"/>
+<circle cx="590.4" cy="177.5" r="3.0" fill="#dc2626"/>
+<circle cx="600.2" cy="182.6" r="3.0" fill="#dc2626"/>
+<circle cx="626.4" cy="174.2" r="3.0" fill="#dc2626"/>
+<circle cx="648.6" cy="169.9" r="3.0" fill="#dc2626"/>
+<circle cx="679.6" cy="170.9" r="3.0" fill="#dc2626"/>
+<circle cx="700.4" cy="166.9" r="3.0" fill="#dc2626"/>
+<circle cx="714.3" cy="161.1" r="3.0" fill="#dc2626"/>
+<text x="440.0" y="66.0" font-family="DejaVu Sans, sans-serif" font-size="7.2" font-weight="bold" fill="#0f766e">Gaudry S_4: alpha=0.238 (12/12, 0/199 Frob-fixed)</text>
+<text x="440.0" y="202.0" font-family="DejaVu Sans, sans-serif" font-size="7.2" font-weight="bold" fill="#dc2626">E(F_p^3) Rho: alpha=0.574 (48/48)</text>
+<text x="581.0" y="233.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#334155">log2(p^3) group size (bits); y-axis: log2(F_p-muls)</text>
+<rect x="16" y="250" width="356" height="210" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.9" rx="3"/>
+<text x="194.0" y="263.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.6" font-weight="bold" fill="#1e293b">C. Cold E/F_p Base-Change E2E: F_p-muls vs log2(N) (12..18b)</text>
+<line x1="62" y1="424.3" x2="356" y2="424.3" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="58" y="427.1" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">2^8</text>
+<line x1="62" y1="390.1" x2="356" y2="390.1" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="58" y="392.9" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">2^11</text>
+<line x1="62" y1="355.9" x2="356" y2="355.9" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="58" y="358.7" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">2^14</text>
+<line x1="62" y1="321.6" x2="356" y2="321.6" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="58" y="324.4" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">2^17</text>
+<line x1="62" y1="287.4" x2="356" y2="287.4" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="58" y="290.2" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">2^20</text>
+<text x="69.9" y="441.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">11b</text>
+<text x="149.4" y="441.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">13b</text>
+<text x="228.9" y="441.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">15b</text>
+<text x="308.3" y="441.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">17b</text>
+<text x="348.1" y="441.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">18b</text>
+<polyline fill="none" stroke="#16a34a" stroke-width="1.3" points="72.2,418.6 95.4,424.2 96.6,422.1 138.4,415.5 144.2,411.9 144.5,415.5 153.2,421.4 169.8,409.3 180.5,410.8 186.1,407.9 200.9,407.2 211.1,406.5 216.5,414.5 227.0,394.9 245.9,397.7 252.9,396.7 256.6,399.0 261.7,402.8 270.3,394.3 272.0,399.5 276.4,397.5 299.8,394.1 317.6,383.5 322.8,384.6 333.3,383.9 341.0,391.7"/>
+<circle cx="72.2" cy="418.6" r="2.0" fill="#16a34a"/>
+<circle cx="96.6" cy="422.1" r="2.0" fill="#16a34a"/>
+<circle cx="95.4" cy="424.2" r="2.0" fill="#16a34a"/>
+<circle cx="144.2" cy="411.9" r="2.0" fill="#16a34a"/>
+<circle cx="138.4" cy="415.5" r="2.0" fill="#16a34a"/>
+<circle cx="144.5" cy="415.5" r="2.0" fill="#16a34a"/>
+<circle cx="180.5" cy="410.8" r="2.0" fill="#16a34a"/>
+<circle cx="186.1" cy="407.9" r="2.0" fill="#16a34a"/>
+<circle cx="153.2" cy="421.4" r="2.0" fill="#16a34a"/>
+<circle cx="169.8" cy="409.3" r="2.0" fill="#16a34a"/>
+<circle cx="200.9" cy="407.2" r="2.0" fill="#16a34a"/>
+<circle cx="227.0" cy="394.9" r="2.0" fill="#16a34a"/>
+<circle cx="211.1" cy="406.5" r="2.0" fill="#16a34a"/>
+<circle cx="216.5" cy="414.5" r="2.0" fill="#16a34a"/>
+<circle cx="245.9" cy="397.7" r="2.0" fill="#16a34a"/>
+<circle cx="256.6" cy="399.0" r="2.0" fill="#16a34a"/>
+<circle cx="261.7" cy="402.8" r="2.0" fill="#16a34a"/>
+<circle cx="252.9" cy="396.7" r="2.0" fill="#16a34a"/>
+<circle cx="299.8" cy="394.1" r="2.0" fill="#16a34a"/>
+<circle cx="272.0" cy="399.5" r="2.0" fill="#16a34a"/>
+<circle cx="276.4" cy="397.5" r="2.0" fill="#16a34a"/>
+<circle cx="270.3" cy="394.3" r="2.0" fill="#16a34a"/>
+<circle cx="322.8" cy="384.6" r="2.0" fill="#16a34a"/>
+<circle cx="317.6" cy="383.5" r="2.0" fill="#16a34a"/>
+<circle cx="333.3" cy="383.9" r="2.0" fill="#16a34a"/>
+<circle cx="341.0" cy="391.7" r="2.0" fill="#16a34a"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.3" points="72.2,398.8 95.4,404.4 96.6,402.3 138.4,395.7 144.2,392.1 144.5,395.7 153.2,401.5 169.8,389.5 180.5,391.0 186.1,388.1 200.9,387.4 211.1,386.7 216.5,394.7 227.0,375.1 245.9,377.8 252.9,376.9 256.6,379.2 261.7,382.9 270.3,374.5 272.0,379.7 276.4,377.7 299.8,374.3 317.6,363.7 322.8,364.7 333.3,364.1 341.0,371.9"/>
+<circle cx="72.2" cy="398.8" r="2.0" fill="#2563eb"/>
+<circle cx="96.6" cy="402.3" r="2.0" fill="#2563eb"/>
+<circle cx="95.4" cy="404.4" r="2.0" fill="#2563eb"/>
+<circle cx="144.2" cy="392.1" r="2.0" fill="#2563eb"/>
+<circle cx="138.4" cy="395.7" r="2.0" fill="#2563eb"/>
+<circle cx="144.5" cy="395.7" r="2.0" fill="#2563eb"/>
+<circle cx="180.5" cy="391.0" r="2.0" fill="#2563eb"/>
+<circle cx="186.1" cy="388.1" r="2.0" fill="#2563eb"/>
+<circle cx="153.2" cy="401.5" r="2.0" fill="#2563eb"/>
+<circle cx="169.8" cy="389.5" r="2.0" fill="#2563eb"/>
+<circle cx="200.9" cy="387.4" r="2.0" fill="#2563eb"/>
+<circle cx="227.0" cy="375.1" r="2.0" fill="#2563eb"/>
+<circle cx="211.1" cy="386.7" r="2.0" fill="#2563eb"/>
+<circle cx="216.5" cy="394.7" r="2.0" fill="#2563eb"/>
+<circle cx="245.9" cy="377.8" r="2.0" fill="#2563eb"/>
+<circle cx="256.6" cy="379.2" r="2.0" fill="#2563eb"/>
+<circle cx="261.7" cy="382.9" r="2.0" fill="#2563eb"/>
+<circle cx="252.9" cy="376.9" r="2.0" fill="#2563eb"/>
+<circle cx="299.8" cy="374.3" r="2.0" fill="#2563eb"/>
+<circle cx="272.0" cy="379.7" r="2.0" fill="#2563eb"/>
+<circle cx="276.4" cy="377.7" r="2.0" fill="#2563eb"/>
+<circle cx="270.3" cy="374.5" r="2.0" fill="#2563eb"/>
+<circle cx="322.8" cy="364.7" r="2.0" fill="#2563eb"/>
+<circle cx="317.6" cy="363.7" r="2.0" fill="#2563eb"/>
+<circle cx="333.3" cy="364.1" r="2.0" fill="#2563eb"/>
+<circle cx="341.0" cy="371.9" r="2.0" fill="#2563eb"/>
+<polyline fill="none" stroke="#f59e0b" stroke-width="1.3" points="72.2,385.1 95.4,390.6 96.6,388.6 138.4,382.0 144.2,378.4 144.5,382.0 153.2,387.8 169.8,375.8 180.5,377.3 186.1,374.4 200.9,373.7 211.1,373.0 216.5,381.0 227.0,361.4 245.9,364.1 252.9,363.2 256.6,365.5 261.7,369.2 270.3,360.8 272.0,366.0 276.4,364.0 299.8,360.6 317.6,350.0 322.8,351.0 333.3,350.4 341.0,358.2"/>
+<circle cx="72.2" cy="385.1" r="2.0" fill="#f59e0b"/>
+<circle cx="96.6" cy="388.6" r="2.0" fill="#f59e0b"/>
+<circle cx="95.4" cy="390.6" r="2.0" fill="#f59e0b"/>
+<circle cx="144.2" cy="378.4" r="2.0" fill="#f59e0b"/>
+<circle cx="138.4" cy="382.0" r="2.0" fill="#f59e0b"/>
+<circle cx="144.5" cy="382.0" r="2.0" fill="#f59e0b"/>
+<circle cx="180.5" cy="377.3" r="2.0" fill="#f59e0b"/>
+<circle cx="186.1" cy="374.4" r="2.0" fill="#f59e0b"/>
+<circle cx="153.2" cy="387.8" r="2.0" fill="#f59e0b"/>
+<circle cx="169.8" cy="375.8" r="2.0" fill="#f59e0b"/>
+<circle cx="200.9" cy="373.7" r="2.0" fill="#f59e0b"/>
+<circle cx="227.0" cy="361.4" r="2.0" fill="#f59e0b"/>
+<circle cx="211.1" cy="373.0" r="2.0" fill="#f59e0b"/>
+<circle cx="216.5" cy="381.0" r="2.0" fill="#f59e0b"/>
+<circle cx="245.9" cy="364.1" r="2.0" fill="#f59e0b"/>
+<circle cx="256.6" cy="365.5" r="2.0" fill="#f59e0b"/>
+<circle cx="261.7" cy="369.2" r="2.0" fill="#f59e0b"/>
+<circle cx="252.9" cy="363.2" r="2.0" fill="#f59e0b"/>
+<circle cx="299.8" cy="360.6" r="2.0" fill="#f59e0b"/>
+<circle cx="272.0" cy="366.0" r="2.0" fill="#f59e0b"/>
+<circle cx="276.4" cy="364.0" r="2.0" fill="#f59e0b"/>
+<circle cx="270.3" cy="360.8" r="2.0" fill="#f59e0b"/>
+<circle cx="322.8" cy="351.0" r="2.0" fill="#f59e0b"/>
+<circle cx="317.6" cy="350.0" r="2.0" fill="#f59e0b"/>
+<circle cx="333.3" cy="350.4" r="2.0" fill="#f59e0b"/>
+<circle cx="341.0" cy="358.2" r="2.0" fill="#f59e0b"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="1.3" points="72.2,357.2 95.4,357.0 96.6,357.1 138.4,341.2 144.2,343.4 144.5,340.4 153.2,342.7 169.8,340.2 180.5,330.4 186.1,329.1 200.9,326.6 211.1,329.4 216.5,323.0 227.0,317.3 245.9,309.7 252.9,312.8 256.6,315.2 261.7,310.9 270.3,309.0 272.0,310.1 276.4,304.4 299.8,298.3 317.6,296.9 322.8,293.9 333.3,292.3 341.0,288.3"/>
+<circle cx="72.2" cy="357.2" r="2.0" fill="#dc2626"/>
+<circle cx="96.6" cy="357.1" r="2.0" fill="#dc2626"/>
+<circle cx="95.4" cy="357.0" r="2.0" fill="#dc2626"/>
+<circle cx="144.2" cy="343.4" r="2.0" fill="#dc2626"/>
+<circle cx="138.4" cy="341.2" r="2.0" fill="#dc2626"/>
+<circle cx="144.5" cy="340.4" r="2.0" fill="#dc2626"/>
+<circle cx="180.5" cy="330.4" r="2.0" fill="#dc2626"/>
+<circle cx="186.1" cy="329.1" r="2.0" fill="#dc2626"/>
+<circle cx="153.2" cy="342.7" r="2.0" fill="#dc2626"/>
+<circle cx="169.8" cy="340.2" r="2.0" fill="#dc2626"/>
+<circle cx="200.9" cy="326.6" r="2.0" fill="#dc2626"/>
+<circle cx="227.0" cy="317.3" r="2.0" fill="#dc2626"/>
+<circle cx="211.1" cy="329.4" r="2.0" fill="#dc2626"/>
+<circle cx="216.5" cy="323.0" r="2.0" fill="#dc2626"/>
+<circle cx="245.9" cy="309.7" r="2.0" fill="#dc2626"/>
+<circle cx="256.6" cy="315.2" r="2.0" fill="#dc2626"/>
+<circle cx="261.7" cy="310.9" r="2.0" fill="#dc2626"/>
+<circle cx="252.9" cy="312.8" r="2.0" fill="#dc2626"/>
+<circle cx="299.8" cy="298.3" r="2.0" fill="#dc2626"/>
+<circle cx="272.0" cy="310.1" r="2.0" fill="#dc2626"/>
+<circle cx="276.4" cy="304.4" r="2.0" fill="#dc2626"/>
+<circle cx="270.3" cy="309.0" r="2.0" fill="#dc2626"/>
+<circle cx="322.8" cy="293.9" r="2.0" fill="#dc2626"/>
+<circle cx="317.6" cy="296.9" r="2.0" fill="#dc2626"/>
+<circle cx="333.3" cy="292.3" r="2.0" fill="#dc2626"/>
+<circle cx="341.0" cy="288.3" r="2.0" fill="#dc2626"/>
+<rect x="66" y="281" width="7" height="5" fill="#16a34a"/>
+<text x="76" y="286" font-family="DejaVu Sans, sans-serif" font-size="6.9" fill="#1e293b">Native E(F_p) Rho (0.508, 1.00x)</text>
+<rect x="66" y="291" width="7" height="5" fill="#2563eb"/>
+<text x="76" y="296" font-family="DejaVu Sans, sans-serif" font-size="6.9" fill="#1e293b">Base-ch E(F_p^2) Rho (3.33x)</text>
+<rect x="66" y="301" width="7" height="5" fill="#f59e0b"/>
+<text x="76" y="306" font-family="DejaVu Sans, sans-serif" font-size="6.9" fill="#1e293b">Base-ch E(F_p^3) Rho (7.67x)</text>
+<rect x="66" y="311" width="7" height="5" fill="#dc2626"/>
+<text x="76" y="316" font-family="DejaVu Sans, sans-serif" font-size="6.9" fill="#1e293b">Native m=2 S_3 IC (0.937)</text>
+<text x="209.0" y="455.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#334155">104/104 exact 1.000x gop parity | 12,288/12,288 collapse</text>
+<rect x="388" y="250" width="356" height="210" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.9" rx="3"/>
+<text x="566.0" y="263.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.6" font-weight="bold" fill="#1e293b">D. Exact Sign-Flip: Native (2-2/n)/n vs Base-Change 2-2/n</text>
+<line x1="432" y1="430.0" x2="728" y2="430.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="428" y="432.8" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">0.0</text>
+<line x1="432" y1="391.5" x2="728" y2="391.5" stroke="#475569" stroke-width="0.9" stroke-dasharray="3,2"/>
+<text x="428" y="394.3" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">0.5</text>
+<line x1="432" y1="353.0" x2="728" y2="353.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="428" y="355.8" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">1.0</text>
+<line x1="432" y1="314.5" x2="728" y2="314.5" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="428" y="317.3" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">1.5</text>
+<line x1="432" y1="276.0" x2="728" y2="276.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="428" y="278.8" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">2.0</text>
+<text x="432.0" y="441.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">n=2</text>
+<text x="481.3" y="441.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">n=3</text>
+<text x="530.7" y="441.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">n=4</text>
+<text x="580.0" y="441.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">n=5</text>
+<text x="629.3" y="441.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">n=6</text>
+<text x="678.7" y="441.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">n=7</text>
+<text x="728.0" y="441.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">n=8</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.0" points="432.0,353.0 481.3,327.3 530.7,314.5 580.0,306.8 629.3,301.7 678.7,298.0 728.0,295.2"/>
+<polyline fill="none" stroke="#0f766e" stroke-width="2.0" points="432.0,391.5 481.3,395.8 530.7,401.1 580.0,405.4 629.3,408.6 678.7,411.1 728.0,413.2"/>
+<circle cx="432.0" cy="353.0" r="3.0" fill="#dc2626"/>
+<circle cx="432.0" cy="391.5" r="3.0" fill="#0f766e"/>
+<circle cx="481.3" cy="327.3" r="3.0" fill="#dc2626"/>
+<circle cx="481.3" cy="395.8" r="3.0" fill="#0f766e"/>
+<circle cx="530.7" cy="314.5" r="3.0" fill="#dc2626"/>
+<circle cx="530.7" cy="401.1" r="3.0" fill="#0f766e"/>
+<circle cx="580.0" cy="306.8" r="3.0" fill="#dc2626"/>
+<circle cx="580.0" cy="405.4" r="3.0" fill="#0f766e"/>
+<circle cx="629.3" cy="301.7" r="3.0" fill="#dc2626"/>
+<circle cx="629.3" cy="408.6" r="3.0" fill="#0f766e"/>
+<circle cx="678.7" cy="298.0" r="3.0" fill="#dc2626"/>
+<circle cx="678.7" cy="411.1" r="3.0" fill="#0f766e"/>
+<circle cx="728.0" cy="295.2" r="3.0" fill="#dc2626"/>
+<circle cx="728.0" cy="413.2" r="3.0" fill="#0f766e"/>
+<text x="560.3" y="292.9" font-family="DejaVu Sans, sans-serif" font-size="7.2" font-weight="bold" fill="#dc2626">Base-change 2-2/n (+128b..+320b)</text>
+<text x="570.1" y="387.6" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#334155">Pollard rho = 0.50</text>
+<text x="545.5" y="419.2" font-family="DejaVu Sans, sans-serif" font-size="7.2" font-weight="bold" fill="#0f766e">Native E(F_p^n) (2-2/n)/n (sub-rho n&gt;=3)</text>
+<text x="580.0" y="455.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#334155">Extension degree n (Lean 4 proved: 104 theorems, 0 sorry)</text>
+</svg>

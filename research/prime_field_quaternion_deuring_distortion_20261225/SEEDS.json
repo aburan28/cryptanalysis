@@ -1,0 +1,52 @@
+{
+  "study_id": "PRIME-QUATERNION-DEURING-DISTORTION-VS-ORDINARY-FP-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T23:55:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612257903,
+  "streams": {
+    "ss_curve_gen": 202612257911,
+    "ss_quat_audit": 202612257912,
+    "ss_fp3_audit": 202612257913,
+    "ss_pairing_audit": 202612257914,
+    "ss_mov_targets": 202612257915,
+    "ss_mov_ic": 202612257916,
+    "ss_rho_walks": 202612257917,
+    "klpt_prime_gen": 202612257921,
+    "klpt_cornacchia": 202612257922,
+    "klpt_verify_pts": 202612257923,
+    "ord_curve_gen": 202612257931,
+    "ord_frob_pairing": 202612257932,
+    "ord_rho_targets": 202612257933,
+    "ord_rho_walks": 202612257934,
+    "ord_ic_targets": 202612257935,
+    "ord_ic_relations": 202612257936
+  },
+  "panel1_params": {
+    "ss_bit_rungs": [12, 14, 16, 18, 20],
+    "ss_curves_per_rung": 4,
+    "quat_points_per_curve": 128,
+    "fp3_points_per_curve": 32,
+    "pairing_points_per_curve": 64,
+    "mov_targets_per_curve": 4,
+    "rho_walk_width": 16
+  },
+  "panel2_params": {
+    "klpt_bit_rungs": [12, 14, 16, 18, 20, 22, 24],
+    "klpt_primes_per_rung": 4,
+    "klpt_pow2_targets_per_prime": 2,
+    "klpt_smooth_targets_per_prime": 2,
+    "klpt_verify_points_per_sol": 8,
+    "klpt_max_trials": 50
+  },
+  "panel3_params": {
+    "ord_bit_rungs": [12, 14, 16, 18, 20],
+    "ord_curves_per_rung": 8,
+    "ord_frob_points_per_curve": 64,
+    "ord_pairing_checks_per_curve": 32,
+    "ord_rho_targets_per_curve": 4,
+    "ord_ic_curves_per_rung": 4,
+    "ord_ic_targets_per_curve": 2,
+    "rho_walk_width": 16
+  }
+}

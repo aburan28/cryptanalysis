@@ -1,0 +1,21 @@
+{
+  "stage": "run",
+  "command": [
+    "timeout",
+    "120s",
+    "/workspace/scratch/cryptanalysis/.resume/short-endomorphism-cold-target/release/examples/ecc2k130_short_endomorphism_pilot",
+    "/workspace/scratch/cryptanalysis/.resume/short-endomorphism-pilot/weight-three.json"
+  ],
+  "returncode": 0,
+  "wall_cap_s": 120,
+  "address_space_cap_bytes": 4294967296,
+  "wall_s": 6.003824100000202,
+  "child_user_s": 5.896743000000001,
+  "child_sys_s": 0.04769000000000001,
+  "peak_child_rss_kb": 57544,
+  "stdout_sha256": "254f6618d25a621974d5e6f27e447b2b4c288c841fb3c3359c28126c2db96661",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "binary_sha256": "7e2e655b5b63a363f6a57a50f19a8b481b3d40a529829dd606b69ba4ba8a5f2c",
+  "result_sha256": "28451dab47864b9ef668a8ddd3ce279a070ac48365aaf0bb47251590b147a4f9",
+  "result_bytes": 3325
+}

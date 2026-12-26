@@ -1,0 +1,50 @@
+{
+  "study_id": "PRIME-ELLIPTIC-CURVE-SPECTRAL-GRAPH-RAMANUJAN-LPS-EXPANDER-EC-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T15:36:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 2026122510340,
+  "streams": {
+    "panel1_alon_roichman": 2026122510341,
+    "panel1_sbm_barbell": 2026122510342,
+    "panel2_ramanujan_x2": 2026122510343,
+    "panel3a_small_curves": 2026122510344,
+    "panel3_cold_curves": 2026122510345,
+    "panel3b_cold_targets": 2026122510346,
+    "panel4_rho_targets": 2026122510347,
+    "panel4_rho_walks": 2026122510348
+  },
+  "panel1_abelian_primes": [
+    101, 127, 151, 173, 197, 223, 251, 277,
+    307, 331, 359, 389, 419, 449, 479, 509
+  ],
+  "panel1_community_sizes": [
+    64, 64, 72, 72, 80, 80, 96, 96,
+    112, 112, 128, 128, 144, 144, 160, 160,
+    176, 176, 192, 192, 224, 224, 256, 256
+  ],
+  "panel2_ramanujan_primes": [
+    101, 109, 131, 157, 193, 229,
+    277, 313, 359, 409, 457, 509
+  ],
+  "panel3a_small_curve_count": 16,
+  "panel3a_small_p_min": 101,
+  "panel3a_small_p_max": 509,
+  "panel3a_return_max_t": 8,
+  "panel3a_ball_max_r": 4,
+  "panel3a_pagerank_alpha": 0.15,
+  "panel3_cold_curve_bits": [
+    12, 12, 12, 12,
+    13, 13, 13, 13,
+    14, 14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16,
+    17, 17, 17, 17,
+    18, 18, 18, 18
+  ],
+  "panel3_params": {
+    "cold_targets_per_curve": 1000,
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4
+  }
+}

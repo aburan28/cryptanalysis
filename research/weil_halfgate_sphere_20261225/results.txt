@@ -1,0 +1,23 @@
+   n        r~2^n       sphere  sphere/r      sqrt(r) split_ok  gate_ns
+  24      9805561     35570437     3.628         3131     True      3.7
+  28    214802023    779215819     3.628        14656     True      4.1
+  32   2912677003  10566023737     3.628        53969     True      5.2
+  36  60309985627 218780427174     3.628       245580     True      2.3
+  40 769066307533 2789863959315     3.628       876964     True      1.2
+  44 16861679618947 61167407545534     3.628      4106297     True      1.6
+  48 172368311790307 625283068678768     3.628     13128911     True      1.8
+
+exponent fit  log2(sphere)/n  (1.0 => Theta(r) candidates):
+  n= 24  log2(sphere)/n = 1.0452  sphere/r = 3.628  split=ok
+  n= 28  log2(sphere)/n = 1.0549  sphere/r = 3.628  split=ok
+  n= 32  log2(sphere)/n = 1.0406  sphere/r = 3.628  split=ok
+  n= 36  log2(sphere)/n = 1.0464  sphere/r = 3.628  split=ok
+  n= 40  log2(sphere)/n = 1.0336  sphere/r = 3.628  split=ok
+  n= 44  log2(sphere)/n = 1.0409  sphere/r = 3.628  split=ok
+  n= 48  log2(sphere)/n = 1.0240  sphere/r = 3.628  split=ok
+
+Interpretation: if sphere/r stays ~constant (=2*pi/sqrt(3)~3.63),
+the 2D sphere contains Theta(r) candidates; per-candidate gate
+enumeration costs Omega(r) >> r^{1/2} = rho.  Only a global sieve
+sublinear in the sphere size could rescue the 1/sqrt(6) claim,
+and no such sieve is specified by W_{Mv}=zeta3^{1-D_v}J(v)W_v.

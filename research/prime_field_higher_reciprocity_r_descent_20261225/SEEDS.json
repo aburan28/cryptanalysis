@@ -1,0 +1,67 @@
+{
+  "study_id": "PRIME-HIGHER-RECIPROCITY-R-DESCENT-CHARACTER-VANISHING-EC-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T23:55:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612259301,
+  "streams": {
+    "panel1_primes_mod420": 202612259311,
+    "panel1_fp_star_targets": 202612259312,
+    "panel1_reciprocity_primes": 202612259313,
+    "panel2a_descent3_curves": 202612259321,
+    "panel2a_descent3_targets": 202612259322,
+    "panel2b_descent2_curves": 202612259323,
+    "panel2b_descent2_targets": 202612259324,
+    "panel2b_descent5_curves": 202612259325,
+    "panel2b_descent5_targets": 202612259326,
+    "panel3_cold_curves": 202612259331,
+    "panel3_cold_targets": 202612259332,
+    "panel4_rho_targets": 202612259341,
+    "panel4_rho_walks": 202612259342
+  },
+  "panel1_bit_schedule": [
+    14, 14,
+    15, 15,
+    16, 16, 16,
+    17, 17, 17,
+    18, 18, 18,
+    19, 19,
+    20, 20,
+    21, 21,
+    22
+  ],
+  "panel2_bit_schedule": [
+    12, 13, 14, 14, 15, 15, 16, 16, 17, 18, 19, 20
+  ],
+  "panel3_bit_schedule": [
+    12, 12, 12, 12,
+    13, 13, 13, 13,
+    14, 14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16,
+    17, 17, 17, 17,
+    18, 18, 18, 18
+  ],
+  "panel1_params": {
+    "targets_per_prime": 100,
+    "char_orders": [2, 3, 4, 5, 7],
+    "crt_modulus": 420,
+    "gaussian_primary_primes": 25,
+    "eisenstein_primary_primes": 25
+  },
+  "panel2_params": {
+    "targets_per_curve": 100,
+    "hom_pairs_per_curve": 100,
+    "descent_orders": [2, 3, 5]
+  },
+  "panel3_params": {
+    "targets_per_curve": 1000,
+    "divisibility_orders": [2, 3, 4, 5, 7],
+    "character_orders": [2, 3, 4, 5],
+    "leakage_z_threshold": 4.0
+  },
+  "panel4_params": {
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4
+  }
+}

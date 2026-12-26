@@ -1,0 +1,204 @@
+schema: crypto.experiment/v1
+id: EXP-PKUM-001
+version: 1
+title: Galois cohomology, Hilbert-90, Kummer m-descent coboundaries, and F_{p^3} splitting-field vanishing wall on cold prime-order E(F_p)
+status: draft
+owner: antigravity-wave101b
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - galois-cohomology
+  - hilbert-90
+  - kummer-descent
+  - selmer-coboundary
+  - fp3-splitting-field
+  - lean4
+links:
+  protocol: research/prime_field_galois_cohomology_hilbert90_kummer_ec_20261225/PROTOCOL.md
+  results: research/prime_field_galois_cohomology_hilbert90_kummer_ec_20261225/REPORT.md
+question:
+  summary: >-
+    Methodically test and formally prove why Kummer m-descent (m in {2,3,4,5,7}),
+    Hilbert-90 norm-1 factorization, and even base-changing cold E(F_p) to its
+    full 2-torsion splitting field L = F_{p^3} collapse to the identically trivial
+    coboundary delta_m^L(Q) = 0 on every cold prime-order E(F_p) curve [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        On positive controls (24 primes / curves across 12..20b), do constructive
+        Hilbert-90 norm-1 factorization over F_{p^2}^* (24,000/24,000), Kummer
+        2-descent on full 2-torsion curves (2,400/2,400, MI_bc ~ 1.000 b, AUC = 1.000),
+        and Kummer 3-descent on rational 3-torsion curves (2,400/2,400, MI_bc ~ 1.585 b)
+        all succeed at 100.0% [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 16 cofactor curves with 6 | #E(F_p) (p == 1 mod 3, 12..20b), does combined
+        2+3 Kummer CRT extraction recover k mod 6 on 1,600/1,600 targets in O(log p)
+        (MI_bc ~ log2(6) = 2.585 b, OLS << 0.50) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On 28 cold prime-order E(F_p) curves (12..18b, 28,000 targets), does E(F_p)/mE(F_p)
+        collapse to {0} for all m in {2,3,4,5,7} (140/140 gcd=1, 28/28 irreducible cubic &
+        root-free psi_3, 28,000/28,000 universal m-divisibility), AND over the explicit cubic
+        splitting field L = F_{p^3} = F_p[t]/(t^3+at+b) does delta_2^L(R) hit both +1 and -1
+        on E(F_{p^3}) (28/28 curves) while vanishing to +1 identically on 28,000/28,000 cold
+        E(F_p) targets (0.000000 bits MI_bc & H) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Does W=16 negation Pollard rho verify 112/112 cold solves (OLS ~ 0.50, O(1) RAM),
+        and can extension-invariant Kummer vanishing, Hilbert-90 factorization, cubic norm
+        identity, cofactor parity/CRT, and concrete secp256k1 certification (m in {2..13})
+        be proved in >= 150 zero-sorry Core Lean 4 (v4.34.1) theorems [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Panel 1 verifies 24,000/24,000 exact O(1) Hilbert-90 factorizations, 2,400/2,400
+        exact Kummer 2-descent k mod 2 recoveries (MI_bc ~ 1.000 b, AUC = 1.000, call OLS = 0.0000),
+        and 2,400/2,400 exact Kummer 3-descent k mod 3 recoveries (MI_bc ~ 1.585 b, OLS <= 0.15) [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Panel 2 verifies 1,600/1,600 exact combined 2+3 Kummer CRT k mod 6 recoveries across
+        16 curves (12..20b, MI_bc ~ 2.585 b, OLS <= 0.15) [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        Panel 3A verifies 140/140 gcd(N,m)=1 for m in {2,3,4,5,7}, 28/28 irreducible cubics &
+        root-free psi_3, and 28,000/28,000 exact Q == [m]([m^{-1} mod N]Q) across all 5 m values [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q3]
+      text: >-
+        Panel 3B verifies 28/28 non-trivial delta_2^L on random R in E(F_{p^3}) (both +1 and -1)
+        while 28,000/28,000 cold E(F_p) targets yield delta_2^L(Q) == +1 identically (0 -1s,
+        H = 0.000000 b, MI_bc = 0.000000 b, 28,000/28,000 exact cubic norm checks) [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q4]
+      text: >-
+        Panel 4 W=16 negation Pollard rho verifies 112/112 cold solves (OLS in [0.42, 0.58],
+        O(1) RAM) while Kummer 2/3/6-descent and F_{p^3} 2-descent yield 0.000000 b and 0/28 solves [pcc:unverified].
+      confidence: 0.99
+    - id: P6
+      about: [Q4]
+      text: >-
+        Zero-dep Core Lean 4 (v4.34.1) compiles in < 15 s with >= 150 public constructive
+        theorems, 0 sorry, and [propext, Quot.sound] axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-galois-cohomology-hilbert90-kummer-ec-20261225
+paths:
+  root: research/prime_field_galois_cohomology_hilbert90_kummer_ec_20261225
+  out: research/prime_field_galois_cohomology_hilbert90_kummer_ec_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_galois_cohomology_hilbert90_kummer_ec_20261225/native/Cargo.toml
+    timeout_s: 60
+  - id: build-lean
+    title: Verify zero-dep Core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_galois_cohomology_hilbert90_kummer_ec_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, 3A, 3B, and 4 under benchrec
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_galois_cohomology_hilbert90_kummer_ec_20261225/native/target/release/prime_galois_kummer_ec_wall
+      - --seeds
+      - research/prime_field_galois_cohomology_hilbert90_kummer_ec_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-galois-cohomology-hilbert90-kummer-ec/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-galois-cohomology-hilbert90-kummer-ec/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        Panel 1 achieves 24,000/24,000 Hilbert-90, 2,400/2,400 Kummer 2-descent
+        (MI_bc ~ 1.000 b, AUC = 1.000), and 2,400/2,400 Kummer 3-descent (MI_bc ~ 1.585 b);
+        Panel 2 achieves 1,600/1,600 combined 2+3 Kummer CRT (MI_bc ~ 2.585 b, OLS <= 0.15) [pcc:unverified].
+      verdict: >-
+        Hilbert-90 and Kummer 2/3/6-descent positive controls calibrated and verified [pcc:unverified].
+    - id: R2
+      about: [Q3]
+      when: >-
+        On 28 cold prime-order curves (28,000 targets), Panel 3A confirms 140/140 gcd=1,
+        28/28 irreducible cubics & root-free psi_3, 28,000/28,000 universal m-divisibility,
+        and Panel 3B confirms 28/28 non-trivial delta_2^L on E(F_{p^3}) yet 28,000/28,000
+        identically +1 (H = 0.000000 b, MI_bc = 0.000000 b) on cold E(F_p) [pcc:unverified].
+      verdict: >-
+        Scoped negative result: Kummer m-descent and Hilbert-90 coboundaries vanish
+        identically on cold prime-order E(F_p) even after base-changing to the full
+        F_{p^3} 2-torsion splitting field [pcc:unverified].
+    - id: R3
+      about: [Q4]
+      when: >-
+        Panel 4 W=16 negation Pollard rho verifies 112/112 cold solves (OLS in [0.42, 0.58])
+        and Panel 5 Core Lean 4 v4.34.1 compiles in < 15 s with >= 150 public constructive
+        theorems, 0 sorry, and [propext, Quot.sound] axioms only [pcc:unverified].
+      verdict: >-
+        Extension-invariant Kummer vanishing, Hilbert-90 factorization, cubic norm identity,
+        and secp256k1 certification (m in {2..13}) formally proved in Core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1 Hilbert-90 (< 24,000/24,000), 2-descent (< 2,400/2,400), or 3-descent (< 2,400/2,400) failure.
+    - Any Panel 2 Kummer CRT failure (< 1,600/1,600).
+    - Any Panel 3B curve lacking both +1 and -1 on random E(F_{p^3}) points, or any -1 on cold E(F_p).
+    - Any unverified Pollard rho solve ([k_rec]G != Q) in Panel 4.
+    - Any sorry, custom axiom, native_decide, or Lean build failure in Panel 5.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_galois_cohomology_hilbert90_kummer_ec_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_galois_cohomology_hilbert90_kummer_ec_20261225/REPORT.md
+    - research/prime_field_galois_cohomology_hilbert90_kummer_ec_20261225/REPORT.svg
+    - research/prime_field_galois_cohomology_hilbert90_kummer_ec_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-galois-cohomology-hilbert90-kummer-ec
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

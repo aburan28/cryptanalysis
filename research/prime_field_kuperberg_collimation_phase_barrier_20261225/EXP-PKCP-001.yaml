@@ -1,0 +1,213 @@
+schema: crypto.experiment/v1
+id: EXP-PKCP-001
+version: 1
+title: Prime-field E(F_p) Kuperberg subexponential phase-collimation sieve dequantization obstruction and multi-level bit-cancellation barrier
+status: draft
+owner: antigravity-wave63d
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - kuperberg-sieve
+  - wagner-4tree
+  - phase-collimation
+  - lsb-cancellation
+  - lean4
+links:
+  protocol: research/prime_field_kuperberg_collimation_phase_barrier_20261225/PROTOCOL.md
+  results: research/prime_field_kuperberg_collimation_phase_barrier_20261225/REPORT.md
+question:
+  summary: >-
+    Test rigorously why Kuperberg's subexponential 2^(O(sqrt(log N))) phase-collimation
+    sieve and Wagner's O(N^(1/3)) bit-cancellation 4-tree succeed on linear Z/2^b Z
+    yet both classical dequantization attempts on prime-order E(F_p) — scalar [2^m]Q
+    collimation and multi-level x-coordinate LSB collimation — fail to leak parity,
+    inherit zero cancelled LSBs, and cannot break O(sqrt(N)) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do live exact complex-amplitude Kuperberg phase-qubit collimation on Z/2^b Z
+        (b in {12, 16, 20, 24, 28}) and classical Wagner 4-tree on Z/2^b Z
+        (b in {18, 21, 24, 27}) both achieve 100% exact recovery with decisively
+        sub-birthday scaling (<< 0.50) and 100% Level-1 LSB inheritance [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 24 prime-order E(F_p) curves (12..20b) vs 12 even-order positive controls
+        (2^r | #E), does [2^m] have 0 non-identity kernel points (100% bijection for
+        m=1..32) and zero parity/bit leakage in x([2^m]Q) calibrated against a
+        200-permutation null (max |pooled Z| < 2.0) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 24 prime-order E(F_p) curves (12..20b) and m in {4, 6, 8, 10} (>= 65,536
+        matched pairs per m), does Pr[2^m | x(R_1 +- R_2)] match 2^(-m) with
+        max |pooled Z| < 2.0, and on 64/64 verified cold solves (12..18b) does 2-level
+        x-collimation fail to beat O(sqrt(N)) and lose strictly to W=16 Pollard rho [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can Kuperberg phase-linearity soundness, odd-prime [2^m] bijectivity vs even-order
+        parity extraction, and short-Weierstrass x(P - Q) modular-inversion LSB scrambling
+        be proved constructively in zero-dep core Lean 4 v4.34.1 (>= 55 theorems, 0 sorry) [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Live complex-amplitude Kuperberg sieve achieves 80/80 exact parity recovery
+        (b in {12,16,20,24,28}) and 48/48 full-s recovery (b in {12,16,20}) with OLS
+        log2(Q) vs b slope < 0.35 (<< 0.50), linear in sqrt(b), beating 2^(b/2) by > 10x
+        at b=28 [pcc:unverified].
+      confidence: 0.98
+    - id: P2
+      about: [Q1]
+      text: >-
+        Classical Wagner 4-tree achieves 64/64 exact modular 4-sum solutions
+        (b in {18,21,24,27}) with 100% Level-1 LSB inheritance and OLS ops slope
+        in [0.30, 0.37] [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q2]
+      text: >-
+        Even-order positive control recovers 768/768 parities (100%, MI=1.0 bit),
+        while all 24 prime-order curves have 0 non-identity kernel points for [2^m]
+        (m=1..32) and max |pooled Z| < 2.0 across all 5 leakage metrics vs 200-perm null [pcc:unverified].
+      confidence: 0.96
+    - id: P4
+      about: [Q3]
+      text: >-
+        Across 72,000 matched pairs per m in {4,6,8,10} (288,000 total), Pr[2^m | x(R_1 +- R_2)]
+        matches 2^(-m) and unmatched control with max |pooled Z| < 2.0 [pcc:unverified].
+      confidence: 0.96
+    - id: P5
+      about: [Q3]
+      text: >-
+        Across 64/64 verified cold solves (12..18b), 2-level x-collimation scales at
+        OLS ops30 slope in [0.45, 0.58] (never sub-0.45), loses strictly to W=16 Pollard
+        rho (>= 1.5x overhead), and uses O(sqrt(N)) RAM vs < 2 KiB for rho [pcc:unverified].
+      confidence: 0.98
+    - id: P6
+      about: [Q4]
+      text: >-
+        lean/PrimeKuperbergCollimationBarrier.lean compiles under leanprover/lean4:v4.34.1
+        in < 15 s with >= 55 theorems, 0 sorry, zero native_decide, standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-kuperberg-collimation-phase-barrier-20261225
+paths:
+  root: research/prime_field_kuperberg_collimation_phase_barrier_20261225
+  out: research/prime_field_kuperberg_collimation_phase_barrier_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust Kuperberg/Wagner/EC collimation crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_kuperberg_collimation_phase_barrier_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_kuperberg_collimation_phase_barrier_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_kuperberg_collimation_phase_barrier_20261225/native/target/release/prime_kuperberg_collim
+      - --seeds
+      - research/prime_field_kuperberg_collimation_phase_barrier_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-kuperberg-collimation-phase-barrier/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-kuperberg-collimation-phase-barrier/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        Control 1A achieves 80/80 parity and 48/48 full-s exact recovery with OLS
+        log2(Q) vs b slope < 0.35 and > 10x birthday speedup at b=28; Control 1B achieves
+        64/64 exact 4-sums with 100% Level-1 LSB inheritance and OLS slope in [0.30, 0.37] [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: exact Kuperberg phase-collimation achieves
+        subexponential 2^(O(sqrt(b))) scaling and classical Wagner 4-tree achieves
+        O(N^(1/3)) via 100% Level-1 bit-cancellation inheritance [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Even-order controls recover 768/768 parities (100%), while all 24 prime-order
+        curves exhibit 0 non-identity kernel points for [2^m] (m=1..32) and
+        max |pooled Z| < 2.0 across all 5 leakage metrics vs 200-perm null [pcc:unverified].
+      verdict: >-
+        Obstruction #1 confirmed: odd-prime scalar collimation [2^m]Q is a bijection
+        with trivial kernel and leaks zero parity or bit information about k [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Across 72,000 matched pairs per m in {4,6,8,10}, Pr[2^m | x(R_1 +- R_2)] matches
+        2^(-m) with max |pooled Z| < 2.0, and across 64/64 verified cold solves 2-level
+        x-collimation fails to beat O(sqrt(N)) and loses strictly to W=16 Pollard rho [pcc:unverified].
+      verdict: >-
+        Obstruction #2 confirmed: short-Weierstrass modular inversion scrambles all
+        cancelled LSBs (zero carry-over), collapsing multi-level x-collimation to
+        >= O(sqrt(N)) with strict overhead vs O(1)-RAM Pollard rho [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 55 constructive theorems,
+        0 sorry, zero native_decide, and standard axioms only [pcc:unverified].
+      verdict: >-
+        Kuperberg phase-linearity, odd-prime [2^m] bijectivity, and Weierstrass
+        x(P - Q) LSB scrambling certified constructively in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Kuperberg single-bit or full-s extraction error or phase coherence drift >= 1e-10.
+    - Any Wagner 4-tree sum verification error or Level-1 inheritance < 100%.
+    - Any even-order parity failure or any non-identity kernel point of [2^m] on prime-order curves.
+    - Any cold ECDLP solve failing [k_rec]G==Q verification.
+    - Any sorry, custom axiom, or native_decide in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_kuperberg_collimation_phase_barrier_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_kuperberg_collimation_phase_barrier_20261225/REPORT.md
+    - research/prime_field_kuperberg_collimation_phase_barrier_20261225/REPORT.svg
+    - research/prime_field_kuperberg_collimation_phase_barrier_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-kuperberg-collimation-phase-barrier
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

@@ -1,0 +1,25 @@
+{
+  "target_id": "blind-3",
+  "panel_sha256": "1b3fa05ba1d71702c1ff939efa11a84fdb708f3a9125002cc585db63a21cd27a",
+  "binary_sha256": "32b27593e608e683bf3601e29a5413a25cb3bf782f3d24b49c629931c7124b9a",
+  "command": [
+    "timeout",
+    "35s",
+    "/workspace/scratch/cryptanalysis/.resume/three-leaf-ordinary-cold-target/release/examples/ecc2k130_two_arm_ordinary",
+    "query-three-leaf",
+    "/workspace/scratch/cryptanalysis/suite/docs/ic/runs/ecc2k130-two-arm-ordinary-20261225/panel.json",
+    "blind-3",
+    "/workspace/scratch/cryptanalysis/.resume/three-leaf-ordinary/blind-3.result.json"
+  ],
+  "status": "timeout",
+  "returncode": 124,
+  "wall_s": 35.07172531299875,
+  "child_user_s": 33.209033999999996,
+  "child_sys_s": 1.718524,
+  "peak_child_rss_kb": 917876,
+  "address_space_cap_bytes": 4294967296,
+  "wall_cap_s": 35,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "deb8646a9522cc354b998bd5ff850a640bd3e1497752b163b975916e3fc00719",
+  "result_sha256": null
+}

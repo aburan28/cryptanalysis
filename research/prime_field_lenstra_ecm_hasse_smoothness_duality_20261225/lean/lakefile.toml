@@ -1,0 +1,6 @@
+name = "lenstraEcmHasseSmoothnessDuality"
+version = "0.1.0"
+defaultTargets = ["LenstraEcmHasseSmoothnessDuality"]
+
+[[lean_lib]]
+name = "LenstraEcmHasseSmoothnessDuality"

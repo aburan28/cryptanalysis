@@ -1,0 +1,156 @@
+{
+  "branch": "research/prime-dixon-resultant-semaev-20261225",
+  "closed_utc": "2026-12-25T20:26:31+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_dixon_resultant_semaev_20261225/native/target/release/prime_dixon_semaev",
+        "--seeds",
+        "research/prime_field_dixon_resultant_semaev_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-dixon-resultant-semaev/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T20:23:05+00:00",
+      "wall_s": 15.7
+    }
+  ],
+  "commit": "4701219ed5c25c75ecdf2e944aa519a4743eb285",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T20:23:04+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-dixon-resultant-semaev"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T2023Z-prime-dixon-resultant-semaev",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "pos_control_wall_speedup",
+      "note": "Mean bidegree-(2,2) Rust Bezout/Dixon wall speedup vs msolve 0.11.0 F4 (8/8 exact parity, 2x2 vs 90 cells)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2815.6
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "m2_dixon_fmul_slope",
+      "note": "m=2 Semaev (S_3+f_B) Dixon OLS fmul slope (R^2=0.9937, B=12->16 local 3.10) vs O(|B|) MITM slope 0.9996",
+      "reference": 0.9996,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.5405
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "m2_b16_dixon_over_mitm_fmul",
+      "note": "m=2 |B|=16 mean Dixon fmul (84375) / MITM fmul (1848); 13.9x smaller peak cells than msolve F4",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 45.67
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "m3_raw_dixon_fmul_slope",
+      "note": "m=3 raw trivariate Dixon (|B|^2+16) OLS fmul slope vs O(|B|^2) MITM 1.7294 (6097x at |B|=8)",
+      "reference": 1.7294,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "ratio",
+      "value": 5.3372
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "m3_sym_dixon_fmul_slope",
+      "note": "m=3 symmetric (e_1,e_2,e_3) Dixon OLS fmul slope (R^2=0.9999; 85.9x MITM at |B|=8)",
+      "reference": 1.7294,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "ratio",
+      "value": 4.9568
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "m3_b8_sym_cell_compression",
+      "note": "m=3 |B|=8 symmetric Dixon (16x18=288 cells) peak-cell compression vs raw msolve 0.11.0 F4 (282263 cells)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 980.1
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "pollard_rho_18b_s",
+      "note": "18b W=16 Pollard rho S_rho (112/112 verified, overall mean 2.1435) vs m=2 E2E Dixon S=3.20e6",
+      "reference": 3202484.02,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "S",
+      "value": 1.9499
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end Rust + msolve 0.11.0 benchmark wall time (Panels 1+2)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 15.6964
+    }
+  ],
+  "problem": "ecdlp:prime-dixon-resultant-semaev",
+  "raw": [
+    {
+      "bytes": 42235,
+      "path": "benchmarks/20261225-prime-dixon-resultant-semaev/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/c6/c6f4005cf4582ca6a0d9432e281f4399ac8b9cb67f0eb0408f79fffaa563d49c",
+      "sha256": "c6f4005cf4582ca6a0d9432e281f4399ac8b9cb67f0eb0408f79fffaa563d49c",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_dixon_resultant_semaev_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_dixon_resultant_semaev_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-dixon-resultant-semaev",
+  "status": "measured",
+  "summary": "Wave 55A prime-field Dixon/Bezout resultant matrix elimination for Semaev S_3/S_4: 8/8 bidegree-(2,2) pos control (2815.6x wall vs msolve), 40/40 m=2 (13.9x cell cut vs msolve, 45.7x slower than MITM at B=16), 18/18 m=3 raw+sym (980.1x cell cut via symmetric Dixon, 85.9x..6097x slower than MITM at B=8), 112/112 verified W=16 Pollard rho (12..18b), and 60-theorem zero-dep Lean 4 v4.34.1 barrier proof",
+  "validation": null
+}

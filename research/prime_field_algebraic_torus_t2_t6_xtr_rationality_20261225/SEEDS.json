@@ -1,0 +1,49 @@
+{
+  "study_id": "PRIME-ALGEBRAIC-TORUS-T2-T6-XTR-RATIONALITY-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T21:15:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612257204,
+  "streams": {
+    "prime_gen": 202612257211,
+    "curve_gen": 202612257212,
+    "panel1a_cayley_xtr": 202612257221,
+    "panel1b_targets": 202612257222,
+    "panel1b_t2_ic": 202612257223,
+    "panel1b_t2_rho": 202612257224,
+    "panel2_norm_smooth": 202612257231,
+    "panel2_hom_audit": 202612257232,
+    "panel2_cyclotomic_curves": 202612257233,
+    "panel3_targets": 202612257241,
+    "panel3_t2_ic": 202612257242,
+    "panel3_t2_rho": 202612257243,
+    "panel3_ec_rho": 202612257244
+  },
+  "panel1a_params": {
+    "bit_schedule": [16, 18, 20, 22, 24, 26, 28],
+    "cayley_samples_per_bit": 2000,
+    "xtr_steps_per_bit": 500,
+    "xtr_generators_per_bit": 4
+  },
+  "panel1b_params": {
+    "bit_schedule": [16, 18, 20, 22, 24, 26, 28, 30],
+    "targets_per_bit": 4,
+    "rho_walk_width": 16,
+    "rho_table_size": 32
+  },
+  "panel2_params": {
+    "bit_schedule": [16, 18, 20, 22, 24, 26, 28],
+    "u_grid": [2, 3, 4],
+    "smooth_samples_per_bit": 20000,
+    "hom_triples_per_bit": 20000,
+    "cyclotomic_bit_schedule": [16, 18, 20, 22, 24, 25, 26, 28],
+    "cyclotomic_curves_per_bit": 8,
+    "cyclotomic_degrees": [1, 2, 3, 4, 6, 12]
+  },
+  "panel3_params": {
+    "bit_schedule": [16, 18, 20, 22, 24, 26, 28],
+    "targets_per_bit": 4,
+    "rho_walk_width": 16,
+    "rho_table_size": 32
+  }
+}

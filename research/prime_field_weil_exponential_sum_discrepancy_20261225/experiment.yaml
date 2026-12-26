@@ -1,0 +1,216 @@
+schema: crypto.experiment/v1
+id: EXP-PWED-001
+version: 1
+title: Weil-Bombieri exponential sums, 2D Weyl spectrum, and Erdos-Turan-Koksma discrepancy on prime-order E(F_p)
+status: draft
+owner: antigravity-wave69d
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - weil-bombieri
+  - exponential-sums
+  - weyl-discrepancy
+  - kohel-shparlinski
+  - jacobi-sums
+  - lean4
+links:
+  protocol: research/prime_field_weil_exponential_sum_discrepancy_20261225/PROTOCOL.md
+  results: research/prime_field_weil_exponential_sum_discrepancy_20261225/REPORT.md
+question:
+  summary: >-
+    Test whether the 2D joint discrete-logarithm graph {(k/N, x([k]G)/p)} of cold
+    prime-order E(F_p) exhibits any excess 2D Weyl exponential-sum resonance,
+    incomplete Kohel-Shparlinski cancellation anomaly, or 2D Erdos-Turan-Koksma
+    discrepancy deviating from matched uniform random permutations, or whether uniform
+    square-root cancellation locks every character-sum distinguisher at Omega(sqrt(N))
+    [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do Panel 1 positive controls verify 24/24 exact CM Gauss/Jacobi Frobenius trace
+        recovery on j in {0, 1728}, 16/16 exact 1.0000 2D Weyl resonance spikes on linear
+        and live Hensel-lifted Smart anomalous curves, and 100% sharp Weil-Bombieri
+        complete exponential-sum compliance across 24 curves (10..13b) [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 16 cold prime-order E(F_p) curves (9..12b), do all 16,384 exact 2D Weyl
+        sums W(u,v), KxK box and anchored star discrepancies, toroidal 2D nearest-neighbor
+        spacings, and 6,144 incomplete Kohel-Shparlinski additive and Legendre sums match
+        random permutation nulls with max |Z| < 2.0 [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Does a live 2D-Weyl peak-search phase correlator solve 40/40 linear/Smart controls
+        at M=4 samples yet fail on 40 cold E(F_p) targets (10..14b) with SNR ~ sqrt(M/N),
+        while W=16 Pollard rho verifies 64/64 solves (12..20b) at alpha_rho ~ 0.50, and
+        can >= 65 theorems be proved in zero-dep core Lean 4 v4.34.1 [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Exact integer Jacobi sums recover 24/24 CM Frobenius traces on j in {0, 1728}
+        (10..15b) with |J|^2 == p and Gauss-Jacobi product error < 1e-9 [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: >-
+        All 16 linear and Smart anomalous controls hit |W(u,-a*u)|/(N-1) == 1.000000
+        (>30 sigma at 10b, >50 sigma at 12b) and macroscopic 2D box discrepancy
+        D_K >> 1/sqrt(N) [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q1]
+      text: >-
+        All 24 prime-order curves (10..13b, 3,072 complete sums) satisfy 100% Hasse
+        (|t_E|<=2*sqrt(p)) and sharp Bombieri bounds (|S(a,0)|<=3*sqrt(p),
+        |S(0,b)|<=4*sqrt(p)) [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q2]
+      text: >-
+        Across 16 cold prime-order E(F_p) curves (16,384 exact 2D Weyl sums), mean
+        |W(u,v)|/sqrt(N-1) matches Rayleigh 0.8862, L^2 energy matches 1.000, and pooled
+        Z-scores vs 384 matched permutations satisfy max |Z| < 2.0 [pcc:unverified].
+      confidence: 0.97
+    - id: P5
+      about: [Q2]
+      text: >-
+        KxK box discrepancy (K in {4, 8, 16}), anchored star discrepancy D_M^*, and
+        toroidal 2D nearest-neighbor spacing match permutation nulls with max |Z| < 2.0
+        [pcc:unverified].
+      confidence: 0.96
+    - id: P6
+      about: [Q2]
+      text: >-
+        Incomplete Kohel-Shparlinski additive sums (Rayleigh 0.8862) and multiplicative
+        Legendre sums (half-normal 0.7979) across M in {N^0.25, N^0.50, N^0.75} match
+        permutation nulls with max |Z| < 2.0 [pcc:unverified].
+      confidence: 0.97
+    - id: P7
+      about: [Q3]
+      text: >-
+        Live 2D-Weyl phase correlator recovers 40/40 linear/Smart controls at M=4 while
+        failing on cold E(F_p) (SNR < 1 at M<=N^0.50), whereas cold W=16 Pollard rho
+        verifies 64/64 solves (12..20b) with OLS slope in [0.44, 0.56] [pcc:unverified].
+      confidence: 0.98
+    - id: P8
+      about: [Q3]
+      text: >-
+        lean/WeilExponentialSumDiscrepancy.lean builds under leanprover/lean4:v4.34.1 in
+        < 15 s with >= 65 constructive theorems, 0 sorry, and standard axioms only
+        [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-weil-exponential-sum-discrepancy-20261225
+paths:
+  root: research/prime_field_weil_exponential_sum_discrepancy_20261225
+  out: research/prime_field_weil_exponential_sum_discrepancy_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust Weil/Weyl/discrepancy crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_weil_exponential_sum_discrepancy_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_weil_exponential_sum_discrepancy_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_weil_exponential_sum_discrepancy_20261225/native/target/release/prime_weil_exp_discrepancy
+      - --seeds
+      - research/prime_field_weil_exponential_sum_discrepancy_20261225/SEEDS.json
+      - --out
+      - research/prime_field_weil_exponential_sum_discrepancy_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_weil_exponential_sum_discrepancy_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        24/24 CM Jacobi traces recover exact t_E, 16/16 linear and Smart anomalous controls
+        hit |W(u,-a*u)|/(N-1) == 1.000000 with macroscopic box discrepancy, and 100% of
+        3,072 Weil-Bombieri complete sums satisfy sharp Bombieri bounds [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: exact character-sum identities, linear/anomalous 2D
+        Weyl resonance, and Weil-Bombieri bounds are all live and calibrated [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Across 16 cold prime-order E(F_p) curves, all 2D Weyl spectrum, KxK box/star
+        discrepancy, 2D nearest-neighbor spacing, and incomplete Kohel-Shparlinski additive
+        and Legendre metrics match matched random permutations with max |Z| < 2.0 and 0
+        resonance spikes [pcc:unverified].
+      verdict: >-
+        Uniform square-root cancellation confirmed: cold prime-order E(F_p) 2D discrete-log
+        graphs are indistinguishable from random permutations under Weyl and discrepancy
+        statistics [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Live 2D-Weyl phase correlator solves 40/40 controls at M=4 yet collapses on cold
+        E(F_p) with SNR ~ sqrt(M/N), W=16 Pollard rho verifies 64/64 solves with slope in
+        [0.44, 0.56], and Lean 4 proves >= 65 theorems with 0 sorry [pcc:unverified].
+      verdict: >-
+        Analytic character-sum distinguisher floor Omega(sqrt(N)) confirmed both empirically
+        and formally in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Control 1A CM Jacobi trace mismatches direct point count or |J|^2 != p.
+    - Any Control 1B linear or Smart anomalous lift fails exact resonance |W|/(N-1) == 1.0000.
+    - Any Control 1C complete sum violates sharp Weil-Bombieri bounds.
+    - Any Panel 3 Pollard rho solve fails [k_rec]G == Q verification.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_weil_exponential_sum_discrepancy_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_weil_exponential_sum_discrepancy_20261225/REPORT.md
+    - research/prime_field_weil_exponential_sum_discrepancy_20261225/REPORT.svg
+    - research/prime_field_weil_exponential_sum_discrepancy_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-weil-exponential-sum-discrepancy
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

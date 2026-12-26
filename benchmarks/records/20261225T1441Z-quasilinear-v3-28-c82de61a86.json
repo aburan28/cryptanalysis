@@ -34,9 +34,54 @@
     "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
   },
   "id": "20261225T1441Z-quasilinear-v3-28-c82de61a86",
-  "metrics": [],
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 40,
+      "name": "admitted_cells",
+      "note": "clean complete total-work admission",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 40,
+      "name": "cap_exceeded_cells",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 40.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 40,
+      "name": "repeatable_cells",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 40.0
+    }
+  ],
   "problem": "quasilinear-relations-corrected-v3",
-  "raw": [],
+  "raw": [
+    {
+      "bytes": 13727167,
+      "path": "research/quasilinear_relations_20261224/data/v3-28-20261225T1441Z.tar.gz",
+      "s3_uri": "s3://clyde-frog/artifacts/quasilinear-relations-20261224-v3/packages/v3-28-20261225T1441Z.tar.gz",
+      "sha256": "1af3e350ccbdd9f348e0d95696de9f0bc1c0599777aaf1988bb96d18e155d23e",
+      "uploaded": false
+    }
+  ],
   "repo": "cryptanalysis",
   "reports": {
     "pdf": null,

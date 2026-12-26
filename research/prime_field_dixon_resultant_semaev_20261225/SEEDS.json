@@ -1,0 +1,42 @@
+{
+  "study_id": "PRIME-DIXON-RESULTANT-SEMAEV-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T20:10:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612255501,
+  "streams": {
+    "panel1_bidegree_pos_control": 202612255511,
+    "panel1_curve_gen": 202612255512,
+    "panel1_fb_gen": 202612255513,
+    "panel1_target_gen": 202612255514,
+    "panel1_cz_rng": 202612255515,
+    "panel2_curve_gen": 202612255521,
+    "panel2_fb_gen": 202612255522,
+    "panel2_target_gen": 202612255523,
+    "panel2_cz_rng": 202612255524,
+    "panel2_rho_curve_gen": 202612255531,
+    "panel2_rho_targets": 202612255532,
+    "panel2_rho_walks": 202612255533
+  },
+  "panel1_pos_control": {
+    "primes": [307, 1009, 4099, 16381],
+    "instances_per_prime": 2,
+    "bidegree": [2, 2]
+  },
+  "panel1_m2_semaev": {
+    "primes": [307, 1009, 4099, 16381],
+    "factor_base_sizes": [4, 6, 8, 12, 16],
+    "targets_per_cell": 2
+  },
+  "panel2_m3_semaev": {
+    "primes": [307, 1009, 4099],
+    "factor_base_sizes": [4, 6, 8],
+    "targets_per_cell": 2
+  },
+  "panel2_pollard_rho": {
+    "bit_lengths": [12, 13, 14, 15, 16, 17, 18],
+    "curves_per_bit": 4,
+    "targets_per_curve": 4,
+    "walk_width": 16
+  }
+}
