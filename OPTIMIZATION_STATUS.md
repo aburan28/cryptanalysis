@@ -1420,6 +1420,122 @@ measurement loop shrank on the run paths; algorithm, answer, S and
 verified replay unchanged). Ratchet: the in-memory IC pipeline is
 ~97.9% fewer instructions per run than increment 2 at the profiled size.
 
+## Increment 24 (2026-12-20): the word-XOR calibration drops to 16 reps on the run paths (PR #3132, stacked on increment 23 / PR #3130)
+
+**Question:** `calibrate_word_xor` ran 200 reps × 4096 words (~4.8M ≈
+2.9% of the run) measuring `ns_per_word_xor` — which no conversion
+consumes on the binary/prime run paths (the same situation as
+`ns_per_double` in increment 14: `GroupOps::gae()` counts group ops
+directly; the pin table may rebind the value; the report does not carry
+it).
+
+**Change:** `calibrate_word_xor` is parameterised by rep count: the run
+paths (`ic_run`, `run_prime_instance`, `calibrate_binary`, the bench
+command) pass 16; `koblitz_symmetrised`, which reports the ratio as a
+diagnostic, keeps 200 (unchanged behaviour).
+
+**Measured (degree 23, same toolchain, 5 runs):**
+
+| arm | instructions | S | verified |
+|---|---|---|---|
+| increment 23 | 165.9M – 166.6M | 1.119e3 | true |
+| **increment 24** | **161.4M – 162.2M (median 161.4M)** | 1.119e3 (bit-identical) | true |
+| **reduction** | **~3.1%** | unchanged | |
+
+Degree 13: 21.4M (down from 25.8M — the calibration cuts land harder at
+the small degree). Cumulative from increment 2: ~7.68B → ~161.4M ≈
+**97.9%**.
+
+**Correctness:** 242 tests pass; the `KIC_SCAN_SIMD=0` scalar control
+still recovers the log; clippy-neutral (42 pre-existing `-D warnings`,
+0 added). S is unaffected by construction: no conversion divides by
+`ns_per_word_xor` on the run paths.
+
+**Files changed:**
+- `suite/src/cryptanalysis/ic_boundary.rs` — `calibrate_word_xor(reps)`;
+  the run-path call sites pass 16.
+- `suite/src/cryptanalysis/ic_run.rs`, `suite/src/cli/tools/ic/bench.rs`
+  — 16 reps.
+- `suite/src/cryptanalysis/koblitz_symmetrised.rs` — 200 reps (unchanged).
+
+**Class:** engineering (instructions fell ~3.1%; an unconsumed
+measurement loop shrank on the run paths; algorithm, answer, S and
+verified replay unchanged). Ratchet: the in-memory IC pipeline is
+~97.9% fewer instructions per run than increment 2 at the profiled size.
+
+## Increment 25 (2026-12-20): kernel reads the prepared SoA arrays directly — NULL RESULT, reverted
+
+**Question:** `extract_soa` was 10.8% of the run — the per-point qx/qy
+scratch copies. Could the kernel read its qx/qy lanes straight from the
+prepared `minus_x`/`minus_y` arrays (padded to whole vectors in
+`prepare`), so the copies disappear?
+
+**Implemented (then reverted):** prepare pads the SoA copies by 8;
+`add_many_lazy_soa_x` takes the padded slices + an explicit `n`;
+`check_and_form_dens` replaces the copy + dens extraction; decompose
+passes the padded slices. 160 tests passed before the revert.
+
+**Result: null** — 161.3M vs increment 24's 161.4M (within hash-order
+noise). The profile explains it: `check_and_form_dens` shrank as planned
+(18.0M → 5.4M), but `kernel` grew (57.2M → 71.6M) — its qx/qy reads now
+hit the 66KB `minus_x`/`minus_y` working set instead of the L1-hot 2KB
+scratch slice. The copies were effectively free (L1-hot stores); removing
+them moved the cost into the kernel's loads.
+
+**Class:** null result (recorded per the success criterion; the ratchet
+is unchanged at increment 24: ~97.9% fewer instructions per run than
+increment 2 at the profiled size).
+
+## Increment 26 (2026-12-20): the deterministic T2 rootfinder wired into the M31 prime pipeline's root-splitting step (PR #3168, stacked on the increment-25 record branch)
+
+**Note: this is prime-pipeline work, not a binary-pipeline instruction
+increment** — the binary ratchet is unchanged at increment 24 (~97.9% vs
+increment 2). Requested alongside the binary wall report ("what about
+rootfind"): the `t2_rootfind` module (deterministic root splitting over
+F_p through the norm-one torus T2, promoted from the workspace trunk)
+was tested, found unwired, and wired into the one pipeline that does
+univariate root splitting over a smooth p+1.
+
+**The measurement (M31, planted roots × irreducible noise — the shape
+the resultant pipeline's Stage-C back-substitution sees; both splitters
+find identical roots; comparison test `t2_vs_cantor_zassenhaus_on_m31`):**
+
+| degree | C-Z muls | T2 TOT + Frobenius | C-Z wall | T2 wall |
+|---|---|---|---|---|
+| 4 | 46,695 | 3,699 + 60 | 54 µs | 75 µs |
+| 16 | 469,900 | 55,189 + 60 | 468 µs | 481 µs |
+| 32 | 1,648,235 | 216,706 + 60 | 1.63 ms | 1.65 ms |
+| 64 | 6,227,195 | 846,128 + 60 | 5.91 ms | 5.22 ms |
+| 100 | 14,759,740 | 2,021,276 + 60 | 12.14 ms | 10.83 ms |
+
+T2 charges **7–13× fewer field multiplications at every degree** (the
+protocol-relevant metric — S is op-count-based), is **deterministic**
+(C-Z has a random-retry loop), and is faster on wall at degrees ≥ 64;
+a wash below (T2's fixed ~60 Frobenius products dominate small inputs).
+
+**The wiring:** `T2Splitter::mersenne_splitter(p)` returns the explicit
+Mersenne instance (Lucas–Lehmer generator, no search) exactly when
+p + 1 is a power of two — M31 yes, P-256 no (p + 1 = 2^96 × odd, not
+smooth) — and `Fp64Field::poly_roots_counted` tries it first, charging
+the descent's F_p multiplications (`cf + cgf`) plus the Frobenius
+products in the same units and at the same `adds = muls / 2` convention
+as the C-Z path; every other prime keeps the randomized splitter. The
+wired path is verified against C-Z (`m31_rootfind_t2_matches_cantor_zassenhaus_with_fewer_ops`:
+same roots, fewer charged muls). 19 + 14 module tests pass; clippy-neutral.
+
+**Class:** stage improvement (the root-splitting step charges 7–13×
+fewer counted field multiplications on M31 and becomes deterministic;
+the algorithm, the roots and the answer are unchanged). The end-to-end
+S impact on the prime pipeline is unmeasured — the module is test-driven
+(no CLI cell); recorded as an open thread.
+
+**Files changed:**
+- `suite/src/cryptanalysis/t2_rootfind.rs` — `mersenne_splitter(p)`;
+  the comparison test.
+- `suite/src/cryptanalysis/m31_p256_resultant_multiradix_ic.rs` —
+  `Fp64Field::poly_roots_counted` tries the T2 descent first (Mersenne
+  primes only), honest cost charging; the wired-path test.
+
 ## Next Optimization Targets
 
 Corrected by the increment-2 profile (batch inversion is NOT the bottleneck — 3.2% of
