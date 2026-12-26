@@ -1,0 +1,66 @@
+{
+  "study_id": "PRIME-HECKE-OPERATORS-MODULAR-CORRESPONDENCE-T_ELL-EC-WALL-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T16:50:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 2026122510603,
+  "streams": {
+    "panel1b_cz_poly": 2026122510611,
+    "panel2a_ord_curves": 2026122510621,
+    "panel2a_points": 2026122510622,
+    "panel2b_cm_curves": 2026122510623,
+    "panel2b_cm_targets": 2026122510624,
+    "panel2b_cm_rho": 2026122510625,
+    "panel3_cold_curves": 2026122510631,
+    "panel3_targets": 2026122510632,
+    "panel3_cz_poly": 2026122510633,
+    "panel4_e2e_targets": 2026122510641,
+    "panel4_rho_e0": 2026122510642,
+    "panel4_rho_e1": 2026122510643
+  },
+  "panel1_params": {
+    "cremona_labels": [
+      "11a1", "14a1", "15a1", "17a1", "19a1", "20a1",
+      "21a1", "24a1", "26a1", "27a1", "32a1", "37a1"
+    ],
+    "max_prime_trace": 97,
+    "q_expansion_terms": 60,
+    "hecke_primes": [2, 3, 5, 7],
+    "brandt_primes": [37, 43, 47, 53, 59, 67, 71, 79, 83, 89, 101, 107]
+  },
+  "panel2_params": {
+    "velu_curve_bits": [
+      12, 13, 14, 15, 16, 17, 18, 15,
+      12, 13, 14, 15, 16, 17, 18, 16,
+      12, 13, 14, 15, 16, 17, 18, 17
+    ],
+    "velu_degrees": [
+      2, 2, 2, 2, 2, 2, 2, 2,
+      3, 3, 3, 3, 3, 3, 3, 3,
+      5, 5, 5, 5, 5, 5, 5, 5
+    ],
+    "velu_points_per_curve": 100,
+    "cm_j0_curve_bits": [12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 18],
+    "cm_check_points_per_curve": 100,
+    "cm_rho_targets_per_curve": 8
+  },
+  "panel3_params": {
+    "cold_curve_bits": [
+      12, 12, 12, 12,
+      13, 13, 13, 13,
+      14, 14, 14, 14,
+      15, 15, 15, 15,
+      16, 16, 16, 16,
+      17, 17, 17, 17,
+      18, 18, 18, 18
+    ],
+    "elkies_candidate_primes": [3, 5, 7, 11],
+    "targets_per_curve": 1000,
+    "mi_bins": 8,
+    "multihop_depth": 3
+  },
+  "panel4_params": {
+    "e2e_targets_per_curve": 4,
+    "rho_walk_width": 16
+  }
+}
