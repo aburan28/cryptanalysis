@@ -1,0 +1,84 @@
+{
+  "branch": "research/prime-ai-ggm-precomputation-rainbow-st2-20261225",
+  "closed_utc": "2026-12-26T07:05:07+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_ai_ggm_precomputation_rainbow_st2_20261225/native/target/release/prime_ai_ggm_rainbow",
+        "--seeds",
+        "research/prime_field_ai_ggm_precomputation_rainbow_st2_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-ai-ggm-precomputation-rainbow-st2/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T07:02:46+00:00",
+      "wall_s": 0.741
+    }
+  ],
+  "commit": "ce0f753fb07b1a2620cfb448ae90fb0c188b024e",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T07:02:46+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-ai-ggm-precomputation-rainbow-st2"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0702Z-prime-ai-ggm-precomputation-rainbow-st2",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 4,
+      "name": "p1_b18_rainbow_online_speedup",
+      "note": "18b Rainbow online group_ops speedup vs cold W=16 <-1>-rho",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 4.1591
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 128,
+      "name": "p2_small_x_st_over_n",
+      "note": "Globally smallest-x index table mean S*T/N across 128 cells (zero coordinate shortcut)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.949
+    }
+  ],
+  "problem": "ecdlp:prime_ai_ggm_precomputation_rainbow_st2",
+  "raw": [
+    {
+      "bytes": 103689,
+      "path": "benchmarks/20261225-prime-ai-ggm-precomputation-rainbow-st2/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/32/3243fec0a35e8958d5d78b2d764c02c076405effdc51bf76a174ef5e62484ec0",
+      "sha256": "3243fec0a35e8958d5d78b2d764c02c076405effdc51bf76a174ef5e62484ec0",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_ai_ggm_precomputation_rainbow_st2_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_ai_ggm_precomputation_rainbow_st2_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-ai-ggm-precomputation-rainbow-st2",
+  "status": "measured",
+  "summary": "AI-GGM S*T^2=Omega(N) & Rainbow/Hellman/Kuhn-Struik audit (9,636/9,636 verified, 0.741s clean-tree): live 4.16x 18b online Rainbow speedup (slope 0.277 vs rho 0.506), 0 S*T^2 & 0 P+T violations, 32/32 single-target total loss, 50/50 Kuhn-Struik multi-target dominance, 118 Lean 4 theorems (0 sorry) [pcc:unverified]",
+  "validation": null
+}

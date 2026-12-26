@@ -1,0 +1,54 @@
+{
+  "study_id": "PRIME-MONSKY-WASHNITZER-FROBENIUS-COLEMAN-LIFT-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T05:45:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612257403,
+  "streams": {
+    "panel1a_kedlaya_curves": 202612257411,
+    "panel1b_anomalous_curves": 202612257412,
+    "panel1b_anomalous_targets": 202612257413,
+    "panel2_ordinary_curves": 202612257421,
+    "panel2_teichmuller_pairs": 202612257422,
+    "panel2_perturbation_points": 202612257423,
+    "panel3_rho_curves": 202612257431,
+    "panel3_rho_targets": 202612257432,
+    "panel3_rho_walks": 202612257433
+  },
+  "panel1a_primes": [
+    11, 13, 17, 19, 23, 29, 31, 37, 41, 43,
+    53, 61, 71, 83, 97, 113, 131, 163, 199, 251
+  ],
+  "panel1a_params": {
+    "k_precision": 3,
+    "work_precision": 8,
+    "binomial_terms": 5
+  },
+  "panel1b_anomalous_bits": [
+    10, 11, 12, 13, 14, 15, 16, 17, 18, 18, 19, 20
+  ],
+  "panel1b_params": {
+    "k_precision": 2,
+    "additivity_pairs_per_curve": 100,
+    "targets_per_curve": 10
+  },
+  "panel2_curve_bits": [
+    10, 10, 11, 11, 12, 12, 13, 13,
+    14, 14, 15, 15, 16, 16, 17, 18
+  ],
+  "panel2_params": {
+    "k_precision": 3,
+    "hom_pairs_per_curve": 200,
+    "points_per_curve_recipe": 512,
+    "lift_recipes": ["min_x", "centered_x", "unit_root_aligned"],
+    "mi_bins": 8
+  },
+  "panel3_curve_bits": [
+    12, 12, 12, 14, 14, 14, 16, 16,
+    16, 16, 18, 18, 18, 20, 20, 20
+  ],
+  "panel3_params": {
+    "targets_per_curve": 4,
+    "rho_walk_width": 16
+  }
+}

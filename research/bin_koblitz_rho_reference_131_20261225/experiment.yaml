@@ -1,0 +1,191 @@
+schema: crypto.experiment/v1
+id: EXP-BKRR-001
+version: 1
+title: Matched strong Koblitz rho reference, W=32..1024 batched step pricing, Poly vs ONB-II canonicalisation, and live ECC2K-130 signed-Frobenius walk audit
+status: draft
+owner: antigravity-wave62b
+created: "2026-12-25"
+tags:
+  - binary-koblitz
+  - pollard-rho
+  - signed-frobenius
+  - ecc2k-130
+  - onb-ii
+  - montgomery-batching
+  - prime-field-parity
+  - lean4
+links:
+  protocol: research/bin_koblitz_rho_reference_131_20261225/PROTOCOL.md
+  results: research/bin_koblitz_rho_reference_131_20261225/REPORT.md
+question:
+  summary: >-
+    Resolve and close LEAD-ICB-koblitz-rho-reference by running plain_parallel_rho,
+    negation_only_rho, signed_frob_strong_rho_w32, and signed_frob_strong_rho_w1024 on
+    identical seeded Table A Koblitz targets (n in {23, 29, 37, 43}) in the same process,
+    quantifying Poly131 vs ONB-II canonicalisation speedup and verifying a live 131-bit
+    ECC2K-130 signed-Frobenius walk, auditing prime-field E(F_p) W=16..1024 batch-pricing
+    parity, and certifying >= 55 zero-sorry Lean 4 theorems [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        On identical seeded E_0(F_{2^n}) (n in {23, 29, 37, 43}) targets, does the
+        equivariant <-1, tau> signed-Frobenius walk achieve the exact sqrt(2n) step
+        reduction vs plain_parallel_rho, and how much does W=32 -> 64 -> 1024 Montgomery
+        batching reduce canonical fmul/step [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On ECC2K-130 (n=131), does ONB-II (2n+1=263, rotl_131 squaring) satisfy 100%
+        exact Poly131 isomorphism, accelerate signed-Frobenius canonicalisation by
+        >= 3x..10x, and pass 100% on-curve, equivariance, and DP-trail replay checks on
+        live W=64 and W=1024 walks (>= 200,000 steps) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Does the identical W=16..1024 Montgomery batching discipline preserve 100% exact
+        step_count invariance on prime-order E(F_p) (24..36b) while lowering fmul/step
+        to ~6 fmul/step and leaving Omega(sqrt(N)) unchanged [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can Montgomery batch-inversion cost monotonicity, 2n-element <-1, tau> orbit
+        cardinality, ONB-II cyclic-rotation Frobenius soundness, and reference-strengthening
+        IC/rho gap monotonicity be certified in zero-dep Lean 4 v4.34.1 (>= 55 theorems,
+        0 sorry) [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        All 512/512 Panel 1 Koblitz solves verify [k_rec]G == Q and independent DP-trail
+        replay, A/A drift <= 1%, and signed_frob_strong_rho achieves ~sqrt(2n) step
+        reduction over plain_parallel_rho [pcc:unverified].
+      confidence: 0.94
+    - id: P2
+      about: [Q1]
+      text: >-
+        W=32 -> 64 -> 1024 Montgomery batching preserves exact 1.0000 step parity while
+        cutting EEA-priced canonical fmul/step from 10.531 -> 7.766 -> 5.173 fmul/step
+        (2.036x reduction) and Itoh-Tsujii raw fmul/step to ~5.004 [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q2]
+      text: >-
+        ECC2K-130 passes 512/512 Poly131 <-> ONB131 isomorphism checks and ONB-II
+        canonicalisation outperforms Poly131 by >= 5x with 0 mismatches [pcc:unverified].
+      confidence: 0.96
+    - id: P4
+      about: [Q2]
+      text: >-
+        Live ECC2K-130 W=64 and W=1024 walks (524,288 EC steps, DP density 2^-14) pass
+        100% on-curve (1088/1088), 100% equivariance (512/512), and 100% independent
+        DP-trail replay, anchoring ECC2K-130 at ~2^60.81 steps x ~5.17..5.50 fmul/step
+        [pcc:unverified].
+      confidence: 0.97
+    - id: P5
+      about: [Q3]
+      text: >-
+        All 256/256 prime-field E(F_p) solves verify [k_rec]G == Q with 64/64 exact
+        0-diff step_count invariance across W in {16, 32, 64, 1024}, fmul/step dropping
+        to ~6.03 (ops30) / ~6.08 (ops80), and OLS slope in [0.45, 0.55] [pcc:unverified].
+      confidence: 0.98
+    - id: P6
+      about: [Q4]
+      text: >-
+        Zero-dep Lean 4 v4.34.1 builds in < 15 s with >= 55 proved theorems and 0 sorry
+        [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/bin-koblitz-rho-reference-131-20261225
+paths:
+  root: research/bin_koblitz_rho_reference_131_20261225
+  out: research/bin_koblitz_rho_reference_131_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/bin_koblitz_rho_reference_131_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/bin_koblitz_rho_reference_131_20261225/lean
+    timeout_s: 120
+  - id: run-audit
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/bin_koblitz_rho_reference_131_20261225/native/target/release/bin_koblitz_rho_ref
+      - --seeds
+      - research/bin_koblitz_rho_reference_131_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-bin-koblitz-rho-reference-131/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-bin-koblitz-rho-reference-131/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2, Q3, Q4]
+      when: >-
+        Panel 1 passes 512/512 solves+replays with ~sqrt(2n) reduction and W=1024
+        canonical pricing ~5.17..5.50 fmul/step, Panel 2 passes 512/512 isomorphism,
+        >= 3x ONB-II canon speedup, and 100% live ECC2K-130 walk+equivariance+DP replay,
+        Panel 3 passes 256/256 solves with 100% step invariance, and Panel 4 builds >= 55
+        zero-sorry Lean 4 theorems [pcc:unverified].
+      verdict: >-
+        LEAD-ICB-koblitz-rho-reference resolved and closed with canonical W=1024
+        matched Koblitz rho reference, ONB-II canonicalisation speedup, live ECC2K-130
+        signed-Frobenius walk audit, prime-field parity, and formal Lean 4 proofs
+        [pcc:unverified].
+  invalidation:
+    - Any startup curve, order, or Frobenius eigenvalue check fails.
+    - Any Panel 1 or Panel 3 solve fails [k_rec]G == Q or independent DP-trail replay.
+    - Any Panel 2 isomorphism, equivariance, final on-curve, or DP replay check fails.
+    - Any Panel 3 step_count discrepancy across W in {16, 32, 64, 1024}.
+  censoring:
+    - Any solve exceeding bounded loop cap is recorded censored and never dropped.
+reporting:
+  results_file: research/bin_koblitz_rho_reference_131_20261225/REPORT.md
+  required_artifacts:
+    - research/bin_koblitz_rho_reference_131_20261225/REPORT.md
+    - research/bin_koblitz_rho_reference_131_20261225/REPORT.svg
+    - research/bin_koblitz_rho_reference_131_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-bin-koblitz-rho-reference-131
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

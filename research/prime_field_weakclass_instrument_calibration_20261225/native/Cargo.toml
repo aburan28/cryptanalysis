@@ -1,0 +1,12 @@
+[package]
+name = "prime_weakclass_calibration"
+version = "0.1.0"
+edition = "2021"
+description = "Wave 58C zero-dep high-power prime-order weak-class instrument calibration, non-saturated QTT rank, and 6-instrument Detect-or-Blind Table"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

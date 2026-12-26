@@ -1,0 +1,91 @@
+{
+  "schema": "ecc2k130.dual_unary_costs/v1",
+  "stage_wall_s": {
+    "build": 574.6731215889886,
+    "root_clauses": 0.011907781998161227,
+    "guards": 0.008641987005830742,
+    "invalid": 0.01611416800005827,
+    "rebuild": 465.738242522013,
+    "root_clauses_final": 0.010659116000169888,
+    "guards_final": 0.01731196799664758,
+    "invalid_final": 2.2046681750071,
+    "control_final": 3.902146211999934,
+    "ordinary-build": 377.33107401200687,
+    "panel": 0.013755902997218072
+  },
+  "ordinary_branch_wall_s": 480.23182521799754,
+  "ordinary_branch_child_user_s": 476.242644,
+  "ordinary_branch_child_sys_s": 3.1737409999999997,
+  "ordinary_branch_peak_rss_kb": 261544,
+  "ordinary_setup_logged_s": 8.53418,
+  "ordinary_attempts": 8,
+  "timeouts": 8,
+  "last_telemetry_decisions_conflicts": {
+    "blind-0-branch-0": {
+      "decisions": 23223,
+      "conflicts": 4079
+    },
+    "blind-0-branch-1": {
+      "decisions": 32039,
+      "conflicts": 7095
+    },
+    "blind-0-branch-2": {
+      "decisions": 25623,
+      "conflicts": 4471
+    },
+    "blind-0-branch-3": {
+      "decisions": 24906,
+      "conflicts": 4765
+    },
+    "blind-1-branch-0": {
+      "decisions": 33020,
+      "conflicts": 5861
+    },
+    "blind-1-branch-1": {
+      "decisions": 36082,
+      "conflicts": 5647
+    },
+    "blind-1-branch-2": {
+      "decisions": 24252,
+      "conflicts": 4201
+    },
+    "blind-1-branch-3": {
+      "decisions": 34370,
+      "conflicts": 7937
+    }
+  },
+  "logged_unary_blocks_lower_bound_per_branch": {
+    "blind-0-branch-0": 3,
+    "blind-0-branch-1": 3,
+    "blind-0-branch-2": 3,
+    "blind-0-branch-3": 3,
+    "blind-1-branch-0": 3,
+    "blind-1-branch-1": 3,
+    "blind-1-branch-2": 3,
+    "blind-1-branch-3": 3
+  },
+  "logged_finite_first_pair_lower_bound_per_branch": {
+    "blind-0-branch-0": 1,
+    "blind-0-branch-1": 1,
+    "blind-0-branch-2": 1,
+    "blind-0-branch-3": 1,
+    "blind-1-branch-0": 1,
+    "blind-1-branch-1": 1,
+    "blind-1-branch-2": 1,
+    "blind-1-branch-3": 1
+  },
+  "verified_ordinary_relations": 0,
+  "independent_new_rank": 0,
+  "factor_base_prior": {
+    "signed_frobenius_columns": 1181807,
+    "signed_original_points": 309633434,
+    "shard_wall_s": 546.91,
+    "merge_wall_s": 2.461,
+    "audit_wall_s_approx": 0.958,
+    "outputs_bytes": 133704268
+  },
+  "isolated_build_dir_bytes_before_final_qa": 487288392,
+  "tracked_run_dir_bytes_before_report": 141055,
+  "local_raw_bytes_before_report": 136381,
+  "summed_candidate_process_wall_s_through_queries": 1904.1594686520111
+}

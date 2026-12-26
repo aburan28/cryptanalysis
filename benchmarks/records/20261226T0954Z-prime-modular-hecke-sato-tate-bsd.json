@@ -1,0 +1,219 @@
+{
+  "branch": "research/prime-modular-hecke-sato-tate-bsd-20261225",
+  "closed_utc": "2026-12-26T09:56:46+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_modular_hecke_sato_tate_bsd_20261225/native/target/release/prime_modular_hecke_bsd",
+        "--seeds",
+        "research/prime_field_modular_hecke_sato_tate_bsd_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-modular-hecke-sato-tate-bsd/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T09:54:12+00:00",
+      "wall_s": 0.248
+    }
+  ],
+  "commit": "9c28521c47bc29486f8e5982a401660920a71bb6",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T09:54:12+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-modular-hecke-sato-tate-bsd"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0954Z-prime-modular-hecke-sato-tate-bsd",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "p1_modularity_matches",
+      "note": "Panel 1 exact a_p(f_11)==p+1-#E_11a1(F_p) matches across 165/165 good primes p<=1000",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 165.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 2565,
+      "name": "p1_cm_vs_noncm_z",
+      "note": "Panel 1 CM vs non-CM supersingular zero-trace separation Z-score (p<=3000)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 28.7313
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 16,
+      "name": "p2_height_quad_r2",
+      "note": "Panel 2 37a1 quadratic Neron-Tate height fit R^2 (k=1..16, c=0.07414)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.998544
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 45,
+      "name": "p2_planted_median_speedup",
+      "note": "Panel 2 planted tiny-height rational lift ops30 speedup vs matched W=16 <-1>-rho (45/45)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        152.23,
+        27836.88
+      ],
+      "unit": "ratio",
+      "value": 2270.83
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 8000,
+      "name": "p3_cold_lift_percent",
+      "note": "Panel 3A overall cold rational lift rate 17/8000 (0% on 11a1 and cold_random)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "percent",
+      "value": 0.2125
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16000,
+      "name": "p3_max_mi_bc_bits",
+      "note": "Panel 3B max bias-corrected MI (bits) across rank/trace/residual observables",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.000166
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 64,
+      "name": "p4_rho_s_r0_11a1",
+      "note": "Panel 4 11a1 (r=0, cofactor 5) W=16 <-1>-rho mean S=gae/sqrt(N) (64/64 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "S",
+      "value": 1.8065
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 64,
+      "name": "p4_rho_s_r1_37a1",
+      "note": "Panel 4 37a1 (r=1) W=16 <-1>-rho mean S=gae/sqrt(N) (64/64 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "S",
+      "value": 1.9018
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 64,
+      "name": "p4_rho_s_r2_389a1",
+      "note": "Panel 4 389a1 (r=2) W=16 <-1>-rho mean S=gae/sqrt(N) (64/64 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "S",
+      "value": 1.9557
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 64,
+      "name": "p4_rho_s_r3_5077a1",
+      "note": "Panel 4 5077a1 (r=3) W=16 <-1>-rho mean S=gae/sqrt(N) (64/64 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "S",
+      "value": 1.7757
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 64,
+      "name": "p4_rho_s_cold_random",
+      "note": "Panel 4 cold_random W=16 <-1>-rho mean S=gae/sqrt(N) (64/64 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "S",
+      "value": 1.8642
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 10,
+      "name": "p4_max_abs_welch_z",
+      "note": "Panel 4 max |Welch Z| across all 10 rank pairs (r=0,1,2,3,cold_random)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.982
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1-4)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.248
+    }
+  ],
+  "problem": "ecdlp:prime-modular-hecke-sato-tate-bsd",
+  "raw": [
+    {
+      "bytes": 52034,
+      "path": "benchmarks/20261225-prime-modular-hecke-sato-tate-bsd/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/9e/9ebdc48038b8b3613e8c029f337ee6b588287a539b806ece38c5f3052d54b2ac",
+      "sha256": "9ebdc48038b8b3613e8c029f337ee6b588287a539b806ece38c5f3052d54b2ac",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_modular_hecke_sato_tate_bsd_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_modular_hecke_sato_tate_bsd_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-modular-hecke-sato-tate-bsd",
+  "status": "measured",
+  "summary": "Wave 84A modularity, Sato-Tate, BSD rank r=0..3 & Neron-Tate height obstruction: P1 165/165 11a1 modularity, 2494/2494 Hecke coprime, non-CM KS_abs 0.032..0.044 vs CM 0.507/0.516 (Z=28.73); P2 37a1 quadratic height R^2=0.99854, 45/45 planted lifts (152x..27837x rho), cliff k=10/12/13; P3 80 curves 17/8000 (0.2125%) cold lifts, 16000-target max MI_bc=0.000166b; P4 320/320 rho + 80/80 S3 (80/80 rho win 4.2x..5.1x, max|Z|=0.982, corr(r,S)=-0.008); P5 183 Lean 4 theorems (0 sorry)",
+  "validation": null
+}

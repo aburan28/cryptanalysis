@@ -1,0 +1,144 @@
+{
+  "branch": "research/prime-diophantine-wiener-rational-scalar-20261225",
+  "closed_utc": "2026-12-26T05:14:07+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_diophantine_wiener_rational_scalar_20261225/native/target/release/prime_diophantine_wiener",
+        "--seeds",
+        "research/prime_field_diophantine_wiener_rational_scalar_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-diophantine-wiener-rational-scalar/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T05:11:53+00:00",
+      "wall_s": 0.844
+    }
+  ],
+  "commit": "7e2e7d660a2847b3b37f91c2dd1fe47c67327ed4",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T05:11:53+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-diophantine-wiener-rational-scalar"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0511Z-prime-diophantine-wiener-rational-scalar",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "panel1a_cf_recovered",
+      "note": "120/120 exact Legendre (60) and live small-d RSA Wiener (60) CF recoveries across 20..48b (max hitting step 10)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 120.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 72,
+      "name": "panel1b_mitm_ols_slope",
+      "note": "Planted |a|,b<=N^{1/4} rational-scalar MITM OLS gops slope (72/72 verified, 95% CI [0.2410, 0.2691], 330.6x speedup at 32b vs W=16 rho slope 0.5086)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.2551
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 24000,
+      "name": "panel2a_dirichlet_median",
+      "note": "Exact Dirichlet minimal-box median M(k)/sqrt(N) across 24,000 cold scalars (24 curves 16..28b, 24000/24000 <= sqrt(N), 0/10000 strict Wiener hits 24..28b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.6409
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12000,
+      "name": "panel2b_obs_cf_max_abs_z",
+      "note": "Max |Z| across observable CF channels x(Q)/p, y(Q)/p, (y/x)/p and pooled (1 pooled hit vs 2.962 expected across 504,500 convergents)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.1401
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 72,
+      "name": "panel3_rat_gops_slope",
+      "note": "Cold rational_bsgs_cold (B=ceil(sqrt(N))) OLS gops slope (72/72 verified, RAM slope 0.4996, 91.02x RAM bytes vs O(1)-RAM W=16 rho at 22b, Wiener ablation 0/72)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.5011
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "panel3_ram_ratio_22b",
+      "note": "22b state RAM bytes ratio rational_bsgs_cold (65,536 B) over O(1)-RAM W=16 Pollard rho (720 B); table entry ratio 106.94x",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 91.02
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "Clean-tree end-to-end zero-dep Rust probe wall time across all 3 panels",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.842
+    }
+  ],
+  "problem": "ecdlp:prime-diophantine-wiener-rational-scalar",
+  "raw": [
+    {
+      "bytes": 62583,
+      "path": "benchmarks/20261225-prime-diophantine-wiener-rational-scalar/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/76/76002e9f69f1679c82c06dee1201b8506bc8c6f21073e7d4ff58888368406ebb",
+      "sha256": "76002e9f69f1679c82c06dee1201b8506bc8c6f21073e7d4ff58888368406ebb",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_diophantine_wiener_rational_scalar_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_diophantine_wiener_rational_scalar_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-diophantine-wiener-rational-scalar",
+  "status": "measured",
+  "summary": "Wave 70D Diophantine/Wiener CF & rational-scalar ECDLP audit: P1A 120/120 CF (max step 10), P1B 72/72 O(N^1/4) (slope 0.2551, 330.6x at 32b), P2A 24k/24k Dirichlet (med 0.6409, 0/10k strict 24..28b), P2B 12k targets max|Z|=1.140, P3 216/216 cold (rat slope 0.5011, 91.0x RAM vs rho at 22b, 0/72 Wiener ablation) + 105 Lean 4 theorems (0 sorry)",
+  "validation": null
+}

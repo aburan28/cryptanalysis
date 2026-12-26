@@ -1,0 +1,54 @@
+{
+  "study_id": "PRIME-WARING-CATALECTICANT-APOLARITY-SEMAEV-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T02:55:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612256602,
+  "streams": {
+    "panel1a_planted_quartics": 202612256611,
+    "panel1b_singular_curves": 202612256612,
+    "panel2_smooth_curves": 202612256621,
+    "panel2_points_s3": 202612256622,
+    "panel2_points_s4": 202612256623,
+    "panel3_curves": 202612256631,
+    "panel3_factor_bases": 202612256632,
+    "panel3_null_models": 202612256633,
+    "panel3_rho_targets": 202612256634,
+    "panel3_rho_walks": 202612256635
+  },
+  "panel1a_params": {
+    "ranks": [1, 2, 3, 4, 5],
+    "instances_per_rank": 10,
+    "recovery_ranks": [1, 2, 3],
+    "prime_bits": [16, 18, 20, 22, 24]
+  },
+  "panel1b_prime_bits": [
+    12, 12, 13, 13, 14, 14, 15, 15,
+    16, 16, 17, 17, 18, 18, 18, 18
+  ],
+  "panel1b_params": {
+    "generic_points_per_curve": 64
+  },
+  "panel2_curve_bits": [
+    12, 12, 12, 12, 13, 13, 13, 13,
+    14, 14, 14, 14, 15, 15, 15, 15,
+    16, 16, 16, 16, 17, 17, 17, 17,
+    18, 18, 18, 18, 19, 19, 20, 20
+  ],
+  "panel2_params": {
+    "s3_points_per_curve": 512,
+    "s4_sym_points_per_curve": 64,
+    "s4_raw_points_per_curve": 2
+  },
+  "panel3_curve_bits": [
+    12, 12, 12, 12, 13, 13, 13, 13,
+    14, 14, 14, 14, 15, 15, 15, 15,
+    16, 16, 16, 16, 17, 17, 18, 18
+  ],
+  "panel3_params": {
+    "factor_base_sizes": [16, 32, 64],
+    "null_trials_per_instance": 16,
+    "rho_walk_width": 16,
+    "rho_targets_per_panel2_curve": 2
+  }
+}

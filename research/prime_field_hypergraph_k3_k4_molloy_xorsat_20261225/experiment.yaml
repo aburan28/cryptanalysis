@@ -1,0 +1,221 @@
+schema: crypto.experiment/v1
+id: EXP-HK34-001
+version: 1
+title: k-Uniform hypergraph phase transitions (k=3 S_4 & k=4 S_5 prime-field E(F_p) vs H_k(n,m)), Molloy 2-core jump, and Dubois-Mandler F_N-kernel birth
+status: draft
+owner: antigravity-wave81c
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - hypergraph-2-core
+  - molloy-threshold
+  - dubois-mandler-xorsat
+  - semaev-s4-s5
+  - structured-gaussian-elimination
+  - lean4
+links:
+  protocol: research/prime_field_hypergraph_k3_k4_molloy_xorsat_20261225/PROTOCOL.md
+  results: research/prime_field_hypergraph_k3_k4_molloy_xorsat_20261225/REPORT.md
+question:
+  summary: >-
+    Audit rigorously whether real prime-field E(F_p) S_4 (k=3) and S_5 (k=4) relation
+    hypergraphs over coordinate-only factor bases obey Molloy's discontinuous first-order
+    2-core jump (c_3=0.81847, c_4=0.77228) and Dubois-Mandler F_N-kernel birth
+    (c_3*=0.91794, c_4*=0.97677) with rigid 2-core SGE stall and zero planted-clique
+    collapse, losing strictly to cold W=16 negation Pollard rho [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do exact 2-core peeling and F_N-rank on uniform random H_k(n,m) (k in {2,3,4},
+        n in {128,256,512}, r in [0.40,1.10]) reproduce continuous c_2=0.500, discontinuous
+        Molloy c_3=0.81847 / c_4=0.77228, and sharp Dubois-Mandler c_3*=0.91794 / c_4*=0.97677
+        with 100% full-vs-core nullity parity [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does a planted 15% subgroup-clique control (70% clique edge concentration) trigger
+        immediate 2-core survival and F_N-kernel birth by r <= 0.35 with >20 sigma separation
+        from uniform random H_k(n,m) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 prime-order E(F_p) curves (12b..18b, |B| in {64,128,256}), do live verified
+        S_4 (k=3) and S_5 (k=4) relation hypergraphs match uniform random H_k(|B|,m) within
+        |Z|<2 on 2-core survival, F_N-kernel birth (0 early dependencies for r<=0.80 k=3 /
+        r<=0.90 k=4), Poisson degree distribution, and clique-overlap [pcc:unverified]?
+    - id: Q4
+      text: >-
+        On 28 live prime-order E(F_p) curves (12b..18b), do S_4 (m=3) MITM IC and S_3 (m=2) IC
+        pay rigid 2-core LA stall plus Omega(p^(2/3)) / Omega(p) harvest and lose strictly to
+        cold W=16 negation Pollard rho on 28/28 curves [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can hypergraph degree-sum handshaking, 2-core leaf-peeling kernel invariance,
+        rank-nullity minimum-relation lower bounds, planted-clique collapse, and the combined
+        S_4 MITM Omega(p^(2/3)) + rigid 2-core barrier be proved in zero-dep core Lean 4
+        v4.34.1 with >=80 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Random H_k(n,m) shows 100% full-vs-core nullity parity, continuous k=2 transition at
+        c_2=0.500, discontinuous first-order 2-core jumps across c_3=0.81847 and c_4=0.77228,
+        and sharp F_N-kernel birth across c_3*=0.91794 and c_4*=0.97677 leaving 65..92% rigid
+        2-core at r in [0.95, 1.00] [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Planted 15% subgroup-clique hypergraphs (k=3,4; n in {128,256,512}) hit 100% 2-core
+        survival and F_N-kernel birth by r <= 0.35 with >20 sigma separation from matched
+        uniform random H_k(n,m) [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        Across 28 prime-order E(F_p) curves (12b..18b), real S_4 (k=3) and S_5 (k=4) hypergraphs
+        have 0 early kernel dependencies for r<=0.80 (k=3) and r<=0.90 (k=4), match H_k(|B|,m)
+        within |Z|<2 on 2-core survival, kernel birth, Poisson degrees, and clique-overlap, and
+        stall SGE with 65..90% rigid 2-core at r in [0.95, 1.02] [pcc:unverified].
+      confidence: 0.97
+    - id: P4
+      about: [Q4]
+      text: >-
+        All 28/28 s4_ic_m3_mitm, 28/28 s3_ic_m2, and 112/112 pollard_rho_w16_neg solves verify
+        [k_rec]G==Q; s4_ic_m3_mitm requires r_solve in [0.85,1.05] and r_full >= 1.00, scales
+        >= 0.62 in ops30, and loses strictly to O(1)-RAM pollard_rho_w16_neg (slope ~0.50) on
+        28/28 curves [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q5]
+      text: >-
+        lean/HypergraphMolloyXorsat.lean builds cleanly under leanprover/lean4:v4.34.1 in
+        < 15 s with >= 80 constructive theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-hypergraph-k3-k4-molloy-xorsat-20261225
+paths:
+  root: research/prime_field_hypergraph_k3_k4_molloy_xorsat_20261225
+  out: research/prime_field_hypergraph_k3_k4_molloy_xorsat_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep hypergraph/SGE/ECDLP crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_hypergraph_k3_k4_molloy_xorsat_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_hypergraph_k3_k4_molloy_xorsat_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_hypergraph_k3_k4_molloy_xorsat_20261225/native/target/release/prime_hypergraph_molloy_xorsat
+      - --seeds
+      - research/prime_field_hypergraph_k3_k4_molloy_xorsat_20261225/SEEDS.json
+      - --out
+      - research/prime_field_hypergraph_k3_k4_molloy_xorsat_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_hypergraph_k3_k4_molloy_xorsat_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        100% full-vs-core nullity parity holds across random H_k(n,m), c_2=0.500 is continuous,
+        k=3 and k=4 exhibit sharp first-order 2-core jumps across c_3=0.81847 / c_4=0.77228
+        and sharp F_N-kernel birth across c_3*=0.91794 / c_4*=0.97677 [pcc:unverified].
+      verdict: >-
+        Positive Control A confirmed: exact 2-core peeling and F_N-rank reproduce Molloy and
+        Dubois-Mandler hypergraph phase transitions accurately [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Planted 15% clique controls hit 100% 2-core survival and F_N-kernel birth by r <= 0.35
+        with >20 sigma separation from matched uniform random H_k(n,m) [pcc:unverified].
+      verdict: >-
+        Positive Control B confirmed: detector catches low-rank subgroup/clique collapse with
+        high statistical power (>20 sigma) [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        All 28 prime-order E(F_p) curves verify 100% of harvested S_4 (k=3) and S_5 (k=4)
+        relations, yield 0 early kernel dependencies at r<=0.80 (k=3) and r<=0.90 (k=4), and
+        match H_k(|B|,m) within |Z|<2 on 2-core survival, kernel birth, degree, and clique
+        overlap with 65..90% rigid 2-core stalling SGE [pcc:unverified].
+      verdict: >-
+        Prime-field E(F_p) relation hypergraphs are statistically indistinguishable from uniform
+        random H_k(|B|,m) and exhibit full rigid 2-core SGE stall [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        28/28 s4_ic_m3_mitm, 28/28 s3_ic_m2, and 112/112 pollard_rho_w16_neg solves verify
+        [k_rec]G==Q, s4_ic_m3_mitm requires r_solve around c_3* and r_full >= 1.00, and both
+        IC solvers lose strictly to pollard_rho_w16_neg on 28/28 curves [pcc:unverified].
+      verdict: >-
+        Higher-arity S_4/S_5 index calculus pays both rigid 2-core LA stall and Omega(p^(2/3))
+        MITM harvest, losing strictly to O(1)-RAM Pollard rho on prime-order E(F_p) [pcc:unverified].
+    - id: R5
+      about: [Q5]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 80 theorems, 0 sorry, and standard
+        axioms only [pcc:unverified].
+      verdict: >-
+        Handshaking, 2-core leaf-peeling kernel invariance, rank-nullity lower bounds, and
+        S_4/S_5 generic ECDLP barrier certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any full-matrix vs 2-core-peeled F_N-rank mismatch occurs.
+    - Any harvested E(F_p) relation fails exact curve addition or distinct-vertex checks.
+    - Any live ECDLP solve fails [k_rec]G==Q verification.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_hypergraph_k3_k4_molloy_xorsat_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_hypergraph_k3_k4_molloy_xorsat_20261225/REPORT.md
+    - research/prime_field_hypergraph_k3_k4_molloy_xorsat_20261225/REPORT.svg
+    - research/prime_field_hypergraph_k3_k4_molloy_xorsat_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-hypergraph-k3-k4-molloy-xorsat
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

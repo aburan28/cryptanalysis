@@ -1,0 +1,38 @@
+{
+  "study_id": "PRIME-QUADRATIC-TWIST-FROBENIUS-ORTHOGONALITY-20261225",
+  "experiment_id": "EXP-PQTF-001",
+  "frozen_date": "2026-12-25",
+  "panel1_active_controls": {
+    "bit_rungs": [16, 20, 24, 28],
+    "curves_per_rung": [4, 4, 4, 4],
+    "smooth_bounds_per_rung": [256, 512, 1024, 2048],
+    "trials_per_curve": 4,
+    "control_1a_curve_seed": 2026122569301,
+    "control_1a_trial_seed": 2026122569302,
+    "control_1a_rho_seed": 2026122569303,
+    "control_1b_curve_seed": 2026122569311,
+    "control_1b_trial_seed": 2026122569312,
+    "control_1b_rho_seed": 2026122569313,
+    "control_1b_invalid_prime_bound": 256
+  },
+  "panel2_isomorphism_and_s3": {
+    "bit_rungs": [14, 16, 18, 20, 22],
+    "curves_per_rung_per_cohort": [4, 3, 3, 3, 3],
+    "smooth_bounds_per_rung": [64, 128, 256, 512, 1024],
+    "smooth_cohort_curve_seed": 2026122569321,
+    "twist_prime_cohort_curve_seed": 2026122569322,
+    "points_per_curve": 256,
+    "pairs_per_curve": 256,
+    "iso_point_seed": 2026122569323,
+    "s3_random_pairs_per_curve": 4096,
+    "s3_relation_pairs_per_curve": 4096,
+    "s3_fb_divisor": 16,
+    "s3_seed": 2026122569324
+  },
+  "panel3_passive_shootout": {
+    "targets_per_curve": 4,
+    "target_seed": 2026122569331,
+    "rho_fp_seed": 2026122569332,
+    "rho_fp2_seed": 2026122569333
+  }
+}

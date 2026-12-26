@@ -1,0 +1,194 @@
+schema: crypto.experiment/v1
+id: EXP-PTZV-001
+version: 1
+title: Frey-Lange trace-zero subvariety T_n(E), Galois descent, and base-change extension index calculus obstruction audit on prime-order E(F_p)
+status: draft
+owner: antigravity-wave91b
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - trace-zero-subvariety
+  - galois-descent
+  - frobenius-endomorphism
+  - gaudry-diem-ic
+  - semaev-s3
+  - lean4
+links:
+  protocol: research/prime_field_trace_zero_subvariety_galois_20261225/PROTOCOL.md
+  results: research/prime_field_trace_zero_subvariety_galois_20261225/REPORT.md
+question:
+  summary: >-
+    Test whether Frey-Lange trace-zero subvarieties T_n(E) = ker(Tr_{F_{p^n}/F_p}),
+    Galois descent, Frobenius pi-symmetry, or base-change into E(F_{p^n}) can yield any
+    sub-rho (< O(sqrt(N))) shortcut for cold coordinate-only prime-order E(F_p) ECDLP,
+    contrasted against live T_3(E)/T_5(E) and E(F_{p^3}) O(p^{4/3}) positive controls [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Across 16 cubic-extension curves E(F_{p^3}) (p in 5..11b) and 1 MNT k=3 control,
+        do exact Weil-Hasse T_3(E) cardinalities, orthogonal splitting, pi^2+pi+1=0,
+        S_3(x, x^p, x^{p^2})=0 compression, ~sqrt(6) Frobenius-quotient Pollard rho (96 solves),
+        and live O(p^{4/3}) sub-rho E(F_{p^3}) index calculus (OLS < 0.445 vs ~0.50 rho) all verify 100% [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 8 quintic-extension curves E(F_{p^5}) (p in 5..8b), do exact #T_5(E) = #E(F_{p^5})/#E(F_p),
+        5-term Frobenius annihilation across 400 points, and E(F_p) cap T_5(E) = {O} verify 100% [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 cold prime-order E(F_p) curves (12..18b, 28,000 targets), do (3A) n=1 triviality
+        and 100% base-change phi_{T_3} annihilation, (3B) k!=3 coprimality gcd(N,#T_3(E))=1 with
+        zero masked-target leakage (AUC ~ 0.50, MI_bc ~ 0.000 bits), and (3C) super-rho base-change
+        Gaudry-Diem scaling (O(p^{4/3}) >> O(p^{1/2}), +213.3b at 256b) close all transfer channels [pcc:unverified]?
+    - id: Q4
+      text: >-
+        In the 5-arm end-to-end live benchmark (28 cold curves + E(F_{p^3})/T_3(E) controls),
+        does cold W=16 negation-map Pollard rho (112/112 verified, O(sqrt(N)), O(1) RAM) strictly
+        dominate both cold T_3 projection (0/28 solves) and cold base-change E(F_{p^3}) IC (28/28 losses) [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can the Weil-Hasse T_3/T_5 factorizations, k=3/k=5 embedding-degree equivalences, S_3
+        symmetric compression, Frobenius annihilation, coprime Hom=0 orthogonality, and universal
+        super-rho inequality 2-2/n > 1/2 (n >= 2) be formally proved in zero-dep Lean 4 v4.34.1
+        (>= 120 public theorems, 0 sorry, standard axioms only, < 15 s build) [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        16/16 cubic curves satisfy exact #T_3(E), 1,600/1,600 orthogonal splitting and S_3 compression,
+        320/320 S_3 cubic decompositions, 96/96 T_3 rho solves with Frobenius speedup in [1.90x, 2.90x],
+        and 20/20 E(F_{p^3}) IC solves with OLS slope < 0.445 vs ~0.50 bare rho [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        8/8 quintic curves verify exact #T_5(E) = #E(F_{p^5})/#E(F_p), 400/400 5-term Frobenius
+        annihilation, and E(F_p) cap T_5(E) = {O} [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        28/28 cold prime-order curves (12..18b) satisfy T_1(E)={O}, 28,000/28,000 phi_{T_3}
+        annihilation, 28/28 gcd(N,#T_3(E))=1, 28,000/28,000 masked invariance with AUC in [0.485,0.515]
+        and |MI_bc| < 0.005 bits, and 28/28 super-rho base-change penalties [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: >-
+        112/112 verified cold W=16 negation-map Pollard rho solves beat cold T_3 projection
+        (0/28 solves) and cold base-change E(F_{p^3}) IC (28/28 losses) [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q5]
+      text: >-
+        Zero-dep Lean 4 v4.34.1 builds in < 15 s with >= 120 public constructive theorems,
+        0 sorry, and standard axioms [propext, Quot.sound] only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-trace-zero-subvariety-galois-20261225
+paths:
+  root: research/prime_field_trace_zero_subvariety_galois_20261225
+  out: research/prime_field_trace_zero_subvariety_galois_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_trace_zero_subvariety_galois_20261225/native/Cargo.toml
+    timeout_s: 30
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_trace_zero_subvariety_galois_20261225/lean
+    timeout_s: 30
+  - id: run-probe
+    title: Run Panels 1-4 under clean-tree benchrec
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_trace_zero_subvariety_galois_20261225/native/target/release/prime_trace_zero
+      - --seeds
+      - research/prime_field_trace_zero_subvariety_galois_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-trace-zero-subvariety-galois/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-trace-zero-subvariety-galois/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        16/16 cubic curves and 8/8 quintic curves pass 100% exact trace-zero algebra,
+        96/96 T_3 Frobenius-quotient rho solves achieve >= 1.90x speedup, and 20/20 E(F_{p^3})
+        IC solves achieve OLS slope < 0.445 vs ~0.50 bare rho [pcc:unverified].
+      verdict: >-
+        Frey-Lange T_3(E)/T_5(E) trace-zero and E(F_{p^3}) O(p^{4/3}) positive controls verified [pcc:unverified].
+    - id: R2
+      about: [Q3, Q4]
+      when: >-
+        28/28 cold curves (28,000 targets) show 100% phi_{T_3} annihilation, 28/28 gcd(N,#T_3)=1,
+        masked AUC in [0.485,0.515] and |MI_bc| < 0.005 bits, 112/112 verified cold rho solves,
+        0/28 cold T_3 solves, and 28/28 base-change IC losses [pcc:unverified].
+      verdict: >-
+        Scoped negative result (CLOSED_OBSTRUCTION): trace-zero projection, Galois descent, and
+        base-change extension IC yield zero sub-rho advantage on cold prime-order E(F_p) [pcc:unverified].
+    - id: R3
+      about: [Q5]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 120 public theorems, 0 sorry, and
+        standard axioms [propext, Quot.sound] only [pcc:unverified].
+      verdict: >-
+        Trace-zero cardinality, k=3/k=5 embedding equivalence, cold annihilation, coprime
+        orthogonality, and universal super-rho wall certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any failed Weil-Hasse trace-zero cardinality or Frobenius annihilation check.
+    - Any discrete log solve failing [k_rec]G == Q verification.
+    - Any E(F_{p^3}) positive-control IC OLS slope >= 0.46 or T_3 Frobenius rho speedup < 1.70x.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_trace_zero_subvariety_galois_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_trace_zero_subvariety_galois_20261225/REPORT.md
+    - research/prime_field_trace_zero_subvariety_galois_20261225/REPORT.svg
+    - research/prime_field_trace_zero_subvariety_galois_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-trace-zero-subvariety-galois
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

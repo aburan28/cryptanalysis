@@ -1,0 +1,6 @@
+name = "primeOrthogonalVeroneseHssp"
+version = "0.1.0"
+defaultTargets = ["PrimeOrthogonalVeroneseHssp"]
+
+[[lean_lib]]
+name = "PrimeOrthogonalVeroneseHssp"

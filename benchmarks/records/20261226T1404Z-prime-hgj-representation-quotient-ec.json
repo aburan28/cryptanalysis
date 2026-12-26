@@ -1,0 +1,170 @@
+{
+  "branch": "research/prime-hgj-representation-quotient-ec-20261225",
+  "closed_utc": "2026-12-26T14:06:46+00:00",
+  "commands": [
+    {
+      "argv": [
+        "timeout",
+        "30",
+        "research/prime_field_hgj_representation_quotient_ec_20261225/native/target/release/prime_hgj_quotient_ec",
+        "--seeds",
+        "research/prime_field_hgj_representation_quotient_ec_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-hgj-representation-quotient-ec/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T14:04:45+00:00",
+      "wall_s": 0.23
+    }
+  ],
+  "commit": "bda0d92886665c5653a4714dfd54f96381a3da0e",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T14:04:45+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-hgj-representation-quotient-ec"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1404Z-prime-hgj-representation-quotient-ec",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 64,
+      "name": "p1_hgj_subsetsum_ols",
+      "note": "Panel 1: Live HGJ representation technique OLS work slope on 64/64 random n-bit Subset-Sum (2.00x at n=20, 2.25x at n=24 vs MITM 0.497)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.372496
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 64,
+      "name": "p1_ss_subsetsum_ram_ols",
+      "note": "Panel 1: Live Schroeppel-Shamir 4-list MITM RAM slope O(2^{n/4}) (work OLS=0.469)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.249191
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 2400,
+      "name": "p2_ec_rep_decomps_verified",
+      "note": "Panel 2: 24/24 cold prime-order curves, 2400/2400 sampled & 24/24 exhaustive C(w,w/2) EC decompositions verified",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 2400.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 28,
+      "name": "p3a_ec_nontrivial_quotients",
+      "note": "Panel 3A: 0/28 cold prime-order curves admit intermediate quotient 1<M'<N (1687764/1687764 coprime)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28000,
+      "name": "p3b_ec_max_mi_bc_bits",
+      "note": "Panel 3B: Max bias-corrected MI across 28,000 EC pairs t=3..6 (vs 3.00..5.90 bits on Z/2^nZ)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 7.1e-05
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 28,
+      "name": "p3c_cold_ec_hgj_solves",
+      "note": "Panel 3C: 0/28 live cold E(F_p) coordinate-hash HGJ solves (L1 post-add hit 5/363 = 1.38% vs 1.56% uniform)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_ols_slope_pollard_rho",
+      "note": "Panel 4: W=16 negation-map Pollard rho (112/112 verified, 720 B O(1) RAM, mean S=1.610)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.533449
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p4_ols_slope_bf_l1_floor",
+      "note": "Panel 4: No-quotient quadratic L1 floor 2*ceil(sqrt(N)) (28/28 curves >= 2*sqrt(N), O(sqrt(N)) RAM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.498078
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1+2+3A+3B+3C+4)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.23
+    }
+  ],
+  "problem": "ecdlp:prime-hgj-representation-quotient-ec",
+  "raw": [
+    {
+      "bytes": 6657,
+      "path": "benchmarks/20261225-prime-hgj-representation-quotient-ec/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/31/3158ac08b3bbd1934f808b4364ef752913d5f1d9d44563f69d8553bd2f8a3759",
+      "sha256": "3158ac08b3bbd1934f808b4364ef752913d5f1d9d44563f69d8553bd2f8a3759",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_hgj_representation_quotient_ec_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_hgj_representation_quotient_ec_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-hgj-representation-quotient-ec",
+  "status": "measured",
+  "summary": "Wave 98C HGJ representation technique vs prime-order E(F_p) quotient wall: 64/64 Subset-Sum (HGJ OLS 0.372 beats MITM 2.00x at n=20 & 2.25x at n=24), 2400/2400 EC reps, 0/28 prime EC quotients (1.69M coprime), 28k-pair max MI_bc 7.1e-5 bits, 0/28 cold EC HGJ solves, 112/112 W=16 rho (OLS 0.533, 720B) vs 28/28 >=2*sqrt(N) L1 floor + 161 Lean 4 theorems",
+  "validation": null
+}

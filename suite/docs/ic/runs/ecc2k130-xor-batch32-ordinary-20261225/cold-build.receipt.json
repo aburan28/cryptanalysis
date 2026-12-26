@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/workspace/.cargo/bin/cargo",
+    "+1.88.0",
+    "build",
+    "--release",
+    "--example",
+    "ecc2k130_two_arm_ordinary",
+    "--target-dir",
+    "/workspace/scratch/cryptanalysis/.resume/xor-batch32-cold-target"
+  ],
+  "returncode": 0,
+  "wall_s": 455.2908268989995,
+  "child_user_s": 1165.840102,
+  "child_sys_s": 51.834445,
+  "peak_child_rss_kb": 4039508,
+  "binary_sha256": "a8a64a389b4e449e75ef1ec60b45f53ad6342a5da2497b453cb9c035a577e8f0",
+  "binary_bytes": 1413000,
+  "target_dir_bytes": 427639957,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "32dd03fb9d4960da397580d3ea12a4d46db407d70a12877edc4a2607ccc5a463"
+}

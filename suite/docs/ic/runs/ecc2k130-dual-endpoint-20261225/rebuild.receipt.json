@@ -1,0 +1,24 @@
+{
+  "schema": "ecc2k130.dual_endpoint_stage/v1",
+  "stage": "rebuild",
+  "command": [
+    "/workspace/.cargo/bin/cargo",
+    "+1.88.0",
+    "test",
+    "--release",
+    "--lib",
+    "--no-run",
+    "--manifest-path",
+    "/workspace/scratch/cryptanalysis/suite/Cargo.toml"
+  ],
+  "returncode": 0,
+  "wall_cap_s": null,
+  "address_space_cap_bytes": null,
+  "wall_s": 464.5882397480018,
+  "child_user_s": 1168.1168579999999,
+  "child_sys_s": 45.319033999999995,
+  "peak_child_rss_kb": 5313132,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "4545beab5151c4603440b72e241638c3df9416454d1ddd96fcabf660fbacb784",
+  "binary_sha256": "ff7aae7e2d658509661d84aec122f2e7b10e501c306212cd9e6429514695c758"
+}

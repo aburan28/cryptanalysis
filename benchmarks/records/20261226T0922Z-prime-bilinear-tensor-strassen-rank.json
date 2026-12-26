@@ -1,0 +1,219 @@
+{
+  "branch": "research/prime-bilinear-tensor-strassen-rank-20261225",
+  "closed_utc": "2026-12-26T09:25:52+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_bilinear_tensor_strassen_rank_20261225/native/target/release/prime_bilinear_tensor_rank",
+        "--seeds",
+        "research/prime_field_bilinear_tensor_strassen_rank_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-bilinear-tensor-strassen-rank/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T09:22:20+00:00",
+      "wall_s": 1.445
+    }
+  ],
+  "commit": "30948e83d24655236370cbc50c1d9dc1b916ec48",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T09:22:19+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-bilinear-tensor-strassen-rank"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0922Z-prime-bilinear-tensor-strassen-rank",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "p1_strassen128_fmul_ratio",
+      "note": "Panel 1 recursive Strassen 128x128 fmul/schoolbook ratio (823543/2097152, 100% exact parity)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.3927
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "p2_fp_mul_ic_slope",
+      "note": "Panel 2 F_p* rational-reconstruction smooth IC OLS fmul_eq slope (12/12 verified, R^2=0.9236)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.2659,
+        0.3971
+      ],
+      "unit": "ratio",
+      "value": 0.3351
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "p2_tate_ic_slope",
+      "note": "Panel 2 k=2 supersingular Tate + Z[i] IC OLS fmul_eq slope (12/12 verified, 1200/1200 exact bilinearity, R^2=0.9286)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.3002,
+        0.4371
+      ],
+      "unit": "ratio",
+      "value": 0.375
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 48,
+      "name": "p2_ss_rho_slope",
+      "note": "Panel 2 matched W=16 <-1>-rho OLS fmul_eq slope on identical k=2 supersingular instances (48/48 verified, R^2=0.9604)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4836,
+        0.6189
+      ],
+      "unit": "ratio",
+      "value": 0.5453
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p3_omega2_sweep_slope",
+      "note": "Panel 3C idealized omega=2.0 S_3 harvest work OLS slope across 28 cold curves (min floor ratio 1.000007 >= 1.0)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.6029,
+        0.6908
+      ],
+      "unit": "ratio",
+      "value": 0.6484
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_mont_rho_slope",
+      "note": "Panel 4 8-lane Montgomery-batched W=16 <-1>-rho OLS fmul_eq slope across 28 cold 12..18b curves (112/112 verified, 3.41x over affine at 18b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4833,
+        0.5977
+      ],
+      "unit": "ratio",
+      "value": 0.5411
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_aff_rho_slope",
+      "note": "Panel 4 affine W=16 <-1>-rho OLS fmul_eq slope across 28 cold 12..18b curves (112/112 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4849,
+        0.5884
+      ],
+      "unit": "ratio",
+      "value": 0.5323
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p4_strassen_s3_slope",
+      "note": "Panel 4 Strassen-batched S_3 IC OLS fmul_eq slope (28/28 verified, 291.4x worse than mont_rho at 18b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.7043,
+        0.7356
+      ],
+      "unit": "ratio",
+      "value": 0.7203
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p4_direct_s3_slope",
+      "note": "Panel 4 direct scalar S_3 IC OLS fmul_eq slope (28/28 verified, 282.9x worse than mont_rho at 18b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.7058,
+        0.7413
+      ],
+      "unit": "ratio",
+      "value": 0.7247
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p4_oracle_s3_slope",
+      "note": "Panel 4 idealized rank-1 oracle S_3 IC (1 fmul/slice, 0 CZ cost) OLS fmul_eq slope (28/28 verified, 3.93x worse than mont_rho at 18b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.5424,
+        0.6189
+      ],
+      "unit": "ratio",
+      "value": 0.5808
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1..4)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 1.445
+    }
+  ],
+  "problem": "ecdlp:prime-bilinear-tensor-strassen-rank",
+  "raw": [
+    {
+      "bytes": 37048,
+      "path": "benchmarks/20261225-prime-bilinear-tensor-strassen-rank/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/8e/8e3968f94e5a87c744513af250b30e87bf0ed58c81ef541f811b1def46eda0f5",
+      "sha256": "8e3968f94e5a87c744513af250b30e87bf0ed58c81ef541f811b1def46eda0f5",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_bilinear_tensor_strassen_rank_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_bilinear_tensor_strassen_rank_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-bilinear-tensor-strassen-rank",
+  "status": "measured",
+  "summary": "Wave 82C bilinear tensor rank, Strassen/Chudnovsky, Tate & S_3 obstruction: P1 100% CP parity (Strassen 2x2 7<8, N=128 0.3927x, Karatsuba 3<4, Toom-3 5<9, Chudnovsky 2d-1<d^2); P2 12/12 sub-rho (F_p^+ O(1), F_p* 0.3351, k=2 Tate+Z[i] 0.3750 w/ 1200/1200 bilin vs matched rho 0.5453); P3 28 cold 12..18b curves 560/560 coord parity, 28/28 S_3 mode(3,3,3) & slice span 3 (5<=R<=6), min floor 1.000007; P4 308/308 verified (mont_rho 0.5411 beats aff_rho 3.41x & all 3 S_3 IC arms 28/28 incl. Strassen 0.7203 291.4x & oracle 0.5808 3.93x); P5 166 Lean 4 theorems (0 sorry)",
+  "validation": null
+}

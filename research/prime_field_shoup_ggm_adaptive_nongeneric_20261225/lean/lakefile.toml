@@ -1,0 +1,6 @@
+name = "shoupGgmAdaptiveNonGeneric"
+version = "0.1.0"
+defaultTargets = ["ShoupGgmAdaptiveNonGeneric"]
+
+[[lean_lib]]
+name = "ShoupGgmAdaptiveNonGeneric"

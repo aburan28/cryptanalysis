@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/workspace/.cargo/bin/cargo",
+    "+1.88.0",
+    "test",
+    "--release",
+    "--lib",
+    "--no-run"
+  ],
+  "returncode": 101,
+  "wall_s": 124.51511617600045,
+  "child_user_s": 107.579672,
+  "child_sys_s": 16.540852,
+  "peak_child_rss_kb": 3286756,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "3862b107026b7a1277135cb0c708c7027a25aac10c56a4b61c32f93912fc7faf"
+}

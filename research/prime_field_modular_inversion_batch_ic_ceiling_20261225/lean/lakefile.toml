@@ -1,0 +1,6 @@
+name = "modularInversionBatchIcCeiling"
+version = "0.1.0"
+defaultTargets = ["ModularInversionBatchIcCeiling"]
+
+[[lean_lib]]
+name = "ModularInversionBatchIcCeiling"

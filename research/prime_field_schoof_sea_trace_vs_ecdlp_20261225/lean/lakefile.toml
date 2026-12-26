@@ -1,0 +1,6 @@
+name = "schoofSeaFrobeniusVsEcdlp"
+version = "0.1.0"
+defaultTargets = ["SchoofSeaFrobeniusVsEcdlp"]
+
+[[lean_lib]]
+name = "SchoofSeaFrobeniusVsEcdlp"

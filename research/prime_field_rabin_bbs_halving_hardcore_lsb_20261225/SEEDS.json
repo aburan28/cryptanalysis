@@ -1,0 +1,49 @@
+{
+  "study_id": "PRIME-RABIN-BBS-POINT-HALVING-HARDCORE-LSB-REDUCTION-EC-20261225",
+  "experiment_id": "EXP-PRAB-001",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T13:35:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612259704,
+  "streams": {
+    "panel1_blum_moduli": 202612259711,
+    "panel1_rabin_oracle": 202612259712,
+    "panel1_bbs_states": 202612259713,
+    "panel2_prime_curves": 202612259721,
+    "panel2_full2t_curves": 202612259722,
+    "panel2_halving_points": 202612259723,
+    "panel2_lsb_targets": 202612259724,
+    "panel2_noisy_oracle": 202612259725,
+    "panel2_rho_matched": 202612259726,
+    "panel3_cold_curves": 202612259731,
+    "panel3_cold_targets": 202612259732,
+    "panel3_plugin_targets": 202612259733,
+    "panel4_cold_rho": 202612259741
+  },
+  "panel1_params": {
+    "blum_bit_schedule": [24, 24, 24, 28, 28, 28, 32, 32, 32, 36, 36, 36, 40, 40, 40, 44, 44, 44, 48, 48, 48, 56, 56, 56],
+    "rabin_trials_per_modulus": 16,
+    "bbs_steps_per_modulus": 10
+  },
+  "panel2_params": {
+    "curve_bit_schedule": [12, 12, 12, 12, 14, 14, 14, 14, 16, 16, 16, 16, 18, 18, 18, 18, 20, 20, 20, 20, 22, 22, 22, 22],
+    "full2t_bit_schedule": [12, 14, 16, 18, 20, 22, 16, 18],
+    "exact_halving_points_per_curve": 1000,
+    "quartic_halving_points_per_curve": 100,
+    "lsb_oracle_targets_per_curve": 4,
+    "noisy_oracle_accuracy": 0.80,
+    "noisy_majority_votes": 75,
+    "rho_walk_width": 16
+  },
+  "panel3_params": {
+    "cold_bit_schedule": [12, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14, 15, 15, 15, 15, 16, 16, 16, 16, 17, 17, 17, 17, 18, 18, 18, 18],
+    "targets_per_curve": 1000,
+    "halving_orbit_depth": 8,
+    "plugin_targets_per_curve": 4,
+    "plugin_majority_votes": 15
+  },
+  "panel4_params": {
+    "cold_rho_targets_per_curve": 4,
+    "cold_rho_walk_width": 16
+  }
+}

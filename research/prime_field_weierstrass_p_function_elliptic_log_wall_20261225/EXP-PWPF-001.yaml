@@ -1,0 +1,205 @@
+schema: crypto.experiment/v1
+id: EXP-PWPF-001
+version: 1
+title: Complex-analytic Weierstrass p-function uniformization, Carlson R_F / AGM elliptic logarithm, and p-adic formal-log orthogonality wall on prime-order E(F_p)
+status: draft
+owner: antigravity-wave99b
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - weierstrass-p-function
+  - elliptic-logarithm
+  - agm-carlson-rf
+  - smart-anomalous-attack
+  - padic-formal-group
+  - lean4
+links:
+  protocol: research/prime_field_weierstrass_p_function_elliptic_log_wall_20261225/PROTOCOL.md
+  results: research/prime_field_weierstrass_p_function_elliptic_log_wall_20261225/REPORT.md
+question:
+  summary: >-
+    Methodically test and formally separate why the O(1) real/complex Weierstrass
+    elliptic logarithm (Gauss AGM + Carlson R_F) solves E(R) ECDLP in O(1) yet
+    collapses completely on cold prime-order E(F_p), and why its p-adic formal-log
+    analogue solves ECDLP in O(log p) strictly iff #E(F_p) = p and vanishes
+    identically whenever gcd(N, p) = 1 [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        On 24 real elliptic curves y^2 = (x-e_1)(x-e_2)(x-e_3), do Gauss AGM and
+        Carlson R_F verify 24/24 period identities, 2,400/2,400 addition homomorphisms
+        (max_err < 1e-10), 96/96 O(1) direct-quotient E(R) ECDLP solves across 12..24b
+        (OLS ~ 0.00), and 96/96 generic wraparound identities + lattice recoveries [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 16 anomalous prime curves (#E(F_p) = p, 12..20b), does lifting to
+        E(Z/p^2 Z) and computing the formal elliptic log on [p]G_lift, [p]Q_lift
+        solve 64/64 instances in O(log p) (OLS << 0.50, beating W=16 Pollard rho by
+        > 10x at 20b) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On 28 cold prime-order E(F_p) curves (12..18b, 28,000 targets), do both
+        naive R-lift Carlson R_F proxies and non-anomalous Z/p^2 Z formal-log lifts
+        + truncated F_p formal series yield 0/28 solves, MI_bc ~ 0.000 bits, AUC ~ 0.50,
+        100% lift-fiber one-time-pad invariance, and > 99.9% series homomorphism
+        failure while W=16 negation Pollard rho verifies 112/112 solves (OLS ~ 0.50) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can finite-field non-orderability, Hom(Z/NZ, Z/pZ) = {0} for gcd(N,p)=1,
+        Z/p^2 Z lift-fiber one-time-pad invariance, AGM/Carlson ordered-ring identities,
+        the n=p formal-series pole, and secp256k1 certification be proved in >= 140
+        zero-sorry Core Lean 4 (v4.34.1) theorems ([propext, Quot.sound] only) [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Panel 1 verifies 24/24 AGM/R_F period identities (< 12 iters, < 1e-13),
+        2,400/2,400 exact additions (max_err < 1e-10), 96/96 O(1) direct E(R) solves
+        (12..24b, OLS in [-0.05, 0.05]), and 96/96 wraparound identities + lattice solves [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Panel 2 verifies 64/64 exact O(log p) Smart formal-log solves on 16 anomalous
+        curves (12..20b, OLS <= 0.15), beating matched W=16 Pollard rho (64/64) by
+        > 10x in ops at 20b [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        Panel 3A naive R-lift Carlson R_F collapses on 28 cold curves (28,000 targets):
+        0/112 solves, mean |r| < 0.05, mean AUC in [0.48, 0.52], mean MI_bc < 0.015 bits,
+        > 99.5% homomorphism failures [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q3]
+      text: >-
+        Panel 3B cold Z/p^2 Z lifts hit 28,000/28,000 E_1 kernel landings and 28,000/28,000
+        exact lift-fiber one-time-pad shifts with 0/112 solves, mean MI_bc < 0.015 bits,
+        mean AUC in [0.48, 0.52], and > 99.9% truncated F_p series homomorphism failures [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q3]
+      text: >-
+        Panel 4 W=16 negation Pollard rho verifies 112/112 cold solves (OLS in [0.42, 0.58],
+        O(1) RAM) while both analytic/formal-log solvers fail 0/112 on cold E(F_p) [pcc:unverified].
+      confidence: 0.99
+    - id: P6
+      about: [Q4]
+      text: >-
+        Zero-dep Core Lean 4 (v4.34.1) builds in < 15 s with >= 140 public constructive
+        theorems, 0 sorry, and [propext, Quot.sound] axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-weierstrass-p-function-elliptic-log-20261225
+paths:
+  root: research/prime_field_weierstrass_p_function_elliptic_log_wall_20261225
+  out: research/prime_field_weierstrass_p_function_elliptic_log_wall_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_weierstrass_p_function_elliptic_log_wall_20261225/native/Cargo.toml
+    timeout_s: 60
+  - id: build-lean
+    title: Verify zero-dep Core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_weierstrass_p_function_elliptic_log_wall_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, 3A, 3B, and 4 under benchrec
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_weierstrass_p_function_elliptic_log_wall_20261225/native/target/release/prime_weierstrass_elliptic_log
+      - --seeds
+      - research/prime_field_weierstrass_p_function_elliptic_log_wall_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-weierstrass-p-function-elliptic-log/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-weierstrass-p-function-elliptic-log/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        Panel 1 achieves 24/24 period checks, 2,400/2,400 exact additions (< 1e-10),
+        96/96 O(1) E(R) solves, and 96/96 wraparound checks; Panel 2 achieves 64/64
+        O(log p) Smart anomalous solves beating Pollard rho by > 10x at 20b [pcc:unverified].
+      verdict: >-
+        Both O(1) Archimedean and O(log p) p-adic positive controls calibrated and verified [pcc:unverified].
+    - id: R2
+      about: [Q3]
+      when: >-
+        On 28 cold prime-order curves (28,000 targets), naive R-lift Carlson R_F and
+        non-anomalous Z/p^2 Z formal-log + truncated F_p series yield 0/112 solves,
+        MI_bc < 0.015 bits, AUC in [0.48, 0.52], 100% fiber OTP invariance, and > 99.9%
+        series homomorphism failures, while W=16 Pollard rho verifies 112/112 solves [pcc:unverified].
+      verdict: >-
+        Scoped negative result: complex-analytic Weierstrass uniformization and p-adic
+        formal elliptic logarithms are algebraically and topologically walled off from
+        cold non-anomalous prime-order E(F_p) ECDLP [pcc:unverified].
+    - id: R3
+      about: [Q4]
+      when: >-
+        Core Lean 4 v4.34.1 compiles in < 15 s with >= 140 public constructive theorems,
+        0 sorry, and [propext, Quot.sound] axioms only [pcc:unverified].
+      verdict: >-
+        Finite-field non-orderability, Hom(Z/NZ, Z/pZ) = {0}, lift-fiber OTP invariance,
+        AGM/R_F ordered-ring separation, formal-series pole, and secp256k1 barrier
+        certified in Core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1 E(R) period error >= 1e-13, homomorphism error >= 1e-10, or < 96/96 solves.
+    - Any Panel 2 anomalous Smart formal-log failure (< 64/64) or < 10x ops speedup at 20b.
+    - Any unverified Pollard rho solve ([k_rec]G != Q) in Panel 2 or Panel 4.
+    - Any sorry, custom axiom, native_decide, or Lean build failure in Panel 5.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_weierstrass_p_function_elliptic_log_wall_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_weierstrass_p_function_elliptic_log_wall_20261225/REPORT.md
+    - research/prime_field_weierstrass_p_function_elliptic_log_wall_20261225/REPORT.svg
+    - research/prime_field_weierstrass_p_function_elliptic_log_wall_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-weierstrass-p-function-elliptic-log
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

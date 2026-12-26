@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760">
+<style>
+  text { font-family: DejaVu Sans, Arial, Helvetica, sans-serif; fill: #18212b; }
+  .title { font-size: 15.8px; font-weight: 700; }
+  .subtitle { font-size: 9.6px; fill: #4a5568; }
+  .ptitle { font-size: 11.8px; font-weight: 700; fill: #0f172a; }
+  .axis { stroke: #334155; stroke-width: 1.1; }
+  .grid { stroke: #e2e8f0; stroke-width: 0.8; stroke-dasharray: 3,3; }
+  .tick { font-size: 9.0px; fill: #475569; }
+  .lbl { font-size: 9.6px; font-weight: 600; fill: #334155; }
+  .note { font-size: 8.6px; fill: #334155; }
+  .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+</style>
+<rect x="0" y="0" width="1120" height="760" fill="#f8fafc"/>
+<text x="24" y="27" class="title">Wave 62A: Prime-Field E(F_p) MinRank, Kipnis-Shamir &amp; Support-Minors on Semaev S_3/S_4</text>
+<text x="24" y="44" class="subtitle">PRIME-MINRANK-SUPPORT-MINORS-SEMAEV-20261225 | P1: 48/48 SM+KS &amp; 4800/4800 collinear | P2: 16384/16384 M_3 rk=3, 8191/8192 S_4 full | P3: 24/24 parity, 89.5x KS/SM, 1232x Sylv | 74 Lean 4 thms [pcc:unverified]</text>
+<rect x="20" y="56" width="530" height="328" class="card"/>
+<rect x="570" y="56" width="530" height="328" class="card"/>
+<rect x="20" y="402" width="530" height="338" class="card"/>
+<rect x="570" y="402" width="530" height="338" class="card"/>
+<text x="34" y="78" class="ptitle">A. Positive Control 1A: Planted F_p MinRank (48/48 SM &amp; 48/48 KS Recovery)</text>
+<line x1="82" y1="290.6" x2="530" y2="290.6" class="grid"/>
+<text x="76" y="293.6" text-anchor="end" class="tick">0.1</text>
+<line x1="82" y1="231.7" x2="530" y2="231.7" class="grid"/>
+<text x="76" y="234.7" text-anchor="end" class="tick">1</text>
+<line x1="82" y1="172.7" x2="530" y2="172.7" class="grid"/>
+<text x="76" y="175.7" text-anchor="end" class="tick">10</text>
+<line x1="82" y1="113.8" x2="530" y2="113.8" class="grid"/>
+<text x="76" y="116.8" text-anchor="end" class="tick">100</text>
+<line x1="82" y1="102" x2="82" y2="326" class="axis"/>
+<line x1="82" y1="326" x2="530" y2="326" class="axis"/>
+<text x="35" y="214.0" transform="rotate(-90 35 214.0)" text-anchor="middle" class="lbl">Mean Solve Time (ms, log10)</text>
+<rect x="97.3" y="313.8" width="20.0" height="12.2" fill="#0ea5e9" rx="2"/>
+<rect x="121.3" y="135.0" width="20.0" height="191.0" fill="#f97316" rx="2"/>
+<text x="107.3" y="310.8" text-anchor="middle" class="tick">0.04</text>
+<text x="131.3" y="132.0" text-anchor="middle" class="tick">44</text>
+<text x="119.3" y="340" text-anchor="middle" class="tick">(4,4,1,4)</text>
+<text x="119.3" y="351" text-anchor="middle" class="note">8/8</text>
+<rect x="172.0" y="272.2" width="20.0" height="53.8" fill="#0ea5e9" rx="2"/>
+<rect x="196.0" y="129.6" width="20.0" height="196.4" fill="#f97316" rx="2"/>
+<text x="182.0" y="269.2" text-anchor="middle" class="tick">0.21</text>
+<text x="206.0" y="126.6" text-anchor="middle" class="tick">54</text>
+<text x="194.0" y="340" text-anchor="middle" class="tick">(5,5,1,6)</text>
+<text x="194.0" y="351" text-anchor="middle" class="note">8/8</text>
+<rect x="246.7" y="238.3" width="20.0" height="87.7" fill="#0ea5e9" rx="2"/>
+<rect x="270.7" y="130.4" width="20.0" height="195.6" fill="#f97316" rx="2"/>
+<text x="256.7" y="235.3" text-anchor="middle" class="tick">0.77</text>
+<text x="280.7" y="127.4" text-anchor="middle" class="tick">52</text>
+<text x="268.7" y="340" text-anchor="middle" class="tick">(6,6,1,8)</text>
+<text x="268.7" y="351" text-anchor="middle" class="note">8/8</text>
+<rect x="321.3" y="258.7" width="20.0" height="67.3" fill="#0ea5e9" rx="2"/>
+<rect x="345.3" y="132.9" width="20.0" height="193.1" fill="#f97316" rx="2"/>
+<text x="331.3" y="255.7" text-anchor="middle" class="tick">0.35</text>
+<text x="355.3" y="129.9" text-anchor="middle" class="tick">47</text>
+<text x="343.3" y="340" text-anchor="middle" class="tick">(5,5,2,4)</text>
+<text x="343.3" y="351" text-anchor="middle" class="note">8/8</text>
+<rect x="396.0" y="219.6" width="20.0" height="106.4" fill="#0ea5e9" rx="2"/>
+<rect x="420.0" y="135.4" width="20.0" height="190.6" fill="#f97316" rx="2"/>
+<text x="406.0" y="216.6" text-anchor="middle" class="tick">1.60</text>
+<text x="430.0" y="132.4" text-anchor="middle" class="tick">43</text>
+<text x="418.0" y="340" text-anchor="middle" class="tick">(6,6,2,4)</text>
+<text x="418.0" y="351" text-anchor="middle" class="note">8/8</text>
+<rect x="470.7" y="200.6" width="20.0" height="125.4" fill="#0ea5e9" rx="2"/>
+<rect x="494.7" y="123.9" width="20.0" height="202.1" fill="#f97316" rx="2"/>
+<text x="480.7" y="197.6" text-anchor="middle" class="tick">3.37</text>
+<text x="504.7" y="120.9" text-anchor="middle" class="tick">67</text>
+<text x="492.7" y="340" text-anchor="middle" class="tick">(6,6,2,6)</text>
+<text x="492.7" y="351" text-anchor="middle" class="note">8/8</text>
+<text x="306.0" y="367" text-anchor="middle" class="lbl">Planted MinRank Config (m, n, r, K) over F_1009</text>
+<rect x="90" y="106" width="10" height="10" fill="#0ea5e9"/>
+<text x="104" y="115" class="note">Support-Minors (SM b=1 linear, 48/48)</text>
+<rect x="298" y="106" width="10" height="10" fill="#f97316"/>
+<text x="312" y="115" class="note">Kipnis-Shamir (msolve F4, 48/48)</text>
+<text x="90" y="126" class="note">Control 1B: C(P_1,P_2,Q) rk=2 on 2400/2400 rels &amp; rk=3 on 2400/2400 non-rels (24 curves)</text>
+<text x="584" y="78" class="ptitle">B. Full-Rank Non-Degeneracy of S_3 &amp; S_4 Matrices (32 Curves, 12..20b)</text>
+<line x1="742.0" y1="110" x2="742.0" y2="332" class="grid"/>
+<text x="742.0" y="346" text-anchor="middle" class="tick">0%</text>
+<line x1="824.5" y1="110" x2="824.5" y2="332" class="grid"/>
+<text x="824.5" y="346" text-anchor="middle" class="tick">25%</text>
+<line x1="907.0" y1="110" x2="907.0" y2="332" class="grid"/>
+<text x="907.0" y="346" text-anchor="middle" class="tick">50%</text>
+<line x1="989.5" y1="110" x2="989.5" y2="332" class="grid"/>
+<text x="989.5" y="346" text-anchor="middle" class="tick">75%</text>
+<line x1="1072.0" y1="110" x2="1072.0" y2="332" class="grid"/>
+<text x="1072.0" y="346" text-anchor="middle" class="tick">100%</text>
+<line x1="742" y1="110" x2="742" y2="332" class="axis"/>
+<line x1="742" y1="332" x2="1072" y2="332" class="axis"/>
+<text x="734" y="131.5" text-anchor="end" class="note">C(P1,P2,Q) Non-Rel (rk=3)</text>
+<rect x="742" y="118.5" width="330.0" height="20.0" fill="#64748b" rx="3" opacity="0.88"/>
+<text x="1066.0" y="132.0" text-anchor="end" fill="#ffffff" font-size="8.6px" font-weight="700">2400/2400 (100.000%)</text>
+<text x="734" y="168.5" text-anchor="end" class="note">M_3(x_Q) Curve Pts (rk=3)</text>
+<rect x="742" y="155.5" width="330.0" height="20.0" fill="#2563eb" rx="3" opacity="0.88"/>
+<text x="1066.0" y="169.0" text-anchor="end" fill="#ffffff" font-size="8.6px" font-weight="700">16384/16384 (100.000%)</text>
+<text x="734" y="205.5" text-anchor="end" class="note">M_3(x) Field F_p (rk=3)</text>
+<rect x="742" y="192.5" width="330.0" height="20.0" fill="#0284c7" rx="3" opacity="0.88"/>
+<text x="1066.0" y="206.0" text-anchor="end" fill="#ffffff" font-size="8.6px" font-weight="700">16384/16384 (100.000%)</text>
+<text x="734" y="242.5" text-anchor="end" class="note">M_4^(5x5) S_4 Slice (rk=5)</text>
+<rect x="742" y="229.5" width="330.0" height="20.0" fill="#0d9488" rx="3" opacity="0.88"/>
+<text x="1066.0" y="243.0" text-anchor="end" fill="#ffffff" font-size="8.6px" font-weight="700">8191/8192 (99.988%)</text>
+<text x="734" y="279.5" text-anchor="end" class="note">M_4^(6x6) S_4 Gram (rk=6)</text>
+<rect x="742" y="266.5" width="330.0" height="20.0" fill="#16a34a" rx="3" opacity="0.88"/>
+<text x="1066.0" y="280.0" text-anchor="end" fill="#ffffff" font-size="8.6px" font-weight="700">8191/8192 (99.988%)</text>
+<text x="734" y="316.5" text-anchor="end" class="note">C(P1,P2,Q) Genuine Rel (rk=2)</text>
+<rect x="742" y="303.5" width="330.0" height="20.0" fill="#dc2626" rx="3" opacity="0.88"/>
+<text x="1066.0" y="317.0" text-anchor="end" fill="#ffffff" font-size="8.6px" font-weight="700">2400/2400 (100.000%)</text>
+<text x="586" y="364" class="note">Exact identity: det(M_3(x)) == psi_4(x)/(2y) verified 32,768/32,768 (100%); 0/16 exh curves have F_p-roots</text>
+<text x="586" y="376" class="note">Parity obstruction: #E + #E^d = 2(p+1) forces both #E &amp; #E^d odd =&gt; zero F_p 4-torsion on prime-order curves!</text>
+<text x="34" y="424" class="ptitle">C. Live msolve 0.11.0 F4 Peak Macaulay Cells vs. Factor Base |B| (96 Runs)</text>
+<line x1="82" y1="684.0" x2="526" y2="684.0" class="grid"/>
+<text x="76" y="687.0" text-anchor="end" class="tick">10^2</text>
+<line x1="82" y1="633.1" x2="526" y2="633.1" class="grid"/>
+<text x="76" y="636.1" text-anchor="end" class="tick">10^3</text>
+<line x1="82" y1="582.3" x2="526" y2="582.3" class="grid"/>
+<text x="76" y="585.3" text-anchor="end" class="tick">10^4</text>
+<line x1="82" y1="531.4" x2="526" y2="531.4" class="grid"/>
+<text x="76" y="534.4" text-anchor="end" class="tick">10^5</text>
+<line x1="82" y1="480.5" x2="526" y2="480.5" class="grid"/>
+<text x="76" y="483.5" text-anchor="end" class="tick">10^6</text>
+<line x1="113.7" y1="450" x2="113.7" y2="684" class="grid"/>
+<text x="113.7" y="699" text-anchor="middle" class="tick">|B|=4</text>
+<line x1="240.6" y1="450" x2="240.6" y2="684" class="grid"/>
+<text x="240.6" y="699" text-anchor="middle" class="tick">|B|=6</text>
+<line x1="367.4" y1="450" x2="367.4" y2="684" class="grid"/>
+<text x="367.4" y="699" text-anchor="middle" class="tick">|B|=8</text>
+<line x1="494.3" y1="450" x2="494.3" y2="684" class="grid"/>
+<text x="494.3" y="699" text-anchor="middle" class="tick">|B|=10</text>
+<line x1="82" y1="450" x2="82" y2="684" class="axis"/>
+<line x1="82" y1="684" x2="526" y2="684" class="axis"/>
+<text x="35" y="567.0" transform="rotate(-90 35 567.0)" text-anchor="middle" class="lbl">Peak Macaulay Matrix Cells (log10)</text>
+<text x="304.0" y="717" text-anchor="middle" class="lbl">Factor Base Size |B| (p in {103, 307, 1009}, 24/24 Exact Parity, 0 Censored)</text>
+<polyline fill="none" stroke="#16a34a" stroke-width="2.2" points="113.7,663.3 240.6,645.7 367.4,633.7 494.3,624.5"/>
+<circle cx="113.7" cy="663.3" r="3.4" fill="#16a34a"/>
+<circle cx="240.6" cy="645.7" r="3.4" fill="#16a34a"/>
+<circle cx="367.4" cy="633.7" r="3.4" fill="#16a34a"/>
+<circle cx="494.3" cy="624.5" r="3.4" fill="#16a34a"/>
+<polyline fill="none" stroke="#f97316" stroke-width="2.2" points="113.7,570.2 240.6,553.9 367.4,540.8 494.3,525.2"/>
+<circle cx="113.7" cy="570.2" r="3.4" fill="#f97316"/>
+<circle cx="240.6" cy="553.9" r="3.4" fill="#f97316"/>
+<circle cx="367.4" cy="540.8" r="3.4" fill="#f97316"/>
+<circle cx="494.3" cy="525.2" r="3.4" fill="#f97316"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="5,3" points="113.7,570.2 240.6,554.0 367.4,540.7 494.3,525.2"/>
+<circle cx="113.7" cy="570.2" r="3.4" fill="#2563eb"/>
+<circle cx="240.6" cy="554.0" r="3.4" fill="#2563eb"/>
+<circle cx="367.4" cy="540.7" r="3.4" fill="#2563eb"/>
+<circle cx="494.3" cy="525.2" r="3.4" fill="#2563eb"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.2" points="113.7,598.5 240.6,562.8 367.4,527.6 494.3,467.3"/>
+<circle cx="113.7" cy="598.5" r="3.4" fill="#dc2626"/>
+<circle cx="240.6" cy="562.8" r="3.4" fill="#dc2626"/>
+<circle cx="367.4" cy="527.6" r="3.4" fill="#dc2626"/>
+<circle cx="494.3" cy="467.3" r="3.4" fill="#dc2626"/>
+<text x="488.3" y="460.3" text-anchor="end" class="note" fill="#dc2626" font-weight="700">1,822,043 (1,232x S_3)</text>
+<text x="488.3" y="518.2" text-anchor="end" class="note" fill="#1d4ed8" font-weight="700">132,330 (89.5x S_3)</text>
+<text x="488.3" y="617.5" text-anchor="end" class="note" fill="#15803d" font-weight="700">1,479 (1.0x)</text>
+<line x1="90" y1="458" x2="106" y2="458" stroke="#16a34a" stroke-width="2.2"/>
+<text x="110" y="461" class="note">Direct S_3 (2 vars)</text>
+<line x1="90" y1="472" x2="106" y2="472" stroke="#f97316" stroke-width="2.2"/>
+<text x="110" y="475" class="note">KS Collinear-Secant (7 vars)</text>
+<line x1="90" y1="486" x2="106" y2="486" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="4,2"/>
+<text x="110" y="489" class="note">SM Collinear-Secant (8 vars)</text>
+<line x1="90" y1="500" x2="106" y2="500" stroke="#dc2626" stroke-width="2.2"/>
+<text x="110" y="503" class="note">Sylvester-Resultant MR (|B|+3 vars)</text>
+<text x="584" y="424" class="ptitle">D. Decomposition Wall Time vs. Exact MITM &amp; Matched W=16 Pollard Rho</text>
+<line x1="632" y1="684.0" x2="1076" y2="684.0" class="grid"/>
+<text x="626" y="687.0" text-anchor="end" class="tick">1 us</text>
+<line x1="632" y1="639.0" x2="1076" y2="639.0" class="grid"/>
+<text x="626" y="642.0" text-anchor="end" class="tick">10 us</text>
+<line x1="632" y1="594.0" x2="1076" y2="594.0" class="grid"/>
+<text x="626" y="597.0" text-anchor="end" class="tick">100 us</text>
+<line x1="632" y1="549.0" x2="1076" y2="549.0" class="grid"/>
+<text x="626" y="552.0" text-anchor="end" class="tick">1 ms</text>
+<line x1="632" y1="504.0" x2="1076" y2="504.0" class="grid"/>
+<text x="626" y="507.0" text-anchor="end" class="tick">10 ms</text>
+<line x1="632" y1="459.0" x2="1076" y2="459.0" class="grid"/>
+<text x="626" y="462.0" text-anchor="end" class="tick">100 ms</text>
+<line x1="651.6" y1="450" x2="651.6" y2="684" class="grid"/>
+<text x="651.6" y="699" text-anchor="middle" class="tick">10b</text>
+<line x1="730.2" y1="450" x2="730.2" y2="684" class="grid"/>
+<text x="730.2" y="699" text-anchor="middle" class="tick">12b</text>
+<line x1="808.8" y1="450" x2="808.8" y2="684" class="grid"/>
+<text x="808.8" y="699" text-anchor="middle" class="tick">14b</text>
+<line x1="887.4" y1="450" x2="887.4" y2="684" class="grid"/>
+<text x="887.4" y="699" text-anchor="middle" class="tick">16b</text>
+<line x1="966.0" y1="450" x2="966.0" y2="684" class="grid"/>
+<text x="966.0" y="699" text-anchor="middle" class="tick">18b</text>
+<line x1="1044.6" y1="450" x2="1044.6" y2="684" class="grid"/>
+<text x="1044.6" y="699" text-anchor="middle" class="tick">20b</text>
+<line x1="632" y1="450" x2="632" y2="684" class="axis"/>
+<line x1="632" y1="684" x2="1076" y2="684" class="axis"/>
+<text x="585" y="567.0" transform="rotate(-90 585 567.0)" text-anchor="middle" class="lbl">Wall Time (microseconds, log10)</text>
+<text x="854.0" y="717" text-anchor="middle" class="lbl">Prime-Order Curve Bit-Length b (10b = p=1009; 12..20b = 32 Curves)</text>
+<polyline fill="none" stroke="#16a34a" stroke-width="2.2" points="651.6,608.7 730.2,603.8 769.5,601.5 808.8,593.4 848.1,588.7 887.4,591.0 926.7,587.6 966.0,576.1 1044.6,567.5"/>
+<circle cx="651.6" cy="608.7" r="3.3" fill="#16a34a"/>
+<circle cx="730.2" cy="603.8" r="3.3" fill="#16a34a"/>
+<circle cx="769.5" cy="601.5" r="3.3" fill="#16a34a"/>
+<circle cx="808.8" cy="593.4" r="3.3" fill="#16a34a"/>
+<circle cx="848.1" cy="588.7" r="3.3" fill="#16a34a"/>
+<circle cx="887.4" cy="591.0" r="3.3" fill="#16a34a"/>
+<circle cx="926.7" cy="587.6" r="3.3" fill="#16a34a"/>
+<circle cx="966.0" cy="576.1" r="3.3" fill="#16a34a"/>
+<circle cx="1044.6" cy="567.5" r="3.3" fill="#16a34a"/>
+<line x1="632" y1="466.9" x2="1076" y2="466.9" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5,3"/>
+<text x="1070" y="461.9" text-anchor="end" class="note" fill="#dc2626" font-weight="700">msolve KS/SM/Sylv |B|=10 (~63-67 ms/call, single decomp)</text>
+<line x1="632" y1="658.8" x2="1076" y2="658.8" stroke="#0ea5e9" stroke-width="1.6" stroke-dasharray="5,3"/>
+<text x="1070" y="653.8" text-anchor="end" class="note" fill="#0369a1" font-weight="700">Exact Hash MITM |B|=10 (3.64 us, ~18,000x faster)</text>
+<text x="642" y="498" class="note" fill="#15803d" font-weight="700">Matched W=16 Pollard rho (56/56 verified, 0 restarts)</text>
+<text x="642" y="512" class="note">Full 20b ECDLP solved in 387 us (&lt; 0.006x ONE |B|=10 MinRank F4 call)</text>
+<text x="642" y="526" class="note">Raw KS (no w) adds 2|B| spurious P_1=P_2 hits (8/12/16/20 at |B|=4..10)</text>
+<text x="642" y="540" class="note">Lean 4 (v4.34.1): 74 proved theorems, 0 sorry, standard axioms only</text>
+</svg>

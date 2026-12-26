@@ -1,0 +1,199 @@
+schema: crypto.experiment/v1
+id: EXP-PGHS-001
+version: 1
+title: "Same-Field Higher-Genus Bielliptic & Prym Cover Embeddings Over F_p vs Composite-Field GHS Weil Descent Wall"
+status: draft
+owner: antigravity-wave102b
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - weil-descent
+  - ghs-cover
+  - bielliptic-genus2
+  - gaudry-theriault
+  - hyperelliptic-cantor
+  - lean4
+links:
+  protocol: research/prime_field_same_field_higher_genus_prym_ghs_ec_20261225/PROTOCOL.md
+  results: research/prime_field_same_field_higher_genus_prym_ghs_ec_20261225/REPORT.md
+question:
+  summary: >-
+    Test directly whether same-field higher-genus / Prym-type cover embeddings over a prime
+    field F_p (n=1) achieve better-than-sqrt(p) smoothness or sub-rho index calculus, by
+    contrasting live exact bielliptic genus-2 pullbacks pi_1*: E_1(F_p) -> Jac(C_2)(F_p)
+    and same-field Jac(C_2)(F_p) IC against live small-q Jac(C_3)(F_q) Gaudry-Theriault
+    O(q^(4/3)) index calculus and native W=16 negation Pollard rho, plus >=150 Core Lean 4
+    constructive theorems [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does exact monic degree-6 balanced Cantor arithmetic on bielliptic covers
+        C_2: Y^2 = X^6 + aX^2 + b achieve 2,400/2,400 (100.0%) exact injective homomorphism
+        pi_1*([k]G) == [k]pi_1*(G) and 2,400/2,400 exact associativity across 24 prime-order
+        E_1(F_p) curves (12..18b) [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does live small-base-field Jac(C_3)(F_q) Gaudry-Theriault O(q^(4/3)) index calculus
+        over q in [13, 67] (12 curves, #Jac spanning 11..18b) recover 12/12 exact DLPs with
+        strictly sub-sqrt(#Jac) OLS scaling < 0.44 << 0.50 and beat matched Jac(C_3) Pollard
+        rho [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 cold prime-order E(F_p) curves (12..18b, 28,000 pullback divisors), does
+        bielliptic pullback smoothness obey the exact 1-DOF uniform null (0/28 anomalous)
+        while same-field Jac(C_2)(F_p) IC degrades to OLS >= 0.95 (theory 1.00) and pullback
+        Jac(C_2) Pollard rho stays at OLS ~ 0.50 with slower Cantor step overhead than native
+        W=16 Pollard rho [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Does zero-dependency Core Lean 4 (leanprover/lean4:v4.34.1) prove >= 150 public
+        constructive theorems with 0 sorry and standard axioms [propext, Quot.sound] only
+        certifying same-field GT exponent inversion (g >= 2), composite-field crossover
+        (g >= 3), generic IC AM-GM bound W^(g+1) >= p^(2g), n=1 no-subfield, and concrete
+        secp256k1 bit gaps [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Panel 1 achieves 2,400/2,400 exact pi_1*([k]G) == [k]pi_1*(G) homomorphism and
+        2,400/2,400 exact Cantor associativity across 24 prime-order curves [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Panel 2 small-q Jac(C_3)(F_q) Gaudry-Theriault IC recovers 12/12 exact DLPs with
+        OLS slope < 0.44 in log2(#Jac) and beats matched Jac(C_3) Pollard rho [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q3]
+      text: >-
+        Panel 3A/3B/4 show 0/28 anomalous pullback smoothness curves (splitting ~0.500,
+        obs/exp ~1.000), 28/28 prime n=1 curves with 0 proper subfields, same-field
+        Jac(C_2)(F_p) IC verifying 28/28 solves at OLS >= 0.95 and losing >100x to native
+        W=16 Pollard rho (112/112, OLS ~0.50) at 18b, and pullback Jac(C_2) rho verifying
+        112/112 solves at OLS ~0.50 with strict Cantor step overhead [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: >-
+        lean/SameFieldHigherGenusPrymGhsEcWall.lean builds in < 15 s with >= 150 public
+        constructive theorems, 0 sorry, and [propext, Quot.sound] only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-same-field-higher-genus-prym-ghs-ec-20261225
+paths:
+  root: research/prime_field_same_field_higher_genus_prym_ghs_ec_20261225
+  out: research/prime_field_same_field_higher_genus_prym_ghs_ec_20261225/results
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust Cantor/GT/Rho crate and run release unit tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_same_field_higher_genus_prym_ghs_ec_20261225/native/Cargo.toml
+    timeout_s: 60
+  - id: build-lean
+    title: Verify zero-dep Core Lean 4 formalization (>=150 theorems, 0 sorry)
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_same_field_higher_genus_prym_ghs_ec_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Execute Panels 1-4 benchmark under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native, build-lean]
+    argv:
+      - research/prime_field_same_field_higher_genus_prym_ghs_ec_20261225/native/target/release/prime_same_field_higher_genus
+      - --seeds
+      - research/prime_field_same_field_higher_genus_prym_ghs_ec_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-same-field-higher-genus-prym-ghs-ec/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-same-field-higher-genus-prym-ghs-ec/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        2,400/2,400 exact bielliptic pullback homomorphism checks and 2,400/2,400 exact
+        Cantor associativity checks pass on 24 prime-order E_1(F_p) curves [pcc:unverified].
+      verdict: >-
+        Positive Control A confirmed: exact monic degree-6 balanced Cantor arithmetic on
+        C_2: Y^2 = X^6 + aX^2 + b realizes pi_1*: E_1(F_p) -> Jac(C_2)(F_p) exactly [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        12/12 small-q Jac(C_3)(F_q) Gaudry-Theriault solves verify [k]G==Q with OLS slope
+        < 0.44 in log2(#Jac) and beat matched Jac(C_3) Pollard rho [pcc:unverified].
+      verdict: >-
+        Positive Control B confirmed: Gaudry-Theriault O(q^(4/3)) genuinely beats
+        sqrt(#Jac) = q^(3/2) when base field q ~ (#Jac)^(1/3) is small [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        0/28 cold curves show anomalous pullback smoothness, 28/28 have n=1 with 0 proper
+        subfields, same-field Jac(C_2)(F_p) IC verifies 28/28 at OLS >= 0.95 losing >100x
+        to native W=16 rho (112/112, OLS ~0.50) at 18b, and pullback Jac(C_2) rho verifies
+        112/112 at OLS ~0.50 with slower step constant [pcc:unverified].
+      verdict: >-
+        Same-field prime-field higher-genus / Prym / GHS complexity-inversion wall confirmed:
+        transfers_to_prime_field_fp = false, falsifier_triggered = false [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Core Lean 4 formalization builds cleanly in < 15 s with >= 150 public theorems,
+        0 sorry, and [propext, Quot.sound] only [pcc:unverified].
+      verdict: >-
+        Same-field GT exponent inversion, composite-field crossover, generic IC bound,
+        n=1 no-subfield wall, and secp256k1 gaps formally certified [pcc:unverified].
+  invalidation:
+    - Any Panel 1 homomorphism or associativity failure.
+    - Any Panel 2, 3A, 3B, or 4 solver returning an unverified discrete log.
+    - Any sorry, custom axiom, or native_decide in Core Lean 4.
+  censoring:
+    - Any step exceeding timeout is recorded censored and not dropped.
+reporting:
+  results_file: research/prime_field_same_field_higher_genus_prym_ghs_ec_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_same_field_higher_genus_prym_ghs_ec_20261225/REPORT.md
+    - research/prime_field_same_field_higher_genus_prym_ghs_ec_20261225/REPORT.svg
+    - research/prime_field_same_field_higher_genus_prym_ghs_ec_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-same-field-higher-genus-prym-ghs-ec
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

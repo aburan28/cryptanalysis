@@ -1,0 +1,8 @@
+[package]
+name = "prime_qs_periodicity_vs_ec"
+version = "0.1.0"
+edition = "2021"
+
+[profile.release]
+opt-level = 3
+lto = "thin"

@@ -1,0 +1,8 @@
+[package]
+name = "prime_formal_group_padic"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "prime_formal_group_padic"
+path = "src/main.rs"

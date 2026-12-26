@@ -1,0 +1,11 @@
+[package]
+name = "prime_basechange_tracefiber"
+version = "0.1.0"
+edition = "2021"
+description = "Wave 56C: Zero-dep prime-field base-change trace-fiber lifting and Weil-descent study"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = "thin"

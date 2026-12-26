@@ -1,0 +1,5 @@
+name = "pollard-rho-mixing-expander-wall"
+defaultTargets = ["PollardRhoMixingExpanderWall"]
+
+[[lean_lib]]
+name = "PollardRhoMixingExpanderWall"

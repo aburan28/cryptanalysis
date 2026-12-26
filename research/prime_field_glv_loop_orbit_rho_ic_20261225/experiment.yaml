@@ -1,0 +1,197 @@
+schema: crypto.experiment/v1
+id: EXP-GLV-ORBIT-001
+version: 1
+title: Prime-field GLV/GLS non-unit endomorphism orbit explosion, incremental IC sampling, and a=-3 neighbour routing
+status: draft
+owner: antigravity-wave56d
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - glv
+  - endomorphism-orbits
+  - isogeny-loops
+  - index-calculus
+  - pollard-rho
+  - lean4
+links:
+  protocol: research/prime_field_glv_loop_orbit_rho_ic_20261225/PROTOCOL.md
+  results: research/prime_field_glv_loop_orbit_rho_ic_20261225/REPORT.md
+question:
+  summary: >-
+    Resolve the remaining open revisit_when of LEAD-STR-glv-gls-isogeny-loop-scalar-mult
+    (GOAL-ENDO-001, KR-RHO-0528e7) on prime-order E(F_p): measure the exact multiplicative-order
+    dichotomy between unit automorphisms and non-unit endomorphisms/isogeny loops across 32 curves
+    (14..24b), verify live GLV-2 k*P speedup as a positive control, and benchmark fresh GLV-2 vs
+    incremental 1-add m=2 IC sampling and a=-3 neighbour-model routing against W=16 Pollard rho
+    [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Across 32 prime-order E(F_p) curves (14..24b: 8 j=0, 8 j=1728, 8 small-CM D in
+        {-7,-8,-11,-19}, 8 generic with explicit Velu 3-isogeny loops), do 100% of unit
+        automorphisms have ord_N in {2,3,4,6} while 100% of non-unit endomorphisms (N(phi)>=2)
+        have ord_N(lambda) >> sqrt(N) [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does live 2D GLV-2 achieve a genuine 1.35x-1.60x+ speedup on known-scalar k*P (positive
+        control), while on cold ECDLP m=2 IC relation sampling incremental 1-add dominates fresh
+        GLV-2 aP+bQ sampling by ~10x-20x (Theta(log N)), and a=-3 neighbour routing yields <= 3%
+        difference on Pollard rho with 0 change to Omega(sqrt(N)) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Can exact unit-order bounds (|Aut| in {2,4,6}), non-unit non-torsion, modular order lower
+        bound (d>=2, m>=1, d^m % N = 1 -> d^m >= N+1), incremental-vs-fresh IC dominance, and
+        Omega(sqrt(N)) invariance be certified in zero-dep Lean 4 v4.34.1 with >= 35 theorems and
+        0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        100% of unit automorphisms across all 32 curves verify live on E(F_p) with exact
+        ord_N(lambda) in {2,3,4,6} [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: >-
+        100% of the 48 non-unit endomorphisms (j=0 norm 3/7, j=1728 norm 2/5, small-CM norm
+        2/2/3/5, generic Velu 3-isogeny loops) have ord_N(lambda) > sqrt(N), with geometric-mean
+        ord_N/sqrt(N) growing as Theta(sqrt(N)) [pcc:unverified].
+      confidence: 0.97
+    - id: P3
+      about: [Q2]
+      text: >-
+        Positive control GLV-2 k*P achieves 100% exact point parity on 49,152 scalars (12 curves,
+        16..24b) and >= 1.35x speedup over plain binary double-and-add in both field ops and wall
+        time [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q2]
+      text: >-
+        Incremental 1-add m=2 IC sampling dominates fresh GLV-2 aP+bQ sampling by 10x-22x
+        (Theta(log N)) in candidate-generation ops across 14..20b with 100% verified solves
+        [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q2]
+      text: >-
+        a=-3 neighbour routing gives 0.0% per-step fmul saving on pure adding-walk W=16 Pollard
+        rho (<= 3% end-to-end) and <= 5% even on a 25%-doubling stress walk, with W=16 rho
+        beating m=2 IC monotonically at 18..20b [pcc:unverified].
+      confidence: 0.98
+    - id: P6
+      about: [Q3]
+      text: >-
+        Zero-dep core Lean 4 v4.34.1 formalization builds cleanly in < 5 s with >= 35 theorems,
+        0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-glv-loop-orbit-rho-ic-20261225
+paths:
+  root: research/prime_field_glv_loop_orbit_rho_ic_20261225
+  out: research/prime_field_glv_loop_orbit_rho_ic_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_glv_loop_orbit_rho_ic_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_glv_loop_orbit_rho_ic_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2A, and 2B under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_glv_loop_orbit_rho_ic_20261225/native/target/release/prime_glv_orbit
+      - --seeds
+      - research/prime_field_glv_loop_orbit_rho_ic_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-glv-loop-orbit-rho-ic/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-glv-loop-orbit-rho-ic/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        100% of unit automorphisms have ord_N in {2,3,4,6} and 100% of the 48 non-unit
+        endomorphisms have ord_N(lambda) > sqrt(N) [pcc:unverified].
+      verdict: >-
+        Non-unit endomorphism orbit explosion confirmed: only O(1) unit automorphisms admit
+        usable Pollard rho equivalence classes [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        GLV-2 positive control achieves >= 1.35x speedup on k*P while incremental 1-add beats
+        fresh GLV-2 IC sampling by >= 10x in candidate ops and a=-3 neighbour routing gives <= 3%
+        rho difference with 100% verified cold solves [pcc:unverified].
+      verdict: >-
+        Close revisit_when of LEAD-STR-glv-gls-isogeny-loop-scalar-mult: variable-base scalar
+        multiplication is never the bottleneck of optimal IC sampling and a=-3 neighbour routing
+        preserves Omega(sqrt(N)) [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 5 s with >= 35 theorems, 0 sorry, standard axioms only
+        [pcc:unverified].
+      verdict: >-
+        Algebraic unit-orbit, non-unit order, and incremental-IC dominance theorems certified in
+        core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any curve fails primality, Hasse bound, or generator order check.
+    - Any Panel 1 endomorphism fails live point verification or exact ord_N verification.
+    - Any Panel 2A scalar mult fails exact point parity or GLV-2 decomposition identity.
+    - Any Panel 2B cold ECDLP solve fails [x_rec]P == Q.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_glv_loop_orbit_rho_ic_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_glv_loop_orbit_rho_ic_20261225/REPORT.md
+    - research/prime_field_glv_loop_orbit_rho_ic_20261225/REPORT.svg
+    - research/prime_field_glv_loop_orbit_rho_ic_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-glv-loop-orbit-rho-ic
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

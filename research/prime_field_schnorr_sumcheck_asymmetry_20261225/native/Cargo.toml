@@ -1,0 +1,12 @@
+[package]
+name = "prime_schnorr_sumcheck_asymmetry"
+version = "0.1.0"
+edition = "2021"
+description = "Wave 83B zero-dep prime-field E(F_p) interactive-proof and zero-knowledge verification asymmetry benchmark"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

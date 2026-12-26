@@ -1,0 +1,205 @@
+schema: crypto.experiment/v1
+id: EXP-PSLA-001
+version: 1
+title: Prime-field E(F_p) sparse LA (Dense Gauss, SGE, Wiedemann, Block Wiedemann, Lanczos) vs F_p^* power-law and zero-LA harvest floor
+status: draft
+owner: antigravity-wave80c
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - sparse-linear-algebra
+  - structured-gaussian-elimination
+  - block-wiedemann
+  - lanczos-mod-n
+  - index-calculus
+  - harvest-floor
+  - lean4
+links:
+  protocol: research/prime_field_sparse_la_sge_wiedemann_lanczos_20261225/PROTOCOL.md
+  results: research/prime_field_sparse_la_sge_wiedemann_lanczos_20261225/REPORT.md
+question:
+  summary: >-
+    Audit all five exact Z/NZ linear-algebra solvers (Dense Gauss, SGE, Scalar Wiedemann,
+    Block Wiedemann b=4, Symmetric Lanczos) across synthetic sparse systems, live F_p^*
+    L[1/2] smooth power-law matrices, and cold prime-field E(F_p) m=2 and m=3 relation
+    matrices, proving empirically and in Lean 4 that even free O(|B|) linear algebra
+    (la_ops = 0) leaves prime-field E(F_p) IC trapped above the 2*sqrt(2p) harvest floor
+    and strictly slower than cold W=16 negation Pollard rho [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do all five zero-dep exact F_N solvers achieve 100.0% kernel parity across d in
+        {64, 128, 256, 512}, with sparse O(w*d^2) solvers beating Dense Gauss by >= 10x..100x
+        at d=256..512, Block Wiedemann (b=4) cutting sequential Krylov depth by ~4x, and
+        Lanczos using ~2x..3x fewer matvecs in O(d) RAM [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Do live F_p^* L[1/2] smooth matrices (20b..28b) exhibit power-law column skew where
+        SGE compresses active dimension by >= 2x..6x and LA ops by >= 5x..30x, whereas cold
+        prime-field E(F_p) matrices exhibit uniform column degrees where weight-2 collapses
+        to O(|B|) trees and weight-3 stalls at the random 3-XORSAT 2-core (c_3=0.818)
+        [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 24 prime-order E(F_p) curves (12b..18b, 100% verified [k_rec]G == Q), does
+        setting la_ops = 0 still leave both m=2 (even with a free S_3-oracle: |B|+2p/|B| >=
+        2*sqrt(2p)) and m=3 (Omega(p^(2/3))) strictly slower than cold W=16 negation Pollard
+        rho on 24/24 curves [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Does zero-dep core Lean 4 v4.34.1 prove >= 80 constructive 0-sorry theorems covering
+        Wiedemann/Krylov soundness, Block Wiedemann b=4 depth reduction, Lanczos 3-term
+        orthogonality, SGE peeling/merge rank preservation, and exact integer zero-LA
+        harvest floors for m=2, m=3, m=4, and general a-table MITM [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        All 5 solvers achieve 60/60 exact kernel parity on d in {64, 128, 256, 512}, with
+        Dense Gauss OLS slope ~3.0, sparse solvers ~2.0, >= 10x mul_mod_N speedup at d=512,
+        Block Wiedemann ~4x shallower Krylov depth, and Lanczos ~2x..3x fewer matvecs
+        [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Live F_p^* smooth matrices (10/10 verified DLP across all 5 solvers) show heavy
+        power-law skew (CV > 1.5) and >= 2x SGE dimension compression, while E(F_p) matrices
+        show uniform degrees (CV < 0.85), weight-2 O(|B|) collapse, and weight-3 rigid
+        2-core survival >= 60% [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q3]
+      text: >-
+        All 288/288 cold E(F_p) ECDLP solves verify [k_rec]G == Q across 24 curves (12b..18b);
+        even with la_ops = 0, both m=2 and m=3 (and free-S3-oracle m=2) lose strictly to
+        W=16 negation Pollard rho (alpha ~ 0.50, O(1) RAM) on 24/24 curves [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: >-
+        lean/SparseLaHarvestFloor.lean compiles under leanprover/lean4:v4.34.1 in < 15 s
+        with >= 80 constructive theorems, 0 sorry, and zero external dependencies
+        [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-sparse-la-sge-wiedemann-lanczos-20261225
+paths:
+  root: research/prime_field_sparse_la_sge_wiedemann_lanczos_20261225
+  out: benchmarks/20261225-prime-sparse-la-sge-wiedemann-lanczos
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust 5-solver LA & ECDLP crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_sparse_la_sge_wiedemann_lanczos_20261225/native/Cargo.toml
+    timeout_s: 60
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization (>= 80 theorems, 0 sorry)
+    scope: once
+    runs_on: controller
+    cwd: research/prime_field_sparse_la_sge_wiedemann_lanczos_20261225/lean
+    argv: [lake, build]
+    timeout_s: 60
+  - id: run-measurements
+    title: Execute Panels 1, 2, and 3 via zero-dep Rust release binary
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native, build-lean]
+    argv:
+      - research/prime_field_sparse_la_sge_wiedemann_lanczos_20261225/native/target/release/prime_sparse_la_floor
+      - --seeds
+      - research/prime_field_sparse_la_sge_wiedemann_lanczos_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-sparse-la-sge-wiedemann-lanczos/results.json
+    timeout_s: 45
+    outputs:
+      - benchmarks/20261225-prime-sparse-la-sge-wiedemann-lanczos/results.json
+    evidence: true
+hosts:
+  selection: ordered
+  candidates:
+    - id: controller
+      backend: local
+      paid: false
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.01
+metrics:
+  - id: p1-d512-lanczos-speedup
+    kind: derived
+    unit: ratio
+    description: Mean mul_mod_N speedup of lanczos_mod_n over dense_gauss at d=512 [pcc:unverified].
+    source:
+      file: benchmarks/20261225-prime-sparse-la-sge-wiedemann-lanczos/results.json
+      path: panel1_summary.d512_lanczos_vs_dense_mul_speedup
+    primary: true
+  - id: p2-fp-star-sge-dim-compression
+    kind: derived
+    unit: ratio
+    description: Mean SGE active dimension compression ratio d / d_core on real F_p^* smooth matrices [pcc:unverified].
+    source:
+      file: benchmarks/20261225-prime-sparse-la-sge-wiedemann-lanczos/results.json
+      path: panel2_summary.fp_star_mean_sge_dim_compression
+    primary: true
+  - id: p3-ec-m2-zero-la-vs-rho-18b
+    kind: derived
+    unit: ratio
+    description: Median 18b honest harvest-only (la_ops=0) ratio of ec_ic_m2 over pollard_rho_w16 [pcc:unverified].
+    source:
+      file: benchmarks/20261225-prime-sparse-la-sge-wiedemann-lanczos/results.json
+      path: panel3_summary.rung_18b_m2_zero_la_vs_rho
+    primary: true
+  - id: p3-ec-m3-zero-la-vs-rho-18b
+    kind: derived
+    unit: ratio
+    description: Median 18b honest harvest-only (la_ops=0) ratio of ec_ic_m3 over pollard_rho_w16 [pcc:unverified].
+    source:
+      file: benchmarks/20261225-prime-sparse-la-sge-wiedemann-lanczos/results.json
+      path: panel3_summary.rung_18b_m3_zero_la_vs_rho
+    primary: true
+outcome:
+  decision_rules:
+    - id: FALSIFIER
+      about: [Q1, Q2, Q3]
+      when: Any kernel/DLP verification fails, sparse LA fails >= 10x speedup at d=512, F_p^* SGE fails >= 2x compression, or any E(F_p) IC mode beats W=16 negation Pollard rho at 18b [pcc:unverified].
+      verdict: falsifier_triggered
+    - id: HARVEST-FLOOR-CONFIRMED
+      about: [Q1, Q2, Q3, Q4]
+      when: 100% kernel & DLP verification across Panels 1-3, >= 10x sparse LA speedup, >= 2x F_p^* SGE compression vs E(F_p) uniform/2-core contrast, zero-LA E(F_p) IC strictly slower than rho on 24/24 curves, and >= 80 zero-sorry Lean 4 theorems [pcc:unverified].
+      verdict: closed_obstructed_harvest_floor
+  invalidation:
+    - Any unverified kernel vector or [k_rec]G != Q [pcc:unverified].
+    - Any sorry, axiom, or native_decide in lean/SparseLaHarvestFloor.lean [pcc:unverified].
+  censoring:
+    - Total benchrec measurement wall time must remain strictly < 20 s [pcc:unverified].
+reporting:
+  results_file: research/prime_field_sparse_la_sge_wiedemann_lanczos_20261225/REPORT.md
+  required_artifacts:
+    - benchmarks/20261225-prime-sparse-la-sge-wiedemann-lanczos/results.json
+    - research/prime_field_sparse_la_sge_wiedemann_lanczos_20261225/REPORT.md
+    - research/prime_field_sparse_la_sge_wiedemann_lanczos_20261225/REPORT.svg
+    - research/prime_field_sparse_la_sge_wiedemann_lanczos_20261225/REPORT.pdf
+    - research/prime_field_sparse_la_sge_wiedemann_lanczos_20261225/otto_lab/ledger.jsonl
+  visuals: true
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+  escalate_on: [gate_failed, step_failed, spec_drift]

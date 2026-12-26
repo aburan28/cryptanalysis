@@ -1,0 +1,210 @@
+schema: crypto.experiment/v1
+id: EXP-PHPT-001
+version: 1
+title: Deuring-Igusa Hasse polynomial, Picard-Fuchs 2F1 ODE, Dwork unit root, and exact trace cliff t_E in {0,1,2} vs |t_E-1|>=2 on prime-field E(F_p)
+status: draft
+owner: antigravity-wave65a
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - hasse-polynomial
+  - picard-fuchs
+  - dwork-unit-root
+  - trace-cliff
+  - embedding-degree
+  - pollard-rho
+  - lean4
+links:
+  protocol: research/prime_field_hasse_picardfuchs_trace_cliff_20261225/PROTOCOL.md
+  results: research/prime_field_hasse_picardfuchs_trace_cliff_20261225/REPORT.md
+question:
+  summary: >-
+    Test whether proximity to the supersingular locus H_p(lambda)=0 (t_E=0) or anomalous/trace-2
+    loci (t_E in {1,2}) via tiny Frobenius trace |t_E| in {3,4,5,6} or minimal |j(E)-1728|
+    induces any small embedding degree, m=2 smoothness enrichment, coordinate bias, or
+    Pollard rho discrete-log weakness on prime-order E(F_p) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do positive controls 1A, 1B, and 1C verify 100.0% Picard-Fuchs ODE annihilation of
+        H_p(lambda) (24 primes), 100.0% Hasse trace congruence (>=2000 Legendre curves),
+        100.0% Dwork mod-p^2 unit-root trace recovery (14 primes, 168 ordinary curves), and
+        100.0% live solves across the weak trace trio t_E in {0,1,2} (36 curves) [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 128 curves (14..22b) covering all 8 near-weak traces t_E in {-4,-3,-2,-1,3,4,5,6},
+        does the exact embedding degree k=ord_r(p)=ord_r(t_E-1) exhibit an instantaneous cliff
+        with 100% lower-bound satisfaction, median k/(r-1) near 0.50, OLS log2(k) vs log2(r)
+        near 1.00, and 0 curves with k<=20 above 16b [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Comparing 32 near-weak curves (t_E in {-1,3,4} and |j-1728|<=32 on p==3 mod 4) against
+        32 matched generic mid-Hasse prime-order curves (14..18b), is there zero statistical
+        separation (max |Z| < 2.0) in m=2 small-x yield, Pearson/MI/FWHT vs 200-perm null,
+        and 128/128 verified cold W=16 Pollard rho solves [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can the exact trace-cliff trichotomy, Picard-Fuchs H_p recurrence and mod-p ODE
+        annihilation, Dwork unit-root congruence, and j-line discontinuity / Omega(sqrt(N))
+        hardness preservation be proved in zero-dep core Lean 4 v4.34.1 with >=55 theorems
+        and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Control 1A verifies 24/24 Picard-Fuchs ODE annihilation mod p and 100.0% Hasse trace
+        congruence and supersingular root equivalence across >=2000 Legendre curves [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: >-
+        Control 1B verifies 168/168 (100.0%) exact Dwork mod-p^2 unit-root Frobenius trace
+        recovery across 14 primes p in [29..251] [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q1]
+      text: >-
+        Control 1C verifies 36/36 (100.0%) live solves across t_E=0 (k=2 MOV in F_{p^2}*),
+        t_E=1 (anomalous Smart Z/p^2 Z), and t_E=2 (k=1 direct Tate pairing in F_p*) [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q2]
+      text: >-
+        Panel 2 verifies 128/128 deterministic lower bound satisfaction, 0 curves with k<=20
+        above 16b, median k/(r-1) in [0.35, 0.70], and OLS log2(k) vs log2(r) in [0.85, 1.15] [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q3]
+      text: >-
+        Panel 3 verifies 128/128 cold W=16 Pollard rho solves and zero statistical separation
+        (max |Z| < 2.0) between 32 near-weak and 32 matched generic curves across m=2 yield,
+        Pearson/MI/FWHT, and normalized Pollard rho steps [pcc:unverified].
+      confidence: 0.96
+    - id: P6
+      about: [Q4]
+      text: >-
+        lean/HassePicardFuchsTraceCliff.lean compiles cleanly under leanprover/lean4:v4.34.1
+        in <15 s with >=55 proved theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-hasse-picardfuchs-trace-cliff-20261225
+paths:
+  root: research/prime_field_hasse_picardfuchs_trace_cliff_20261225
+  out: research/prime_field_hasse_picardfuchs_trace_cliff_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep Hasse/Picard-Fuchs/Dwork/Trace-Cliff crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_hasse_picardfuchs_trace_cliff_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_hasse_picardfuchs_trace_cliff_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_hasse_picardfuchs_trace_cliff_20261225/native/target/release/prime_hasse_pf_cliff
+      - --seeds
+      - research/prime_field_hasse_picardfuchs_trace_cliff_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-hasse-picardfuchs-trace-cliff/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-hasse-picardfuchs-trace-cliff/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        Control 1A achieves 24/24 Picard-Fuchs ODE vanishing and 100% Hasse congruence (>=2000
+        curves), Control 1B achieves 168/168 exact Dwork mod-p^2 trace recovery, and Control 1C
+        achieves 36/36 verified weak-trace trio live solves [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: Deuring-Igusa Hasse polynomial, Picard-Fuchs ODE, Dwork
+        p-adic unit root, and all three weak trace classes t_E in {0,1,2} behave exactly as
+        predicted [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        All 128 curves across t_E in {-4,-3,-2,-1,3,4,5,6} satisfy the deterministic lower
+        bound, 0 curves above 16b have k<=20, median k/(r-1) is in [0.35, 0.70], and OLS slope
+        of log2(k) vs log2(r) is in [0.85, 1.15] [pcc:unverified].
+      verdict: >-
+        Instantaneous trace cliff confirmed: leaving t_E in {0,1,2} causes immediate O(r)
+        embedding-degree explosion [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        All 128 cold W=16 Pollard rho solves verify [k_rec]G==Q and max |Z| < 2.0 across
+        m=2 yield, Pearson, MI, FWHT, and normalized Pollard rho steps [pcc:unverified].
+      verdict: >-
+        Negative leakage result confirmed: neither tiny Frobenius trace nor j-line proximity
+        to supersingular j=1728 induces smoothness, bias, or discrete-log weakness [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in <15 s with >=55 theorems, 0 sorry, and standard
+        axioms only [pcc:unverified].
+      verdict: >-
+        Trace-cliff trichotomy, Picard-Fuchs H_p recurrence, Dwork unit-root obstruction,
+        and generic hardness preservation certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1A Picard-Fuchs ODE nonzero residue or Hasse trace/supersingular mismatch.
+    - Any Panel 1B Dwork mod-p^2 trace recovery failure.
+    - Any Panel 1C weak-trace trio solve failure or trivial pairing.
+    - Any Panel 2 curve failing order verification or deterministic lower bound.
+    - Any Panel 3 Pollard rho solve failing [k_rec]G==Q.
+    - Any sorry, custom axiom, or native_decide in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_hasse_picardfuchs_trace_cliff_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_hasse_picardfuchs_trace_cliff_20261225/REPORT.md
+    - research/prime_field_hasse_picardfuchs_trace_cliff_20261225/REPORT.svg
+    - research/prime_field_hasse_picardfuchs_trace_cliff_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-hasse-picardfuchs-trace-cliff
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

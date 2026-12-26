@@ -1,0 +1,224 @@
+schema: crypto.experiment/v1
+id: EXP-PTMH-001
+version: 1
+title: Prime-field E(F_p) canonical Z/p^k Z Teichmuller lifts, p-adic Mahler/Amice decay, and Hensel-lifted S_3 audit
+status: draft
+owner: antigravity-wave63c
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - teichmuller-lift
+  - canonical-lift
+  - p-adic-mahler
+  - hensel-lifting
+  - semaev-s3
+  - lean4
+links:
+  protocol: research/prime_field_teichmuller_mahler_hensel_s3_20261225/PROTOCOL.md
+  results: research/prime_field_teichmuller_mahler_hensel_s3_20261225/REPORT.md
+question:
+  summary: >-
+    Test rigorously whether the unique canonical N-torsion Teichmuller lift
+    tau: E(F_p) -> tilde{E}(Z/p^k Z)[N] exhibits any p-adic Mahler/Amice coefficient
+    decay, leaks k mod N via its canonical higher digit x_1^can(P), or adds any
+    filtering constraint under Hensel-lifted Semaev S_3 mod p^k [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do positive controls on E_1(Z/p^4 Z) (16 primes 10..16b) and anomalous #E(F_p)=p
+        Smart lifts (12 curves 12..18b) achieve 100.0% Amice/Mahler convergence and O(1)
+        scalar recovery, whereas canonical Teichmuller lifts tau([n]G) on 24 ordinary
+        E(F_p) curves (10..16b, k=3) show 0% Amice decay and ~1/p chance interpolation
+        matching a random Z/p^3 Z permutation null [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 24 curves (8 j=0, 8 j=1728 h=2, 8 generic h=1), does tau verify 100.0%
+        lift-independence, group homomorphism, and N-torsion across >= 12,000 pairs
+        (k in {2,3,4}), while its canonical digit x_1^can(P) satisfies max |pooled Z| < 2.0
+        on Pearson/MI/FWHT vs 200-perm null and m=2 yield parity B_x1/B_rand ~ 1.00
+        [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 16 prime-order curves (12..18b, k in {2,3,4}), does Hensel-lifted Semaev
+        S_3(x(tau(P_1)), x(tau(P_2)), x(tau(Q))) == 0 mod p^k hold on 100.0000% of >= 20,000
+        genuine relations and 0% of >= 20,000 non-relations (exact 0 extra filtering), and
+        do 64/64 verified cold solves confirm strict Z/p^2 Z overhead and Omega(sqrt(N))
+        invariance vs direct E(F_p) m=2 IC and W=16 Pollard rho [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can the Mahler forward-difference identities, canonical N-torsion Teichmuller
+        isomorphism theorem, and Hensel-S_3 conservation tautology be proved constructively
+        in zero-dep core Lean 4 v4.34.1 with >= 55 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Control 1A (16 primes 10..16b, E_1(Z/p^4 Z)) verifies 100.0% Amice valuation growth
+        v_p(a_1)=1, v_p(a_2)>=2, v_p(a_3)>=3, a_m==0 mod p^4 (m>=4) and 1,024/1,024 exact
+        held-out Mahler interpolation and O(1) scalar recovery [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: >-
+        Control 1B (12 anomalous #E(F_p)=p curves 12..18b, k=2) verifies 100.0% Delta^2=0
+        linear Mahler collapse and 48/48 O(1) Smart-lift solves [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q2]
+      text: >-
+        Panel 2A verifies 14,400/14,400 (100.0%) exact lift-independence, homomorphism, and
+        N-torsion across 24 curves and k in {2,3,4} [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q1]
+      text: >-
+        Panel 2B shows 0% Amice decay on x(tau([n]G)) mod p^3 (Pr[v_p(a_m)>=1] ~ 1/p,
+        held-out mod p^3 accuracy 0%) matching random Z/p^3 Z null [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q2]
+      text: >-
+        Panel 2C shows max |pooled Z| < 2.0 on Pearson/MI/FWHT across >= 16,384 points
+        and m=2 yield ratio B_x1/B_rand in [0.95, 1.05] (|Z| < 2.0) [pcc:unverified].
+      confidence: 0.96
+    - id: P6
+      about: [Q3]
+      text: >-
+        Panel 3A verifies 100.0000% Hensel-S_3 lifting tautology across 24,000 genuine
+        relations and 24,000 non-relations (k in {2,3,4}) with 0 extra filtering vs >99.5%
+        breakage on arbitrary O(p) lifts [pcc:unverified].
+      confidence: 0.99
+    - id: P7
+      about: [Q3]
+      text: >-
+        Panel 3B verifies 64/64 cold solves across 3 arms (192/192 total) with OLS ops30
+        slopes in [0.42, 0.58] and >5x Z/p^2 Z overhead for teich_zp2_m2_ic [pcc:unverified].
+      confidence: 0.98
+    - id: P8
+      about: [Q4]
+      text: >-
+        lean/TeichmullerMahlerHenselS3.lean builds cleanly under leanprover/lean4:v4.34.1
+        in < 15 s with >= 55 theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-teichmuller-mahler-hensel-s3-20261225
+paths:
+  root: research/prime_field_teichmuller_mahler_hensel_s3_20261225
+  out: research/prime_field_teichmuller_mahler_hensel_s3_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep Teichmuller/Mahler/Hensel-S3 crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_teichmuller_mahler_hensel_s3_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_teichmuller_mahler_hensel_s3_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_teichmuller_mahler_hensel_s3_20261225/native/target/release/prime_teichmuller_mahler_s3
+      - --seeds
+      - research/prime_field_teichmuller_mahler_hensel_s3_20261225/SEEDS.json
+      - --out
+      - research/prime_field_teichmuller_mahler_hensel_s3_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_teichmuller_mahler_hensel_s3_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        Control 1A hits 100% Amice valuation growth & 1,024/1,024 held-out recovery,
+        Control 1B hits 100% Delta^2=0 & 48/48 Smart solves, and Panel 2B shows 0% Amice
+        decay and ~1/p chance interpolation matching random Z/p^3 Z null [pcc:unverified].
+      verdict: >-
+        Confirmed p-adic non-analyticity: canonical Teichmuller lifts tau([n]G) destroy
+        the formal-group Mahler convergence responsible for Smart's O(1) attack
+        [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Panel 2A verifies 14,400/14,400 canonical homomorphism/lift-independence/N-torsion
+        checks, and Panel 2C shows max |pooled Z| < 2.0 on Pearson/MI/FWHT and m=2 yield
+        parity B_x1/B_rand ~ 1.00 (|Z| < 2.0) [pcc:unverified].
+      verdict: >-
+        Confirmed canonical digit pseudorandomness: removing arbitrary O(p) lift noise
+        still leaks 0 bits of k mod N and yields no m=2 factor-base enrichment
+        [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Panel 3A verifies 100.0000% Hensel-S_3 tautology (0 extra filtering across 48,000
+        triples x 3 precisions), and Panel 3B verifies 64/64 cold solves across 3 arms with
+        Omega(sqrt(N)) scaling and strict Z/p^2 Z arithmetic overhead [pcc:unverified].
+      verdict: >-
+        Confirmed Hensel-S_3 tautology and Omega(sqrt(N)) barrier invariance
+        [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 55 theorems, 0 sorry, and standard
+        axioms only [pcc:unverified].
+      verdict: >-
+        Mahler identities, canonical N-torsion Teichmuller isomorphism, and Hensel-S_3
+        conservation certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1A/1B positive control failure.
+    - Any Panel 2A lift-independence, homomorphism, or N-torsion failure.
+    - Any Panel 3A Hensel-S_3 tautology mismatch or Panel 3B unverified ECDLP solve.
+    - Any sorry, custom axiom, or native_decide in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_teichmuller_mahler_hensel_s3_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_teichmuller_mahler_hensel_s3_20261225/REPORT.md
+    - research/prime_field_teichmuller_mahler_hensel_s3_20261225/REPORT.svg
+    - research/prime_field_teichmuller_mahler_hensel_s3_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-teichmuller-mahler-hensel-s3
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

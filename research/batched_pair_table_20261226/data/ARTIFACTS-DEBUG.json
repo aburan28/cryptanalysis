@@ -1,0 +1,55 @@
+{
+  "claim_status": "[pcc:unverified]",
+  "created_utc": "2026-12-26T14:30:20.737249+00:00",
+  "files": [
+    {
+      "bytes": 2915,
+      "location": "gs://clyde-frog/artifacts/batched-pair-table-20261226/v1/debug-batched-table/baseline.json",
+      "path": "baseline.json",
+      "run": "debug-batched-table",
+      "sha256": "d9a5f82250af360810bceb80e010554146e2312142c9f57e94bd30d0d105637b"
+    },
+    {
+      "bytes": 17014,
+      "location": "gs://clyde-frog/artifacts/batched-pair-table-20261226/v1/debug-batched-table/baseline.replay.json",
+      "path": "baseline.replay.json",
+      "run": "debug-batched-table",
+      "sha256": "8036f2937fcba9ba84b544fbe8eead59789329a2998277c41e25d78ec6ad1f42"
+    },
+    {
+      "bytes": 2908,
+      "location": "gs://clyde-frog/artifacts/batched-pair-table-20261226/v1/debug-batched-table/candidate.json",
+      "path": "candidate.json",
+      "run": "debug-batched-table",
+      "sha256": "947caba99b7513cdfb4572c9a6603f14694ddad17b1385c940d482d572ed4cf4"
+    },
+    {
+      "bytes": 17014,
+      "location": "gs://clyde-frog/artifacts/batched-pair-table-20261226/v1/debug-batched-table/candidate.replay.json",
+      "path": "candidate.replay.json",
+      "run": "debug-batched-table",
+      "sha256": "0b770e81ba882b640a87b65f1e2e9c39baf209f06b79994ac95ae6725905f538"
+    },
+    {
+      "bytes": 2907,
+      "location": "gs://clyde-frog/artifacts/batched-pair-table-20261226/v1/debug-batched-table/candidate2.json",
+      "path": "candidate2.json",
+      "run": "debug-batched-table",
+      "sha256": "a2ec4d458c7cce03928f895f3fc30de8f2e562e724fb11822ba5a95996f2911d"
+    },
+    {
+      "bytes": 17014,
+      "location": "gs://clyde-frog/artifacts/batched-pair-table-20261226/v1/debug-batched-table/candidate2.replay.json",
+      "path": "candidate2.replay.json",
+      "run": "debug-batched-table",
+      "sha256": "8036f2937fcba9ba84b544fbe8eead59789329a2998277c41e25d78ec6ad1f42"
+    }
+  ],
+  "protocol": "research/batched_pair_table_20261226/PROTOCOL.md",
+  "remote": "gs://clyde-frog/artifacts/batched-pair-table-20261226/v1",
+  "runs": [
+    "research/batched_pair_table_20261226/data/debug-batched-table"
+  ],
+  "schema": "batched-pair-table-artifacts/v1",
+  "seeds": "research/batched_pair_table_20261226/SEEDS.json"
+}

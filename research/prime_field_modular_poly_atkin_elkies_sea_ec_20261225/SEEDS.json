@@ -1,0 +1,38 @@
+{
+  "study_id": "PRIME-MODULAR-POLYNOMIALS-ATKIN-ELKIES-SEA-VOLCANO-SCALING-EC-20261225",
+  "experiment_id": "EXP-PSEA-001",
+  "wave": "Wave 101A",
+  "prng": "splitmix64-v1",
+  "immutable_after_commit": 1,
+  "panel1_positive_control_a": {
+    "seed_prime_order": 101001001,
+    "seed_cofactor_control": 101001002,
+    "prime_order_bit_sizes": [12, 13, 14, 15, 16, 17, 18, 20],
+    "prime_order_curves_per_bit": 3,
+    "cofactor_bit_sizes": [12, 14, 16, 18, 20, 20],
+    "cofactor_curves_per_class": 6
+  },
+  "panel2_positive_control_b": {
+    "seed": 101002001,
+    "bit_sizes": [12, 13, 14, 15, 16, 17, 18, 20],
+    "curves_per_bit": 3,
+    "chain_hops": 4,
+    "pairs_per_curve": 100
+  },
+  "panel3_cold_curves": {
+    "seed_curves": 101003001,
+    "seed_targets": 101003002,
+    "bit_sizes": [12, 13, 14, 15, 16, 17, 18],
+    "curves_per_bit": 4,
+    "targets_per_curve": 1000,
+    "chebotarev_odd_primes_count": 30,
+    "mi_bins": 8
+  },
+  "panel4_e2e_benchmarks": {
+    "seed_targets": 101004001,
+    "seed_rho_orig": 101004002,
+    "seed_rho_iso": 101004003,
+    "trials_per_curve": 4,
+    "rho_branches": 16
+  }
+}

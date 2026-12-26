@@ -1,0 +1,18 @@
+{
+  "tag": "gauss",
+  "mode": "query-correlated-telemetry",
+  "status": "timeout",
+  "exit": null,
+  "timeout": true,
+  "wall_s": 35.1001571759989,
+  "user_s": 29.811726,
+  "system_s": 5.235857,
+  "maxrss_kib_upper_bound": 1262376,
+  "cap_s": 35,
+  "as_limit_bytes": 4294967296,
+  "panel_sha256": "1b3fa05ba1d71702c1ff939efa11a84fdb708f3a9125002cc585db63a21cd27a",
+  "binary_sha256": "a991470e19f8fc715b180d761b291642509ec732fc4289edaafa11ad43572999",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "1fd58a71f2ed93fdbae192c5d464f6d9282fbb6f615821f7760afdad75a08fa6",
+  "result_sha256": null
+}

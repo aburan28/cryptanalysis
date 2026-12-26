@@ -1,0 +1,53 @@
+{
+  "study_id": "PRIME-ELL-DIVISION-CHEBOTAREV-DESCENT-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T00:30:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612255903,
+  "streams": {
+    "panel1a_kummer_curves": 202612255911,
+    "panel1a_kummer_targets": 202612255912,
+    "panel1b_blind_targets": 202612255913,
+    "panel2_prime_curves": 202612255921,
+    "panel2a_ddf_targets": 202612255922,
+    "panel2b_pseudo_targets": 202612255923,
+    "panel2b_perm_null": 202612255924,
+    "panel3_relation_bases": 202612255931,
+    "panel3_cold_solves": 202612255932,
+    "panel3_rho_walks": 202612255933
+  },
+  "ell_primes": [2, 3, 5, 7],
+  "panel1a_params": {
+    "curve_bits_per_ell": [14, 15, 16, 17, 18, 20],
+    "targets_per_curve": 60
+  },
+  "panel1b_params": {
+    "targets_per_curve_per_ell": 10
+  },
+  "panel2_prime_curve_bits": [
+    12, 12, 12, 12,
+    13, 13, 13, 13,
+    14, 14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16,
+    17, 17, 17, 17,
+    18, 18, 18, 18,
+    20, 20, 20, 20
+  ],
+  "panel2a_params": {
+    "points_per_curve_per_ell": 64
+  },
+  "panel2b_params": {
+    "curve_indices": [8, 9, 12, 13, 16, 17, 20, 24],
+    "points_per_curve": 512,
+    "permutation_null_trials": 200,
+    "mi_bins": 16
+  },
+  "panel3_params": {
+    "cost_samples_per_curve_per_ell": 16,
+    "relation_curve_indices": [0, 1, 4, 5, 8, 9, 12, 13, 16, 17, 20, 21, 24, 25, 26, 27],
+    "relation_queries_per_curve": 1024,
+    "cold_solve_targets_per_curve": 4,
+    "rho_walk_width": 16
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "study_id": "PRIME-ORTHOGONAL-LATTICE-VERONESE-HSSP-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T01:25:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612256104,
+  "streams": {
+    "panel1_hssp": 202612256111,
+    "panel1_hnp": 202612256112,
+    "panel1_collinear": 202612256113,
+    "panel2_curve_gen": 202612256121,
+    "panel2_orth_trials": 202612256122,
+    "panel2_subset_sum": 202612256123,
+    "panel3_curve_gen": 202612256131,
+    "panel3_veronese_rr": 202612256132,
+    "panel3_veronese_lll": 202612256133,
+    "panel3_solver_targets": 202612256134,
+    "panel3_solver_walks": 202612256135
+  },
+  "panel1_hssp_configs": [
+    { "n": 2, "m": 10, "bits": [28, 28, 28, 28, 30, 30, 30, 30, 32, 32, 32, 32, 34, 34, 34, 34] },
+    { "n": 3, "m": 12, "bits": [30, 30, 30, 30, 32, 32, 32, 32, 34, 34, 34, 34, 36, 36, 36, 36] },
+    { "n": 4, "m": 16, "bits": [32, 32, 32, 32, 34, 34, 34, 34, 35, 35, 35, 35, 36, 36, 36, 36] }
+  ],
+  "panel1_hnp_params": {
+    "bits": [24, 26, 28, 30, 32],
+    "known_msbs": [8, 10, 12],
+    "total_instances": 48,
+    "samples_per_instance": 10
+  },
+  "panel1_collinear_params": {
+    "trials_per_curve": 10,
+    "points_per_trial": 8
+  },
+  "panel2_curve_bits": [
+    16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 21,
+    22, 22, 23, 23, 24, 24, 25, 25, 26, 26, 28, 28
+  ],
+  "panel2_orth_params": {
+    "m_values": [6, 8, 12, 16],
+    "trials_per_cell": 6,
+    "smooth_x_denom": 16,
+    "chi2_bins": 16,
+    "lll_delta_num": 99,
+    "lll_delta_den": 100
+  },
+  "panel2_subset_sum_params": {
+    "mitm_pool_size": 16,
+    "targets_per_curve": 10,
+    "max_hits_per_target": 8,
+    "lll_trials_per_curve": 4,
+    "lll_pool_size": 16
+  },
+  "panel3_curve_bits": [
+    12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 18, 18
+  ],
+  "panel3_veronese_params": {
+    "planted_per_curve": 20,
+    "random_per_curve": 20,
+    "orth_trials_per_curve": 4,
+    "m_deg2": 10,
+    "m_deg3": 12,
+    "smooth_x_denom": 16
+  },
+  "panel3_solver_params": {
+    "targets_per_curve": 4,
+    "rho_walk_width": 16,
+    "ic_fb_denom": 4,
+    "lll_ic_dim": 8
+  }
+}

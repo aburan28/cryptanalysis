@@ -1,0 +1,50 @@
+{
+  "study_id": "PRIME-WEAKCLASS-INSTRUMENT-CALIBRATION-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T23:58:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612255803,
+  "streams": {
+    "class_a_anomalous_gen": 202612255811,
+    "class_b_mnt_k346_gen": 202612255812,
+    "class_c_j0_cm_gen": 202612255813,
+    "class_d_generic_ref_gen": 202612255814,
+    "class_d_aa_null_gen": 202612255815,
+    "i1_qtt_null_and_controls": 202612255821,
+    "i2_charsum_fb_and_null": 202612255822,
+    "i3_poly_rank_multipliers": 202612255823,
+    "i4_sumset_fb_and_targets": 202612255824,
+    "i5_smart_ecdlp_targets": 202612255825,
+    "i6_mov_tate_pairing": 202612255826,
+    "permutation_tests": 202612255827
+  },
+  "curve_panel": {
+    "curves_per_class": 48,
+    "total_natural_curves": 192,
+    "aa_null_curves": 48,
+    "bit_schedule_per_class": {
+      "12": 8,
+      "13": 10,
+      "14": 10,
+      "15": 10,
+      "16": 10
+    },
+    "class_b_embedding_degrees": [3, 4, 6],
+    "class_b_per_k_target": 16,
+    "generic_min_embedding_degree": 21
+  },
+  "instrument_params": {
+    "i1_qtt_lengths_log2": [10, 12],
+    "i1_qtt_max_bond_dim": 64,
+    "i1_qtt_null_replicates": 4,
+    "i2_fb_fraction": 0.25,
+    "i2_null_replicates": 4,
+    "i2_direct_dft_crosscheck_freqs": 8,
+    "i3_poly_degree": 5,
+    "i3_num_monomials": 21,
+    "i3_num_multipliers": 25,
+    "i4_fb_sqrt_multiplier": 1.0,
+    "i4_null_replicates": 4,
+    "permutation_replicates": 5000
+  }
+}

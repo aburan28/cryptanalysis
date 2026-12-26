@@ -1,0 +1,15 @@
+{
+  "candidate_x_orbits": 2364078,
+  "group_spot_checks": 12,
+  "overlap_orbits": 0,
+  "overlap_rows": [],
+  "reciprocal_orbit_collisions": 0,
+  "source_orbits": 1181807,
+  "transformed_inputs": 1181807,
+  "transformed_unique_orbits": 1181807,
+  "unchanged_log_columns": 1181807,
+  "union_orbits": 2363614,
+  "union_signed_points_if_full_length": 619266868,
+  "verified_input_bytes": 133689610,
+  "wall_seconds": 450.140516385
+}
