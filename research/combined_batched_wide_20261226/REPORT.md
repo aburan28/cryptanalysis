@@ -51,6 +51,8 @@ transition. Independent agent-47 review cleared the combined wiring and analyzer
 
 Full replay totals are 47,578 closed relations, 67,234 skipped-and-accounted partials, 258,358 extra
 terms, 96 targets, and 48,768 = 96 × 508 actual width-8 table additions. No replay inversion occurs.
+Independent full-panel audit found no scoped blocker and freshly replayed every primary document, with
+complete returned outcomes and independent work matching the reports and zero mismatches.
 
 ## Evidence and interpretation
 
