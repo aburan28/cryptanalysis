@@ -1,0 +1,3 @@
+# 2026-12-22: quotient-algebra six-summand selector
+
+PR #3294 tests a black-box null-vector route in the split pair-sum quotient algebra. Exact eligible-target support shows its x-only selector marks 80.5–88.9% of targets, while only 0.775–3.970% of marked targets give a valid six-distinct-label relation. One dense matvec already exceeds the required sqrt(r) gate by 14,065–17,142 times on four ordinary prime-field toys. Sage independently confirms the first two exact supports and actual resultants. See [the report](../../research/prime_m6_quotient_krylov_20261222/REPORT.md) and [negative ledger](../../research/prime_m6_quotient_krylov_20261222/NEGATIVE_RESULTS.md). [pcc:unverified]
