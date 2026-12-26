@@ -1,0 +1,217 @@
+schema: crypto.experiment/v1
+id: EXP-PMHF-001
+version: 1
+title: Modularity Hecke eigenvalues, Sato-Tate semicircle law, BSD rank r=0..3, and Neron-Tate height blowup vs cold prime-field E(F_p) ECDLP
+status: draft
+owner: antigravity-wave84a
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - modularity
+  - hecke-eigenvalues
+  - sato-tate
+  - bsd-rank
+  - neron-tate-height
+  - rational-reconstruction
+  - lean4
+links:
+  protocol: research/prime_field_modular_hecke_sato_tate_bsd_20261225/PROTOCOL.md
+  results: research/prime_field_modular_hecke_sato_tate_bsd_20261225/REPORT.md
+question:
+  summary: >-
+    Test rigorously whether global modular-form Hecke eigenvalues a_p(f_E), Sato-Tate
+    distributions, or Mordell-Weil/BSD rank r in {0,1,2,3} (LMFDB 11a1, 37a1, 389a1, 5077a1)
+    yield any sub-rho advantage on cold prime-order reductions E(F_p), or whether rational
+    lifting succeeds strictly on planted tiny-height scalars while cold reductions remain
+    invariant across all BSD ranks [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does Panel 1 verify 100.0% exact modularity a_p(f_11) == p+1-#E_11a1(F_p) across all
+        165 good primes p<=1000, exact Hecke multiplicativity and a_{p^2}=a_p^2-p, and clean
+        Sato-Tate (KS<0.08) vs CM supersingular spike (KS>0.40, >15 sigma) across p<=3000
+        [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does Panel 2 verify exact quadratic Neron-Tate height growth (R^2>0.99 on 37a1 k=1..16),
+        100% planted tiny-height rational-reconstruction recovery beating W=16 <-1>-rho by
+        10x..500x+, and abrupt cliff failure once k > sqrt(log_2(p)/(2c)) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 80 prime-order curves (12b..18b, 5 families r=0..3 and cold random), do 8000
+        cold targets yield ~0.0% small-height rational lifts and 16000 cold targets yield
+        AUC in [0.493, 0.507] and MI_bc <= 0.0002 bits from rank, trace, and residual features
+        [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Across 320/320 verified W=16 <-1>-Pollard rho solves and 80/80 m=2 S_3 IC solves on the
+        80 curves, are all 5 rank families statistically indistinguishable (~0.50 OLS slope,
+        ~1.00x normalized ratio, |Z|<2.0) with rho beating S_3 IC on 100% of curves
+        [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Does lean/ModularHeckeSatoTateBsd.lean compile in <15s under leanprover/lean4:v4.34.1
+        with >=105 public theorems, 0 sorry, and standard axioms only [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        100.0% exact modularity a_p(f_11)==p+1-#E_11a1(F_p) across all 165 good primes p<=1000
+        plus 100.0% exact Hecke multiplicativity and a_{p^2}=a_p^2-p [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: >-
+        Non-CM curves 11a1, 37a1, 389a1, 5077a1 match Sato-Tate (KS<0.08, E[x_p^2]~0.25,
+        E[x_p^4]~0.125) while CM 32a1 and y^2=x^3+1 produce ~50% a_p=0 spike (KS>0.40, >15
+        sigma separation) across 425+ good primes p<=3000 [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q2]
+      text: >-
+        37a1 height sweep k=1..16 fits quadratic c*k^2+d with R^2>0.99; planted tiny-height
+        rational reconstruction achieves 100% exact recovery beating W=16 <-1>-rho by
+        10x..500x+ and fails abruptly past k >= 6..9 at 16b..24b [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q3]
+      text: >-
+        Cold rational lift rate across 8000 targets is ~0.0% (<0.10%), and 16000 cold targets
+        yield AUC in [0.493, 0.507] and MI_bc <= 0.0002 bits across rank, trace, and residual
+        observables [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q4]
+      text: >-
+        All 320/320 W=16 <-1>-rho and 80/80 m=2 S_3 IC solves verify [k_rec]G==Q; all 5
+        families have ~0.50 OLS rho slope and ~1.00x normalized cost (|Z|<2.0), and rho beats
+        m=2 S_3 IC on 80/80 curves [pcc:unverified].
+      confidence: 0.98
+    - id: P6
+      about: [Q5]
+      text: >-
+        lean/ModularHeckeSatoTateBsd.lean compiles cleanly under leanprover/lean4:v4.34.1 in
+        <15s with >=105 public theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-modular-hecke-sato-tate-bsd-20261225
+paths:
+  root: research/prime_field_modular_hecke_sato_tate_bsd_20261225
+  out: research/prime_field_modular_hecke_sato_tate_bsd_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust modular/Hecke/Sato-Tate/BSD crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_modular_hecke_sato_tate_bsd_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_modular_hecke_sato_tate_bsd_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1 through 4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_modular_hecke_sato_tate_bsd_20261225/native/target/release/prime_modular_hecke_bsd
+      - --seeds
+      - research/prime_field_modular_hecke_sato_tate_bsd_20261225/SEEDS.json
+      - --out
+      - research/prime_field_modular_hecke_sato_tate_bsd_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_modular_hecke_sato_tate_bsd_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        165/165 good primes p<=1000 satisfy a_p(f_11)==p+1-#E_11a1(F_p), 100% Hecke identities
+        hold, non-CM Sato-Tate KS<0.08, and CM KS>0.40 with >15 sigma separation
+        [pcc:unverified].
+      verdict: >-
+        Positive Control A confirmed: exact modularity and Sato-Tate vs CM dichotomy hold
+        precisely [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        37a1 height sweep fits quadratic R^2>0.99, planted small-height targets achieve 100%
+        recovery beating rho by 10x..500x+, and rational reconstruction fails past the height
+        cliff k >= 6..9 [pcc:unverified].
+      verdict: >-
+        Positive Control B confirmed: global rational lifting works exclusively inside the
+        O(sqrt(log p)) quadratic height window [pcc:unverified].
+    - id: R3
+      about: [Q3, Q4]
+      when: >-
+        Cold lift rate ~0.0% across 8000 targets, AUC in [0.493, 0.507] and MI_bc<=0.0002
+        across 16000 targets, 320/320 rho and 80/80 S_3 solves verified with rank-invariant
+        ~0.50 OLS slope (|Z|<2.0) and 80/80 rho-over-S_3 dominance [pcc:unverified].
+      verdict: >-
+        Core negative result confirmed: global L-function Hecke eigenvalues, Sato-Tate law,
+        and BSD rank r=0..3 confer zero sub-rho advantage on cold prime-order E(F_p) ECDLP
+        [pcc:unverified].
+    - id: R4
+      about: [Q5]
+      when: >-
+        lean/ModularHeckeSatoTateBsd.lean builds in <15s with >=105 public theorems, 0 sorry,
+        and standard axioms only [pcc:unverified].
+      verdict: >-
+        Hecke algebra, Hasse bound, quadratic Neron-Tate height explosion, vanishing liftable
+        density, and exact L(E,s)/rank key-independence certified in core Lean 4
+        [pcc:unverified].
+  invalidation:
+    - Any Panel 1 modularity or Hecke multiplicativity discrepancy occurs.
+    - Any Panel 2 rational point fails the exact E(Q) curve equation.
+    - Any Panel 4 ECDLP solve fails [k_rec]G==Q or S_3(x_1,r,x_Q)==0 verification.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_modular_hecke_sato_tate_bsd_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_modular_hecke_sato_tate_bsd_20261225/REPORT.md
+    - research/prime_field_modular_hecke_sato_tate_bsd_20261225/REPORT.svg
+    - research/prime_field_modular_hecke_sato_tate_bsd_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-modular-hecke-sato-tate-bsd
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never
