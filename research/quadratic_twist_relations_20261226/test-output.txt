@@ -1,0 +1,20 @@
+
+running 7 tests
+test tests::every_actual_s3_decomposition_is_a_root ... ok
+test tests::frobenius_separates_every_factor_base_point ... ok
+test tests::formal_s5_matches_independent_symbolic_controls ... ok
+test tests::resultant_matches_independent_quartic_quadratic_formula ... ok
+test tests::s4_has_expected_degree_and_symmetry ... ok
+box 8: target-x 0/48
+box 12: target-x 0/48
+box 8: target-x 12/48
+box 8: target-x 24/48
+box 8: target-x 36/48
+test tests::small_box_expected_counts ... ok
+box 12: target-x 12/48
+box 12: target-x 24/48
+box 12: target-x 36/48
+test tests::large_box_expected_counts ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.36s
+
