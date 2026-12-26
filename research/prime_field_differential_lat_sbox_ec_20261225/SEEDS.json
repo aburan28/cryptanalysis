@@ -1,0 +1,59 @@
+{
+  "study_id": "PRIME-DIFFERENTIAL-CRYPTO-BOCHNER-LAT-SBOX-EC-INVERSION-20261225",
+  "experiment_id": "EXP-PDIF-001",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T22:00:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612259104,
+  "streams": {
+    "panel1_algebraic_controls": 202612259111,
+    "panel2_even_curves": 202612259121,
+    "panel2_even_points": 202612259122,
+    "panel3a_small_prime_curves": 202612259131,
+    "panel3a_matched_random_sboxes": 202612259132,
+    "panel3b_cold_curves": 202612259141,
+    "panel3b_cold_targets": 202612259142,
+    "panel3b_matsui_masks": 202612259143,
+    "panel4_controls_and_rho": 202612259151
+  },
+  "panel1_params": {
+    "primes": [257, 293, 331, 373, 409, 449, 503, 547, 599, 643, 701, 751, 809, 859, 919, 997],
+    "recovery_trials_per_prime": 100
+  },
+  "panel2_params": {
+    "bit_schedule": [
+      12, 12, 12,
+      13, 13, 13,
+      14, 14, 14,
+      15, 15, 15,
+      16, 16, 16,
+      17, 17, 17,
+      18, 18, 18,
+      20, 20, 20
+    ],
+    "points_per_curve": 1000
+  },
+  "panel3a_params": {
+    "primes": [257, 293, 331, 373, 409, 449, 503, 547, 599, 643, 701, 751, 809, 859, 919, 997],
+    "matched_random_ddt_replicates": 8,
+    "matched_random_lat_replicates": 1
+  },
+  "panel3b_params": {
+    "bit_schedule": [
+      12, 12, 12, 12,
+      13, 13, 13, 13,
+      14, 14, 14, 14,
+      15, 15, 15, 15,
+      16, 16, 16, 16,
+      17, 17, 17, 17,
+      18, 18, 18, 18
+    ],
+    "targets_per_curve": 1000,
+    "matsui_masks_per_curve": 64
+  },
+  "panel4_params": {
+    "rho_walk_width": 16,
+    "rho_seeds_per_curve": 4,
+    "control_trials_per_curve": 4
+  }
+}
