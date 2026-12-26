@@ -14,8 +14,9 @@ claim.
 
 ## Controls
 
-The exact batch differential covers ordinary distinct-x pairs, equal-x inverses, doubling, infinity, and
-empty batches. All 22 end-to-end example tests and seven analysis tests pass. The end-to-end D0BR/D0BT
+The exact batch differential covers ordinary distinct-x pairs, nonidentity equal-x inverses, doubling,
+left/right infinity, a one-element generic batch, and an empty batch. All 22 end-to-end example tests and
+seven analysis tests pass. The end-to-end D0BR/D0BT
 control requires byte-identical replay documents, fewer field inversions, more charged batch
 multiplications, correct target recovery, 508 table additions, and zero replay inversions.
 

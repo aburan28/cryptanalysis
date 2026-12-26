@@ -1584,6 +1584,15 @@ mod tests {
         let after = curve.work.snapshot();
         assert_eq!(actual, expected);
         assert!(after.fp_inv - sequential.fp_inv < sequential.fp_inv - before.fp_inv);
+        for (u, v) in [
+            (points[1], curve.neg(&points[1])),
+            (Pt::INFINITY, points[1]),
+            (points[1], Pt::INFINITY),
+            (points[1], points[2]),
+        ] {
+            let expected = curve.add_point(&u, &v);
+            assert_eq!(curve.add_points_batch(&[(u, v)]), vec![expected]);
+        }
         let empty_before = curve.work.snapshot();
         assert!(curve.add_points_batch(&[]).is_empty());
         assert_eq!(curve.work.snapshot().fp_inv, empty_before.fp_inv);
