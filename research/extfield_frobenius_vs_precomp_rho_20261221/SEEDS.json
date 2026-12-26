@@ -1,0 +1,42 @@
+{
+  "experiment-seeds/v1": {
+    "study": "extfield_frobenius_vs_precomp_rho_20261221",
+    "created": "2026-12-25T14:15:00Z",
+    "frozen_before_outcomes": true,
+    "prng": {
+      "name": "splitmix64",
+      "version": "1",
+      "note": "64-bit splitmix64; each child stream is seeded by the first 8 bytes of SHA-256(ASCII(stream_name) || root_bytes) read little-endian; bounded uniform draws use Lemire rejection."
+    },
+    "root": "7a4e91c30d58b2f6e139a84c27f05b6d9e1c4a82f30b65d7c891e2a4b03f5d18",
+    "derivation": "SHA256(ASCII(\"<stream-name>\") || root_bytes), first 8 bytes little-endian as splitmix64 seed",
+    "streams": {
+      "curve_discovery": "deterministic discovery of 3 independent E/F_p curves per rung for F_{p^2} and F_{p^3} with prime trace-zero subgroup order ell in [2^(b-1), 2^b) and gcd(ell, #E(F_p)) = 1",
+      "targets": "SHARED across all 5 arms: 100 coordinate-only arbitrary out-of-base targets per curve (nested prefixes used for K = 1, 10, 100)",
+      "factor_base": "SHARED base coordinate stream for factor-base point sampling via cofactor projection (no known discrete logs)",
+      "ic_1lp_walk": "INDEPENDENT stream for IC_frob_1lp sparse combination sampling",
+      "rho_pi": "INDEPENDENT stream for cold Frobenius-accelerated Pollard rho walk branches and restart seeds",
+      "rho_precomp": "INDEPENDENT stream for equal-memory Bernstein-Lange precomputed-table rho walks and online restart seeds",
+      "bootstrap": "INDEPENDENT stream for 2000-resample cluster bootstrap 95% CIs"
+    },
+    "stream_design": {
+      "shared": "curve_discovery and targets are shared across all five arms so every comparison is paired on identical curves and targets.",
+      "independent": "arm-internal randomness streams (ic_1lp_walk, rho_pi, rho_precomp) are strictly separated.",
+      "worker_independence": "single-threaded deterministic execution; bit-exact replay verified by SHA-256 digest."
+    },
+    "rungs": {
+      "fp2": [
+        {"rung": "fp2_b10", "ext_deg": 2, "ell_bits": 10, "curves": 3, "k_values": [1, 10, 100]},
+        {"rung": "fp2_b12", "ext_deg": 2, "ell_bits": 12, "curves": 3, "k_values": [1, 10, 100]},
+        {"rung": "fp2_b14", "ext_deg": 2, "ell_bits": 14, "curves": 3, "k_values": [1, 10, 100]},
+        {"rung": "fp2_b16", "ext_deg": 2, "ell_bits": 16, "curves": 3, "k_values": [1, 10, 100]}
+      ],
+      "fp3": [
+        {"rung": "fp3_b10", "ext_deg": 3, "ell_bits": 10, "curves": 3, "k_values": [1, 10, 100]},
+        {"rung": "fp3_b12", "ext_deg": 3, "ell_bits": 12, "curves": 3, "k_values": [1, 10, 100]},
+        {"rung": "fp3_b14", "ext_deg": 3, "ell_bits": 14, "curves": 3, "k_values": [1, 10, 100]},
+        {"rung": "fp3_b16", "ext_deg": 3, "ell_bits": 16, "curves": 3, "k_values": [1, 10, 100]}
+      ]
+    }
+  }
+}
