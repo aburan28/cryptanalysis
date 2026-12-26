@@ -1,0 +1,45 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 499 >>
+stream
+BT
+/F1 10 Tf
+45 800 Td
+14 TL
+(Jacobian closed-relation replay) Tj T*
+([pcc:unverified]) Tj T*
+(Reproduction: PASS) Tj T*
+(d0c exponent 1.972928, n=24) Tj T*
+(p8c exponent 1.839893, n=21) Tj T*
+(d0j exponent 1.971589, n=24) Tj T*
+(p8j exponent 1.839192, n=21) Tj T*
+(d0j_vs_d0c median 0.980567236047043, aggregate 0.9805426774729702) Tj T*
+(p8j_vs_p8c median 0.9805999211993209, aggregate 0.9811985038903323) Tj T*
+(All closed relations and targets replayed; no asymptotic or sub-rho claim.) Tj T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000791 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+861
+%%EOF
