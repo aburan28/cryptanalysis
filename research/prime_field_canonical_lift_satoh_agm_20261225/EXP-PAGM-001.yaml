@@ -1,0 +1,230 @@
+# Experiment Spec: PRIME-CANONICAL-LIFT-SATOH-AGM-TEICHMULLER-EC-WALL-20261225
+# Wave 96C: Deuring-Lubin-Serre-Tate Canonical Lift, Mestre 2-Adic AGM, and Teichmuller p-Adic Formal-Logarithm Wall
+schema: crypto.experiment/v1
+id: EXP-PAGM-001
+version: 1
+title: "Wave 96C Prime-Field E(F_p) Canonical Lift, Satoh/Mestre 2-Adic AGM, and Teichmuller p-Adic Formal-Logarithm Wall"
+status: draft
+owner: antigravity
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - canonical-lift
+  - satoh-agm
+  - mestre-2adic-agm
+  - teichmuller-lift
+  - padic-formal-log
+  - smart-anomalous-control
+  - hilbert-class-polynomial
+  - lean4-formalization
+links:
+  protocol: research/prime_field_canonical_lift_satoh_agm_20261225/PROTOCOL.md
+  results: research/prime_field_canonical_lift_satoh_agm_20261225/REPORT.md
+question:
+  summary: >-
+    Does lifting an ordinary prime-order elliptic curve E(F_p) (gcd(N, p) = 1) to its
+    algebraically structured Deuring-Lubin-Serre-Tate canonical lift E^up / Z_p -- or
+    applying p-adic formal logarithms and Teichmuller N-torsion lifting -- yield any
+    sub-rho advantage for prime-field E(F_p) ECDLP? Tested across 5 panels: (1) live
+    Mestre 2-adic AGM canonical-lift point-counting control on 16 ordinary binary curves
+    n in {5..12}; (2A) live anomalous #E=p Smart p-adic log control (16 curves) +
+    anomalous canonical-lift vanishing; (2B) exact Newton-Hensel Deuring canonical lift
+    E^up / (Z/p^4 Z) on 16 small-|D| CM curves (16,000 targets); (3) cold prime-order
+    E(F_p) double obstruction across 28 curves (28,000 targets Teichmuller log_E == 0 +
+    arbitrary-lift OTP audit + exact class-number h(D_pi) = Theta(sqrt(p)) floor);
+    (4) live end-to-end benchmarks including 112/112 W=16 negation Pollard rho solves;
+    and (5) >= 120 zero-sorry Core Lean 4 theorems certifying the obstruction and secp256k1.
+  questions:
+    - id: Q1
+      text: "Does Mestre's 2-adic AGM over Z_2[t]/(f(t)) mod 2^M recover 100% (16/16) exact Frobenius traces on ordinary binary curves E(F_{2^n}) (n in {5..12}) in O(poly(n)) time, confirming canonical lifting + AGM succeeds for point counting?"
+    - id: Q2
+      text: "On 16 anomalous curves (#E(F_p) = p, 12b..18b), does Smart's p-adic formal logarithm recover 16/16 discrete logs in O(log p) on non-canonical lifts while vanishing identically (16/16) on the mod-p^2 canonical lift, and on 16 small-|D| CM curves (16,000 targets) does exact Hensel lifting of H_D(J) == 0 mod p^4 yield 100% exact Teichmuller N-torsion lifts with log_E(P^up) == 0 mod p^4?"
+    - id: Q3
+      text: "On 28 cold prime-order curves (12b..18b, 28,000 targets, gcd(N, p) = 1), does Teichmuller lifting force 28,000/28,000 log_E(P^up) == 0 mod p^4 and turn arbitrary Hensel lifts into a pure one-time pad (AUC ~ 0.50, MI_bc ~ 0.000 bits, 0/28 solves), while the Hilbert class-polynomial degree h(D_pi) grows as Theta(sqrt(p)) (OLS ~ 0.45..0.55)?"
+    - id: Q4
+      text: "Do live end-to-end benchmarks confirm 112/112 W=16 negation Pollard rho cold solves vs 0/28 canonical-lift formal-log solves in < 5 s, and does zero-dep Core Lean 4 (v4.34.1) prove >= 120 public constructive theorems (0 sorry, [propext, Quot.sound] only) sealing the orthogonal splitting wall and secp256k1?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "16/16 (100.0%) exact Frobenius trace matches vs brute force across n in {5..12} with O(poly(n)) scaling and exact univariate 2-adic AGM quadratic convergence (v_2: 4->5->7->11->19->35) [pcc:unverified]."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "16/16 (100.0%) Smart anomalous O(log p) solves (OLS ~ 0.00 << 0.50) + 16/16 anomalous canonical-lift vanishings, and 16/16 exact H_D(j^up) == 0 mod p^4 + 16,000/16,000 exact Teichmuller [N]P^up == O and log_E(P^up) == 0 mod p^4 [pcc:unverified]."
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: "28,000/28,000 cold Teichmuller lifts have log_E(P^up) == 0 mod p^4 (0/28,000 nonzero), arbitrary lifts satisfy log_E(P_0) == log_E(K) mod p^4 with AUC in [0.485, 0.515], MI_bc < 0.005 bits, 0/28 solves, and h(D_pi) OLS slope in [0.45, 0.55] [pcc:unverified]."
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: "112/112 verified W=16 negation Pollard rho cold solves (OLS ~ 0.50) vs 0/28 canonical-lift log solves in < 5 s wall time, and >= 120 public zero-sorry Lean 4 theorems ([propext, Quot.sound] only) building in < 15 s [pcc:unverified]."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-canonical-lift-satoh-agm-20261225
+  commit: "0f676a3436fcf271741d0a8321f9d39f51cf90d8"
+paths:
+  root: research/prime_field_canonical_lift_satoh_agm_20261225
+  out: research/prime_field_canonical_lift_satoh_agm_20261225/results
+matrix:
+  axes:
+    panel:
+      - p1-agm
+      - p2a-smart
+      - p2b-cm
+      - p3-cold
+      - p4-bench
+    bits: [12, 13, 14, 15, 16, 17, 18]
+    arm:
+      - teichmuller
+      - control
+      - rho
+  id_template: "{{panel}}-b{{bits}}-{{arm}}"
+steps:
+  - id: rust-tests
+    title: "Run zero-dependency Rust unit tests and clippy verification"
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/prime_field_canonical_lift_satoh_agm_20261225/native/Cargo.toml]
+    timeout_s: 15
+    on_failure: stop
+  - id: lean-proofs
+    title: "Kernel-check >= 120 Core Lean 4 theorems on orthogonal p-adic splitting, Teichmuller projector, 2-adic AGM, and secp256k1"
+    scope: once
+    runs_on: host
+    cwd: research/prime_field_canonical_lift_satoh_agm_20261225/lean
+    argv: [lake, build]
+    timeout_s: 15
+    on_failure: stop
+  - id: measure-canonical-lift-agm
+    title: "Execute 5-panel canonical-lift, Mestre 2-adic AGM, Smart anomalous, Teichmuller, Hilbert class-number, and Pollard rho sweep"
+    scope: once
+    runs_on: host
+    needs: [rust-tests, lean-proofs]
+    argv:
+      - cargo
+      - run
+      - --release
+      - --manifest-path
+      - research/prime_field_canonical_lift_satoh_agm_20261225/native/Cargo.toml
+      - --
+      - --seeds
+      - research/prime_field_canonical_lift_satoh_agm_20261225/SEEDS.json
+      - --out
+      - research/prime_field_canonical_lift_satoh_agm_20261225/results/measurements.json
+    timeout_s: 20
+    outputs:
+      - research/prime_field_canonical_lift_satoh_agm_20261225/results/measurements.json
+    gates:
+      after: [evidence-present]
+    evidence: true
+    on_failure: escalate
+gates:
+  - id: evidence-present
+    kind: checks
+    description: "Structured measurements JSON exists on disk after sweep"
+    checks:
+      - kind: file_exists
+        path: research/prime_field_canonical_lift_satoh_agm_20261225/results/measurements.json
+    on_fail: escalate
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      paid: false
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.0055
+metrics:
+  - id: panel1-agm-exact-matches
+    kind: derived
+    unit: count
+    description: "Number of ordinary binary curves E(F_{2^n}) (n in {5..12}) with exact Mestre 2-adic AGM trace match vs brute force (required 16/16) [pcc:unverified]."
+    source:
+      file: research/prime_field_canonical_lift_satoh_agm_20261225/results/measurements.json
+      path: panel1.exact_matches
+    primary: true
+  - id: panel2a-smart-anomalous-solves
+    kind: derived
+    unit: count
+    description: "Number of anomalous curves (#E=p) solved via O(log p) Smart p-adic formal log on non-canonical lift (required 16/16) [pcc:unverified]."
+    source:
+      file: research/prime_field_canonical_lift_satoh_agm_20261225/results/measurements.json
+      path: panel2a.noncanonical_solves
+    primary: true
+  - id: panel2b-teichmuller-zero-logs
+    kind: derived
+    unit: count
+    description: "Number of small-|D| CM Teichmuller N-torsion lifts satisfying exact [N]P^up == O and log_E(P^up) == 0 mod p^4 (required 16,000/16,000) [pcc:unverified]."
+    source:
+      file: research/prime_field_canonical_lift_satoh_agm_20261225/results/measurements.json
+      path: panel2b.teichmuller_zero_log_count
+    primary: true
+  - id: panel3a-cold-nonzero-teichmuller-logs
+    kind: derived
+    unit: count
+    description: "Number of cold prime-order Teichmuller lifts with nonzero log_E(P^up) mod p^4 across 28,000 targets (expected 0) [pcc:unverified]."
+    source:
+      file: research/prime_field_canonical_lift_satoh_agm_20261225/results/measurements.json
+      path: panel3a.nonzero_teichmuller_logs
+    primary: true
+  - id: panel3b-hilbert-degree-ols-slope
+    kind: derived
+    unit: exponent
+    description: "OLS slope of log2(h(D_pi)) vs log2(p) across 28 cold prime-order curves 12b..18b (expected Theta(sqrt(p)) ~ 0.45..0.55) [pcc:unverified]."
+    source:
+      file: research/prime_field_canonical_lift_satoh_agm_20261225/results/measurements.json
+      path: panel3b.ols_slope_log2_h_vs_log2_p
+    primary: true
+  - id: panel4-rho-verified-solves
+    kind: derived
+    unit: count
+    description: "Number of verified cold W=16 negation Pollard rho solves across 28 curves x 4 trials (required 112/112) [pcc:unverified]."
+    source:
+      file: research/prime_field_canonical_lift_satoh_agm_20261225/results/measurements.json
+      path: panel4.rho_verified_solves
+    primary: true
+outcome:
+  decision_rules:
+    - id: FALSIFIER-CANONICAL-LIFT-SUB-RHO
+      about: [Q2, Q3, Q4]
+      when: "Any cold Teichmuller lift has nonzero log_E(P^up) mod p^4; OR arbitrary Hensel lifts yield |AUC - 0.5| >= 0.03 or MI_bc >= 0.02 bits or >= 1/28 cold curve solves; OR h(D_pi) scales with OLS < 0.30"
+      verdict: "falsifier-triggered (unexpected canonical-lift or p-adic formal-log leakage detected on cold ordinary E(F_p))"
+    - id: CLOSED-OBSTRUCTED-CANONICAL-LIFT-DOUBLE-WALL
+      about: [Q1, Q2, Q3, Q4]
+      when: "Panel 1 recovers 16/16 exact Mestre 2-adic AGM traces; Panel 2A recovers 16/16 anomalous Smart solves and 16/16 canonical-lift vanishings; Panel 2B verifies 16/16 H_D(j^up) == 0 mod p^4 and 16,000/16,000 Teichmuller zero-logs; Panel 3 confirms 0/28,000 nonzero Teichmuller logs, arbitrary-lift OTP (AUC ~ 0.50, MI_bc < 0.005, 0/28 solves), and h(D_pi) OLS in [0.45, 0.55]; Panel 4 verifies 112/112 W=16 Pollard rho solves in < 20 s; and Panel 5 proves >= 120 zero-sorry Core Lean 4 theorems"
+      verdict: "closed_obstructed (Deuring-Serre-Tate canonical lift and Teichmuller p-adic formal logarithm hit a double algebraic and complexity wall on cold ordinary E(F_p))"
+  invalidation:
+    - "Panel 1 recovers < 16/16 exact Mestre 2-adic AGM traces."
+    - "Panel 2A recovers < 16/16 anomalous Smart solves or < 16/16 canonical-lift vanishings."
+    - "Panel 2B fails any H_D(j^up) == 0 mod p^4 or Teichmuller [N]P^up == O / log_E == 0 check."
+    - "Panel 4 verifies < 112/112 Pollard rho cold solves."
+    - "Lean 4 has < 120 theorems, any sorry, non-standard axiom, Rust clippy warnings, or benchrec wall_s >= 20 s."
+  censoring:
+    - "Full 5-panel sweep must complete in < 20 s with 0 censored cells."
+reporting:
+  results_file: research/prime_field_canonical_lift_satoh_agm_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_canonical_lift_satoh_agm_20261225/results/measurements.json
+    - research/prime_field_canonical_lift_satoh_agm_20261225/REPORT.md
+    - research/prime_field_canonical_lift_satoh_agm_20261225/REPORT.svg
+    - research/prime_field_canonical_lift_satoh_agm_20261225/REPORT.pdf
+    - research/prime_field_canonical_lift_satoh_agm_20261225/otto_lab/ledger.jsonl
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+  escalate_on: [gate_failed, step_failed, spec_drift, any_error]
