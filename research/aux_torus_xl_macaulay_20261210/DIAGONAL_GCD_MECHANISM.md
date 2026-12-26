@@ -1,11 +1,11 @@
 # Diagonal gcd mechanism and even-`N` replacement rule
 
-- **Date:** 2026-12-22; local valuation argument added 2026-12-23; replacement derivation added 2026-12-24; endpoint-residue collision added 2026-12-25; general-even-`N` rule added 2026-12-26
-- **Status:** generic exponent template, the `N=8` replacement factors, and the general even-`N` replacement-degree rule have local derivations
+- **Date:** 2026-12-22; local valuation argument added 2026-12-23; replacement derivation added 2026-12-24; endpoint-residue collision added 2026-12-25; general-even-`N` rule, `N=16` replay, and secondary-collision layer added 2026-12-26
+- **Status:** generic exponent template, the `N=8` replacement factors, and the general even-`N` replacement-degree rule have local derivations; the full template and degree rule are replayed at `N=16`, where a new secondary-collision layer is identified
 - **Scope:** determinant/top-cofactor gcd of toy Chebyshev quotients; no PCC, deployed-curve, or cube-root claim
 - **Source:** `suite/examples/aux_torus_diagonal_gcd_replay.rs`
-- **Source SHA-256:** `abafd6f3500d5f3e8d53410e7797ccc1a022224670701c0724dfad3b4ba381a7`
-- **Replay-output SHA-256:** `45db349cad2d547519540416d9babe74967274347053acaf73d41bb2fcfaaa60`
+- **Source SHA-256:** `71e2a8df426e3ff2647dcd3be5c4759b0eb3c113dec2af68c61f326c8c55428f`
+- **Replay-output SHA-256:** `01c307e4999c4676e5724dc8efb0733e7fba89037e14c99cb5c161012d807d06`
 
 ## Setup
 
@@ -251,8 +251,55 @@ N=4 endpoint:  det=25 cofactor=25 gcd=12 reduced=13/13
 ```
 
 For `N=8`, `|D_8|=3`, recovering endpoint degree 3 and interior/zero degree 2.
-Full determinant replay at `N>=16` remains open; the general rule is proved at
-the local coefficient/valuation level, not by a large-instance replay.
+
+### `N=16` replay and the secondary-collision layer
+
+The full determinant/gcd replay extends to `N=16`.  Since `deg Delta=482`,
+interpolation needs more than 482 sample points, so `p=191,239,431,479`
+cannot host the replay; the smallest usable split modulus is `p=991`
+(`16 | p+1`, roots `0, ±1, ±58, ±210, ±357`, endpoints simple, the other
+seven roots double).  The generic template holds exactly:
+
+```text
+N=16 generic:   det=482 cofactor=482 gcd=275 reduced=207/207
+N=16 endpoint:  det=481 cofactor=481 gcd=282 reduced=199/199   (a=3)
+N=16 interior:  det=478 cofactor=480 gcd=280 reduced=200/198   (u=58)
+N=16 zero root: det=478 cofactor=480 gcd=280 reduced=200/198   (b=0)
+```
+
+The endpoint gcd degree `282=275+7` and the interior/zero degree
+`280=275-1+6` confirm the degree rule `N/2-1=7` and `N/2-2=6`, with the
+replacement built directly as `prod_{v in D_16, v != u} ell_uv`.
+
+However, `N=16` also exhibits a new secondary-collision layer that the
+hypothesis list above does not exclude.  On the endpoint line at `a=1`
+(and likewise `a=2,4`, but not `a=3`) over `p=991`, the gcd gains extra
+degrees beyond the rule:
+
+```text
+N=16 endpoint a=1: det=481 cofactor=481 gcd=288 = 282+6
+```
+
+The extra factor is the square of a cubic, `((x-90)(x-234)(x-297))^2`.  Each
+of its three roots is shared by two off-diagonal quadratics: `F_{-1,58}` and
+`F_{0,634}` share `x=90`, `F_{-1,634}` and `F_{0,58}` share `x=234`, and
+`F_{-1,0}` and `F_{58,634}` share `x=297`.  Thus the collision set is the
+"rectangle" `{-1} x {0,58,634}`: each shared root enters the gcd once from
+each of the two overlapping quadratics, hence the square.
+
+The corrected genericity hypothesis for the degree rule is therefore
+stronger than split-factor coprimality: the full off-diagonal family
+`{F_rs : r != s roots}` must be pairwise coprime.  Equivalently, all
+resultants `Res_x(F_rs, F_r's')` for distinct unordered pairs must be
+nonzero.  This is still a Zariski-open condition on `(a,b)`, but the number
+of pair conditions grows like `N^4`, so secondary collisions become visible
+exactly when `|D_N|` supports rectangle configurations (`N>=16` for the
+endpoint line; the `N=8` special `a=1` zero-root enlargement is the diagonal
+instance `F_1,1`/`F_-1,-1` of the same mechanism).  Deriving the
+rectangle-collision locus `Res_x(F_rs, F_r's')=0` explicitly is open.
+
+The replay verifies the square structure directly: `extra` divides the
+actual gcd, `deg extra=6`, and `extra = gcd(extra, extra')^2`.
 
 ### Endpoint roots `u=±1`
 
@@ -389,14 +436,16 @@ cargo +1.88.0 check --example aux_torus_diagonal_gcd_replay
 
 The replay checks the generic template and all stable replacement cases over
 `p=191`; it rechecks the interior and endpoint replacements over `p=239`.  The
-2026-12-26 replay schema `aux-torus-diagonal-gcd-replay/v2` adds the `N=4`
-generic and endpoint controls for the general even-`N` degree rule.  The
-discriminant, derivative-vanishing, endpoint-product, interior-product, and
-zero-root-product identities added on 2026-12-24 were rechecked symbolically.
-The endpoint normalizers and residue cancellation added on 2026-12-25 were also
-rechecked symbolically.  Known small-modulus extra cancellations, such as the
-previously noted off-line degree drops, are excluded rather than promoted to a
-stable family.
+2026-12-26 replay schema `aux-torus-diagonal-gcd-replay/v3` adds the `N=4`
+generic and endpoint controls for the general even-`N` degree rule, the full
+`N=16` replay over `p=991` (generic, endpoint, interior, and zero-root
+profiles), and the square-structure check of the `N=16` endpoint `a=1`
+secondary collision.  The discriminant, derivative-vanishing, endpoint-product,
+interior-product, and zero-root-product identities added on 2026-12-24 were
+rechecked symbolically.  The endpoint normalizers and residue cancellation
+added on 2026-12-25 were also rechecked symbolically.  Known small-modulus
+extra cancellations, such as the previously noted off-line degree drops, are
+excluded rather than promoted to a stable family.
 
 ## Consequence
 
@@ -412,10 +461,17 @@ degrees, the cofactor dropping two, and the gcd gaining one degree on interior
 double-root lines.  The endpoint, interior, nonspecial zero-root, and special
 `a=1` zero-root replacements now have local derivations matching the Rust
 replay.  The double-root count also gives a general even-`N` replacement-degree
-rule, with the `N=4` endpoint control replayed in Rust.
+rule, replayed at `N=4`, `N=8`, and now in full at `N=16` over `p=991`.
 
-This still does not establish full determinant/gcd templates for `N>=16`, an
-`O(r^(1/3))` single-target algorithm, or an auxiliary-torus impossibility
-result.  The next discriminating test is a determinant replay at `N=16` on a
-split modulus, followed by repository-native rank-profile generator replay;
-overlapping-line cases remain separate.
+The `N=16` replay also shows that the degree rule's genericity hypotheses must
+include pairwise coprimality of the whole off-diagonal `F_rs` family: rectangle
+collisions `Res_x(F_rs, F_r's')=0` add squared shared-root factors to the gcd
+(degree `+6` at `a=1,2` and `+12` at `a=4` on the `p=991` endpoint line).  The
+rectangle-collision locus is not yet derived explicitly.
+
+This still does not establish an `O(r^(1/3))` single-target algorithm or an
+auxiliary-torus impossibility result.  The next discriminating obligations are
+an explicit description of the rectangle-collision locus (at least its degree
+in `(a,b)` as a function of `N`, which feeds the single-target exceptional-set
+count) and repository-native rank-profile generator replay; overlapping-line
+cases remain separate.
