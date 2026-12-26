@@ -1,0 +1,6 @@
+name = "cjlossKnapsackLatticeVsEc"
+version = "0.1.0"
+defaultTargets = ["CjlossKnapsackLatticeVsEc"]
+
+[[lean_lib]]
+name = "CjlossKnapsackLatticeVsEc"
