@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Screen coordinate-prefix collision trees for prime-field six-summand relations against matched random thinning and exact cold cost (Codex, completed 2026-12-21, branch codex/prime-m6-coordinate-prefix-20261221, PR #3224). RESULT: exact x-bucket hit density matched equal-length random thinning on three ordinary toy curves; independent replay verified 17,426 full six-point hits; explicit `3B²` pair construction leaves an `Omega(r^(2/3))` cold relation-work floor. Scoped negative, no cold ECDLP speed claim [pcc:unverified].
 - [ ] Analyze hyperelliptic discrete logarithm leads for genus 2 through 9 with genus-specific structures and discriminating experiments (OpenCode, branch opencode/hyperelliptic-genus-2-9-20261219, Conductor T-14048).
 - [ ] Mythos-designed optimized PDP evaluator experiments: resultants, Horner, shared tables, and singularity (OpenCode, branch opencode/optimized-pdp-evaluator-20261218, Conductor T-14030).
 - [x] Implement Rust end-to-end Zhang L[1/2] sphere-sum driver (`ecc2k130_l12_gpu_e2e`, `ca-ecc2k130-l12 --gpu-e2e-verify`), `Moment.recover` range certification, Siegel-LLL period reduction, and `erfc`-pruned Section 7 evaluator rebased onto PR #2959 (CUDA `ecdlp-e2e` / `Q64.192` / `P131` kernels split onto `main` in PR #3522) (Cursor, started 2026-12-17, completed 2026-12-25, branch cursor/zhang-gpu-e2e-b7fd, PR #3013) [pcc:unverified]
