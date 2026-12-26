@@ -516,6 +516,60 @@ and the coefficient evaluator is still missing.
 No end-to-end `p^o(1)` algorithm follows.
 [pcc:unverified]
 
+In that restricted prime-cyclic case the shift pool
+may be omitted entirely. Uniform known-scalar
+`r*G` already ranges over the whole Jacobian.
+For a random digit base, let `rho` be its fraction
+of uniquely represented targets. The supply bound
+gives `E[rho]>=1/4-o(1)`, so at least
+`1/7-o(1)` of bases have `rho>=1/8`. On any such
+base, accepted exact-unique relations
+`sum_i a_i Q_i=r*G` have `a` uniform on the
+constant-density set `A_unique`. The same
+hyperplane count shows `B` accepted rows span
+`F_N^B` with probability `1-O(B/H)=1-o(1)`.
+Their known `r` right sides determine all `B`
+factor-base logs. [pcc:unverified]
+
+For clarity, a **hypothetical** coefficient oracle
+that returns the exact integer count for every
+restricted digit box and target, with `p^o(1)`
+uniform setup-plus-query cost, would supply the
+needed unique-hit certification and the interval
+extractor above. Equivalently, its answer modulo
+one auxiliary prime `ell_aux>M=H^B` is exact,
+because every count lies in `[0,M]`; the modulus
+has `O_g(log p)` bits. With a capped
+`O(B)`-trial relation batch, a constant fraction
+of fresh bases yield a full-rank system with
+constant probability. Resampling failed batches
+gives expected `p^o(1)` setup, relation collection,
+and linear algebra. For a requested `Q=xG`, draw
+known uniform `s` and query `Q+sG`; a unique
+digit representation occurs with probability
+`rho>=1/8` on a good base and gives
+`x=sum_i a_i log_G(Q_i)-s mod N` after direct
+verification. Cap failed target trials and restart
+the base batch, so every emitted logarithm is
+verified and expected total work remains `p^o(1)`
+**conditional on that exact oracle**. This is not
+an algorithm for generic Jacobians or an oracle
+construction. [pcc:unverified]
+
+The same supply and rank proof applies if the
+`Q_i` are independent uniform elements of an
+opaque prime-order group, where the nontrivial
+Fourier bound is `delta=0`. Therefore an exact
+coefficient oracle with the stated `p^o(1)` cost
+using only generic-group operations would combine
+with this reduction to contradict the standard
+`Omega(sqrt(N))` generic DLP lower bound already
+used above. Any viable fast oracle must exploit
+curve coordinates or other non-generic information.
+This is a black-box-model barrier, not a lower
+bound on coordinate-aware algorithms.
+[pcc:unverified]
+
 The exact missing digit oracle has a short expression.
 In the group algebra over `F_p`, write `e_Q` for the
 group basis element of `Q`, and for each digit interval
