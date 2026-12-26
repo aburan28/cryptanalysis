@@ -1,0 +1,119 @@
+{
+  "branch": "codex/prime-m6-collision-tree-20261222",
+  "closed_utc": "2026-12-22T16:07:12+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/Users/adamburan/cryptanalysis/suite/target/release/examples/m6_collision_tree",
+        "audit",
+        "research/prime_m6_collision_tree_20261222/candidate-16067.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T15:59:48+00:00",
+      "wall_s": 0.021
+    }
+  ],
+  "commit": "18d2650f312d1a0ef9966a8b75ae7c8147a8ac95",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T15:59:22+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T1559Z-prime-m6-collision-audit-16067",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "optimistic_n_row_fp_ops",
+      "note": "M+S+A; grants N independent rows; component screen, not an ECDLP solve",
+      "reference": 29186.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "count",
+      "value": 673708.3659359039
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "exact_relation_support",
+      "note": "exact 13901/16055 eligible shifts",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.8658361881033946
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "witness_edges",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1320.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "peak_rss_bytes",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "bytes",
+      "value": 2523136.0
+    }
+  ],
+  "problem": "prime-m6-collision-tree",
+  "raw": [
+    {
+      "bytes": 4578,
+      "path": "research/prime_m6_collision_tree_20261222/candidate-16067.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/96/964bee4623208cedf0924989786be511c63b4353446265fe008405c32aca5d25",
+      "sha256": "964bee4623208cedf0924989786be511c63b4353446265fe008405c32aca5d25",
+      "uploaded": false
+    },
+    {
+      "bytes": 363,
+      "path": "research/prime_m6_collision_tree_20261222/audit-16067.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/b3/b343311ef1b8df6d4c5fc0fa0911a7c7b885f9c798d9776c4c099b2574c0c571",
+      "sha256": "b343311ef1b8df6d4c5fc0fa0911a7c7b885f9c798d9776c4c099b2574c0c571",
+      "uploaded": false
+    },
+    {
+      "bytes": 2909,
+      "path": "research/prime_m6_collision_tree_20261222/screen-development.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/6b/6bb8b55f59535de97b1c27446720ecbafa0ed8eecc9cdb319e4a7147b75a9994",
+      "sha256": "6bb8b55f59535de97b1c27446720ecbafa0ed8eecc9cdb319e4a7147b75a9994",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_collision_tree_20261222/reports/run-20261222T1559Z/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_collision_tree_20261222/reports/run-20261222T1559Z/diagram.svg",
+      "research/prime_m6_collision_tree_20261222/reports/run-20261222T1559Z/graph.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-collision-audit-16067",
+  "status": "measured",
+  "summary": "Exact support audit and same-Q cold rho passed for p=16067; optimistic N-row field-work remains above rho, no verified rank",
+  "validation": null
+}

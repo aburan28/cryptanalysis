@@ -1,0 +1,254 @@
+{
+  "curve": {
+    "p": 1019,
+    "a": 554,
+    "b": 58,
+    "r": 1009
+  },
+  "generator": {
+    "x": 130,
+    "y": 28,
+    "inf": false
+  },
+  "target_q": {
+    "x": 403,
+    "y": 272,
+    "inf": false
+  },
+  "base": [
+    {
+      "x": 471,
+      "y": 241,
+      "inf": false
+    },
+    {
+      "x": 113,
+      "y": 268,
+      "inf": false
+    },
+    {
+      "x": 158,
+      "y": 450,
+      "inf": false
+    },
+    {
+      "x": 202,
+      "y": 362,
+      "inf": false
+    },
+    {
+      "x": 238,
+      "y": 19,
+      "inf": false
+    },
+    {
+      "x": 308,
+      "y": 251,
+      "inf": false
+    },
+    {
+      "x": 687,
+      "y": 23,
+      "inf": false
+    },
+    {
+      "x": 185,
+      "y": 382,
+      "inf": false
+    }
+  ],
+  "canonical_triples": 448,
+  "distinct_full_sums": 371,
+  "collision_excess": 77,
+  "pair_prefix_nodes": 112,
+  "witness_edges": 448,
+  "allocated_payload_bytes": 58464,
+  "peak_rss_bytes": 2244608,
+  "base_cost": {
+    "add": 146,
+    "mul": 382,
+    "sqr": 374,
+    "inv": 14,
+    "hash_draws": 17,
+    "hash_probes": 0
+  },
+  "table_cost": {
+    "add": 6044,
+    "mul": 8940,
+    "sqr": 8942,
+    "inv": 894,
+    "hash_draws": 0,
+    "hash_probes": 448
+  },
+  "target_sampling_cost": {
+    "add": 118,
+    "mul": 178,
+    "sqr": 184,
+    "inv": 14,
+    "hash_draws": 3,
+    "hash_probes": 0
+  },
+  "rejected_source_cost": {
+    "add": 0,
+    "mul": 0,
+    "sqr": 0,
+    "inv": 0,
+    "hash_draws": 0,
+    "hash_probes": 0
+  },
+  "source_draws": 8,
+  "sources": [
+    {
+      "u": 283,
+      "target": {
+        "x": 896,
+        "y": 4,
+        "inf": false
+      },
+      "hit": true,
+      "matches": 80,
+      "overlapping_matches": 162,
+      "cost": {
+        "add": 5876,
+        "mul": 8490,
+        "sqr": 8500,
+        "inv": 849,
+        "hash_draws": 1,
+        "hash_probes": 448
+      }
+    },
+    {
+      "u": 417,
+      "target": {
+        "x": 925,
+        "y": 578,
+        "inf": false
+      },
+      "hit": true,
+      "matches": 80,
+      "overlapping_matches": 119,
+      "cost": {
+        "add": 5838,
+        "mul": 8580,
+        "sqr": 8588,
+        "inv": 858,
+        "hash_draws": 1,
+        "hash_probes": 448
+      }
+    },
+    {
+      "u": 829,
+      "target": {
+        "x": 242,
+        "y": 95,
+        "inf": false
+      },
+      "hit": true,
+      "matches": 20,
+      "overlapping_matches": 224,
+      "cost": {
+        "add": 3945,
+        "mul": 5620,
+        "sqr": 5629,
+        "inv": 562,
+        "hash_draws": 1,
+        "hash_probes": 448
+      }
+    },
+    {
+      "u": 732,
+      "target": {
+        "x": 564,
+        "y": 69,
+        "inf": false
+      },
+      "hit": true,
+      "matches": 100,
+      "overlapping_matches": 150,
+      "cost": {
+        "add": 6393,
+        "mul": 9520,
+        "sqr": 9530,
+        "inv": 952,
+        "hash_draws": 1,
+        "hash_probes": 448
+      }
+    },
+    {
+      "u": 619,
+      "target": {
+        "x": 938,
+        "y": 93,
+        "inf": false
+      },
+      "hit": true,
+      "matches": 20,
+      "overlapping_matches": 176,
+      "cost": {
+        "add": 3917,
+        "mul": 5600,
+        "sqr": 5610,
+        "inv": 560,
+        "hash_draws": 1,
+        "hash_probes": 448
+      }
+    },
+    {
+      "u": 358,
+      "target": {
+        "x": 234,
+        "y": 865,
+        "inf": false
+      },
+      "hit": true,
+      "matches": 40,
+      "overlapping_matches": 84,
+      "cost": {
+        "add": 4524,
+        "mul": 6590,
+        "sqr": 6598,
+        "inv": 659,
+        "hash_draws": 1,
+        "hash_probes": 448
+      }
+    },
+    {
+      "u": 717,
+      "target": {
+        "x": 745,
+        "y": 990,
+        "inf": false
+      },
+      "hit": true,
+      "matches": 20,
+      "overlapping_matches": 153,
+      "cost": {
+        "add": 3917,
+        "mul": 5600,
+        "sqr": 5610,
+        "inv": 560,
+        "hash_draws": 1,
+        "hash_probes": 448
+      }
+    },
+    {
+      "u": 77,
+      "target": {
+        "x": 152,
+        "y": 467,
+        "inf": false
+      },
+      "hit": false,
+      "matches": 0,
+      "overlapping_matches": 224,
+      "cost": {
+        "add": 3200,
+        "mul": 4560,
+        "sqr": 4566,
+        "inv": 456,
+        "hash_draws": 1,
+        "hash_probes": 448
+      }
+    }
+  ]
+}

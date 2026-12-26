@@ -1,0 +1,39 @@
+{
+  "formula": "setup_fops + n * (query_eight_fops / 8) * (support_den / support_num)",
+  "panel": "holdout",
+  "row_rank_assumption": "n independent relations granted; not verified",
+  "rows": [
+    {
+      "allocated_payload_bytes": 392640,
+      "canonical_triples": 2288,
+      "cold_eight_fops": 813236,
+      "collision_excess": 46,
+      "distinct_full_sums": 2242,
+      "independent_group_checks": 169,
+      "n": 13,
+      "optimistic_n_row_fops": 1437592.9255190457,
+      "optimistic_n_row_fraction": [
+        102201356261,
+        71092
+      ],
+      "optimistic_over_rho": 46.808834511560484,
+      "optimistic_over_sqrt_r": 5692.689588067328,
+      "p": 64007,
+      "pair_prefix_nodes": 312,
+      "peak_rss_bytes": 2818048,
+      "query_eight_fops": 661714,
+      "query_mean_fops": 82714.25,
+      "r": 63773,
+      "rho_fops": 30712,
+      "rho_restarts": 1,
+      "rho_steps": 879,
+      "sample_hits": 8,
+      "setup_fops": 151522,
+      "support_den": 63771,
+      "support_num": 53319,
+      "support_probability": 0.83610104906619,
+      "witness_edges": 2288
+    }
+  ],
+  "schema": "m6-collision-derived-rows/v1"
+}
