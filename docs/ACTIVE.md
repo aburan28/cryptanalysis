@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Wave 104B (`PRIME-MULTI-TARGET-BATCH-ECDLP-KUHN-STRUIK-20261225`, `EXP-PBAT-001`): Prime-field `E(F_p)` multi-target batch ECDLP (Kuhn–Struik / Oorschot–Wiener `sqrt(T)` amortization in DP negation Pollard rho and Batch BSGS), exact refutation of the self-shifted single-target fallacy `Q_i = Q + [r_i]G`, `56,448`-pair cross-target leakage audit, E2E head-to-head benchmarks, and `>= 150`-theorem Core Lean 4 formalization (`research/prime_field_multi_target_batch_ecdlp_kuhn_struik_20261225/`, branch `research/prime-multi-target-batch-ecdlp-kuhn-struik-20261225`, started 2026-12-26) [pcc:unverified]
 - [ ] Analyze hyperelliptic discrete logarithm leads for genus 2 through 9 with genus-specific structures and discriminating experiments (OpenCode, branch opencode/hyperelliptic-genus-2-9-20261219, Conductor T-14048).
 - [ ] Mythos-designed optimized PDP evaluator experiments: resultants, Horner, shared tables, and singularity (OpenCode, branch opencode/optimized-pdp-evaluator-20261218, Conductor T-14030).
 - [x] Implement Rust end-to-end Zhang L[1/2] sphere-sum driver (`ecc2k130_l12_gpu_e2e`, `ca-ecc2k130-l12 --gpu-e2e-verify`), `Moment.recover` range certification, Siegel-LLL period reduction, and `erfc`-pruned Section 7 evaluator rebased onto PR #2959 (CUDA `ecdlp-e2e` / `Q64.192` / `P131` kernels split onto `main` in PR #3522) (Cursor, started 2026-12-17, completed 2026-12-25, branch cursor/zhang-gpu-e2e-b7fd, PR #3013) [pcc:unverified]

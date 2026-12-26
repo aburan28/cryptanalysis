@@ -1,0 +1,47 @@
+{
+  "study_id": "PRIME-MULTI-TARGET-BATCH-ECDLP-KUHN-STRUIK-20261225",
+  "experiment_id": "EXP-PBAT-001",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T16:00:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 2026122510402,
+  "streams": {
+    "panel1_curves": 2026122510411,
+    "panel1_targets": 2026122510412,
+    "panel1_walks": 2026122510413,
+    "panel2_curves": 2026122510421,
+    "panel2_targets": 2026122510422,
+    "panel3a_curves": 2026122510431,
+    "panel3a_targets": 2026122510432,
+    "panel3a_shifts": 2026122510433,
+    "panel3a_walks": 2026122510434,
+    "panel3b_targets": 2026122510441,
+    "panel3b_controls": 2026122510442,
+    "panel4_rho_walks": 2026122510451
+  },
+  "panel1_params": {
+    "bit_schedule": [12, 12, 12, 12, 12, 12, 14, 14, 14, 14, 14, 14, 16, 16, 16, 16, 16, 16, 18, 18, 18, 18, 18, 18],
+    "batch_sizes": [1, 4, 16, 64],
+    "step_table_size": 16
+  },
+  "panel2_params": {
+    "bit_schedule": [12, 12, 12, 12, 14, 14, 14, 14, 16, 16, 16, 16, 18, 18, 18, 18],
+    "batch_sizes": [1, 4, 16, 64]
+  },
+  "panel3a_params": {
+    "bit_schedule": [12, 12, 12, 12, 12, 12, 12, 14, 14, 14, 14, 14, 14, 14, 16, 16, 16, 16, 16, 16, 16, 18, 18, 18, 18, 18, 18, 18],
+    "targets_per_curve": 4,
+    "shift_counts": [1, 4, 16, 64, 256],
+    "step_table_size": 16
+  },
+  "panel3b_params": {
+    "targets_per_curve": 64,
+    "mi_bins": 8,
+    "features": ["x_diff_mod_p", "x_ratio_mod_p", "x_point_diff"],
+    "labels": ["dk_half", "xor_lsb"]
+  },
+  "panel4_params": {
+    "rho_walk_width": 16,
+    "targets_per_curve": 4
+  }
+}
