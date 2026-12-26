@@ -1,0 +1,134 @@
+{
+  "branch": "research/prime-canonical-lift-satoh-agm-20261225",
+  "closed_utc": "2026-12-26T13:34:11+00:00",
+  "commands": [
+    {
+      "argv": [
+        "timeout",
+        "30",
+        "research/prime_field_canonical_lift_satoh_agm_20261225/native/target/release/prime_canonical_lift_satoh_agm",
+        "--seeds",
+        "research/prime_field_canonical_lift_satoh_agm_20261225/SEEDS.json",
+        "--out",
+        "research/prime_field_canonical_lift_satoh_agm_20261225/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T13:31:34+00:00",
+      "wall_s": 0.628
+    }
+  ],
+  "commit": "10b1224ae83fd79e469cb03530e1b7a6e55a57f4",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T13:31:34+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-canonical-lift-satoh-agm"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1331Z-prime-canonical-lift-satoh-agm",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 16,
+      "name": "p1_agm_exact_matches",
+      "note": "Panel 1 Mestre 2-adic AGM exact trace matches across 16 ordinary binary curves n in {5..12} (100.0%)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 16.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "p2a_smart_ols_slope",
+      "note": "Panel 2A anomalous #E(F_p)=p Smart p-adic log OLS ops slope across 16 curves 12b..18b (16/16 solves, 16/16 canonical-lift vanishings)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0759
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 16000,
+      "name": "p2b_teichmuller_zero_logs",
+      "note": "Panel 2B small-|D| CM canonical lift E^up/(Z/p^4 Z) Teichmuller zero-log count (16/16 H_D==0 mod p^4, 16,000/16,000 log_E==0)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 16000.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 28000,
+      "name": "p3a_cold_nonzero_teichmuller_logs",
+      "note": "Panel 3A cold prime-order Teichmuller nonzero formal-log count across 28,000 targets (28,000/28,000 OTP, AUC=0.4996, MI_bc=0.00000b, 0/28 solves)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p3b_hilbert_h_ols_slope",
+      "note": "Panel 3B cold Hilbert class polynomial degree h(D_pi) OLS slope vs log2(p) across 28 fundamental-discriminant curves 12b..18b (R^2=0.8447)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.4917
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end 5-panel zero-dep Rust harness wall time",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.628
+    }
+  ],
+  "problem": "ecdlp:prime-canonical-lift-satoh-agm",
+  "raw": [
+    {
+      "bytes": 15035,
+      "path": "benchmarks/20261225-prime-canonical-lift-satoh-agm/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e9/e972440f6f006ec9e6bd60e0c121982e77c9233f08f4768ef85787d6dfdf43aa",
+      "sha256": "e972440f6f006ec9e6bd60e0c121982e77c9233f08f4768ef85787d6dfdf43aa",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_canonical_lift_satoh_agm_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_canonical_lift_satoh_agm_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-canonical-lift-satoh-agm",
+  "status": "measured",
+  "summary": "Wave 96C Canonical Lift, Mestre 2-Adic AGM, & Teichmuller Wall: P1 16/16 Mestre AGM (O(n^1.01), v2=[4,5,7,11,19,35]); P2A 16/16 Smart anomalous O(log p) (OLS=0.0759) & 16/16 canonical-lift vanishings; P2B 16/16 CM H_D(j^up)==0 mod p^4 & 16,000/16,000 Teichmuller log_E==0; P3A 0/28,000 cold nonzero Teichmuller logs, 28,000/28,000 exact OTP (AUC=0.4996, MI_bc=0.00000b, 0/28 solves); P3B h(D_pi) OLS=0.4917 (Theta(sqrt(p))); P4 112/112 W=16 neg Pollard rho (OLS=0.4723, S=2.734); P5 154 Core Lean 4 theorems (0 sorry, secp256k1 certified)",
+  "validation": null
+}

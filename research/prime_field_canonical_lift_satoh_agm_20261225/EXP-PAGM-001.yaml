@@ -1,5 +1,9 @@
 # Experiment Spec: PRIME-CANONICAL-LIFT-SATOH-AGM-TEICHMULLER-EC-WALL-20261225
 # Wave 96C: Deuring-Lubin-Serre-Tate Canonical Lift, Mestre 2-Adic AGM, and Teichmuller p-Adic Formal-Logarithm Wall
+# Implementation Commit: 10b1224ae83fd79e469cb03530e1b7a6e55a57f4
+# Otto Audit Status: accept (3 entries, head sha256:e9e7b74ed600cc961b37d34f895fb470064caa8efbb0e387a2e71e80dc3f92ee) [pcc:unverified]
+# Lean 4 Verification: 154 public constructive theorems (0 sorry, [propext, Quot.sound]) in lean/CanonicalLiftSatohAgmTeichmullerWall.lean [pcc:unverified]
+# Empirical Verdict: CLOSED_OBSTRUCTED_DOUBLE_WALL (P1 16/16 AGM, P2A 16/16 Smart OLS=0.0759 & 16/16 can-vanish, P2B 16/16 H_D & 16k/16k zero-log, P3A 0/28k nonzero & 28k/28k OTP AUC=0.4996 MI_bc=0.00000b 0/28 solves, P3B h(D_pi) OLS=0.4917, P4 112/112 W=16 rho OLS=0.4723 S=2.734, wall=0.628s) [pcc:unverified]
 schema: crypto.experiment/v1
 id: EXP-PAGM-001
 version: 1
@@ -63,7 +67,7 @@ question:
 source:
   repo: isogeny-labs/cryptanalysis
   ref: research/prime-canonical-lift-satoh-agm-20261225
-  commit: "0f676a3436fcf271741d0a8321f9d39f51cf90d8"
+  commit: "10b1224ae83fd79e469cb03530e1b7a6e55a57f4"
 paths:
   root: research/prime_field_canonical_lift_satoh_agm_20261225
   out: research/prime_field_canonical_lift_satoh_agm_20261225/results
