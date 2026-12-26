@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Screen dense elliptic group-algebra convolution for prime-field six-summand relations (Codex, started 2026-12-21, branch codex/prime-m6-group-algebra-20261221, PR #3233)
 - [ ] Screen zero-word elliptic-code interpolation for prime-field six-summand decomposition at N near r^(1/6) (Codex, started 2026-12-21, branch codex/prime-m6-ec-code-20261221, PR #3231)
 - [x] Screen bounded-height rational reconstruction of prime-field pair sums for six-summand relations at N near r^(1/6): 396 complete toy relations, 8 rational and 4 equal-size random survivors; explicit hash retrieval has an optimistic Omega(r^(7/12)) cold floor (Codex, started and completed 2026-12-21, branch codex/prime-m6-rational-pair-20261221, PR #3227)
 - [x] Screen L(7O) exterior-algebra incidence for prime-field six-summand decomposition at N near r^(1/6): 360 exact toy relations independently replayed; explicit feature materialization has an Omega(r^(1/2)) cold floor, so this mechanism is scoped negative (Codex, started and completed 2026-12-21, branch codex/prime-m6-wedge-incidence-20261221, PR #3226)

@@ -1,0 +1,2154 @@
+{
+  "curves": [
+    {
+      "G": [
+        284,
+        716
+      ],
+      "N": 4,
+      "a": 983,
+      "b": 1748,
+      "holdout_attempts": [
+        [
+          1796,
+          "duplicate_x"
+        ],
+        [
+          2425,
+          "accepted"
+        ],
+        [
+          1835,
+          "nonsquare"
+        ],
+        [
+          1926,
+          "nonsquare"
+        ],
+        [
+          2286,
+          "accepted"
+        ]
+      ],
+      "holdouts": [
+        [
+          2425,
+          1328
+        ],
+        [
+          2286,
+          1210
+        ]
+      ],
+      "p": 2579,
+      "r": 2621,
+      "selection_cost": {
+        "A": 10,
+        "M": 10,
+        "S": 5,
+        "leg_M": 20,
+        "leg_S": 55,
+        "legendre": 5,
+        "sqrt": 3,
+        "sqrt_M": 12,
+        "sqrt_S": 30,
+        "x_candidate": 5
+      },
+      "targets": [
+        {
+          "Q": [
+            2425,
+            1328
+          ],
+          "index_cost": {
+            "A": 15713,
+            "I": 2619,
+            "M": 5240,
+            "S": 2620,
+            "double_branch": 1,
+            "ec_add": 2621,
+            "infinity_branch": 1,
+            "inv_M": 10476,
+            "inv_S": 31428,
+            "inverse_or_torsion_branch": 1
+          },
+          "index_digest": "9bd0438de6d8fbb710c8e05ad791b266978651756d3ebb4ac84082b516875316",
+          "index_log": 774,
+          "index_verify_cost": {
+            "A": 63,
+            "I": 12,
+            "M": 42,
+            "S": 21,
+            "double_branch": 9,
+            "ec_add": 13,
+            "infinity_branch": 1,
+            "inv_M": 48,
+            "inv_S": 144
+          },
+          "peak_rss_bytes": 22888448,
+          "rho_log": 774,
+          "rho_precomp_cost": {
+            "A": 5011,
+            "I": 939,
+            "M": 3124,
+            "S": 1562,
+            "double_branch": 623,
+            "ec_add": 1003,
+            "infinity_branch": 64,
+            "inv_M": 3756,
+            "inv_S": 11268
+          },
+          "rho_restarts": [
+            {
+              "jump_cost": {
+                "A": 5011,
+                "I": 939,
+                "M": 3124,
+                "S": 1562,
+                "double_branch": 623,
+                "ec_add": 1003,
+                "infinity_branch": 64,
+                "inv_M": 3756,
+                "inv_S": 11268
+              },
+              "restart": 0,
+              "start_cost": {
+                "A": 136,
+                "I": 26,
+                "M": 92,
+                "S": 46,
+                "double_branch": 20,
+                "ec_add": 28,
+                "infinity_branch": 2,
+                "inv_M": 104,
+                "inv_S": 312
+              },
+              "status": "solved",
+              "steps": 21,
+              "verify_cost": {
+                "A": 63,
+                "I": 12,
+                "M": 42,
+                "S": 21,
+                "double_branch": 9,
+                "ec_add": 13,
+                "infinity_branch": 1,
+                "inv_M": 48,
+                "inv_S": 144
+              },
+              "walk_cost": {
+                "A": 138,
+                "I": 21,
+                "M": 42,
+                "S": 21,
+                "ec_add": 21,
+                "inv_M": 84,
+                "inv_S": 252,
+                "r_add": 42,
+                "r_inv": 1,
+                "rho_collision_lookup": 22,
+                "rho_hash_step": 21,
+                "rho_negate": 12,
+                "rho_table_insert": 21
+              }
+            }
+          ],
+          "rho_table": {
+            "entries": 21,
+            "estimated_python_bytes": 2984
+          }
+        },
+        {
+          "Q": [
+            2286,
+            1210
+          ],
+          "index_cost": {
+            "A": 15713,
+            "I": 2619,
+            "M": 5240,
+            "S": 2620,
+            "double_branch": 1,
+            "ec_add": 2621,
+            "infinity_branch": 1,
+            "inv_M": 10476,
+            "inv_S": 31428,
+            "inverse_or_torsion_branch": 1
+          },
+          "index_digest": "9bd0438de6d8fbb710c8e05ad791b266978651756d3ebb4ac84082b516875316",
+          "index_log": 2022,
+          "index_verify_cost": {
+            "A": 92,
+            "I": 17,
+            "M": 54,
+            "S": 27,
+            "double_branch": 10,
+            "ec_add": 18,
+            "infinity_branch": 1,
+            "inv_M": 68,
+            "inv_S": 204
+          },
+          "peak_rss_bytes": 22904832,
+          "rho_log": 2022,
+          "rho_precomp_cost": {
+            "A": 4836,
+            "I": 904,
+            "M": 2984,
+            "S": 1492,
+            "double_branch": 588,
+            "ec_add": 968,
+            "infinity_branch": 64,
+            "inv_M": 3616,
+            "inv_S": 10848
+          },
+          "rho_restarts": [
+            {
+              "jump_cost": {
+                "A": 4836,
+                "I": 904,
+                "M": 2984,
+                "S": 1492,
+                "double_branch": 588,
+                "ec_add": 968,
+                "infinity_branch": 64,
+                "inv_M": 3616,
+                "inv_S": 10848
+              },
+              "restart": 0,
+              "start_cost": {
+                "A": 161,
+                "I": 30,
+                "M": 100,
+                "S": 50,
+                "double_branch": 20,
+                "ec_add": 32,
+                "infinity_branch": 2,
+                "inv_M": 120,
+                "inv_S": 360,
+                "rho_negate": 1
+              },
+              "status": "solved",
+              "steps": 36,
+              "verify_cost": {
+                "A": 92,
+                "I": 17,
+                "M": 54,
+                "S": 27,
+                "double_branch": 10,
+                "ec_add": 18,
+                "infinity_branch": 1,
+                "inv_M": 68,
+                "inv_S": 204
+              },
+              "walk_cost": {
+                "A": 237,
+                "I": 36,
+                "M": 72,
+                "S": 36,
+                "ec_add": 36,
+                "inv_M": 144,
+                "inv_S": 432,
+                "r_add": 72,
+                "r_inv": 1,
+                "rho_collision_lookup": 37,
+                "rho_hash_step": 36,
+                "rho_negate": 21,
+                "rho_table_insert": 36
+              }
+            }
+          ],
+          "rho_table": {
+            "entries": 36,
+            "estimated_python_bytes": 5200
+          }
+        }
+      ]
+    },
+    {
+      "G": [
+        1307,
+        14972
+      ],
+      "N": 6,
+      "a": 24268,
+      "b": 14204,
+      "holdout_attempts": [
+        [
+          28076,
+          "nonsquare"
+        ],
+        [
+          30269,
+          "accepted"
+        ],
+        [
+          31001,
+          "accepted"
+        ]
+      ],
+      "holdouts": [
+        [
+          30269,
+          11678
+        ],
+        [
+          31001,
+          14430
+        ]
+      ],
+      "p": 33647,
+      "r": 33547,
+      "selection_cost": {
+        "A": 6,
+        "M": 6,
+        "S": 3,
+        "leg_M": 24,
+        "leg_S": 45,
+        "legendre": 3,
+        "sqrt": 2,
+        "sqrt_M": 12,
+        "sqrt_S": 28,
+        "x_candidate": 3
+      },
+      "targets": [
+        {
+          "Q": [
+            30269,
+            11678
+          ],
+          "index_cost": {
+            "A": 201269,
+            "I": 33545,
+            "M": 67092,
+            "S": 33546,
+            "double_branch": 1,
+            "ec_add": 33547,
+            "infinity_branch": 1,
+            "inv_M": 268360,
+            "inv_S": 536720,
+            "inverse_or_torsion_branch": 1
+          },
+          "index_digest": "d28430facd063d2d235e0faa7e22998e310f709943562244dfc81afb11d6c7b3",
+          "index_log": 621,
+          "index_verify_cost": {
+            "A": 75,
+            "I": 14,
+            "M": 46,
+            "S": 23,
+            "double_branch": 9,
+            "ec_add": 15,
+            "infinity_branch": 1,
+            "inv_M": 112,
+            "inv_S": 224
+          },
+          "peak_rss_bytes": 29294592,
+          "rho_log": 621,
+          "rho_precomp_cost": {
+            "A": 20197,
+            "I": 3778,
+            "M": 12498,
+            "S": 6249,
+            "double_branch": 2471,
+            "ec_add": 3970,
+            "infinity_branch": 192,
+            "inv_M": 30224,
+            "inv_S": 60448
+          },
+          "rho_restarts": [
+            {
+              "jump_cost": {
+                "A": 6782,
+                "I": 1269,
+                "M": 4202,
+                "S": 2101,
+                "double_branch": 832,
+                "ec_add": 1333,
+                "infinity_branch": 64,
+                "inv_M": 10152,
+                "inv_S": 20304
+              },
+              "restart": 0,
+              "start_cost": {
+                "A": 213,
+                "I": 40,
+                "M": 136,
+                "S": 68,
+                "double_branch": 28,
+                "ec_add": 42,
+                "infinity_branch": 2,
+                "inv_M": 320,
+                "inv_S": 640,
+                "rho_negate": 1
+              },
+              "status": "fruitless",
+              "steps": 6,
+              "verify_cost": {},
+              "walk_cost": {
+                "A": 39,
+                "I": 6,
+                "M": 12,
+                "S": 6,
+                "ec_add": 6,
+                "inv_M": 48,
+                "inv_S": 96,
+                "r_add": 12,
+                "rho_collision_lookup": 7,
+                "rho_hash_step": 6,
+                "rho_negate": 3,
+                "rho_table_insert": 6
+              }
+            },
+            {
+              "jump_cost": {
+                "A": 6898,
+                "I": 1289,
+                "M": 4250,
+                "S": 2125,
+                "double_branch": 836,
+                "ec_add": 1353,
+                "infinity_branch": 64,
+                "inv_M": 10312,
+                "inv_S": 20624
+              },
+              "restart": 1,
+              "start_cost": {
+                "A": 161,
+                "I": 30,
+                "M": 100,
+                "S": 50,
+                "double_branch": 20,
+                "ec_add": 32,
+                "infinity_branch": 2,
+                "inv_M": 240,
+                "inv_S": 480,
+                "rho_negate": 1
+              },
+              "status": "fruitless",
+              "steps": 115,
+              "verify_cost": {},
+              "walk_cost": {
+                "A": 747,
+                "I": 115,
+                "M": 230,
+                "S": 115,
+                "ec_add": 115,
+                "inv_M": 920,
+                "inv_S": 1840,
+                "r_add": 230,
+                "rho_collision_lookup": 116,
+                "rho_hash_step": 115,
+                "rho_negate": 57,
+                "rho_table_insert": 115
+              }
+            },
+            {
+              "jump_cost": {
+                "A": 6517,
+                "I": 1220,
+                "M": 4046,
+                "S": 2023,
+                "double_branch": 803,
+                "ec_add": 1284,
+                "infinity_branch": 64,
+                "inv_M": 9760,
+                "inv_S": 19520
+              },
+              "restart": 2,
+              "start_cost": {
+                "A": 214,
+                "I": 40,
+                "M": 134,
+                "S": 67,
+                "double_branch": 27,
+                "ec_add": 42,
+                "infinity_branch": 2,
+                "inv_M": 320,
+                "inv_S": 640,
+                "rho_negate": 1
+              },
+              "status": "solved",
+              "steps": 50,
+              "verify_cost": {
+                "A": 75,
+                "I": 14,
+                "M": 46,
+                "S": 23,
+                "double_branch": 9,
+                "ec_add": 15,
+                "infinity_branch": 1,
+                "inv_M": 112,
+                "inv_S": 224
+              },
+              "walk_cost": {
+                "A": 324,
+                "I": 50,
+                "M": 100,
+                "S": 50,
+                "ec_add": 50,
+                "inv_M": 400,
+                "inv_S": 800,
+                "r_add": 100,
+                "r_inv": 1,
+                "rho_collision_lookup": 51,
+                "rho_hash_step": 50,
+                "rho_negate": 24,
+                "rho_table_insert": 50
+              }
+            }
+          ],
+          "rho_table": {
+            "entries": 171,
+            "estimated_python_bytes": 28456
+          }
+        },
+        {
+          "Q": [
+            31001,
+            14430
+          ],
+          "index_cost": {
+            "A": 201269,
+            "I": 33545,
+            "M": 67092,
+            "S": 33546,
+            "double_branch": 1,
+            "ec_add": 33547,
+            "infinity_branch": 1,
+            "inv_M": 268360,
+            "inv_S": 536720,
+            "inverse_or_torsion_branch": 1
+          },
+          "index_digest": "d28430facd063d2d235e0faa7e22998e310f709943562244dfc81afb11d6c7b3",
+          "index_log": 11682,
+          "index_verify_cost": {
+            "A": 101,
+            "I": 19,
+            "M": 64,
+            "S": 32,
+            "double_branch": 13,
+            "ec_add": 20,
+            "infinity_branch": 1,
+            "inv_M": 152,
+            "inv_S": 304
+          },
+          "peak_rss_bytes": 30638080,
+          "rho_log": 11682,
+          "rho_precomp_cost": {
+            "A": 20599,
+            "I": 3849,
+            "M": 12688,
+            "S": 6344,
+            "double_branch": 2495,
+            "ec_add": 4041,
+            "infinity_branch": 192,
+            "inv_M": 30792,
+            "inv_S": 61584
+          },
+          "rho_restarts": [
+            {
+              "jump_cost": {
+                "A": 6997,
+                "I": 1306,
+                "M": 4290,
+                "S": 2145,
+                "double_branch": 839,
+                "ec_add": 1370,
+                "infinity_branch": 64,
+                "inv_M": 10448,
+                "inv_S": 20896
+              },
+              "restart": 0,
+              "start_cost": {
+                "A": 182,
+                "I": 34,
+                "M": 112,
+                "S": 56,
+                "double_branch": 22,
+                "ec_add": 36,
+                "infinity_branch": 2,
+                "inv_M": 272,
+                "inv_S": 544
+              },
+              "status": "fruitless",
+              "steps": 27,
+              "verify_cost": {},
+              "walk_cost": {
+                "A": 175,
+                "I": 27,
+                "M": 54,
+                "S": 27,
+                "ec_add": 27,
+                "inv_M": 216,
+                "inv_S": 432,
+                "r_add": 54,
+                "rho_collision_lookup": 28,
+                "rho_hash_step": 27,
+                "rho_negate": 13,
+                "rho_table_insert": 27
+              }
+            },
+            {
+              "jump_cost": {
+                "A": 6878,
+                "I": 1284,
+                "M": 4220,
+                "S": 2110,
+                "double_branch": 826,
+                "ec_add": 1348,
+                "infinity_branch": 64,
+                "inv_M": 10272,
+                "inv_S": 20544
+              },
+              "restart": 1,
+              "start_cost": {
+                "A": 107,
+                "I": 20,
+                "M": 68,
+                "S": 34,
+                "double_branch": 14,
+                "ec_add": 22,
+                "infinity_branch": 2,
+                "inv_M": 160,
+                "inv_S": 320,
+                "rho_negate": 1
+              },
+              "status": "fruitless",
+              "steps": 42,
+              "verify_cost": {},
+              "walk_cost": {
+                "A": 273,
+                "I": 42,
+                "M": 84,
+                "S": 42,
+                "ec_add": 42,
+                "inv_M": 336,
+                "inv_S": 672,
+                "r_add": 84,
+                "rho_collision_lookup": 43,
+                "rho_hash_step": 42,
+                "rho_negate": 21,
+                "rho_table_insert": 42
+              }
+            },
+            {
+              "jump_cost": {
+                "A": 6724,
+                "I": 1259,
+                "M": 4178,
+                "S": 2089,
+                "double_branch": 830,
+                "ec_add": 1323,
+                "infinity_branch": 64,
+                "inv_M": 10072,
+                "inv_S": 20144
+              },
+              "restart": 2,
+              "start_cost": {
+                "A": 231,
+                "I": 43,
+                "M": 140,
+                "S": 70,
+                "double_branch": 27,
+                "ec_add": 45,
+                "infinity_branch": 2,
+                "inv_M": 344,
+                "inv_S": 688
+              },
+              "status": "solved",
+              "steps": 5,
+              "verify_cost": {
+                "A": 101,
+                "I": 19,
+                "M": 64,
+                "S": 32,
+                "double_branch": 13,
+                "ec_add": 20,
+                "infinity_branch": 1,
+                "inv_M": 152,
+                "inv_S": 304
+              },
+              "walk_cost": {
+                "A": 34,
+                "I": 5,
+                "M": 10,
+                "S": 5,
+                "ec_add": 5,
+                "inv_M": 40,
+                "inv_S": 80,
+                "r_add": 10,
+                "r_inv": 1,
+                "rho_collision_lookup": 6,
+                "rho_hash_step": 5,
+                "rho_negate": 4,
+                "rho_table_insert": 5
+              }
+            }
+          ],
+          "rho_table": {
+            "entries": 74,
+            "estimated_python_bytes": 10552
+          }
+        }
+      ]
+    },
+    {
+      "G": [
+        21028,
+        33330
+      ],
+      "N": 7,
+      "a": 54713,
+      "b": 13500,
+      "holdout_attempts": [
+        [
+          59492,
+          "accepted"
+        ],
+        [
+          56069,
+          "nonsquare"
+        ],
+        [
+          53420,
+          "nonsquare"
+        ],
+        [
+          58936,
+          "accepted"
+        ]
+      ],
+      "holdouts": [
+        [
+          59492,
+          61934
+        ],
+        [
+          58936,
+          52112
+        ]
+      ],
+      "p": 63211,
+      "r": 63647,
+      "selection_cost": {
+        "A": 8,
+        "M": 8,
+        "S": 4,
+        "leg_M": 44,
+        "leg_S": 60,
+        "legendre": 4,
+        "sqrt": 2,
+        "sqrt_M": 22,
+        "sqrt_S": 28,
+        "x_candidate": 4
+      },
+      "targets": [
+        {
+          "Q": [
+            59492,
+            61934
+          ],
+          "index_cost": {
+            "A": 381869,
+            "I": 63645,
+            "M": 127292,
+            "S": 63646,
+            "double_branch": 1,
+            "ec_add": 63647,
+            "infinity_branch": 1,
+            "inv_M": 700095,
+            "inv_S": 1018320,
+            "inverse_or_torsion_branch": 1
+          },
+          "index_digest": "512705e9ef008b733b7c82adc5aaa1fef1b380c8ee9f0405ab32217837154685",
+          "index_log": 38065,
+          "index_verify_cost": {
+            "A": 111,
+            "I": 21,
+            "M": 72,
+            "S": 36,
+            "double_branch": 15,
+            "ec_add": 22,
+            "infinity_branch": 1,
+            "inv_M": 231,
+            "inv_S": 336
+          },
+          "peak_rss_bytes": 38141952,
+          "rho_log": 38065,
+          "rho_precomp_cost": {
+            "A": 21971,
+            "I": 4111,
+            "M": 13612,
+            "S": 6806,
+            "double_branch": 2695,
+            "ec_add": 4303,
+            "infinity_branch": 192,
+            "inv_M": 45221,
+            "inv_S": 65776
+          },
+          "rho_restarts": [
+            {
+              "jump_cost": {
+                "A": 7397,
+                "I": 1383,
+                "M": 4568,
+                "S": 2284,
+                "double_branch": 901,
+                "ec_add": 1447,
+                "infinity_branch": 64,
+                "inv_M": 15213,
+                "inv_S": 22128
+              },
+              "restart": 0,
+              "start_cost": {
+                "A": 252,
+                "I": 47,
+                "M": 154,
+                "S": 77,
+                "double_branch": 30,
+                "ec_add": 49,
+                "infinity_branch": 2,
+                "inv_M": 517,
+                "inv_S": 752
+              },
+              "status": "fruitless",
+              "steps": 6,
+              "verify_cost": {},
+              "walk_cost": {
+                "A": 41,
+                "I": 6,
+                "M": 12,
+                "S": 6,
+                "ec_add": 6,
+                "inv_M": 66,
+                "inv_S": 96,
+                "r_add": 12,
+                "rho_collision_lookup": 7,
+                "rho_hash_step": 6,
+                "rho_negate": 5,
+                "rho_table_insert": 6
+              }
+            },
+            {
+              "jump_cost": {
+                "A": 7420,
+                "I": 1388,
+                "M": 4592,
+                "S": 2296,
+                "double_branch": 908,
+                "ec_add": 1452,
+                "infinity_branch": 64,
+                "inv_M": 15268,
+                "inv_S": 22208
+              },
+              "restart": 1,
+              "start_cost": {
+                "A": 259,
+                "I": 48,
+                "M": 154,
+                "S": 77,
+                "double_branch": 29,
+                "ec_add": 50,
+                "infinity_branch": 2,
+                "inv_M": 528,
+                "inv_S": 768
+              },
+              "status": "fruitless",
+              "steps": 11,
+              "verify_cost": {},
+              "walk_cost": {
+                "A": 73,
+                "I": 11,
+                "M": 22,
+                "S": 11,
+                "ec_add": 11,
+                "inv_M": 121,
+                "inv_S": 176,
+                "r_add": 22,
+                "rho_collision_lookup": 12,
+                "rho_hash_step": 11,
+                "rho_negate": 7,
+                "rho_table_insert": 11
+              }
+            },
+            {
+              "jump_cost": {
+                "A": 7154,
+                "I": 1340,
+                "M": 4452,
+                "S": 2226,
+                "double_branch": 886,
+                "ec_add": 1404,
+                "infinity_branch": 64,
+                "inv_M": 14740,
+                "inv_S": 21440
+              },
+              "restart": 2,
+              "start_cost": {
+                "A": 241,
+                "I": 45,
+                "M": 148,
+                "S": 74,
+                "double_branch": 29,
+                "ec_add": 47,
+                "infinity_branch": 2,
+                "inv_M": 495,
+                "inv_S": 720
+              },
+              "status": "solved",
+              "steps": 181,
+              "verify_cost": {
+                "A": 111,
+                "I": 21,
+                "M": 72,
+                "S": 36,
+                "double_branch": 15,
+                "ec_add": 22,
+                "infinity_branch": 1,
+                "inv_M": 231,
+                "inv_S": 336
+              },
+              "walk_cost": {
+                "A": 1169,
+                "I": 181,
+                "M": 362,
+                "S": 181,
+                "ec_add": 181,
+                "inv_M": 1991,
+                "inv_S": 2896,
+                "r_add": 362,
+                "r_inv": 1,
+                "rho_collision_lookup": 182,
+                "rho_hash_step": 181,
+                "rho_negate": 83,
+                "rho_table_insert": 181
+              }
+            }
+          ],
+          "rho_table": {
+            "entries": 198,
+            "estimated_python_bytes": 31480
+          }
+        },
+        {
+          "Q": [
+            58936,
+            52112
+          ],
+          "index_cost": {
+            "A": 381869,
+            "I": 63645,
+            "M": 127292,
+            "S": 63646,
+            "double_branch": 1,
+            "ec_add": 63647,
+            "infinity_branch": 1,
+            "inv_M": 700095,
+            "inv_S": 1018320,
+            "inverse_or_torsion_branch": 1
+          },
+          "index_digest": "512705e9ef008b733b7c82adc5aaa1fef1b380c8ee9f0405ab32217837154685",
+          "index_log": 58339,
+          "index_verify_cost": {
+            "A": 129,
+            "I": 24,
+            "M": 78,
+            "S": 39,
+            "double_branch": 15,
+            "ec_add": 25,
+            "infinity_branch": 1,
+            "inv_M": 264,
+            "inv_S": 384
+          },
+          "peak_rss_bytes": 38141952,
+          "rho_log": 58339,
+          "rho_precomp_cost": {
+            "A": 14582,
+            "I": 2731,
+            "M": 9070,
+            "S": 4535,
+            "double_branch": 1804,
+            "ec_add": 2859,
+            "infinity_branch": 128,
+            "inv_M": 30041,
+            "inv_S": 43696
+          },
+          "rho_restarts": [
+            {
+              "jump_cost": {
+                "A": 7318,
+                "I": 1372,
+                "M": 4572,
+                "S": 2286,
+                "double_branch": 914,
+                "ec_add": 1436,
+                "infinity_branch": 64,
+                "inv_M": 15092,
+                "inv_S": 21952
+              },
+              "restart": 0,
+              "start_cost": {
+                "A": 254,
+                "I": 47,
+                "M": 152,
+                "S": 76,
+                "double_branch": 29,
+                "ec_add": 49,
+                "infinity_branch": 2,
+                "inv_M": 517,
+                "inv_S": 752,
+                "rho_negate": 1
+              },
+              "status": "fruitless",
+              "steps": 54,
+              "verify_cost": {},
+              "walk_cost": {
+                "A": 353,
+                "I": 54,
+                "M": 108,
+                "S": 54,
+                "ec_add": 54,
+                "inv_M": 594,
+                "inv_S": 864,
+                "r_add": 108,
+                "rho_collision_lookup": 55,
+                "rho_hash_step": 54,
+                "rho_negate": 29,
+                "rho_table_insert": 54
+              }
+            },
+            {
+              "jump_cost": {
+                "A": 7264,
+                "I": 1359,
+                "M": 4498,
+                "S": 2249,
+                "double_branch": 890,
+                "ec_add": 1423,
+                "infinity_branch": 64,
+                "inv_M": 14949,
+                "inv_S": 21744
+              },
+              "restart": 1,
+              "start_cost": {
+                "A": 223,
+                "I": 42,
+                "M": 144,
+                "S": 72,
+                "double_branch": 30,
+                "ec_add": 44,
+                "infinity_branch": 2,
+                "inv_M": 462,
+                "inv_S": 672,
+                "rho_negate": 1
+              },
+              "status": "solved",
+              "steps": 16,
+              "verify_cost": {
+                "A": 129,
+                "I": 24,
+                "M": 78,
+                "S": 39,
+                "double_branch": 15,
+                "ec_add": 25,
+                "infinity_branch": 1,
+                "inv_M": 264,
+                "inv_S": 384
+              },
+              "walk_cost": {
+                "A": 109,
+                "I": 16,
+                "M": 32,
+                "S": 16,
+                "ec_add": 16,
+                "inv_M": 176,
+                "inv_S": 256,
+                "r_add": 32,
+                "r_inv": 1,
+                "rho_collision_lookup": 17,
+                "rho_hash_step": 16,
+                "rho_negate": 13,
+                "rho_table_insert": 16
+              }
+            }
+          ],
+          "rho_table": {
+            "entries": 70,
+            "estimated_python_bytes": 10104
+          }
+        }
+      ]
+    },
+    {
+      "G": [
+        28535,
+        90520
+      ],
+      "N": 10,
+      "a": 484738,
+      "b": 561450,
+      "holdout_attempts": [
+        [
+          774281,
+          "nonsquare"
+        ],
+        [
+          931716,
+          "accepted"
+        ],
+        [
+          867292,
+          "nonsquare"
+        ],
+        [
+          822259,
+          "accepted"
+        ]
+      ],
+      "holdouts": [
+        [
+          931716,
+          398584
+        ],
+        [
+          822259,
+          388014
+        ]
+      ],
+      "p": 1000003,
+      "r": 999377,
+      "selection_cost": {
+        "A": 8,
+        "M": 8,
+        "S": 4,
+        "leg_M": 32,
+        "leg_S": 76,
+        "legendre": 4,
+        "sqrt": 2,
+        "sqrt_M": 16,
+        "sqrt_S": 36,
+        "x_candidate": 4
+      },
+      "targets": [
+        {
+          "Q": [
+            931716,
+            398584
+          ],
+          "index_cost": {
+            "A": 5996249,
+            "I": 999375,
+            "M": 1998752,
+            "S": 999376,
+            "double_branch": 1,
+            "ec_add": 999377,
+            "infinity_branch": 1,
+            "inv_M": 7995000,
+            "inv_S": 19987500,
+            "inverse_or_torsion_branch": 1
+          },
+          "index_digest": "2cd6de9f5da31e6a3e545fb2cbdd52d139b7b7e2bf733349ecfa4438e642db77",
+          "index_log": 279075,
+          "index_verify_cost": {
+            "A": 120,
+            "I": 23,
+            "M": 82,
+            "S": 41,
+            "double_branch": 18,
+            "ec_add": 24,
+            "infinity_branch": 1,
+            "inv_M": 184,
+            "inv_S": 460
+          },
+          "peak_rss_bytes": 267239424,
+          "rho_log": 279075,
+          "rho_precomp_cost": {
+            "A": 121015,
+            "I": 22659,
+            "M": 75196,
+            "S": 37598,
+            "double_branch": 14939,
+            "ec_add": 23491,
+            "infinity_branch": 832,
+            "inv_M": 181272,
+            "inv_S": 453180
+          },
+          "rho_restarts": [
+            {
+              "jump_cost": {
+                "A": 9206,
+                "I": 1727,
+                "M": 5766,
+                "S": 2883,
+                "double_branch": 1156,
+                "ec_add": 1791,
+                "infinity_branch": 64,
+                "inv_M": 13816,
+                "inv_S": 34540
+              },
+              "restart": 0,
+              "start_cost": {
+                "A": 291,
+                "I": 54,
+                "M": 176,
+                "S": 88,
+                "double_branch": 34,
+                "ec_add": 56,
+                "infinity_branch": 2,
+                "inv_M": 432,
+                "inv_S": 1080,
+                "rho_negate": 1
+              },
+              "status": "fruitless",
+              "steps": 48,
+              "verify_cost": {},
+              "walk_cost": {
+                "A": 311,
+                "I": 48,
+                "M": 96,
+                "S": 48,
+                "ec_add": 48,
+                "inv_M": 384,
+                "inv_S": 960,
+                "r_add": 96,
+                "rho_collision_lookup": 49,
+                "rho_hash_step": 48,
+                "rho_negate": 23,
+                "rho_table_insert": 48
+              }
+            },
+            {
+              "jump_cost": {
+                "A": 9179,
+                "I": 1720,
+                "M": 5722,
+                "S": 2861,
+                "double_branch": 1141,
+                "ec_add": 1784,
+                "infinity_branch": 64,
+                "inv_M": 13760,
+                "inv_S": 34400
+              },
+              "restart": 1,
+              "start_cost": {
+                "A": 283,
+                "I": 53,
+                "M": 178,
+                "S": 89,
+                "double_branch": 36,
+                "ec_add": 55,
+                "infinity_branch": 2,
+                "inv_M": 424,
+                "inv_S": 1060,
+                "rho_negate": 1
+              },
+              "status": "fruitless",
+              "steps": 24,
+              "verify_cost": {},
+              "walk_cost": {
+                "A": 155,
+                "I": 24,
+                "M": 48,
+                "S": 24,
+                "ec_add": 24,
+                "inv_M": 192,
+                "inv_S": 480,
+                "r_add": 48,
+                "rho_collision_lookup": 25,
+                "rho_hash_step": 24,
+                "rho_negate": 11,
+                "rho_table_insert": 24
+              }
+            },
+            {
+              "jump_cost": {
+                "A": 9537,
+                "I": 1783,
+                "M": 5888,
+                "S": 2944,
+                "double_branch": 1161,
+                "ec_add": 1847,
+                "infinity_branch": 64,
+                "inv_M": 14264,
+                "inv_S": 35660
+              },
+              "restart": 2,
+              "start_cost": {
+                "A": 312,
+                "I": 58,
+                "M": 188,
+                "S": 94,
+                "double_branch": 36,
+                "ec_add": 60,
+                "infinity_branch": 2,
+                "inv_M": 464,
+                "inv_S": 1160
+              },
+              "status": "fruitless",
+              "steps": 51,
+              "verify_cost": {},
+              "walk_cost": {
+                "A": 334,
+                "I": 51,
+                "M": 102,
+                "S": 51,
+                "ec_add": 51,
+                "inv_M": 408,
+                "inv_S": 1020,
+                "r_add": 102,
+                "rho_collision_lookup": 52,
+                "rho_hash_step": 51,
+                "rho_negate": 28,
+                "rho_table_insert": 51
+              }
+            },
+            {
+              "jump_cost": {
+                "A": 9506,
+                "I": 1778,
+                "M": 5880,
+                "S": 2940,
+                "double_branch": 1162,
+                "ec_add": 1842,
+                "infinity_branch": 64,
+                "inv_M": 14224,
+                "inv_S": 35560
+              },
+              "restart": 3,
+              "start_cost": {
+                "A": 306,
+                "I": 57,
+                "M": 188,
+                "S": 94,
+                "double_branch": 37,
+                "ec_add": 59,
+                "infinity_branch": 2,
+                "inv_M": 456,
+                "inv_S": 1140,
+                "rho_negate": 1
+              },
+              "status": "fruitless",
+              "steps": 188,
+              "verify_cost": {},
+              "walk_cost": {
+                "A": 1223,
+                "I": 188,
+                "M": 376,
+                "S": 188,
+                "ec_add": 188,
+                "inv_M": 1504,
+                "inv_S": 3760,
+                "r_add": 376,
+                "rho_collision_lookup": 189,
+                "rho_hash_step": 188,
+                "rho_negate": 95,
+                "rho_table_insert": 188
+              }
+            },
+            {
+              "jump_cost": {
+                "A": 9458,
+                "I": 1767,
+                "M": 5822,
+                "S": 2911,
+                "double_branch": 1144,
+                "ec_add": 1831,
+                "infinity_branch": 64,
+                "inv_M": 14136,
+                "inv_S": 35340
+              },
+              "restart": 4,
+              "start_cost": {
+                "A": 323,
+                "I": 60,
+                "M": 196,
+                "S": 98,
+                "double_branch": 38,
+                "ec_add": 62,
+                "infinity_branch": 2,
+                "inv_M": 480,
+                "inv_S": 1200,
+                "rho_negate": 1
+              },
+              "status": "fruitless",
+              "steps": 85,
+              "verify_cost": {},
+              "walk_cost": {
+                "A": 552,
+                "I": 85,
+                "M": 170,
+                "S": 85,
+                "ec_add": 85,
+                "inv_M": 680,
+                "inv_S": 1700,
+                "r_add": 170,
+                "rho_collision_lookup": 86,
+                "rho_hash_step": 85,
+                "rho_negate": 42,
+                "rho_table_insert": 85
+              }
+            },
+            {
+              "jump_cost": {
+                "A": 9409,
+                "I": 1761,
+                "M": 5836,
+                "S": 2918,
+                "double_branch": 1157,
+                "ec_add": 1825,
+                "infinity_branch": 64,
+                "inv_M": 14088,
+                "inv_S": 35220
+              },
+              "restart": 5,
+              "start_cost": {
+                "A": 319,
+                "I": 59,
+                "M": 190,
+                "S": 95,
+                "double_branch": 36,
+                "ec_add": 61,
+                "infinity_branch": 2,
+                "inv_M": 472,
+                "inv_S": 1180,
+                "rho_negate": 1
+              },
+              "status": "fruitless",
+              "steps": 56,
+              "verify_cost": {},
+              "walk_cost": {
+                "A": 362,
+                "I": 56,
+                "M": 112,
+                "S": 56,
+                "ec_add": 56,
+                "inv_M": 448,
+                "inv_S": 1120,
+                "r_add": 112,
+                "rho_collision_lookup": 57,
+                "rho_hash_step": 56,
+                "rho_negate": 26,
+                "rho_table_insert": 56
+              }
+            },
+            {
+              "jump_cost": {
+                "A": 9462,
+                "I": 1771,
+                "M": 5870,
+                "S": 2935,
+                "double_branch": 1164,
+                "ec_add": 1835,
+                "infinity_branch": 64,
+                "inv_M": 14168,
+                "inv_S": 35420
+              },
+              "restart": 6,
+              "start_cost": {
+                "A": 318,
+                "I": 59,
+                "M": 190,
+                "S": 95,
+                "double_branch": 36,
+                "ec_add": 61,
+                "infinity_branch": 2,
+                "inv_M": 472,
+                "inv_S": 1180
+              },
+              "status": "fruitless",
+              "steps": 96,
+              "verify_cost": {},
+              "walk_cost": {
+                "A": 629,
+                "I": 96,
+                "M": 192,
+                "S": 96,
+                "ec_add": 96,
+                "inv_M": 768,
+                "inv_S": 1920,
+                "r_add": 192,
+                "rho_collision_lookup": 97,
+                "rho_hash_step": 96,
+                "rho_negate": 53,
+                "rho_table_insert": 96
+              }
+            },
+            {
+              "jump_cost": {
+                "A": 9046,
+                "I": 1698,
+                "M": 5680,
+                "S": 2840,
+                "double_branch": 1142,
+                "ec_add": 1762,
+                "infinity_branch": 64,
+                "inv_M": 13584,
+                "inv_S": 33960
+              },
+              "restart": 7,
+              "start_cost": {
+                "A": 266,
+                "I": 50,
+                "M": 168,
+                "S": 84,
+                "double_branch": 34,
+                "ec_add": 52,
+                "infinity_branch": 2,
+                "inv_M": 400,
+                "inv_S": 1000
+              },
+              "status": "fruitless",
+              "steps": 29,
+              "verify_cost": {},
+              "walk_cost": {
+                "A": 189,
+                "I": 29,
+                "M": 58,
+                "S": 29,
+                "ec_add": 29,
+                "inv_M": 232,
+                "inv_S": 580,
+                "r_add": 58,
+                "rho_collision_lookup": 30,
+                "rho_hash_step": 29,
+                "rho_negate": 15,
+                "rho_table_insert": 29
+              }
+            },
+            {
+              "jump_cost": {
+                "A": 9331,
+                "I": 1745,
+                "M": 5768,
+                "S": 2884,
+                "double_branch": 1139,
+                "ec_add": 1809,
+                "infinity_branch": 64,
+                "inv_M": 13960,
+                "inv_S": 34900
+              },
+              "restart": 8,
+              "start_cost": {
+                "A": 290,
+                "I": 54,
+                "M": 176,
+                "S": 88,
+                "double_branch": 34,
+                "ec_add": 56,
+                "infinity_branch": 2,
+                "inv_M": 432,
+                "inv_S": 1080
+              },
+              "status": "fruitless",
+              "steps": 62,
+              "verify_cost": {},
+              "walk_cost": {
+                "A": 404,
+                "I": 62,
+                "M": 124,
+                "S": 62,
+                "ec_add": 62,
+                "inv_M": 496,
+                "inv_S": 1240,
+                "r_add": 124,
+                "rho_collision_lookup": 63,
+                "rho_hash_step": 62,
+                "rho_negate": 32,
+                "rho_table_insert": 62
+              }
+            },
+            {
+              "jump_cost": {
+                "A": 9375,
+                "I": 1755,
+                "M": 5820,
+                "S": 2910,
+                "double_branch": 1155,
+                "ec_add": 1819,
+                "infinity_branch": 64,
+                "inv_M": 14040,
+                "inv_S": 35100
+              },
+              "restart": 9,
+              "start_cost": {
+                "A": 285,
+                "I": 53,
+                "M": 174,
+                "S": 87,
+                "double_branch": 34,
+                "ec_add": 55,
+                "infinity_branch": 2,
+                "inv_M": 424,
+                "inv_S": 1060,
+                "rho_negate": 1
+              },
+              "status": "fruitless",
+              "steps": 26,
+              "verify_cost": {},
+              "walk_cost": {
+                "A": 171,
+                "I": 26,
+                "M": 52,
+                "S": 26,
+                "ec_add": 26,
+                "inv_M": 208,
+                "inv_S": 520,
+                "r_add": 52,
+                "rho_collision_lookup": 27,
+                "rho_hash_step": 26,
+                "rho_negate": 15,
+                "rho_table_insert": 26
+              }
+            },
+            {
+              "jump_cost": {
+                "A": 9135,
+                "I": 1713,
+                "M": 5712,
+                "S": 2856,
+                "double_branch": 1143,
+                "ec_add": 1777,
+                "infinity_branch": 64,
+                "inv_M": 13704,
+                "inv_S": 34260
+              },
+              "restart": 10,
+              "start_cost": {
+                "A": 282,
+                "I": 53,
+                "M": 180,
+                "S": 90,
+                "double_branch": 37,
+                "ec_add": 55,
+                "infinity_branch": 2,
+                "inv_M": 424,
+                "inv_S": 1060,
+                "rho_negate": 1
+              },
+              "status": "fruitless",
+              "steps": 19,
+              "verify_cost": {},
+              "walk_cost": {
+                "A": 123,
+                "I": 19,
+                "M": 38,
+                "S": 19,
+                "ec_add": 19,
+                "inv_M": 152,
+                "inv_S": 380,
+                "r_add": 38,
+                "rho_collision_lookup": 20,
+                "rho_hash_step": 19,
+                "rho_negate": 9,
+                "rho_table_insert": 19
+              }
+            },
+            {
+              "jump_cost": {
+                "A": 9075,
+                "I": 1702,
+                "M": 5678,
+                "S": 2839,
+                "double_branch": 1137,
+                "ec_add": 1766,
+                "infinity_branch": 64,
+                "inv_M": 13616,
+                "inv_S": 34040
+              },
+              "restart": 11,
+              "start_cost": {
+                "A": 282,
+                "I": 53,
+                "M": 180,
+                "S": 90,
+                "double_branch": 37,
+                "ec_add": 55,
+                "infinity_branch": 2,
+                "inv_M": 424,
+                "inv_S": 1060,
+                "rho_negate": 1
+              },
+              "status": "fruitless",
+              "steps": 67,
+              "verify_cost": {},
+              "walk_cost": {
+                "A": 433,
+                "I": 67,
+                "M": 134,
+                "S": 67,
+                "ec_add": 67,
+                "inv_M": 536,
+                "inv_S": 1340,
+                "r_add": 134,
+                "rho_collision_lookup": 68,
+                "rho_hash_step": 67,
+                "rho_negate": 31,
+                "rho_table_insert": 67
+              }
+            },
+            {
+              "jump_cost": {
+                "A": 9296,
+                "I": 1739,
+                "M": 5754,
+                "S": 2877,
+                "double_branch": 1138,
+                "ec_add": 1803,
+                "infinity_branch": 64,
+                "inv_M": 13912,
+                "inv_S": 34780
+              },
+              "restart": 12,
+              "start_cost": {
+                "A": 343,
+                "I": 63,
+                "M": 198,
+                "S": 99,
+                "double_branch": 36,
+                "ec_add": 65,
+                "infinity_branch": 2,
+                "inv_M": 504,
+                "inv_S": 1260,
+                "rho_negate": 1
+              },
+              "status": "solved",
+              "steps": 26,
+              "verify_cost": {
+                "A": 120,
+                "I": 23,
+                "M": 82,
+                "S": 41,
+                "double_branch": 18,
+                "ec_add": 24,
+                "infinity_branch": 1,
+                "inv_M": 184,
+                "inv_S": 460
+              },
+              "walk_cost": {
+                "A": 168,
+                "I": 26,
+                "M": 52,
+                "S": 26,
+                "ec_add": 26,
+                "inv_M": 208,
+                "inv_S": 520,
+                "r_add": 52,
+                "r_inv": 1,
+                "rho_collision_lookup": 27,
+                "rho_hash_step": 26,
+                "rho_negate": 12,
+                "rho_table_insert": 26
+              }
+            }
+          ],
+          "rho_table": {
+            "entries": 777,
+            "estimated_python_bytes": 123976
+          }
+        },
+        {
+          "Q": [
+            822259,
+            388014
+          ],
+          "index_cost": {
+            "A": 5996249,
+            "I": 999375,
+            "M": 1998752,
+            "S": 999376,
+            "double_branch": 1,
+            "ec_add": 999377,
+            "infinity_branch": 1,
+            "inv_M": 7995000,
+            "inv_S": 19987500,
+            "inverse_or_torsion_branch": 1
+          },
+          "index_digest": "2cd6de9f5da31e6a3e545fb2cbdd52d139b7b7e2bf733349ecfa4438e642db77",
+          "index_log": 27650,
+          "index_verify_cost": {
+            "A": 94,
+            "I": 18,
+            "M": 64,
+            "S": 32,
+            "double_branch": 14,
+            "ec_add": 19,
+            "infinity_branch": 1,
+            "inv_M": 144,
+            "inv_S": 360
+          },
+          "peak_rss_bytes": 267239424,
+          "rho_log": 27650,
+          "rho_precomp_cost": {
+            "A": 75486,
+            "I": 14121,
+            "M": 46722,
+            "S": 23361,
+            "double_branch": 9240,
+            "ec_add": 14633,
+            "infinity_branch": 512,
+            "inv_M": 112968,
+            "inv_S": 282420
+          },
+          "rho_restarts": [
+            {
+              "jump_cost": {
+                "A": 9486,
+                "I": 1773,
+                "M": 5850,
+                "S": 2925,
+                "double_branch": 1152,
+                "ec_add": 1837,
+                "infinity_branch": 64,
+                "inv_M": 14184,
+                "inv_S": 35460
+              },
+              "restart": 0,
+              "start_cost": {
+                "A": 313,
+                "I": 58,
+                "M": 188,
+                "S": 94,
+                "double_branch": 36,
+                "ec_add": 60,
+                "infinity_branch": 2,
+                "inv_M": 464,
+                "inv_S": 1160,
+                "rho_negate": 1
+              },
+              "status": "fruitless",
+              "steps": 295,
+              "verify_cost": {},
+              "walk_cost": {
+                "A": 1917,
+                "I": 295,
+                "M": 590,
+                "S": 295,
+                "ec_add": 295,
+                "inv_M": 2360,
+                "inv_S": 5900,
+                "r_add": 590,
+                "rho_collision_lookup": 296,
+                "rho_hash_step": 295,
+                "rho_negate": 147,
+                "rho_table_insert": 295
+              }
+            },
+            {
+              "jump_cost": {
+                "A": 9665,
+                "I": 1806,
+                "M": 5954,
+                "S": 2977,
+                "double_branch": 1171,
+                "ec_add": 1870,
+                "infinity_branch": 64,
+                "inv_M": 14448,
+                "inv_S": 36120
+              },
+              "restart": 1,
+              "start_cost": {
+                "A": 287,
+                "I": 54,
+                "M": 182,
+                "S": 91,
+                "double_branch": 37,
+                "ec_add": 56,
+                "infinity_branch": 2,
+                "inv_M": 432,
+                "inv_S": 1080
+              },
+              "status": "fruitless",
+              "steps": 73,
+              "verify_cost": {},
+              "walk_cost": {
+                "A": 467,
+                "I": 73,
+                "M": 146,
+                "S": 73,
+                "ec_add": 73,
+                "inv_M": 584,
+                "inv_S": 1460,
+                "r_add": 146,
+                "rho_collision_lookup": 74,
+                "rho_hash_step": 73,
+                "rho_negate": 29,
+                "rho_table_insert": 73
+              }
+            },
+            {
+              "jump_cost": {
+                "A": 9536,
+                "I": 1784,
+                "M": 5904,
+                "S": 2952,
+                "double_branch": 1168,
+                "ec_add": 1848,
+                "infinity_branch": 64,
+                "inv_M": 14272,
+                "inv_S": 35680
+              },
+              "restart": 2,
+              "start_cost": {
+                "A": 294,
+                "I": 55,
+                "M": 182,
+                "S": 91,
+                "double_branch": 36,
+                "ec_add": 57,
+                "infinity_branch": 2,
+                "inv_M": 440,
+                "inv_S": 1100
+              },
+              "status": "fruitless",
+              "steps": 45,
+              "verify_cost": {},
+              "walk_cost": {
+                "A": 295,
+                "I": 45,
+                "M": 90,
+                "S": 45,
+                "ec_add": 45,
+                "inv_M": 360,
+                "inv_S": 900,
+                "r_add": 90,
+                "rho_collision_lookup": 46,
+                "rho_hash_step": 45,
+                "rho_negate": 25,
+                "rho_table_insert": 45
+              }
+            },
+            {
+              "jump_cost": {
+                "A": 9426,
+                "I": 1762,
+                "M": 5816,
+                "S": 2908,
+                "double_branch": 1146,
+                "ec_add": 1826,
+                "infinity_branch": 64,
+                "inv_M": 14096,
+                "inv_S": 35240
+              },
+              "restart": 3,
+              "start_cost": {
+                "A": 282,
+                "I": 53,
+                "M": 180,
+                "S": 90,
+                "double_branch": 37,
+                "ec_add": 55,
+                "infinity_branch": 2,
+                "inv_M": 424,
+                "inv_S": 1060,
+                "rho_negate": 1
+              },
+              "status": "fruitless",
+              "steps": 8,
+              "verify_cost": {},
+              "walk_cost": {
+                "A": 52,
+                "I": 8,
+                "M": 16,
+                "S": 8,
+                "ec_add": 8,
+                "inv_M": 64,
+                "inv_S": 160,
+                "r_add": 16,
+                "rho_collision_lookup": 9,
+                "rho_hash_step": 8,
+                "rho_negate": 4,
+                "rho_table_insert": 8
+              }
+            },
+            {
+              "jump_cost": {
+                "A": 9213,
+                "I": 1725,
+                "M": 5724,
+                "S": 2862,
+                "double_branch": 1137,
+                "ec_add": 1789,
+                "infinity_branch": 64,
+                "inv_M": 13800,
+                "inv_S": 34500
+              },
+              "restart": 4,
+              "start_cost": {
+                "A": 272,
+                "I": 51,
+                "M": 170,
+                "S": 85,
+                "double_branch": 34,
+                "ec_add": 53,
+                "infinity_branch": 2,
+                "inv_M": 408,
+                "inv_S": 1020
+              },
+              "status": "fruitless",
+              "steps": 50,
+              "verify_cost": {},
+              "walk_cost": {
+                "A": 330,
+                "I": 50,
+                "M": 100,
+                "S": 50,
+                "ec_add": 50,
+                "inv_M": 400,
+                "inv_S": 1000,
+                "r_add": 100,
+                "rho_collision_lookup": 51,
+                "rho_hash_step": 50,
+                "rho_negate": 30,
+                "rho_table_insert": 50
+              }
+            },
+            {
+              "jump_cost": {
+                "A": 9310,
+                "I": 1744,
+                "M": 5796,
+                "S": 2898,
+                "double_branch": 1154,
+                "ec_add": 1808,
+                "infinity_branch": 64,
+                "inv_M": 13952,
+                "inv_S": 34880
+              },
+              "restart": 5,
+              "start_cost": {
+                "A": 341,
+                "I": 63,
+                "M": 202,
+                "S": 101,
+                "double_branch": 38,
+                "ec_add": 65,
+                "infinity_branch": 2,
+                "inv_M": 504,
+                "inv_S": 1260,
+                "rho_negate": 1
+              },
+              "status": "fruitless",
+              "steps": 18,
+              "verify_cost": {},
+              "walk_cost": {
+                "A": 118,
+                "I": 18,
+                "M": 36,
+                "S": 18,
+                "ec_add": 18,
+                "inv_M": 144,
+                "inv_S": 360,
+                "r_add": 36,
+                "rho_collision_lookup": 19,
+                "rho_hash_step": 18,
+                "rho_negate": 10,
+                "rho_table_insert": 18
+              }
+            },
+            {
+              "jump_cost": {
+                "A": 9377,
+                "I": 1757,
+                "M": 5844,
+                "S": 2922,
+                "double_branch": 1165,
+                "ec_add": 1821,
+                "infinity_branch": 64,
+                "inv_M": 14056,
+                "inv_S": 35140
+              },
+              "restart": 6,
+              "start_cost": {
+                "A": 282,
+                "I": 53,
+                "M": 178,
+                "S": 89,
+                "double_branch": 36,
+                "ec_add": 55,
+                "infinity_branch": 2,
+                "inv_M": 424,
+                "inv_S": 1060
+              },
+              "status": "fruitless",
+              "steps": 7,
+              "verify_cost": {},
+              "walk_cost": {
+                "A": 48,
+                "I": 7,
+                "M": 14,
+                "S": 7,
+                "ec_add": 7,
+                "inv_M": 56,
+                "inv_S": 140,
+                "r_add": 14,
+                "rho_collision_lookup": 8,
+                "rho_hash_step": 7,
+                "rho_negate": 6,
+                "rho_table_insert": 7
+              }
+            },
+            {
+              "jump_cost": {
+                "A": 9473,
+                "I": 1770,
+                "M": 5834,
+                "S": 2917,
+                "double_branch": 1147,
+                "ec_add": 1834,
+                "infinity_branch": 64,
+                "inv_M": 14160,
+                "inv_S": 35400
+              },
+              "restart": 7,
+              "start_cost": {
+                "A": 275,
+                "I": 52,
+                "M": 178,
+                "S": 89,
+                "double_branch": 37,
+                "ec_add": 54,
+                "infinity_branch": 2,
+                "inv_M": 416,
+                "inv_S": 1040
+              },
+              "status": "solved",
+              "steps": 26,
+              "verify_cost": {
+                "A": 94,
+                "I": 18,
+                "M": 64,
+                "S": 32,
+                "double_branch": 14,
+                "ec_add": 19,
+                "infinity_branch": 1,
+                "inv_M": 144,
+                "inv_S": 360
+              },
+              "walk_cost": {
+                "A": 167,
+                "I": 26,
+                "M": 52,
+                "S": 26,
+                "ec_add": 26,
+                "inv_M": 208,
+                "inv_S": 520,
+                "r_add": 52,
+                "r_inv": 1,
+                "rho_collision_lookup": 27,
+                "rho_hash_step": 26,
+                "rho_negate": 11,
+                "rho_table_insert": 26
+              }
+            }
+          ],
+          "rho_table": {
+            "entries": 522,
+            "estimated_python_bytes": 76976
+          }
+        }
+      ]
+    }
+  ],
+  "original_raw_sha256": "fde0de3d22f0336b6c7123c411637938aab0677be838a4d27aeba6032b472287",
+  "seed_sha256": "50d9d3080aea00894739dcd67ed66b52e52ca9f1eff03d79d4cc673e25eff61e",
+  "study": "prime-m6-group-algebra-cold-control-20261221"
+}

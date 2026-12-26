@@ -1,0 +1,13 @@
+{
+  "schema": "isogeny-labs/experiment-seeds/v1",
+  "study": "prime-m6-group-algebra-20261221",
+  "replicate": "exploratory-0",
+  "master_hex": "fbeaf37a258ca3b69ea305cbae147db818232ef8d8b4b5c904f774fd284c7478",
+  "generator": "SHA-256 counter stream version 1; no PRNG library",
+  "encoding": "SHA-256(master bytes || 0x00 || study UTF-8 || 0x00 || curve-index decimal ASCII || 0x00 || domain UTF-8 || 0x00 || counter unsigned-64-big-endian); first eight digest bytes as unsigned big-endian integer",
+  "domains": ["base", "target", "tuple"],
+  "base_counter": "Global counter per curve, x=digest_uint64 mod floor(p/3), accept six ordered disjoint N-point lists in list-major order with canonical even y and unique x; G is first accepted point",
+  "target_counter": "Separate global counter per curve, x=ceil(2p/3)+digest_uint64 mod (p-ceil(2p/3)), accept 64 unique x with canonical even y",
+  "tuple_counter": "For target index t and trial k, six indices word(curve,tuple,t*256*6+k*6+j) mod N; 256 trials per target",
+  "replay": "Store accepted/rejected x candidates, exact relation tuples and cyclic-table digest; no planted target scalar exists"
+}

@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "protocol_commit": "75d99487fd",
+  "independent_replay": "sage -python experiments/prime-m6-group-algebra-20261221/verify.sage benchmarks/20261221-prime-m6-group-algebra/raw.json experiments/prime-m6-group-algebra-20261221/SEEDS.json",
+  "replayed_rungs": 4,
+  "cyclic_table_entries_total": 1099192,
+  "complete_direct_relations": 361,
+  "sampled_tuple_tests": 65536,
+  "sampled_hits": 6,
+  "scope": "component correctness and cold cost only; explicit indexing reveals target log; no end-to-end ECDLP or matched rho claim"
+}
