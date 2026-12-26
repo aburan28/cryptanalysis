@@ -1,6 +1,6 @@
 # Reciprocal RREF normalization
 
-Status: full panel, analysis, and remote readback complete; independent full-panel audit is in progress.
+Status: full panel, analysis, remote readback, and independent full-panel audit complete.
 All empirical results are `[pcc:unverified]`. Implementation commit:
 `9e7e5084b2042c32fb38b428f35e2f889b7d0e16`; draft PR #3699.
 
@@ -46,6 +46,12 @@ Pre-outcome controls corrected the savings rule: `{1,-1}` already avoid self-pro
 unit and signed-negation paths; other independent pivots save exactly one operation. Independent agent-48
 cleared the arithmetic and wiring, then required symmetric candidate/baseline missing-report censoring and
 a collision-safe resume. The corrected analyzer reproduces the smoke analysis byte-for-byte.
+
+The independent full-panel audit found no scoped blocker. It freshly replayed every primary document with
+zero outcome or counter mismatches: 47,578 closed relations, 67,234 accounted partial candidates, 258,358
+extra terms, 96 targets, and 48,768 = 96 × 508 actual width-8 table additions, with zero replay inversions.
+It reproduced all admission, censoring, baseline, arithmetic-delta, paired-statistic, and interruption
+checks and confirmed that every total-work saving equals the scalar-operation saving exactly.
 
 The full repository clippy command failed on 41 existing warnings outside this change. The rustup shim and
 Clippy component subsequently became unavailable. The release example built successfully with the installed
