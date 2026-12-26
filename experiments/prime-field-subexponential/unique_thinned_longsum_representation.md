@@ -4706,6 +4706,38 @@ formalized here; it does not address other Mumford coordinates,
 nonhyperelliptic charts, or target-specific nonlinear merges.
 [pcc:unverified]
 
+There is a **curve-independent trace-coordinate version** of the
+same restricted screen. For any smooth fixed-genus `g>=2` curve
+with rational `P_0`, Riemann--Roch gives a nonconstant
+`f in L((g+1)*P_0)` with its only pole at `P_0`, of order
+`d<=g+1<p` for large `p`. The Abel map `Sym^g(C)->Pic^g(C)` is
+birational. Outside the locus of special degree-`g` divisors
+and those containing `P_0`, a class `A` therefore has a unique
+effective degree-`g` representative `D_A` of `A+g*P_0`; set
+`s_f(A)=sum_(P in D_A) f(P)`, including field traces at closed
+points. The excluded locus is a proper fixed-complexity closed
+subset of `Sym^g(C)` and its image, so each has
+`O_g(p^(g-1))` rational points uniformly in fixed genus.
+
+For every `(chi,t)!=(1,0)`, the weighted degree-`g` effective-
+divisor sum for `chi([D-g*P_0])*psi(t*sum_D f)` is again a
+coefficient of the rank-one `L`-function for the Lang character
+sheaf tensored with `Artin--Schreier(t*f)` on `C-{P_0}`. The
+sheaf has conductor bounded in `g`; when `t!=0`, its wild pole
+at `P_0` makes it geometrically nontrivial, and when `t=0`,
+nontrivial `chi` does. Its `L`-polynomial has `O_g(1)` reciprocal
+roots of absolute value at most `sqrt(p)`, so the coefficient
+is `O_g(p^(g/2))`. Charging the excluded divisors gives the
+same `O_g(p^(g-1))` twisted sum as above. Interval buckets of
+`s_f` with `H_0=p^o(1)` therefore have Fourier bias
+`O_g(H_0*log(p)/p)` and almost-full cross-sumsets against any
+comparably sized partner. This includes nonhyperelliptic
+curves and the leading-Mumford example, but only screens this
+trace-coordinate filter family. Efficient bucket evaluation,
+the uniform exceptional-locus bound, and the sheaf argument
+still require independent verification before treating this
+as a formal theorem. [pcc:unverified]
+
 The [frozen additive-energy companion](wagner_ambiguity_limit.md)
 tests the already studied eight-bucket Mumford labels on prime-order
 toy subgroups of sizes 233, 179, and 2719. On the largest fixture,
