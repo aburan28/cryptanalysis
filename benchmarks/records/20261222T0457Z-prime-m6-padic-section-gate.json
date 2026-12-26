@@ -1,0 +1,95 @@
+{
+  "branch": "research/prime-m6-padic-section-20261222",
+  "closed_utc": "2026-12-22T05:01:21+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/bin/sh",
+        "-c",
+        "/tmp/prime_m6_padic_section > research/prime_m6_padic_section_20261222/results.jsonl 2> research/prime_m6_padic_section_20261222/samples.txt"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T05:01:19+00:00",
+      "wall_s": 2.018
+    }
+  ],
+  "commit": "539ef13ca7fd70d420b90059e883f0c0a6990661",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T04:57:08+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_m6_padic_section_20261222"
+  ],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T0457Z-prime-m6-padic-section-gate",
+  "metrics": [
+    {
+      "baseline": 353682.0,
+      "better": "higher",
+      "n": 593775,
+      "name": "largest-rung-p2-certified-support",
+      "note": "Exact full six-distinct word census; interval grants all nonunit branches success; baseline is mod-p support",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        2.0,
+        4.0
+      ],
+      "unit": "count",
+      "value": 2.0
+    }
+  ],
+  "problem": "kernel:prime_m6_padic_section",
+  "raw": [
+    {
+      "bytes": 2014,
+      "path": "research/prime_m6_padic_section_20261222/results.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/22/2299bafcf61f995896d8191d2649465e4e496b577cd26e31a167b7a81d0b490c",
+      "sha256": "2299bafcf61f995896d8191d2649465e4e496b577cd26e31a167b7a81d0b490c",
+      "uploaded": false
+    },
+    {
+      "bytes": 1169,
+      "path": "research/prime_m6_padic_section_20261222/samples.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/ca/ca49e772c9a123fdec25593337b2b5213ed3292dded9e679d72a03c90c2c890d",
+      "sha256": "ca49e772c9a123fdec25593337b2b5213ed3292dded9e679d72a03c90c2c890d",
+      "uploaded": false
+    },
+    {
+      "bytes": 1280,
+      "path": "research/prime_m6_padic_section_20261222/sage_audit.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/56/567d95e0b1d027d127aaa597d2abc46be61c6bb3e39c5c1808ba61e6fc4de201",
+      "sha256": "567d95e0b1d027d127aaa597d2abc46be61c6bb3e39c5c1808ba61e6fc4de201",
+      "uploaded": false
+    },
+    {
+      "bytes": 1946,
+      "path": "research/prime_m6_padic_section_20261222/resource.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/48/48125aa77968a1211e6873b0dbcb5eb3ff457a2ec9a73ad78c447c7643e4ea71",
+      "sha256": "48125aa77968a1211e6873b0dbcb5eb3ff457a2ec9a73ad78c447c7643e4ea71",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_padic_section_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_padic_section_20261222/support.svg",
+      "research/prime_m6_padic_section_20261222/diagram.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-padic-section-gate",
+  "status": "measured",
+  "summary": "Toy-only natural six-sum component negative: p-adic section retains 2-4 of 353682 mod-p sources on largest rung; explicit 3+3 lookup costs Theta(N^3), no DLP claim.",
+  "validation": "research/prime_m6_padic_section_20261222/sage_audit.jsonl"
+}

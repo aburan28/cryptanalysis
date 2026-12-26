@@ -1,0 +1,13 @@
+{
+  "schema": "isogeny-labs/experiment-seeds/v1",
+  "study": "prime-m6-slope-height-20261221",
+  "master_hex": "70d5cc88cb2892d9981a566c0d9817b62bd7c7b69223376c3f93a6c4cb07b0cf",
+  "derivation": "HMAC-SHA256(master, UTF8('prime-m6-slope-height-20261221/v1|rung=<index>|phase=source|case=<index>')); HMAC-SHA256(child, uint64_be(counter)); reject >= floor(2^256/n)*n then mod n",
+  "replicates": [0],
+  "rungs": [0, 1, 2, 3],
+  "source_cases_per_target": 32,
+  "coordinate_targets_per_rung": 4,
+  "height_panel": [[8,14],[14,33],[16,40],[32,100]],
+  "prng": "Python-compatible HMAC-SHA256 counter specification implemented in Rust sha2; no global RNG",
+  "pairing": "same public E,G,F,Q,a,b source order in both height arms"
+}

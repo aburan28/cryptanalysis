@@ -1,0 +1,29 @@
+\input{polar-common}
+\begin{document}
+\heading{MIXED JACOBIAN / BE--BJ}{The cost of requiring a separable map}
+On the degree-eleven extension the prescribed output is $(\rho W,\rho W+kTQ)$, where $T$ is trace and $W$ passes admission. Coordinates are fixed. The product form is $I$ and the mixed form is
+\[
+G=\begin{pmatrix}3&\pi+2\\-1-\pi&2\end{pmatrix}.
+\]
+Using $G$ for the Jacobian depends on the \evidence{README.md}{mixed pairing identities}. Remove the common isogeny $U$ of degree $B=16{,}341{,}293$. We minimize $h$ in $M^\dagger H_{\rm out}M=hH_{\rm in}$. The full degree is $(Bh)^2$.
+\subhead{First multipliers, allowing all maps / requiring separability}
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$k$ up to sign & 1 & 2 & 3 & 4 & 5\\
+\midrule
+$I\to I$ & 682 & 880 & 858 & 781 & 825\\
+$I\to G$ & 770 / 803 & 88 & 110 & 550 & 550\\
+$G\to I$ & 1012 & 693 / 1364 & 858 & 1155 / 1507 & 1551\\
+$G\to G$ & 77 / 1100 & 517 & 935 & 176 & 220\\
+\bottomrule
+\end{tabular}
+\end{center}
+A single value means that both minima agree. At eleven \evidence{bg/tests.stdout}{all 156 candidates} failed the first column. A \evidence{bh/tests.stdout}{two-column search} reached 38 targets through 1,210. \evidence{bi/tests.stdout}{Determinant reconstruction} completed the remaining two. Both methods agreed for every \evidence{bj/tests.stdout}{separable minimum}.
+\subhead{One matched comparison}
+For $G\to G$ at $k=1$, each accepted block contains eleven pairs. On the first block the multiplier-77 witness used 34,410 field multiplications and the separable map used 42,170. Shared projection and trace used 19,496. It gives the required outputs on this domain without enforcing a polarized geometric realization.
+\subhead{What the kernel reveals}
+The \evidence{be/tests.stdout}{splitting fields} concern the earlier unpolarized minima. At $k=1$, each of five distinct kernels splits in degree 33. Their \evidence{bf/tests.stdout}{fixed counts} agree in all seventeen tested fields.
+\finishreport
+\end{document}

@@ -1,0 +1,28 @@
+\input{bridge-common}
+\begin{document}
+\heading{TWO TRANSFERS / DR--DV}{Recovering both rational traces}
+Composing two unrestricted transfers directly loses the second input. Five intermediate cubic steps on the mixed Jacobian instead carry both traces through the composition.
+\subhead{The first row decides the image}
+Each \evidence{dr/tests.stdout}{outer transfer} acts by
+$F_k(W,Q)=(\rho W,\rho W+kTQ)$.
+On the primary square write $s,t$ for the row sums of an invertible intermediate matrix and $b$ for its upper right entry. The \evidence{dt/tests.stdout}{composite} $F_l A F_k$ sends $(x,y)$ to
+\[
+(z,z+11ltx),\qquad z=56^2sx+11bky\pmod{121}.
+\]
+For unit $s$ the image is cyclic. When $s=11w$, dividing both rows by eleven gives determinant $-bklt$ modulo eleven, a unit. The image is the full rational square.
+\subhead{An explicit polarized path}
+The \evidence{du/tests.stdout}{five cubic steps} give $s=0$ modulo 121, $b=6$ and $t=9$ modulo eleven. Taking $k=2$ and $l=5$ returns $(TQ,TQ+TW)$. This reflects relations on the trace quotient. Its kernel on the full square is $D^2$.
+\par
+The \evidence{dv/tests.stdout}{coordinate replay} covered all 121 trace pairs twice. Counts include setup and the subtraction check. The literal arm uses twelve, five and thirteen transitions plus two scalar maps on the input pairs.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Base products & First panel & Translated\\
+\midrule
+Literal steps & 129,976,668 & 131,477,600\\
+Three composed matrices & 128,005,628 & 132,377,465\\
+Short outer formulas & 30,571,447 & 31,355,569\\
+Two direct traces & 8,195,893 & 8,267,701\\
+\bottomrule\end{tabular}
+\end{center}
+\finishreport
+\end{document}

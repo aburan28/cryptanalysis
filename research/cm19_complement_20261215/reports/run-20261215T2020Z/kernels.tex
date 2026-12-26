@@ -1,0 +1,25 @@
+\input{kernel-common}
+\begin{document}
+\heading{JOINT DESCENT / BA--BD}{Equal degree can hide different kernels}
+For the CM19 curve over $\mathbf F_7$, put $e=11^v u$ with $11\nmid u$ and $v>0$. Write $h=11^v$, $\delta=\pi-1$ and $T$ for trace. Let $U=T/\delta^v$ have degree $B$. The goal is to keep one rational projection and add $k$ times the trace of the other input.
+\subhead{A common first step}
+\[
+ (W,Q)\ \longrightarrow\ (UW,TQ)\ \longrightarrow\
+ (\rho W,kTQ)\ \longrightarrow\ (\rho W,\rho W+kTQ)
+\]
+Take $W$ in the stable domain. The last step adds the first output to the second. For $r=2^v/u\bmod11$, the middle map needs rational action $\operatorname{diag}(r,k)$. Its minimum degree is the least norm $m$ of an element reducing to $rk$ modulo $\delta$. The full minimum is $B^2hm$.
+\subhead{How much does joint optimization save?}
+The \evidence{ba/tests.stdout}{tower checks} cover ten powers of eleven. In a separate \evidence{bb/tests.stdout}{300-case comparison}, optimizing both steps together lowered the geometric degree in 184 cases and tied in 116. At $e=11,k=1$ the multiplier of $B^2h$ fell from 77 to four. Shared trace already attains four and used fewer field operations than the mixed matrix in all twelve accepted blocks.
+\subhead{How many kernels attain the minimum?}
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Residue $rk$ up to sign & 1 & 2 & 3 & 4 & 5\\
+Minimum norm $m$ & 1 & 4 & 5 & 7 & 11\\
+Distinct geometric kernels & 1 & 5 & 6 & 8 & 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $m>1$ each kernel corresponds to a line over a field of size $m$. The \evidence{bd/tests.stderr}{first shear order} missed one line. The \evidence{bd2/tests.stdout}{reversed order} covers both charts. For the two degree-four residual examples, \evidence{bc2/tests.stdout}{quadratic points} already separate the maps. On cubic two-torsion they agree on four pairs and both vanish on only one.
+\finishreport
+\end{document}

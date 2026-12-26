@@ -1,0 +1,16 @@
+
+running 1 test
+test kernels::cm19_seven_points ... {"accepted":[41520,5565,4155,693],"arm":"Quotient","coeff":[4535,388,2],"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[398970,53460,39930,6600],"setup":[51,0,0,0],"total":[474408,63607,47519,7877]}
+{"accepted":[54357,7248,5244,858],"arm":"ShortQuotient","coeff":[4535,388,2],"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[153450,19800,13200,1650],"setup":[51,0,0,0],"total":[241725,31630,21878,3092]}
+{"accepted":[19623,2553,1926,231],"arm":"Seven","coeff":null,"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[198000,25740,19470,2310],"setup":[51,0,0,0],"total":[251541,32875,24830,3125]}
+{"accepted":[33021,4302,3048,396],"arm":"TraceSeven","coeff":null,"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[153450,19800,13200,1650],"setup":[51,0,0,0],"total":[220389,28684,19682,2630]}
+{"accepted":[41520,5565,4155,693],"arm":"Quotient","coeff":[4535,388,2],"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[398970,53460,39930,6600],"setup":[51,0,0,0],"total":[474408,63607,47519,7877]}
+{"accepted":[54357,7248,5244,858],"arm":"ShortQuotient","coeff":[4535,388,2],"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[153450,19800,13200,1650],"setup":[51,0,0,0],"total":[241725,31630,21878,3092]}
+{"accepted":[19623,2553,1926,231],"arm":"Seven","coeff":null,"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[198000,25740,19470,2310],"setup":[51,0,0,0],"total":[251541,32875,24830,3125]}
+{"accepted":[33021,4302,3048,396],"arm":"TraceSeven","coeff":null,"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[153450,19800,13200,1650],"setup":[51,0,0,0],"total":[220389,28684,19682,2630]}
+{"coeff":[[1,0],[22,2],[134,64],[156,66],[156,65],[-138,401],[317,440],[-9070,-776]]}
+{"oracle":[3561951,476190,358224,63525],"oracle_setup":[12678,1702,1274,221],"prefix_checks":2541}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 89 filtered out; finished in 0.54s
+

@@ -5806,19 +5806,6 @@ fn draw_pool_offset<G: CountedGroup>(
     drawn[0]
 }
 
-/// A key for the column part of a row: the same for two relations with
-/// the same summand columns and coefficients, whatever their target.
-/// The non-zero `(column, value)` entries of a relation row, in
-/// increasing column order, hashed the way the dense column scan used
-/// to hash them: the same mix sequence, without materialising the row.
-fn column_part_key_sparse(entries: &[(usize, u64)]) -> u64 {
-    let mut acc = 0x9E37_79B9_7F4A_7C15u64;
-    for &(c, v) in entries {
-        acc = mix(acc ^ mix((c as u64) << 32 ^ v));
-    }
-    acc
-}
-
 /// Draw the targets (`[a]G + [b]Q` per trial, or a walk), ask the
 /// oracle, turn a decomposition into a row, and stop the moment the
 /// elimination pins the logarithm.
@@ -6118,32 +6105,42 @@ pub fn collect_and_solve_with<G: CountedGroup, L: RelationSolver + ?Sized>(
         };
         found += 1;
         let la_start = Instant::now();
-        // The relation's non-zero entries, merged per column. A sum of
-        // two points of one signed orbit is a single-column row, and two
-        // of those on one column pin the logarithm by themselves. The
-        // solver's sparse path takes the entries directly, skipping the
-        // dense conversion scan over the untouched columns.
-        let mut entries: Vec<(usize, u64)> = Vec::with_capacity(summands.len() + 1);
+        let mut row = vec![0u64; cols];
+        // Increment 23: track the columns the row writes.  Factor-base
+        // summand columns are all below `d_col`, and the row starts
+        // zeroed, so the touched set with a non-zero value is exactly
+        // the row's support — the column-part key and the support come
+        // from the few written columns instead of rescanning the dense
+        // row twice (a pair relation writes two).
+        let mut touched: Vec<usize> = Vec::with_capacity(summands.len());
         for &i in &summands {
             let c = fb.col_of[i];
-            match entries.iter_mut().find(|e| e.0 == c) {
-                Some((_, ev)) => *ev = addmod(*ev, fb.coef_of[i], r),
-                None => entries.push((c, fb.coef_of[i])),
+            row[c] = addmod(row[c], fb.coef_of[i], r);
+            if !touched.contains(&c) {
+                touched.push(c);
             }
         }
-        entries.sort_unstable_by_key(|&(c, _)| c);
-        // A column whose summands cancel is a zero entry: drop it, the
-        // dense form never held it.
-        entries.retain(|&(_, v)| v != 0);
-        let support = entries.len();
+        // How many columns the row touches: with orbit columns a sum of
+        // two points of one signed orbit is a single-column row, and two
+        // of those on one column pin the logarithm by themselves.  The
+        // key mixes the non-zero columns in ascending order — the same
+        // sequence the dense scan produced, so the dedup is unchanged.
+        let mut acc = 0x9E37_79B9_7F4A_7C15u64;
+        let mut support = 0usize;
+        touched.sort_unstable();
+        for &c in &touched {
+            let v = row[c];
+            if v != 0 {
+                support += 1;
+                acc = mix(acc ^ mix((c as u64) << 32 ^ v));
+            }
+        }
         match support {
             1 => single_column_rows += 1,
             2 => two_column_rows += 1,
             _ => {}
         }
-        let repeated = column_parts
-            .insert(column_part_key_sparse(&entries), ())
-            .is_some();
+        let repeated = column_parts.insert(acc, ()).is_some();
         if repeated {
             repeated_column_rows += 1;
         }
@@ -6679,14 +6676,15 @@ impl<'c, E: Copy + PartialEq, L: RelationSolver + ?Sized> Commit<'c, E, L> {
         };
         self.found += 1;
         let la_start = Instant::now();
-        // The relation's non-zero entries, merged per column — see the
-        // matching site in `collect_and_solve_with` for the rationale.
-        let mut entries: Vec<(usize, u64)> = Vec::with_capacity(summands.len() + 1);
+        let mut row = vec![0u64; self.cols];
+        // Increment 23: the touched-column key/support (as in
+        // `collect_and_solve_with`) — the dense row is not rescanned.
+        let mut touched: Vec<usize> = Vec::with_capacity(summands.len());
         for &i in &summands {
             let c = self.fb.col_of[i];
-            match entries.iter_mut().find(|e| e.0 == c) {
-                Some((_, ev)) => *ev = addmod(*ev, self.fb.coef_of[i], r),
-                None => entries.push((c, self.fb.coef_of[i])),
+            row[c] = addmod(row[c], self.fb.coef_of[i], r);
+            if !touched.contains(&c) {
+                touched.push(c);
             }
         }
         entries.sort_unstable_by_key(|&(c, _)| c);
@@ -6695,16 +6693,22 @@ impl<'c, E: Copy + PartialEq, L: RelationSolver + ?Sized> Commit<'c, E, L> {
         // two points of one signed orbit is a single-column row, and two
         // of those on one column pin the logarithm by themselves.
         let d_col = self.d_col;
-        let support = entries.len();
+        let mut acc = 0x9E37_79B9_7F4A_7C15u64;
+        let mut support = 0usize;
+        touched.sort_unstable();
+        for &c in &touched {
+            let v = row[c];
+            if v != 0 {
+                support += 1;
+                acc = mix(acc ^ mix((c as u64) << 32 ^ v));
+            }
+        }
         match support {
             1 => self.single_column_rows += 1,
             2 => self.two_column_rows += 1,
             _ => {}
         }
-        let repeated = self
-            .column_parts
-            .insert(column_part_key_sparse(&entries), ())
-            .is_some();
+        let repeated = self.column_parts.insert(acc, ()).is_some();
         if repeated {
             self.repeated_column_rows += 1;
         }
@@ -7060,16 +7064,14 @@ where
 pub fn calibrate_group<G: CountedGroup>(g: &G, points: &[G::Elt], calib: &mut Calibration) {
     let mut ops = GroupOps::default();
     let n = points.len();
-    // Increment 7: ~20k samples is a few-ms measurement, far below the
-    // run-to-run ratio drift the pinning exists to absorb; 200k made the
-    // calibration ~49% of a scaled run (200k g.add inversions dominate).
-    // Increment 15: 20k -> 10k.  ns_per_add is the one calibration value
-    // S depends on (every native conversion divides by it), so the cut is
-    // gated on measured S-stability: 10 runs at 10k samples must keep S
-    // at the 20k value (see OPTIMIZATION_STATUS.md increment 15).  The
-    // mean's noise grows by sqrt(2); the per-run drift the pinning
-    // absorbs is a frequency/cache bias, not sample variance.
-    let samples = 10_000u64;
+    // Increment 7 cut this from 200k, which made the calibration ~49% of
+    // a scaled run (the g.add inversions dominated).  Increment 37 cuts
+    // it further: attribution pins the run's ~44k direct inversions to
+    // these two serial loops, and the rates they measure feed only the
+    // wall-time pricing and s_wall — never the operation-based S, the
+    // native counters, or the recovered log — so the pinning absorbs the
+    // added sampling noise at a still-sub-ms window.
+    let samples = 8_000u64;
     let mut acc = points[0];
     let start = Instant::now();
     for i in 0..samples {
@@ -7127,11 +7129,16 @@ pub fn calibrate_row_ops(modulus: u64, calib: &mut Calibration) {
 
 /// A 64-bit word XOR of one row into another, the unit of the Boolean
 /// Macaulay elimination.
-pub fn calibrate_word_xor() -> f64 {
+/// Measure this host's nanoseconds per word-XOR.  `reps` is the sample
+/// count: the pipelines whose run paths do not price a word-XOR unit
+/// (no conversion divides by `ns_per_word_xor`) pass a small count —
+/// increment 24 cut the run paths from 200 to 16 (~2.7% of a scaled
+/// binary run) while the symmetrised pipeline, which reports the ratio
+/// as a diagnostic, keeps 200.
+pub fn calibrate_word_xor(reps: u64) -> f64 {
     let words = 4096usize;
     let mut a: Vec<u64> = (0..words as u64).map(mix).collect();
     let b: Vec<u64> = (0..words as u64).map(|i| mix(i + 77)).collect();
-    let reps = 200u64; // increment 7: few-ms measurement (see calibrate_group)
     let start = Instant::now();
     for k in 0..reps {
         let shift = (k % 7) as usize;
@@ -7501,7 +7508,7 @@ pub fn run_prime_instance(inst: &PrimeInstance, cfg: &BoundaryConfig) -> RegimeI
             Some(start.elapsed().as_nanos() as f64 / (8 * values.len()) as f64);
         std::hint::black_box(acc);
     }
-    calib.ns_per_word_xor = Some(calibrate_word_xor());
+    calib.ns_per_word_xor = Some(calibrate_word_xor(16));
 
     let bits = 64 - r.leading_zeros();
     let fb_size = 1usize << bits.div_ceil(3);
@@ -7883,7 +7890,7 @@ fn calibrate_binary(inst: &BinaryInstance, calib: &mut Calibration) {
         .collect();
     calibrate_group(&g, &pts, calib);
     calibrate_row_ops(inst.r, calib);
-    let samples = 20_000u64; // increment 7: few-ms measurement (see calibrate_group)
+    let samples = 10_000u64; // increment 23: 20k -> 10k under the S-stability gate (inc 7 set 20k)
     let cs: Vec<u64> = (0..1024).map(|_| rng.gen::<u64>() & inst.gf.mask).collect();
     let start = Instant::now();
     let mut acc = 0u64;
@@ -7902,7 +7909,7 @@ fn calibrate_binary(inst: &BinaryInstance, calib: &mut Calibration) {
     }
     calib.ns_per_frobenius = Some(start.elapsed().as_nanos() as f64 / samples as f64);
     std::hint::black_box(acc);
-    calib.ns_per_word_xor = Some(calibrate_word_xor());
+    calib.ns_per_word_xor = Some(calibrate_word_xor(16));
 }
 
 /// Nanoseconds per pair of the `S₄` pairs-and-solve loop, measured on

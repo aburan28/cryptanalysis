@@ -1,0 +1,10 @@
+
+running 1 test
+test kernels::cm19_positive_multiplier ... {"hit":null,"trace":5486,"tried":500000}
+{"hit":[-15,-15,-13,-13,-19,0,-1,0,2,-2],"trace":10230,"tried":146547}
+{"hit":null,"trace":13051,"tried":500000}
+{"hit":null,"trace":12527,"tried":500000}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 155 filtered out; finished in 0.14s
+

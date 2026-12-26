@@ -390,12 +390,17 @@ impl FastCurve {
     /// out-of-bound mask — bit `i` set ⟺ lane `i`'s sum abscissa is at or
     /// above `bound` (a guaranteed miss for the prefix-subspace base);
     /// padding lanes' bits are forced set.
+    ///
+    /// Increment 36: `out` receives the block's sum abscissae as a
+    /// contiguous word array — this path never produces an infinity sum
+    /// (degenerate blocks fall back), so the caller reads the x's directly
+    /// instead of a `FastPoint` per lane.
     pub fn add_many_lazy_soa(
         &self,
         p: FastPoint,
         mx: &[u64],
         my: &[u64],
-        out: &mut Vec<FastPoint>,
+        out: &mut Vec<u64>,
         lambdas: &mut Vec<u64>,
         scratch: &mut BatchScratch,
         bound: u64,
@@ -1514,6 +1519,11 @@ pub struct BatchScratch {
     qx: Vec<u64>,
     #[cfg(any(all(target_arch = "x86_64", suite_avx512), target_arch = "aarch64"))]
     qy: Vec<u64>,
+    /// Reusable scratch for the SIMD kernel's batched inversion (the
+    /// prefix products of the eight lane products) — a per-call
+    /// allocation removed (increment 22).
+    #[cfg(all(target_arch = "x86_64", suite_avx512))]
+    tmp: Vec<u64>,
 }
 
 /// Four-lane cached pair arithmetic for AVX2/PCLMUL hosts; VPCLMUL where available.
@@ -2340,7 +2350,7 @@ mod simd512 {
                 return false;
             }
             let padded = qs.len().div_ceil(8) * 8;
-            let BatchScratch { dens, acc, qx, qy } = scratch;
+            let BatchScratch { dens, acc, qx, qy, tmp } = scratch;
             dens.clear();
             qx.clear();
             qy.clear();
@@ -2360,7 +2370,7 @@ mod simd512 {
             acc.resize(padded, 0);
             // SAFETY: a `Simd512` is only built after detecting avx512f
             // and vpclmulqdq; every slice holds `padded` words.
-            unsafe { self.kernel(curve, p, dens, acc, qx, qy) };
+            unsafe { self.kernel(curve, p, dens, acc, qx, qy, tmp) };
             // `acc` now holds the abscissae and `dens` the slopes.
             out.reserve(qs.len());
             lambdas.reserve(qs.len());
@@ -2389,7 +2399,7 @@ mod simd512 {
             p: FastPoint,
             mx: &[u64],
             my: &[u64],
-            out: &mut Vec<FastPoint>,
+            out: &mut Vec<u64>,
             lambdas: &mut Vec<u64>,
             scratch: &mut BatchScratch,
             bound: u64,
@@ -2400,35 +2410,18 @@ mod simd512 {
             }
             let n = mx.len();
             let padded = n.div_ceil(8) * 8;
-            let BatchScratch { dens, acc, qx, qy } = scratch;
-            // Increment 13: size the scratch once and never refill it per
-            // block.  The extraction overwrites every real lane of `qx`,
-            // `qy` and `dens`, and the kernel overwrites all of `acc`
-            // before anything reads it, so the per-block `clear()+resize`
-            // refills of four whole vectors (~8 KB per block at 256) bought
-            // nothing but memset traffic.  The one padding value that must
-            // stay meaningful is `dens`: the kernel's Montgomery product
-            // needs every lane nonzero (a stale zero lane would poison
-            // every inversion), so the lanes past the current block are
-            // pinned to 1 after extraction — at most a few stores, instead
-            // of refilling whole vectors.  Stale `qx`/`qy` padding feeds
-            // only discarded garbage lanes (field ops, no division, no
-            // traps).  Grow-only sizing keeps the whole-vector invariant
-            // the raw-pointer extraction relies on, and `dens` is never
-            // longer than `qx`/`qy` (the scalar fallback only shortens
-            // `dens`), so the kernel's group count stays in bounds.
-            if qx.len() < padded {
-                qx.resize(padded, 0);
-            }
-            if qy.len() < padded {
-                qy.resize(padded, 0);
-            }
-            if dens.len() < padded {
-                dens.resize(padded, 1);
-            }
-            if acc.len() < padded {
-                acc.resize(padded, 0);
-            }
+            let BatchScratch { dens, acc, qx, qy, tmp } = scratch;
+            dens.clear();
+            qx.clear();
+            qy.clear();
+            // Size the scratch to whole vectors first: the extraction below
+            // writes through raw pointers (no capacity growth), and the
+            // padding region must already hold its harmless values.
+            qx.resize(padded, 0);
+            qy.resize(padded, 0);
+            dens.resize(padded, 1);
+            acc.clear();
+            acc.resize(padded, 0);
             // Increment 11: eight-lane copy + denominator formation
             // replaces the per-point push loop.  Degenerate lanes are
             // flagged before any kernel work, so the scratch writes of a
@@ -2441,8 +2434,8 @@ mod simd512 {
             // hold the previous block's slopes (possibly zero).
             dens[n..].fill(1);
             // SAFETY: a `Simd512` is only built after detecting avx512f
-            // and vpclmulqdq; every slice holds at least `padded` words.
-            unsafe { self.kernel(curve, p, dens, acc, qx, qy) };
+            // and vpclmulqdq; every slice holds `padded` words.
+            unsafe { self.kernel(curve, p, dens, acc, qx, qy, tmp) };
             // `acc` now holds the abscissae and `dens` the slopes.
             // Increment 33: the out-of-bound mask — one vector compare per
             // eight lanes over the abscissae the kernel just produced; the
@@ -2467,7 +2460,13 @@ mod simd512 {
             }
             out.reserve(n);
             lambdas.reserve(n);
-            out.extend(acc[..n].iter().map(|&x| FastPoint::affine(x, 0)));
+            // Increment 36: the vectorised path's sums are abscissae — the
+            // caller's scan reads only the x of each lane (the degenerate
+            // sums that carry an infinity flag fell back to the point-array
+            // path).  Emitting the contiguous word array instead of
+            // wrapping every lane in a `FastPoint` cuts the per-block write
+            // from 24 bytes/lane to 8 and makes it a straight copy.
+            out.extend_from_slice(&acc[..n]);
             lambdas.extend_from_slice(&dens[..n]);
             true
         }
@@ -2498,7 +2497,7 @@ mod simd512 {
             }
             let n = mx.len();
             let padded = n.div_ceil(8) * 8;
-            let BatchScratch { qx, qy, .. } = scratch;
+            let BatchScratch { qx, qy, tmp, .. } = scratch;
             // Increment 20: for a whole number of vectors — the common
             // case — every slot is written before anything reads it: the
             // extraction writes the addend copies and the denominators,
@@ -2549,7 +2548,7 @@ mod simd512 {
             }
             // SAFETY: a `Simd512` is only built after detecting avx512f
             // and vpclmulqdq; every slice holds `padded` words.
-            unsafe { self.kernel(curve, p, lambdas, out_x, qx, qy) };
+            unsafe { self.kernel(curve, p, lambdas, out_x, qx, qy, tmp) };
             true
         }
 
@@ -2608,6 +2607,7 @@ mod simd512 {
             pre: &mut [u64],
             qx: &[u64],
             qy: &[u64],
+            tmp: &mut Vec<u64>,
         ) {
             let groups = dens.len() / 8;
             let ld = |s: &[u64], g: usize| _mm512_loadu_si512(s.as_ptr().add(8 * g) as *const _);
@@ -2617,10 +2617,12 @@ mod simd512 {
                 acc = self.mul(acc, ld(dens, g));
             }
             // The eight lane products are non-zero; invert them together.
+            // Increment 22: `tmp` is the caller's reusable scratch — the
+            // per-call allocation is gone (batch_inv clears and resizes
+            // it itself).
             let mut lanes = [0u64; 8];
             _mm512_storeu_si512(lanes.as_mut_ptr() as *mut _, acc);
-            let mut tmp = Vec::with_capacity(8);
-            curve.field.batch_inv(&mut lanes, &mut tmp);
+            curve.field.batch_inv(&mut lanes, tmp);
             let mut inv_acc = _mm512_loadu_si512(lanes.as_ptr() as *const _);
             let py = _mm512_set1_epi64(p.y as i64);
             let px_a = _mm512_set1_epi64((p.x ^ curve.a) as i64);
@@ -2857,7 +2859,7 @@ mod simdaarch64 {
                 return false;
             }
             let padded = qs.len().div_ceil(8) * 8;
-            let BatchScratch { dens, acc, qx, qy } = scratch;
+            let BatchScratch { dens, acc, qx, qy, .. } = scratch;
             dens.clear();
             qx.clear();
             qy.clear();

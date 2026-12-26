@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="520" viewBox="0 0 1400 520" role="img" aria-labelledby="title desc">
+  <title id="title">Frozen x-line Fourier/Radon tomography and charged controls</title>
+  <desc id="desc">Public coordinates feed a complete x-line and exact target samples. DFTs and matched shuffles feed a coordinate-only candidate scanner. Independent replay, planted Radon controls, and direct BSGS and Pollard rho feed the frozen decision.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#455a64"/></marker>
+    <style>
+      .box { fill:#edf3f8; stroke:#29465b; stroke-width:1.5; rx:10; }
+      .control { fill:#fff3df; } .verify { fill:#e6f4ea; } .reference { fill:#f1eafa; } .decision { fill:#fdebea; }
+      .edge { stroke:#455a64; stroke-width:1.6; fill:none; marker-end:url(#arrow); }
+      .label { font:14px sans-serif; fill:#17242c; text-anchor:middle; } .small { font-size:12px; }
+    </style>
+  </defs>
+  <rect width="1400" height="520" fill="white"/>
+  <text x="700" y="32" class="label" style="font-size:22px;font-weight:bold">Frozen x-line Fourier/Radon tomography and charged controls</text>
+  <g transform="translate(30,90)"><rect width="190" height="100" class="box"/><text x="95" y="25" class="label"><tspan x="95">Public coordinates</tspan><tspan x="95" dy="22">G, Q=[d]G</tspan><tspan x="95" dy="20" class="small">d withheld from solver</tspan></text></g>
+  <g transform="translate(285,45)"><rect width="205" height="100" class="box"/><text x="102" y="24" class="label"><tspan x="102">Complete public x-line</tspan><tspan x="102" dy="22">phi[k]=x([k]G)</tspan><tspan x="102" dy="20" class="small">r charged additions</tspan></text></g>
+  <g transform="translate(285,180)"><rect width="205" height="100" class="box"/><text x="102" y="24" class="label"><tspan x="102">Exact target lines</tspan><tspan x="102" dy="22">3 lines × 12 samples</tspan><tspan x="102" dy="20" class="small">F(a,b)=x([a]G+[b]Q)</tspan></text></g>
+  <g transform="translate(285,325)"><rect width="205" height="100" class="box control"/><text x="102" y="24" class="label"><tspan x="102">Four matched shuffles</tspan><tspan x="102" dy="22">same multiset and d</tspan><tspan x="102" dy="20" class="small">same indices/candidates</tspan></text></g>
+  <g transform="translate(555,115)"><rect width="205" height="100" class="box"/><text x="102" y="24" class="label"><tspan x="102">Actual DFTs</tspan><tspan x="102" dy="22">largest 4 non-DC bins</tspan><tspan x="102" dy="20" class="small">energy + Parseval</tspan></text></g>
+  <g transform="translate(555,325)"><rect width="205" height="100" class="box"/><text x="102" y="24" class="label"><tspan x="102">Finite Radon control</tspan><tspan x="102" dy="22">integer line sums</tspan><tspan x="102" dy="20" class="small">Fourier-slice identity</tspan></text></g>
+  <g transform="translate(825,115)"><rect width="220" height="100" class="box"/><text x="110" y="24" class="label"><tspan x="110">Coordinate-only extractor</tspan><tspan x="110" dy="22">all r candidate directions</tspan><tspan x="110" dy="20" class="small">full DFT residual scan</tspan></text></g>
+  <g transform="translate(1110,115)"><rect width="220" height="100" class="box verify"/><text x="110" y="24" class="label"><tspan x="110">Independent point replay</tspan><tspan x="110" dy="22">winner and runner-up</tspan><tspan x="110" dy="20" class="small">[e]G ?= Q</tspan></text></g>
+  <g transform="translate(825,325)"><rect width="220" height="100" class="box reference"/><text x="110" y="24" class="label"><tspan x="110">Same-target references</tspan><tspan x="110" dy="22">direct BSGS + Pollard rho</tspan><tspan x="110" dy="20" class="small">every operation charged</tspan></text></g>
+  <g transform="translate(1110,325)"><rect width="220" height="100" class="box decision"/><text x="110" y="24" class="label"><tspan x="110">Frozen decision</tspan><tspan x="110" dy="22">concentration + exactness + cost</tspan><tspan x="110" dy="20" class="small">escalate only all E1–E4</tspan></text></g>
+  <path d="M220 115 H250 Q265 115 265 100 V95 H285" class="edge"/><path d="M220 165 H250 V230 H285" class="edge"/>
+  <path d="M490 95 H525 V140 H555" class="edge"/><path d="M490 230 H525 V190 H555" class="edge"/>
+  <path d="M390 145 V325" class="edge"/><path d="M490 375 H525 V215 H555" class="edge"/>
+  <path d="M760 165 H825" class="edge"/><path d="M1045 165 H1110" class="edge"/>
+  <path d="M760 375 H790 V240 H900 V215" class="edge" stroke-dasharray="5 4"/>
+  <path d="M935 280 V325" class="edge"/><path d="M1220 215 V325" class="edge"/><path d="M1045 375 H1110" class="edge"/>
+</svg>

@@ -1,0 +1,20 @@
+
+running 1 test
+test kernels::cm19_shared_programs ... {"covered":4,"depth":0,"states":1,"visited":1}
+{"covered":20,"depth":1,"states":4,"visited":5}
+{"covered":52,"depth":2,"states":20,"visited":25}
+{"covered":132,"depth":3,"states":114,"visited":139}
+{"covered":308,"depth":4,"states":801,"visited":940}
+{"covered":1028,"depth":5,"states":6780,"visited":7720}
+{"covered":1320,"depth":6,"states":67044,"visited":74764}
+{"matrix":[1,0,4,1],"program":[[11,11],[22,1],[23,22]]}
+{"matrix":[1,0,7,1],"program":[[11,11],[22,-1],[32,22]]}
+{"matrix":[4,6,4,9],"program":[[11,11],[1,-11],[21,21],[31,-1],[31,22],[30,31]]}
+{"matrix":[4,5,7,9],"program":[[11,11],[1,11],[12,12],[24,1],[24,22],[25,24]]}
+{"matrix":[9,6,4,4],"program":[[11,11],[1,11],[22,-1],[12,12],[24,24],[48,-32]]}
+{"matrix":[9,5,7,4],"program":[[11,11],[1,-11],[22,1],[21,21],[31,31],[51,-23]]}
+{"matrix":[8,6,7,4],"program":[[1,11],[12,1],[13,12],[25,13],[38,13]]}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 79 filtered out; finished in 0.09s
+

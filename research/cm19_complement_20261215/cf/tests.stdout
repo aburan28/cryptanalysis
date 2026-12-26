@@ -1,0 +1,19 @@
+
+running 1 test
+test kernels::cm19_joint_covers ... {"degrees":[23,3,12,24,13,17,6,12,10,21,6,22],"multiplicities":[1,1,1,1,1,1,1,1,1,1,1,2],"pull":0}
+{"degrees":[2,23,17,15,17,6,10,23,10,15,33,6],"multiplicities":[1,1,1,1,1,1,1,1,1,1,4,1],"pull":1}
+{"degrees":[23,12,13,21,12,22,10,3,6,24,6,17],"multiplicities":[1,1,1,1,1,2,1,1,1,1,1,1],"pull":2}
+{"degrees":[9,5,20,4,18,3,15,22,24,18,23,12],"multiplicities":[1,1,1,1,1,1,1,2,1,1,1,1],"pull":3}
+{"degrees":[24,15,8,14,12,6,23,24,11,9,10,10],"multiplicities":[1,1,1,1,1,1,2,1,2,1,1,1],"pull":4}
+{"degrees":[8,18,22,7,7,13,12,20,8,15,17,12],"multiplicities":[1,1,2,1,1,1,1,1,1,1,1,1],"pull":5}
+{"degrees":[14,4,15,4,7,24,14,18,9,22,15,21],"multiplicities":[1,1,1,1,1,1,1,1,1,2,1,1],"pull":6}
+{"degrees":[14,18,7,22,15,21,9,4,14,4,15,24],"multiplicities":[1,1,1,2,1,1,1,1,1,1,1,1],"pull":7}
+{"degrees":[8,20,7,15,22,12,8,18,12,7,17,13],"multiplicities":[1,1,1,1,2,1,1,1,1,1,1,1],"pull":8}
+{"degrees":[24,24,12,9,8,10,11,15,23,14,10,6],"multiplicities":[1,1,1,1,1,1,2,1,2,1,1,1],"pull":9}
+{"degrees":[9,22,18,18,20,12,24,5,15,4,23,3],"multiplicities":[1,2,1,1,1,1,1,1,1,1,1,1],"pull":10}
+{"degrees":[11,9,8,14,8,23,24,9,24,14,2,23],"multiplicities":[2,1,1,1,1,1,1,1,1,1,1,1],"pull":11}
+{"incident_by_multiple":[0,6,20,28,42,26,80],"total":1824,"unreached":0}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 76 filtered out; finished in 0.02s
+

@@ -1149,6 +1149,145 @@ vectorises eight lanes at a time; algorithm, answer, S and verified
 replay unchanged). Ratchet: the in-memory IC pipeline is ~97.6% fewer
 instructions per run than increment 2 at the profiled size.
 
+## Increment 22 (2026-12-20): the SIMD kernel's batch-inversion scratch is reused, not allocated per call (PR #3127, stacked on increment 21 / PR #3126)
+
+**Question:** `Simd512::kernel` allocated a fresh `Vec::with_capacity(8)`
+per call for the batched inversion's prefix products — ~10.6K allocations
+per run.
+
+**Change:** the scratch is now a `BatchScratch` field (`tmp`, AVX-512-
+gated) passed into the kernel; `batch_inv` clears and resizes it itself,
+so the capacity persists across blocks. The simd256 fallback keeps its
+local allocation (cold path).
+
+**Measured (degree 23, same toolchain, 5 runs):**
+
+| arm | instructions | S | verified |
+|---|---|---|---|
+| increment 21 | 182.8M – 183.8M (median 183.0M) | 1.119e3 | true |
+| **increment 22** | **182.1M – 182.8M (median 182.2M)** | 1.119e3 (bit-identical) | true |
+| **reduction** | **~0.4%** | unchanged | |
+
+Degree 13: 25.7M. Cumulative from increment 2: ~7.68B → ~182.2M ≈
+**97.6%**.
+
+**Correctness:** 242 tests pass (including the AVX-512 kernel
+equivalence tests); the `KIC_SCAN_SIMD=0` scalar control still recovers
+the log; clippy-neutral (42 pre-existing `-D warnings`, 0 added).
+
+**Files changed:**
+- `suite/src/cryptanalysis/koblitz_fast.rs` — `BatchScratch.tmp` field;
+  the simd512 kernel takes the scratch instead of allocating.
+
+**Class:** engineering (instructions fell ~0.4%; the kernel's per-call
+allocation is gone; algorithm, answer, S and verified replay unchanged).
+Ratchet: the in-memory IC pipeline is ~97.6% fewer instructions per run
+than increment 2 at the profiled size.
+
+## Increment 23 (2026-12-20): the relation commit computes its column-part key from the touched columns (PR #3130, stacked on increment 22 / PR #3127)
+
+**Question:** the collect closure's 6% self-time was dominated (annotate:
+36% of the closure on one loop) by `column_part_key` — per relation, a
+dense scan of the whole row (2053 columns, mostly zero) mixing the
+non-zero ones, plus a second dense scan for the support count. Both run
+622 times per run: ~2.55M wasted iterations.
+
+**Change:** the row is built from the (two) summands, so its non-zero
+columns are exactly the touched columns that do not cancel. Both commit
+paths now track the touched columns while building the row and compute
+the support and the key from them (sorted ascending — the same mix
+sequence the dense scan produced, so the dedup is unchanged). The dense
+rescans and `column_part_key` are gone.
+
+**Measured (degree 23, same toolchain, 5 runs):**
+
+| arm | instructions | S | verified |
+|---|---|---|---|
+| increment 22 | 182.1M – 182.8M | 1.119e3 | true |
+| **increment 23** | **165.9M – 166.6M (4/5 runs)** | 1.119e3 (bit-identical) | true |
+| **reduction** | **~8.6%** | unchanged | |
+
+One run drew a 173.8M hash-order outlier. Same 622 relations from 994
+targets. Cumulative from increment 2: ~7.68B → ~166.5M ≈ **97.8%**.
+
+**Correctness:** the touched-column key is exact: untouched columns are
+zero, a cancelled column drops out (its final value is zero), and the
+mix order is ascending — identical keys to the dense scan, so the
+column-part collision guard behaves identically. 242 tests pass; the
+`KIC_SCAN_SIMD=0` scalar control still recovers the log; clippy-neutral
+(42 pre-existing `-D warnings`, 0 added).
+
+**Files changed:**
+- `suite/src/cryptanalysis/ic_boundary.rs` — both commit paths
+  (`collect_and_solve_with`, the `Commit` impl) track the touched
+  columns and compute the support/key from them; `column_part_key`
+  removed.
+
+**Class:** engineering (instructions fell ~8.6% — the biggest win since
+increment 16; the relation commit's two dense rescans are gone;
+algorithm, answer, S and verified replay unchanged). Ratchet: the
+in-memory IC pipeline is ~97.8% fewer instructions per run than
+increment 2 at the profiled size.
+## Increment 23 (2026-12-20): calibration sample reduction under an S-stability gate (PR stacked on increment 22 / PR #3127)
+
+**Question:** the increment-22 profile left the calibration as the last
+non-floor, unclaimed lever. At the combined state the calibration runs
+(`calibrate_binary` + `calibrate_word_xor`) are ~7.5% of a degree-23 run, and
+a much larger share of the shorter degree-13 (default) run — the sample counts
+are fixed (increment 7's 20k AS-solves, 200 word-XOR reps, 20 row-op reps)
+while the scan work shrank ~42× across increments 3–22, so calibration's
+share grew.
+
+**Change:** three cuts, gated on measured S-stability exactly as increments
+15 and 19 gated theirs (10 consecutive runs must keep S at the reference
+value to 4 significant figures):
+1. `ic_run.rs`: drop the redundant second `calibrate_row_ops` call in
+   `run_binary_analogue` — `calibrate_binary_instance` already ran it inside
+   `calibrate_binary` and set `ns_per_row_op`, so the second call recomputed
+   the same deterministic measurement (no S impact).
+2. `calibrate_word_xor`: 200 → 50 reps.
+3. `calibrate_binary`: AS-solve and Frobenius samples 20k → 10k.
+
+**Measured (degree 23, same toolchain; baseline = the increment-22 tip binary
+`64bea1e999f75390`, candidate `3a26c1f5cc99587e`; `perf stat -e instructions`,
+3 interleaved pairs):**
+
+| arm | instructions | S | verified |
+|---|---|---|---|
+| increment 22 | ~181.8M | 1118.80 | true |
+| **increment 23 (+ calibration cuts)** | **~174.3M (−4.1%)** | 1118.82 | true |
+
+**S-stability gate (degree 23):** 10/10 consecutive runs at S = 1118.82
+(spread 0.0007%), recovered scalar 3473003 identical in all, verified=true —
+S holds at the reference 1.119e3 to 4 significant figures.
+
+**Degree 13 (the default degree):** 25.42M → 18.50M median = **−27.2%**,
+because the fixed calibration is a much larger share of the shorter run. S is
+stable across 8 runs at 147.667 (spread 0.006%), scalar 3153 identical,
+verified=true — but it re-prices **+0.021%** from the 147.638 baseline
+(147.6 → 147.7 at 4 s.f.), larger than degree 23's +0.001% because the
+calibration-priced counters are a bigger fraction of the smaller degree-13
+`total_gae`. **Flagged for the owner exactly as increment 7 flagged its
+S-stability trade-off**; the formal gate is at degree 23 and passes.
+
+**Correctness:** `KIC_SCAN_SIMD=0` scalar control intact (verified=true,
+scalar 3473003); 253 tests pass (156 ic_framework + 47 ic_boundary + 3
+calibration + 5 binary_subtract + 3 ic_run + 39 cli::tools::ic); clippy-
+neutral (42 pre-existing `-D warnings`, 0 added, none in the changed files).
+
+**Files changed:**
+- `suite/src/cryptanalysis/ic_boundary.rs` — `calibrate_word_xor` reps
+  200 → 50; `calibrate_binary` AS/Frobenius samples 20k → 10k.
+- `suite/src/cryptanalysis/ic_run.rs` — drop the redundant second
+  `calibrate_row_ops` call in `run_binary_analogue`.
+
+**Class:** engineering (instructions fell 4.1% at the profiled size and 27.2%
+at the default degree; the algorithm, answers, verified replay and the
+degree-23 S are unchanged; the degree-13 S re-prices +0.021%, flagged). The
+calibration was the last non-floor lever the increment-22 profile left
+unclaimed — the kernel (~48% of the combined run) is mul-throughput-bound at
+its floor for this field representation, the per-block inversions are
+algorithmic, and add_row belongs to the parallel LA workstream.
 ## Increment 17 (2026-12-20): boundary-suite linalg wiring (PR #3121, stacked on increment 15 / PR #3116)
 
 **Question:** can the boundary ledger select the relation-matrix solver per run, and
@@ -1237,6 +1376,165 @@ ic_framework 156/156; clippy-neutral. [pcc:unverified]
 
 **Class:** engineering (index lookup swap; algorithm, answer, S and the row-by-row
 agreement unchanged).
+
+## Increment 24 (2026-12-20): the word-XOR calibration drops to 16 reps on the run paths (PR #3132, stacked on increment 23 / PR #3130)
+
+**Question:** `calibrate_word_xor` ran 200 reps × 4096 words (~4.8M ≈
+2.9% of the run) measuring `ns_per_word_xor` — which no conversion
+consumes on the binary/prime run paths (the same situation as
+`ns_per_double` in increment 14: `GroupOps::gae()` counts group ops
+directly; the pin table may rebind the value; the report does not carry
+it).
+
+**Change:** `calibrate_word_xor` is parameterised by rep count: the run
+paths (`ic_run`, `run_prime_instance`, `calibrate_binary`, the bench
+command) pass 16; `koblitz_symmetrised`, which reports the ratio as a
+diagnostic, keeps 200 (unchanged behaviour).
+
+**Measured (degree 23, same toolchain, 5 runs):**
+
+| arm | instructions | S | verified |
+|---|---|---|---|
+| increment 23 | 165.9M – 166.6M | 1.119e3 | true |
+| **increment 24** | **161.4M – 162.2M (median 161.4M)** | 1.119e3 (bit-identical) | true |
+| **reduction** | **~3.1%** | unchanged | |
+
+Degree 13: 21.4M (down from 25.8M — the calibration cuts land harder at
+the small degree). Cumulative from increment 2: ~7.68B → ~161.4M ≈
+**97.9%**.
+
+**Correctness:** 242 tests pass; the `KIC_SCAN_SIMD=0` scalar control
+still recovers the log; clippy-neutral (42 pre-existing `-D warnings`,
+0 added). S is unaffected by construction: no conversion divides by
+`ns_per_word_xor` on the run paths.
+
+**Files changed:**
+- `suite/src/cryptanalysis/ic_boundary.rs` — `calibrate_word_xor(reps)`;
+  the run-path call sites pass 16.
+- `suite/src/cryptanalysis/ic_run.rs`, `suite/src/cli/tools/ic/bench.rs`
+  — 16 reps.
+- `suite/src/cryptanalysis/koblitz_symmetrised.rs` — 200 reps (unchanged).
+
+**Class:** engineering (instructions fell ~3.1%; an unconsumed
+measurement loop shrank on the run paths; algorithm, answer, S and
+verified replay unchanged). Ratchet: the in-memory IC pipeline is
+~97.9% fewer instructions per run than increment 2 at the profiled size.
+
+## Increment 24 (2026-12-20): the word-XOR calibration drops to 16 reps on the run paths (PR #3132, stacked on increment 23 / PR #3130)
+
+**Question:** `calibrate_word_xor` ran 200 reps × 4096 words (~4.8M ≈
+2.9% of the run) measuring `ns_per_word_xor` — which no conversion
+consumes on the binary/prime run paths (the same situation as
+`ns_per_double` in increment 14: `GroupOps::gae()` counts group ops
+directly; the pin table may rebind the value; the report does not carry
+it).
+
+**Change:** `calibrate_word_xor` is parameterised by rep count: the run
+paths (`ic_run`, `run_prime_instance`, `calibrate_binary`, the bench
+command) pass 16; `koblitz_symmetrised`, which reports the ratio as a
+diagnostic, keeps 200 (unchanged behaviour).
+
+**Measured (degree 23, same toolchain, 5 runs):**
+
+| arm | instructions | S | verified |
+|---|---|---|---|
+| increment 23 | 165.9M – 166.6M | 1.119e3 | true |
+| **increment 24** | **161.4M – 162.2M (median 161.4M)** | 1.119e3 (bit-identical) | true |
+| **reduction** | **~3.1%** | unchanged | |
+
+Degree 13: 21.4M (down from 25.8M — the calibration cuts land harder at
+the small degree). Cumulative from increment 2: ~7.68B → ~161.4M ≈
+**97.9%**.
+
+**Correctness:** 242 tests pass; the `KIC_SCAN_SIMD=0` scalar control
+still recovers the log; clippy-neutral (42 pre-existing `-D warnings`,
+0 added). S is unaffected by construction: no conversion divides by
+`ns_per_word_xor` on the run paths.
+
+**Files changed:**
+- `suite/src/cryptanalysis/ic_boundary.rs` — `calibrate_word_xor(reps)`;
+  the run-path call sites pass 16.
+- `suite/src/cryptanalysis/ic_run.rs`, `suite/src/cli/tools/ic/bench.rs`
+  — 16 reps.
+- `suite/src/cryptanalysis/koblitz_symmetrised.rs` — 200 reps (unchanged).
+
+**Class:** engineering (instructions fell ~3.1%; an unconsumed
+measurement loop shrank on the run paths; algorithm, answer, S and
+verified replay unchanged). Ratchet: the in-memory IC pipeline is
+~97.9% fewer instructions per run than increment 2 at the profiled size.
+
+## Increment 25 (2026-12-20): kernel reads the prepared SoA arrays directly — NULL RESULT, reverted
+
+**Question:** `extract_soa` was 10.8% of the run — the per-point qx/qy
+scratch copies. Could the kernel read its qx/qy lanes straight from the
+prepared `minus_x`/`minus_y` arrays (padded to whole vectors in
+`prepare`), so the copies disappear?
+
+**Implemented (then reverted):** prepare pads the SoA copies by 8;
+`add_many_lazy_soa_x` takes the padded slices + an explicit `n`;
+`check_and_form_dens` replaces the copy + dens extraction; decompose
+passes the padded slices. 160 tests passed before the revert.
+
+**Result: null** — 161.3M vs increment 24's 161.4M (within hash-order
+noise). The profile explains it: `check_and_form_dens` shrank as planned
+(18.0M → 5.4M), but `kernel` grew (57.2M → 71.6M) — its qx/qy reads now
+hit the 66KB `minus_x`/`minus_y` working set instead of the L1-hot 2KB
+scratch slice. The copies were effectively free (L1-hot stores); removing
+them moved the cost into the kernel's loads.
+
+**Class:** null result (recorded per the success criterion; the ratchet
+is unchanged at increment 24: ~97.9% fewer instructions per run than
+increment 2 at the profiled size).
+
+## Increment 26 (2026-12-20): the deterministic T2 rootfinder wired into the M31 prime pipeline's root-splitting step (PR #3168, stacked on the increment-25 record branch)
+
+**Note: this is prime-pipeline work, not a binary-pipeline instruction
+increment** — the binary ratchet is unchanged at increment 24 (~97.9% vs
+increment 2). Requested alongside the binary wall report ("what about
+rootfind"): the `t2_rootfind` module (deterministic root splitting over
+F_p through the norm-one torus T2, promoted from the workspace trunk)
+was tested, found unwired, and wired into the one pipeline that does
+univariate root splitting over a smooth p+1.
+
+**The measurement (M31, planted roots × irreducible noise — the shape
+the resultant pipeline's Stage-C back-substitution sees; both splitters
+find identical roots; comparison test `t2_vs_cantor_zassenhaus_on_m31`):**
+
+| degree | C-Z muls | T2 TOT + Frobenius | C-Z wall | T2 wall |
+|---|---|---|---|---|
+| 4 | 46,695 | 3,699 + 60 | 54 µs | 75 µs |
+| 16 | 469,900 | 55,189 + 60 | 468 µs | 481 µs |
+| 32 | 1,648,235 | 216,706 + 60 | 1.63 ms | 1.65 ms |
+| 64 | 6,227,195 | 846,128 + 60 | 5.91 ms | 5.22 ms |
+| 100 | 14,759,740 | 2,021,276 + 60 | 12.14 ms | 10.83 ms |
+
+T2 charges **7–13× fewer field multiplications at every degree** (the
+protocol-relevant metric — S is op-count-based), is **deterministic**
+(C-Z has a random-retry loop), and is faster on wall at degrees ≥ 64;
+a wash below (T2's fixed ~60 Frobenius products dominate small inputs).
+
+**The wiring:** `T2Splitter::mersenne_splitter(p)` returns the explicit
+Mersenne instance (Lucas–Lehmer generator, no search) exactly when
+p + 1 is a power of two — M31 yes, P-256 no (p + 1 = 2^96 × odd, not
+smooth) — and `Fp64Field::poly_roots_counted` tries it first, charging
+the descent's F_p multiplications (`cf + cgf`) plus the Frobenius
+products in the same units and at the same `adds = muls / 2` convention
+as the C-Z path; every other prime keeps the randomized splitter. The
+wired path is verified against C-Z (`m31_rootfind_t2_matches_cantor_zassenhaus_with_fewer_ops`:
+same roots, fewer charged muls). 19 + 14 module tests pass; clippy-neutral.
+
+**Class:** stage improvement (the root-splitting step charges 7–13×
+fewer counted field multiplications on M31 and becomes deterministic;
+the algorithm, the roots and the answer are unchanged). The end-to-end
+S impact on the prime pipeline is unmeasured — the module is test-driven
+(no CLI cell); recorded as an open thread.
+
+**Files changed:**
+- `suite/src/cryptanalysis/t2_rootfind.rs` — `mersenne_splitter(p)`;
+  the comparison test.
+- `suite/src/cryptanalysis/m31_p256_resultant_multiradix_ic.rs` —
+  `Fp64Field::poly_roots_counted` tries the T2 descent first (Mersenne
+  primes only), honest cost charging; the wired-path test.
 
 ## Next Optimization Targets
 

@@ -749,6 +749,90 @@ static void dense_composite_modulus(void)
     CHECK_EQ_U64(x5[0], 4);
 }
 
+/* ---- S-7b: sparse solve with a composite modulus ------------------------ */
+
+/* ca_linsolve_mod_prime is contracted for an odd prime (linalg.h), and the
+ * prime-field index calculus only ever hands it one: indexcalc.c takes
+ * q = f.f[i].p from the Pohlig-Hellman factorisation and lifts the prime
+ * power q^e with Hensel on top of a prime-modulus solve, so a composite
+ * modulus is outside the contract rather than on that path.  Refusing a
+ * solvable composite-modulus system is therefore an acceptable limitation,
+ * the same one dense_composite_modulus pins down above.  Reporting CA_OK
+ * for an x that does not solve the system is not: a caller cannot tell it
+ * apart from a real answer.  The Lanczos recurrence used to do exactly
+ * that, because a nonzero but non-invertible w.Bw made ca_invmod return 0
+ * and the iteration carried on with zeroed coefficients.
+ *
+ * The rows are kept in plain arrays here and the residual is recomputed
+ * from those, so the check does not depend on ca_spmat's internals. */
+#define SC_ROWS 24u
+#define SC_COLS 16u
+#define SC_NZ 4u
+
+static void sparse_composite_modulus(void)
+{
+    WATCH("sparse-composite");
+    ca_rng rng;
+    ca_rng_seed(&rng, 20261215);
+    /* small factors so that a zero divisor is actually hit; all <= 2^32 so
+     * the signed residual below cannot overflow int64 */
+    const uint64_t qs[] = {6, 35, 1001, 25740, 4294967296ULL};
+    unsigned n_ok = 0, n_singular = 0, n_other = 0;
+    for (size_t qi = 0; qi < sizeof qs / sizeof qs[0]; qi++) {
+        const uint64_t q = qs[qi];
+        for (unsigned trial = 0; trial < 40; trial++) {
+            uint32_t rc_cols[SC_ROWS][SC_NZ];
+            int32_t rc_vals[SC_ROWS][SC_NZ];
+            uint64_t b[SC_ROWS], xt[SC_COLS], x[SC_COLS];
+            uint8_t known[SC_COLS];
+            ca_spmat A;
+            CHECK(ca_spmat_init(&A, SC_COLS, SC_ROWS, SC_ROWS * SC_NZ) == CA_OK);
+            for (uint32_t j = 0; j < SC_COLS; j++) xt[j] = ca_rng_below(&rng, q);
+            for (uint32_t i = 0; i < SC_ROWS; i++) {
+                int64_t acc = 0;
+                for (uint32_t t = 0; t < SC_NZ; t++) {
+                    rc_cols[i][t] = (uint32_t)ca_rng_below(&rng, SC_COLS);
+                    rc_vals[i][t] = (int32_t)ca_rng_below(&rng, 7) - 3;
+                    acc += (int64_t)rc_vals[i][t] * (int64_t)xt[rc_cols[i][t]];
+                }
+                CHECK(ca_spmat_add_row(&A, rc_cols[i], rc_vals[i], SC_NZ) == CA_OK);
+                int64_t m = acc % (int64_t)q;
+                if (m < 0) m += (int64_t)q;
+                b[i] = (uint64_t)m;
+            }
+            ca_linsolve_report rep;
+            const ca_status rc = ca_linsolve_mod_prime(&A, b, q, x, known, 5 + trial, &rep);
+            if (rc == CA_OK) {
+                n_ok++;
+                /* every row whose columns were all determined must hold */
+                for (uint32_t i = 0; i < SC_ROWS; i++) {
+                    int all_known = 1;
+                    for (uint32_t t = 0; t < SC_NZ; t++)
+                        if (!known[rc_cols[i][t]]) { all_known = 0; break; }
+                    if (!all_known) continue;
+                    int64_t acc = 0;
+                    for (uint32_t t = 0; t < SC_NZ; t++)
+                        acc += (int64_t)rc_vals[i][t] * (int64_t)(x[rc_cols[i][t]] % q);
+                    int64_t m = acc % (int64_t)q;
+                    if (m < 0) m += (int64_t)q;
+                    /* CA_OK with a row that does not hold is the defect */
+                    CHECK_EQ_U64((uint64_t)m, b[i]);
+                }
+            } else if (rc == CA_ERR_SINGULAR) {
+                n_singular++;
+            } else {
+                n_other++;
+            }
+            ca_spmat_free(&A);
+        }
+    }
+    printf("sparse composite modulus: %u solved and verified, %u refused, %u other\n",
+           n_ok, n_singular, n_other);
+    /* a status, never a hang or a trap */
+    CHECK_EQ_U64(n_other, 0);
+    UNWATCH();
+}
+
 static void interval_fit_bounds(void)
 {
     /* The first case formerly succeeded with x == 0 outside the interval. */
@@ -827,6 +911,7 @@ int main(int argc, char **argv)
         {"interval-fit", interval_fit_bounds},
         {"oversized-table", oversized_tables},
         {"dense-composite", dense_composite_modulus},
+        {"sparse-composite", sparse_composite_modulus},
         {"rho-large-dp", rho_large_dp_bits},
         {"kangaroo-wide-interval", kangaroo_interval_wider_than_order},
         {"grumpy-unsolvable", grumpy_unsolvable_bounded},

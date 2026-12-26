@@ -258,12 +258,12 @@ both the query and sparse seed-log linear algebra. The next obligation is a
 compressed large logged set and log functional, not another explicit small
 seed. [pcc:unverified]
 
-For a fixed explicit seed and a uniform target in an order-`r` subgroup, the
-one-step success probability is rigorously at most `B^4/r`, or more tightly
-`e_4((m_x)_x)/r` for four distinct abscissae. This statement does not use
-independence of curve relations. The finite closure panels instead condition
-on degree-one targets, so their first bridges are not subject to this
-uniform-subgroup bound. [pcc:unverified]
+The [known-log progression note](known_log_progression_limit.md) checks a
+compact large-set candidate. A rank-`d` scalar grid with `M` parameter
+tuples has at most `k^d M` distinct `k`-fold sums, although it has `M^k`
+formal words. At arity four, an interval of known multiples reaches at most
+`4M-3` group targets. Subexponential grid size therefore has subexponential
+fourfold coverage, even if its logs are supplied for free. [pcc:unverified]
 
 | Fixture | Scope |
 | --- | --- |

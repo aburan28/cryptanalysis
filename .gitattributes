@@ -19,7 +19,7 @@ docs/hashed-ecdl.pdf binary
 research/prime_m6_multiplier_closure_20261222/REPORT.pdf binary
 research/xedni_lift_relations_20261209/*.pdf binary
 research/xedni_rank_controlled_relations_20261210/*.pdf binary
-research/prime_m6_local_swap_20261222/*.pdf binary
+research/xedni_auxiliary_curve_20261210/*.pdf binary
 
 # Immutable Git protocol byte captures pinned by PCC-20261113-0aa36b.
 # Their original space/tab records and server trailing spaces are data.
@@ -173,9 +173,8 @@ research/prime_m6_streaming_tree_20261222/REPORT.pdf binary
 
 experiments/chained-transfer-lp-presentation-01/evidence/portable-runtime-source-primary-review-03/installed-sparse-checkout-help.txt -whitespace
 
-# Generated artifacts for the explicit triple-sum materialization gate.
-benchmarks/progress/progress.pdf binary
-benchmarks/progress/progress.svg -whitespace
-research/prime_m6_triple_sum_materialization_20261222/*.pdf binary
-research/prime_m6_triple_sum_materialization_20261222/*.png binary
-research/prime_m6_triple_sum_materialization_20261222/*.svg -whitespace
+research/prime_m6_padic_section_20261222/*.pdf binary
+research/prime_m6_padic_section_20261222/reports/run-20261222T0452Z/*.pdf binary
+research/prime_m6_padic_section_20261222/*.svg -whitespace
+research/prime_m6_padic_section_20261222/reports/run-20261222T0452Z/*.svg -whitespace
+research/prime_m6_padic_section_20261222/*.png binary

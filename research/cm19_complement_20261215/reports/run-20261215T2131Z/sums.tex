@@ -1,0 +1,32 @@
+\input{sums-common}
+\begin{document}
+\heading{DIVISOR COSTS / CH--CJ}{Shared sums remove a single-letter advantage}
+Two factored actions beat independent row evaluation on this rational plane. Both lose to direct programs that reuse intermediate sums. Every column below includes conversion from and back to reduced divisor classes.
+\subhead{Base-field multiplications for all 121 classes}
+The \evidence{ch/tests.stdout}{first three columns of costs} apply each correction to the divisor, retain split elliptic coordinates, or compute both final rows independently. The \evidence{cj/tests.stdout}{last column} uses a shared program with explicit sign charges. Row entries are in the split basis.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Rows & Divisor & Retained & Independent & Shared\\
+\midrule
+$(1,0),(4,1)$ & 839,672 & 856,967 & 799,657 & 793,297\\
+$(1,0),(7,1)$ & 839,562 & 856,857 & 799,767 & 793,517\\
+$(4,6),(4,9)$ & 1,006,338 & 935,327 & 921,227 & 843,497\\
+$(4,5),(7,9)$ & 1,006,338 & 935,327 & 921,227 & 843,277\\
+$(9,6),(4,4)$ & 952,526 & 881,647 & 921,227 & 846,117\\
+$(9,5),(7,4)$ & 952,746 & 881,867 & 921,227 & 846,337\\
+\midrule
+$(8,6),(7,4)$ & 5,150,886 & 1,449,347 & 938,827 & 822,397\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row is a shortest six-letter word. The shared input table cost 677,882 multiplications to generate. Inversions count as five. These counts exclude fixed program discovery.
+\subhead{Five additions for the six-letter word}
+For split inputs $P,Q$, compute
+\[
+ S=P+Q,\quad T=S+Q,\quad U=T+S,\quad V=U+T,\quad W=V+T.
+\]
+Return $(-V,-W)$. The \evidence{ci/tests.stdout}{exhaustive search} gives a minimum of five additions when negation is free. Across 1,320 determinant-one matrices the maximum is six. The independent rows still validate redundant additions with zero. The shared control establishes a cheaper evaluation here without establishing optimal field cost.
+\finishreport
+\end{document}

@@ -30,6 +30,12 @@ linear algebra, individual-log descent, and verification.
   tangent-limit relations. Its explicit-seed query cost is `O(B^2)`, but the
   `B^4/p^2` mixing capacity still requires `B=p^(1/2-o(1))`.
   [pcc:unverified]
+- **Derived or proved:** A rank-`d` grid of `M` points built from known-log
+  group generators has at most `k^d M` distinct `k`-fold sums. Thus a
+  subexponential grid has subexponential fixed-arity coverage, regardless of
+  how many formal words it admits; see the
+  [progression note](../experiments/prime-field-subexponential/known_log_progression_limit.md).
+  This excludes only this compact known-log representation. [pcc:unverified]
 - **Derived or proved:** Inside the stated independent-child model, the exact
   critical constant is `(k-1)^(k-1)/k^k`. Global edges plus seed linear
   algebra optimize to exponent `2k/(k+1)`, which is `8/5` at arity four.

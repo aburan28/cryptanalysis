@@ -1,0 +1,259 @@
+retained command evidence: /tmp/cm19-core-evidence-63/command-hl0079yu
+building core Lean project: research/cm19_complement_20261215/formal
+retained command evidence: /tmp/cm19-core-evidence-63/command-ety1_g5s
+compiling core Lean source: research/cm19_complement_20261215/formal/CM19/Alternate.lean
+retained command evidence: /tmp/cm19-core-evidence-63/command-p1j7s0hk
+verified native axiom outputs: research/cm19_complement_20261215/formal/CM19/Alternate.lean
+'CM19.alternatingFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.alternatingDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.alternatingUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.alternatingElimination' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling core Lean source: research/cm19_complement_20261215/formal/CM19/Boundary.lean
+retained command evidence: /tmp/cm19-core-evidence-63/command-g3u_awn6
+verified native axiom outputs: research/cm19_complement_20261215/formal/CM19/Boundary.lean
+'CM19.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.complementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.letterScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.twoFinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.stepDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.mirrorDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.boundaryEquality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.fiveDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.mirrorScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.jointDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.originalPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.originalTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.residualInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.historyCommutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.historyReflectsZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.historyAdmission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.firstLineDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.firstLineCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.fillLastGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.cumulativeWindow' depends on axioms: [propext, Quot.sound]
+'CM19.lastReturn' depends on axioms: [propext, Quot.sound]
+'CM19.scaleUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.scaleLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.threeShears' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.pivotShears' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.returnColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.exchangeLetter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.exchangeShear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.tailChoice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.rowDivision' depends on axioms: [propext, Quot.sound]
+'CM19.rowExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.liftSeparation' depends on axioms: [propext, Quot.sound]
+'CM19.liftOnOffsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.exactDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.determinantDisk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.exactBasisBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.exactBasisDisk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.jointDeterminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.jointOutputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.traceDeterminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.mixedSquares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.secondColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.columnAmbiguity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.killedAmbiguity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.kernelPullback' does not depend on any axioms
+'CM19.mixedReflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.signReflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.factorThroughLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.perpendicularBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.perpendicularAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.prefixMinor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.normQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.stableRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.sharedAdjustment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.divideRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.padFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.exactFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.orderDiskIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.originalRow' does not depend on any axioms
+'CM19.complementaryRow' does not depend on any axioms
+'CM19.quadraticCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.oppositeDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.rotatedNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.rankOneSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.coverShearDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.coverLiftDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.mixedSplitRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.signedAddition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.sharedFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.signedCache' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.independentCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.missingCost' does not depend on any axioms
+'CM19.rotateProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.sameAdmission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.carryCap' depends on axioms: [propext, Quot.sound]
+'CM19.doubledWeight' depends on axioms: [propext, Quot.sound]
+'CM19.shiftReassociate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.signedSwap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.sevenPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.sevenReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.sharedTwelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.traceDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.shiftedPrimary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.sharedEleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.reuseComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.signedCancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.treeSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.treeExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.treeComplement' does not depend on any axioms
+'CM19.treeRational' does not depend on any axioms
+'CM19.thirdRotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.unitIdempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.orthogonalComponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.jointScalarLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.pairPrimary' does not depend on any axioms
+'CM19.pairOther' does not depend on any axioms
+'CM19.pairWeights' does not depend on any axioms
+'CM19.mixtureDifference' depends on axioms: [propext, Quot.sound]
+'CM19.complementaryRecovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.matrixSetupSaving' depends on axioms: [propext, Quot.sound]
+'CM19.normBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.normInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.traceThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.bridgeFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.bridgeDeterminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.bridgeRecovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.traceFactorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.residualMultiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.recoverSecondColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.multiplierValues' does not depend on any axioms
+'CM19.residualDetProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.residualRightDivision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.residualLeftDivision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.cubicResidueCycle' does not depend on any axioms
+'CM19.centralizerNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.centralizerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.relationTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.twoIdeals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.scalarProductReturn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.scalarThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.primitiveDivision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.contentReturn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.reverseColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.nearestRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.scalarRelations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.fusedForward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.fusedRound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.shiftCongruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.diagonalKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.tameEleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.fourBranches' depends on axioms: [propext, Quot.sound]
+'CM19.tangentOrbit' depends on axioms: [propext, Quot.sound]
+compiling core Lean source: research/cm19_complement_20261215/formal/CM19/Chain.lean
+retained command evidence: /tmp/cm19-core-evidence-63/command-gbo59khp
+verified native axiom outputs: research/cm19_complement_20261215/formal/CM19/Chain.lean
+'CM19.twiceWeight' depends on axioms: [propext, Quot.sound]
+'CM19.chainFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.chainKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.chainInvariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.fifthReturn' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling core Lean source: research/cm19_complement_20261215/formal/CM19/Collision.lean
+retained command evidence: /tmp/cm19-core-evidence-63/command-34xz7oog
+verified native axiom outputs: research/cm19_complement_20261215/formal/CM19/Collision.lean
+'CM19.collisionDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.collisionSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.agreementGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.elevenFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.degreeElevenAgreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling core Lean source: research/cm19_complement_20261215/formal/CM19/Complement.lean
+retained command evidence: /tmp/cm19-core-evidence-63/command-inwn5wqb
+verified native axiom outputs: research/cm19_complement_20261215/formal/CM19/Complement.lean
+'CM19.poleUnits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.affineImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.sextic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.differentialNumerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.doubleFibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling core Lean source: research/cm19_complement_20261215/formal/CM19/Descent.lean
+retained command evidence: /tmp/cm19-core-evidence-63/command-1qynmfyl
+verified native axiom outputs: research/cm19_complement_20261215/formal/CM19/Descent.lean
+'CM19.conjugateDigit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.twistSeventh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.twistSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.scaledNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.fixedPartZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.uniqueAntiSolution' does not depend on any axioms
+compiling core Lean source: research/cm19_complement_20261215/formal/CM19/Generic.lean
+retained command evidence: /tmp/cm19-core-evidence-63/command-6mczrxp_
+verified native axiom outputs: research/cm19_complement_20261215/formal/CM19/Generic.lean
+'CM19.graphOnCurve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.normCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.graphUnits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.graphSecant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.firstCongruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.secondCongruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.tangentCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.simpleDivisorRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling core Lean source: research/cm19_complement_20261215/formal/CM19/Graph.lean
+retained command evidence: /tmp/cm19-core-evidence-63/command-h1_9y1qf
+verified native axiom outputs: research/cm19_complement_20261215/formal/CM19/Graph.lean
+'CM19.mapTriple' does not depend on any axioms
+'CM19.projection' does not depend on any axioms
+'CM19.retraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.annihilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.firstProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.scalarRelation' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling core Lean source: research/cm19_complement_20261215/formal/CM19/History.lean
+retained command evidence: /tmp/cm19-core-evidence-63/command-zq21g_m9
+verified native axiom outputs: research/cm19_complement_20261215/formal/CM19/History.lean
+'CM19.suffixZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.suffixOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.nextSecond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.firstPrecision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.splitPrecision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.precisionGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling core Lean source: research/cm19_complement_20261215/formal/CM19/Lift.lean
+retained command evidence: /tmp/cm19-core-evidence-63/command-8h6bsgiq
+verified native axiom outputs: research/cm19_complement_20261215/formal/CM19/Lift.lean
+'CM19.fourthFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.cubeLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.towerFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.residueUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.residualExponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling core Lean source: research/cm19_complement_20261215/formal/CM19/Lines.lean
+retained command evidence: /tmp/cm19-core-evidence-63/command-hgy94wod
+verified native axiom outputs: research/cm19_complement_20261215/formal/CM19/Lines.lean
+'CM19.anisotropic' depends on axioms: [propext, Quot.sound]
+'CM19.lineProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.lineRecovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.slopeIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.exceptionalResidue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.slopeDecoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling core Lean source: research/cm19_complement_20261215/formal/CM19/Mixed.lean
+retained command evidence: /tmp/cm19-core-evidence-63/command-g01ts8x5
+verified native axiom outputs: research/cm19_complement_20261215/formal/CM19/Mixed.lean
+'CM19.mixedInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.triangularChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.mixedRecompose' does not depend on any axioms
+compiling core Lean source: research/cm19_complement_20261215/formal/CM19/Trace.lean
+retained command evidence: /tmp/cm19-core-evidence-63/command-x1yflb1v
+verified native axiom outputs: research/cm19_complement_20261215/formal/CM19/Trace.lean
+'CM19.traceFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.quarticExponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.quarticProjectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.mapRepeat' does not depend on any axioms
+'CM19.divisionObstruction' does not depend on any axioms
+'CM19.scaledTraceIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.liftEleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.correctionResidue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.shortTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.quotientTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.quotientNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.quotientOnFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.quotientAdmit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.sumExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.quotientFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.quotientResidue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.quotientLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.degreeSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.degreeNormalizeTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.productLiftDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.productLiftResidue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.productLiftAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+{'research/cm19_complement_20261215/formal/CM19.lean': 'ec2138fd1933a62ae6d708a483a6b598779ebda0d35b0ea559d4bd02ea9f42b2', 'research/cm19_complement_20261215/formal/CM19/Alternate.lean': '5c422cc0d1c19add92c3b47306d70e8791093eb545d4e14385935082cd99a33e', 'research/cm19_complement_20261215/formal/CM19/Boundary.lean': '57d3341e2f9be39c6a33f796cfc0b88ff2e8fd62e48abb7e70c47effb050f14b', 'research/cm19_complement_20261215/formal/CM19/Chain.lean': 'faff9f809d510f5c10006ace7004cab5bc97a841139cb8330dba7691223f626b', 'research/cm19_complement_20261215/formal/CM19/Collision.lean': '65ab79f4418f94729158e2fb15ae2a44b829ca208c34e465237ea2eb3873caad', 'research/cm19_complement_20261215/formal/CM19/Complement.lean': '058ace14463f57036dc499d7e40b6a22bf2545105d16465fe7060fb98cd74c23', 'research/cm19_complement_20261215/formal/CM19/Descent.lean': '0b8e18ebd96e0ffeda1b22c486416a344f7870300bc68487cf2e65a28224d623', 'research/cm19_complement_20261215/formal/CM19/Generic.lean': '4442e05f30752cbe2030eb4ff1625f612941db75a3d9edff2d9a7b4d5bd2ad29', 'research/cm19_complement_20261215/formal/CM19/Graph.lean': '387b59d6fa3244fc7bb06a5eddfc7577e86a63048c08b3eb701b510a36790e94', 'research/cm19_complement_20261215/formal/CM19/History.lean': '4714151735b948dab2171f772770fd7b2f6f39050eed30f8d98c62b568c0bf07', 'research/cm19_complement_20261215/formal/CM19/Lift.lean': 'bd3ae63572099071ea61a531a5e34f21b879b394112cb376f21b03299cf8a07e', 'research/cm19_complement_20261215/formal/CM19/Lines.lean': 'dc12e8aece61ca12fcd677183eb98f7d45e8326020a59d4a958e950aa35e56d0', 'research/cm19_complement_20261215/formal/CM19/Mixed.lean': '49d4827f504151faacc3fd0ee2c3fb1e9aee967a53e2cf5fcde88eda23381318', 'research/cm19_complement_20261215/formal/CM19/Trace.lean': '90239e9409fa4aaae351e159ca186e1ac1d5b943b22db57d9aedad968d31c21e'}

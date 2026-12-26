@@ -1,0 +1,14 @@
+{
+  "schema": "isogeny-labs/experiment-seeds/v1",
+  "study": "prime-m6-rational-pair-filter-20261221",
+  "replicate": "exploratory-0",
+  "master_hex": "c15b35a51f720c18bf819e732682957b982dfbd40982f7705a61c1354ef05324",
+  "generator": "SHA-256 counter stream version 1; no PRNG library",
+  "encoding": "SHA-256(master bytes || 0x00 || study UTF-8 || 0x00 || curve-index decimal ASCII || 0x00 || domain UTF-8 || 0x00 || counter unsigned-64-big-endian); first eight digest bytes as unsigned big-endian integer",
+  "domains": ["base", "target", "random-pair/0", "random-pair/1", "random-pair/2"],
+  "base_counter": "Global counter per curve, x=digest_uint64 mod floor(p/3), accept six lists in list-major order, N points each, canonical even y and unique x",
+  "target_counter": "Separate global counter per curve, x=ceil(2p/3)+digest_uint64 mod (p-ceil(2p/3)), accept 64 unique x and canonical even y",
+  "random_pair_counter": "For pair list i, hash each flattened ordered pair index 0..N^2-1 with domain random-pair/i; retain exactly the rational arm's count using ascending (hash, index)",
+  "arms": "Rational and random pair filters share all generated pair points and target coordinates; no arm-specific hidden scalar or seed",
+  "replay": "Record all accepted/rejected candidate x values and exact relation tuples; no challenge logarithm exists"
+}

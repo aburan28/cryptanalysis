@@ -1,0 +1,13 @@
+
+running 1 test
+test kernels::cm19_cyclic_carries ... {"bound":7,"budget":12,"hits":0}
+{"bound":8,"budget":13,"hits":0}
+{"bound":8,"budget":14,"hits":0}
+{"bound":8,"budget":15,"hits":0}
+{"bound":9,"budget":16,"hits":0}
+{"bound":9,"budget":17,"hits":1}
+{"first":[-2,3,-3,0,0,-1,4,-2,1,1,0],"last":[-2,3,-3,0,0,-1,4,-2,1,1,0],"summary":[[[8,4],1]]}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 85 filtered out; finished in 0.00s
+

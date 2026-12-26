@@ -311,7 +311,7 @@ fn run_prime_analogue(
     let mut calib = Calibration::default();
     calibrate_group(&inst.curve, &points, &mut calib);
     calibrate_row_ops(inst.r, &mut calib);
-    calib.ns_per_word_xor = Some(calibrate_word_xor());
+    calib.ns_per_word_xor = Some(calibrate_word_xor(16));
     let _ = calib.pin("prime", &inst.name);
 
     let rho = rho_ref_for(&inst.curve, g0, inst.r, cfg.seed, cfg.repeats, cfg.rho_runs);
@@ -366,7 +366,9 @@ fn run_binary_analogue(
     progress: &mut ProgressReporter,
 ) -> Result<(Vec<RunReport>, Option<RhoRef>, String), String> {
     let mut calib = calibrate_binary_instance(inst);
-    calibrate_row_ops(inst.r, &mut calib);
+    // calibrate_binary_instance already ran calibrate_row_ops (inside
+    // calibrate_binary) and set ns_per_row_op; the second call recomputed
+    // the same deterministic measurement, so it is dropped.
     let _ = calib.pin(family_regime(family), &inst.name);
 
     let g = BinaryGroup(&inst.fast);

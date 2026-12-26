@@ -48,6 +48,10 @@ pub struct BinarySubtractOracle {
     /// scan skips the out-of-bound lanes in bulk instead of comparing one
     /// per lane.  Padding lanes' bits are forced set by the producer.
     bound_mask: Vec<u64>,
+    /// Increment 36: the vectorised path's sum abscissae, contiguous —
+    /// it never produces an infinity sum (degenerate blocks fall back to
+    /// `sums`), so the bulk scan reads the x's straight from here.
+    sums_x: Vec<u64>,
 }
 
 impl Default for BinarySubtractOracle {
@@ -77,6 +81,7 @@ impl BinarySubtractOracle {
             point_tests: 0,
             abscissa_bound: u64::MAX,
             bound_mask: Vec::new(),
+            sums_x: Vec::new(),
         }
     }
 }
@@ -179,9 +184,11 @@ impl DecompositionOracle<BinaryGroup<'_>> for BinarySubtractOracle {
         self.sums.clear();
         self.slopes.clear();
         self.bound_mask.clear();
+        self.sums_x.clear();
         // Capacity, not contents, is reusable across targets. First-use kernel
         // scratch growth still occurs inside the charged decomposition phase.
         self.sums.reserve(self.block.min(fb.points.len()));
+        self.sums_x.reserve(self.block.min(fb.points.len()));
         self.slopes.reserve(self.block.min(fb.points.len()));
         self.sums_x.reserve(self.block.min(fb.points.len()));
         self.blocks = 0;
@@ -249,6 +256,7 @@ impl DecompositionOracle<BinaryGroup<'_>> for BinarySubtractOracle {
             let to = (from + self.block).min(self.minus.len());
             self.sums.clear();
             self.slopes.clear();
+            self.sums_x.clear();
             // Increment 33: the vectorised path also fills the out-of-bound
             // mask (bit `i` ⟺ the sum abscissa is at or above the bound, a
             // guaranteed miss), so the probe scan skips those lanes in bulk
@@ -264,7 +272,7 @@ impl DecompositionOracle<BinaryGroup<'_>> for BinarySubtractOracle {
                     target,
                     &self.minus_x[from..to],
                     &self.minus_y[from..to],
-                    &mut self.sums,
+                    &mut self.sums_x,
                     &mut self.slopes,
                     &mut self.scratch,
                     abscissa_bound,
@@ -314,10 +322,14 @@ impl DecompositionOracle<BinaryGroup<'_>> for BinarySubtractOracle {
                         let bit = bits.trailing_zeros() as usize;
                         bits &= bits - 1;
                         let offset = wi * 64 + bit;
-                        let sum = self.sums[offset];
-                        if !fb.x_index.contains_key(&sum.x) {
+                        // Increment 36: the vectorised path's sums are
+                        // bare abscissae; the lazy completion needs the
+                        // point shape, which is one affine construction.
+                        let x = self.sums_x[offset];
+                        if !fb.x_index.contains_key(&x) {
                             continue;
                         }
+                        let sum = crate::cryptanalysis::koblitz_fast::FastPoint::affine(x, 0);
                         let slope = self.slopes[offset];
                         if slope != crate::cryptanalysis::koblitz_fast::FastCurve::LAZY_DONE {
                             self.completed += 1;
