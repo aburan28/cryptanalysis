@@ -1183,6 +1183,67 @@ the log; clippy-neutral (42 pre-existing `-D warnings`, 0 added).
 allocation is gone; algorithm, answer, S and verified replay unchanged).
 Ratchet: the in-memory IC pipeline is ~97.6% fewer instructions per run
 than increment 2 at the profiled size.
+
+## Increment 23 (2026-12-20): calibration sample reduction under an S-stability gate (PR stacked on increment 22 / PR #3127)
+
+**Question:** the increment-22 profile left the calibration as the last
+non-floor, unclaimed lever. At the combined state the calibration runs
+(`calibrate_binary` + `calibrate_word_xor`) are ~7.5% of a degree-23 run, and
+a much larger share of the shorter degree-13 (default) run — the sample counts
+are fixed (increment 7's 20k AS-solves, 200 word-XOR reps, 20 row-op reps)
+while the scan work shrank ~42× across increments 3–22, so calibration's
+share grew.
+
+**Change:** three cuts, gated on measured S-stability exactly as increments
+15 and 19 gated theirs (10 consecutive runs must keep S at the reference
+value to 4 significant figures):
+1. `ic_run.rs`: drop the redundant second `calibrate_row_ops` call in
+   `run_binary_analogue` — `calibrate_binary_instance` already ran it inside
+   `calibrate_binary` and set `ns_per_row_op`, so the second call recomputed
+   the same deterministic measurement (no S impact).
+2. `calibrate_word_xor`: 200 → 50 reps.
+3. `calibrate_binary`: AS-solve and Frobenius samples 20k → 10k.
+
+**Measured (degree 23, same toolchain; baseline = the increment-22 tip binary
+`64bea1e999f75390`, candidate `3a26c1f5cc99587e`; `perf stat -e instructions`,
+3 interleaved pairs):**
+
+| arm | instructions | S | verified |
+|---|---|---|---|
+| increment 22 | ~181.8M | 1118.80 | true |
+| **increment 23 (+ calibration cuts)** | **~174.3M (−4.1%)** | 1118.82 | true |
+
+**S-stability gate (degree 23):** 10/10 consecutive runs at S = 1118.82
+(spread 0.0007%), recovered scalar 3473003 identical in all, verified=true —
+S holds at the reference 1.119e3 to 4 significant figures.
+
+**Degree 13 (the default degree):** 25.42M → 18.50M median = **−27.2%**,
+because the fixed calibration is a much larger share of the shorter run. S is
+stable across 8 runs at 147.667 (spread 0.006%), scalar 3153 identical,
+verified=true — but it re-prices **+0.021%** from the 147.638 baseline
+(147.6 → 147.7 at 4 s.f.), larger than degree 23's +0.001% because the
+calibration-priced counters are a bigger fraction of the smaller degree-13
+`total_gae`. **Flagged for the owner exactly as increment 7 flagged its
+S-stability trade-off**; the formal gate is at degree 23 and passes.
+
+**Correctness:** `KIC_SCAN_SIMD=0` scalar control intact (verified=true,
+scalar 3473003); 253 tests pass (156 ic_framework + 47 ic_boundary + 3
+calibration + 5 binary_subtract + 3 ic_run + 39 cli::tools::ic); clippy-
+neutral (42 pre-existing `-D warnings`, 0 added, none in the changed files).
+
+**Files changed:**
+- `suite/src/cryptanalysis/ic_boundary.rs` — `calibrate_word_xor` reps
+  200 → 50; `calibrate_binary` AS/Frobenius samples 20k → 10k.
+- `suite/src/cryptanalysis/ic_run.rs` — drop the redundant second
+  `calibrate_row_ops` call in `run_binary_analogue`.
+
+**Class:** engineering (instructions fell 4.1% at the profiled size and 27.2%
+at the default degree; the algorithm, answers, verified replay and the
+degree-23 S are unchanged; the degree-13 S re-prices +0.021%, flagged). The
+calibration was the last non-floor lever the increment-22 profile left
+unclaimed — the kernel (~48% of the combined run) is mul-throughput-bound at
+its floor for this field representation, the per-block inversions are
+algorithmic, and add_row belongs to the parallel LA workstream.
 ## Increment 17 (2026-12-20): boundary-suite linalg wiring (PR #3121, stacked on increment 15 / PR #3116)
 
 **Question:** can the boundary ledger select the relation-matrix solver per run, and

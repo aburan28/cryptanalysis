@@ -366,7 +366,9 @@ fn run_binary_analogue(
     progress: &mut ProgressReporter,
 ) -> Result<(Vec<RunReport>, Option<RhoRef>, String), String> {
     let mut calib = calibrate_binary_instance(inst);
-    calibrate_row_ops(inst.r, &mut calib);
+    // calibrate_binary_instance already ran calibrate_row_ops (inside
+    // calibrate_binary) and set ns_per_row_op; the second call recomputed
+    // the same deterministic measurement, so it is dropped.
     let _ = calib.pin(family_regime(family), &inst.name);
 
     let g = BinaryGroup(&inst.fast);
