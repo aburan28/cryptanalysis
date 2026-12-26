@@ -1,0 +1,57 @@
+{
+  "study_id": "PRIME-HARDCORE-BIT-GOLDREICH-LEVIN-REDUCTION-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T08:05:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612258002,
+  "streams": {
+    "panel1_curve_gen": 202612258101,
+    "panel1_targets": 202612258102,
+    "panel1_lsb_oracle": 202612258103,
+    "panel1_msb_oracle": 202612258104,
+    "panel1_rho_walks": 202612258105,
+    "panel2_targets": 202612258201,
+    "panel2_gl_basis": 202612258202,
+    "panel2_gl_oracle": 202612258203,
+    "panel3_curve_gen": 202612258301,
+    "panel3_audit_targets": 202612258302,
+    "panel3_gl_masks": 202612258303,
+    "panel3_plugin_targets": 202612258304,
+    "panel3_plugin_oracle": 202612258305,
+    "panel3_plugin_rho": 202612258306
+  },
+  "panel1_params": {
+    "curve_bits": [12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 21, 22, 22, 22, 22],
+    "targets_per_curve": 4,
+    "p_err_levels": [0.0, 0.15, 0.25, 0.30],
+    "rho_walk_width": 16
+  },
+  "panel2_params": {
+    "targets_per_curve": 4,
+    "eps_levels": [0.35, 0.25, 0.20],
+    "gl_m": 8,
+    "gl_top_candidates": 16
+  },
+  "panel3_params": {
+    "curve_bits": [12, 12, 12, 13, 13, 13, 14, 14, 14, 15, 15, 15, 16, 16, 16, 16, 17, 17, 17, 17, 18, 18, 18, 18, 19, 19, 19, 19, 20, 20, 20, 20],
+    "audit_targets_per_curve": 1200,
+    "plugin_targets_per_curve": 2,
+    "plugin_eps_control": 0.20,
+    "rho_walk_width": 16,
+    "predictors": [
+      "x_mod_2",
+      "y_mod_2",
+      "legendre_x",
+      "legendre_x2_plus_A",
+      "x_lt_half_p",
+      "x_2Q_lt_half_p",
+      "x_Q_plus_G_lt_half_p",
+      "popcount_x_mod_2",
+      "popcount_y_mod_2",
+      "x_mod_3_eq_0",
+      "s3_G_2G_Q_mod_2",
+      "legendre_x_minus_xG"
+    ],
+    "hardcore_bits": ["lsb_k", "msb_k", "gl_inner_prod"]
+  }
+}
