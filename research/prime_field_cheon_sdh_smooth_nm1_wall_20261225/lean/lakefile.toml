@@ -1,0 +1,6 @@
+name = "cheonSdhAuxPowerWall"
+version = "0.1.0"
+defaultTargets = ["CheonSdhAuxPowerWall"]
+
+[[lean_lib]]
+name = "CheonSdhAuxPowerWall"
