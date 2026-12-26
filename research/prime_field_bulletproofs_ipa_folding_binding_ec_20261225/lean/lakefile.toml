@@ -1,0 +1,6 @@
+name = "bulletproofsIpaFoldingBindingEcWall"
+version = "0.1.0"
+defaultTargets = ["BulletproofsIpaFoldingBindingEcWall"]
+
+[[lean_lib]]
+name = "BulletproofsIpaFoldingBindingEcWall"
