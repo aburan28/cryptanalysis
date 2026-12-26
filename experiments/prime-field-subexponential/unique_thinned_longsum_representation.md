@@ -4900,6 +4900,103 @@ frozen signal rule. Other nonlinear statistics, larger
 fields, and a genuine `p^-o(1)` heavy coefficient remain
 open; no DLP cost changed. [pcc:unverified]
 
+The fixed-pencil route suggests a stronger **asymptotic
+screen for this orbit-product family**, conditional on
+the pencil geometry studied above only for selected
+models. Fix a large odd prime-order character `chi` of
+`J(F_p)`, with order above `(2g)!`, and a good
+`g`-subset pencil curve `D_a`. Its pullback has the same
+large prime order, by the character-restriction argument.
+The factor `h_0(P+R_j)` is the trace of a quadratic
+Kummer sheaf for the rational function
+`u_0(P+R_j)+1`, outside a translated lower-degree
+Mumford chart. Translation preserves divisor degree,
+and `D_a` has bounded degree in a fixed Jacobian
+embedding, so the restriction of each factor to
+`D_a` has `O_g(1)` zeros and poles, uniformly in
+the public shifts `R_j`. The product of `L` such
+factors has conductor `O_g(L)` on the normalization.
+Its tensor product with the order-`ell` unramified
+`chi|D_a` cannot be geometrically trivial: a quadratic
+sheaf cannot cancel a character of odd prime order.
+The curve Weil bound therefore gives `O_g((L+1)*sqrt(p))`
+for the sum on each good `D_a`.
+
+Summing `p^(g-1)` pencils, and charging bad pencils
+and the `O_g(L*p^(g-1))` translated-chart exceptions,
+would give, for this coordinate statistic,
+
+`|hat(h_L)(chi)|
+ =O_g((L+1)/sqrt(p)+L/p)`
+
+when Fourier coefficients are normalized by `#J(F_p)`.
+For `L=p^o(1)` this is `p^(-1/2+o(1))`, far below
+the heavy-frequency inverter's `p^-o(1)` threshold.
+This is a conditional proof route, not a verified theorem:
+it needs a uniform intersection/conductor bound on the
+moving pencil curves and the previously stated branching
+and character-restriction hypotheses. It rules out this
+bounded-order Kummer product mechanism if those gates
+hold, while leaving other nonlinear high-order statistics
+and the positive/empty index-calculus inverter open.
+[pcc:unverified]
+
+A distinct **multiplication-orbit product** escapes that
+linear-conductor screen in principle. Define
+
+`q_L(P)=prod_(j=0)^(L-1) h_0([2^j]P)`.
+
+One factor `h_0([2^j]P)` alone only permutes Fourier
+frequencies on an odd prime subgroup, but the product
+convolves their spectra. It is evaluable with `O(L)`
+doublings and coordinate tests. On a polarized Jacobian,
+`[2^j]^*Theta` is numerically `4^j*Theta`; hence
+the divisor/conductor upper bound for the product can
+grow like `O_g(4^L)`, instead of `O_g(L)` for
+translated factors. At `L` proportional to `log p`,
+this upper bound no longer forces a square-root Fourier
+screen, while evaluation remains `p^o(1)`. This is an
+escape **possibility**, not evidence of a heavy
+coefficient: cancellations or random-looking products
+could still make every frequency small.
+
+The finite control is frozen before execution on the
+same `p=31`/order-`179` and `p=53`/order-`2719`
+public subgroups, with the same coordinate Legendre
+`h_0`, lengths `1,2,4,8,16`, and two histogram-preserving
+SHA-256 controls keyed by `doubling-orbit-control-0`
+and `doubling-orbit-control-1`. The
+[seed manifest](doubling_orbit_seeds.json) fixes these
+streams. The coordinate-input evaluator iterates actual
+Jacobian doubling; scalar enumeration is only a finite
+control. The predeclared retention rule is a `4x`
+maximum nonzero Fourier magnitude over **both** controls
+at the same length on **both** fixtures. All lengths,
+failures, sequence digests, and controls are retained by
+`doubling_orbit_spectral_control.py`. A toy pass would
+still need a growing-field bias proof and a complete
+algorithm; a toy failure rejects only this fixed family.
+[pcc:unverified]
+
+The frozen [doubling-orbit control](doubling_orbit_spectral_control.py)
+used NumPy `2.3.5` and exhausted both prime subgroups
+through the coordinate-only evaluator. The
+candidate/max-control Fourier ratios for
+`L=1,2,4,8,16` were
+`(1.026,0.841,1.190,1.060,1.230)` at `p=31`, and
+`(1.158,1.257,1.165,1.107,1.389)` at `p=53`.
+No length met the frozen `4x` criterion on both;
+`retained_lengths=[]`. The complete
+[JSON report](doubling_orbit_spectral_control.json) has
+SHA-256
+`76aaa25781eb70c9be4310c81779e31d056213b4aa1205978e22c02659dd67a9`;
+the script SHA-256 is
+`3feed099c9cfd0cc060c925fa73c720395bb84536cf3656c5b79aef5acd0bf46`.
+This is a finite rejection of the specified coordinate
+sign product, not a bound on all compact high-conductor
+circuits or on growing prime fields. No end-to-end work
+exponent changed. [pcc:unverified]
+
 For the **leading Mumford `u` coefficient on an odd-degree
 hyperelliptic model**, that proof obligation has a more specific
 route. Let `C:y^2=f(x)` have genus `g>=2`, `deg(f)=2g+1`, and rational
