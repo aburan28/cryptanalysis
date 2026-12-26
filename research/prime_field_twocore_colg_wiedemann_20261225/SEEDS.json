@@ -1,0 +1,31 @@
+{
+  "study_id": "PRIME-TWOCORE-COLG-WIEDEMANN-20261225",
+  "experiment_id": "EXP-PTCW-001",
+  "lead_id": "LEAD-ICE-two-core-colg-pivot-extraction",
+  "immutable_commit_phase": 1,
+  "panel1": {
+    "modulus_n": 2147483647,
+    "b_sizes": [256, 512, 1024, 2048, 4096, 8192, 16384],
+    "arities": [2, 3],
+    "replicates": 8,
+    "base_seed": 202612255701
+  },
+  "panel2": {
+    "bit_lengths": [14, 15, 16, 17, 18, 19, 20, 21, 22],
+    "curves_per_bit": 2,
+    "targets_per_curve": 4,
+    "arities": [2, 3],
+    "curve_seed": 202612255702,
+    "target_seed": 202612255703,
+    "rho_r_steps": 16
+  },
+  "panel3": {
+    "bit_lengths": [24, 26, 28, 30, 32, 34],
+    "primes_per_bit": 2,
+    "targets_per_prime": 3,
+    "fb_sizes": [40, 55, 75, 100, 130, 170],
+    "prime_seed": 202612255704,
+    "target_seed": 202612255705,
+    "rho_r_steps": 16
+  }
+}
