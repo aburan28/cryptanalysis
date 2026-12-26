@@ -2139,6 +2139,91 @@ witness on a random kept base. It still does not rule out a
 target-conditioned algorithm that selects the rare good
 seeds by their coordinate structure. [pcc:unverified]
 
+The penultimate residual-point map does **not** collapse
+these survivors into a small explicit list. Set `s=m-1`,
+`b=binom(M,s)`, and `theta=#C(F_p)/N=n/N`. Every dependent
+outside `s`-subset `A` has a unique rational residual point
+`R_A` with `L(-A)~=O(R_A)`. The ladder estimate gives
+
+`Z_(g-2)=(1+o_p(1))*b*n/N`,
+`b/N=(1/2+o(1))*m/(K-m+1)=o(1)`,
+
+so `Z_(g-2)=Theta(p*m/K)=p^(1-o(1))` in the planted
+model. To bound repeated residual points, count ordered
+distinct pairs `A,B` with `R_A=R_B`. If their unique
+parts each have length `k>=2g+2`, condition on their
+common point sum. The two remaining sums are independent
+and pointwise `1+O_g(1/p)` uniform, so the pair probability
+is at most `n*(1+O_g(1/p))/N^2`. If
+`1<=k<=2g+1`, condition first on the two unique sums.
+Equality of the residual points forces those sums to be
+equal, with probability `c_k=O_g(1/p)` by the collision
+bound above. The much longer common sum is then
+pointwise near uniform, so the pair probability is at
+most `O_g(n/(N*p))`. There are `b^2` pairs in the first
+bound and only `b*p^o(1)` in the second. Thus the expected
+number of ordered collisions, conditional on the planted
+witness values, is at most
+
+`b^2*n/N^2*(1+O_g(1/p))
+ + b*p^o(1)*n/(N*p)
+ =o(b*n/N)`,
+
+because `b/N=o(1)`. Markov together with the concentration
+of `Z_(g-2)` shows that `(1+o_p(1))*b*n/N` **distinct**
+residual points occur. Conditioning on a unique witness
+preserves this statement by the planted-law transfer above.
+Consequently explicitly listing the penultimate residual
+points costs `p^(1-o(1))` output work, even though their
+classes arise from one compact target-conditioned code.
+A circuit for their aggregate cycle or a shared membership
+test against the sampled base could still be short; its
+construction, evaluation at all base points, and empty-case
+certificate are the concrete symbolic-elimination gates.
+[pcc:unverified]
+
+The output-size screen leaves a precise **leave-one-out
+residual norm oracle**. Fix a computable injection
+`tau:C(F_p) -> F_(p^c)` for constant `c=O_g(1)`, for
+example by encoding normalized projective coordinates in a
+fixed-degree extension; this field is only a point-label
+container. For a subset `H` of the sampled base, define
+the formal product
+
+`F_(T,H)(Z)=prod_(A subset H, |A|=m-1,
+                     L_T(-A) effective of degree 1)
+                 (Z-tau(R_A))`,
+
+where `R_A` is the unique rational residual point and an
+empty product is one. Its degree may be `p^(1-o(1))` even
+on a unique positive input, so constructing its expanded
+coefficients fails the work bound. Suppose instead that an
+algorithm returns **only**
+`F_(T,H)(tau(P))`, equivalently its residue modulo
+`Z-tau(P)`, in `p^o(1)` total work for every queried
+`H` and rational `P` outside `H`. Then its answer is zero
+exactly when some `(m-1)`-subset of `H` completes with
+`P` to a valid distinct `m`-point representation. The
+injection makes this equivalence exact, including empty
+instances. [pcc:unverified]
+
+For any current base `B`, test each `P_i in B` with
+`H=B\{P_i}`. The OR of those `|B|` scalar norm tests is
+an exact membership decision for `B`. Starting from a
+positive base, delete points one at a time whenever the
+decision remains positive; a minimal remaining base is a
+single size-`m` witness, which can be checked by Jacobian
+arithmetic. The initial decision handles empty targets.
+At most `O(K^2)` norm calls and polylogarithmic auxiliary
+work preserve a `p^o(1)` bound. This is a **conditional
+reduction**, not an implemented inverter: computing the
+large product by listing its degree-`p^(1-o(1))`
+residual factors, or by constructing a quotient algebra of
+that dimension, fails the oracle's own work gate. The
+missing operation is a compact, target-conditioned norm
+evaluation with a positive-and-empty correctness proof.
+[pcc:unverified]
+
 The **proper-principal-minor filtration** of this additive
 matrix has no forced early zero at a regular unique witness.
 For its `m x d` evaluation submatrix `E_S`, suppose
