@@ -13,7 +13,11 @@ use serde_json::json;
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
-    assert_eq!(args.len(), 4, "usage: sha2_sfs_local27 ARM SEED_U64 CONFLICT_BUDGET");
+    assert_eq!(
+        args.len(),
+        4,
+        "usage: sha2_sfs_local27 ARM SEED_U64 CONFLICT_BUDGET"
+    );
     let arm = args[1].as_str();
     let seed: u64 = args[2].parse().expect("seed_u64");
     let budget: u64 = args[3].parse().expect("conflict budget");
@@ -39,7 +43,10 @@ fn main() {
         let h: [u64; 8] = bytes_to_words(&c.chaining, 32).try_into().unwrap();
         let m1: [u64; 16] = bytes_to_words(&c.m1, 32).try_into().unwrap();
         let m2: [u64; 16] = bytes_to_words(&c.m2, 32).try_into().unwrap();
-        (Some(verify(&p, c)), Some(direct_collides(&p, 14, &h, &m1, &m2)))
+        (
+            Some(verify(&p, c)),
+            Some(direct_collides(&p, 14, &h, &m1, &m2)),
+        )
     } else {
         (None, None)
     };
