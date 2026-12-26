@@ -1,0 +1,158 @@
+{
+  "branch": "research/prime-quantum-period-finding-classical-sim-ec-20261225",
+  "closed_utc": "2026-12-26T14:39:15+00:00",
+  "commands": [
+    {
+      "argv": [
+        "timeout",
+        "30",
+        "research/prime_field_quantum_period_finding_classical_sim_ec_20261225/native/target/release/prime_quantum_period_finding_sim",
+        "--seeds",
+        "research/prime_field_quantum_period_finding_classical_sim_ec_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-quantum-period-finding-classical-sim-ec/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T14:35:55+00:00",
+      "wall_s": 0.233
+    }
+  ],
+  "commit": "909241a671941705b57d0849b855f9dd78867c80",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T14:35:54+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-quantum-period-finding-classical-sim-ec"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1435Z-prime-quantum-period-finding-classical-sim-ec",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "simon_quantum_ols",
+      "note": "Panel 1A Simon H^n quantum query log2 OLS slope in n (32/32 verified vs classical 0.5195)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.204814
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "shor_max_offridge_prob",
+      "note": "Panel 1B Shor 2D-QFT max off-ridge probability across 16/16 real prime-order E(F_p) curves",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 3.171e-33
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "full_dft_oracle_ols",
+      "note": "Panel 2A classical full-table 2D-DFT oracle ops OLS slope (16/16 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "linear_phase_ols",
+      "note": "Panel 2B classical F_p^+ linear-phase O(1) control OLS slope (24/24 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "subbirthday_max_snr_dev",
+      "note": "Panel 3A max |SNR - 1.0| across 1,046 collision-free fibers on 28/28 cold 12..18b curves (0/28 solves)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "mps_min_entropy_ratio",
+      "note": "Panel 3B min S_vN / log2(N) across 16/16 prime-order curves saturating Schmidt rank chi = N",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "rho_ops_ols",
+      "note": "Panel 4 W=16 negation Pollard rho ops OLS across 112/112 verified solves on 28 curves (12..18b)",
+      "reference": 0.5,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.617697
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end Rust zero-dep probe wall time (Panels 1-4)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.233
+    }
+  ],
+  "problem": "ecdlp:prime-quantum-period-finding-classical-sim-ec",
+  "raw": [
+    {
+      "bytes": 45941,
+      "path": "benchmarks/20261225-prime-quantum-period-finding-classical-sim-ec/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/db/dbe4c123fa09c4f60ecc70ac02ff4d961cec9103339dc0ae1ec0a14fb84ecda5",
+      "sha256": "dbe4c123fa09c4f60ecc70ac02ff4d961cec9103339dc0ae1ec0a14fb84ecda5",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_quantum_period_finding_classical_sim_ec_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_quantum_period_finding_classical_sim_ec_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-quantum-period-finding-classical-sim-ec",
+  "status": "measured",
+  "summary": "Wave 100C CLOSED_OBSTRUCTED_CLASSICAL_SIM_WALL: Simon 32/32 (OLS 0.205 vs 0.519), Shor 2D-QFT 16/16 (off-ridge <= 3.17e-33), Full-DFT 16/16 (OLS 2.00), LinPhase 24/24 (OLS 0.00), Sub-Bday 28/28 cf (1,046 fibers, max|SNR-1|=0.0, 0/28 solves), MPS chi=N 16/16 (S_vN/log2N=1.000), Rho 112/112 (640 B RAM), 195 Core Lean 4 theorems (0 sorry).",
+  "validation": null
+}
