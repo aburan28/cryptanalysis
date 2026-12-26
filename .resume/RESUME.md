@@ -145,12 +145,39 @@ Positive-only fixed-base reduction: a coordinate-input solver with a known per-c
 Worktree /workspace/fixed-genus-unique-thinning-20261225, branch codex/hasse-multiplicity-followon-20261225, draft PR #3485 at https://github.com/isogeny-labs/cryptanalysis/pull/3485, stacked on PR #3447. The determinant and incidence results were pushed through 183e054fe8; false-seed screens at 7f9d709a2b and 2d7d86a795; Hasse-jet screen at 546f01e7ac; signed-panel classifier at d18654c910 and its O_g(log p) improvement at caeb3c6d2f; proper rank-drop ladder at ea4a35e6d9. The near-injective penultimate residual-point result and conditional reduction from leave-one-out residual norm evaluation to exact membership and witness extraction were pushed at b81b0c5f61 and appended to draft PR #3485. Focused prose lint, diff check, and local research gate passed. No positive-and-empty subset-search algorithm is known. All new mathematical statements are prose-marked unverified, not Lean-formalized.
 
 ## Next steps
-1. Pursue lead 1: a target-conditioned compact join of partial sums against the union of kernel fibers, including an empty-case certificate. It must beat the p^(-(g-1)+o(1)) good-seed precision of an incidence-uniform seed oracle, as well as the p^(g+o(1)) direct d-subset frontier. Charge Riemann--Roch setup, list creation, filtering, and verification. Exact linear buckets have index at least p and are too coarse for p^o lists.
-2. Pursue a complete coordinate-aware bounded-digit inverter, starting with a Hermite-Pade or confluent-jet algorithm that enforces the exact small zero divisor rather than only its Cartier residues or prefix rank. The target budget is poly(B,H)*2^O(B)=p^o on positive and empty calls, including all degrees, setup, extraction and verification; direct meet-in-middle costs p^(g/2+o). The F_p target-coefficient oracle is enough for the restricted prime-cyclic full cycle because hidden unique-hit rows ensure rank; construct it or find a distinct interface. For generic J, prove or refute full rank of B+C shared-pool columns with known-scalar right sides, beyond the separate projection ranks, and handle components without a prime factor ell>H. Also test the fixed-index generalized-Hamming-weight route on reduced K=L*f binary schedules and continue scrutiny of the all-fixed-r pattern-rank moment derivation. If an experiment is needed, freeze and push protocol, code, seed manifest, and pre-run checkpoint first.
-3. Continue the full generic prime-field fixed-genus goal. Do not claim a subexponential algorithm from incidence geometry alone.
+1. Owner actions needed (blocking):
+   a. **GitHub Actions budget** — exhausted since ~21:26Z Dec 19; every
+      workflow fails with "Actions budget is preventing further use" on
+      main and on this branch. Raise/reset it (org Settings → Billing),
+      then merge PR #3093 (`gh pr merge 3093 --merge --match-head-commit
+      <head>`; ruleset requires 3 checks, all budget-blocked).
+   b. Submission handle for ecdlp.live (needed when d is found).
+   c. Whether past rounds' Q are submittable (rounds drop daily; the API
+      exposes no history route) — decides whether we grind one fixed round.
+   d. Budget / fleet size for the solve: $152k-$271k GPU time at the
+      current kernel speed (5090 W=16, 2.91e9 steps/s); a 2x kernel
+      improvement halves it. Kernel restructuring (register-resident walk
+      state) is the open lever; the unroll attempt was negative.
+2. After #3093 merges: follow-up PR with docs/session-logs/2026-12-20.md
+   (written, untracked in this worktree), the fleet launcher (create-retry
+   + health probe + baked worker image), and the v1→v2 migration of
+   fleet.py / cairn_queue.py.
+3. When d is found: sign `ecdlp.live|v1|curve125|<round>|<handle>` ECDSA-
+   SHA256 P1363 low-s with the curve125 parameters; POST /api/submissions
+   (>= 2^60 work → 202 pending_validation + offline bundle).
+4. Tick the ACTIVE.md line when the challenge is actually broken.
 
-## Runs in flight
-None. No experiment was launched for the additive-span correction.
+## Stop / success conditions
+- Success = recovered d with [d]G == Q verified by the library's scalar
+  multiplication, plus (optionally) an accepted ecdlp.live submission.
+- Stop = owner stops/pauses, or a GPU co-tenant job finishes and the run
+  is re-planned around it.
+
+## Spec
+Migrate the exact-parameter ECC2K-130 SAC 2020 index-calculus Rust work from the mistakenly used `aburan28/cryptanalysis` draft PR #4 to a draft PR in `isogeny-labs/cryptanalysis`. Preserve all frozen protocol/seed/receipt commits. This is a public GF(2^131) challenge, not a prime-field curve. The longer relation-finding goal remains open until blinded ordinary-target witnesses, independent group/signed-row replay, rank and full costs exist; no scalar or subexponential claim without proof.
+
+## State
+Worktree `/workspace/scratch/cryptanalysis-isogeny`, branch `codex/ecc2k130-isogeny-port-20261226`, based on `isogeny-labs/main` b94044803. The 183-commit research branch was merged locally with no merge commit yet. Conflicts in this resume and `docs/ACTIVE.md` kept organization main content; `suite/src/cryptanalysis/ecc2k130_index_calculus.rs` combined current main's Hamming survey with the branch's projected weight-two base. `docs/ACTIVE.md` names draft PR #3567 in `isogeny-labs/cryptanalysis`. `.gitattributes` disables whitespace checks for byte-exact ECC2K-130 stdout; staged diff whitespace check passes. Required focused Rust control and quality gates are next. The organization checkpoint was pushed to `origin` under `checkpoints/cryptanalysis/codex__ecc2k130-isogeny-port-20261226`; an earlier checkpoint accidentally went to `aburan28` before the remotes were corrected. `origin` is now isogeny-labs. GitHub Actions on both repositories recently showed startup failure/billing lock, so check required gates before claiming CI status. No new ordinary query is authorized by this migration.
 
 ## Stop and success conditions
-Success requires a complete proof of expected p^{o(1)} end-to-end work for generic fixed genus over growing prime fields. A compact state representation, toy graph result or local test does not satisfy this. Keep the goal active.
+Migration succeeds when the combined branch builds, focused ECC2K-130 controls pass, a draft PR targets `isogeny-labs/cryptanalysis:main` with accurate scope/evidence, and the mistaken personal-repository PR is retired. The broader relation goal remains unresolved with zero verified ordinary-target rows and no ECC2K-130 logarithm. Stop this migration if a merge defect or repository gate cannot be resolved; retain the exact blocker and local checkpoint.

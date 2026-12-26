@@ -1,0 +1,3 @@
+six_lowered_xors=3933 added_clauses=16096
+six_circuit vars=185850 clauses=529147 xors=9181
+six_fixed_control_total_s=10.821

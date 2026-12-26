@@ -1,0 +1,39 @@
+{
+  "constructed_seeds_hex": [
+    "3",
+    "83",
+    "8b",
+    "8001",
+    "8003"
+  ],
+  "constructed_target_x_hex": "d806012ff43acd4cce0aa09ab7b040dc",
+  "controls_s": 0.007634482,
+  "frobenius_bits_checked": 131,
+  "negative_s": 6.229184264,
+  "negative_status": "unsat_fixed_wires",
+  "positive_counts": {
+    "clauses": 873626,
+    "vars": 281087,
+    "xors": 15127
+  },
+  "positive_s": 11.155970932,
+  "positive_short_xor_lowering": {
+    "clauses_added": 23406,
+    "rows": 5391
+  },
+  "positive_status": "sat_group_s6_signed_row_verified",
+  "public_counts": {
+    "clauses": 873626,
+    "vars": 281087,
+    "xors": 15127
+  },
+  "public_setup_s": 2.535155711,
+  "public_short_xor_lowering": {
+    "clauses_added": 23406,
+    "rows": 5391
+  },
+  "schema": "ecc2k130.cyclic_window_control/v1",
+  "total_s": 20.148906516,
+  "toy_masks_checked": 128,
+  "window": 22
+}

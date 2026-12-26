@@ -1,0 +1,13 @@
+id=blind-2 setup_s=3.543699 vars=214464 clauses=608528 xors=11836
+id=blind-2 lowered_xors=4142 added_clauses=18230 conversion_s=0.077331
+sat_telemetry elapsed_s=0.004 phase=cnf phase_s=0.000 progress=0/20 decisions=0 conflicts=0 clause_visits=0 xor_passes=0 xor_row_ops=0 xor_row_scans=0 cnf_ns=0 xor_ns=0
+sat_telemetry elapsed_s=1.005 phase=xor-pivot phase_s=0.387 progress=3815288/140090896 decisions=0 conflicts=0 clause_visits=0 xor_passes=1 xor_row_ops=30025 xor_row_scans=0 cnf_ns=6500 xor_ns=0
+sat_telemetry elapsed_s=2.007 phase=xor-pivot phase_s=1.389 progress=39583680/140090896 decisions=0 conflicts=0 clause_visits=0 xor_passes=1 xor_row_ops=89266 xor_row_scans=0 cnf_ns=6500 xor_ns=0
+sat_telemetry elapsed_s=3.009 phase=xor-pivot phase_s=2.391 progress=68704336/140090896 decisions=0 conflicts=0 clause_visits=0 xor_passes=1 xor_row_ops=157917 xor_row_scans=0 cnf_ns=6500 xor_ns=0
+sat_telemetry elapsed_s=4.009 phase=xor-pivot phase_s=3.391 progress=99434236/140090896 decisions=0 conflicts=0 clause_visits=0 xor_passes=1 xor_row_ops=232609 xor_row_scans=0 cnf_ns=6500 xor_ns=0
+lazy_target_root activation=1 roots=2 guard=5 clauses=191
+sat_telemetry elapsed_s=5.012 phase=xor-pivot phase_s=0.121 progress=97552312/140090896 decisions=32 conflicts=0 clause_visits=27776 xor_passes=2 xor_row_ops=285654 xor_row_scans=11836 cnf_ns=8845432 xor_ns=4874423391
+sat_telemetry elapsed_s=6.013 phase=xor-scan phase_s=0.009 progress=5120/11836 decisions=32 conflicts=0 clause_visits=58472 xor_passes=13 xor_row_ops=328751 xor_row_scans=136776 cnf_ns=16956040 xor_ns=5973426391
+sat_telemetry elapsed_s=7.013 phase=xor-scan phase_s=0.024 progress=9472/11836 decisions=64 conflicts=0 clause_visits=59296 xor_passes=40 xor_row_ops=328751 xor_row_scans=429638 cnf_ns=17454636 xor_ns=6957349524
+sat_telemetry elapsed_s=8.014 phase=xor-pivot phase_s=0.010 progress=9728/11836 decisions=320 conflicts=7 clause_visits=65153 xor_passes=70 xor_row_ops=337245 xor_row_scans=666918 cnf_ns=19783441 xor_ns=7975070465
+id=blind-2 solver_stats=SolverStats { decisions: 3264, conflicts: 100, restarts: 0, propagations: 51468, xor_passes: 162, xor_propagations: 1161, xor_conflicts: 100, xor_repivots: 190067, learnt_clauses: 99, xor_row_ops: 337245, xor_row_scans: 666918, xor_reason_lits: 116594, clause_visits: 76147, clause_lit_visits: 42208, analyze_lit_visits: 5688, learnt_lits_raw: 5641, learnt_lits_kept: 5641, ns_propagate_clauses: 28821201, ns_propagate_xors: 8596306627, ns_analyze: 9670104, ns_minimize: 8436429, ns_reduce_db: 0, conflict_level_sum: 13060, max_level: 131 }

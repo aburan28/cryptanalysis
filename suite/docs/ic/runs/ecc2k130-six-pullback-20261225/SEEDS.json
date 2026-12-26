@@ -1,0 +1,18 @@
+{
+  "schema": "ecc2k130.six_pullback_seed_manifest/v1",
+  "study_id": "ecc2k130/six-pullback/v1",
+  "master_seed_hex": "656363326b3133302f7369782d70756c6c6261636b2f7631",
+  "master_seed_width_bits": 192,
+  "master_seed_encoding": "UTF-8 bytes of study_id",
+  "target_streams": [
+    {"target_id": "blind-0", "tag": "ecc2k130/six-pullback/v1/0", "replicate_id": 0},
+    {"target_id": "blind-1", "tag": "ecc2k130/six-pullback/v1/1", "replicate_id": 1}
+  ],
+  "derivation": "For each tag, hash UTF-8 tag + '/' + ASCII decimal counter starting at 0 with SHA-256; interpret the low 131 digest bits as little-endian x and scan counters until a rational lift with nonzero cofactor projection is found.",
+  "target_generator": "SHA-256 via Rust sha2 0.10; deterministic counter scan; no PRNG",
+  "solver_randomness": "None requested; deterministic default branching, no phase scrambling",
+  "constructed_control": "Ascending five-bit window scan from tail=1; no PRNG",
+  "shared_streams": "The exact public target coordinates are shared by all four torsion branches; branch index is not part of target derivation.",
+  "attempts_per_branch": 1,
+  "retries": 0
+}

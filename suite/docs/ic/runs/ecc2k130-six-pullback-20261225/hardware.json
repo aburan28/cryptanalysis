@@ -1,0 +1,21 @@
+{
+  "schema": "ecc2k130.six_pullback_host/v1",
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "architecture": "x86_64",
+  "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "exposed_affinity_cpus": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "cpu_quota_period_usec": "400000 100000",
+  "memory_limit_bytes": 17179869184,
+  "rustc": "rustc 1.88.0 (6b00bc388 2025-06-23)",
+  "affinity": "default inherited",
+  "numa_policy": "default; one exposed node",
+  "co_runners": "not measured",
+  "page_placement": "not measured",
+  "cpu_stat_after_queries": "usage_usec 111428219527\nuser_usec 105508085639\nsystem_usec 5920133888\nnice_usec 0\nnr_periods 539603\nnr_throttled 52183\nthrottled_usec 313886163\nnr_bursts 0\nburst_usec 0"
+}

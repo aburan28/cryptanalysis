@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/workspace/.cargo/bin/cargo",
+    "+1.88.0",
+    "build",
+    "--release",
+    "--bin",
+    "ca-icx"
+  ],
+  "returncode": 0,
+  "wall_s": 346.2503618019982,
+  "child_user_s": 920.257239,
+  "child_sys_s": 33.819089,
+  "peak_child_rss_kb": 4059924,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "015e1c7d6c213dc795498a278f94bd4d8648eba3a1b1968242a4300758533c6a"
+}

@@ -1,0 +1,22 @@
+{
+  "generation_s": 0.006373182,
+  "generator": "SHA-256(tag/counter), low 131 bits little-endian, first rational canonical lift, [4] projection",
+  "schema": "ecc2k130.dual_endpoint_panel/v1",
+  "seed_manifest_sha256": "d69fdc0ab34aa90dc6da75cc080d7fb5309dc593ceb091201179493f704c2898",
+  "targets": [
+    {
+      "hash_counter": 0,
+      "id": "blind-0",
+      "tag": "ecc2k130/dual-endpoint/v1/0",
+      "x_hex": "6ac2036b65b73ec9ac1038881b3dfe51b",
+      "y_hex": "1953c606ad79d3b00228697fb67acb1b9"
+    },
+    {
+      "hash_counter": 1,
+      "id": "blind-1",
+      "tag": "ecc2k130/dual-endpoint/v1/1",
+      "x_hex": "28ae155507c1720a2c32b201c8a0bb78d",
+      "y_hex": "2418a87647e60b0181290dddfedeaccde"
+    }
+  ]
+}
