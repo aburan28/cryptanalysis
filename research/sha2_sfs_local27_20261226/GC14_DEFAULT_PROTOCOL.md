@@ -1,0 +1,7 @@
+# Alternate-order carry-aware search
+
+Adaptive exploratory protocol frozen before execution; `[pcc:unverified]`. Prior StepOrder searches with seed 1 and seed 2 reached wall budgets without a pair. This probe changes only the phase-1 ordering to the solver's `Default` order, which randomizes state-bit priorities by seed at each restart. It tests a different search heuristic, not an independent success rate.
+
+Use `suite/examples/sha2_sfs_gc14_mod_default.rs` and the carry-aware core of [GC14_MOD_PROTOCOL.md](GC14_MOD_PROTOCOL.md), copied byte-for-byte into the pinned `b1de2d6d3b8c82b835af6dd78cef1a0d6bc2246d` study checkout. Build release with locked dependencies. Run the 9-step positive control, then the same 14-step `{4,12,13}` target with shared free chaining, `W4=(0,0x27f42515)`, A equality except 4,5, E equality except 4..9, and exact modular `dA5=dE9=delta`, `dW12=dW13=-delta`. Each call has `seed=1`, `max_decisions=1,000,000`, `wall_seconds=120`, `DecisionOrder::Default`, one worker and otherwise default options. `StdRng` uses locked `rand 0.8.8` / `rand_chacha 0.3.1`. Apply an external 300-second wall cap and retain stdout, stderr and exit. Pin source and binary hashes in a committed manifest before running.
+
+The positive control must return a direct and IR-verified pair. A target pair must pass the same 14-step checks, then independent Python and Rust checks for 27-step collision and 28-step divergence. A wall-budget result gives no infeasibility claim. A root contradiction applies only to this exact template.
