@@ -132,12 +132,72 @@ def svg(d):
     return "\n".join(s)
 
 
+def pdf(d):
+    try:
+        from reportlab.lib import colors
+        from reportlab.lib.pagesizes import letter
+        from reportlab.lib.styles import getSampleStyleSheet
+        from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+    except ImportError:
+        print("reportlab not installed: skipping report.pdf (report.svg still written)")
+        return
+    styles = getSampleStyleSheet()
+    doc = SimpleDocTemplate(str(HERE / "report.pdf"), pagesize=letter)
+    story = [
+        Paragraph("Distinguished-point precomputation time\u2013memory tradeoff (toy)", styles["Title"]),
+        Paragraph(
+            f"van Oorschot\u2013Wiener distinguished-point collision search on "
+            f"{len(d['curves'])} generic prime-order toy curves (n ~ 2^{d['bits']}, "
+            f"DP rate 2^-{d['dp_bits']}), {d['targets_per_row']} planted targets per row, "
+            f"every solve verified [d]G==Q (all_verified={d['all_verified']}). Online cost A "
+            f"is total group operations per target; the baseline is a matched DP rho (empty "
+            f"table) at the sqrt(pi n/2) floor. 95% bootstrap CIs.",
+            styles["BodyText"],
+        ),
+        Paragraph(
+            "<b>Reading:</b> the sqrt(n) floor is real (a table with P &lt; sqrt(n) barely "
+            "helps); large precomputation drives A to ~2% of the floor (34\u201361x vs matched "
+            "rho); a same-size <i>sterile</i> table gives no speedup (control stays at the "
+            "floor). Honest limit: A*P/n is not scale-invariant at toy size (sub-linear "
+            "returns at large P) \u2014 the measured relationship is reported, the idealized "
+            "A*P=n law is not claimed.",
+            styles["BodyText"],
+        ),
+        Spacer(1, 10),
+    ]
+    head = ["n", "sqrt(n) floor", "P (offline)", "W (DPs)", "A (online)", "A/floor",
+            "speedup", "ctrl/floor"]
+    data = [head]
+    for c in d["curves"]:
+        fl = float(c["sqrt_floor"])
+        for r in c["rows"]:
+            a = float(r["online_mean"])
+            data.append([
+                str(c["n"]), f"{fl:.0f}", str(r["precompute_steps"]), str(r["table_size"]),
+                f"{a:.1f}", f"{a/fl:.3f}", f"{r['speedup_vs_matched_rho']}x",
+                f"{float(r['control_mean'])/fl:.2f}",
+            ])
+    t = Table(data, hAlign="LEFT")
+    t.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#2f6f9f")),
+        ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+        ("GRID", (0, 0), (-1, -1), 0.5, colors.grey),
+        ("FONTSIZE", (0, 0), (-1, -1), 7.5),
+        ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#f2f4f8")]),
+    ]))
+    story.append(t)
+    doc.build(story)
+
+
 def main():
     d = json.loads(DATA.read_text())
     summary(d)
     out = HERE / "report.svg"
     out.write_text(svg(d))
     print(f"\nwrote {out}")
+    pdf(d)
+    if (HERE / "report.pdf").exists():
+        print(f"wrote {HERE / 'report.pdf'}")
 
 
 if __name__ == "__main__":

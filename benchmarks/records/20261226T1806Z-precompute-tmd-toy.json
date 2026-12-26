@@ -1,0 +1,103 @@
+{
+  "branch": "research/certicom-screen-precompute-20261226",
+  "closed_utc": "2026-12-26T18:08:57+00:00",
+  "commands": [
+    {
+      "argv": [
+        "./research/precompute_tmd_20261226/native/target/release/precompute_tmd",
+        "--out",
+        "benchmarks/20261226-precompute-tmd/data/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T18:06:38+00:00",
+      "wall_s": 13.075
+    }
+  ],
+  "commit": "16ae5cd1db8def971a02ff33f477a83a763419c5",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T18:06:31+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261226-precompute-tmd"
+  ],
+  "host": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cpus_online": 4,
+    "hostname": "vm",
+    "isolation": "unstated",
+    "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39"
+  },
+  "id": "20261226T1806Z-precompute-tmd-toy",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 3,
+      "name": "speedup_vs_matched_rho_full_table",
+      "note": "per-target online speedup of a P~1e5 precomputed table vs matched DP rho; geomean over 3 curves, spread=per-curve range",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        34.187,
+        60.831
+      ],
+      "unit": "ratio",
+      "value": 43.977
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 3,
+      "name": "full_table_online_over_sqrtn_floor",
+      "note": "full-table online cost A as a fraction of sqrt(pi n/2); <1 means precomputation beats the single-target rho floor",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.0169,
+        0.0277
+      ],
+      "unit": "ratio",
+      "value": 0.0169
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 15,
+      "name": "sterile_control_over_floor",
+      "note": "NEGATIVE CONTROL: a same-size fabricated table leaves online cost at the floor (~1.0) at every P -> no speedup from a bogus table; mean over all 15 sweep rows",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.83,
+        1.186
+      ],
+      "unit": "ratio",
+      "value": 1.001
+    }
+  ],
+  "problem": "ecdlp:prime-dp-precomputation-tmd-tradeoff",
+  "raw": [
+    {
+      "bytes": 4713,
+      "path": "benchmarks/20261226-precompute-tmd/data/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/a6/a65a464935775c973e65dcd73e8d531df963efb48e13c78161828a6cb58a5041",
+      "sha256": "a65a464935775c973e65dcd73e8d531df963efb48e13c78161828a6cb58a5041",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "benchmarks/20261226-precompute-tmd/report.pdf",
+    "png": [],
+    "svg": [
+      "benchmarks/20261226-precompute-tmd/report.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "precompute-tmd-toy",
+  "status": "measured",
+  "summary": "DP precomputation TMD on 3 generic prime-order toy curves (n~2^20): online cost falls to ~2% of the sqrt(n) floor at P~1e5 (34-61x vs matched rho); the sqrt(n) floor is real; sterile table gives no speedup. A*P/n not scale-invariant at toy size (reported, not claimed as A*P=n).",
+  "validation": "benchmarks/20261226-precompute-tmd/VALIDATION.md"
+}
