@@ -8,6 +8,13 @@ representation with constant probability. It does not implement the
 long-sum inversion oracle or improve the discrete-logarithm exponent.
 [pcc:unverified]
 
+A later pattern-rank argument bounds every fixed factorial moment
+of the representation count by `p^o(1)` on the polylogarithmic
+random-base schedule. This makes reduction modulo `p` an exact
+membership test on typical bases **if** its group-algebra target
+coefficient can be evaluated quickly; that evaluator remains open.
+[pcc:unverified]
+
 ## Statement
 
 Fix `g >= 2`. Let `C/F_p` be a smooth genus-`g` curve with a rational base
@@ -2334,25 +2341,113 @@ multiplicity cap. Write `X_B(T)` for the number of size-`m`
 representations of `T` on base `B`. If, for one fixed integer
 `r>g`, the random-base/uniform-target factorial moment obeyed
 
-`E_(B,T)[(X_B(T))_r]=O_g(1)`,
+`E_(B,T)[(X_B(T))_r]=p^o(1)`,
 
 then Markov and `N=p^(g+o(1))` would give
 
 `Pr_B(max_T X_B(T)>=p)
- <= N*O_g(1)/(p)_r=p^(g-r+o(1))=o(1)`.
+ <= N*p^o(1)/(p)_r=p^(g-r+o(1))=o(1)`.
 
 On such a base every subbase also has fewer than `p`
 witnesses at every target, so one `F_p` coefficient per
 deletion would decide membership exactly. The existing
 pair-collision calculation controls only `r=2`, too weak
-for this union bound when `g>=2`. A route to test the
-`r=g+1` hypothesis is to classify ordered witness tuples
-by their private indices: when each subset has at least
-`2g+2` indices absent from all other subsets, conditioning
-on shared points and using curve-character mixing bounds
-their joint target probability by `(1+o(1))/N^r`.
-Tuples lacking those private blocks need a separate count
-and probability bound; none is proved here. [pcc:unverified]
+for this union bound when `g>=2`. The pattern-rank argument
+below reaches every fixed `r` under the polylogarithmic-base
+schedule, including `r=g+1`. [pcc:unverified]
+
+### All fixed witness-count moments from pattern rank
+
+The high-moment cap above in fact has a fixed-genus route for
+**every fixed** `r`, both hyperelliptic and non-hyperelliptic.
+Work with `K` independent uniform curve points, with
+`m=o(log p)`, `K=p^o(1)`, and `M=binom(K,m)=O(N)`.
+A `k`-fold sum of independent sampled point classes is
+pointwise `(1+O_g(p^(-1)))/N`-uniform whenever
+`k>=h=2g+2`: the curve-character bound gives
+`1/N+O_g(p^(-k/2))`. This is a pointwise threshold,
+stronger than the pair-collision threshold. [pcc:unverified]
+
+Fix an ordered `r`-tuple of distinct size-`m` subsets
+`S_1,...,S_r`. Partition the sampled indices by their
+nonzero membership patterns `v in {0,1}^r`, and let `n_v`
+be each cell size. Call a pattern large when `n_v>=h`.
+The small cells contain together at most
+`H=(2^r-1)*(h-1)=O_(g,r)(1)` indices. Let `q` be the rank
+over `Q` of the large pattern vectors, and select `q`
+independent large vectors `v_1,...,v_q`. Their cell sums
+`Y_1,...,Y_q` are independent and each pointwise at most
+`(1+O_g(p^(-1)))/N`. Conditional on all other cells, the
+`r` subset sums are an affine image of these `q` variables
+under the integer `r x q` matrix with columns `v_j`.
+[pcc:unverified]
+
+Some `q x q` minor of that matrix has nonzero integer
+determinant `D`, with `|D|<=r!`. Its kernel on
+`J(F_p)^q` is contained in `J(F_p)[D]^q` by the adjugate
+identity and hence has at most `|D|^(2gq)=O_(g,r)(1)`
+elements. Thus for any fixed target `T`, the probability
+that all `r` subset sums equal `T` is at most
+`O_(g,r)(N^(-q))`. This remains true when `T` is uniform.
+If `q=0`, all subset indices lie in the `H` small cells,
+impossible for `m>H`; hence only `1<=q<=r` occurs
+asymptotically. [pcc:unverified]
+
+For example, the three pair-only patterns
+`(1,1,0),(1,0,1),(0,1,1)` have full rank three and
+determinant `-2`. Their map can have a two-torsion kernel,
+but its size is at most `2^(2g)`, independent of `p`.
+[pcc:unverified]
+
+There are at most `M^q*p^o(1)` such `r`-tuples of rank
+`q`. Indeed choose `q` subset rows whose coordinate
+projection is injective on the span of the large patterns;
+there are at most `binom(r,q)*M^q` choices. Every large
+pattern has a one in at least one chosen row, so all its
+indices lie in the union of those `q` subsets, of size at
+most `q*m`. Each of the remaining `r-q` subsets may use
+at most `H` indices outside that union; it has at most
+`2^(q*m)*sum_(j=0)^H binom(K,j)=p^o(1)` possible
+completions because `r,g` are fixed, `m=o(log p)`, and
+`K=p^o(1)`. Summing over the finitely many choices of
+selected rows preserves this bound. [pcc:unverified]
+
+Summing the probability bound over these tuples gives the
+fixed-`r` factorial-moment estimate
+
+`E_(B,T)[(X_B(T))_r]
+ <= sum_(q=1)^r O_(g,r)(M^q/N^q)*p^o(1)
+ =p^o(1)`
+
+whenever `M/N=O(1)`. Take `r=g+1` in the earlier Markov
+bound to obtain, conditional on a typical retained `K`,
+
+`Pr_B(exists T: X_B(T)>=p)=p^(-1+o(1))`.
+
+More generally, for any fixed `epsilon>0`, choose a fixed
+integer `r>g/epsilon`. The same Markov argument gives
+
+`Pr_B(max_T X_B(T)>=p^epsilon)
+ <=p^(g-epsilon*r+o(1))=o(1)`.
+
+Thus the maximum target multiplicity is `p^o_p(1)` on a
+random base, in the sense of every fixed positive exponent.
+This does not provide an explicit uniform subpolynomial cap
+with a specified failure rate while `r` grows with `p`.
+[pcc:unverified]
+
+The thinning count is typical with probability `1-o(1)`
+under the explicit schedule. Conditioning the iid sampled
+base to have distinct points also costs only `o(1)`.
+Consequently a typical random fixed-genus base has fewer
+than `p` representations for **every** target, and so do
+all its subbases. A hypothetical `p^o(1)` evaluator of the
+single coefficient in `F_p[J(F_p)]` would then give exact
+positive/empty decisions and greedy witness extraction on
+that typical base without masks or an auxiliary modulus.
+The moment estimate is a prose derivation; it does not
+construct the coefficient evaluator, an empty certificate
+for every possible base, or a DLP algorithm. [pcc:unverified]
 
 For fixed base `B` of `K` indexed points define the weighted
 polynomial over `F_p`
@@ -2383,9 +2478,13 @@ promise-preserving deletion argument above recovers that
 witness with `K+1` coefficient calls. The random-base moment bound
 gives a fixed thinned base with a constant fraction of unique
 targets, enough for a conditional relation oracle that may
-skip other targets. A zero modular count on the full base is
-not an empty certificate when the witness count is divisible
-by the coefficient characteristic.
+skip other targets. The stronger pattern-rank moment bound
+above makes the `F_p` coefficient an exact membership test on
+**all** targets and subbases of a typical random base, still
+conditional on computing the coefficient. On an arbitrary
+base, zero modular count is not an empty certificate when
+the witness count is divisible by the coefficient
+characteristic.
 [pcc:unverified]
 
 Choose `t=ceil(2^m*(K*log 2+log N+c*log p))`
