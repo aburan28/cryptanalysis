@@ -263,7 +263,6 @@ def main():
     a = args()
     ic_bench(a.ref, a.since)
     ic_native_walk_evidence(a.ref, a.since)
-    prime_m6_onepin_lattice_evidence(a.ref, a.since)
     m31_relation_lead_evidence(a.ref, a.since)
     m31_e2e_evidence(a.ref, a.since)
     ecc2k130_runs(a.ref, a.since)
