@@ -63,10 +63,10 @@ verified through the IR, the crate `u32` reference and a standalone SHA-256.
 
 ## Next discriminating step
 
-- **Action:** retain branch refutations across ordinary restarts in
-  `characteristic_search`, or add structural constraints that reduce the
-  14-step `{4,12,13}` exact-solver search space. If a local solution appears,
-  apply the `W_4` / `E_11` post-processing described in `dense_lc.rs`.
+- **Action:** add structural constraints that reduce the 14-step
+  `{4,12,13}` search space, or retain refutations during the eager-sign
+  characteristic search. If a local solution appears, apply the `W_4` /
+  `E_11` post-processing described in `dense_lc.rs`.
 - **Inputs and controls:** control: the same tooling must reproduce the
   25-step path of `dense_lc.rs`.
 - **Execution limits and stop condition:** under 4 GB RSS, shared 4-core host.
@@ -119,3 +119,9 @@ verified through the IR, the crate `u32` reference and a standalone SHA-256.
   verdict or model was produced. See `GC14_NO_PHASE_RESTART_REPORT.md`,
   `GC14_Z3_REPORT.md` and `GC14_Z3_SUFFIX_REPORT.md` in
   `research/sha2_sfs_local27_20261226/`.
+- 2026-12-26: an opt-in cache of fully refuted phase-1 assignments passed a
+  focused matching test, but a strict-phase-order probe failed its 9-step
+  positive control at 120 seconds. The 14-step target never entered phase 2,
+  so no target no-good was learned or hit before its own 120-second budget.
+  This probe is uncalibrated for finding a pair and does not settle the path.
+  See `research/sha2_sfs_local27_20261226/GC14_LEARN_PHASE1_REPORT.md`.
