@@ -476,14 +476,12 @@ full relation rank and a scale anchor remain open.
 
 There is a **restricted cyclic-prime rank case**.
 Assume `J(F_p)=<G>` has prime order `ell=N>H`,
-and that a digit oracle can certify exactly which
-target instances have a unique `a` (rather than
-only return one witness on positive instances).
+and suppose a fast `F_p` target-coefficient oracle
+supports the interval extractor below.
 Fix a digit base with unique-target fraction
 `rho>=c>0` and any fixed shared shift pool. Draw
 `r` uniformly from `F_ell`, draw `b` uniformly from
-the shift digit box, and ask for the unique `a`
-satisfying
+the shift digit box, and query for `a` satisfying
 
 `sum_i a_i Q_i+sum_j b_j R_j=r*G`.
 
@@ -498,7 +496,7 @@ linear equation has a nonzero shift coefficient,
 at most `1/H` of the product set lies in it; if
 it uses only original-digit coefficients, at most
 `M/(rho*N*H)=O(1/H)` lies in it. Thus after
-`B+C` accepted unique rows, the full coefficient
+`B+C` unique-hit rows, the full coefficient
 matrix has rank `B+C` with probability
 `1-O((B+C)/H)=1-o(1)`. The known right sides `r`
 then determine all factor-base logs by linear
@@ -506,11 +504,15 @@ algebra. A further unique target representation
 would determine a requested DLP. [pcc:unverified]
 
 This is only a conditional rank theorem for the
-full-group prime cyclic case. An `F_p` coefficient
-oracle alone can return a witness without certifying
-uniqueness on a multiple-hit instance; an exact
-unique-hit filter or a suitable modular noncancellation
-proof would be needed to sample the distribution above.
+full-group prime cyclic case. The algorithm need not
+identify which accepted rows came from unique hits:
+those occur with probability `rho>=c`, never cancel
+modulo `p`, and their hidden subset has the full-rank
+distribution above. Other nonzero-coefficient trials
+may yield extra rows, each checked by group addition.
+A sufficiently large constant times `B+C` trials
+contains `B+C` unique-hit rows with probability
+`1-o(1)`; adding verified rows cannot lower rank.
 Generic Jacobians need not be cyclic or prime order,
 and the coefficient evaluator is still missing.
 No end-to-end `p^o(1)` algorithm follows.
@@ -519,27 +521,29 @@ No end-to-end `p^o(1)` algorithm follows.
 In that restricted prime-cyclic case the shift pool
 may be omitted entirely. Uniform known-scalar
 `r*G` already ranges over the whole Jacobian.
+Here certified `N` and generator `G` are part of the
+stated DLP input; deriving or certifying them if
+absent is an additional setup cost.
 For a random digit base, let `rho` be its fraction
 of uniquely represented targets. The supply bound
 gives `E[rho]>=1/4-o(1)`, so at least
 `1/7-o(1)` of bases have `rho>=1/8`. On any such
-base, accepted exact-unique relations
+base, the hidden unique-hit relations
 `sum_i a_i Q_i=r*G` have `a` uniform on the
 constant-density set `A_unique`. The same
-hyperplane count shows `B` accepted rows span
+hyperplane count shows `B` such rows span
 `F_N^B` with probability `1-O(B/H)=1-o(1)`.
 Their known `r` right sides determine all `B`
 factor-base logs. [pcc:unverified]
 
-For clarity, a **hypothetical** coefficient oracle
-that returns the exact integer count for every
-restricted digit box and target, with `p^o(1)`
-uniform setup-plus-query cost, would supply the
-needed unique-hit certification and the interval
-extractor above. Equivalently, its answer modulo
-one auxiliary prime `ell_aux>M=H^B` is exact,
-because every count lies in `[0,M]`; the modulus
-has `O_g(log p)` bits. With a capped
+For clarity, a **hypothetical** `F_p` coefficient
+oracle for every restricted digit box and target,
+with `p^o(1)` uniform setup-plus-query cost,
+suffices: a unique count is one modulo `p`, and
+binary interval queries extract a verified witness
+from any nonzero coefficient. No uniqueness
+certificate is required for relation collection.
+With a capped
 `O(B)`-trial relation batch, a constant fraction
 of fresh bases yield a full-rank system with
 constant probability. Resampling failed batches
@@ -552,14 +556,14 @@ digit representation occurs with probability
 verification. Cap failed target trials and restart
 the base batch, so every emitted logarithm is
 verified and expected total work remains `p^o(1)`
-**conditional on that exact oracle**. This is not
+**conditional on that modular oracle**. This is not
 an algorithm for generic Jacobians or an oracle
 construction. [pcc:unverified]
 
 The same supply and rank proof applies if the
 `Q_i` are independent uniform elements of an
 opaque prime-order group, where the nontrivial
-Fourier bound is `delta=0`. Therefore an exact
+Fourier bound is `delta=0`. Therefore a modular
 coefficient oracle with the stated `p^o(1)` cost
 using only generic-group operations would combine
 with this reduction to contradict the standard
