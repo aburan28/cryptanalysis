@@ -1387,6 +1387,31 @@ pub fn q_linearised_kernel_basis(
 /// Kernel basis of an `F_2`-linear map on `F_{2^n}` given by its action
 /// on the polynomial basis.
 fn kernel_basis_of(n: u32, image: impl Fn(&F2mElement) -> F2mElement) -> Vec<F2mElement> {
+    if n > 64 {
+        // The single-word path below discards every image bit above 63.
+        // Exact challenge fields need full-width image and preimage rows.
+        let mut pivots: Vec<Option<(BigUint, BigUint)>> = vec![None; n as usize];
+        let mut kernel = Vec::new();
+        for i in 0..n {
+            let basis = F2mElement::from_bit_positions(&[i], n);
+            let mut img = image(&basis).to_biguint();
+            let mut pre = BigUint::one() << i;
+            while !img.is_zero() {
+                let lead = (img.bits() - 1) as usize;
+                if let Some((pivot_img, pivot_pre)) = &pivots[lead] {
+                    img ^= pivot_img;
+                    pre ^= pivot_pre;
+                } else {
+                    pivots[lead] = Some((img.clone(), pre.clone()));
+                    break;
+                }
+            }
+            if img.is_zero() {
+                kernel.push(F2mElement::from_biguint(&pre, n));
+            }
+        }
+        return kernel;
+    }
     // Column i = F(z^i), packed into the low n bits of a u64.
     let mut rows: Vec<(u64, u64)> = Vec::with_capacity(n as usize);
     for i in 0..n {
@@ -1670,6 +1695,16 @@ fn poly_sort_key(p: &F2mPoly) -> (usize, Vec<BigUint>) {
 pub fn invariant_factors(kc: &KoblitzCurve) -> Vec<F2mPoly> {
     let n = kc.n;
     if kc.k == 1 {
+        // For the exact ECC2K-130 field, ord_131(2) = 130, so
+        // X^131 + 1 = (X + 1)(1 + X + ... + X^130). The latter is
+        // irreducible and cannot fit the u64 mask used by the toy path.
+        if n == 131 {
+            let one = F2mElement::one(n);
+            return vec![
+                F2mPoly::from_coeffs(vec![one.clone(), one.clone()], n),
+                F2mPoly::from_coeffs(vec![one; 131], n),
+            ];
+        }
         return all_factors_of_x_n_minus_1(n)
             .into_iter()
             .map(|mask| bitmask_poly(mask, n))
@@ -5414,6 +5449,41 @@ fn add_coordinate_domain(
     visit(solver, offset, ell, codes, &mut Vec::new());
 }
 
+/// Full-width version for an explicit orbit domain over a field wider than
+/// one machine word. In particular, ECC2K-130 x-coordinates must not be
+/// identified by their low 64 bits when constraining the S4 SAT model.
+pub(crate) fn add_coordinate_domain_big(
+    solver: &mut crate::cryptanalysis::sat::Solver,
+    offset: usize,
+    width: usize,
+    codes: &[BigUint],
+) {
+    fn visit(
+        solver: &mut crate::cryptanalysis::sat::Solver,
+        offset: usize,
+        bit: usize,
+        codes: &[BigUint],
+        prefix: &mut Vec<i32>,
+    ) {
+        if codes.is_empty() {
+            solver.add_clause(prefix.clone());
+            return;
+        }
+        if bit == 0 {
+            return;
+        }
+        let b = bit - 1;
+        let split = codes.partition_point(|code| !code.bit(b as u64));
+        let lit = (offset + b + 1) as i32;
+        prefix.push(lit);
+        visit(solver, offset, b, &codes[..split], prefix);
+        *prefix.last_mut().unwrap() = -lit;
+        visit(solver, offset, b, &codes[split..], prefix);
+        prefix.pop();
+    }
+    visit(solver, offset, width, codes, &mut Vec::new());
+}
+
 /// Absolute trace F_(2^n) -> F_2 in the configured field representation.
 fn absolute_trace_bit(x: &F2mElement, n: u32, irr: &IrreduciblePoly) -> bool {
     let mut t = F2mElement::zero(n);
@@ -5581,7 +5651,10 @@ pub fn sat_decompose_with(
         st,
     ) {
         Some(sys) => sys,
-        None => return (None, stats),
+        None => {
+            stats.exhausted = true;
+            return (None, stats);
+        }
     };
 
     // Algebraic preprocessing: hand the solver the degree-`D` Macaulay
@@ -5762,18 +5835,18 @@ fn sat_decompose_union_s4(
         options.encoding,
     );
     enc.solver.conflict_budget = options.conflict_budget;
-    let mut codes: Vec<_> = fb
+    let mut codes: Vec<BigUint> = fb
         .points
         .iter()
         .filter_map(|p| match p {
-            BinaryPoint::Affine { x, .. } => Some(x.raw_bits().first().copied().unwrap_or(0)),
+            BinaryPoint::Affine { x, .. } => Some(x.to_biguint()),
             BinaryPoint::Infinity => None,
         })
         .collect();
     codes.sort_unstable();
     codes.dedup();
     for i in 0..3 {
-        add_coordinate_domain(&mut enc.solver, i * kc.n as usize, kc.n as usize, &codes);
+        add_coordinate_domain_big(&mut enc.solver, i * kc.n as usize, kc.n as usize, &codes);
     }
     if options.trace_constraint {
         let mut vars = Vec::new();
@@ -11448,6 +11521,34 @@ mod tests {
                     assert_eq!(solver.solve() == SolveResult::Sat, codes.contains(&x));
                 }
             }
+        }
+    }
+
+    #[test]
+    fn wide_domain_trie_distinguishes_high_coordinate_bits() {
+        use crate::cryptanalysis::sat::{SolveResult, Solver};
+
+        let allowed = vec![
+            BigUint::one(),
+            (BigUint::one() << 130) | (BigUint::one() << 7),
+        ];
+        let forbidden = vec![(BigUint::one() << 64) | BigUint::one(), BigUint::one() << 7];
+        for (coordinate, expected) in allowed
+            .iter()
+            .map(|x| (x, true))
+            .chain(forbidden.iter().map(|x| (x, false)))
+        {
+            let mut solver = Solver::new(131);
+            add_coordinate_domain_big(&mut solver, 0, 131, &allowed);
+            for bit in 0..131u32 {
+                let literal = (bit + 1) as i32;
+                solver.add_clause(vec![if coordinate.bit(bit as u64) {
+                    literal
+                } else {
+                    -literal
+                }]);
+            }
+            assert_eq!(solver.solve() == SolveResult::Sat, expected);
         }
     }
 

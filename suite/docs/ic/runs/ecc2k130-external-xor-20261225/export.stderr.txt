@@ -1,0 +1,1 @@
+id=blind-0 vars=311248 clauses=888561 xors=16415 bytes=19527470 setup_s=8.584 total_s=8.893

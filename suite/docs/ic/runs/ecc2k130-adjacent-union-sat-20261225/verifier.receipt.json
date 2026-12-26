@@ -1,0 +1,17 @@
+{
+  "command": [
+    "timeout",
+    "120s",
+    "/workspace/scratch/cryptanalysis/suite/target/release/deps/cryptanalysis_suite-cf2329839714d407",
+    "cryptanalysis::binary_semaev_s6::tests::projected_five_seed_witness_replays_signed_frobenius_row",
+    "--exact",
+    "--nocapture"
+  ],
+  "returncode": 0,
+  "wall_s": 0.15076657999816234,
+  "child_user_s": 0.102396,
+  "child_sys_s": 0.042432,
+  "peak_child_rss_kb": 10008,
+  "address_space_cap_bytes": 2147483648,
+  "wall_cap_s": 120
+}

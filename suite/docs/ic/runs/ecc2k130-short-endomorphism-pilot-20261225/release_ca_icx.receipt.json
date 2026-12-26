@@ -1,0 +1,16 @@
+{
+  "stage": "release_ca_icx",
+  "command": [
+    "/workspace/.cargo/bin/cargo",
+    "+1.88.0",
+    "build",
+    "--release",
+    "--bin",
+    "ca-icx"
+  ],
+  "returncode": 0,
+  "wall_s": 0.2597405139968032,
+  "child_user_s": 0.12146,
+  "child_sys_s": 0.118806,
+  "peak_child_rss_kb": 44164
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "ecc2k130.pullback_quality/v1",
+  "first_required_clippy": {
+    "exit_code": 101,
+    "library_diagnostics": 168,
+    "stderr_sha256": "7fdd52077621e7ac72a6f83c38eb4fdf06b2d92f588311c3cd58e0d02e12ab59",
+    "log": "first-clippy.stderr.gz",
+    "new_diagnostic": "unused point_neg import in cofactor_pullback_sat.rs"
+  },
+  "final_required_clippy": {
+    "exit_code": 101,
+    "library_diagnostics": 167,
+    "stderr_sha256": "c0ef27bad9803b85e2c69a17871422ca05da2b781a59888a8cf2b44657075b2e",
+    "matches_prior_baseline_byte_for_byte": true,
+    "log": "required-clippy.stderr.gz"
+  },
+  "final_ca_icx_release_build": {
+    "exit_code": 0,
+    "cargo_reported_elapsed": "5m 28s",
+    "stderr": "caicx-rebuild.stderr"
+  },
+  "first_rebuild_invocation_wrong_cwd": {
+    "exit_code": 101,
+    "stderr": "caicx-rebuild-wrong-cwd.stderr",
+    "compilation_started": false
+  },
+  "rustfmt_touched_files": {
+    "exit_code": 0
+  },
+  "pcc_result_lint_prose": {
+    "exit_code": 0,
+    "findings": 0
+  },
+  "pcc_amendment_lint_prose": {
+    "exit_code": 0,
+    "findings": 0
+  },
+  "research_gate": {
+    "exit_code": 0,
+    "status": "OK"
+  },
+  "diff_check": {
+    "exit_code": 0
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "command": [
+    "timeout",
+    "120s",
+    "/workspace/scratch/cryptanalysis/suite/target/release/deps/cryptanalysis_suite-cf2329839714d407",
+    "cryptanalysis::sat::tests::telemetry_preserves_sat_and_unsat_answers",
+    "--exact",
+    "--nocapture"
+  ],
+  "binary_sha256": "a231e864d9b5556b4142acbb034f6adc326ea7a5bc3a6f8231a460dfff284d0f",
+  "returncode": 0,
+  "wall_s": 0.24070383999787737,
+  "child_user_s": 0.002796,
+  "child_sys_s": 0.0052239999999999995,
+  "peak_child_rss_kb": 7544,
+  "wall_cap_s": 120,
+  "address_space_cap_bytes": 4294967296,
+  "stdout_sha256": "11f8544f7dcc8077ce8312a54f2e0c3212a80d9283b296cedf87c3aee985a905",
+  "stderr_sha256": "77308aea134b9af97b76d73c58ff356f7cfe52fe828e42447007eacffe9d891f"
+}

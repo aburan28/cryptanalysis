@@ -1,0 +1,22 @@
+{
+  "stage": "required_clippy",
+  "command": [
+    "/workspace/.cargo/bin/cargo",
+    "+1.88.0",
+    "clippy",
+    "--release",
+    "--lib",
+    "--bin",
+    "ca-icx",
+    "--test",
+    "icx",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "returncode": 101,
+  "wall_s": 131.29693946599582,
+  "child_user_s": 119.06584699999996,
+  "child_sys_s": 11.642351000000005,
+  "peak_child_rss_kb": 4073624
+}

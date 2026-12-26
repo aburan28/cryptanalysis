@@ -179,3 +179,6 @@ benchmarks/progress/progress.svg -whitespace
 research/prime_m6_triple_sum_materialization_20261222/*.pdf binary
 research/prime_m6_triple_sum_materialization_20261222/*.png binary
 research/prime_m6_triple_sum_materialization_20261222/*.svg -whitespace
+
+# Preserve byte-exact ECC2K-130 experiment stdout, including terminal blank lines.
+suite/docs/ic/runs/ecc2k130-*/*.stdout -whitespace

@@ -1,0 +1,27 @@
+{
+  "schema": "ecc2k130.six_pullback_stage/v1",
+  "stage": "blind-1-branch-1",
+  "command": [
+    "timeout",
+    "35s",
+    "/workspace/scratch/cryptanalysis/suite/target-six-pullback-cold/release/examples/ecc2k130_six_pullback",
+    "query",
+    "/workspace/scratch/cryptanalysis/suite/docs/ic/runs/ecc2k130-six-pullback-20261225/panel.json",
+    "blind-1",
+    "1",
+    "/workspace/scratch/cryptanalysis/.resume/six-pullback/blind-1-branch-1.result.json"
+  ],
+  "returncode": 0,
+  "wall_cap_s": 35,
+  "address_space_cap_bytes": 4294967296,
+  "wall_s": 24.40880961199582,
+  "child_user_s": 22.553652000000003,
+  "child_sys_s": 1.7744849999999999,
+  "peak_child_rss_kb": 577452,
+  "binary_sha256": "5712e7694b6a94d48c5e6777547d9013a6831748739929feb20cd061f7b22ca1",
+  "panel_sha256": "719fa241d464332ca76062bb1832cfbf532c91dd394e32de72fd33b4d15a276a",
+  "stdout_sha256": "670da3ba2a57fa9f2519c4d49d3a5c3687c346006db3790f20a4c4936615a6d1",
+  "stderr_sha256": "64f400f1b58644924c314840ec6547daef51c884bda81f49ccaed938a358013f",
+  "result_sha256": "670da3ba2a57fa9f2519c4d49d3a5c3687c346006db3790f20a4c4936615a6d1",
+  "result_bytes": 1008
+}

@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/workspace/.cargo/bin/cargo",
+    "+1.88.0",
+    "build",
+    "--release",
+    "--example",
+    "ecc2k130_two_arm_ordinary",
+    "--target-dir",
+    "/workspace/scratch/cryptanalysis/.resume/lazy-first-bridge-ordinary-cold-target"
+  ],
+  "returncode": 0,
+  "wall_s": 432.27432267100085,
+  "child_user_s": 1118.856477,
+  "child_sys_s": 52.555656,
+  "peak_child_rss_kb": 4042240,
+  "binary_sha256": "db04beb63517c1d04d327ec5cf502530f3f6e797a39db49005ed79491ce7e9bc",
+  "binary_bytes": 1357064,
+  "target_dir_bytes": 427327871,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "03ef30fd4958b34538ed3847413c364a48ad2d98b8d8477b1e92e8d392162dcd"
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "ecc2k130.weight4_dual_seed_manifest/v1",
+  "prng": "SHA-256 counter scan; no pseudorandom state",
+  "streams": [
+    {"id": "blind-0", "tag": "ecc2k130/weight4-dual/v1/0"},
+    {"id": "blind-1", "tag": "ecc2k130/weight4-dual/v1/1"}
+  ],
+  "hash_to_curve": "SHA-256(tag/counter), low 131 bits little-endian, first rational canonical lift, [4] projection",
+  "counter_start": 0,
+  "counter_stop_exclusive": 100000,
+  "branches": [0, 1, 2, 3],
+  "branch_order": "blind-0 branches 0..3, then blind-1 branches 0..3",
+  "query_wall_cap_seconds": 60,
+  "query_address_space_cap_bytes": 4294967296,
+  "query_conflict_cap": 1000000,
+  "independent_replicates": 2
+}

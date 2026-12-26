@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/workspace/.cargo/bin/cargo",
+    "+1.88.0",
+    "build",
+    "--release",
+    "--example",
+    "ecc2k130_two_arm_ordinary"
+  ],
+  "returncode": 0,
+  "wall_s": 437.06850767700234,
+  "child_user_s": 1145.536706,
+  "child_sys_s": 53.269228,
+  "peak_child_rss_kb": 4074768,
+  "target_directory": "/workspace/scratch/cryptanalysis/.resume/leaf-rationality-cold-target",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "02dc7a0ac7467b5c039e4b56cb10ba9651ee7fbeb07fa2fe890aebeb79c27461",
+  "binary_sha256": "42b09743a65fb3bed4de0144b33cf383ffbf2f88c0d32970f917b1f566afff0e",
+  "binary_bytes": 1454392,
+  "target_directory_bytes": 427783233
+}

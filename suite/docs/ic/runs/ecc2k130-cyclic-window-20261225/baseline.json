@@ -1,0 +1,19 @@
+{
+  "adjacent_mask": [
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "clauses": 806711,
+  "cnf_clauses_added": 23406,
+  "product": "karatsuba_threshold_128",
+  "schema": "ecc2k130.cyclic_window_matched_baseline/v1",
+  "short_xor_cutoff": 4,
+  "short_xors_lowered": 5391,
+  "source": "normal_weight_at_most_five",
+  "total_s": 7.411177359,
+  "vars": 283032,
+  "xors": 15127
+}

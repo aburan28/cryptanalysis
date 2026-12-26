@@ -1,0 +1,25 @@
+{
+  "target_id": "blind-3",
+  "panel_sha256": "1b3fa05ba1d71702c1ff939efa11a84fdb708f3a9125002cc585db63a21cd27a",
+  "binary_sha256": "41cfd5b41dcb1e62b5b57714cc503adb23a3c7001e4f5e9c8bf0c1353f97b864",
+  "command": [
+    "timeout",
+    "35s",
+    "/workspace/scratch/cryptanalysis/.resume/tiered-cold-target/release/examples/ecc2k130_two_arm_ordinary",
+    "query-target-root-tiered",
+    "/workspace/scratch/cryptanalysis/suite/docs/ic/runs/ecc2k130-two-arm-ordinary-20261225/panel.json",
+    "blind-3",
+    "/workspace/scratch/cryptanalysis/.resume/tiered-ordinary/blind-3.result.json"
+  ],
+  "status": "timeout",
+  "returncode": 124,
+  "wall_s": 35.07720627800154,
+  "child_user_s": 33.607039,
+  "child_sys_s": 1.412778,
+  "peak_child_rss_kb": 814080,
+  "address_space_cap_bytes": 4294967296,
+  "wall_cap_s": 35,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "87347e01c145746b8062914aeddabdee5c0ac419957b333727497477039389f4",
+  "result_sha256": null
+}

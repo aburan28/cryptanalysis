@@ -1,0 +1,22 @@
+{
+  "schema": "ecc2k130.s4_circuit_stage/v1",
+  "stage": "group",
+  "command": [
+    "timeout",
+    "120s",
+    "/workspace/scratch/cryptanalysis/.resume/s4-cold-target/release/deps/cryptanalysis_suite-cf2329839714d407",
+    "--exact",
+    "cryptanalysis::full_width_s4_sat::tests::exact_s4_group_positive_and_altered_abscissa",
+    "--nocapture"
+  ],
+  "returncode": 0,
+  "wall_cap_s": 120,
+  "address_space_cap_bytes": 4294967296,
+  "wall_s": 6.30674760499096,
+  "child_user_s": 4.6054889999999995,
+  "child_sys_s": 1.6729869999999998,
+  "peak_child_rss_kb": 430752,
+  "stdout_sha256": "d2fa9832534af9657d423431da727b1e4bc680d52f27cd334bcdfa8570e91788",
+  "stderr_sha256": "874b32a25e17a6534ea7ed60a8451d4d13ce088e0cd5ed15a3fa853fcbc141af",
+  "binary_sha256": "edb06ccf19ebdc13148742fb7f8a764bc59be31abac4c3a17a987b297d7bef8d"
+}

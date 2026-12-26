@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/workspace/.cargo/bin/cargo",
+    "+1.88.0",
+    "clippy",
+    "--release",
+    "--lib",
+    "--bin",
+    "ca-icx",
+    "--test",
+    "icx",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "returncode": 101,
+  "wall_s": 112.74130163600057
+}
