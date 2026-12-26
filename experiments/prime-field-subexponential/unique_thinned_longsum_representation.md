@@ -4656,6 +4656,74 @@ Fourier mass. This still screens a small-cross-sumset
 filtration only, not every target-specific merge rule.
 [pcc:unverified]
 
+There is also a **conditional positive reduction** from a
+computable small-doubling bucket to DLP, without running a
+Wagner tree. Restrict first to `J(F_p)=<G>` of certified prime
+order `N`. Suppose a bucket `A subset J(F_p)` has
+`|A|=N/H_0` with `H_0=p^o(1)`, `H_0->infinity`,
+`|A+A|<=C*|A|` for a fixed `C`, and membership in `A`
+is computable in `p^o(1)` total work from curve coordinates.
+The Fourier-bias converse gives a nontrivial character of
+normalized bucket bias at least `C^(-1/2)-o(1)`. Let
+`F(k)=1_A([k]G)` on `Z/N`; its unnormalized-as-average
+Fourier coefficient at some nonzero frequency has magnitude
+at least `theta=Omega(1/H_0)=p^-o(1)`.
+
+Here is an explicit sublinear **heavy-frequency learner**
+for any bounded oracle function `F:Z/N->C`. Normalize
+`hat(F)(j)=N^-1*sum_k F(k)*exp(-2*pi*i*j*k/N)`.
+For a consecutive frequency interval `I`, its energy is
+
+`E_I=sum_(j in I)|hat(F)(j)|^2
+ =E_(x,z uniform) F(x)*conj(F(x-z))*K_I(z)`,
+`K_I(z)=sum_(j in I)exp(-2*pi*i*j*z/N)`.
+
+For `m=|I|`, the Dirichlet kernel obeys
+`|K_I(0)|=m` and
+`|K_I(z)|<=min(m,N/(2*||z||_N))` for `z!=0`, where
+`||z||_N` is the distance to zero modulo `N`. A dyadic-shell
+envelope `W(z)` above this bound has average
+`Z=N^-1*sum_z W(z)=O(log N)` and can be sampled in
+`poly(log N)` bit operations: choose a shell with weight its
+size times its constant envelope height, then a uniform
+residue in that shell. Sample `x` uniformly and `z` from
+`W(z)/(N*Z)`; the real part of
+`Z*F(x)*conj(F(x-z))*K_I(z)/W(z)` is an unbiased
+estimator of `E_I` of absolute value at most `Z`.
+Thus `poly(theta^-1,log N)` oracle calls estimate each
+interval energy to additive `theta^2/4` with controlled
+failure probability; Hoeffding gives
+`O(theta^-4*polylog(N))` calls per interval.
+
+Recursively bisect the frequency range, retaining intervals
+whose estimated energy exceeds `theta^2/2`. Every coefficient
+of magnitude at least `theta` survives. On the good
+estimation event each retained interval has true energy at
+least `theta^2/4`; by Parseval, at most `4/theta^2`
+disjoint intervals survive at each of `O(log N)` levels.
+The learner therefore lists all heavy frequencies in
+`O(theta^-6*polylog(N))` oracle work, with bounded error; repetition
+and candidate verification make the following DLP use
+Las Vegas in expected `p^o(1)` work. Cap the explored
+intervals at `O(theta^-2*log N)` per run and restart on
+overflow, so even a bad estimation event has bounded cost.
+
+For a target `T=[s]G!=0`, query the same bucket at
+`F_T(k)=1_A([k]T)=F(s*k)`. Since `N` is prime,
+`hat(F_T)(j)=hat(F)(j*s^-1)`; the heavy-frequency set
+is multiplied by `s`. Learn both lists above a threshold
+below the bias bound, try every ratio `j_T/j_G` of nonzero
+listed frequencies, and verify `[s]G=T`. Both lists have
+`poly(theta^-1)=p^o(1)` entries, so this is an expected
+`p^o(1)` DLP algorithm **conditional on constructing the
+bucket and its coordinate membership test**. The reduction
+is group-theoretic after membership calls and works in the
+genus-one control too. It supplies a sharper design target:
+a computable bucket with genuine small doubling would itself
+solve the prime-cyclic case; no such bucket has been found.
+The generic noncyclic Jacobian and all relation-cycle costs
+remain outside this restricted implication. [pcc:unverified]
+
 For the **leading Mumford `u` coefficient on an odd-degree
 hyperelliptic model**, that proof obligation has a more specific
 route. Let `C:y^2=f(x)` have genus `g>=2`, `deg(f)=2g+1`, and rational
