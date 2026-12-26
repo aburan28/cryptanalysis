@@ -1,0 +1,6 @@
+name = "numberFieldSieveAlgebraicNormEcWall"
+version = "0.1.0"
+defaultTargets = ["NumberFieldSieveAlgebraicNormEcWall"]
+
+[[lean_lib]]
+name = "NumberFieldSieveAlgebraicNormEcWall"
