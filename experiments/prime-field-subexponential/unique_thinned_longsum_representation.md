@@ -273,6 +273,111 @@ Thus that standard interpolation radius remains too far
 from the sought witness; a target-aware method would be
 needed. [pcc:unverified]
 
+### A bounded-digit base below the logarithmic point count
+
+There is a distinct supply variant that replaces subset
+indicators by positive bounded coefficients. Put `L=log p`,
+`B=floor(g*L/(2*log L))`, and let `H` be the nearest integer
+to `(p^g/2)^(1/B)`. Then `H=L^(2+o(1))`, `B=o(L)`,
+`B/H=o(1)`, and `M=H^B=(1/2+o(1))*N`. Sample
+independent uniform `Q_i=[P_i-P_0]` and use all digit
+vectors `a in {1,...,H}^B`. For uniform independent
+`T in J`, let `X` count vectors with `sum_i a_i Q_i=T`.
+Then `E[X]=M/N=1/2+o(1)` and
+`Pr(X=1)>=1/4-o(1)`. This uses only
+`Theta_g(L/log L)` distinct curve points, but is a
+representation-supply statement, not an inversion
+algorithm. [pcc:unverified]
+
+Here is the collision proof, including small-order
+characters. For a character `chi` of `J`, set
+
+`F_chi=sum_(a,b=1)^H hat(nu)(chi^(a-b))`.
+
+Fourier orthogonality and subtraction of the `M`
+diagonal vector pairs give the exact identity
+
+`E[X(X-1)]=(1/N^2)*sum_chi F_chi^B-M/N`.
+
+The trivial character contributes `M^2/N^2`.
+For character order `t>H`, only `a=b` gives the
+trivial power, so `F_chi=H*(1+O_g(H*delta))` with
+`delta=O_g(p^(-1/2))`. Since `B*H*delta=o(1)`,
+the sum over these characters contributes
+`M/N+o(1)`, cancelling the diagonal subtraction.
+For `2<=t<=H`, at most `H^2/t+H` ordered digit
+pairs have `a=b mod t`, whence
+
+`0<=F_chi/H^2<=1/t+1/H+delta<=1/2+o(1)`.
+
+The number of characters of order at most `H` is
+at most `sum_(t<=H)t^(2g)=H^O_g(1)`, using the
+`2g`-generator bound for `J(F_p)`. Their total
+contribution is at most
+`(M/N)^2*H^O_g(1)*(1/2+o(1))^B=o(1)`.
+Thus `E[X(X-1)]<=(M/N)^2+o(1)`, and the same
+integer-valued second-moment inequality yields the
+unique-witness bound. [pcc:unverified]
+
+Positive digits also give a fixed-target **first**
+moment: for every `T`, `E[X_T]=M/N+o(1)`.
+Indeed for `t>H`, each `chi^a` is nontrivial and
+`|sum_(a=1)^H hat(nu)(chi^a)|<=H*delta`; for
+`2<=t<=H`, the normalized sum has absolute value
+at most `1/t+1/H+delta`. The Fourier error is
+bounded by
+`(M/N)*(N*delta^B+H^O_g(1)*(1/2+o(1))^B)=o(1)`.
+We have **not** established a fixed-target second
+factorial moment or an efficient positive/empty digit
+solver. In particular, the smaller point base does
+not bypass the generic-group inversion barrier or
+prove a faster DLP algorithm. [pcc:unverified]
+
+Five bounded-digit inversion leads now have concrete
+acceptance tests:
+
+1. **Fixed-degree multi-jet locator.** Partition digit
+   vectors by `d=sum_i a_i`, with only `O(BH)=p^o(1)`
+   possible degrees. For each `d`, search for a section
+   of the target-conditioned degree-`d` line bundle
+   whose zero orders at the sampled points lie in
+   `{1,...,H}` and sum to `d`. A useful solver must
+   handle empty degree classes and all degrees in
+   `poly(B,H)*2^O(B)` total work, including setup.
+2. **Multiplicity-factor norm.** On a hyperelliptic
+   chart, encode the selected divisor by
+   `U(x)=prod_i(x-x_i)^(a_i)` and test whether the
+   target norm can reveal `U` without enumerating
+   `H^B=p^(g+o(1))` digit vectors. The repeated-root
+   Hasse conditions and the signs of the points must
+   both be retained.
+3. **Digit-transfer circuit.** Process one sampled
+   point at a time, merging digit states that give
+   the same target-conditioned algebraic residue.
+   Establish a `poly(B,H)*2^O(B)` bound on every
+   intermediate state space, including empty inputs;
+   exact group-label DP has `p^(g+o(1))` states.
+4. **Fixed-target second moment.** Extend the
+   two-character collision calculation to each
+   prescribed target, separating diagonal pairs
+   `a=b` from other short character relations. A
+   uniform `E[X_T(X_T-1)]<=1/4+o(1)` would give
+   a constant unique-witness probability for every
+   target, conditional only on a later inverter.
+5. **Relation-rank audit.** If digit witnesses can be
+   extracted, test whether their coefficient rows
+   span the `B` factor-base logs with `p^o(1)`
+   verified relations and field operations. The
+   uniform-target supply bound alone gives no rank
+   guarantee or shared-base collection algorithm.
+   [pcc:unverified]
+
+These are proposed routes, not faster algorithms.
+Direct meet-in-the-middle over `H^B` digits costs
+`p^(g/2+o(1))` storage or work and is the baseline
+that a coordinate-aware locator must beat.
+[pcc:unverified]
+
 There is a separate **fresh-section relation screen**, now with a
 uniform split count rather than a split-acceptance hypothesis.
 Let `M=#C(F_p)=p+O_g(sqrt(p))` and take the square-log schedule
