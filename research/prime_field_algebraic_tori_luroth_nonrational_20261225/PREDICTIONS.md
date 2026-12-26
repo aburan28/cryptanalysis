@@ -1,0 +1,19 @@
+# Pre-Registered Predictions (`PRIME-ALGEBRAIC-TORI-T2-T6-LUROTH-NONRATIONAL-EC-20261225`)
+
+All thresholds and expected ranges below are frozen before implementation and measurement (`[pcc:unverified]`).
+
+- **P1 (Panel 1 — `T_2(F_p)` Cayley Bijection, `LC = 2` Lucas, & Live Sub-Rho `Z[i]` Index Calculus):** Across `20` primes (`12b..22b`, $p \equiv 3 \pmod 4$, prime $N = (p+1)/4$), the Cayley map achieves `2,000/2,000` (`100.0%`) exact norm-$1$ and inverse recovery, the `2`-term Lucas trace recurrence holds on `100.0%` of steps with exact $\mathbb{F}_p$-Berlekamp–Massey `LC == 2` on `20/20` primes, and live `Z[i]` smooth-norm index calculus recovers `20/20` (`100.0%`) exact discrete logs (`g^{k_rec} == h`) with OLS scaling exponent `< 0.35` (strictly sub-rho) versus `[0.45, 0.55]` for matched $W = 16$ $\langle -1 \rangle$-Pollard $\rho$ (`80/80` verified) `[pcc:unverified]`.
+  - *Instrument failure threshold:* Any failed Cayley/Lucas/`LC == 2` check, any failed $T_2$ DLP verification, or `t2_torus_zi_ic_control` OLS exponent `>= 0.35` `[pcc:unverified]`.
+
+- **P2 (Panel 2 — `T_6(F_p)` `XTR` `LC = 3` & Rubin–Silverberg `CEILIDH` `3x` Compression):** Across `16` primes (`8b..14b`, $p \equiv 2 \pmod 3$), `XTR` traces obey the exact `3`-term $\mathbb{F}_{p^2}$-linear recurrence on `100.0%` of `> 1,000` tested powers with exact $\mathbb{F}_{p^2}$-Berlekamp–Massey `LC == 3` on `16/16` primes, and the Rubin–Silverberg `CEILIDH` birational map verifies `1,600/1,600` (`100.0%`) exact inverse recovery and cyclotomic order $\psi(u, v)^{p^2 - p + 1} = 1$ (`3x` compression `6 -> 2` $\mathbb{F}_p$-elements) `[pcc:unverified]`.
+  - *Instrument failure threshold:* Any `XTR` recurrence mismatch, `LC != 3`, or `CEILIDH` round-trip/order failure `[pcc:unverified]`.
+
+- **P3 (Panel 3A — Maximal `F_p`-Linear Complexity of Prime-Order `E(F_p)` Abscissas):** Across all `16` prime-order curves (`9b..11b`, $N \in [500, 2053]$), exact $\mathbb{F}_p$-Berlekamp–Massey on the full nonzero period $x([k]G)$ ($k = 1, \dots, N-1$) saturates `LC / N in [0.49, 0.51]` on `16/16` (`100.0%`) curves, with OLS log-log slope of `LC` vs $N$ in `[0.98, 1.02]` and $R^2 > 0.999$ `[pcc:unverified]`.
+  - *Falsification of obstruction:* Any prime-order curve achieving `LC / N < 0.45` or OLS slope `< 0.95` `[pcc:unverified]`.
+
+- **P4 (Panel 3B — Zero Low-Order Recurrence & Zero Cayley-Embedding Leakage on Cold `E(F_p)`):** Across `28` cold prime-order curves (`12b..18b`, `28,000` points), `0/28` curves obey any $\mathbb{F}_p$-linear recurrence of order $d \in \{2, 3, 4, 8\}$ (next-term hit rate consistent with random `~1/p`), and Cayley-style trace embeddings into $T_2(\mathbb{F}_p)$ yield `AUC in [0.493, 0.507]` and Miller–Madow bias-corrected `MI_bc <= 0.0002` bits across `28,000` cold targets (versus `MI = 1.000` bit on the $T_2$ quadratic-character positive control) `[pcc:unverified]`.
+  - *Falsification of obstruction:* Any curve satisfying a $d \le 8$ recurrence, `|AUC - 0.5| > 0.015`, or `MI_bc > 0.002` bits on cold `E(F_p)` `[pcc:unverified]`.
+
+- **P5 (Panel 4 — Live Benchmark Separation):** On `20` $T_2(\mathbb{F}_p)$ subgroups, `t2_torus_zi_ic_control` (`20/20`, `OLS < 0.35`) cleanly beats `t2_torus_pollard_rho` (`80/80`, `OLS ~ 0.50`). On `28` cold prime-order `E(F_p)` curves, `cold_ec_pollard_rho_w16_neg` (`112/112` verified, `OLS in [0.45, 0.55]`, $O(1)$ RAM `< 2 KiB`) wins all cold EC arms while `ec_xtr_recurrence_probe` (`0/28`) and `ec_t2_cayley_transfer_probe` (`0/28`) achieve zero cold recoveries `[pcc:unverified]`.
+
+- **P6 (Panel 5 — Zero-Dependency Core Lean 4 Formalization):** `lean/AlgebraicToriLurothNonRationalityWall.lean` compiles cleanly under `leanprover/lean4:v4.34.1` in `< 15 s` with `>= 105` public theorems, `0 sorry`, and standard axioms only (`propext`, `Classical.choice`, `Quot.sound` at most) `[pcc:unverified]`.

@@ -1,0 +1,187 @@
+schema: crypto.experiment/v1
+id: EXP-PXT6-001
+version: 1
+title: Algebraic tori T_2(F_p) LUC Cayley and T_6(F_p) XTR/CEILIDH birationality vs genus-1 prime-field E(F_p) Luroth non-rationality and F_p linear-complexity wall
+status: draft
+owner: antigravity-wave89b
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - algebraic-tori
+  - luc-cayley
+  - xtr-ceilidh
+  - luroth-nonrationality
+  - berlekamp-massey
+  - lean4
+links:
+  protocol: research/prime_field_algebraic_tori_luroth_nonrational_20261225/PROTOCOL.md
+  results: research/prime_field_algebraic_tori_luroth_nonrational_20261225/REPORT.md
+question:
+  summary: >-
+    Contrast the birational rationality, constant-order linear trace recurrences (LC=2 Lucas,
+    LC=3 XTR), and live sub-rho Z[i] index calculus of algebraic tori T_2(F_p) and T_6(F_p)
+    against genus-1 prime-order E(F_p) Luroth non-rationality and maximal F_p linear
+    complexity LC ~ N/2 [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Across 20 primes (12..22b, p=3 mod 4, prime N=(p+1)/4), does T_2(F_p) verify 100%
+        Cayley bijection (2,000 pts), 100% 2-term Lucas recurrence with LC=2, and 20/20 live
+        Z[i] smooth-norm index-calculus solves with OLS < 0.35 vs ~0.50 Pollard rho [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 16 primes (8..14b, p=2 mod 3), does T_6(F_p) verify 100% 3-term XTR trace
+        recurrence (>1,000 powers) with F_{p^2} LC=3 and 100% Rubin-Silverberg CEILIDH
+        birational 3x compression (1,600 pts) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Do 16 prime-order E(F_p) curves (9..11b, N in [500, 2053]) saturate LC/N in [0.49, 0.51]
+        (OLS ~ 1.00, R^2 > 0.999), and do 28 cold curves (12..18b, 28,000 pts) exhibit 0/28
+        low-order recurrences (d in {2,3,4,8}), AUC in [0.493, 0.507], MI_bc <= 0.0002 bits,
+        and 0/28 XTR/Cayley-transfer recoveries vs 112/112 W=16 Pollard rho [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can T_2 Cayley norm-1, Lucas 2-term, T_6 XTR 3-term + CEILIDH norm-1, Riemann-Hurwitz
+        Luroth non-rationality of genus-1 curves, and the LC >= N/2 recurrence-separation wall
+        be proved in zero-dep core Lean 4 v4.34.1 with >= 105 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        T_2(F_p) verifies 2,000/2,000 Cayley bijections, 100% Lucas recurrence, 20/20 LC=2,
+        and 20/20 live Z[i] IC solves with OLS < 0.35 vs ~0.50 for 80/80 W=16 T_2 Pollard
+        rho solves [pcc:unverified].
+      confidence: 0.97
+    - id: P2
+      about: [Q2]
+      text: >-
+        T_6(F_p) verifies 100% XTR 3-term recurrence (>1,000 powers), 16/16 F_{p^2} LC=3, and
+        1,600/1,600 exact CEILIDH birational 3x compressions with order dividing p^2 - p + 1 [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q3]
+      text: >-
+        16/16 prime-order E(F_p) curves (N in [500, 2053]) saturate LC_{F_p}(x_k)/N in
+        [0.49, 0.51] with OLS ~ 1.00 and R^2 > 0.999 [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q3]
+      text: >-
+        28 cold prime-order E(F_p) curves (28,000 pts) show 0/28 recurrences for d in {2,3,4,8},
+        Cayley-embedding AUC in [0.493, 0.507], MI_bc <= 0.0002 bits, 0/28 XTR-probe and 0/28
+        Cayley-transfer recoveries, and 112/112 verified W=16 Pollard rho solves (OLS ~ 0.50) [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q4]
+      text: >-
+        lean/AlgebraicToriLurothNonRationalityWall.lean compiles cleanly under
+        leanprover/lean4:v4.34.1 in < 15 s with >= 105 theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-algebraic-tori-luroth-nonrational-20261225
+paths:
+  root: research/prime_field_algebraic_tori_luroth_nonrational_20261225
+  out: research/prime_field_algebraic_tori_luroth_nonrational_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep algebraic tori & EC non-rationality crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_algebraic_tori_luroth_nonrational_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization (>= 105 theorems, 0 sorry)
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_algebraic_tori_luroth_nonrational_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_algebraic_tori_luroth_nonrational_20261225/native/target/release/prime_tori_luroth
+      - --seeds
+      - research/prime_field_algebraic_tori_luroth_nonrational_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-algebraic-tori-luroth-nonrational/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-algebraic-tori-luroth-nonrational/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        T_2 verifies 2,000/2,000 Cayley, 100% Lucas, 20/20 LC=2, 20/20 Z[i] IC with OLS < 0.35
+        vs ~0.50 rho; T_6 verifies 100% XTR (>1,000 powers), 16/16 LC=3, 1,600/1,600 CEILIDH [pcc:unverified].
+      verdict: >-
+        Algebraic tori positive controls confirmed: birational rationality yields lossless
+        compression, constant-order trace recurrences, and sub-rho index calculus [pcc:unverified].
+    - id: R2
+      about: [Q3]
+      when: >-
+        16/16 E(F_p) curves saturate LC/N in [0.49, 0.51] (OLS ~ 1.00, R^2 > 0.999); 28 cold
+        curves show 0/28 d<=8 recurrences, AUC in [0.493, 0.507], MI_bc <= 0.0002 bits, 0/28
+        XTR and Cayley-transfer recoveries, and 112/112 verified W=16 Pollard rho solves [pcc:unverified].
+      verdict: >-
+        Genus-1 prime-field E(F_p) Luroth non-rationality and maximal F_p linear-complexity wall
+        confirmed; no constant-order trace recurrence or rational torus transfer exists [pcc:unverified].
+    - id: R3
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 105 theorems, 0 sorry, and standard
+        axioms only [pcc:unverified].
+      verdict: >-
+        T_2/T_6 rationality, Lucas/XTR/CEILIDH identities, Riemann-Hurwitz Luroth
+        non-rationality, and linear-complexity separation certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Cayley, Lucas, XTR, CEILIDH, or DLP verification failure.
+    - Any sorry, custom axiom, or native_decide in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_algebraic_tori_luroth_nonrational_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_algebraic_tori_luroth_nonrational_20261225/REPORT.md
+    - research/prime_field_algebraic_tori_luroth_nonrational_20261225/REPORT.svg
+    - research/prime_field_algebraic_tori_luroth_nonrational_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-algebraic-tori-luroth-nonrational
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never
