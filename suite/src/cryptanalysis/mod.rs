@@ -263,6 +263,7 @@ pub mod j0_twists;
 pub mod jets_torsion_twist;
 pub mod koblitz_bench;
 pub mod koblitz_factor_base_search;
+pub mod non_ic_cuberoot_ecdlp;
 pub(crate) mod fast_mu4;
 pub mod koblitz_fast;
 pub mod koblitz_fast_arith;
