@@ -170,3 +170,8 @@ verified through the IR, the crate `u32` reference and a standalone SHA-256.
   much more than the 0.050-second continuation, so an opt-in capped method
   needs a search-cost comparison before use. See
   `research/sha2_sfs_local27_20261226/GC14_PHASE3_LITERALS_REPORT.md`.
+- 2026-12-26: an independently encoded, word-tracked Z3 check of that same
+  retained signed branch returned `unknown` at a 30-second timeout and
+  produced no core. This is a bounded solver outcome; the earlier
+  generalized-condition refutation still applies only to that branch. See
+  `research/sha2_sfs_local27_20261226/GC14_PHASE3_Z3_REPORT.md`.

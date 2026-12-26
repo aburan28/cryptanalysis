@@ -1,0 +1,2 @@
+{"label": "positive_9", "direct": true, "z3": "4.15.4"}
+{"label": "phase3_z3_core", "result": "unknown", "seconds": 30.001003278001008, "maxrss_kib": 302748, "reason_unknown": "canceled", "core": null, "z3": "4.15.4", "timeout_ms": 30000, "random_seed": 1}
