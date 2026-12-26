@@ -1,0 +1,17 @@
+{
+  "schema": "sha2-sfs-gc14-root-compare-manifest/v1",
+  "status": "source-and-binary-frozen-before-run",
+  "study_base_commit": "b1de2d6d3b8c82b835af6dd78cef1a0d6bc2246d",
+  "protocol_and_source_commit": "723aa4700797aad2ffcad7c6b3b053e8dcfd18ee",
+  "hashes_sha256": {
+    "driver_source_and_copied_source": "3b5660eb4524960cbe1a196a3b67d5c522980292e0dbb11d6ee4ed2f9a4502d1",
+    "characteristic_search_source_and_copied_source": "2248d9b4c3c565df9595a5ae598866924dd57e87213613fba21447d9167088b5",
+    "binary": "22900c77714311258dd750f62b4c4dd6bc9103d7f11e26466c9a102c292f26aa"
+  },
+  "cargo_locked": true,
+  "cargo_profile": "release",
+  "randomness": "none",
+  "external_wall_cap_seconds": 30,
+  "workers": 1,
+  "run_command": "timeout 30 /workspace/cryptanalysis_study/suite/target/release/examples/sha2_sfs_gc14_root_compare > research/sha2_sfs_local27_20261226/runs/gc14_root_compare/stdout.jsonl 2> research/sha2_sfs_local27_20261226/runs/gc14_root_compare/stderr.log"
+}
