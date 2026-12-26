@@ -1,0 +1,6 @@
+name = "weierstrassPFunctionEllipticLogWall"
+version = "0.1.0"
+defaultTargets = ["WeierstrassPFunctionEllipticLogWall"]
+
+[[lean_lib]]
+name = "WeierstrassPFunctionEllipticLogWall"
