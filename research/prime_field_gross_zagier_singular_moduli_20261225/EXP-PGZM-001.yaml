@@ -1,0 +1,193 @@
+schema: crypto.experiment/v1
+id: EXP-PGZM-001
+version: 1
+title: "Gross-Zagier Singular Moduli, Eichler-Deuring Mass Formula, and Prime-Order E(F_p) ECDLP Independence Wall"
+status: draft
+owner: antigravity-wave98a
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - gross-zagier
+  - singular-moduli
+  - heegner-discriminants
+  - eichler-deuring
+  - supersingular-mov
+  - lean4
+links:
+  protocol: research/prime_field_gross_zagier_singular_moduli_20261225/PROTOCOL.md
+  results: research/prime_field_gross_zagier_singular_moduli_20261225/REPORT.md
+question:
+  summary: >-
+    Test rigorously whether Gross-Zagier singular-modulus j-collisions, Eichler-Deuring
+    supersingular mass structure, or modular j-invariant proximity to supersingular,
+    anomalous, or small-class-number Heegner curves leaks any algorithmic or statistical
+    weakness into cold prime-order E(F_p) ECDLP [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do all 36/36 pairs of h=1 Heegner singular moduli satisfy the exact Gross-Zagier
+        smooth-prime bound max_prime(|j(D_1)-j(D_2)|) <= |D_1 D_2|/4, with 100.0% of odd
+        prime divisors p>=5 of coprime pairs exhibiting non-splitting (D_i/p)!=+1 and
+        supersingular reduction #E(j(D_1) mod p)==p+1 [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Do 16/16 primes p in [101, 1009] satisfy the exact Eichler-Deuring mass formula
+        sum_{j ss in F_{p^2}} 1/|Aut(E_j)| == (p-1)/24 via Deuring-Igusa H_p(lambda)
+        factorization, and do 16/16 supersingular k=2 curves (12b..20b) fall to live
+        Miller Tate pairing + Z[i] T_2(F_p) index calculus at strictly sub-rho
+        OLS < 0.32 << 0.50 [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 cold prime-order E(F_p) curves (12b..18b) and 28,000 targets, is overlap
+        with supersingular, anomalous, h=1 Heegner, and 18 fundamental h=2 Hilbert class
+        polynomials identically 0/28, and are j-proximity correlations with Pollard-rho
+        hardness (|Welch Z|<2.0) and scalar k (AUC~0.50, MI_bc~0.000 bits) null [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Does zero-dependency core Lean 4 v4.34.1 prove >= 120 constructive theorems with
+        0 sorry and standard axioms [propext, Quot.sound] only covering all 36 Gross-Zagier
+        factorizations and bounds, prime-order zero-supersingular non-primality of p+1,
+        Weierstrass j-scaling invariance, Eichler-Deuring mass identities, Omega(sqrt(N))
+        wall, and secp256k1 ordinary certification [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        36/36 h=1 Heegner pairs satisfy max_prime(|j(D_1)-j(D_2)|) <= |D_1 D_2|/4 and
+        100.0% of odd prime divisors p>=5 of coprime pairs reduce to supersingular curves
+        with #E(F_p)==p+1 and (D_i/p)!=+1 [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        16/16 primes in [101, 1009] verify exact 12*s_gen + 6*s_1728 + 4*s_0 == p - 1,
+        and 16/16 supersingular curves (12b..20b) verify live k=2 MOV Z[i] index-calculus
+        solves at strictly sub-rho OLS < 0.32 << 0.50 vs matched Pollard rho [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q3]
+      text: >-
+        28/28 cold prime-order curves have 0 supersingular, 0 anomalous, 0 h=1 Heegner, and
+        0 h=2 Hilbert class polynomial hits; j-proximity vs Pollard-rho hardness has
+        |Welch Z| < 2.0 and 0/28 curves leak scalar bits across 28,000 targets [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q4]
+      text: >-
+        lean/GrossZagierSingularModuliEcWall.lean builds in < 15 s with >= 120 public
+        theorems, 0 sorry, zero external deps, and standard axioms [propext, Quot.sound]
+        only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-gross-zagier-singular-moduli-20261225
+paths:
+  root: research/prime_field_gross_zagier_singular_moduli_20261225
+  out: research/prime_field_gross_zagier_singular_moduli_20261225/results
+steps:
+  - id: rust-tests
+    title: Build zero-dep Rust crate and run release unit tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_gross_zagier_singular_moduli_20261225/native/Cargo.toml
+    timeout_s: 15
+  - id: lean-proofs
+    title: Verify >= 120 zero-sorry core Lean 4 v4.34.1 theorems
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_gross_zagier_singular_moduli_20261225/lean
+    timeout_s: 15
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit structured measurements JSON
+    scope: once
+    runs_on: controller
+    needs: [rust-tests, lean-proofs]
+    argv:
+      - research/prime_field_gross_zagier_singular_moduli_20261225/native/target/release/prime_gross_zagier_ec
+      - --seeds
+      - research/prime_field_gross_zagier_singular_moduli_20261225/SEEDS.json
+      - --out
+      - research/prime_field_gross_zagier_singular_moduli_20261225/results/measurements.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - research/prime_field_gross_zagier_singular_moduli_20261225/results/measurements.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.01
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        36/36 Gross-Zagier h=1 pairs satisfy max_prime <= |D_1 D_2|/4 with 100.0%
+        supersingular reduction, 16/16 primes satisfy exact Eichler-Deuring mass, and
+        16/16 supersingular curves break via k=2 MOV Z[i] index calculus at OLS < 0.32 [pcc:unverified].
+      verdict: >-
+        Positive controls A and B confirmed: Gross-Zagier singular-modulus collisions
+        concentrate strictly on supersingular primes where k=2 MOV achieves sub-rho scaling [pcc:unverified].
+    - id: R2
+      about: [Q3]
+      when: >-
+        28/28 cold prime-order curves have 0/28 supersingular, anomalous, h=1, and h=2
+        hits, |Welch Z| < 2.0 for j-proximity vs Pollard-rho hardness, 0/28 leakage hits
+        across 28,000 targets, and 112/112 verified W=16 Pollard-rho solves [pcc:unverified].
+      verdict: >-
+        Negative prime-order ECDLP result confirmed: Gross-Zagier singular moduli,
+        Eichler-Deuring mass structure, and j-proximity yield zero transfer to cold
+        prime-order E(F_p) ECDLP (transfers_to_prime_field_fp=false) [pcc:unverified].
+    - id: R3
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 compiles in < 15 s with >= 120 theorems, 0 sorry, and standard
+        axioms [propext, Quot.sound] only [pcc:unverified].
+      verdict: >-
+        Gross-Zagier factorization certificates, prime-order non-supersingularity,
+        j-scaling invariance, Eichler-Deuring mass, and secp256k1 ordinary status
+        formally certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1 factorization fails exact product reconstruction or Gross-Zagier bound.
+    - Any Panel 2A prime fails exact Eichler-Deuring mass or F_p point-count parity.
+    - Any Panel 2B or Panel 3/4 DLP solve fails [k_rec]G == Q verification.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is marked censored and not promoted.
+reporting:
+  results_file: research/prime_field_gross_zagier_singular_moduli_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_gross_zagier_singular_moduli_20261225/REPORT.md
+    - research/prime_field_gross_zagier_singular_moduli_20261225/REPORT.svg
+    - research/prime_field_gross_zagier_singular_moduli_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-gross-zagier-singular-moduli
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

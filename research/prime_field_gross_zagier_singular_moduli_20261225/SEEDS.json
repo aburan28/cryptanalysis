@@ -1,0 +1,44 @@
+{
+  "experiment_id": "EXP-PGZM-001",
+  "study_id": "PRIME-GROSS-ZAGIER-SINGULAR-MODULI-EICHLER-DEURING-EC-20261225",
+  "study_slug": "prime-gross-zagier-singular-moduli-20261225",
+  "created_utc": "2026-12-25T23:55:00Z",
+  "master_seed": 2026122598,
+  "prng": "splitmix64",
+  "panel1": {
+    "heegner_h1_discriminants": [-3, -4, -7, -8, -11, -19, -43, -67, -163],
+    "expected_pairs": 36
+  },
+  "panel2a": {
+    "eichler_deuring_primes": [
+      101, 103, 107, 109,
+      223, 227, 229, 233,
+      541, 547, 557, 563,
+      977, 983, 991, 1009
+    ]
+  },
+  "panel2b": {
+    "seed": 20261225981,
+    "rungs": [
+      {"bits": 12, "count": 4},
+      {"bits": 14, "count": 3},
+      {"bits": 16, "count": 3},
+      {"bits": 18, "count": 3},
+      {"bits": 20, "count": 3}
+    ],
+    "j_modes": ["j1728", "j0"],
+    "rho_walks": 16
+  },
+  "panel3": {
+    "seed": 20261225982,
+    "rungs": [12, 14, 16, 18],
+    "curves_per_rung": 7,
+    "rho_targets_per_curve": 4,
+    "leakage_targets_per_curve": 1000,
+    "rho_walks": 16,
+    "h2_discriminants": [
+      -15, -20, -24, -35, -40, -51, -52, -88, -91,
+      -115, -123, -148, -187, -232, -235, -267, -403, -427
+    ]
+  }
+}
