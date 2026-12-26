@@ -1,0 +1,210 @@
+{
+  "branch": "research/prime-hilbert-froberg-regularity-semaev-20261225",
+  "closed_utc": "2026-12-26T02:32:25+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_hilbert_froberg_regularity_semaev_20261225/native/target/release/prime_hilbert_froberg_semaev",
+        "--seeds",
+        "research/prime_field_hilbert_froberg_regularity_semaev_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-hilbert-froberg-regularity-semaev/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T02:29:26+00:00",
+      "wall_s": 7.18
+    }
+  ],
+  "commit": "cd7f9ef2efdadf7a5ac8027eae59fc76ac0d2a6e",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T02:29:26+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-hilbert-froberg-regularity-semaev"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0229Z-prime-hilbert-froberg-regularity-semaev",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 98,
+      "name": "p1a_koszul_exact_degs",
+      "note": "Panel 1A exact Koszul complete-intersection degree matches (98/98 across m in {2,3}, D in {3..6})",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 98.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 24,
+      "name": "p1b_controls_detected",
+      "note": "Panel 1B planted zero-divisor, split, H_{1,2}, and G_univ controls detected (24/24 each, 0 timeouts)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 24.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 120,
+      "name": "p2_s3_hf_parity",
+      "note": "Panel 2 prime-field S_3 UNSAT exact HF(d) parity with generic G_22 and Froberg through d_reg=D+1 (120/120)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 120.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 120,
+      "name": "p2_s3_cells_vs_d_slope",
+      "note": "Panel 2 S_3==G_22 peak msolve F4 cells OLS slope vs D (R^2=0.999829, d_solv==D+2 on 120/120)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        1.903,
+        1.9121
+      ],
+      "unit": "ratio",
+      "value": 1.9075
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 120,
+      "name": "p2_g4_cells_vs_d_slope",
+      "note": "Panel 2 dense degree-4 generic G_4 peak msolve F4 cells OLS slope vs D",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        2.3515,
+        2.6029
+      ],
+      "unit": "ratio",
+      "value": 2.4772
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 6,
+      "name": "p3a_sym_compression_ratio",
+      "note": "Panel 3A S_3-symmetrized J_B^sym exact 3!=6.000x quotient compression (6/6 binom(D,3) live msolve dims; d_solv=D-1 for D in {6,7,8})",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 6.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 64,
+      "name": "p3b_mitm_ops_slope",
+      "note": "Panel 3B exact MITM/BSGS OLS ops slope across 64/64 verified 12..18b solves (R^2=0.9888)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4669,
+        0.5273
+      ],
+      "unit": "ratio",
+      "value": 0.4971
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 64,
+      "name": "p3b_rho_w16_ops_slope",
+      "note": "Panel 3B W=16 Brent Pollard rho OLS ops slope across 64/64 verified 12..18b solves (608 B O(1) RAM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.3869,
+        0.6578
+      ],
+      "unit": "ratio",
+      "value": 0.5224
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "p3b_macaulay_m2_cols_slope",
+      "note": "Panel 3B balanced S_3 (m=2) Macaulay column floor binom(2+ceil(sqrt(N)),2) OLS slope vs N",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.983,
+        0.9882
+      ],
+      "unit": "ratio",
+      "value": 0.9856
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "p3b_macaulay_m3_cols_slope",
+      "note": "Panel 3B balanced S_4 (m=3) Macaulay column floor binom(3+ceil(N^(1/3)),3) OLS slope vs N",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.8993,
+        0.9355
+      ],
+      "unit": "ratio",
+      "value": 0.9174
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end clean-tree Rust + live msolve 0.11.0 probe wall time (Panels 1+2+3)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 7.18
+    }
+  ],
+  "problem": "ecdlp:prime-hilbert-froberg-regularity-semaev",
+  "raw": [
+    {
+      "bytes": 18520,
+      "path": "benchmarks/20261225-prime-hilbert-froberg-regularity-semaev/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/da/da803c1df8f1776bb5a352814ff4f794b83f4d460d68324d7ef2f7bb6e7cb8db",
+      "sha256": "da803c1df8f1776bb5a352814ff4f794b83f4d460d68324d7ef2f7bb6e7cb8db",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_hilbert_froberg_regularity_semaev_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_hilbert_froberg_regularity_semaev_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-hilbert-froberg-regularity-semaev",
+  "status": "measured",
+  "summary": "Wave 64B Prime-Field Semaev Hilbert/Froberg Regularity Barrier: P1A 98/98 Koszul exact (8/8 D^m), P1B 24/24 reducible/zero-divisor controls; P2 24 curves (120/120) S_3==G_22 exact HF(d) & Froberg d_reg=D+1 & msolve d_solv=D+2 (cell slope 1.9075); P3A S_4 raw==G_444 24/24, S_3-sym exact 6.000x compression (6/6 binom(D,3)) yet d_solv=D-1 (24/24 for D=6..8); P3B 64/64 MITM (0.4971) & W=16 rho (0.5224, 608 B) vs Macaulay Omega(N) floor (0.9856/0.9174); P4 89 Lean 4 theorems (0 sorry)",
+  "validation": null
+}
