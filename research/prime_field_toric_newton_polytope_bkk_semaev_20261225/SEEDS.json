@@ -1,0 +1,40 @@
+{
+  "study_id": "PRIME-TORIC-NEWTON-POLYTOPE-BKK-SEMAEV-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T06:22:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612257601,
+  "streams": {
+    "panel1_toric_controls": 202612257611,
+    "panel2_fp3_weil_curves": 202612257621,
+    "panel2_fp3_weil_targets": 202612257622,
+    "panel3_polytope_census": 202612257631,
+    "panel3_bkk_sharpness_curves": 202612257632,
+    "panel3_bkk_sharpness_trials": 202612257633,
+    "panel3_e2e_curves": 202612257641,
+    "panel3_e2e_targets": 202612257642,
+    "panel3_rho_walks": 202612257643,
+    "panel3_ic_trials": 202612257644
+  },
+  "panel1_params": {
+    "primes": [10007, 65521],
+    "instances_per_family": 8
+  },
+  "panel2_params": {
+    "mv_audit_primes": [11, 17, 29, 43, 101, 1009],
+    "weil_ecdlp_primes": [11, 13, 17, 19, 23, 29, 31, 37],
+    "weil_targets_per_prime": 2
+  },
+  "panel3_params": {
+    "fb_sizes": [4, 8, 12, 16, 24, 32, 48, 64],
+    "sharpness_bit_lengths": [12, 14, 16, 18, 20],
+    "sharpness_curves_per_bit": 4,
+    "sharpness_trials_per_curve": 480,
+    "sharpness_fb_size": 12,
+    "e2e_bit_lengths": [12, 13, 14, 15, 16, 17, 18],
+    "e2e_curves_per_bit": 2,
+    "rho_targets_per_curve": 2,
+    "rho_walk_width": 16,
+    "ic_targets_per_curve": 1
+  }
+}

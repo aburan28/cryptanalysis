@@ -1,0 +1,44 @@
+{
+  "study_id": "PRIME-HASH-TO-CURVE-ICART-SSWU-ELLIGATOR-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T22:00:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612257402,
+  "streams": {
+    "panel1_icart_curves": 202612257411,
+    "panel1_sswu_curves": 202612257412,
+    "panel1_ell2_curves": 202612257413,
+    "panel1_sampling": 202612257414,
+    "panel1_large_curves": 202612257415,
+    "panel1_large_samples": 202612257416,
+    "panel2_sw_curves": 202612257421,
+    "panel2_ell2_curves": 202612257422,
+    "panel2_leakage_scalars": 202612257423,
+    "panel2_relation_targets": 202612257424,
+    "panel2_degree_witnesses": 202612257425,
+    "panel3_closure_pairs": 202612257431,
+    "panel3_rho_sw_curves": 202612257432,
+    "panel3_rho_ell2_curves": 202612257433,
+    "panel3_rho_targets": 202612257434,
+    "panel3_rho_walks": 202612257435
+  },
+  "panel1_params": {
+    "exhaustive_bits": [10, 11, 12, 14],
+    "convolution_bits": [10, 11, 12],
+    "chi2_sample_multiplier": 16,
+    "large_membership_bits": [16, 18, 20],
+    "large_samples_per_curve": 20000
+  },
+  "panel2_params": {
+    "bit_schedule": [12, 12, 12, 12, 14, 14, 14, 14, 16, 16, 16, 16, 18, 18, 18, 18],
+    "leakage_scalars_per_curve": 2000,
+    "relation_targets_per_curve": 500,
+    "degree_check_witnesses_per_map": 32
+  },
+  "panel3_params": {
+    "closure_pairs_per_curve": 10000,
+    "rho_bits": [12, 14, 16, 18, 20],
+    "rho_targets_per_bit": [12, 12, 12, 14, 14],
+    "rho_walk_width": 16
+  }
+}

@@ -1,0 +1,6 @@
+name = "ecvrfDdhPairingUnpredictabilityEcWall"
+version = "0.1.0"
+defaultTargets = ["EcvrfDdhPairingUnpredictabilityEcWall"]
+
+[[lean_lib]]
+name = "EcvrfDdhPairingUnpredictabilityEcWall"

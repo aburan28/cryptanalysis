@@ -1,0 +1,24 @@
+{
+  "schema": "ecc2k130.six_pullback_stage/v1",
+  "stage": "build",
+  "command": [
+    "/workspace/.cargo/bin/cargo",
+    "+1.88.0",
+    "test",
+    "--release",
+    "--lib",
+    "--no-run",
+    "--manifest-path",
+    "/workspace/scratch/cryptanalysis/suite/Cargo.toml"
+  ],
+  "returncode": 0,
+  "wall_cap_s": null,
+  "address_space_cap_bytes": null,
+  "wall_s": 586.0597384540015,
+  "child_user_s": 1439.430703,
+  "child_sys_s": 63.502496,
+  "peak_child_rss_kb": 5318456,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "84f5bcf7a4c03a09453051d7619e6e72bbba03dd03d1bf5c02923e1787885412",
+  "binary_sha256": "f20899784682b80dc68a12970b1e17aad3f5a917a7df9c954e4d9ceb4a75b17c"
+}

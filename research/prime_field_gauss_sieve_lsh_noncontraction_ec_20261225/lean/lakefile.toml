@@ -1,0 +1,6 @@
+name = "gaussSieveLshNonContractionEcWall"
+version = "0.1.0"
+defaultTargets = ["GaussSieveLshNonContractionEcWall"]
+
+[[lean_lib]]
+name = "GaussSieveLshNonContractionEcWall"

@@ -1,0 +1,195 @@
+schema: crypto.experiment/v1
+id: EXP-PWIE-001
+version: 1
+title: Sparse Wiedemann Krylov linear algebra vs cold relation-finding bottleneck on prime-field E(F_p)
+status: draft
+owner: antigravity-wave106a
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - wiedemann-krylov
+  - berlekamp-massey
+  - sparse-linear-algebra
+  - index-calculus
+  - relation-bottleneck
+  - lean4
+links:
+  protocol: research/prime_field_wiedemann_krylov_sparse_la_relation_ec_20261225/PROTOCOL.md
+  results: research/prime_field_wiedemann_krylov_sparse_la_relation_ec_20261225/REPORT.md
+question:
+  summary: >-
+    Separate linear-algebra cost from relation-finding cost in prime-field E(F_p)
+    index calculus using a live zero-dep Rust Sparse Wiedemann Krylov + Berlekamp-Massey
+    mod-N engine (O(w*B^2) ops, O(B) RAM), live sub-rho F_p* index calculus positive
+    control, live cold E(F_p) m=3 and m=4 2+2 MITM relation finding, full-rank audits,
+    W=16 negation Pollard rho benchmarks, and >= 150 zero-dep Core Lean 4 theorems [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does our zero-dep Rust Sparse Wiedemann Krylov + Berlekamp-Massey solver achieve
+        24/24 exact nullvector recovery with O(w*B^2) scaling (OLS ~ 2.0) and O(B) RAM,
+        strictly beating exact dense O(B^3) Gaussian elimination at B=96 and B=128 [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does plugging the live Sparse Wiedemann engine into end-to-end F_p* index calculus
+        across 16 prime-order subgroups (14..22b) recover 16/16 exact discrete logs with
+        sub-rho scaling (OLS < 0.38 << 0.50) beating matched F_p* Pollard rho [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On 28 cold prime-order E(F_p) curves (12..18b), does Wiedemann LA alone at m=4,
+        B=ceil(N^{1/5}) already scale sub-rho (OLS ~ 0.40 < 0.50), while cold m=3 and m=4
+        2+2 MITM relation finding scale as Omega(N^{2/3}) (OLS >= 0.65) and Omega(N^{4/5})
+        at B=ceil(N^{1/5}), losing to W=16 negation Pollard rho on 28/28 curves with
+        16/16 small-curve m=3 matrices retaining exact full rank B-1 [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can exact Wiedemann nullvector extraction, the idealized W^5 >= N^2 vs realistic
+        4*(B^2 + N/B)^3 >= 27*N^2 dichotomy, general (k, m-k) MITM lower bounds, and
+        concrete secp256k1 bit margins (2^{106} LA vs > 2^{171} MITM vs 2^{128} rho) be
+        certified in Core Lean 4 v4.34.1 with >= 150 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Sparse Wiedemann recovers 24/24 exact mod-N nullvectors across B in {16,32,48,64,96,128}
+        with fmuls OLS slope in [1.85, 2.15] vs dense GE [2.75, 3.15], beating dense GE
+        cleanly at B=96 (> 1.5x) and B=128 (> 2.0x) in fmuls and > 4x in RAM [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Live Wiedemann-powered F_p* index calculus recovers 16/16 exact discrete logs across
+        14..22b with OLS < 0.38 << 0.50 for both Wiedemann LA and total IC mod ops, beating
+        matched W=16 F_p* Pollard rho (64/64 verified) by 22b [pcc:unverified].
+      confidence: 0.97
+    - id: P3
+      about: [Q3]
+      text: >-
+        On 28 cold E(F_p) curves (12..18b), live Wiedemann LA at B=ceil(N^{1/5}) verifies
+        28/28 with OLS in [0.32, 0.46], whereas cold m=3 and m=4 2+2 MITM relation finding
+        scale with OLS >= 0.65 (and [0.72, 0.88] at forced B=ceil(N^{1/5})), losing to
+        112/112 verified W=16 negation Pollard rho on 28/28 curves [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q3]
+      text: >-
+        All 16/16 small prime-order E(F_p) m=3 relation matrices (p in [101, 509]) have exact
+        full rank B-1 and 16/16 exact factor-base dlog recoveries via live Wiedemann [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q4]
+      text: >-
+        Zero-dep Core Lean 4 v4.34.1 formalization compiles in < 15 s with >= 150 public
+        constructive theorems, 0 sorry, and [propext, Quot.sound] axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-wiedemann-krylov-sparse-la-relation-ec-20261225
+paths:
+  root: research/prime_field_wiedemann_krylov_sparse_la_relation_ec_20261225
+  out: research/prime_field_wiedemann_krylov_sparse_la_relation_ec_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_wiedemann_krylov_sparse_la_relation_ec_20261225/native/Cargo.toml
+    timeout_s: 15
+  - id: build-lean
+    title: Verify zero-dep Core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_wiedemann_krylov_sparse_la_relation_ec_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1 through 4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_wiedemann_krylov_sparse_la_relation_ec_20261225/native/target/release/prime_wiedemann_ec
+      - --seeds
+      - research/prime_field_wiedemann_krylov_sparse_la_relation_ec_20261225/SEEDS.json
+      - --out
+      - research/prime_field_wiedemann_krylov_sparse_la_relation_ec_20261225/out/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - research/prime_field_wiedemann_krylov_sparse_la_relation_ec_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        Sparse Wiedemann achieves 24/24 exact nullvectors beating dense GE at B=96,128
+        and 16/16 live sub-rho F_p* IC recoveries with OLS < 0.38 [pcc:unverified].
+      verdict: >-
+        Positive control confirmed: Sparse Wiedemann O(w*B^2) linear algebra is exact,
+        sub-cubic, and already sufficient for sub-rho index calculus when relation finding
+        is cheap [pcc:unverified].
+    - id: R2
+      about: [Q3]
+      when: >-
+        On 28 cold E(F_p) curves, Wiedemann LA alone scales at OLS ~ 0.40 < 0.50 while
+        cold m=3 and m=4 2+2 MITM relation finding scale at OLS >= 0.65 (and ~ 0.80 at
+        forced B=N^{1/5}), losing to 112/112 verified W=16 negation Pollard rho on 28/28
+        curves and retaining 16/16 exact full rank B-1 [pcc:unverified].
+      verdict: >-
+        Scoped architectural bottleneck result: 100% of the cold prime-field E(F_p)
+        index-calculus obstruction lies strictly in relation finding, not linear algebra [pcc:unverified].
+    - id: R3
+      about: [Q4]
+      when: >-
+        Core Lean 4 v4.34.1 builds cleanly in < 15 s with >= 150 theorems, 0 sorry,
+        and standard axioms [propext, Quot.sound] only [pcc:unverified].
+      verdict: >-
+        Formal Wiedemann extraction and relation-bottleneck wall certified in Core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1 Wiedemann solve fails M * v_ker == 0 mod N or returns v_ker == 0.
+    - Any Panel 2 F_p* IC solve fails g^{k_rec} == h mod p.
+    - Any Panel 3B small-curve m=3 matrix fails full rank B-1 or Wiedemann dlog recovery.
+    - Any Panel 4 W=16 negation Pollard rho solve fails [k_rec]G == Q verification.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_wiedemann_krylov_sparse_la_relation_ec_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_wiedemann_krylov_sparse_la_relation_ec_20261225/REPORT.md
+    - research/prime_field_wiedemann_krylov_sparse_la_relation_ec_20261225/REPORT.svg
+    - research/prime_field_wiedemann_krylov_sparse_la_relation_ec_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-wiedemann-krylov-sparse-la-relation-ec
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

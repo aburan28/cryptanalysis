@@ -1,0 +1,3 @@
+# Post-outcome factor-base accounting correction
+
+The first result commit `f5861d676` incorrectly said the actual factor-base cardinality was unknown. The already committed [complete weight-five census](../ecc2k130-weight5-census-20261225/README.md) counted 1,181,807 signed Frobenius log columns, 309,633,434 original signed points and 619,266,868 original/adjacent union signed points. The result now cites those counts and requires the prior census cold/storage cost in any end-to-end comparison. No query was rerun and the four zero-witness outcomes and raw receipts were not changed. [pcc:unverified]

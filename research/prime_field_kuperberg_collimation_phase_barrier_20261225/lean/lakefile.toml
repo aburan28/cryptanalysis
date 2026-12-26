@@ -1,0 +1,6 @@
+name = "primeKuperbergCollimationBarrier"
+version = "0.1.0"
+defaultTargets = ["PrimeKuperbergCollimationBarrier"]
+
+[[lean_lib]]
+name = "PrimeKuperbergCollimationBarrier"

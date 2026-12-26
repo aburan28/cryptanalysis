@@ -1,0 +1,13 @@
+{
+  "measurements_file": "measurements.json",
+  "measurements_sha256": "cc3632e1b952fb0ca3f5a571a0a9748f25a63dda202a9ebb47da2b9c9d8d6488",
+  "lean_file": "EllipticAgCodeDecodingIsd.lean",
+  "lean_sha256": "977a9acd8574650123a3716d42a4a221b57f8b1f782bded118621c5ffa7430a1",
+  "lean_theorems": 118,
+  "panel1_bw_decode": "1000/1000",
+  "panel2_aj_bijection": "11200/11200",
+  "panel3_radius_wall": "252/252",
+  "panel3_verified_solves": 140,
+  "falsifier_triggered": false,
+  "transfers_to_prime_field_fp": false
+}

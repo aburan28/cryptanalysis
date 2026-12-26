@@ -1,0 +1,25 @@
+{
+  "stage": "build",
+  "command": [
+    "/workspace/.cargo/bin/cargo",
+    "+1.88.0",
+    "build",
+    "--release",
+    "--example",
+    "ecc2k130_cyclic_window_control",
+    "--manifest-path",
+    "/workspace/scratch/cryptanalysis/suite/Cargo.toml"
+  ],
+  "returncode": 101,
+  "wall_cap_s": null,
+  "address_space_cap_bytes": null,
+  "wall_s": 188.18324573800055,
+  "child_user_s": 347.892682,
+  "child_sys_s": 32.754759,
+  "peak_child_rss_kb": 2351216,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "e3328d9503a8129d5a8da8c1c4bac885dbc0191464b46c48536894b508e39842",
+  "binary_sha256": null,
+  "result_sha256": null,
+  "result_bytes": null
+}

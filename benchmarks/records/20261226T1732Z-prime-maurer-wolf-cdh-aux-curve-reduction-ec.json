@@ -1,0 +1,170 @@
+{
+  "branch": "research/prime-maurer-wolf-cdh-aux-curve-reduction-ec-20261225",
+  "closed_utc": "2026-12-26T17:34:55+00:00",
+  "commands": [
+    {
+      "argv": [
+        "timeout",
+        "30",
+        "research/prime_field_maurer_wolf_cdh_aux_curve_reduction_ec_20261225/native/target/release/prime_maurer_wolf_cdh_aux_curve_ec",
+        "--seeds",
+        "research/prime_field_maurer_wolf_cdh_aux_curve_reduction_ec_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-maurer-wolf-cdh-aux-curve-reduction-ec/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T17:32:18+00:00",
+      "wall_s": 2.559
+    }
+  ],
+  "commit": "d718810f51d35a6dcde265b3491ad73fb3852d5c",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T17:32:18+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-maurer-wolf-cdh-aux-curve-reduction-ec"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1732Z-prime-maurer-wolf-cdh-aux-curve-reduction-ec",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "oracle_mw_aux_ols",
+      "note": "Panel 1 oracle-aided Maurer-Wolf E_aux(F_N) CDH query log2 OLS slope (24/24 verified, non-smooth N-1)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.145972
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "oracle_mw_mult_ols",
+      "note": "Panel 2B oracle-aided F_N* smooth-(N-1) CDH query log2 OLS slope (16/16 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.167579
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "cdh_sqdh_exact_pairs",
+      "note": "Panel 2A exact CDH<=>SQDH polarization verified out of 2400 pairs (3.000 SQDH/CDH)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 2400.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "cold_aux_abundance_count",
+      "note": "Panel 3A cyclic 37-smooth E_aux(F_N) found across 28/28 cold curves (0.505 ms mean)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 28.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "cold_mw_solves",
+      "note": "Panel 3A cold Maurer-Wolf solves without CDH oracle across 28 cold curves (0/28 leaking curves)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "cold_coord_aux_solves",
+      "note": "Panel 3B naive coordinate E_aux(x(Q)) solves across 28 cold curves (28000/28000 dlogs, 0/28 leaking)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "rho_ops_ols",
+      "note": "Panel 4 W=16 cycle-free negation Pollard rho ops OLS across 112/112 verified solves on 28 cold curves",
+      "reference": 0.5,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.487845
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "rho_ram_bytes",
+      "note": "Panel 4 W=16 cycle-free negation Pollard rho O(1) RAM",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "bytes",
+      "value": 720.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1-4)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 2.559
+    }
+  ],
+  "problem": "ecdlp:prime-maurer-wolf-cdh-aux-curve-reduction-ec",
+  "raw": [
+    {
+      "bytes": 44140,
+      "path": "benchmarks/20261225-prime-maurer-wolf-cdh-aux-curve-reduction-ec/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/37/37460e891101cfeedcda5f447cc0a04d06065add15e1067d139af1a6ff606f54",
+      "sha256": "37460e891101cfeedcda5f447cc0a04d06065add15e1067d139af1a6ff606f54",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_maurer_wolf_cdh_aux_curve_reduction_ec_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_maurer_wolf_cdh_aux_curve_reduction_ec_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-maurer-wolf-cdh-aux-curve-reduction-ec",
+  "status": "measured",
+  "summary": "Wave 108A CLOSED_OBSTRUCTED_ORACLE_CIRCULARITY_WALL: P1 Oracle MW E_aux 24/24 (OLS 0.1460 vs rho 0.6010), P2A CDH<=>SQDH 2400/2400, P2B F_N* 16/16 (OLS 0.1676), P3A E_aux abundance 28/28 (0.505ms) vs 0/28 cold leakage & 0/28 cold MW solves, P3B naive E_aux(x(Q)) 28000/28000 dlogs (0/28 leak, 0/28 solves), P4 Rho 112/112 (720 B, OLS 0.4878), 218 Core Lean 4 theorems (0 sorry).",
+  "validation": null
+}

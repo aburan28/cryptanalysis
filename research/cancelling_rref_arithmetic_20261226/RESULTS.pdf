@@ -1,0 +1,42 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 460 >>
+stream
+BT
+/F1 10 Tf
+45 800 Td
+14 TL
+(Cancelling RREF subtraction) Tj T*
+([pcc:unverified]) Tj T*
+(Baseline reproduction: PASS) Tj T*
+(Document and replay parity: PASS) Tj T*
+(d0bc_vs_d0bn: matched pairs=24, median ratio=0.9986838395779565, aggregate ratio=0.9987093385232939) Tj T*
+(p8bc_vs_p8bn: matched pairs=22, median ratio=0.9987735067605854, aggregate ratio=0.9988141722463746) Tj T*
+(Known constant-factor engineering; no asymptotic or sub-rho claim.) Tj T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000752 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+822
+%%EOF

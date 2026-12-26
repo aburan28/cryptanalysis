@@ -1,0 +1,208 @@
+schema: crypto.experiment/v1
+id: EXP-PRNS-001
+version: 1
+title: RNS/CRT Ring Splitting, Lenstra ECM, and Why Multi-Modular Parallelism Breaks Factoring & E(Z/MZ) DLP Yet Preserves Omega(sqrt(p)) on E(F_p)
+status: draft
+owner: antigravity-wave84b
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - chinese-remainder-theorem
+  - residue-number-system
+  - lenstra-ecm
+  - local-global
+  - lean4
+links:
+  protocol: research/prime_field_rns_crt_ecm_local_global_20261225/PROTOCOL.md
+  results: research/prime_field_rns_crt_ecm_local_global_20261225/REPORT.md
+question:
+  summary: >-
+    Test rigorously why lifting elliptic-curve arithmetic over composite rings Z/MZ
+    enables sub-sqrt(M) Lenstra ECM factorization and O(sum sqrt(q_i)) CRT-split E(Z/MZ)
+    DLP, yet fails completely on prime-field E(F_p) because F_p has zero nontrivial
+    ideals/zero-divisors and reducing lifted coordinates mod auxiliary q != p breaks
+    the group law via mod-p wrap-around non-commutativity [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does zero-dep stage-1 Lenstra ECM factor 24/24 composite moduli M = q_1 * q_2
+        (24b..44b) with exact zero-divisor extraction and OLS scaling slope < 0.35 << 0.50
+        in log_2(M) vs ~0.50 for odd trial division [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does CRT-split W=16 <-1>-rho on 24 multi-prime E(Z/MZ) curves (21b..33b) recover
+        24/24 exact discrete logs with OLS slope < 0.25 << 0.50 and 10x..500x+ speedup
+        over unsplit E(Z/MZ) rho [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 cold prime-order E(F_p) curves (12b..18b), do ECM-style sweeps yield
+        0 nontrivial gcd splits (> 100,000 steps), and across 280 (curve, q) pairs do
+        naive reductions fail the curve equation on > 90% of 28,000 points while exact
+        CRT-repaired lifts show AUC in [0.493, 0.507], MI_bc <= 0.0002 bits, and 0/28
+        CRT reconstructions recovering k [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Across 28 cold prime-order E(F_p) curves x 4 seeds (112 solves), does 4-prime
+        Garner RNS arithmetic inside W=16 <-1>-rho maintain exact 1.0000x group-op parity
+        and ~0.50 slope while incurring > 3x fmul/basis-extension overhead [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can CRT ring splitting, prime-field zero-divisor impossibility, mod-p wrap-around
+        non-commutativity, CRT-split vs prime-field complexity dichotomy, and RNS basis
+        invariance be formally certified in zero-dep core Lean 4 v4.34.1 with >= 105
+        constructive theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Stage-1 Lenstra ECM factors 24/24 composite moduli (24b..44b) with verified
+        q_1 * q_2 == M and OLS group-step slope < 0.35 << 0.50 vs ~0.50 trial division [pcc:unverified].
+      confidence: 0.97
+    - id: P2
+      about: [Q2]
+      text: >-
+        CRT-split E(Z/MZ) rho verifies 24/24 exact [k_rec]G == Q mod M (21b..33b) with
+        OLS slope < 0.25 << 0.50 and 10x..500x+ speedup over unsplit E(Z/MZ) rho [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        On 28 cold prime-order E(F_p) curves (12b..18b), > 100,000 ECM-style steps yield
+        0 nontrivial gcd splits; naive mod-q reduction breaks the curve equation on > 90%
+        of 28,000 points; exact CRT-repaired lifts yield AUC in [0.493, 0.507], MI_bc <= 0.0002
+        bits across 28,000 trials, and 0/28 CRT reconstructions recover k [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q4]
+      text: >-
+        On 112/112 cold E(F_p) solves, rns_arith_rho_w16_fp matches pollard_rho_w16_neg_fp
+        at exact 1.0000x group-op parity and ~0.50 OLS slope while paying > 3x fmul overhead,
+        and rns_crt_local_lift_probe achieves 0/28 cold recoveries [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q5]
+      text: >-
+        lean/RnsCrtEcmLocalGlobalWall.lean builds in < 15 s under leanprover/lean4:v4.34.1
+        with >= 105 public theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-rns-crt-ecm-local-global-20261225
+paths:
+  root: research/prime_field_rns_crt_ecm_local_global_20261225
+  out: research/prime_field_rns_crt_ecm_local_global_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust RNS/CRT/ECM probe crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_rns_crt_ecm_local_global_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_rns_crt_ecm_local_global_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_rns_crt_ecm_local_global_20261225/native/target/release/prime_rns_crt_ecm
+      - --seeds
+      - research/prime_field_rns_crt_ecm_local_global_20261225/SEEDS.json
+      - --out
+      - research/prime_field_rns_crt_ecm_local_global_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_rns_crt_ecm_local_global_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        24/24 composites factor cleanly with verified q_1 * q_2 == M and ECM OLS slope
+        < 0.35 << 0.50 vs ~0.50 trial division [pcc:unverified].
+      verdict: >-
+        Positive Control A confirmed: elliptic-curve zero-divisor extraction over Z/MZ
+        genuinely achieves sub-sqrt(M) factoring [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        24/24 multi-prime E(Z/MZ) curves verify exact [k_rec]G == Q mod M with CRT-split
+        OLS slope < 0.25 << 0.50 and 10x..500x+ speedup over unsplit rho [pcc:unverified].
+      verdict: >-
+        Positive Control B confirmed: CRT ring splitting genuinely collapses composite
+        E(Z/MZ) DLP to O(sum sqrt(q_i)) [pcc:unverified].
+    - id: R3
+      about: [Q3, Q4]
+      when: >-
+        0 nontrivial gcd splits across > 100,000 prime-field ECM steps, > 90% naive mod-q
+        curve violations, AUC in [0.493, 0.507], MI_bc <= 0.0002 bits, 0/28 cold CRT lift
+        recoveries, and 112/112 RNS rho solves at exact 1.0000x group-op parity with > 3x
+        fmul overhead and ~0.50 scaling slope [pcc:unverified].
+      verdict: >-
+        Closed obstruction confirmed: prime-field zero-divisor rigidity and mod-p wrap-around
+        non-commutativity prevent both ECM splitting and CRT/RNS parallelism from breaking
+        Omega(sqrt(p)) on prime-order E(F_p) [pcc:unverified].
+    - id: R4
+      about: [Q5]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 105 public theorems, 0 sorry,
+        and standard axioms only [pcc:unverified].
+      verdict: >-
+        CRT ring splitting, prime zero-divisor impossibility, wrap-around non-commutativity,
+        complexity dichotomy, and RNS invariance certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1 composite fails exact q_1 * q_2 == M recovery.
+    - Any Panel 2 E(Z/MZ) solve fails [k_rec]G == Q mod M verification.
+    - Any Panel 3A prime-field sweep finds a nontrivial gcd split or CRT lift breaks mod-p/mod-q curves.
+    - Any Panel 4 solve fails [k_rec]G == Q or deviates from 1.0000x exact group-op parity.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_rns_crt_ecm_local_global_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_rns_crt_ecm_local_global_20261225/REPORT.md
+    - research/prime_field_rns_crt_ecm_local_global_20261225/REPORT.svg
+    - research/prime_field_rns_crt_ecm_local_global_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-rns-crt-ecm-local-global
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

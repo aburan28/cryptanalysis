@@ -1,0 +1,207 @@
+schema: crypto.experiment/v1
+id: EXP-PCYC-001
+version: 1
+title: Cyclotomic Gaussian periods, subfield norm descent, and the Balasubramanian-Koblitz E[N] torsion-field wall on prime-field E(F_p)
+status: draft
+owner: antigravity-wave95a
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - cyclotomic-fields
+  - gaussian-periods
+  - subfield-norm-descent
+  - balasubramanian-koblitz
+  - weil-pairing
+  - lean4
+links:
+  protocol: research/prime_field_cyclotomic_bk_torsion_field_20261225/PROTOCOL.md
+  results: research/prime_field_cyclotomic_bk_torsion_field_20261225/REPORT.md
+question:
+  summary: >-
+    Verify live cyclotomic Gaussian periods, F_{p^6} subfield norm descent, F_p* L_p[1/2]
+    index calculus, and small-k Balasubramanian-Koblitz E[N] subset E(F_{p^k}) splitting
+    (k=2 and k=3 MNT) against cold prime-order E(F_p) curves (12b..18b), demonstrating both
+    empirically and formally in Lean 4 why cold E(F_p) forces exponential torsion-field
+    degree k = Theta(N) (Omega(N log p) bits per element) and exact norm/period triviality
+    [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do exact quadratic/cubic Gaussian periods across 20 primes (10b..18b), F_{p^6}
+        subfield norm descents N_{6/2} and N_{6/3} across 20 fields (2,000 pairs), and live
+        F_p* index calculus across 20 safe primes (14b..26b) verify 100.0% algebraic
+        identities and achieve sub-rho OLS scaling < 0.35 << 0.50 [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Do 16 small-k curves (8 k=2 + 8 ordinary k=3 MNT) achieve 100.0% Balasubramanian-
+        Koblitz full N-torsion splitting E[N] subset E(F_{p^k}), exact Frobenius matrix
+        [[1,0],[0,p]], and non-trivial Weil pairing e_N(P,Q) generating mu_N(F_{p^k})
+        [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 unfiltered cold prime-order E(F_p) curves (12b..18b, 28,000 targets), do
+        28/28 satisfy gcd(N, p-1) = 1 with 0/28 having k <= 32, k = ord_N(p) scaling OLS ~ 1.0,
+        0/336 cyclotomic divisibilities N | Phi_d(p) (d=1..12), 28,000/28,000 exact norm
+        triviality N_{F_{p^d}/F_p}(x) = x^d mod p, zero Gaussian-period leakage (AUC ~ 0.50,
+        MI_bc ~ 0.000 bits), and 0/28 probe solves vs 112/112 verified W=16 Pollard rho solves
+        [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can cyclotomic identities, Gaussian period equations, the Balasubramanian-Koblitz
+        upper-triangular Frobenius matrix power equivalence Frob(c,p)^k == I (mod N) <-> p^k == 1
+        (mod N), F_p norm triviality, the Omega(N log p) element-size wall, and secp256k1
+        2^256 certification be proved in zero-dep core Lean 4 v4.34.1 with >= 120 public
+        theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        100/100 quadratic and 60/60 cubic Gaussian period checks pass 100.0%, 2,000/2,000
+        F_{p^6} norm-descent checks pass 100.0% with 20/20 CRT solves, and 20/20 live F_p*
+        index-calculus solves achieve OLS slope < 0.35 << 0.50 [pcc:unverified].
+      confidence: 0.97
+    - id: P2
+      about: [Q2]
+      text: >-
+        16/16 small-k curves (8 k=2 + 8 k=3 MNT) verify E[N] subset E(F_{p^k}), Frobenius
+        matrix [[1,0],[0,p]], non-trivial Weil pairing e_N(P,Q) != 1 with order N, and 16/16
+        MOV/BK DLP transfers [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        28/28 cold curves satisfy gcd(N, p-1) = 1, 0/28 have k <= 32, k scales OLS ~ 1.0
+        (median k/N ~ 0.50), 0/336 satisfy N | Phi_d(p) (d=1..12), 28,000/28,000 satisfy
+        norm triviality for d in {2,3,5,6}, |AUC - 0.50| < 0.02, MI_bc < 0.005 bits,
+        112/112 Pollard rho solves verify, 28/28 torsion-field element floors lose to rho,
+        and 0/28 Gaussian-period probe solves occur [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q4]
+      text: >-
+        lean/CyclotomicBkTorsionFieldEcWall.lean builds in < 15s under leanprover/lean4:v4.34.1
+        with >= 120 public theorems, 0 sorry, and standard axioms [propext, Quot.sound] only
+        [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-cyclotomic-bk-torsion-field-20261225
+paths:
+  root: research/prime_field_cyclotomic_bk_torsion_field_20261225
+  out: benchmarks/20261225-prime-cyclotomic-bk-torsion-field
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_cyclotomic_bk_torsion_field_20261225/native/Cargo.toml
+    timeout_s: 15
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_cyclotomic_bk_torsion_field_20261225/lean
+    timeout_s: 30
+  - id: run-probe
+    title: Run all 4 live empirical panels under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_cyclotomic_bk_torsion_field_20261225/native/target/release/prime_cyclotomic_bk_wall
+      - --seeds
+      - research/prime_field_cyclotomic_bk_torsion_field_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-cyclotomic-bk-torsion-field/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-cyclotomic-bk-torsion-field/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        100/100 quadratic and 60/60 cubic Gaussian period checks pass, 2,000/2,000 F_{p^6}
+        norm-descent checks pass with 20/20 CRT solves, and 20/20 F_p* index-calculus solves
+        achieve OLS slope < 0.35 [pcc:unverified].
+      verdict: >-
+        Positive Control A confirmed: cyclotomic Gaussian periods and subfield norm descent
+        collapse multiplicative DLPs with sub-rho L_p[1/2] scaling [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        16/16 small-k curves (8 k=2 + 8 k=3 MNT) verify full N-torsion splitting over F_{p^k},
+        Frobenius matrix [[1,0],[0,p]], non-trivial Weil pairing e_N(P,Q) of order N, and
+        16/16 MOV/BK DLP transfers [pcc:unverified].
+      verdict: >-
+        Positive Control B confirmed: Balasubramanian-Koblitz E[N] subset E(F_{p^k}) splitting
+        holds constructively on small-k curves [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        28/28 cold curves satisfy gcd(N, p-1) = 1, 0/28 have k <= 32, k OLS slope >= 0.80,
+        0/336 satisfy N | Phi_d(p) (d=1..12), 28,000/28,000 satisfy exact norm triviality,
+        |AUC - 0.50| < 0.02, MI_bc < 0.005 bits, 112/112 Pollard rho solves verify, 28/28
+        torsion-field element floors lose to rho, and 0/28 Gaussian-period probe solves occur
+        [pcc:unverified].
+      verdict: >-
+        Closed obstruction confirmed: cold prime-order E(F_p) enforces an exponential
+        Balasubramanian-Koblitz torsion-field wall k = Theta(N) (Omega(N log p) bits per
+        element) and exact subfield-norm / Gaussian-period triviality [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds in < 15s with >= 120 public theorems, 0 sorry, and standard
+        axioms [propext, Quot.sound] only [pcc:unverified].
+      verdict: >-
+        Balasubramanian-Koblitz Frobenius equivalence, norm triviality, element-size wall,
+        and secp256k1 2^256 obstruction formally certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Gaussian period, norm-descent, Weil pairing, or DLP verification fails.
+    - F_p* index-calculus positive control fails to achieve OLS slope < 0.35.
+    - Any Pollard rho cold solve fails [k_rec]P == Q verification.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_cyclotomic_bk_torsion_field_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_cyclotomic_bk_torsion_field_20261225/REPORT.md
+    - research/prime_field_cyclotomic_bk_torsion_field_20261225/REPORT.svg
+    - research/prime_field_cyclotomic_bk_torsion_field_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-cyclotomic-bk-torsion-field
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

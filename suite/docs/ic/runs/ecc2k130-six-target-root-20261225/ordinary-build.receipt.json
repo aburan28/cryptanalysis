@@ -1,0 +1,27 @@
+{
+  "schema": "ecc2k130.six_target_root_stage/v1",
+  "stage": "ordinary-build",
+  "command": [
+    "/workspace/.cargo/bin/cargo",
+    "+1.88.0",
+    "build",
+    "--release",
+    "--example",
+    "ecc2k130_six_target_root",
+    "--manifest-path",
+    "/workspace/scratch/cryptanalysis/suite/Cargo.toml"
+  ],
+  "returncode": 0,
+  "wall_cap_s": null,
+  "address_space_cap_bytes": null,
+  "wall_s": 334.95506123600353,
+  "child_user_s": 867.749498,
+  "child_sys_s": 30.767476000000002,
+  "peak_child_rss_kb": 4054008,
+  "binary_sha256": "049f42981117717091f03a2beca432839379ce42758f81abbc657fcdb062e31f",
+  "panel_sha256": null,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "7f332853e1153889bb955f2155f218ef2dfe18674e9c6d02e3af8be70d2f204b",
+  "result_sha256": null,
+  "result_bytes": null
+}

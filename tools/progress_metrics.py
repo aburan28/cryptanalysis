@@ -42,7 +42,7 @@ def ls(ref, path=""):
 
 def file_history(ref, path, since):
     """Yield (date, commit, text) for the newest commit per day touching `path`, newest first."""
-    out = _git("log", "--first-parent", ref, f"--since={since}", "--format=%H %cs", "--", path, check=False)
+    out = _git("log", "--first-parent", ref, f"--since={since}T00:00:00Z", "--format=%H %cs", "--", path, check=False)
     seen = set()
     for line in out.splitlines():
         h, d = line.split()
@@ -173,6 +173,24 @@ def readme_headline(ref):
              label="ECC2K-130 README headline (one RTX PRO 6000)", source="ecc2k130/README.md")
 
 
+def ecc2k130_adjacent_union(ref, since):
+    """Exact committed base census, without implying relation yield."""
+    path = "suite/docs/ic/runs/ecc2k130-adjacent-union-20261225/result.json"
+    for day, _, txt in file_history(ref, path, since):
+        data = json.loads(txt)
+        if data.get("candidate_x_orbits") != 2_364_078:
+            continue
+        emit("ecc2k130.ic.adjacent_union_signed_points", data.get("union_signed_points_if_full_length"),
+             date=day, problem=P_IC, unit="points", better="neutral",
+             label="ECC2K-130 exact adjacent-Frobenius union signed points", source=path)
+        emit("ecc2k130.ic.adjacent_union_log_columns", data.get("unchanged_log_columns"),
+             date=day, problem=P_IC, unit="columns", better="neutral",
+             label="ECC2K-130 adjacent-Frobenius factor-log columns", source=path)
+        emit("ecc2k130.ic.adjacent_union_overlap_orbits", data.get("overlap_orbits"),
+             date=day, problem=P_IC, unit="orbits", better="neutral", kind="event",
+             label="ECC2K-130 adjacent-Frobenius direct overlap orbits", source=path)
+
+
 def ghs_quartic_evidence(ref, since):
     """Exact committed census counts; spectral matches do not certify transfers."""
     prefix = "experiments/ghs-sweeper/quartic-cubic-checks/"
@@ -247,6 +265,7 @@ def main():
     m31_relation_lead_evidence(a.ref, a.since)
     m31_e2e_evidence(a.ref, a.since)
     ecc2k130_runs(a.ref, a.since)
+    ecc2k130_adjacent_union(a.ref, a.since)
     readme_headline(a.ref)
     ghs_quartic_evidence(a.ref, a.since)
     hecke_d39_finite(a.ref, a.since)

@@ -1,0 +1,47 @@
+{
+  "study_id": "PRIME-MULTIVARIATE-MINRANK-KIPNIS-SHAMIR-SUPPORT-MINORS-EC-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T12:08:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612259203,
+  "streams": {
+    "panel1_prime_gen": 202612259211,
+    "panel1_r1_pencils": 202612259212,
+    "panel1_r2_pencils": 202612259213,
+    "panel2_add_dlp": 202612259221,
+    "panel2_hfe_sym": 202612259222,
+    "panel3_curve_gen": 202612259231,
+    "panel3a_s3_targets": 202612259232,
+    "panel3b_hankel_targets": 202612259233,
+    "panel4_rho_targets": 202612259241,
+    "panel4_rho_walks": 202612259242
+  },
+  "panel12_prime_bits": [
+    12, 12, 12, 13, 13, 13, 14, 14, 14, 15, 15, 15,
+    16, 16, 16, 17, 17, 17, 18, 18, 19, 19, 20, 20
+  ],
+  "panel12_params": {
+    "r1_n": 5,
+    "r1_k": 4,
+    "r2_n": 6,
+    "r2_k": 4,
+    "hfe_n": 6,
+    "hfe_k": 4,
+    "add_dlp_n": 3,
+    "add_dlp_k": 1
+  },
+  "panel34_curve_bits": [
+    12, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14,
+    15, 15, 15, 15, 16, 16, 16, 16, 17, 17, 17, 17,
+    18, 18, 18, 18
+  ],
+  "panel34_params": {
+    "s3_targets_per_curve": 1000,
+    "hankel_dims": [6, 8, 12],
+    "ec_pencil_n": 6,
+    "ec_pencil_k": 4,
+    "blowup_dims": [6, 8, 10, 12, 16, 20],
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4
+  }
+}

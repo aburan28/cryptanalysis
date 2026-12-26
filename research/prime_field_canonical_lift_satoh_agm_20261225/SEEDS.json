@@ -1,0 +1,992 @@
+{
+  "study_id": "PRIME-CANONICAL-LIFT-SATOH-AGM-TEICHMULLER-EC-WALL-20261225",
+  "exp_id": "EXP-PAGM-001",
+  "wave": "96C",
+  "created": "2026-12-25",
+  "prng": "splitmix64",
+  "master_seed": 202612250096,
+  "panel1_mestre_2adic_agm": {
+    "description": "16 distinct non-isomorphic ordinary binary curves E_c(F_{2^n}): y^2 + x*y = x^3 + c across n in {5..12} (2 distinct traces per n), verifying exact Mestre 2-adic AGM point counting against exact brute-force #E(F_{2^n}) = 2^n + 1 - t",
+    "seed": 202612259601,
+    "curves": [
+      {
+        "label": "bin-n5-1",
+        "n": 5,
+        "poly": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "c_bits": 3,
+        "exact_order": 28,
+        "exact_trace": 5
+      },
+      {
+        "label": "bin-n5-2",
+        "n": 5,
+        "poly": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "c_bits": 4,
+        "exact_order": 32,
+        "exact_trace": 1
+      },
+      {
+        "label": "bin-n6-1",
+        "n": 6,
+        "poly": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "c_bits": 3,
+        "exact_order": 56,
+        "exact_trace": 9
+      },
+      {
+        "label": "bin-n6-2",
+        "n": 6,
+        "poly": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "c_bits": 4,
+        "exact_order": 64,
+        "exact_trace": 1
+      },
+      {
+        "label": "bin-n7-1",
+        "n": 7,
+        "poly": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "c_bits": 3,
+        "exact_order": 116,
+        "exact_trace": 13
+      },
+      {
+        "label": "bin-n7-2",
+        "n": 7,
+        "poly": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "c_bits": 4,
+        "exact_order": 128,
+        "exact_trace": 1
+      },
+      {
+        "label": "bin-n8-1",
+        "n": 8,
+        "poly": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "c_bits": 3,
+        "exact_order": 240,
+        "exact_trace": 17
+      },
+      {
+        "label": "bin-n8-2",
+        "n": 8,
+        "poly": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "c_bits": 6,
+        "exact_order": 256,
+        "exact_trace": 1
+      },
+      {
+        "label": "bin-n9-1",
+        "n": 9,
+        "poly": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "c_bits": 3,
+        "exact_order": 540,
+        "exact_trace": -27
+      },
+      {
+        "label": "bin-n9-2",
+        "n": 9,
+        "poly": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "c_bits": 4,
+        "exact_order": 512,
+        "exact_trace": 1
+      },
+      {
+        "label": "bin-n10-1",
+        "n": 10,
+        "poly": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "c_bits": 3,
+        "exact_order": 1000,
+        "exact_trace": 25
+      },
+      {
+        "label": "bin-n10-2",
+        "n": 10,
+        "poly": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "c_bits": 4,
+        "exact_order": 1024,
+        "exact_trace": 1
+      },
+      {
+        "label": "bin-n11-1",
+        "n": 11,
+        "poly": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "c_bits": 3,
+        "exact_order": 1988,
+        "exact_trace": 61
+      },
+      {
+        "label": "bin-n11-2",
+        "n": 11,
+        "poly": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "c_bits": 4,
+        "exact_order": 2048,
+        "exact_trace": 1
+      },
+      {
+        "label": "bin-n12-1",
+        "n": 12,
+        "poly": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "c_bits": 3,
+        "exact_order": 4144,
+        "exact_trace": -47
+      },
+      {
+        "label": "bin-n12-2",
+        "n": 12,
+        "poly": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "c_bits": 4,
+        "exact_order": 4128,
+        "exact_trace": -31
+      }
+    ]
+  },
+  "panel2a_anomalous_smart_control": {
+    "description": "16 anomalous prime-field curves (#E(F_p) = p) across 12b..18b (4 each at 12, 14, 16, 18b), verifying 16/16 O(log p) Smart p-adic formal-log recovery on non-canonical lifts AND 16/16 exact canonical-lift vanishing ([p]P == O mod p^2 => log == 0 mod p)",
+    "seed": 202612259602,
+    "curves": [
+      {
+        "label": "anom-12b-1",
+        "bits": 12,
+        "p": 2969,
+        "a": 1577,
+        "b": 2041,
+        "n_order": 2969,
+        "cm_D": -19
+      },
+      {
+        "label": "anom-12b-2",
+        "bits": 12,
+        "p": 3463,
+        "a": 3379,
+        "b": 3407,
+        "n_order": 3463,
+        "cm_D": -19
+      },
+      {
+        "label": "anom-12b-3",
+        "bits": 12,
+        "p": 3881,
+        "a": 37,
+        "b": 2612,
+        "n_order": 3881,
+        "cm_D": -43
+      },
+      {
+        "label": "anom-12b-4",
+        "bits": 12,
+        "p": 3769,
+        "a": 1108,
+        "b": 2658,
+        "n_order": 3769,
+        "cm_D": -67
+      },
+      {
+        "label": "anom-14b-1",
+        "bits": 14,
+        "p": 13093,
+        "a": 6823,
+        "b": 8913,
+        "n_order": 13093,
+        "cm_D": -11
+      },
+      {
+        "label": "anom-14b-2",
+        "bits": 14,
+        "p": 8783,
+        "a": 2596,
+        "b": 2798,
+        "n_order": 8783,
+        "cm_D": -19
+      },
+      {
+        "label": "anom-14b-3",
+        "bits": 14,
+        "p": 9619,
+        "a": 9391,
+        "b": 9467,
+        "n_order": 9619,
+        "cm_D": -19
+      },
+      {
+        "label": "anom-14b-4",
+        "bits": 14,
+        "p": 14369,
+        "a": 2854,
+        "b": 11482,
+        "n_order": 14369,
+        "cm_D": -19
+      },
+      {
+        "label": "anom-16b-1",
+        "bits": 16,
+        "p": 45763,
+        "a": 21639,
+        "b": 28852,
+        "n_order": 45763,
+        "cm_D": -11
+      },
+      {
+        "label": "anom-16b-2",
+        "bits": 16,
+        "p": 50119,
+        "a": 32263,
+        "b": 38215,
+        "n_order": 50119,
+        "cm_D": -11
+      },
+      {
+        "label": "anom-16b-3",
+        "bits": 16,
+        "p": 54673,
+        "a": 44121,
+        "b": 29414,
+        "n_order": 54673,
+        "cm_D": -11
+      },
+      {
+        "label": "anom-16b-4",
+        "bits": 16,
+        "p": 34319,
+        "a": 14172,
+        "b": 7917,
+        "n_order": 34319,
+        "cm_D": -19
+      },
+      {
+        "label": "anom-18b-1",
+        "bits": 18,
+        "p": 131893,
+        "a": 66066,
+        "b": 44044,
+        "n_order": 131893,
+        "cm_D": -11
+      },
+      {
+        "label": "anom-18b-2",
+        "bits": 18,
+        "p": 146743,
+        "a": 86550,
+        "b": 26357,
+        "n_order": 146743,
+        "cm_D": -11
+      },
+      {
+        "label": "anom-18b-3",
+        "bits": 18,
+        "p": 170503,
+        "a": 90129,
+        "b": 9755,
+        "n_order": 170503,
+        "cm_D": -11
+      },
+      {
+        "label": "anom-18b-4",
+        "bits": 18,
+        "p": 178819,
+        "a": 59042,
+        "b": 138329,
+        "n_order": 178819,
+        "cm_D": -11
+      }
+    ]
+  },
+  "panel2b_small_d_canonical_lift": {
+    "description": "16 small-|D| ordinary CM curves with D in {-7, -8, -11, -19, -43, -67, -163} across 12b..18b (1,000 targets/curve = 16,000 targets), verifying exact p-adic Newton-Hensel canonical lift H_D(j^up) == 0 mod p^4, exact Teichmuller N-torsion [N]P^up == O mod p^4, and exact log_E(P^up) == 0 mod p^4",
+    "seed": 202612259603,
+    "targets_per_curve": 1000,
+    "curves": [
+      {
+        "label": "cm-D7-12b-1",
+        "bits": 12,
+        "cm_D": -7,
+        "j_exact_int": -3375,
+        "p": 2053,
+        "a": 552,
+        "b": 368,
+        "twist_s": 1,
+        "curve_order": 1964,
+        "n_prime": 491,
+        "cofactor": 4
+      },
+      {
+        "label": "cm-D7-16b-2",
+        "bits": 16,
+        "cm_D": -7,
+        "j_exact_int": -3375,
+        "p": 40429,
+        "a": 26303,
+        "b": 8118,
+        "twist_s": 2,
+        "curve_order": 40028,
+        "n_prime": 10007,
+        "cofactor": 4
+      },
+      {
+        "label": "cm-D8-12b-3",
+        "bits": 12,
+        "cm_D": -8,
+        "j_exact_int": 8000,
+        "p": 3739,
+        "a": 61,
+        "b": 2574,
+        "twist_s": 2,
+        "curve_order": 3862,
+        "n_prime": 1931,
+        "cofactor": 2
+      },
+      {
+        "label": "cm-D8-16b-4",
+        "bits": 16,
+        "cm_D": -8,
+        "j_exact_int": 8000,
+        "p": 41227,
+        "a": 12196,
+        "b": 21873,
+        "twist_s": 1,
+        "curve_order": 40822,
+        "n_prime": 20411,
+        "cofactor": 2
+      },
+      {
+        "label": "cm-D11-12b-5",
+        "bits": 12,
+        "cm_D": -11,
+        "j_exact_int": -32768,
+        "p": 2281,
+        "a": 1436,
+        "b": 197,
+        "twist_s": 1,
+        "curve_order": 2377,
+        "n_prime": 2377,
+        "cofactor": 1
+      },
+      {
+        "label": "cm-D11-14b-6",
+        "bits": 14,
+        "cm_D": -11,
+        "j_exact_int": -32768,
+        "p": 13597,
+        "a": 6556,
+        "b": 8903,
+        "twist_s": 1,
+        "curve_order": 13831,
+        "n_prime": 13831,
+        "cofactor": 1
+      },
+      {
+        "label": "cm-D11-18b-7",
+        "bits": 18,
+        "cm_D": -11,
+        "j_exact_int": -32768,
+        "p": 131431,
+        "a": 9507,
+        "b": 6338,
+        "twist_s": 1,
+        "curve_order": 132157,
+        "n_prime": 132157,
+        "cofactor": 1
+      },
+      {
+        "label": "cm-D19-12b-8",
+        "bits": 12,
+        "cm_D": -19,
+        "j_exact_int": -884736,
+        "p": 2099,
+        "a": 488,
+        "b": 1025,
+        "twist_s": 1,
+        "curve_order": 2011,
+        "n_prime": 2011,
+        "cofactor": 1
+      },
+      {
+        "label": "cm-D19-14b-9",
+        "bits": 14,
+        "cm_D": -19,
+        "j_exact_int": -884736,
+        "p": 8233,
+        "a": 1971,
+        "b": 1314,
+        "twist_s": 1,
+        "curve_order": 8053,
+        "n_prime": 8053,
+        "cofactor": 1
+      },
+      {
+        "label": "cm-D19-18b-10",
+        "bits": 18,
+        "cm_D": -19,
+        "j_exact_int": -884736,
+        "p": 153277,
+        "a": 12546,
+        "b": 8364,
+        "twist_s": 1,
+        "curve_order": 154061,
+        "n_prime": 154061,
+        "cofactor": 1
+      },
+      {
+        "label": "cm-D43-14b-11",
+        "bits": 14,
+        "cm_D": -43,
+        "j_exact_int": -884736000,
+        "p": 8753,
+        "a": 6628,
+        "b": 1501,
+        "twist_s": 1,
+        "curve_order": 8941,
+        "n_prime": 8941,
+        "cofactor": 1
+      },
+      {
+        "label": "cm-D43-18b-12",
+        "bits": 18,
+        "cm_D": -43,
+        "j_exact_int": -884736000,
+        "p": 144031,
+        "a": 128912,
+        "b": 113793,
+        "twist_s": 3,
+        "curve_order": 144791,
+        "n_prime": 144791,
+        "cofactor": 1
+      },
+      {
+        "label": "cm-D67-14b-13",
+        "bits": 14,
+        "cm_D": -67,
+        "j_exact_int": -147197952000,
+        "p": 8389,
+        "a": 2792,
+        "b": 7454,
+        "twist_s": 1,
+        "curve_order": 8573,
+        "n_prime": 8573,
+        "cofactor": 1
+      },
+      {
+        "label": "cm-D67-18b-14",
+        "bits": 18,
+        "cm_D": -67,
+        "j_exact_int": -147197952000,
+        "p": 146323,
+        "a": 114268,
+        "b": 103583,
+        "twist_s": 2,
+        "curve_order": 147089,
+        "n_prime": 147089,
+        "cofactor": 1
+      },
+      {
+        "label": "cm-D163-16b-15",
+        "bits": 16,
+        "cm_D": -163,
+        "j_exact_int": -262537412640768000,
+        "p": 32983,
+        "a": 3875,
+        "b": 24572,
+        "twist_s": 1,
+        "curve_order": 33347,
+        "n_prime": 33347,
+        "cofactor": 1
+      },
+      {
+        "label": "cm-D163-18b-16",
+        "bits": 18,
+        "cm_D": -163,
+        "j_exact_int": -262537412640768000,
+        "p": 131447,
+        "a": 112015,
+        "b": 22858,
+        "twist_s": 5,
+        "curve_order": 132173,
+        "n_prime": 132173,
+        "cofactor": 1
+      }
+    ]
+  },
+  "panel3_cold_prime_field_double_obstruction": {
+    "description": "28 cold prime-order ordinary curves E(F_p) across 12b..18b (4 per bit-length, fundamental D_pi = t^2 - 4p, gcd(N, p) = 1), 1,000 targets/curve = 28,000 targets for Teichmuller/arbitrary-lift OTP audit + exact h(D_pi) class-number degree floor + 4 matched W=16 negation Pollard rho trials/curve = 112 live solves",
+    "seed": 202612259604,
+    "targets_per_curve": 1000,
+    "rho_trials_per_curve": 4,
+    "rho_walks_W": 16,
+    "curves": [
+      {
+        "label": "cold-12b-1",
+        "bits": 12,
+        "p": 2309,
+        "a": 1,
+        "b": 31,
+        "n_prime": 2287,
+        "trace": 23,
+        "disc_D_pi": -8707,
+        "class_number_h": 15
+      },
+      {
+        "label": "cold-12b-2",
+        "bits": 12,
+        "p": 2819,
+        "a": 1,
+        "b": 60,
+        "n_prime": 2843,
+        "trace": -23,
+        "disc_D_pi": -10747,
+        "class_number_h": 12
+      },
+      {
+        "label": "cold-12b-3",
+        "bits": 12,
+        "p": 3329,
+        "a": 1,
+        "b": 11,
+        "n_prime": 3271,
+        "trace": 59,
+        "disc_D_pi": -9835,
+        "class_number_h": 16
+      },
+      {
+        "label": "cold-12b-4",
+        "bits": 12,
+        "p": 3847,
+        "a": 1,
+        "b": 5,
+        "n_prime": 3821,
+        "trace": 27,
+        "disc_D_pi": -14659,
+        "class_number_h": 20
+      },
+      {
+        "label": "cold-13b-1",
+        "bits": 13,
+        "p": 4621,
+        "a": 1,
+        "b": 5,
+        "n_prime": 4523,
+        "trace": 99,
+        "disc_D_pi": -8683,
+        "class_number_h": 16
+      },
+      {
+        "label": "cold-13b-2",
+        "bits": 13,
+        "p": 5639,
+        "a": 1,
+        "b": 45,
+        "n_prime": 5711,
+        "trace": -71,
+        "disc_D_pi": -17515,
+        "class_number_h": 16
+      },
+      {
+        "label": "cold-13b-3",
+        "bits": 13,
+        "p": 6659,
+        "a": 1,
+        "b": 19,
+        "n_prime": 6781,
+        "trace": -121,
+        "disc_D_pi": -11995,
+        "class_number_h": 16
+      },
+      {
+        "label": "cold-13b-4",
+        "bits": 13,
+        "p": 7681,
+        "a": 1,
+        "b": 17,
+        "n_prime": 7757,
+        "trace": -75,
+        "disc_D_pi": -25099,
+        "class_number_h": 26
+      },
+      {
+        "label": "cold-14b-1",
+        "bits": 14,
+        "p": 9221,
+        "a": 1,
+        "b": 11,
+        "n_prime": 9161,
+        "trace": 61,
+        "disc_D_pi": -33163,
+        "class_number_h": 20
+      },
+      {
+        "label": "cold-14b-2",
+        "bits": 14,
+        "p": 11273,
+        "a": 1,
+        "b": 72,
+        "n_prime": 11279,
+        "trace": -5,
+        "disc_D_pi": -45067,
+        "class_number_h": 36
+      },
+      {
+        "label": "cold-14b-3",
+        "bits": 14,
+        "p": 13313,
+        "a": 1,
+        "b": 7,
+        "n_prime": 13309,
+        "trace": 5,
+        "disc_D_pi": -53227,
+        "class_number_h": 32
+      },
+      {
+        "label": "cold-14b-4",
+        "bits": 14,
+        "p": 15359,
+        "a": 1,
+        "b": 9,
+        "n_prime": 15377,
+        "trace": -17,
+        "disc_D_pi": -61147,
+        "class_number_h": 24
+      },
+      {
+        "label": "cold-15b-1",
+        "bits": 15,
+        "p": 18433,
+        "a": 1,
+        "b": 40,
+        "n_prime": 18329,
+        "trace": 105,
+        "disc_D_pi": -62707,
+        "class_number_h": 26
+      },
+      {
+        "label": "cold-15b-2",
+        "bits": 15,
+        "p": 22531,
+        "a": 1,
+        "b": 7,
+        "n_prime": 22441,
+        "trace": 91,
+        "disc_D_pi": -81843,
+        "class_number_h": 58
+      },
+      {
+        "label": "cold-15b-3",
+        "bits": 15,
+        "p": 26627,
+        "a": 1,
+        "b": 13,
+        "n_prime": 26597,
+        "trace": 31,
+        "disc_D_pi": -105547,
+        "class_number_h": 40
+      },
+      {
+        "label": "cold-15b-4",
+        "bits": 15,
+        "p": 30727,
+        "a": 1,
+        "b": 4,
+        "n_prime": 30803,
+        "trace": -75,
+        "disc_D_pi": -117283,
+        "class_number_h": 58
+      },
+      {
+        "label": "cold-16b-1",
+        "bits": 16,
+        "p": 36871,
+        "a": 1,
+        "b": 11,
+        "n_prime": 36739,
+        "trace": 133,
+        "disc_D_pi": -129795,
+        "class_number_h": 72
+      },
+      {
+        "label": "cold-16b-2",
+        "bits": 16,
+        "p": 45061,
+        "a": 1,
+        "b": 21,
+        "n_prime": 44789,
+        "trace": 273,
+        "disc_D_pi": -105715,
+        "class_number_h": 42
+      },
+      {
+        "label": "cold-16b-3",
+        "bits": 16,
+        "p": 53267,
+        "a": 1,
+        "b": 44,
+        "n_prime": 53171,
+        "trace": 97,
+        "disc_D_pi": -203659,
+        "class_number_h": 81
+      },
+      {
+        "label": "cold-16b-4",
+        "bits": 16,
+        "p": 61441,
+        "a": 1,
+        "b": 25,
+        "n_prime": 61469,
+        "trace": -27,
+        "disc_D_pi": -245035,
+        "class_number_h": 72
+      },
+      {
+        "label": "cold-17b-1",
+        "bits": 17,
+        "p": 73751,
+        "a": 1,
+        "b": 22,
+        "n_prime": 74101,
+        "trace": -349,
+        "disc_D_pi": -173203,
+        "class_number_h": 50
+      },
+      {
+        "label": "cold-17b-2",
+        "bits": 17,
+        "p": 90121,
+        "a": 1,
+        "b": 16,
+        "n_prime": 90227,
+        "trace": -105,
+        "disc_D_pi": -349459,
+        "class_number_h": 128
+      },
+      {
+        "label": "cold-17b-3",
+        "bits": 17,
+        "p": 106501,
+        "a": 1,
+        "b": 12,
+        "n_prime": 106121,
+        "trace": 381,
+        "disc_D_pi": -280843,
+        "class_number_h": 75
+      },
+      {
+        "label": "cold-17b-4",
+        "bits": 17,
+        "p": 122887,
+        "a": 1,
+        "b": 33,
+        "n_prime": 122401,
+        "trace": 487,
+        "disc_D_pi": -254379,
+        "class_number_h": 152
+      },
+      {
+        "label": "cold-18b-1",
+        "bits": 18,
+        "p": 147457,
+        "a": 1,
+        "b": 43,
+        "n_prime": 147029,
+        "trace": 429,
+        "disc_D_pi": -405787,
+        "class_number_h": 68
+      },
+      {
+        "label": "cold-18b-2",
+        "bits": 18,
+        "p": 180233,
+        "a": 1,
+        "b": 8,
+        "n_prime": 180307,
+        "trace": -73,
+        "disc_D_pi": -715603,
+        "class_number_h": 80
+      },
+      {
+        "label": "cold-18b-3",
+        "bits": 18,
+        "p": 212999,
+        "a": 1,
+        "b": 17,
+        "n_prime": 212923,
+        "trace": 77,
+        "disc_D_pi": -846067,
+        "class_number_h": 171
+      },
+      {
+        "label": "cold-18b-4",
+        "bits": 18,
+        "p": 245759,
+        "a": 1,
+        "b": 48,
+        "n_prime": 246607,
+        "trace": -847,
+        "disc_D_pi": -265627,
+        "class_number_h": 72
+      }
+    ]
+  }
+}

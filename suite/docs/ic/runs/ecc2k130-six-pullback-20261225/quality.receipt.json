@@ -1,0 +1,50 @@
+{
+  "schema": "ecc2k130.six_pullback_quality/v1",
+  "rustc": "1.88.0",
+  "touched_rustfmt_check": {
+    "exit_code": 0,
+    "files": [
+      "suite/src/cryptanalysis/cofactor_pullback_six_sat.rs",
+      "suite/examples/ecc2k130_six_pullback.rs"
+    ]
+  },
+  "python_glue_syntax_check": {
+    "exit_code": 0,
+    "files": [
+      "tools/ecc2k130_six_pullback_runner.py",
+      "tools/ecc2k130_six_pullback_ordinary_runner.py"
+    ]
+  },
+  "ca_icx_release_build": {
+    "exit_code": 0,
+    "cargo_reported_elapsed_s": 2.42,
+    "stderr": "caicx-build.stderr"
+  },
+  "ca_icx_initial_wrong_directory": {
+    "exit_code": 101,
+    "compilation_started": false,
+    "stderr": "caicx-build-wrong-cwd.stderr"
+  },
+  "required_whole_suite_clippy": {
+    "exit_code": 101,
+    "library_diagnostics": 167,
+    "new_six_source_module_diagnostics": 0,
+    "stderr_sha256": "e2fc9c6664bc7eef5de15243a1dd4c8ed71ad3e140c35e88945f44c368f4e6ea",
+    "stderr_gzip": "required-clippy.stderr.gz"
+  },
+  "pcc_prose_lint": {
+    "exit_code": 0,
+    "findings": 0
+  },
+  "result_hash_validation": {
+    "results_checked": 8,
+    "status": "all matched receipts"
+  },
+  "git_diff_check": {
+    "exit_code": 0
+  },
+  "research_gate": {
+    "exit_code": 0,
+    "status": "OK"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "study_id": "PRIME-BERLEKAMP-CANTOR-ZASSENHAUS-FROBENIUS-POLYFACS-EC-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T14:20:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 2026122510001,
+  "streams": {
+    "panel1a_prime_gen": 2026122510011,
+    "panel1a_poly_gen": 2026122510012,
+    "panel1a_cz_split": 2026122510013,
+    "panel1b_curve_gen": 2026122510014,
+    "panel2_curve_gen": 2026122510021,
+    "panel2_cz_split": 2026122510022,
+    "panel3a_small_curve_gen": 2026122510031,
+    "panel3b_cold_curve_gen": 2026122510032,
+    "panel3b_cold_targets": 2026122510033,
+    "panel4_rho_targets": 2026122510041,
+    "panel4_rho_walks": 2026122510042,
+    "panel4_seq_k_target": 2026122510043
+  },
+  "panel1a_prime_bits": [
+    12, 12, 13, 13, 14, 14, 15, 15,
+    16, 16, 17, 17, 18, 18, 20, 20
+  ],
+  "panel1a_poly_degrees": [8, 12, 16, 24],
+  "panel1a_polys_per_prime": 3,
+  "panel1b_curve_bits": [
+    12, 12, 12, 13, 13, 13, 14, 14, 14, 15, 15, 15,
+    16, 16, 16, 17, 17, 17, 18, 18, 18, 20, 20, 20
+  ],
+  "panel1b_ells": [3, 5, 7],
+  "panel2_curve_bits": [
+    12, 12, 13, 13, 14, 14, 15, 15,
+    16, 16, 17, 17, 18, 18, 20, 20
+  ],
+  "panel2_small_ks": [2, 3, 4, 5, 6, 7],
+  "panel3a_prime_min": 101,
+  "panel3a_prime_max": 509,
+  "panel3a_curve_count": 16,
+  "panel3a_k_min": 2,
+  "panel3a_k_max": 10,
+  "panel3b_curve_bits": [
+    12, 12, 12, 12, 13, 13, 13, 13,
+    14, 14, 14, 14, 15, 15, 15, 15,
+    16, 16, 16, 16, 17, 17, 17, 17,
+    18, 18, 18, 18
+  ],
+  "panel3b_targets_per_curve": 1000,
+  "panel3b_ells": [2, 3, 5, 7],
+  "panel4_rho_width": 16,
+  "panel4_rho_targets_per_curve": 4
+}

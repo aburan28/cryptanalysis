@@ -1,0 +1,12 @@
+[package]
+name = "prime_lattes_dynamics"
+version = "0.1.0"
+edition = "2021"
+description = "Wave 82A zero-dep arithmetic dynamics audit of elliptic Lattes maps f_2 and f_3 on P^1(F_p)"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

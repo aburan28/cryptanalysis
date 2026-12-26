@@ -1,0 +1,115 @@
+{
+"study_id": "PRIME-CAYLEY-BACHARACH-PLANE-CURVE-INTERPOLATION-20261225",
+"expspec_id": "EXP-PPCB-001",
+"wall_s": 3.7854,
+"panel1_summary": {
+"curves": 28,
+"d1_total": 2800, "d1_pass": 2800, "d1_ops30_per_interp": 33.00,
+"d2_total": 1400, "d2_pass": 1400, "d2_ops30_per_interp": 368.99,
+"d3_total": 560, "d3_pass": 560, "d3_ops30_per_interp": 768.92,
+"cb_uniqueness_total": 560, "cb_uniqueness_pass": 560
+},
+"panel2_summary": {
+"curves": 12, "d1_verified": 12, "d2_verified": 12, "d3_verified": 12, "total_verified": 36
+},
+"panel2_rows": [
+    {"idx": 0, "bits": 9, "p": 443, "order": 457, "fb_signed": 114, "d1_ok": true, "d2_ok": true, "d3_ok": true, "d1_ops30": 9445, "d2_ops30": 120848, "d3_ops30": 229992},
+    {"idx": 1, "bits": 9, "p": 463, "order": 487, "fb_signed": 120, "d1_ok": true, "d2_ok": true, "d3_ok": true, "d1_ops30": 16615, "d2_ops30": 134401, "d3_ops30": 228572},
+    {"idx": 2, "bits": 9, "p": 449, "order": 421, "fb_signed": 104, "d1_ok": true, "d2_ok": true, "d3_ok": true, "d1_ops30": 14481, "d2_ops30": 90861, "d3_ops30": 211882},
+    {"idx": 3, "bits": 9, "p": 487, "order": 461, "fb_signed": 114, "d1_ok": true, "d2_ok": true, "d3_ok": true, "d1_ops30": 13782, "d2_ops30": 108505, "d3_ops30": 235067},
+    {"idx": 4, "bits": 10, "p": 881, "order": 859, "fb_signed": 214, "d1_ok": true, "d2_ok": true, "d3_ok": true, "d1_ops30": 28509, "d2_ops30": 331896, "d3_ops30": 692724},
+    {"idx": 5, "bits": 10, "p": 523, "order": 499, "fb_signed": 124, "d1_ok": true, "d2_ok": true, "d3_ok": true, "d1_ops30": 11289, "d2_ops30": 120539, "d3_ops30": 253842},
+    {"idx": 6, "bits": 10, "p": 683, "order": 673, "fb_signed": 168, "d1_ok": true, "d2_ok": true, "d3_ok": true, "d1_ops30": 19501, "d2_ops30": 214771, "d3_ops30": 457686},
+    {"idx": 7, "bits": 10, "p": 743, "order": 773, "fb_signed": 192, "d1_ok": true, "d2_ok": true, "d3_ok": true, "d1_ops30": 25475, "d2_ops30": 255810, "d3_ops30": 488562},
+    {"idx": 8, "bits": 11, "p": 1187, "order": 1171, "fb_signed": 292, "d1_ok": true, "d2_ok": true, "d3_ok": true, "d1_ops30": 44725, "d2_ops30": 653634, "d3_ops30": 1177824},
+    {"idx": 9, "bits": 11, "p": 1697, "order": 1747, "fb_signed": 436, "d1_ok": true, "d2_ok": true, "d3_ok": true, "d1_ops30": 89985, "d2_ops30": 2151317, "d3_ops30": 1935022},
+    {"idx": 10, "bits": 11, "p": 1789, "order": 1733, "fb_signed": 432, "d1_ok": true, "d2_ok": true, "d3_ok": true, "d1_ops30": 106998, "d2_ops30": 1569460, "d3_ops30": 1875619},
+    {"idx": 11, "bits": 11, "p": 1381, "order": 1433, "fb_signed": 358, "d1_ok": true, "d2_ok": true, "d3_ok": true, "d1_ops30": 50054, "d2_ops30": 1029072, "d3_ops30": 1760035}
+  ],
+"panel3a_summary": {
+"total_trials": 84000,
+"max_abs_z": 1.1227,
+"degrees": [
+      {"degree": 1, "trials": 28000, "hits": 1785, "expected_hits_p": 1747.062, "expected_hits_n": 1747.557, "obs_over_thy_p": 1.02172, "obs_over_thy_n": 1.02143, "z_score": 0.9250, "ops30_per_trial": 33.00, "fmul_per_trial": 3.00},
+      {"degree": 2, "trials": 28000, "hits": 1746, "expected_hits_p": 1747.062, "expected_hits_n": 1747.557, "obs_over_thy_p": 0.99939, "obs_over_thy_n": 0.99911, "z_score": -0.0385, "ops30_per_trial": 368.93, "fmul_per_trial": 158.96},
+      {"degree": 3, "trials": 28000, "hits": 1793, "expected_hits_p": 1747.062, "expected_hits_n": 1747.557, "obs_over_thy_p": 1.02629, "obs_over_thy_n": 1.02600, "z_score": 1.1227, "ops30_per_trial": 768.86, "fmul_per_trial": 468.89}
+    ]
+},
+"panel3b_summary": {
+"total_trials": 112000,
+"total_alg_checked": 2800,
+"total_sum_ok": 2800,
+"total_s3_ok": 2800,
+"degrees": [
+      {"degree": 2, "trials": 56000, "splits": 28075, "hits": 787, "expected_hits": 776.642, "obs_over_thy": 1.01334, "z_score": 0.3743, "alg_checked": 1400, "sum_ok": 1400, "s3_ok": 1400, "ops30_per_trial": 144.32},
+      {"degree": 3, "trials": 56000, "splits": 27914, "hits": 747, "expected_hits": 776.642, "obs_over_thy": 0.96183, "z_score": -1.0711, "alg_checked": 1400, "sum_ok": 1400, "s3_ok": 1400, "ops30_per_trial": 195.11}
+    ]
+},
+"panel3c_summary": {
+"curves": 28,
+"matched_cols": 128,
+"row_ratio": 0.85,
+"degrees": [
+      {"degree": 1, "theoretical_row_weight": 3, "mean_row_weight": 3.0000, "mean_col_survival": 0.12807, "mean_row_survival": 0.12853},
+      {"degree": 2, "theoretical_row_weight": 6, "mean_row_weight": 6.0000, "mean_col_survival": 0.95787, "mean_row_survival": 0.95642},
+      {"degree": 3, "theoretical_row_weight": 9, "mean_row_weight": 9.0000, "mean_col_survival": 0.99609, "mean_row_survival": 0.99541}
+    ]
+},
+"panel4_summary": {
+"curves": 28,
+"rho_solves": 112, "rho_verified": 112,
+"d1_verified": 28, "d2_verified": 28, "d3_verified": 28,
+"rho_wins_all": 28,
+"strict_ordering_rho_lt_d1_lt_d2_lt_d3": 28,
+"max_rho_peak_bytes": 768,
+"bits18_mean_ops30": {"rho": 30003.75, "d1": 13043726.00, "d2": 38783740.25, "d3": 83987946.75, "d1_over_rho": 434.74, "d2_over_rho": 1292.63, "d3_over_rho": 2799.25},
+"ols_ops30": {
+"pollard_rho_w16_neg": {"slope": 0.496203, "intercept": 6.187855, "r2": 0.821181, "ci_low": 0.423852, "ci_high": 0.582625},
+"line_d1_ic": {"slope": 0.913840, "intercept": 7.320841, "r2": 0.902959, "ci_low": 0.805574, "ci_high": 1.041363},
+"conic_d2_ic": {"slope": 0.978278, "intercept": 7.928859, "r2": 0.994226, "ci_low": 0.952360, "ci_high": 1.003178},
+"cubic_d3_cayley_bacharach_ic": {"slope": 0.990824, "intercept": 8.747548, "r2": 0.992489, "ci_low": 0.953328, "ci_high": 1.034628}
+},
+"ols_fmul": {
+"pollard_rho_w16_neg": {"slope": 0.497905, "intercept": 2.959209, "r2": 0.821175, "ci_low": 0.429277, "ci_high": 0.575037},
+"line_d1_ic": {"slope": 1.168303, "intercept": 1.039651, "r2": 0.917980, "ci_low": 1.042908, "ci_high": 1.324446},
+"conic_d2_ic": {"slope": 0.976456, "intercept": 6.753981, "r2": 0.994251, "ci_low": 0.951801, "ci_high": 1.002288},
+"cubic_d3_cayley_bacharach_ic": {"slope": 0.990199, "intercept": 8.048633, "r2": 0.992466, "ci_low": 0.952523, "ci_high": 1.035033}
+},
+"ols_wall_ms": {
+"pollard_rho_w16_neg": {"slope": 0.345520, "intercept": -8.828068, "r2": 0.888881, "ci_low": 0.320346, "ci_high": 0.386414},
+"line_d1_ic": {"slope": 0.941852, "intercept": -11.380257, "r2": 0.909890, "ci_low": 0.834483, "ci_high": 1.066408},
+"conic_d2_ic": {"slope": 1.033602, "intercept": -11.384733, "r2": 0.992988, "ci_low": 1.006594, "ci_high": 1.065275},
+"cubic_d3_cayley_bacharach_ic": {"slope": 1.035393, "intercept": -10.705340, "r2": 0.991898, "ci_low": 0.997592, "ci_high": 1.083123}
+}
+},
+"panel4_rows": [
+    {"idx": 0, "bits": 12, "p": 2273, "order": 2297, "rho_ops30": 5914.75, "rho_fmul": 642.25, "rho_ms": 0.0378, "d1_ops30": 397592, "d1_harvest_ops30": 384318, "d1_la_ops30": 13274, "d1_trials": 11646, "d1_ms": 1.1707, "d1_fb_cols": 75, "d2_ops30": 461506, "d2_harvest_ops30": 452584, "d2_la_ops30": 8922, "d2_trials": 1227, "d2_ms": 1.1068, "d2_fb_cols": 36, "d3_ops30": 1204473, "d3_harvest_ops30": 1189346, "d3_la_ops30": 15127, "d3_trials": 1547, "d3_ms": 2.4070, "d3_fb_cols": 36},
+    {"idx": 1, "bits": 12, "p": 2287, "order": 2311, "rho_ops30": 3671.00, "rho_fmul": 401.00, "rho_ms": 0.0326, "d1_ops30": 306359, "d1_harvest_ops30": 299640, "d1_la_ops30": 6719, "d1_trials": 9080, "d1_ms": 0.8798, "d1_fb_cols": 76, "d2_ops30": 549094, "d2_harvest_ops30": 539572, "d2_la_ops30": 9522, "d2_trials": 1463, "d2_ms": 1.3104, "d2_fb_cols": 36, "d3_ops30": 996226, "d3_harvest_ops30": 982417, "d3_la_ops30": 13809, "d3_trials": 1278, "d3_ms": 2.0073, "d3_fb_cols": 36},
+    {"idx": 2, "bits": 12, "p": 2729, "order": 2689, "rho_ops30": 2443.25, "rho_fmul": 260.75, "rho_ms": 0.0315, "d1_ops30": 133718, "d1_harvest_ops30": 124608, "d1_la_ops30": 9110, "d1_trials": 3776, "d1_ms": 0.4300, "d1_fb_cols": 65, "d2_ops30": 677785, "d2_harvest_ops30": 667300, "d2_la_ops30": 10485, "d2_trials": 1809, "d2_ms": 1.6174, "d2_fb_cols": 36, "d3_ops30": 1250614, "d3_harvest_ops30": 1236732, "d3_la_ops30": 13882, "d3_trials": 1609, "d3_ms": 2.5189, "d3_fb_cols": 36},
+    {"idx": 3, "bits": 12, "p": 2473, "order": 2447, "rho_ops30": 3962.75, "rho_fmul": 430.25, "rho_ms": 0.0336, "d1_ops30": 268449, "d1_harvest_ops30": 262416, "d1_la_ops30": 6033, "d1_trials": 7952, "d1_ms": 0.7954, "d1_fb_cols": 62, "d2_ops30": 480100, "d2_harvest_ops30": 471852, "d2_la_ops30": 8248, "d2_trials": 1279, "d2_ms": 1.1521, "d2_fb_cols": 36, "d3_ops30": 911941, "d3_harvest_ops30": 898499, "d3_la_ops30": 13442, "d3_trials": 1169, "d3_ms": 1.8553, "d3_fb_cols": 36},
+    {"idx": 4, "bits": 13, "p": 6907, "order": 6869, "rho_ops30": 5529.75, "rho_fmul": 587.25, "rho_ms": 0.0452, "d1_ops30": 537321, "d1_harvest_ops30": 526284, "d1_la_ops30": 11037, "d1_trials": 15948, "d1_ms": 1.7187, "d1_fb_cols": 104, "d2_ops30": 1325514, "d2_harvest_ops30": 1315673, "d2_la_ops30": 9841, "d2_trials": 3566, "d2_ms": 3.4121, "d2_fb_cols": 39, "d3_ops30": 2552162, "d3_harvest_ops30": 2538135, "d3_la_ops30": 14027, "d3_trials": 3301, "d3_ms": 5.1739, "d3_fb_cols": 39},
+    {"idx": 5, "bits": 13, "p": 6911, "order": 6997, "rho_ops30": 7354.75, "rho_fmul": 792.25, "rho_ms": 0.0492, "d1_ops30": 287671, "d1_harvest_ops30": 274197, "d1_la_ops30": 13474, "d1_trials": 8309, "d1_ms": 0.8575, "d1_fb_cols": 105, "d2_ops30": 1373690, "d2_harvest_ops30": 1363183, "d2_la_ops30": 10507, "d2_trials": 3695, "d2_ms": 3.3322, "d2_fb_cols": 39, "d3_ops30": 2383386, "d3_harvest_ops30": 2366714, "d3_la_ops30": 16672, "d3_trials": 3078, "d3_ms": 4.8064, "d3_fb_cols": 39},
+    {"idx": 6, "bits": 13, "p": 5827, "order": 5843, "rho_ops30": 6660.50, "rho_fmul": 720.50, "rho_ms": 0.0457, "d1_ops30": 972291, "d1_harvest_ops30": 954657, "d1_la_ops30": 17634, "d1_trials": 28929, "d1_ms": 2.7779, "d1_fb_cols": 120, "d2_ops30": 1088066, "d2_harvest_ops30": 1079534, "d2_la_ops30": 8532, "d2_trials": 2926, "d2_ms": 2.5977, "d2_fb_cols": 37, "d3_ops30": 2479699, "d3_harvest_ops30": 2465665, "d3_la_ops30": 14034, "d3_trials": 3207, "d3_ms": 4.9931, "d3_fb_cols": 37},
+    {"idx": 7, "bits": 13, "p": 6301, "order": 6221, "rho_ops30": 5853.00, "rho_fmul": 633.00, "rho_ms": 0.0448, "d1_ops30": 190573, "d1_harvest_ops30": 180774, "d1_la_ops30": 9799, "d1_trials": 5478, "d1_ms": 0.5891, "d1_fb_cols": 99, "d2_ops30": 1166183, "d2_harvest_ops30": 1155188, "d2_la_ops30": 10995, "d2_trials": 3131, "d2_ms": 2.7945, "d2_fb_cols": 37, "d3_ops30": 1847992, "d3_harvest_ops30": 1833814, "d3_la_ops30": 14178, "d3_trials": 2385, "d3_ms": 3.7552, "d3_fb_cols": 37},
+    {"idx": 8, "bits": 14, "p": 15227, "order": 15131, "rho_ops30": 6583.50, "rho_fmul": 718.50, "rho_ms": 0.0526, "d1_ops30": 1408240, "d1_harvest_ops30": 1366299, "d1_la_ops30": 41941, "d1_trials": 41403, "d1_ms": 4.1364, "d1_fb_cols": 192, "d2_ops30": 3132586, "d2_harvest_ops30": 3115231, "d2_la_ops30": 17355, "d2_trials": 8443, "d2_ms": 7.8941, "d2_fb_cols": 50, "d3_ops30": 5528427, "d3_harvest_ops30": 5490378, "d3_la_ops30": 38049, "d3_trials": 7140, "d3_ms": 11.3081, "d3_fb_cols": 50},
+    {"idx": 9, "bits": 14, "p": 12713, "order": 12577, "rho_ops30": 4744.50, "rho_fmul": 514.50, "rho_ms": 0.0484, "d1_ops30": 855814, "d1_harvest_ops30": 819687, "d1_la_ops30": 36127, "d1_trials": 24839, "d1_ms": 2.5391, "d1_fb_cols": 176, "d2_ops30": 2108922, "d2_harvest_ops30": 2091357, "d2_la_ops30": 17565, "d2_trials": 5668, "d2_ms": 6.6302, "d2_fb_cols": 47, "d3_ops30": 4448499, "d3_harvest_ops30": 4419830, "d3_la_ops30": 28669, "d3_trials": 5748, "d3_ms": 10.8226, "d3_fb_cols": 47},
+    {"idx": 10, "bits": 14, "p": 12763, "order": 12781, "rho_ops30": 4017.25, "rho_fmul": 439.75, "rho_ms": 0.0452, "d1_ops30": 496577, "d1_harvest_ops30": 465432, "d1_la_ops30": 31145, "d1_trials": 14104, "d1_ms": 1.4640, "d1_fb_cols": 142, "d2_ops30": 3132189, "d2_harvest_ops30": 3116589, "d2_la_ops30": 15600, "d2_trials": 8480, "d2_ms": 7.7533, "d2_fb_cols": 47, "d3_ops30": 5201528, "d3_harvest_ops30": 5172656, "d3_la_ops30": 28872, "d3_trials": 6727, "d3_ms": 10.4142, "d3_fb_cols": 47},
+    {"idx": 11, "bits": 14, "p": 11471, "order": 11353, "rho_ops30": 6603.25, "rho_fmul": 715.75, "rho_ms": 0.0505, "d1_ops30": 1117112, "d1_harvest_ops30": 1084314, "d1_la_ops30": 32798, "d1_trials": 32858, "d1_ms": 3.4353, "d1_fb_cols": 167, "d2_ops30": 2226852, "d2_harvest_ops30": 2210759, "d2_la_ops30": 16093, "d2_trials": 5992, "d2_ms": 5.4545, "d2_fb_cols": 45, "d3_ops30": 3956709, "d3_harvest_ops30": 3931522, "d3_la_ops30": 25187, "d3_trials": 5113, "d3_ms": 7.9607, "d3_fb_cols": 45},
+    {"idx": 12, "bits": 15, "p": 30181, "order": 30493, "rho_ops30": 24476.50, "rho_fmul": 2666.50, "rho_ms": 0.0961, "d1_ops30": 1087203, "d1_harvest_ops30": 969144, "d1_la_ops30": 118059, "d1_trials": 29368, "d1_ms": 3.2760, "d1_fb_cols": 219, "d2_ops30": 6009982, "d2_harvest_ops30": 5964907, "d2_la_ops30": 45075, "d2_trials": 16166, "d2_ms": 15.2443, "d2_fb_cols": 63, "d3_ops30": 12187482, "d3_harvest_ops30": 12117208, "d3_la_ops30": 70274, "d3_trials": 15758, "d3_ms": 25.1850, "d3_fb_cols": 63},
+    {"idx": 13, "bits": 15, "p": 21499, "order": 21611, "rho_ops30": 10964.75, "rho_fmul": 1192.25, "rho_ms": 0.0638, "d1_ops30": 1485269, "d1_harvest_ops30": 1440912, "d1_la_ops30": 44357, "d1_trials": 43664, "d1_ms": 4.3149, "d1_fb_cols": 184, "d2_ops30": 3982477, "d2_harvest_ops30": 3954465, "d2_la_ops30": 28012, "d2_trials": 10717, "d2_ms": 10.0101, "d2_fb_cols": 56, "d3_ops30": 8586768, "d3_harvest_ops30": 8543855, "d3_la_ops30": 42913, "d3_trials": 11111, "d3_ms": 17.3660, "d3_fb_cols": 56},
+    {"idx": 14, "bits": 15, "p": 20981, "order": 21001, "rho_ops30": 5656.25, "rho_fmul": 608.75, "rho_ms": 0.0544, "d1_ops30": 1581959, "d1_harvest_ops30": 1548294, "d1_la_ops30": 33665, "d1_trials": 46918, "d1_ms": 4.6194, "d1_fb_cols": 182, "d2_ops30": 3738190, "d2_harvest_ops30": 3713096, "d2_la_ops30": 25094, "d2_trials": 10063, "d2_ms": 9.3709, "d2_fb_cols": 56, "d3_ops30": 8307241, "d3_harvest_ops30": 8256234, "d3_la_ops30": 51007, "d3_trials": 10737, "d3_ms": 17.0850, "d3_fb_cols": 56},
+    {"idx": 15, "bits": 15, "p": 32503, "order": 32707, "rho_ops30": 16629.25, "rho_fmul": 1816.75, "rho_ms": 0.0795, "d1_ops30": 1105117, "d1_harvest_ops30": 1032867, "d1_la_ops30": 72250, "d1_trials": 31299, "d1_ms": 3.3151, "d1_fb_cols": 227, "d2_ops30": 5033200, "d2_harvest_ops30": 4987948, "d2_la_ops30": 45252, "d2_trials": 13518, "d2_ms": 12.9098, "d2_fb_cols": 64, "d3_ops30": 14920189, "d3_harvest_ops30": 14845321, "d3_la_ops30": 74868, "d3_trials": 19305, "d3_ms": 32.6561, "d3_fb_cols": 64},
+    {"idx": 16, "bits": 16, "p": 48341, "order": 48337, "rho_ops30": 10221.75, "rho_fmul": 1109.25, "rho_ms": 0.1835, "d1_ops30": 3262226, "d1_harvest_ops30": 2722104, "d1_la_ops30": 540122, "d1_trials": 82488, "d1_ms": 11.3888, "d1_fb_cols": 343, "d2_ops30": 10698852, "d2_harvest_ops30": 10634809, "d2_la_ops30": 64043, "d2_trials": 28821, "d2_ms": 29.7328, "d2_fb_cols": 73, "d3_ops30": 18848030, "d3_harvest_ops30": 18747731, "d3_la_ops30": 100299, "d3_trials": 24380, "d3_ms": 43.5990, "d3_fb_cols": 73},
+    {"idx": 17, "bits": 16, "p": 62507, "order": 62971, "rho_ops30": 32807.25, "rho_fmul": 3549.75, "rho_ms": 0.1229, "d1_ops30": 4293644, "d1_harvest_ops30": 3577530, "d1_la_ops30": 716114, "d1_trials": 108410, "d1_ms": 12.9973, "d1_fb_cols": 314, "d2_ops30": 12089493, "d2_harvest_ops30": 12022238, "d2_la_ops30": 67255, "d2_trials": 32581, "d2_ms": 45.9977, "d2_fb_cols": 80, "d3_ops30": 23848208, "d3_harvest_ops30": 23691911, "d3_la_ops30": 156297, "d3_trials": 30809, "d3_ms": 65.6477, "d3_fb_cols": 80},
+    {"idx": 18, "bits": 16, "p": 33353, "order": 33113, "rho_ops30": 17229.00, "rho_fmul": 1884.00, "rho_ms": 0.0882, "d1_ops30": 1092638, "d1_harvest_ops30": 1032636, "d1_la_ops30": 60002, "d1_trials": 31292, "d1_ms": 3.6287, "d1_fb_cols": 228, "d2_ops30": 5447701, "d2_harvest_ops30": 5400225, "d2_la_ops30": 47476, "d2_trials": 14636, "d2_ms": 15.2703, "d2_fb_cols": 65, "d3_ops30": 13380823, "d3_harvest_ops30": 13313061, "d3_la_ops30": 67762, "d3_trials": 17313, "d3_ms": 30.3748, "d3_fb_cols": 65},
+    {"idx": 19, "bits": 16, "p": 53549, "order": 53887, "rho_ops30": 15118.00, "rho_fmul": 1663.00, "rho_ms": 0.0889, "d1_ops30": 4664506, "d1_harvest_ops30": 3422034, "d1_la_ops30": 1242472, "d1_trials": 103698, "d1_ms": 14.7799, "d1_fb_cols": 363, "d2_ops30": 12311577, "d2_harvest_ops30": 12245188, "d2_la_ops30": 66389, "d2_trials": 33185, "d2_ms": 34.1214, "d2_fb_cols": 76, "d3_ops30": 20169784, "d3_harvest_ops30": 20066562, "d3_la_ops30": 103222, "d3_trials": 26095, "d3_ms": 48.8198, "d3_fb_cols": 76},
+    {"idx": 20, "bits": 17, "p": 104107, "order": 104327, "rho_ops30": 24652.50, "rho_fmul": 2677.50, "rho_ms": 0.1212, "d1_ops30": 6357645, "d1_harvest_ops30": 4980921, "d1_la_ops30": 1376724, "d1_trials": 150937, "d1_ms": 20.2950, "d1_fb_cols": 404, "d2_ops30": 18588451, "d2_harvest_ops30": 18472766, "d2_la_ops30": 115685, "d2_trials": 50062, "d2_ms": 53.4416, "d2_fb_cols": 95, "d3_ops30": 34966733, "d3_harvest_ops30": 34765548, "d3_la_ops30": 201185, "d3_trials": 45209, "d3_ms": 79.2258, "d3_fb_cols": 95},
+    {"idx": 21, "bits": 17, "p": 124123, "order": 123653, "rho_ops30": 28384.00, "rho_fmul": 3094.00, "rho_ms": 0.1321, "d1_ops30": 6962099, "d1_harvest_ops30": 5624454, "d1_la_ops30": 1337645, "d1_trials": 170438, "d1_ms": 22.5291, "d1_fb_cols": 440, "d2_ops30": 25741712, "d2_harvest_ops30": 25637979, "d2_la_ops30": 103733, "d2_trials": 69480, "d2_ms": 73.8120, "d2_fb_cols": 100, "d3_ops30": 45479492, "d3_harvest_ops30": 45241556, "d3_la_ops30": 237936, "d3_trials": 58832, "d3_ms": 106.8807, "d3_fb_cols": 100},
+    {"idx": 22, "bits": 17, "p": 78163, "order": 77647, "rho_ops30": 15392.25, "rho_fmul": 1659.75, "rho_ms": 0.0925, "d1_ops30": 5210606, "d1_harvest_ops30": 4093782, "d1_la_ops30": 1116824, "d1_trials": 124054, "d1_ms": 16.5436, "d1_fb_cols": 436, "d2_ops30": 14511184, "d2_harvest_ops30": 14418307, "d2_la_ops30": 92877, "d2_trials": 39075, "d2_ms": 40.9633, "d2_fb_cols": 86, "d3_ops30": 31838534, "d3_harvest_ops30": 31711264, "d3_la_ops30": 127270, "d3_trials": 41238, "d3_ms": 72.2951, "d3_fb_cols": 86},
+    {"idx": 23, "bits": 17, "p": 114571, "order": 114847, "rho_ops30": 25913.50, "rho_fmul": 2813.50, "rho_ms": 0.1241, "d1_ops30": 11206660, "d1_harvest_ops30": 8373585, "d1_la_ops30": 2833075, "d1_trials": 253745, "d1_ms": 35.9444, "d1_fb_cols": 530, "d2_ops30": 23500726, "d2_harvest_ops30": 23384125, "d2_la_ops30": 116601, "d2_trials": 63372, "d2_ms": 67.3767, "d2_fb_cols": 98, "d3_ops30": 40754903, "d3_harvest_ops30": 40532825, "d3_la_ops30": 222078, "d3_trials": 52709, "d3_ms": 93.8997, "d3_fb_cols": 98},
+    {"idx": 24, "bits": 18, "p": 226777, "order": 227387, "rho_ops30": 27528.75, "rho_fmul": 2996.25, "rho_ms": 0.1363, "d1_ops30": 13771134, "d1_harvest_ops30": 11088660, "d1_la_ops30": 2682474, "d1_trials": 336020, "d1_ms": 47.3473, "d1_fb_cols": 597, "d2_ops30": 43142190, "d2_harvest_ops30": 42895701, "d2_la_ops30": 246489, "d2_trials": 116249, "d2_ms": 126.4550, "d2_fb_cols": 123, "d3_ops30": 89255353, "d3_harvest_ops30": 88865991, "d3_la_ops30": 389362, "d3_trials": 115561, "d3_ms": 213.1881, "d3_fb_cols": 123},
+    {"idx": 25, "bits": 18, "p": 184003, "order": 184187, "rho_ops30": 27407.75, "rho_fmul": 2995.25, "rho_ms": 0.1329, "d1_ops30": 12886846, "d1_harvest_ops30": 9781662, "d1_la_ops30": 3105184, "d1_trials": 296414, "d1_ms": 42.5496, "d1_fb_cols": 671, "d2_ops30": 33287570, "d2_harvest_ops30": 33060354, "d2_la_ops30": 227216, "d2_trials": 89595, "d2_ms": 95.1159, "d2_fb_cols": 114, "d3_ops30": 80957598, "d3_harvest_ops30": 80590502, "d3_la_ops30": 367096, "d3_trials": 104800, "d3_ms": 189.4293, "d3_fb_cols": 114},
+    {"idx": 26, "bits": 18, "p": 147089, "order": 146801, "rho_ops30": 32504.50, "rho_fmul": 3539.50, "rho_ms": 0.1437, "d1_ops30": 7078796, "d1_harvest_ops30": 5768532, "d1_la_ops30": 1310264, "d1_trials": 174804, "d1_ms": 24.5519, "d1_fb_cols": 479, "d2_ops30": 26715607, "d2_harvest_ops30": 26585075, "d2_la_ops30": 130532, "d2_trials": 72047, "d2_ms": 88.4423, "d2_fb_cols": 106, "d3_ops30": 76149996, "d3_harvest_ops30": 75853129, "d3_la_ops30": 296867, "d3_trials": 98639, "d3_ms": 179.8158, "d3_fb_cols": 106},
+    {"idx": 27, "bits": 18, "p": 261739, "order": 262501, "rho_ops30": 32574.00, "rho_fmul": 3534.00, "rho_ms": 0.1450, "d1_ops30": 18438128, "d1_harvest_ops30": 14717703, "d1_la_ops30": 3720425, "d1_trials": 445991, "d1_ms": 63.4089, "d1_fb_cols": 801, "d2_ops30": 51989594, "d2_harvest_ops30": 51716360, "d2_la_ops30": 273234, "d2_trials": 140153, "d2_ms": 150.9424, "d2_fb_cols": 129, "d3_ops30": 89588840, "d3_harvest_ops30": 89122927, "d3_la_ops30": 465913, "d3_trials": 115895, "d3_ms": 217.3693, "d3_fb_cols": 129}
+  ]
+}

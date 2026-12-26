@@ -1,0 +1,208 @@
+schema: crypto.experiment/v1
+id: EXP-PCOP-001
+version: 1
+title: Coppersmith Howgrave-Graham univariate LLL positive controls vs bivariate Semaev S_3 empty-intersection pinch on cold prime-field E(F_p)
+status: draft
+owner: antigravity-wave88d
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - coppersmith
+  - howgrave-graham
+  - lll
+  - semaev-s3
+  - rsa-control
+  - lean4
+links:
+  protocol: research/prime_field_coppersmith_howgrave_graham_s3_20261225/PROTOCOL.md
+  results: research/prime_field_coppersmith_howgrave_graham_s3_20261225/REPORT.md
+question:
+  summary: >-
+    Test rigorously why Coppersmith Howgrave-Graham LLL solves univariate small modular roots
+    (e=3 RSA and partial-key factoring) and planted tiny-box bivariate S_3 roots in polynomial
+    time yet fails completely on cold prime-order E(F_p) ECDLP due to the empty intersection
+    between Howgrave-Graham (X^6 < p < X^4 < p) and cold existence (X^2 >= p) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does our zero-dep exact-BigInt univariate Coppersmith LLL recover 24/24 stereotyped
+        e=3 RSA roots (|x_0| < M^0.22 < M^(1/3)) and 24/24 partial-key RSA factorizations
+        (|x_0| < M^0.20 < M^(1/4)) across 24..48b balanced semiprimes with OLS < 0.15 [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does our centered bivariate S_3^sym Coppersmith LLL (m=2, w=15) achieve 28/28 exact
+        Howgrave-Graham certs, integer vanishing h_1=h_2=0, and resultant-based (x_1, x_2)
+        recovery on planted tiny-box 28..40b prime-order curves at beta=0.10 [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across cold prime-order curves (28..40b and 12..18b), does Howgrave-Graham collapse to
+        0/28 certs and 0/28 recoveries for all beta >= 0.15 (including 0.25, 0.35, 0.50) while
+        28,000 cold 12..18b targets obey exact p^(2*beta - 1) tiny-box density collapse [pcc:unverified]?
+    - id: Q4
+      text: >-
+        In head-to-head E2E benchmarks on 28 cold 12..18b prime-order curves, does W=16 <-1>
+        Pollard rho (112/112 verified, O(1) RAM) strictly beat both cold beta=0.50 Coppersmith
+        (0/28) and beta=0.20 tiny-box harvest IC (28/28 verified, OLS ~0.80) on 28/28 curves [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can the Howgrave-Graham integer-root theorem, constructive finite-list Cauchy-Schwarz
+        norm-to-evaluation bounds, empty-intersection pinch (X^4 < p <= X^2 and X^6 < p <= X^2),
+        and Omega(p^(3/4)) / Omega(p^(5/6)) harvest barriers be proved in zero-dep core Lean 4
+        v4.34.1 with >= 105 public theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        A1 stereotyped e=3 RSA Coppersmith LLL recovers 24/24 exact roots (24..48b) with
+        R_HG < 1.0, h(x_0)==0 over Z, and OLS ops slope < 0.15 [pcc:unverified].
+      confidence: 0.98
+    - id: P2
+      about: [Q1]
+      text: >-
+        A2 partial-key RSA factoring Coppersmith LLL recovers 24/24 exact factorizations
+        (24..48b) with R_HG < 1.0, h(x_0)==0 over Z, and OLS ops slope < 0.15 [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q2]
+      text: >-
+        Planted tiny-box bivariate S_3^sym LLL (m=2, w=15) certifies R_HG < 1.0, h_1=h_2=0
+        over Z, and exact Sylvester resultant (x_1, x_2) recovery on 28/28 curves (28..40b)
+        with OLS < 0.15 [pcc:unverified].
+      confidence: 0.97
+    - id: P4
+      about: [Q3]
+      text: >-
+        Cold bivariate S_3^sym Howgrave-Graham collapses to 0/28 certs and 0/28 recoveries for
+        all beta in {0.15, 0.20, 0.25, 0.35, 0.50} across both 28..40b and 12..18b cold curves [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q3]
+      text: >-
+        Across 28,000 cold 12..18b targets, tiny-box decomposition density collapses at OLS slope
+        in [-0.75, -0.45] (beta=0.20) and [-0.80, -0.52] (beta=1/6) vs O(1) density at beta=0.50 [pcc:unverified].
+      confidence: 0.98
+    - id: P6
+      about: [Q4]
+      text: >-
+        W=16 <-1> Pollard rho (112/112 verified, RAM < 2 KiB, OLS in [0.42, 0.58]) beats both
+        cold beta=0.50 Coppersmith (0/28) and beta=0.20 tiny-box IC (28/28 verified, OLS in
+        [0.65, 0.95]) on 28/28 cold 12..18b curves [pcc:unverified].
+      confidence: 0.98
+    - id: P7
+      about: [Q5]
+      text: >-
+        lean/CoppersmithHowgraveGrahamEcWall.lean compiles cleanly under leanprover/lean4:v4.34.1
+        in < 15 s with >= 105 public theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-coppersmith-howgrave-graham-s3-20261225
+paths:
+  root: research/prime_field_coppersmith_howgrave_graham_s3_20261225
+  out: research/prime_field_coppersmith_howgrave_graham_s3_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep Coppersmith LLL & EC crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_coppersmith_howgrave_graham_s3_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_coppersmith_howgrave_graham_s3_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_coppersmith_howgrave_graham_s3_20261225/native/target/release/prime_coppersmith_s3_wall
+      - --seeds
+      - research/prime_field_coppersmith_howgrave_graham_s3_20261225/SEEDS.json
+      - --out
+      - research/prime_field_coppersmith_howgrave_graham_s3_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_coppersmith_howgrave_graham_s3_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        A1 e=3 RSA (24/24), A2 partial-key factoring (24/24), and planted tiny-box S_3^sym
+        (28/28) all pass R_HG < 1.0, exact integer vanishing over Z, exact root verification,
+        and OLS < 0.15 [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: our zero-dep Coppersmith Howgrave-Graham LLL solves both
+        univariate RSA small roots and planted tiny-box bivariate S_3 roots in polynomial time [pcc:unverified].
+    - id: R2
+      about: [Q3, Q4]
+      when: >-
+        Cold S_3^sym Howgrave-Graham fails 0/28 for beta >= 0.15 (including 0.35 and 0.50),
+        28,000 cold 12..18b targets exhibit p^(2*beta - 1) collapse at beta=0.20 vs O(1) at
+        beta=0.50, and W=16 <-1> Pollard rho (112/112) beats beta=0.20 tiny-box IC (28/28,
+        OLS ~0.80) on 28/28 curves [pcc:unverified].
+      verdict: >-
+        Empty-intersection pinch confirmed: Coppersmith Howgrave-Graham cannot accelerate cold
+        prime-order E(F_p) ECDLP and tiny-box harvesting is strictly worse than O(sqrt(p)) rho [pcc:unverified].
+    - id: R3
+      about: [Q5]
+      when: >-
+        lean/CoppersmithHowgraveGrahamEcWall.lean builds cleanly under v4.34.1 in < 15 s with
+        >= 105 public theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      verdict: >-
+        Howgrave-Graham integer-root theorem, Cauchy-Schwarz norm-to-eval bound, empty-intersection
+        pinch, and Omega(p^(3/4)) / Omega(p^(5/6)) harvest barriers certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1 A1 or A2 control fails exact verification or R_HG < 1.0.
+    - Any Panel 2 planted S_3 curve fails R_HG < 1.0, h_1=h_2=0 over Z, or exact (x_1, x_2) recovery.
+    - Any Panel 4 Pollard rho or IC solve fails [k_rec]G == Q verification.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any LLL instance hitting max_swaps=20000 or step exceeding timeout is recorded explicitly.
+reporting:
+  results_file: research/prime_field_coppersmith_howgrave_graham_s3_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_coppersmith_howgrave_graham_s3_20261225/REPORT.md
+    - research/prime_field_coppersmith_howgrave_graham_s3_20261225/REPORT.svg
+    - research/prime_field_coppersmith_howgrave_graham_s3_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-coppersmith-howgrave-graham-s3
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

@@ -228,6 +228,17 @@ fn miller_eval(pp: (u64, u64), rr: (u64, u64), r: u64, a: u64, p: u64) -> Option
     Some(f)
 }
 
+#[cfg(test)]
+pub(crate) fn miller_eval_for_test(
+    pp: (u64, u64),
+    rr: (u64, u64),
+    r: u64,
+    a: u64,
+    p: u64,
+) -> Option<u64> {
+    miller_eval(pp, rr, r, a, p)
+}
+
 /// Unreduced self-Miller value `f_{r,P}((Q+S)−(S)) ∈ F_p^*`, `Q=[c]P`, with
 /// **no embedding-degree requirement** (the Miller function is `F_p`-rational
 /// and evaluated at `F_p` points, so the value lies in `F_p` regardless of

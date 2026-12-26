@@ -1,0 +1,6 @@
+name = "modular_curve_heegner_lift"
+version = "0.1.0"
+defaultTargets = ["ModularCurveHeegnerLift"]
+
+[[lean_lib]]
+name = "ModularCurveHeegnerLift"

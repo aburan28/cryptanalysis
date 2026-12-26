@@ -1,0 +1,89 @@
+{
+  "study_id": "PRIME-STATISTICAL-QUERY-DIMENSION-PARITY-ML-LEARNABILITY-EC-WALL-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T16:52:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612251072,
+  "streams": {
+    "panel1_prime_gen": 20261225107201,
+    "panel1_data_rng": 20261225107202,
+    "panel1_ml_rng": 20261225107203,
+    "panel2_parity_gen": 20261225107211,
+    "panel2_data_rng": 20261225107212,
+    "panel2_ml_rng": 20261225107213,
+    "panel3a_curve_gen": 20261225107221,
+    "panel3a_perm_null": 20261225107222,
+    "panel3b_curve_gen": 20261225107231,
+    "panel3b_data_rng": 20261225107232,
+    "panel3b_ml_rng": 20261225107233,
+    "panel3b_halving_rng": 20261225107234,
+    "panel4_rho_targets": 20261225107241,
+    "panel4_rho_rng": 20261225107242
+  },
+  "panel1_prime_bits": [
+    12, 12, 12, 12,
+    13, 13, 13, 13,
+    14, 14, 14, 14,
+    15, 15, 15,
+    16, 16, 16,
+    17, 17, 17,
+    18, 18, 18
+  ],
+  "panel1_params": {
+    "train_size": 700,
+    "test_size": 300,
+    "disk_radius": 0.39894,
+    "halfspace_thresh": 0.95
+  },
+  "panel2_parity_dims": [
+    8, 8, 8, 8, 8,
+    10, 10, 10, 10, 10,
+    12, 12, 12, 12, 12, 12
+  ],
+  "panel2_params": {
+    "n8_train_size": 180,
+    "n8_test_size": 76,
+    "train_size": 700,
+    "test_size": 300
+  },
+  "panel3a_target_primes": [
+    101, 127, 149, 173,
+    197, 223, 251, 277,
+    307, 337, 367, 397,
+    421, 449, 479, 509
+  ],
+  "panel3a_params": {
+    "perm_null_trials": 64
+  },
+  "panel3b_curve_bits": [
+    12, 12, 12, 12,
+    13, 13, 13, 13,
+    14, 14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16,
+    17, 17, 17, 17,
+    18, 18, 18, 18
+  ],
+  "panel3b_params": {
+    "train_size": 700,
+    "test_size": 300,
+    "min_order_ratio_pow2": 0.75,
+    "halving_beam_candidates": 16
+  },
+  "ml_params": {
+    "mlp_hidden": 24,
+    "mlp_epochs": 160,
+    "mlp_lr": 0.08,
+    "mlp_momentum": 0.9,
+    "mlp_l2": 0.0001,
+    "mlp_batch_size": 32,
+    "rbf_gamma_coord": 1.5,
+    "rbf_lambda": 0.05,
+    "knn_k": 7,
+    "bit_feature_scale": 0.35
+  },
+  "panel4_params": {
+    "targets_per_curve": 4,
+    "rho_walk_width": 16
+  }
+}

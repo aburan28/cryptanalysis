@@ -1,0 +1,18 @@
+{
+  "added_clauses": 16096,
+  "branch": 2,
+  "clauses": 529147,
+  "conflict_budget": 100,
+  "conflicts": 100,
+  "lowered_xors": 3933,
+  "panel_sha256": "719fa241d464332ca76062bb1832cfbf532c91dd394e32de72fd33b4d15a276a",
+  "schema": "ecc2k130.six_pullback_query/v1",
+  "search_s": 25.644286297,
+  "setup_s": 3.09618603,
+  "solver_stats": "SolverStats { decisions: 255, conflicts: 100, restarts: 0, propagations: 150371, xor_passes: 620, xor_propagations: 26260, xor_conflicts: 0, xor_repivots: 974607, learnt_clauses: 99, xor_row_ops: 764205, xor_row_scans: 4740222, xor_reason_lits: 18100853, clause_visits: 223978, clause_lit_visits: 152430, analyze_lit_visits: 344243, learnt_lits_raw: 161974, learnt_lits_kept: 93670, ns_propagate_clauses: 76576452, ns_propagate_xors: 25429414129, ns_analyze: 134432695, ns_minimize: 122179992, ns_reduce_db: 0, conflict_level_sum: 15327, max_level: 164 }",
+  "status": "unknown",
+  "target_id": "blind-0",
+  "total_s": 28.741286137,
+  "vars": 185850,
+  "xors": 9181
+}

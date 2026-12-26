@@ -1,0 +1,6 @@
+name = "riemann_roch_highdeg_divisor_split"
+version = "0.1.0"
+defaultTargets = ["RiemannRochHighdegDivisorSplit"]
+
+[[lean_lib]]
+name = "RiemannRochHighdegDivisorSplit"

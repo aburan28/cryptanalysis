@@ -171,12 +171,188 @@ reduces decisions and conflicts but increases propagations and does not establis
 frozen protocol, uniqueness and null-case solves were not run. The incomplete DRAT is compressed and archived.
 Functional arithmetic correctness is therefore established independently of the unresolved solver outcome.
 
-The next implementation gap is exploiting functional structure during search, potentially through
-selector-prioritized native propagation, rather than further quotient-word changes. This remains a proposal
-until a fresh protocol tests it. Evidence and the existing obstruction are updated in
-`crates/prime-field-m3-cdclt/COMPACT_CNF.md` and `problems/prime-field-m3-cdclt-implementation.md`.
+The next implementation gap was exploiting functional structure during search through
+selector-prioritized native propagation, rather than further quotient-word changes.
+`SELECTOR-PROPAGATION-PROTOCOL.md` froze that successor before implementation.
+`[pcc:unverified]` Native `m3-two-chord-prop` searches only the 18 selector variables
+with a chord-coefficient `F_p` theory propagator that, once one chord is determined,
+exhausts completions of the other chord. Pre-solver controls pass: exhaustive
+`2^18` chord-vs-group-law agreement on the planted IR (unique model `0x2eddf`),
+planted/mutated selector rejection, and independent exhaustive model counts
+1/0/0 matching `expected_models`. All eight frozen solves (planted, blocked-planted,
+natural, exact-UNSAT, in two invocations) decide well inside the 120-second cap and
+are byte-identical across invocations: planted SAT with selector `0x2eddf`
+(2,728 decisions, 2,716 conflicts), blocked-planted UNSAT (4,107 decisions),
+natural and exact-UNSAT UNSAT (4,102 decisions each). Theory propagation is
+conflict-only in these runs (`theory_propagations=0`); the pruning is the
+chord-completion exhaustion at conflict time, not unit propagation. This
+establishes native solver admission for the s=5 two-chord encoding only; it
+is not a speed comparison with CaDiCaL/Kissat, whose counters measure a
+101,381-variable circuit, and it makes no exponent or end-to-end claim.
+Evidence and the existing obstruction are updated in
+`crates/prime-field-m3-cdclt/COMPACT_CNF.md` and
+`problems/prime-field-m3-cdclt-implementation.md`.
+
+## Coleman–Lie elliptic-net gauge result
+
+The composite Lie-group track combined formal saturation, single and iterated Coleman integrals, and the
+elliptic-net zero-lattice slope. Existing complex elliptic-log and linear non-anomalous screens were reviewed;
+the new test adds iterated data and explicit wrong-candidate gauge fitting. `suite/src/cryptanalysis/
+lie_coleman_gauge.rs` and `ca-icx lie-coleman-gauge` retain every coordinate target and exact replay.
+
+`[pcc:unverified]` Development on the separate order-13 F7 curve passed its library and CLI controls. Frozen
+F67 reports are byte-identical with SHA-256
+`7b09cf704a9c05d20e260d23c36e63e805d6423595ba02255c71c9d9d0b4646e`. All 52 targets were evaluated with
+zero errors; formal d=5 controls returned 5 and 25 as required.
+
+`[pcc:unverified]` Only 4/52 linear candidates replayed (three nontrivial), and 6/52 quadratic cases had a
+replaying root (five nontrivial). These isolated hits do not recover the panel. Every one of the 2,652 wrong
+candidate/target pairs admitted an exact free formal correction, and all 52 gauge rows completed. Thus the
+local single and iterated functionals did not identify the scalar.
+
+The gauge equation is `u_Q = e u_G + N s_e`; unconstrained `s_e` is computable for every e. Length-two
+Coleman data on the same one-dimensional formal coordinate does not remove this freedom. A canonical curve
+lift alone is insufficient: compatible torsion points, a global dependent lift, or another explicit geometric
+relation must constrain `s_e`. Constructing that relation in charged sub-rho cost remains the only admitted
+continuation of this track. No such construction or sub-rho algorithm was found here.
+
+## Compatible torsion / p-adic Miller gauge
+
+The successor's prior-art audit materially narrowed the new work. The atlas already records both CRT and
+Newton constructions of the unique prime-to-`p` torsion section, zero additive formal logarithms on that
+section, and the MOV/second-torsion-direction obstruction. The untested gap was the real Miller-cocycle
+primitive K1/K2 from `IDEA-20261017-e3a6f1`, especially its behavior on higher `p`-adic digits. Sources and
+the no-randomness design are frozen in `TORSION-MILLER-PROTOCOL.md` and `TORSION-MILLER-SEEDS.json`.
+Amendment 01 replaces an invalid order-7 negative-control point before the frozen panel.
+
+`suite/src/cryptanalysis/torsion_miller_gauge.rs` implements complete-projective CRT torsion sections,
+reduction/on-curve/order/alternative-lift certificates, an exactly cancelled symbolic Miller function, unique
+`r`-th roots in `(Z/p^nZ)^*`, K1 line-cocycle checks, and the K2 EDS-ratio identity. The symbolic evaluator
+avoids removable binary-Miller support poles at intermediate subgroup multiples. Its polynomial-in-`r`
+construction is charged and is not a sub-rho implementation.
+
+`[pcc:unverified]` The separate F7 development panel passed all 24 section certificates across precisions
+1 and 4, rejected malformed and non-torsion controls, passed K1, and validated every one of the 11 K2 rows at
+both precisions. Its 220 wrong-candidate free-EDS gauge fits show where an unconstrained candidate can still
+hide the scalar.
+
+For `Q=[d]P`, K2 rearranges to `D^d = U(Q)/(c*rho_d)`. The constants `c,D` come from the public indices 2
+and 3. A coordinate-only `rho_d` evaluator would therefore reduce ECDLP to a bounded multiplicative-group
+DLP. Supplying `rho_d` from the unknown index is an oracle; fast elliptic-net evaluation given `d` does not
+remove that input. Allowing it to vary freely makes every wrong candidate fit. The natural meet-in-the-middle
+step is also coupled: K1 gives `U(R+S)=U(R)U(S)/g_{R,S}(P)`, and the line factor depends on both points, so
+the second coordinates do not form an independently hashable homomorphism.
+
+The primary literature makes this boundary more precise. [Lauter–Stange, arXiv:0803.0728, Theorems 6–8]
+(https://arxiv.org/abs/0803.0728) construct a perfectly periodic EDS `phi` for which `phi([d]P)` is computable
+from the point without `d`, and `phi([d]P)=phi(P)^(d^2-1)W_d`. Consequently
+`phi(Q-P)/phi(Q)=phi(P)*rho_d*(phi(P)^(-2))^d`, which is the K2 shape directly. Their Problem 2 (EDS
+Association) asks for the unscaled `W_d` from `(P,Q)`; their Theorem 1 places non-perfectly periodic EDS
+Association in the subexponential equivalence with ECDLP. Thus the missing selector is a named hardness boundary, and a cheap K2 value alone
+does not cross it. A successor can nevertheless use Shipsey's logarithmic-index block recurrence to replace
+the symbolic Miller constructor and independently test the identity, including at higher `p`-adic precision.
+
+`[pcc:unverified]` All four frozen F67 processes completed in parallel with empty stderr and byte-identical
+report pairs. The Miller raw SHA-256 is
+`84026bb4e307ca5cba0831a016aa7007c33f48b2cdf651d389fcfe9a9e2ad6e8`; the periodic raw SHA-256 is
+`36e40848c00d0bd358b0450fbce1709c0be397541f43d68a3dfc264d04861b06`.
+
+`[pcc:unverified]` Miller certified all 104 target/precision section rows. K1 passed 2,352 valid ordered
+pairs at each precision with 148 frozen support exclusions and global sign `-1`; K2 passed all 51 rows at
+each precision with zero mismatches. Higher-precision reduction passed, and all 5,100 wrong free-EDS gauge
+candidates fit. Aggregate Miller work was 446,965 ring operations.
+
+`[pcc:unverified]` The logarithmic-index periodic evaluator also passed every finite and higher-precision
+identity, reduction, and its cold coordinate control. The direct Miller normalization control failed on all
+51 rows per precision, but the raw constants explain the mismatch: Miller's constant is `-1` at both
+precisions, periodic `Phi(P)` is 49 at precision 1 and 22,348,512,880 at precision 6, and the drifts are
+identical. Since both K2 identities are exact, the values differ by the corresponding fixed normalization
+factor rather than a row-dependent signal.
+
+`[pcc:unverified]` The predicted panel stage improvement did not occur. Periodic/Miller work was
+39,989/33,306 ring operations at precision 1 and 217,621/35,652 at precision 6. The periodic cold three-Phi
+control used 2,301 operations, but the frozen baseline does not separate a comparable one-target symbolic
+Miller setup-plus-evaluation row, so no cold speed ratio is claimed. The periodic replacement flag is false.
+The exact higher-precision normalization is useful machinery evidence; the EDS Association selector and the
+full `o(sqrt(r))` requirement remain unresolved.
+
+Proof/formalization status: the finite-field periodic identity is cited to Lauter–Stange rather than claimed
+as a new theorem. A faithful Lean theorem for the higher-precision unit-exponent identity still needs general
+Weierstrass EDS evaluation and compatible torsion-section definitions over `ZMod(p^n)`, plus the Shipsey
+block equivalence; those bridges are not present in this branch. The higher-precision statement therefore
+remains a finite computational certificate on the frozen curves, with no general Lean theorem claimed.
+
+## Lie-group global transport and deformation decision
+
+A further composite combines local Lie torsion lifts, curve deformation, global algebraic torsion and complex
+elliptic logarithms. Suppose `P~,Q~` are global `r`-torsion points on one global curve lift, with compatible
+reductions to `P,Q=[d]P`. Reduction injectivity gives `Q~=[d]P~`. Embed their common field into `C`, write
+`E(C)=C/Lambda`, and choose elliptic logarithms `u,v` of `P~,Q~`. Then `v=d*u mod Lambda`. Since
+`r*u in Lambda`, writing `u=(a*omega_1+b*omega_2)/r` and `v=(c*omega_1+e*omega_2)/r` modulo the period
+lattice gives `c=d*a` and `e=d*b mod r`. One of `a,b` is invertible for prime `r`, so complex periods/logs
+and `[d]P=Q` replay recover the scalar. This conditional extraction is Silverman's global-torsion lifting
+scenario; the common global representation is the hard step.
+
+The explicit representation fails the sub-rho gate before implementation. Merel–Osterlé's prime-torsion
+bound for an elliptic curve over a degree-`d` number field is `r <= (3d/2+1)^2`. A common field `K` containing
+the lifted curve and `P~` therefore has `[K:Q] >= (2/3)(sqrt(r)-1)`, including the case where the curve was
+first defined over a smaller field. A dense basis or coefficient-vector representation has `Omega(sqrt(r))`
+storage. For integer lifts `E/Q`, [Lozano–Robledo, Theorem 2.1]
+(https://alozano.clas.uconn.edu/wp-content/uploads/sites/490/2014/01/lozano-robledo_torsion_bounds_v11.pdf)
+gives the stronger point-field bound `[Q(R):Q] >= (r-1)/2` for prime `r >= 11`, `r != 13`, apart from its
+explicit `r=37` exception. Thus coefficient deformation of an integer lift does not produce a sub-rho
+explicit global torsion field in the theorem's scope.
+
+Local coefficient deformation also leaves the periodic-EDS budget intact. For each deformation `lambda`,
+`A_lambda=c_lambda*rho_d(lambda)*D_lambda^d`; `L` deformations add both `L` equations and `L` new EDS values.
+First-order digits are linear in a scalar deformation parameter, so scalar multiples of the same deformation
+are redundant. A bounded-degree relation linking different deformation directions would be a new mechanism;
+none has been derived. Running more local identities without it would repeat the free-gauge experiment.
+
+Sources checked include [Silverman, *Four Faces of Lifting*]
+(https://www.math.brown.edu/~jhs/Presentations/ECC4FacesOfLifts.pdf), his
+[*Lifting and Elliptic Curve Discrete Logarithms*](https://doi.org/10.1007/978-3-642-04159-4_6), the
+Merel–Osterlé bound as summarized by Lozano–Robledo, and the lab's CT124/common-field records. The decision
+is `[pcc:unverified]` lab research interpretation of those cited theorems: dense explicit global transport
+and the proposed local deformation sieve do not meet `o(sqrt(r))`. Sparse, implicit or analytic common-field
+transport remains open. `problems/compressed-global-torsion-lie-transport.md` records the exact evaluator,
+CT124 chimera controls and cost needed to reopen it. No new general theorem is asserted here.
+
+## Cross-deformation EDS and sparse-field follow-up
+
+`DEFORMATION-EDS-PROTOCOL.md` froze the first concrete cross-deformation test. For every nondegenerate target,
+public features `(x(Q),y(Q),Phi(Q),Phi(Q-P))` are combined with auditor `rho_d` or its first coefficient-
+deformation derivative. The screen measures six target monomials modulo the public quadratic span. Amendment
+01 corrects only the relation-count wording: zero means full target independence.
+
+`[pcc:unverified]` Both frozen F67 reports completed with empty stderr and byte-identical SHA-256
+`c4d56859aab4b59ac3298b9fdd5df45fcaa87b999bf8d74000eab1878c194213`. All 51 lambda-2 first-order
+deformation identities passed. Actual `rho` and derivative arms each had public rank 15, full rank 21 and zero
+target relations. The random control also had zero; the planted quadratic had full rank 20, one target relation
+and a replayed certificate. Work was 46,601 ring, 147,033 matrix/rank and 969 feature operations. Thus no
+quadratic diagonal relation was found on this panel, and no coordinate-only EDS selector resulted. This is a
+bounded quadratic null, not evidence against higher-degree or higher-jet relations.
+
+The sparse common-field track remains a construction gap rather than an experimental null. Modular-curve
+low-degree point results parameterize the same global torsion fields; they do not remove the Merel–Osterlé
+`Omega(sqrt(r))` degree barrier. The reviewed gonality/low-degree-place literature, including
+[Derickx–van Hoeij](https://arxiv.org/abs/1307.5719), supplies no general coordinate-only sparse evaluator
+with sub-rho arithmetic. A sparse polynomial or tower may reduce storage within a field whose degree remains
+large, but its oriented branch selection and arithmetic still need an explicit cost. No qualifying compressed
+construction was identified.
+
+The next EDS discriminator is a pooled fresh-curve cubic screen with enough rows to avoid trivial nullspaces,
+or an explicit higher-jet relation. The next global discriminator is a compressed oriented common-field
+construction with CT124 rejection and arithmetic `o(sqrt(r))`. Neither obligation is met here.
 
 ## Final qualification
+
+The combined torsion/Miller and periodic-EDS source is commit `0411fe3dcbed613c96441c3bf92e6553d7cfb489`;
+the pre-run instruments are committed separately. Its ca-icx SHA-256 is
+`a9889dcfc0d1751dadef892309c9593291e8a82ae607a12354e20591a0dc7a72`. Six focused library controls and
+three gauge CLI controls pass. Strict Clippy retains 41 findings in unrelated modules and none in the new
+modules. Four frozen reports and nine qualification/failed-build logs are NAS-verified; the regenerated PDF
+and PNG are also NAS-backed and the cost chart was visually inspected. `[pcc:unverified]`
 
 The final semantics-preserving Clippy cleanup changed `a % p == 0` to `a.is_multiple_of(p)` in the new
 rank module. The rebuilt ca-icx SHA-256 is
@@ -215,8 +391,18 @@ Frozen protocols and inputs: `E2E-PROTOCOL.md`, `e2e_p67.json`, `SEEDS.json`,
 `NON-GENERIC-PROTOCOL.md`, `hilbert.json`, `SCALING-PROTOCOL.md`, `hilbert-n12.json`,
 `TENSOR-E2E-PROTOCOL.md`, `tensor_e2e_p5.json`, `TENSOR-SCALING-PROTOCOL.md`, `tensor_e2e_p67.json`,
 `COMPACT-CNF-PROTOCOL.md`, `static_two_chord_s5.json`, `KISSAT-DIAGNOSTIC-PROTOCOL.md`,
-`FUNCTIONAL-CNF-PROTOCOL.md` and `functional_cnf_s5.json` cover the practical CNF screen and functional
-modular-reduction ablation.
+`FUNCTIONAL-CNF-PROTOCOL.md`, `functional_cnf_s5.json`, `LIE-COLEMAN-PROTOCOL.md` and
+`lie_coleman_p67.json` cover the practical CNF, functional-reduction and Coleman–Lie screens;
+`SELECTOR-PROPAGATION-PROTOCOL.md` with `SELECTOR-PROPAGATION-INSTRUMENT.json` covers the
+selector-prioritized native
+propagation successor. Raw selector-propagation evidence is under
+`raw/selector-propagation-s5/` and `raw/selector-propagation-qualification/`;
+the `m3-two-chord-prop` binary SHA-256 is
+`8812aaf49e9a2259684d0d9a11f3af0dfafaff15729f84b04f4d8a536cb8c094`.
+The torsion/Miller panel is bound by `TORSION-MILLER-PROTOCOL.md`, Amendment 01,
+`TORSION-MILLER-SEEDS.json`, `torsion_miller_p67.json` and `TORSION-MILLER-INSTRUMENT.json`; the periodic
+successor uses `PERIODIC-EDS-PROTOCOL.md` and `PERIODIC-EDS-INSTRUMENT.json`. Their raw pairs are under
+`raw/torsion-miller-p67/` and `raw/periodic-eds-p67/`, with logs in `raw/torsion-miller-qualification/`.
 Source and binary bindings: `INSTRUMENT.json`, `HILBERT-INSTRUMENT.json`, `SCALING-INSTRUMENT.json`,
 `TENSOR-E2E-INSTRUMENT.json` and `TENSOR-SCALING-INSTRUMENT.json`. The rank-screen binary SHA-256 is
 `958012a6c85bf9ce752cfe7e2167097d380e56454a6019e00b289670056e59e6`; tensor bindings use source
@@ -230,6 +416,10 @@ suite/target/release/ca-icx prime-relation-hilbert \
 bindings/rust/target/release/hashed-ecdl coordinate-control \
   research/prime_lifting_e2e_20261220/tensor_e2e_p67.json NEW_REPORT.json
 bindings/rust/target/release/hashed-ecdl verify-coordinate NEW_REPORT.json
+suite/target/release/ca-icx torsion-miller-gauge \
+  --input research/prime_lifting_e2e_20261220/torsion_miller_p67.json --json
+suite/target/release/ca-icx periodic-eds-gauge \
+  --input research/prime_lifting_e2e_20261220/torsion_miller_p67.json --json
 ARTIFACTS_REMOTE=file:///mnt/nas-data/artifacts/store \
   python3 tools/artifacts/artifacts.py verify research/prime_lifting_e2e_20261220/raw --remote
 ```

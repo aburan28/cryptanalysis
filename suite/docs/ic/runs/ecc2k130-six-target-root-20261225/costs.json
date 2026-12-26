@@ -1,0 +1,40 @@
+{
+  "schema": "ecc2k130.six_target_root_costs/v1",
+  "stage_wall_s": {
+    "build": 522.0798651190125,
+    "root_clauses": 0.06567903800169006,
+    "control": 8.832313908991637,
+    "ordinary-build": 334.95506123600353,
+    "panel": 0.015081781006301753
+  },
+  "ordinary_branch_wall_s": 280.4764143350185,
+  "ordinary_branch_child_user_s": 267.847741,
+  "ordinary_branch_child_sys_s": 11.752758,
+  "ordinary_branch_peak_rss_kb": 500660,
+  "ordinary_attempts": 8,
+  "timeouts": 8,
+  "observed_root_activation_lower_bound_per_branch": {
+    "blind-0-branch-0": 1,
+    "blind-0-branch-1": 1,
+    "blind-0-branch-2": 1,
+    "blind-0-branch-3": 1,
+    "blind-1-branch-0": 1,
+    "blind-1-branch-1": 1,
+    "blind-1-branch-2": 1,
+    "blind-1-branch-3": 1
+  },
+  "verified_ordinary_relations": 0,
+  "independent_new_rank": 0,
+  "factor_base_prior": {
+    "signed_frobenius_columns": 1181807,
+    "signed_original_points": 309633434,
+    "shard_wall_s": 546.91,
+    "merge_wall_s": 2.461,
+    "audit_wall_s_approx": 0.958,
+    "outputs_bytes": 133704268
+  },
+  "isolated_build_dir_bytes_before_final_qa": 470552918,
+  "tracked_run_dir_bytes_before_report": 25906,
+  "local_raw_bytes_before_report": 26384,
+  "summed_candidate_process_wall_s_through_queries": 1146.4244154180342
+}
