@@ -1,0 +1,45 @@
+{
+  "study_id": "PRIME-HASH-TO-CURVE-SWU-OBLIVIOUS-SAMPLING-DLOG-RIGIDITY-20261225",
+  "experiment_id": "EXP-PHRO-001",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T20:00:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612259903,
+  "streams": {
+    "panel1_curve_gen": 202612259911,
+    "panel1_inputs": 202612259912,
+    "panel2_trapdoor_params": 202612259921,
+    "panel2_pedersen_openings": 202612259922,
+    "panel3a_cold_curves": 202612259931,
+    "panel3a_cold_targets": 202612259932,
+    "panel3b_small_curves": 202612259941,
+    "panel3b_two_call_samples": 202612259942,
+    "panel3b_cold_probes": 202612259943,
+    "panel4_rho_targets": 202612259951,
+    "panel4_rho_walks": 202612259952
+  },
+  "panel1_params": {
+    "bit_schedule": [12, 12, 12, 12, 12, 14, 14, 14, 14, 14, 16, 16, 16, 16, 16, 18, 18, 18, 18, 18, 20, 20, 20, 20],
+    "inputs_per_curve": 1000
+  },
+  "panel2_params": {
+    "pedersen_trials_per_curve": 10
+  },
+  "panel3a_params": {
+    "bit_schedule": [12, 12, 12, 12, 12, 12, 12, 14, 14, 14, 14, 14, 14, 14, 16, 16, 16, 16, 16, 16, 16, 18, 18, 18, 18, 18, 18, 18],
+    "targets_per_curve": 1000,
+    "mi_bins": 8,
+    "leakage_z_gate": 4.2
+  },
+  "panel3b_params": {
+    "small_curve_count": 16,
+    "small_p_min": 151,
+    "small_p_max": 509,
+    "two_call_sample_multiplier": 16,
+    "cold_relation_probes_per_curve": 256
+  },
+  "panel4_params": {
+    "rho_targets_per_curve": 4,
+    "rho_walk_width": 16
+  }
+}
