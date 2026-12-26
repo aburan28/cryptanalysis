@@ -1,0 +1,13 @@
+{
+  "artifact_manifest_sha256": "3d57ddb84cee6c77a8787f2d8ed0043d9dff6cd026c0954b0765757c007987e7",
+  "created_utc": "2026-12-26T09:42:26.971991+00:00",
+  "failures": [],
+  "objects_checked": 391,
+  "raw_bytes": 185827716,
+  "raw_objects": 390,
+  "remote": "gs://clyde-frog/artifacts/sparse-rank-normalization-20261226/v1",
+  "results_sha256": "d3e65c3bdf21e01b8353d37e37a06af8249bc7fc92e477827d7ddfa737666491",
+  "run": "ladder-v1-20261226T093328Z",
+  "schema": "sparse-rank-normalization-gcs-readback/v1",
+  "status": "PASS"
+}
