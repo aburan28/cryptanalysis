@@ -1988,6 +1988,10 @@ pub struct SearchOptions {
     /// decision (the phase-1 characteristic was refuted; flipping its most
     /// recent `-` to `x` tends to make it denser).
     pub restart_on_phase_cross: bool,
+    /// Retain at most this many fully refuted phase-1 assignments across
+    /// restarts. Effective only with strict phase order (`eager_signs=false`)
+    /// and phase-cross restarts. Zero disables learning.
+    pub phase1_nogood_cap: usize,
     /// Print phase transitions and phase-cross refutations to stderr.
     pub trace: bool,
     /// Decide the sign of every `x` bit of `A`, `E`, `W` as soon as it
@@ -2017,6 +2021,7 @@ impl Default for SearchOptions {
             restart_growth: 1.5,
             critical_max: 512,
             restart_on_phase_cross: true,
+            phase1_nogood_cap: 0,
             trace: false,
             eager_signs: true,
             probe_leaf: true,
@@ -2062,6 +2067,10 @@ pub struct SearchStats {
     /// Restarts forced by a phase-2/3 refutation of a phase-1
     /// characteristic (included in `restarts`).
     pub phase_cross_restarts: u64,
+    /// Fully refuted phase-1 assignments retained across restarts.
+    pub phase1_nogoods: u64,
+    /// Phase-1 leaves pruned by a retained assignment.
+    pub phase1_nogood_hits: u64,
     /// Probing rounds at phase-1 leaves.
     pub probe_rounds: u64,
     /// Phase-1 leaves refuted by probing.
@@ -2119,6 +2128,31 @@ struct Frame {
     alt: Gc,
     alt_tried: bool,
     phase: u8,
+}
+
+/// A phase-1 decision's selected half of its pre-decision condition.
+/// Only call this after the entire phase-2 subtree was refuted.
+fn phase1_choices(trail: &[Frame]) -> Vec<(usize, Gc)> {
+    let mut choices: Vec<_> = trail
+        .iter()
+        .filter(|f| f.phase == 1)
+        .map(|f| {
+            let selected = if f.alt_tried {
+                f.alt
+            } else {
+                Gc(f.bits[f.node].0 & !f.alt.0)
+            };
+            (f.node, selected)
+        })
+        .collect();
+    choices.sort_unstable_by_key(|&(node, _)| node);
+    choices
+}
+
+fn matches_nogood(ch: &Characteristic, choices: &[(usize, Gc)]) -> bool {
+    choices
+        .iter()
+        .all(|&(node, selected)| ch.bits[node].subset_of(selected))
 }
 
 struct Order {
@@ -2380,6 +2414,8 @@ pub fn search(start: &Characteristic, opts: &SearchOptions) -> SearchResult {
     let mut critical: Vec<usize> = Vec::new();
     let mut limit = opts.restart_first.max(1) as f64;
     let mut last_contra: Option<Contradiction> = None;
+    let learn = opts.phase1_nogood_cap > 0 && !opts.eager_signs && opts.restart_on_phase_cross;
+    let mut phase1_nogoods: Vec<Vec<(usize, Gc)>> = Vec::new();
     let finish = |outcome: Outcome,
                   mut stats: SearchStats,
                   fc: Characteristic,
@@ -2432,7 +2468,16 @@ pub fn search(start: &Characteristic, opts: &SearchOptions) -> SearchResult {
                 stats.phase_reached = stats.phase_reached.max(phase);
             }
             let mut pre_fail: Option<Contradiction> = None;
+            if learn && phase == 2 && phase1_nogoods.iter().any(|ng| matches_nogood(&cur, ng)) {
+                stats.phase1_nogood_hits += 1;
+                pre_fail = Some(cur.contra(
+                    node / cur.model.w,
+                    node % cur.model.w,
+                    "learned phase-1 refutation",
+                ));
+            }
             if opts.probe_leaf
+                && pre_fail.is_none()
                 && !opts.eager_signs
                 && phase == 2
                 && trail.last().map_or(false, |f| f.phase == 1)
@@ -2444,6 +2489,16 @@ pub fn search(start: &Characteristic, opts: &SearchOptions) -> SearchResult {
                     Ok(false) => probed_at = Some(trail.len()),
                     Err(c) => {
                         stats.probe_refutations += 1;
+                        if learn {
+                            let ng = phase1_choices(&trail);
+                            if !phase1_nogoods.contains(&ng) {
+                                if phase1_nogoods.len() == opts.phase1_nogood_cap {
+                                    phase1_nogoods.remove(0);
+                                }
+                                phase1_nogoods.push(ng);
+                                stats.phase1_nogoods += 1;
+                            }
+                        }
                         pre_fail = Some(c);
                     }
                 }
@@ -2528,6 +2583,16 @@ pub fn search(start: &Characteristic, opts: &SearchOptions) -> SearchResult {
             }
             if cross {
                 stats.phase_cross_restarts += 1;
+                if learn {
+                    let ng = phase1_choices(&trail);
+                    if !phase1_nogoods.contains(&ng) {
+                        if phase1_nogoods.len() == opts.phase1_nogood_cap {
+                            phase1_nogoods.remove(0);
+                        }
+                        phase1_nogoods.push(ng);
+                        stats.phase1_nogoods += 1;
+                    }
+                }
                 if opts.trace {
                     eprintln!(
                         "  phase-cross restart; last contradiction: {:?}",
@@ -2897,6 +2962,38 @@ mod tests {
         embed, LocalCollision, LocalCollisionSpec,
     };
     use crate::cryptanalysis::sym_techniques::hash::semi_free_start::sfs_by_local_collision;
+
+    #[test]
+    fn phase1_nogood_tracks_selected_half_and_prunes_only_matching_bits() {
+        let p = toy(4);
+        let mut ch = Characteristic::new(&p, 1);
+        let node = ch.id_w(0) * ch.model.w;
+        let frame = Frame {
+            bits: ch.bits.clone(),
+            edges_len: 0,
+            node,
+            alt: Gc::DIFF,
+            alt_tried: false,
+            phase: 1,
+        };
+        let equal_branch = phase1_choices(&[frame]);
+        assert_eq!(equal_branch, vec![(node, Gc::EQ)]);
+        assert!(!matches_nogood(&ch, &equal_branch));
+        ch.bits[node] = Gc::ZERO;
+        assert!(matches_nogood(&ch, &equal_branch));
+        ch.bits[node] = Gc::DIFF;
+        assert!(!matches_nogood(&ch, &equal_branch));
+
+        let alternative = Frame {
+            bits: vec![Gc::ANY; ch.bits.len()],
+            edges_len: 0,
+            node,
+            alt: Gc::DIFF,
+            alt_tried: true,
+            phase: 1,
+        };
+        assert_eq!(phase1_choices(&[alternative]), vec![(node, Gc::DIFF)]);
+    }
 
     #[test]
     fn modular_difference_carry_projection_and_roundtrip() {
