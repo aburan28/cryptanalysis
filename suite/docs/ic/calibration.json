@@ -7,7 +7,8 @@
  "sources": [
   "ic-boundary-ledger-round2-2026-09-21.json",
   "ic-boundary-ledger-round3-rotation-2026-09-21.json",
-  "ic-boundary-ledger-round3-2026-09-21.json"
+  "ic-boundary-ledger-round3-2026-09-21.json",
+  "increment-41-2026-12-22: mean of 3 (n23) / 9 (n13) instrumented calibration runs on this host (AMD Threadripper PRO); as_solve + row_op only \u2014 the two units whose counters feed s on the run path; lookup deliberately absent (0.0 in the run path; pinning it would level-shift s)"
  ],
  "fallback": "An instance with no entry here keeps the factors measured on the host for that run, and the report names the units that fell back, so a row priced the old way says so.",
  "regenerate": "python3 docs/ic/tools/boundary_pin_calibration.py docs/ic/runs/<run>.json \u2026",
@@ -229,6 +230,14 @@
    "ns_per_word_xor": 0.00216,
    "ns_per_legendre": 0.574595,
    "ns_per_inversion": 0.799714
+  },
+  "char2/random-binary-n23-b5c3f52": {
+   "ns_per_as_solve": 0.176362,
+   "ns_per_row_op": 0.014355
+  },
+  "char2/random-binary-n13-b1503": {
+   "ns_per_as_solve": 0.147499,
+   "ns_per_row_op": 0.02359
   }
  }
 }
