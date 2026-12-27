@@ -668,15 +668,17 @@ fn assert_relation(
     fp: Fp,
     a: u64,
     b: u64,
-    // (u, y_im, weight, sign) with y = im*sqrt(DELTA2); sum sign_i*w_i*P_i = O
-    terms: &[(u64, u64, i64, i64)],
+    // (u, y_re, y_im, weight, sign) with y = (y_re + y_im*sqrt(DELTA2));
+    // sum sign_i*w_i*P_i = O.  Points with Q(u) a quadratic residue have
+    // y_im = 0; points on the torus twist have y_re = 0.
+    terms: &[(u64, u64, u64, i64, i64)],
     label: &str,
 ) {
     let mut acc: Option<EcPoint> = None;
-    for &(u, y_im, w, s) in terms {
+    for &(u, y_re, y_im, w, s) in terms {
         let pt = EcPoint {
             x: F2 { re: u, im: 0 },
-            y: F2 { re: 0, im: y_im },
+            y: F2 { re: y_re, im: y_im },
         };
         assert_eq!(
             f2_mul(fp, pt.y, pt.y),
@@ -686,6 +688,10 @@ fn assert_relation(
         let mut term = Some(pt);
         if w == 2 {
             term = ec_double(fp, a, term);
+        } else {
+            for _ in 1..w {
+                term = ec_add(fp, a, term, Some(pt));
+            }
         }
         if s == -1 {
             term = ec_neg(fp, term);
@@ -696,19 +702,23 @@ fn assert_relation(
     println!("{label}: relation verified over F_991^2");
 }
 
-// Degree-only profile assertion for census cases whose gcd content is
-// classified by relation type rather than by the plain template.
-fn assert_degrees_n(
+// Census-case profile assertion: degrees plus the full extra gcd content
+// over the structural template (generic factors and one replacement per
+// 2-torsion root line), expressed as (root, multiplicity) linear factors.
+#[allow(clippy::too_many_arguments)]
+fn assert_census_profile(
     label: &str,
     fp: Fp,
-    n: usize,
-    max_degree: usize,
     a: Field,
     b: Field,
+    roots: &[Field],
+    multiplicities: &[usize],
+    double_roots: &[Field],
     expected_degrees: (usize, usize, usize),
+    expected_extra: &[(Field, usize)],
 ) {
-    let replay = SemaevReplay::new(fp, n, a, b);
-    let profile = determinant_cofactor_profile(&replay, max_degree);
+    let replay = SemaevReplay::new(fp, 16, a, b);
+    let profile = determinant_cofactor_profile(&replay, 560);
     let (det_deg, cof_deg, gcd_deg) = expected_degrees;
     assert_eq!(degree(&profile.determinant), det_deg, "{label}: det degree");
     assert_eq!(
@@ -717,7 +727,38 @@ fn assert_degrees_n(
         "{label}: cofactor degree"
     );
     assert_eq!(degree(&profile.gcd), gcd_deg, "{label}: gcd degree");
-    println!("{label}: det={det_deg} cofactor={cof_deg} gcd={gcd_deg}");
+    // Structural template: generic factors, plus a replacement for every
+    // root line L_u with Q(u) = 0 (2-torsion point P_u).
+    let mut template = generic_gcd_template(fp, a, b, roots, multiplicities, None);
+    for &w in roots {
+        let qw = fp.add(fp.mul(w, fp.add(fp.mul(w, w), a)), b);
+        if qw == 0 {
+            template = polynomial_multiply(
+                fp,
+                &template,
+                &replacement_general(fp, a, b, w, double_roots),
+            );
+        }
+    }
+    let mut template = monic_scale(fp, &template);
+    trim_poly(&mut template);
+    let (mut extra, remainder) = polynomial_divmod(fp, &profile.gcd, &template);
+    assert!(
+        remainder.iter().all(|&c| c == 0),
+        "{label}: structural template divides gcd"
+    );
+    trim_poly(&mut extra);
+    let extra = monic_scale(fp, &extra);
+    let mut expected = vec![1];
+    for &(root, mult) in expected_extra {
+        expected = polynomial_multiply(
+            fp,
+            &expected,
+            &polynomial_pow(fp, &vec![fp.neg(root), 1], mult),
+        );
+    }
+    assert_eq!(extra, expected, "{label}: extra collision factor");
+    println!("{label}: det={det_deg} cofactor={cof_deg} gcd={gcd_deg} extra={expected_extra:?}");
 }
 
 fn assert_profile_n(
@@ -778,7 +819,7 @@ fn monic_scale(fp: Fp, polynomial: &[Field]) -> Vec<Field> {
 
 fn main() {
     println!("=== diagonal gcd replay (toy split moduli only) ===");
-    println!("schema=aux-torus-diagonal-gcd-replay/v5");
+    println!("schema=aux-torus-diagonal-gcd-replay/v6");
     println!("standing=repository-native independent replay; no PCC claim");
 
     let fp191 = Fp::new(191);
@@ -1054,10 +1095,10 @@ fn main() {
         1,
         989, // b=-2
         &[
-            (0, 923, 1, 1),
-            (58, 399, 1, 1),
-            (634, 918, 1, 1),
-            (990, 179, 1, -1),
+            (0, 0, 923, 1, 1),
+            (58, 0, 399, 1, 1),
+            (634, 0, 918, 1, 1),
+            (990, 0, 179, 1, -1),
         ],
         "a=1 rectangle P0+P58+P634-P(-1)=O",
     );
@@ -1065,54 +1106,231 @@ fn main() {
         fp991g,
         2,
         988, // b=-3
-        &[(58, 923, 1, 1), (781, 555, 2, -1), (933, 179, 1, 1)],
+        &[
+            (58, 0, 923, 1, 1),
+            (781, 0, 555, 2, -1),
+            (933, 0, 179, 1, 1),
+        ],
         "a=2 triangle P58-2P781+P933=O",
     );
     assert_relation(
         fp991g,
         4,
         986, // b=-5
-        &[(0, 803, 1, 1), (357, 152, 2, -1), (634, 4, 1, 1)],
+        &[(0, 0, 803, 1, 1), (357, 0, 152, 2, -1), (634, 0, 4, 1, 1)],
         "a=4 triangle P0-2P357+P634=O",
     );
     assert_relation(
         fp991g,
         4,
         986, // b=-5
-        &[(210, 77, 1, 1), (357, 152, 1, 1), (933, 322, 2, -1)],
+        &[
+            (210, 0, 77, 1, 1),
+            (357, 0, 152, 1, 1),
+            (933, 0, 322, 2, -1),
+        ],
         "a=4 triangle P210+P357-2P933=O",
     );
+    // Census-case relations (see the census block below).  Each case is
+    // generated by one or two independent low-weight summation relations;
+    // the y-coordinates are real for quadratic-residue Q(u) and pure
+    // imaginary (torus twist) for non-residue Q(u).
+    assert_relation(
+        fp991g,
+        9,
+        981, // b=-10
+        &[(58, 0, 582, 3, 1), (210, 0, 1, 1, 1)],
+        "a=9 tripling 3P58+P210=O",
+    );
+    assert_relation(
+        fp991g,
+        9,
+        981, // b=-10
+        &[(0, 0, 320, 1, 1), (210, 0, 1, 1, 1), (891, 0, 0, 1, 1)],
+        "a=9 torsion P0+P210+T891=O (T in E[2])",
+    );
+    assert_relation(
+        fp991g,
+        11,
+        979, // b=-12
+        &[(0, 454, 0, 3, 1), (781, 817, 0, 1, 1)],
+        "a=11 tripling 3P0+P781=O",
+    );
+    assert_relation(
+        fp991g,
+        11,
+        979, // b=-12
+        &[(58, 124, 0, 1, 1), (210, 809, 0, 1, 1), (288, 0, 0, 1, 1)],
+        "a=11 torsion P58+P210+T288=O (T in E[2])",
+    );
+    assert_relation(
+        fp991g,
+        13,
+        977, // b=-14
+        &[
+            (0, 278, 0, 1, 1),
+            (781, 105, 0, 1, 1),
+            (933, 505, 0, 1, 1),
+            (990, 813, 0, 1, -1),
+        ],
+        "a=13 rectangle P0+P781+P933-P(-1)=O",
+    );
+    assert_relation(
+        fp991g,
+        13,
+        977, // b=-14
+        &[(634, 263, 0, 2, 1), (0, 278, 0, 1, 1), (58, 25, 0, 1, -1)],
+        "a=13 triangle 2P634+P0-P58=O",
+    );
+    assert_relation(
+        fp991g,
+        13,
+        977, // b=-14
+        &[
+            (781, 105, 0, 2, 1),
+            (634, 263, 0, 1, -1),
+            (933, 505, 0, 1, -1),
+        ],
+        "a=13 triangle 2P781-P634-P933=O",
+    );
+    assert_relation(
+        fp991g,
+        18,
+        972, // b=-19
+        &[
+            (0, 0, 18, 1, 1),
+            (1, 0, 0, 1, 1),
+            (634, 0, 227, 1, 1),
+            (990, 0, 623, 1, 1),
+        ],
+        "a=18 rectangle P0+P1+P634+P(-1)=O (P1 2-torsion)",
+    );
+    assert_relation(
+        fp991g,
+        18,
+        972, // b=-19
+        &[(58, 0, 310, 1, 1), (210, 0, 476, 1, 1), (1, 0, 0, 1, 1)],
+        "a=18 torsion P58+P210+P1=O (P1 in E[2])",
+    );
+    assert_relation(
+        fp991g,
+        23,
+        967, // b=-24
+        &[
+            (58, 273, 0, 1, 1),
+            (210, 773, 0, 1, -1),
+            (933, 534, 0, 1, 1),
+            (990, 908, 0, 1, -1),
+        ],
+        "a=23 rectangle P58-P210+P933-P(-1)=O",
+    );
+    assert_relation(
+        fp991g,
+        28,
+        962, // b=-29
+        &[(0, 0, 208, 3, 1), (58, 0, 935, 1, -1)],
+        "a=28 tripling 3P0-P58=O",
+    );
+    assert_relation(
+        fp991g,
+        28,
+        962, // b=-29
+        &[(0, 0, 208, 2, 1), (634, 0, 676, 1, -1), (990, 0, 152, 1, 1)],
+        "a=28 triangle 2P0-P634+P(-1)=O",
+    );
+    assert_relation(
+        fp991g,
+        28,
+        962, // b=-29
+        &[
+            (0, 0, 208, 1, 1),
+            (58, 0, 935, 1, -1),
+            (634, 0, 676, 1, 1),
+            (990, 0, 152, 1, -1),
+        ],
+        "a=28 rectangle P0-P58+P634-P(-1)=O (tripling minus triangle)",
+    );
+    assert_relation(
+        fp991g,
+        32,
+        958, // b=-33
+        &[
+            (210, 0, 770, 1, 1),
+            (357, 0, 0, 1, 1),
+            (634, 0, 797, 1, -1),
+            (990, 0, 797, 1, -1),
+        ],
+        "a=32 rectangle P210+P357-P634-P(-1)=O (P357 2-torsion)",
+    );
+    assert_relation(
+        fp991g,
+        40,
+        950, // b=-41
+        &[
+            (0, 522, 0, 1, 1),
+            (210, 899, 0, 1, 1),
+            (634, 45, 0, 1, 1),
+            (990, 229, 0, 1, 1),
+        ],
+        "a=40 rectangle P0+P210+P634+P(-1)=O",
+    );
 
-    // Endpoint-line collision census at N=16 over p=991: measured gcd
-    // degrees classified by summation-relation type.  Baseline single-line
-    // endpoint gcd is 282.
-    //   a=23, a=40: one rectangle (S4) relation              -> +6
-    //   a=13: one rectangle + two triangles                  -> +18 (additive)
-    //   a=18: one rectangle + one 2-torsion shift            -> +10
-    //   a=9, a=11: one 2-torsion shift + one LQ event        -> +7
-    //   a=28: one rectangle + partial triangle structure     -> +11 (open)
-    //   a=32: overlapping two-line case Q(1)=Q(357)=0        -> +12, det drop 4
-    let census_cases = [
-        (9_u64, (481_usize, 481_usize, 289_usize)),
-        (11, (481, 481, 289)),
-        (13, (481, 481, 300)),
-        (18, (481, 481, 292)),
-        (23, (481, 481, 288)),
-        (28, (481, 481, 293)),
-        (32, (477, 479, 294)),
-        (40, (481, 481, 288)),
+    // Endpoint-line collision census at N=16 over p=991: full extra-factor
+    // content of the gcd over the structural template (generic factors plus
+    // one replacement per 2-torsion root).  Baselines: 282 with the single
+    // endpoint line u=1; 287 at a=32 where u=357 is a second 2-torsion
+    // root (interior replacement).  Gains decompose by relation type:
+    //   rectangle (S4):        three partition roots, +2 each     -> +6
+    //   triangle:              LQ root + adjacent-QQ root, +3 each -> +6
+    //   torsion shift:         LL root +3, 2-torsion x-root +1    -> +4
+    //   tripling 3P_r=+-P_s:   one adjacent-LQ root               -> +3
+    //   a=28: tripling + triangle web (the rectangle is the dependent
+    //         combo R1-R2); root gains (5,2,2,2)                 -> +11
+    //   a=32: rectangle with interior 2-torsion vertex; partition
+    //         gains (3,2,2)                                      -> +7 extra
+    let census_cases: [(u64, (usize, usize, usize), &[(u64, usize)]); 8] = [
+        (9, (481, 481, 289), &[(302, 3), (766, 3), (891, 1)]),
+        (11, (481, 481, 289), &[(142, 3), (277, 3), (288, 1)]),
+        (
+            13,
+            (481, 481, 300),
+            &[
+                (91, 2),
+                (158, 3),
+                (345, 3),
+                (448, 3),
+                (499, 2),
+                (547, 3),
+                (608, 2),
+            ],
+        ),
+        (
+            18,
+            (481, 481, 292),
+            &[(1, 1), (48, 2), (486, 2), (971, 2), (984, 3)],
+        ),
+        (23, (481, 481, 288), &[(67, 2), (849, 2), (857, 2)]),
+        (
+            28,
+            (481, 481, 293),
+            &[(329, 2), (456, 2), (490, 2), (540, 5)],
+        ),
+        (32, (477, 479, 294), &[(28, 3), (358, 2), (911, 2)]),
+        (40, (481, 481, 288), &[(622, 2), (624, 2), (635, 2)]),
     ];
-    for (a, degrees) in census_cases {
+    for (a, degrees, extra_roots) in census_cases {
         let u = 1_u64;
         let b = fp991.neg(fp991.mul(u, fp991.add(fp991.mul(u, u), a)));
-        assert_degrees_n(
+        assert_census_profile(
             &format!("p991 N16 endpoint census a={a}"),
             fp991,
-            16,
-            560,
             a,
             b,
+            &roots16,
+            &mult16,
+            &double16,
             degrees,
+            extra_roots,
         );
     }
 
