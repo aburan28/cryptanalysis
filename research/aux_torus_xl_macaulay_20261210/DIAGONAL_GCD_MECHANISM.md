@@ -1,11 +1,11 @@
 # Diagonal gcd mechanism and even-`N` replacement rule
 
-- **Date:** 2026-12-22; local valuation argument added 2026-12-23; replacement derivation added 2026-12-24; endpoint-residue collision added 2026-12-25; general-even-`N` rule, `N=16` replay, secondary-collision layer, collision-relation identification, and collision census/taxonomy added 2026-12-26; four-type taxonomy, full census extra-factor content, and the `a=28`/`a=32` closures added 2026-12-27
-- **Status:** generic exponent template, the `N=8` replacement factors, and the general even-`N` replacement-degree rule have local derivations; the full template and degree rule are replayed at `N=16`; secondary collisions are identified as summation-relation loci with a four-type taxonomy (rectangle, triangle, torsion shift, tripling), every census case now has its complete extra-factor content and generating relations replayed natively, and the torsion-shift gain is decomposed into its line-line and 2-torsion-root components
+- **Date:** 2026-12-22; local valuation argument added 2026-12-23; replacement derivation added 2026-12-24; endpoint-residue collision added 2026-12-25; general-even-`N` rule, `N=16` replay, secondary-collision layer, collision-relation identification, and collision census/taxonomy added 2026-12-26; four-type taxonomy, full census extra-factor content, and the `a=28`/`a=32` closures added 2026-12-27; determinant blindness and the pole-order law added 2026-12-27
+- **Status:** generic exponent template, the `N=8` replacement factors, and the general even-`N` replacement-degree rule have local derivations; the full template and degree rule are replayed at `N=16`; secondary collisions are identified as summation-relation loci with a four-type taxonomy (rectangle, triangle, torsion shift, tripling); every census case has its complete extra-factor content and generating relations replayed natively; the determinant is replay-verified to be a unit times the plain block product at every collision root, and the cofactor gain obeys the pole-order law `gain = (pole-order sum) - (max pole order)` with the pole table derived from the local algebra
 - **Scope:** determinant/top-cofactor gcd of toy Chebyshev quotients; no PCC, deployed-curve, or cube-root claim
 - **Source:** `suite/examples/aux_torus_diagonal_gcd_replay.rs`
-- **Source SHA-256:** `f62b96750d6fde8863a14b2ee4ae4e2acbb776bba5399ba291ce7be89d1f2fc4`
-- **Replay-output SHA-256:** `48fd3c96a7582b0c5e2f1dbce88c630698b51c209b6b9160272022854ffc7a83`
+- **Source SHA-256:** `3b219b1547ae5f264fcd874f9568da732fb65eca20df723e3521e108c7f19513`
+- **Replay-output SHA-256:** `7eb9327f910c9cc6d46587bf997771ceba149faded50f2d650c6f0f4ab2566f5`
 
 ## Setup
 
@@ -455,6 +455,80 @@ curves carry 2-7 events) are consistent with a Poisson rate of about
 `C(45,2)/p ~ 1` event per curve, matching the `O(N^4/p)` expectation at toy
 scale.
 
+### Determinant blindness and the pole-order law
+
+The collision mechanism is now completely mechanized at the valuation level
+(replay schema v7, added 2026-12-27).  Two structural facts hold at every
+collision root.
+
+**Determinant blindness.**  The determinant is always a unit times the
+plain block product
+
+```text
+Delta(x) = unit * prod_r F_rr(x)^(m_r^2) * prod_{r<s} F_rs(x)^(2*m_r*m_s),
+```
+
+with only the factors degenerating on root lines (`Q(u)=0`) dropped.
+Secondary collisions never change determinant valuations beyond the block
+sum: all collision excess lives in the top cofactor.  The replay asserts
+this at the generic control (quotient `[1]`, degree 482) and at all eight
+census cases (constant quotient, degrees 481, and 477 at `a=32`).
+
+**Cofactor pole law.**  At a root `xi` carried by template factors
+`f_1, ..., f_k` (diagonal lines, simple-root quadratics, square quadratics
+from 2-torsion vertices, replacement split factors), the cofactor valuation
+is
+
+```text
+v_C(xi) = v_Delta(xi) - max_i pi(f_i),
+```
+
+with pole order `pi` read off the local algebra:
+
+```text
+factor                                        pi
+diagonal F_rr (root multiplicity m)           2*m - 1
+simple pair F_rs                              m_r + m_s - 1
+square pair (2-torsion vertex)                2*(m_r + m_s - 1)
+                                                - 1 if the structural
+                                                  split factor is at xi
+simple pair at 2-torsion x-root x(T)          m_r + m_s - 2
+replacement split factor ell                  0
+```
+
+Consequently the gcd gain over the structural template is
+
+```text
+gain(xi) = (sum_i pi_generic(f_i)) - max_i pi(f_i),
+```
+
+where the template charges the generic pole order; the 2-torsion
+x-coordinate alone has `pi_generic = m_r+m_s-1` against
+`pi_actual = m_r+m_s-2`, which is exactly the singleton gain `+1` of the
+torsion shift.  In Smith normal form: if `e_1 >= e_2 >= ...` are the
+elementary divisors of the multiplication-matrix family `M(x)` at `xi`,
+then `v_Delta(xi) = sum_i e_i` and `v_C(xi) = sum_{i>=2} e_i`, so the pole
+order `pi` of a block is its largest elementary divisor.  The measured
+nullities (number of divisors `>= 1`) per factor are: diagonal `2` for
+`m=2` and `1` for `m=1`; simple pair `4` for `(2,2)` and `2` for `(2,1)`
+and `(1,1)`; square pair `2`; simple pair at `x(T)` `6` (three divisors
+per ordered block); replacement split factor `2`.  Globally, the pole
+divisor of `q_top = C/Delta` is exactly
+
+```text
+D(x) = prod_xi (x - xi)^(E(xi)),   E(xi) = max pole order at xi,
+```
+
+and `G = Delta / D`: the certificate denominator is the max-pole-order
+divisor.  The replay asserts the full law — determinant valuation equals
+the block sum, cofactor valuation equals determinant minus the largest
+pole order, gain equals the generic pole-order sum minus the largest pole
+order, and nullity is additive over factors — at every census extra root,
+recovering the per-relation costs: rectangle partition `(3+2)-3 = 2`,
+triangle roots `(3+3)-3 = 3` twice, torsion shift `3 + 1`, tripling `3`,
+the `a=28` web root `(3+3+2)-3 = 5`, and the `a=32` partitions
+`(3+4)-4 = 3` and `(5+2)-5 = 2`.
+
 ### Collision accounting
 
 The counting is favorable to the certificate program.  With `K=N/2+1`
@@ -625,16 +699,24 @@ profiles), the square-structure check of the `N=16` endpoint `a=1` secondary
 collision, the `F_991^2` group-law verification of the four collision
 relations above (one rectangle, three triangles), and the eight-case
 endpoint-line collision census.  The 2026-12-27 schema
-`aux-torus-diagonal-gcd-replay/v6` extends the census from degree profiles
+`aux-torus-diagonal-gcd-replay/v6` extended the census from degree profiles
 to the complete extra-factor content: for each of
 `a=9,11,13,18,23,28,32,40` the structural template (generic factors plus one
 replacement per 2-torsion root) is divided out of the measured gcd and the
 quotient is asserted root-by-root as an explicit product of `(x-rho)^m`
-factors; the group-law verification now covers all nineteen relations
+factors; the group-law verification covers all nineteen relations
 (six independent rectangles, six triangles, three torsion shifts, three
 triplings, and the dependent `a=28` rectangle), with
 `y`-coordinates over `F_991^2` on either the real or the torus-twist
-component as the quadratic character of `Q(u)` dictates.  The census degrees
+component as the quadratic character of `Q(u)` dictates.  The same-day
+schema `aux-torus-diagonal-gcd-replay/v7` adds determinant blindness and the
+pole-order law: the determinant is asserted to be a unit times the plain
+block product at the generic control and at every census case, and at each
+of the 25 census extra roots the replay checks the determinant valuation
+against the block sum, the cofactor valuation against determinant minus
+largest pole order, the gcd gain against the generic pole-order sum minus
+largest pole order, and the multiplication-matrix nullity against the
+additive per-factor table.  The census degrees
 were first measured by an independent numpy replay calibrated against the
 Rust harness on `a=1,2,3,4`, then re-verified natively in the Rust replay.
 The discriminant, derivative-vanishing, endpoint-product,
@@ -671,7 +753,14 @@ complete extra-factor content and its generating relations replayed
 natively, including the two rank-2 webs: the `a=28` lattice (tripling plus
 triangle, the rectangle being their dependent combination) and the `a=32`
 overlapping two-line template (interior 2-torsion vertex raising one
-rectangle partition by `+1`).  The collision count is `O(N^4)` conditions of
+rectangle partition by `+1`).  Mechanistically, the determinant is blind to
+all of this — it is a unit times the plain block product — and the whole
+secondary layer is a cofactor phenomenon governed by the pole-order law:
+the gcd gain at a collision root is the generic pole-order sum of the
+coincident factors minus the largest pole order, the pole divisor of
+`q_top` is exactly the max-pole-order divisor, and the multiplication
+matrix's largest elementary divisor at a root equals its block's pole
+order.  The collision count is `O(N^4)` conditions of
 `O(1)` degree each with `O(1)` gain per relation (largest observed `+7`),
 so collisions are an `O(N)` expected degree perturbation against the
 `Theta(N^2)` template at scale `N~r^(1/3)`, not a threat to the certificate
