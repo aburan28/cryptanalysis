@@ -761,6 +761,222 @@ fn assert_census_profile(
     println!("{label}: det={det_deg} cofactor={cof_deg} gcd={gcd_deg} extra={expected_extra:?}");
 }
 
+fn nullity_of(fp: Fp, matrix: &[Field], dim: usize) -> usize {
+    let mut a = matrix.to_vec();
+    let mut rank = 0_usize;
+    for col in 0..dim {
+        let Some(pivot) = (rank..dim).find(|&row| a[row * dim + col] != 0) else {
+            continue;
+        };
+        if pivot != rank {
+            for k in col..dim {
+                a.swap(rank * dim + k, pivot * dim + k);
+            }
+        }
+        let inv = fp.inv(a[rank * dim + col]).expect("unit pivot");
+        for row in 0..dim {
+            if row == rank {
+                continue;
+            }
+            let factor = fp.mul(a[row * dim + col], inv);
+            if factor == 0 {
+                continue;
+            }
+            for k in col..dim {
+                let delta = fp.mul(factor, a[rank * dim + k]);
+                a[row * dim + k] = fp.sub(a[row * dim + k], delta);
+            }
+        }
+        rank += 1;
+    }
+    dim - rank
+}
+
+// Determinant-side block product: diagonal F_rr^(m_r^2) and off-diagonal
+// F_rs^(2*m_r*m_s), skipping only factors degenerate on a root line.
+fn det_block_template(fp: Fp, a: Field, b: Field, roots: &[Field], mults: &[usize]) -> Vec<Field> {
+    let mut out = vec![1];
+    for (i, &r) in roots.iter().enumerate() {
+        for (j, &s) in roots.iter().enumerate().skip(i) {
+            let factor = s3_at_roots(fp, a, b, r, s);
+            if degree(&factor) == 0 {
+                continue;
+            }
+            let e = if i == j {
+                mults[i] * mults[i]
+            } else {
+                2 * mults[i] * mults[j]
+            };
+            out = polynomial_multiply(fp, &out, &polynomial_pow(fp, &factor, e));
+        }
+    }
+    out
+}
+
+fn poly_valuation(fp: Fp, poly: &[Field], xi: Field) -> usize {
+    let lin = vec![fp.neg(xi), 1];
+    let mut rest = poly.to_vec();
+    let mut m = 0_usize;
+    loop {
+        let (q, r) = polynomial_divmod(fp, &rest, &lin);
+        if r.iter().all(|&c| c == 0) {
+            m += 1;
+            rest = q;
+        } else {
+            return m;
+        }
+    }
+}
+
+// Factor categories at a collision root, used by the pole-order law.  The
+// dimensions (m_r, m_s) are the torus-root multiplicities; Diag uses m_r.
+#[derive(Clone, Copy, Debug)]
+enum FactorCat {
+    // diagonal line F_rr
+    Diag,
+    // off-diagonal quadratic with a simple root at xi
+    PairSimple,
+    // off-diagonal quadratic that is a square (2-torsion vertex); `ell`
+    // records whether the structural replacement split factor is present
+    PairDouble { ell: bool },
+    // simple-root quadratic whose root is the 2-torsion x-coordinate x(T)
+    PairAt2Torsion,
+    // structural replacement split factor
+    Ell,
+}
+
+fn pole_order(cat: &FactorCat, m_r: usize, m_s: usize) -> usize {
+    match cat {
+        FactorCat::Diag => 2 * m_r - 1,
+        FactorCat::PairSimple => m_r + m_s - 1,
+        FactorCat::PairDouble { ell } => 2 * (m_r + m_s - 1) - usize::from(*ell),
+        FactorCat::PairAt2Torsion => m_r + m_s - 2,
+        FactorCat::Ell => 0,
+    }
+}
+
+// Generic pole order: the contribution the structural template charges for
+// the factor.  Only the 2-torsion x-coordinate differs (template charges
+// m_r+m_s-1, actual pole drops to m_r+m_s-2), which is the singleton gain.
+fn generic_pole_order(cat: &FactorCat, m_r: usize, m_s: usize) -> usize {
+    match cat {
+        FactorCat::PairAt2Torsion => m_r + m_s - 1,
+        other => pole_order(other, m_r, m_s),
+    }
+}
+
+fn factor_nullity(cat: &FactorCat, m_r: usize, m_s: usize) -> usize {
+    match cat {
+        FactorCat::Diag => m_r,
+        FactorCat::PairSimple => {
+            if m_r == 2 && m_s == 2 {
+                4
+            } else {
+                2
+            }
+        }
+        FactorCat::PairDouble { .. } => 2,
+        FactorCat::PairAt2Torsion => 6,
+        FactorCat::Ell => 2,
+    }
+}
+
+fn factor_det_val(cat: &FactorCat, m_r: usize, m_s: usize) -> usize {
+    match cat {
+        FactorCat::Diag => m_r * m_r,
+        FactorCat::PairSimple => 2 * m_r * m_s,
+        FactorCat::PairDouble { .. } => 4 * m_r * m_s,
+        FactorCat::PairAt2Torsion => 2 * m_r * m_s,
+        FactorCat::Ell => 0,
+    }
+}
+
+// Collision-law assertion: at each extra root, the determinant valuation is
+// the plain block sum (det blindness), the cofactor valuation is the
+// determinant valuation minus the largest pole order, the gcd gain over the
+// template is the pole-order sum minus the largest pole order, and the
+// multiplication-matrix nullity is additive over factors.
+#[allow(clippy::too_many_arguments)]
+fn assert_collision_law(
+    label: &str,
+    fp: Fp,
+    a: Field,
+    b: Field,
+    roots: &[Field],
+    multiplicities: &[usize],
+    double_roots: &[Field],
+    collision_roots: &[(Field, &[(FactorCat, usize, usize)])],
+) {
+    let replay = SemaevReplay::new(fp, 16, a, b);
+    let profile = determinant_cofactor_profile(&replay, 560);
+    // Determinant blindness: det is a unit times the plain block product.
+    let det_t = det_block_template(fp, a, b, roots, multiplicities);
+    let (quotient, remainder) = polynomial_divmod(fp, &profile.determinant, &det_t);
+    assert!(
+        remainder.iter().all(|&c| c == 0),
+        "{label}: block template divides det"
+    );
+    let mut quotient = quotient;
+    trim_poly(&mut quotient);
+    assert_eq!(
+        quotient.len(),
+        1,
+        "{label}: det is a unit times block product"
+    );
+    // Structural template for the gcd-side valuations.
+    let mut template = generic_gcd_template(fp, a, b, roots, multiplicities, None);
+    for &w in roots {
+        let qw = fp.add(fp.mul(w, fp.add(fp.mul(w, w), a)), b);
+        if qw == 0 {
+            template = polynomial_multiply(
+                fp,
+                &template,
+                &replacement_general(fp, a, b, w, double_roots),
+            );
+        }
+    }
+    let mut template = monic_scale(fp, &template);
+    trim_poly(&mut template);
+    let dim = 16 * 16;
+    for &(xi, factors) in collision_roots {
+        let v_det = poly_valuation(fp, &profile.determinant, xi);
+        let v_cof = poly_valuation(fp, &profile.cofactor, xi);
+        let v_gcd = poly_valuation(fp, &profile.gcd, xi);
+        let v_tmp = poly_valuation(fp, &template, xi);
+        let pred_det: usize = factors
+            .iter()
+            .map(|(cat, mr, ms)| factor_det_val(cat, *mr, *ms))
+            .sum();
+        let pole_sum: usize = factors
+            .iter()
+            .map(|(cat, mr, ms)| generic_pole_order(cat, *mr, *ms))
+            .sum();
+        let pole_max: usize = factors
+            .iter()
+            .map(|(cat, mr, ms)| pole_order(cat, *mr, *ms))
+            .max()
+            .expect("at least one factor");
+        let pred_nullity: usize = factors
+            .iter()
+            .map(|(cat, mr, ms)| factor_nullity(cat, *mr, *ms))
+            .sum();
+        assert_eq!(v_det, pred_det, "{label} root {xi}: det valuation");
+        assert_eq!(v_cof, v_det - pole_max, "{label} root {xi}: cofactor law");
+        assert_eq!(
+            v_gcd - v_tmp,
+            pole_sum - pole_max,
+            "{label} root {xi}: gain law"
+        );
+        let matrix = semaev_matrix_at(fp, &replay.m0, &replay.m1, &replay.m2, xi);
+        let nullity = nullity_of(fp, &matrix, dim);
+        assert_eq!(nullity, pred_nullity, "{label} root {xi}: nullity");
+        println!(
+            "{label} root={xi}: v_det={v_det} v_cof={v_cof} gain={} nullity={nullity}",
+            v_gcd - v_tmp
+        );
+    }
+}
+
 fn assert_profile_n(
     label: &str,
     fp: Fp,
@@ -819,7 +1035,7 @@ fn monic_scale(fp: Fp, polynomial: &[Field]) -> Vec<Field> {
 
 fn main() {
     println!("=== diagonal gcd replay (toy split moduli only) ===");
-    println!("schema=aux-torus-diagonal-gcd-replay/v6");
+    println!("schema=aux-torus-diagonal-gcd-replay/v7");
     println!("standing=repository-native independent replay; no PCC claim");
 
     let fp191 = Fp::new(191);
@@ -1331,6 +1547,155 @@ fn main() {
             &double16,
             degrees,
             extra_roots,
+        );
+    }
+
+    // Collision pole-order law at every census extra root: det is blind to
+    // secondary collisions (det is a unit times the plain block product),
+    // the cofactor valuation is the det valuation minus the largest pole
+    // order, and the gcd gain over the structural template is the pole-order
+    // sum minus the largest pole order.  Pole orders: diagonal 2*m-1;
+    // simple pair m_r+m_s-1; square pair 2*(m_r+m_s-1) minus 1 when the
+    // structural split factor is present; simple pair at the 2-torsion
+    // x-coordinate m_r+m_s-2; replacement split factor 0.
+    use FactorCat::{Diag, Ell, PairDouble, PairSimple};
+    let collision_cases: [(u64, &[(u64, &[(FactorCat, usize, usize)])]); 8] = [
+        (
+            9,
+            &[
+                (302, &[(Diag, 2, 0), (PairSimple, 2, 2)]),
+                (766, &[(Diag, 2, 0), (Diag, 2, 0)]),
+                (891, &[(FactorCat::PairAt2Torsion, 2, 2)]),
+            ],
+        ),
+        (
+            11,
+            &[
+                (142, &[(Diag, 2, 0), (PairSimple, 2, 2)]),
+                (277, &[(Diag, 2, 0), (Diag, 2, 0)]),
+                (288, &[(FactorCat::PairAt2Torsion, 2, 2)]),
+            ],
+        ),
+        (
+            13,
+            &[
+                (91, &[(PairSimple, 2, 1), (PairSimple, 2, 2)]),
+                (158, &[(PairSimple, 2, 2), (PairSimple, 2, 2)]),
+                (345, &[(Diag, 2, 0), (PairSimple, 2, 2)]),
+                (448, &[(Diag, 2, 0), (PairSimple, 2, 2)]),
+                (499, &[(PairSimple, 2, 2), (PairSimple, 2, 1)]),
+                (547, &[(PairSimple, 2, 2), (PairSimple, 2, 2)]),
+                (608, &[(PairSimple, 2, 2), (PairSimple, 2, 1)]),
+            ],
+        ),
+        (
+            18,
+            &[
+                (1, &[(FactorCat::PairAt2Torsion, 2, 2)]),
+                (
+                    48,
+                    &[
+                        (PairSimple, 2, 1),
+                        (PairDouble { ell: true }, 2, 1),
+                        (Ell, 0, 0),
+                    ],
+                ),
+                (
+                    486,
+                    &[(PairSimple, 2, 2), (PairDouble { ell: false }, 1, 1)],
+                ),
+                (
+                    971,
+                    &[
+                        (PairDouble { ell: true }, 2, 1),
+                        (PairSimple, 2, 1),
+                        (Ell, 0, 0),
+                    ],
+                ),
+                (984, &[(Diag, 2, 0), (Diag, 2, 0)]),
+            ],
+        ),
+        (
+            23,
+            &[
+                (67, &[(PairSimple, 2, 2), (PairSimple, 2, 1)]),
+                (849, &[(PairSimple, 2, 2), (PairSimple, 2, 1)]),
+                (857, &[(PairSimple, 2, 2), (PairSimple, 2, 1)]),
+            ],
+        ),
+        (
+            28,
+            &[
+                (329, &[(PairSimple, 2, 1), (PairSimple, 2, 2)]),
+                (456, &[(PairSimple, 2, 2), (PairSimple, 2, 1)]),
+                (490, &[(PairSimple, 2, 2), (PairSimple, 2, 1)]),
+                (540, &[(Diag, 2, 0), (PairSimple, 2, 2), (PairSimple, 2, 1)]),
+            ],
+        ),
+        (
+            32,
+            &[
+                (28, &[(PairSimple, 2, 2), (PairDouble { ell: false }, 2, 1)]),
+                (
+                    358,
+                    &[
+                        (PairDouble { ell: true }, 2, 2),
+                        (PairSimple, 2, 1),
+                        (Ell, 0, 0),
+                    ],
+                ),
+                (
+                    911,
+                    &[
+                        (PairSimple, 2, 1),
+                        (PairDouble { ell: true }, 2, 2),
+                        (Ell, 0, 0),
+                    ],
+                ),
+            ],
+        ),
+        (
+            40,
+            &[
+                (622, &[(PairSimple, 2, 2), (PairSimple, 2, 1)]),
+                (624, &[(PairSimple, 2, 2), (PairSimple, 2, 1)]),
+                (635, &[(PairSimple, 2, 2), (PairSimple, 2, 1)]),
+            ],
+        ),
+    ];
+    // Generic det-blindness control: no root lines, det degree 482.
+    {
+        let a = 1_u64;
+        let b = 3_u64;
+        let replay = SemaevReplay::new(fp991, 16, a, b);
+        let profile = determinant_cofactor_profile(&replay, 560);
+        let det_t = det_block_template(fp991, a, b, &roots16, &mult16);
+        let (quotient, remainder) = polynomial_divmod(fp991, &profile.determinant, &det_t);
+        assert!(
+            remainder.iter().all(|&c| c == 0),
+            "generic det block product"
+        );
+        let mut quotient = quotient;
+        trim_poly(&mut quotient);
+        assert_eq!(
+            quotient.len(),
+            1,
+            "generic det is a unit times block product"
+        );
+        println!("p991 N16 generic a=1 b=3: det is a unit times the block product");
+    }
+    for (a, collision_roots) in collision_cases {
+        let u = 1_u64;
+        let b = fp991.neg(fp991.mul(u, fp991.add(fp991.mul(u, u), a)));
+        assert_collision_law(
+            &format!("p991 N16 collision law a={a}"),
+            fp991,
+            a,
+            b,
+            &roots16,
+            &mult16,
+            &double16,
+            collision_roots,
         );
     }
 
