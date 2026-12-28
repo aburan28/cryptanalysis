@@ -1,11 +1,11 @@
 # Diagonal gcd mechanism and even-`N` replacement rule
 
-- **Date:** 2026-12-22; local valuation argument added 2026-12-23; replacement derivation added 2026-12-24; endpoint-residue collision added 2026-12-25; general-even-`N` rule, `N=16` replay, secondary-collision layer, collision-relation identification, and collision census/taxonomy added 2026-12-26; four-type taxonomy, full census extra-factor content, and the `a=28`/`a=32` closures added 2026-12-27; determinant blindness and the pole-order law added 2026-12-27
+- **Date:** 2026-12-22; local valuation argument added 2026-12-23; replacement derivation added 2026-12-24; endpoint-residue collision added 2026-12-25; general-even-`N` rule, `N=16` replay, secondary-collision layer, collision-relation identification, and collision census/taxonomy added 2026-12-26; four-type taxonomy, full census extra-factor content, and the `a=28`/`a=32` closures added 2026-12-27; determinant blindness and the pole-order law added 2026-12-27; explicit collision loci with degree bounds and the complete locus-driven census added 2026-12-28
 - **Status:** generic exponent template, the `N=8` replacement factors, and the general even-`N` replacement-degree rule have local derivations; the full template and degree rule are replayed at `N=16`; secondary collisions are identified as summation-relation loci with a four-type taxonomy (rectangle, triangle, torsion shift, tripling); every census case has its complete extra-factor content and generating relations replayed natively; the determinant is replay-verified to be a unit times the plain block product at every collision root, and the cofactor gain obeys the pole-order law `gain = (pole-order sum) - (max pole order)` with the pole table derived from the local algebra
 - **Scope:** determinant/top-cofactor gcd of toy Chebyshev quotients; no PCC, deployed-curve, or cube-root claim
 - **Source:** `suite/examples/aux_torus_diagonal_gcd_replay.rs`
-- **Source SHA-256:** `3b219b1547ae5f264fcd874f9568da732fb65eca20df723e3521e108c7f19513`
-- **Replay-output SHA-256:** `7eb9327f910c9cc6d46587bf997771ceba149faded50f2d650c6f0f4ab2566f5`
+- **Source SHA-256:** `5a2c5d801a61d840bdef5ea4cba935cd962fbd719faa5c144d1774f41048dc13`
+- **Replay-output SHA-256:** `17b564676727000aa4db60c88cdec774fbda65ffb75d0fe54fd1c116c190504f`
 
 ## Setup
 
@@ -231,7 +231,7 @@ holds, `B(u)!=0`, the split factors are pairwise coprime, and no secondary
 residue collision occurs.  Then the same pole calculations give
 
 ```text
-R_u(x) = prod_{v in D_N, v != u} ell_uv(x),
+R_u(x) = prod_{v in D_N, v != u} ell_uv,
 ```
 
 up to a nonzero scalar.  In particular,
@@ -529,6 +529,64 @@ triangle roots `(3+3)-3 = 3` twice, torsion shift `3 + 1`, tripling `3`,
 the `a=28` web root `(3+3+2)-3 = 5`, and the `a=32` partitions
 `(3+4)-4 = 3` and `(5+2)-5 = 2`.
 
+### Collision loci are explicit: degree bounds and the full census (schema v8)
+
+On any root line the curve parameter is affine, `b = b(a)`, and the monic
+Semaev coefficients `F_rs = x^2 - 2 T_rs x + U_rs` are affine resp.
+quadratic in `a`, while the doubling numerator `B(r)` is quadratic and the
+curve cubic `Q(r)` is affine.  Every collision condition is therefore an
+explicit polynomial in `a` of bounded degree (replay schema v8 builds all of
+them symbolically):
+
+```text
+torsion shift {r,s}:     L = B(r) Q(s) - B(s) Q(r)             degree <= 3
+rectangle partition:     L = (U-U')^2 + 4 (T-T') (T U' - T' U) degree <= 4
+triangle (r; {s,t}):     L = B^2 - 8 T B Q + 16 U Q^2          degree <= 4
+tripling (r, t):         same form with r in {s,t}             degree <= 4
+```
+
+At `N=16` over `p=991` the exact degree census is: all 36 torsion loci of
+degree exactly 3 (leading coefficient `(s-r) a^3`), all 378 rectangle
+partition loci of degree exactly 4, all 72 tripling loci of degree exactly
+4, and 252 triangle loci of degree 4 except two of degree 3.  No locus is
+the zero polynomial: no relation tuple holds identically on the line.  Hence
+each relation holds for at most four curve parameters on the line, and the
+total number of exceptional curve parameters on any root line is at most
+`36*3 + 378*4 + 252*4 + 72*4 = 2916 = O(N^4)` with the constant exhibited —
+upgrading the `O(1)`-degree claim from an observation to a computation.
+
+The locus roots reproduce the entire census.  For each `a = 1..40` on the
+endpoint line the replay collects the locus roots into collision events
+(two events per torsion shift, two per triangle, one per tripling or
+rectangle partition), merges the factor tables at shared roots, and applies
+the pole-order law.  The predicted events match the measured gcd at every
+curve exactly: 23 carriers with total gains
+
+```text
+a=1:+6   a=2:+6   a=4:+12  a=7:+6   a=8:+12  a=9:+7   a=11:+7
+a=13:+18 a=15:+4  a=16:+6  a=18:+10 a=21:+6  a=23:+6  a=25:+6
+a=27:+6  a=28:+11 a=30:+6  a=32:+7  a=33:+8  a=34:+10 a=37:+10
+a=39:+6  a=40:+6
+```
+
+and 17 silent curves whose gcd is exactly the structural template.  Twelve
+of these carriers (a=7,8,15,16,21,25,27,30,33,34,37,39) had not been
+documented case-by-case before; their measured gcd degrees and full extra
+factors are now asserted natively.  The independent factor scan (pairwise
+shared roots of the structural factors plus the 2-torsion singleton roots)
+finds exactly the predicted event roots and no others, and every event
+carries a strictly positive pole-law gain.
+
+One new refinement of the pole table emerged here: line-quadratic events at
+a *simple* vertex (`m_r = 1`) gain `+1`, because the simple diagonal `F_rr`
+is a determinant factor (exponent `m_r^2 = 1`) but not a gcd factor, while
+its generic pole `2 m_r - 1 = 1` still enters the pole sum.  Measured at
+`a=33` root 347 (tripling `3 P_990 = ∓ P_210`: `v_det=5, v_cof=3,
+v_gcd=3` against template `2`) and at `a=37` root 414 (triangle
+`2 P_990 = ± P_0 ± P_634`: `v_det=9, v_cof=6, v_gcd=6` against template
+`5`).  The pole-order law is thus fully uniform over determinant factors;
+no gain-zero events exist.
+
 ### Collision accounting
 
 The counting is favorable to the certificate program.  With `K=N/2+1`
@@ -538,9 +596,10 @@ triangle conditions is `K*C(K-1,2)=O(N^3)`, the number of torsion-shift
 conditions is `C(K,2)=O(N^2)` (bounded-degree condition that `P_r+P_s` is
 2-torsion), and the number of tripling conditions is `O(K^2)=O(N^2)`
 (`phi_3(r) - s*psi_3(r)^2 = 0`).  Every condition is a polynomial of `O(1)`
-degree in `(a,b)`: `S4` has degree 4 in each `x_i` and its coefficients have
-degree at most 4 in `(a,b)`, while the weighted and tripling conditions come
-from the same bounded resultants and division polynomials.  At the target
+degree in `(a,b)`, now exhibited explicitly (schema v8): on any root line
+the torsion locus has degree exactly 3 and the rectangle, triangle, and
+tripling loci have degree at most 4 in `a` (degree census above), and none
+is identically zero.  At the target
 scale `N~r^(1/3)`, `p~r`, a random curve therefore satisfies
 `O(N^4/p)=O(N)` rectangle conditions and `O(N^3/p)=O(1)` triangle, torsion,
 and tripling conditions in expectation.  Each relation costs at most a
@@ -716,7 +775,15 @@ of the 25 census extra roots the replay checks the determinant valuation
 against the block sum, the cofactor valuation against determinant minus
 largest pole order, the gcd gain against the generic pole-order sum minus
 largest pole order, and the multiplication-matrix nullity against the
-additive per-factor table.  The census degrees
+additive per-factor table.  The 2026-12-28 schema
+`aux-torus-diagonal-gcd-replay/v8` adds the collision locus census: all 738
+torsion, rectangle, triangle, and tripling condition polynomials are built
+symbolically in the curve parameter on the endpoint line, the exact degree
+census and properness are asserted, and the locus roots are shown to
+reproduce the full measured census at `a=1..40` — 23 carriers and 17 silent
+curves, with the complete extra-factor content, per-root pole law, and
+nullity checked natively at every curve, plus an independent factor scan
+confirming that no unpredicted event occurs anywhere.  The census degrees
 were first measured by an independent numpy replay calibrated against the
 Rust harness on `a=1,2,3,4`, then re-verified natively in the Rust replay.
 The discriminant, derivative-vanishing, endpoint-product,
@@ -761,14 +828,18 @@ coincident factors minus the largest pole order, the pole divisor of
 `q_top` is exactly the max-pole-order divisor, and the multiplication
 matrix's largest elementary divisor at a root equals its block's pole
 order.  The collision count is `O(N^4)` conditions of
-`O(1)` degree each with `O(1)` gain per relation (largest observed `+7`),
-so collisions are an `O(N)` expected degree perturbation against the
+exhibited bounded degree (torsion exactly 3, the rest at most 4 on any root
+line, none identically zero) with `O(1)` gain per relation (largest observed
+`+7`), so collisions are an `O(N)` expected degree perturbation against the
 `Theta(N^2)` template at scale `N~r^(1/3)`, not a threat to the certificate
 degree asymptotics; cheap fixed-curve certification of the collision count
 is the remaining gap.
 
 This still does not establish an `O(r^(1/3))` single-target algorithm or an
-auxiliary-torus impossibility result.  The next discriminating obligations are
-a structural bound on summation relations per curve (or an explicit
-rectangle-locus degree formula feeding the single-target exceptional-set
-count) and repository-native rank-profile generator replay.
+auxiliary-torus impossibility result.  The explicit collision-locus degree
+formulas are now in place (torsion degree 3, rectangle/triangle/tripling
+degree at most 4 per condition on any root line, with properness verified),
+so the exceptional-set count has an exhibited constant; the next
+discriminating obligations are a structural bound on summation relations per
+curve (the additive-combinatorial content behind a cheap fixed-curve
+certificate) and repository-native rank-profile generator replay.

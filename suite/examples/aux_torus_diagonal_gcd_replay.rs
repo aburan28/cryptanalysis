@@ -341,7 +341,7 @@ fn determinant_and_solution(
                 continue;
             }
             for k in col..dim {
-                let delta = fp.mul(factor, a[col * dim + k]);
+                let delta = fp.mul(factor, a[row * dim + k]);
                 a[row * dim + k] = fp.sub(a[row * dim + k], delta);
             }
             b[row] = fp.sub(b[row], fp.mul(factor, b[col]));
@@ -830,7 +830,7 @@ fn poly_valuation(fp: Fp, poly: &[Field], xi: Field) -> usize {
 
 // Factor categories at a collision root, used by the pole-order law.  The
 // dimensions (m_r, m_s) are the torus-root multiplicities; Diag uses m_r.
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum FactorCat {
     // diagonal line F_rr
     Diag,
@@ -977,6 +977,603 @@ fn assert_collision_law(
     }
 }
 
+// --- Schema v8: collision locus census on the endpoint line ---
+//
+// The four collision-condition families are explicit low-degree polynomials
+// in the curve parameter `a` on the endpoint line `b = -(a+1)`:
+//   torsion shift {r,s}:     B(r) Q(s) - B(s) Q(r)                degree <= 3
+//   rectangle partition:     (U-U')^2 + 4 (T-T') (T U' - T' U)    degree <= 4
+//   triangle/tripling at r:  B(r)^2 - 8 T B(r) Q(r) + 16 U Q(r)^2 degree <= 4
+// where `F_rs = x^2 - 2 T x + U` is the monic Semaev factor, `B(r)` the
+// doubling numerator `x(2 P_r) = B(r) / (4 Q(r))`, and `Q` the curve cubic;
+// on the line all of `T, U, B, Q` are affine or quadratic in `a`.  The
+// replay builds every locus symbolically (738 conditions), checks the exact
+// degree census and properness, evaluates the locus roots at `a = 1..40`,
+// and asserts that the predicted collision events with their pole-law gains
+// reproduce the measured determinant/cofactor/gcd at every curve: 23
+// carriers with total gains 4..18 and 17 silent curves.  Simple diagonals
+// (multiplicity one) are determinant factors only: the gcd template carries
+// no diagonal factor for them, but the pole-law gain still counts their
+// generic pole in the sum, so a line-quadratic event at a simple vertex
+// gains one gcd degree (verified at a=33 root 347 and a=37 root 414).
+
+fn poly_eval(fp: Fp, poly: &[Field], x: Field) -> Field {
+    let mut out = 0;
+    for &c in poly.iter().rev() {
+        out = fp.add(fp.mul(out, x), c);
+    }
+    out
+}
+
+fn polynomial_add(fp: Fp, a: &[Field], b: &[Field]) -> Vec<Field> {
+    let n = a.len().max(b.len());
+    let mut out = vec![0; n];
+    for (i, c) in out.iter_mut().enumerate() {
+        let x = if i < a.len() { a[i] } else { 0 };
+        let y = if i < b.len() { b[i] } else { 0 };
+        *c = fp.add(x, y);
+    }
+    trim_poly(&mut out);
+    out
+}
+
+fn polynomial_sub(fp: Fp, a: &[Field], b: &[Field]) -> Vec<Field> {
+    let n = a.len().max(b.len());
+    let mut out = vec![0; n];
+    for (i, c) in out.iter_mut().enumerate() {
+        let x = if i < a.len() { a[i] } else { 0 };
+        let y = if i < b.len() { b[i] } else { 0 };
+        *c = fp.sub(x, y);
+    }
+    trim_poly(&mut out);
+    out
+}
+
+fn linear_root(fp: Fp, poly: &[Field]) -> Option<Field> {
+    let mut poly = poly.to_vec();
+    trim_poly(&mut poly);
+    if poly.len() == 2 && poly[1] != 0 {
+        let inv = fp.inv(poly[1]).expect("unit linear coefficient");
+        Some(fp.neg(fp.mul(poly[0], inv)))
+    } else {
+        None
+    }
+}
+
+// Symbolic-in-`a` pieces on the endpoint line `b = -(a+1)`.
+fn line_t_poly(fp: Fp, r: Field, s: Field) -> Vec<Field> {
+    let d = fp
+        .inv(fp.mul(fp.sub(r, s), fp.sub(r, s)))
+        .expect("distinct roots");
+    let c0 = fp.sub(fp.mul(fp.add(r, s), fp.mul(r, s)), 2);
+    let c1 = fp.sub(fp.add(r, s), 2);
+    let mut out = vec![fp.mul(d, c0), fp.mul(d, c1)];
+    trim_poly(&mut out);
+    out
+}
+
+fn line_u_poly(fp: Fp, r: Field, s: Field) -> Vec<Field> {
+    let d = fp
+        .inv(fp.mul(fp.sub(r, s), fp.sub(r, s)))
+        .expect("distinct roots");
+    let c0 = fp.add(fp.mul(fp.mul(r, r), fp.mul(s, s)), fp.mul(4, fp.add(r, s)));
+    let c1 = fp.sub(fp.mul(4, fp.add(r, s)), fp.mul(2, fp.mul(r, s)));
+    let mut out = vec![fp.mul(d, c0), fp.mul(d, c1), d];
+    trim_poly(&mut out);
+    out
+}
+
+fn line_dbl_poly(fp: Fp, r: Field) -> Vec<Field> {
+    let r2 = fp.mul(r, r);
+    let c0 = fp.add(fp.mul(r2, r2), fp.mul(8, r));
+    let c1 = fp.sub(fp.mul(8, r), fp.mul(2, r2));
+    vec![c0, c1, 1]
+}
+
+fn line_curve_poly(fp: Fp, r: Field) -> Vec<Field> {
+    vec![fp.sub(fp.mul(fp.mul(r, r), r), 1), fp.sub(r, 1)]
+}
+
+fn torsion_locus(fp: Fp, r: Field, s: Field) -> Vec<Field> {
+    let left = polynomial_multiply(fp, &line_dbl_poly(fp, r), &line_curve_poly(fp, s));
+    let right = polynomial_multiply(fp, &line_dbl_poly(fp, s), &line_curve_poly(fp, r));
+    polynomial_sub(fp, &left, &right)
+}
+
+fn rectangle_locus(fp: Fp, r: Field, s: Field, r2: Field, s2: Field) -> Vec<Field> {
+    let t1 = line_t_poly(fp, r, s);
+    let u1 = line_u_poly(fp, r, s);
+    let t2 = line_t_poly(fp, r2, s2);
+    let u2 = line_u_poly(fp, r2, s2);
+    let du = polynomial_sub(fp, &u1, &u2);
+    let dt = polynomial_sub(fp, &t1, &t2);
+    let cross = polynomial_sub(
+        fp,
+        &polynomial_multiply(fp, &t1, &u2),
+        &polynomial_multiply(fp, &t2, &u1),
+    );
+    let du2 = polynomial_multiply(fp, &du, &du);
+    polynomial_add(
+        fp,
+        &du2,
+        &scaled(fp, &polynomial_multiply(fp, &dt, &cross), 4),
+    )
+}
+
+fn vertex_locus(fp: Fp, r: Field, s: Field, t: Field) -> Vec<Field> {
+    let bpoly = line_dbl_poly(fp, r);
+    let qpoly = line_curve_poly(fp, r);
+    let tpoly = line_t_poly(fp, s, t);
+    let upoly = line_u_poly(fp, s, t);
+    let b2 = polynomial_multiply(fp, &bpoly, &bpoly);
+    let q2 = polynomial_multiply(fp, &qpoly, &qpoly);
+    let tbq = polynomial_multiply(fp, &tpoly, &polynomial_multiply(fp, &bpoly, &qpoly));
+    let uq2 = polynomial_multiply(fp, &upoly, &q2);
+    polynomial_add(
+        fp,
+        &polynomial_sub(fp, &b2, &scaled(fp, &tbq, 8)),
+        &scaled(fp, &uq2, 16),
+    )
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum LocusKind {
+    Torsion,
+    Rectangle,
+    Triangle,
+    Tripling,
+}
+
+struct CollisionLocus {
+    kind: LocusKind,
+    key: [Field; 4],
+    poly: Vec<Field>,
+}
+
+fn build_locus_census(fp: Fp, roots: &[Field]) -> Vec<CollisionLocus> {
+    let mut pair_list: Vec<(Field, Field)> = Vec::new();
+    for (i, &r) in roots.iter().enumerate() {
+        for &s in roots.iter().skip(i + 1) {
+            pair_list.push((r, s));
+        }
+    }
+    let mut out = Vec::new();
+    for &(r, s) in &pair_list {
+        out.push(CollisionLocus {
+            kind: LocusKind::Torsion,
+            key: [r, s, 0, 0],
+            poly: torsion_locus(fp, r, s),
+        });
+    }
+    for (i, &(r, s)) in pair_list.iter().enumerate() {
+        for &(r2, s2) in pair_list.iter().skip(i + 1) {
+            if r == r2 || r == s2 || s == r2 || s == s2 {
+                continue;
+            }
+            out.push(CollisionLocus {
+                kind: LocusKind::Rectangle,
+                key: [r, s, r2, s2],
+                poly: rectangle_locus(fp, r, s, r2, s2),
+            });
+        }
+    }
+    for &r in roots {
+        for &(s, t) in &pair_list {
+            if r == s || r == t {
+                continue;
+            }
+            out.push(CollisionLocus {
+                kind: LocusKind::Triangle,
+                key: [r, s, t, 0],
+                poly: vertex_locus(fp, r, s, t),
+            });
+        }
+        for &t in roots {
+            if t == r {
+                continue;
+            }
+            let (s1, s2) = if r < t { (r, t) } else { (t, r) };
+            out.push(CollisionLocus {
+                kind: LocusKind::Tripling,
+                key: [r, s1, s2, 0],
+                poly: vertex_locus(fp, r, s1, s2),
+            });
+        }
+    }
+    out
+}
+
+fn mult_of(r: Field, roots: &[Field], mults: &[usize]) -> usize {
+    let i = roots.iter().position(|&x| x == r).expect("root");
+    mults[i]
+}
+
+fn curve_cubic_at(fp: Fp, a: Field, b: Field, r: Field) -> Field {
+    let r3 = fp.mul(fp.mul(r, r), r);
+    fp.add(fp.add(r3, fp.mul(a, r)), b)
+}
+
+fn doubling_numerator(fp: Fp, a: Field, b: Field, r: Field) -> Field {
+    let d = fp.sub(fp.mul(r, r), a);
+    fp.sub(fp.mul(d, d), fp.mul(8, fp.mul(b, r)))
+}
+
+fn x2_coord(fp: Fp, a: Field, b: Field, r: Field) -> Field {
+    let q = curve_cubic_at(fp, a, b, r);
+    let inv = fp.inv(fp.mul(4, q)).expect("off root line");
+    fp.mul(doubling_numerator(fp, a, b, r), inv)
+}
+
+// Factor categories of a quadratic F_rs at a curve with root-line set
+// `zset`: a plain simple-root quadratic, or a square pair at a 2-torsion
+// vertex (with the structural split factor when the other endpoint is a
+// double root).  The two trailing fields identify the underlying pair so
+// that distinct factors with equal multiplicities are not merged.
+type EventFactor = (FactorCat, usize, usize, Field, Field);
+
+fn quad_event_factors(
+    zset: &[Field],
+    r: Field,
+    s: Field,
+    roots: &[Field],
+    mults: &[usize],
+) -> Vec<EventFactor> {
+    let m_r = mult_of(r, roots, mults);
+    let m_s = mult_of(s, roots, mults);
+    let z = if zset.contains(&r) {
+        Some(r)
+    } else if zset.contains(&s) {
+        Some(s)
+    } else {
+        None
+    };
+    match z {
+        None => vec![(FactorCat::PairSimple, m_r, m_s, r, s)],
+        Some(z) => {
+            let w = if z == r { s } else { r };
+            let ell = mult_of(w, roots, mults) == 2 && w != z;
+            let mut out = vec![(FactorCat::PairDouble { ell }, m_r, m_s, r, s)];
+            if ell {
+                out.push((FactorCat::Ell, 0, 0, z, w));
+            }
+            out
+        }
+    }
+}
+
+fn diag_event_factor(r: Field, roots: &[Field], mults: &[usize]) -> EventFactor {
+    (FactorCat::Diag, mult_of(r, roots, mults), 0, r, 0)
+}
+
+fn push_event(groups: &mut Vec<(Field, Vec<EventFactor>)>, xi: Field, factors: &[EventFactor]) {
+    let idx = match groups.iter().position(|(x, _)| *x == xi) {
+        Some(i) => i,
+        None => {
+            groups.push((xi, Vec::new()));
+            groups.len() - 1
+        }
+    };
+    for &f in factors {
+        if !groups[idx].1.contains(&f) {
+            groups[idx].1.push(f);
+        }
+    }
+}
+
+// gcd gain of a collision table: the generic pole order summed over all
+// incident determinant factors minus the largest actual pole order.  Simple
+// diagonals (multiplicity one) are ordinary determinant factors here: they
+// contribute their generic pole one to the sum, while the structural gcd
+// template carries no diagonal factor for them, so the template valuation
+// does not see them.  A single-factor table (the 2-torsion singleton)
+// contributes its generic-to-actual pole drop.
+fn gcd_gain(table: &[(FactorCat, usize, usize)]) -> usize {
+    let pole_sum: usize = table
+        .iter()
+        .map(|&(cat, m_r, m_s)| generic_pole_order(&cat, m_r, m_s))
+        .sum();
+    let pole_max: usize = table
+        .iter()
+        .map(|&(cat, m_r, m_s)| pole_order(&cat, m_r, m_s))
+        .max()
+        .expect("nonempty table");
+    pole_sum - pole_max
+}
+
+// Predict the collision events at curve (a, b) on the endpoint line from the
+// locus roots.  Returns the gcd-level events (positive pole-law gain) and
+// the determinant-level zero-gain events (simple vertices), each with the
+// full factor table per root.
+#[allow(clippy::type_complexity)]
+fn predicted_collision_events(
+    fp: Fp,
+    a: Field,
+    b: Field,
+    roots: &[Field],
+    mults: &[usize],
+    loci: &[CollisionLocus],
+) -> (
+    Vec<(Field, Vec<(FactorCat, usize, usize)>)>,
+    Vec<(Field, Vec<(FactorCat, usize, usize)>)>,
+) {
+    let zset: Vec<Field> = roots
+        .iter()
+        .copied()
+        .filter(|&r| curve_cubic_at(fp, a, b, r) == 0)
+        .collect();
+    let curve_q = vec![b, a, 0, 1];
+    let mut groups: Vec<(Field, Vec<EventFactor>)> = Vec::new();
+    for locus in loci {
+        if poly_eval(fp, &locus.poly, a) != 0 {
+            continue;
+        }
+        match locus.kind {
+            LocusKind::Torsion => {
+                let [r, s, _, _] = locus.key;
+                if zset.contains(&r) || zset.contains(&s) {
+                    continue;
+                }
+                let xi = x2_coord(fp, a, b, r);
+                push_event(
+                    &mut groups,
+                    xi,
+                    &[
+                        diag_event_factor(r, roots, mults),
+                        diag_event_factor(s, roots, mults),
+                    ],
+                );
+                let shared = polynomial_gcd(fp, &s3_at_roots(fp, a, b, r, s), &curve_q);
+                if let Some(xi2) = linear_root(fp, &shared) {
+                    push_event(
+                        &mut groups,
+                        xi2,
+                        &[(
+                            FactorCat::PairAt2Torsion,
+                            mult_of(r, roots, mults),
+                            mult_of(s, roots, mults),
+                            r,
+                            s,
+                        )],
+                    );
+                }
+            }
+            LocusKind::Triangle => {
+                let [r, s, t, _] = locus.key;
+                if zset.contains(&r) {
+                    continue;
+                }
+                let xi = x2_coord(fp, a, b, r);
+                let mut factors = vec![diag_event_factor(r, roots, mults)];
+                factors.extend(quad_event_factors(&zset, s, t, roots, mults));
+                push_event(&mut groups, xi, &factors);
+                let shared = polynomial_gcd(
+                    fp,
+                    &s3_at_roots(fp, a, b, r, s),
+                    &s3_at_roots(fp, a, b, r, t),
+                );
+                let xi2 = linear_root(fp, &shared).expect("adjacent shared root");
+                let mut factors = quad_event_factors(&zset, r, s, roots, mults);
+                factors.extend(quad_event_factors(&zset, r, t, roots, mults));
+                push_event(&mut groups, xi2, &factors);
+            }
+            LocusKind::Tripling => {
+                let [r, s, t, _] = locus.key;
+                if zset.contains(&r) {
+                    continue;
+                }
+                let xi = x2_coord(fp, a, b, r);
+                let mut factors = vec![diag_event_factor(r, roots, mults)];
+                factors.extend(quad_event_factors(&zset, s, t, roots, mults));
+                push_event(&mut groups, xi, &factors);
+            }
+            LocusKind::Rectangle => {
+                let [r, s, r2, s2] = locus.key;
+                let shared = polynomial_gcd(
+                    fp,
+                    &s3_at_roots(fp, a, b, r, s),
+                    &s3_at_roots(fp, a, b, r2, s2),
+                );
+                let xi = linear_root(fp, &shared).expect("rectangle shared root");
+                let mut factors = quad_event_factors(&zset, r, s, roots, mults);
+                factors.extend(quad_event_factors(&zset, r2, s2, roots, mults));
+                push_event(&mut groups, xi, &factors);
+            }
+        }
+    }
+    let mut events = Vec::new();
+    let mut zeros = Vec::new();
+    for (xi, table) in groups {
+        let triples: Vec<(FactorCat, usize, usize)> = table
+            .iter()
+            .map(|&(cat, m_r, m_s, _, _)| (cat, m_r, m_s))
+            .collect();
+        if gcd_gain(&triples) > 0 {
+            events.push((xi, triples));
+        } else {
+            zeros.push((xi, triples));
+        }
+    }
+    events.sort_by_key(|(xi, _)| *xi);
+    zeros.sort_by_key(|(xi, _)| *xi);
+    (events, zeros)
+}
+
+// Independent measured event scan: roots shared by at least two structural
+// gcd factors (diagonal lines, off-diagonal quadratics, replacement split
+// factors; a square factor paired with its own split factor excluded), plus
+// 2-torsion singleton roots of non-square quadratics.
+fn measured_event_roots(
+    fp: Fp,
+    a: Field,
+    b: Field,
+    roots: &[Field],
+    mults: &[usize],
+) -> Vec<Field> {
+    let zset: Vec<Field> = roots
+        .iter()
+        .copied()
+        .filter(|&r| curve_cubic_at(fp, a, b, r) == 0)
+        .collect();
+    let mut factors: Vec<((u8, Field, Field), Vec<Field>)> = Vec::new();
+    for &r in roots {
+        if !zset.contains(&r) {
+            factors.push(((0, r, 0), vec![fp.neg(x2_coord(fp, a, b, r)), 1]));
+        }
+    }
+    for (i, &r) in roots.iter().enumerate() {
+        for &s in roots.iter().skip(i + 1) {
+            if zset.contains(&r) || zset.contains(&s) {
+                let z = if zset.contains(&r) { r } else { s };
+                let w = if z == r { s } else { r };
+                if mult_of(w, roots, mults) == 2 && w != z {
+                    factors.push(((1, z, w), ell_factor(fp, a, b, z, w)));
+                }
+                factors.push(((2, z, w), s3_at_roots(fp, a, b, r, s)));
+            } else {
+                factors.push(((3, r, s), s3_at_roots(fp, a, b, r, s)));
+            }
+        }
+    }
+    let mut event_roots: Vec<Field> = Vec::new();
+    for (i, (tag1, f1)) in factors.iter().enumerate() {
+        for (tag2, f2) in factors.iter().skip(i + 1) {
+            if tag1.0 == 1 && tag2.0 == 2 && tag1.1 == tag2.1 && tag1.2 == tag2.2 {
+                continue;
+            }
+            if let Some(xi) = linear_root(fp, &polynomial_gcd(fp, f1, f2)) {
+                if !event_roots.contains(&xi) {
+                    event_roots.push(xi);
+                }
+            }
+        }
+    }
+    let curve_q = vec![b, a, 0, 1];
+    for (i, &r) in roots.iter().enumerate() {
+        for &s in roots.iter().skip(i + 1) {
+            if zset.contains(&r) || zset.contains(&s) {
+                continue;
+            }
+            let shared = polynomial_gcd(fp, &s3_at_roots(fp, a, b, r, s), &curve_q);
+            if let Some(xi) = linear_root(fp, &shared) {
+                if !event_roots.contains(&xi) {
+                    event_roots.push(xi);
+                }
+            }
+        }
+    }
+    event_roots.sort_unstable();
+    event_roots
+}
+
+// Combined v8 census-case assertion: one interpolation profile per curve
+// checks the degrees, determinant blindness, the structural template
+// division, the exact extra collision factor predicted by the locus model,
+// and the pole law with nullity at every predicted event root.
+#[allow(clippy::too_many_arguments)]
+fn assert_locus_census_case(
+    label: &str,
+    fp: Fp,
+    a: Field,
+    b: Field,
+    roots: &[Field],
+    multiplicities: &[usize],
+    double_roots: &[Field],
+    events: &[(Field, Vec<(FactorCat, usize, usize)>)],
+    zero_events: &[(Field, Vec<(FactorCat, usize, usize)>)],
+    expected_degrees: (usize, usize, usize),
+) {
+    let replay = SemaevReplay::new(fp, 16, a, b);
+    let profile = determinant_cofactor_profile(&replay, 560);
+    let (det_deg, cof_deg, gcd_deg) = expected_degrees;
+    assert_eq!(degree(&profile.determinant), det_deg, "{label}: det degree");
+    assert_eq!(
+        degree(&profile.cofactor),
+        cof_deg,
+        "{label}: cofactor degree"
+    );
+    assert_eq!(degree(&profile.gcd), gcd_deg, "{label}: gcd degree");
+    let det_t = det_block_template(fp, a, b, roots, multiplicities);
+    let (quotient, remainder) = polynomial_divmod(fp, &profile.determinant, &det_t);
+    assert!(
+        remainder.iter().all(|&c| c == 0),
+        "{label}: block template divides det"
+    );
+    let mut quotient = quotient;
+    trim_poly(&mut quotient);
+    assert_eq!(
+        quotient.len(),
+        1,
+        "{label}: det is a unit times block product"
+    );
+    let mut template = generic_gcd_template(fp, a, b, roots, multiplicities, None);
+    for &w in roots {
+        if curve_cubic_at(fp, a, b, w) == 0 {
+            template = polynomial_multiply(
+                fp,
+                &template,
+                &replacement_general(fp, a, b, w, double_roots),
+            );
+        }
+    }
+    let mut template = monic_scale(fp, &template);
+    trim_poly(&mut template);
+    let (mut extra, remainder) = polynomial_divmod(fp, &profile.gcd, &template);
+    assert!(
+        remainder.iter().all(|&c| c == 0),
+        "{label}: structural template divides gcd"
+    );
+    trim_poly(&mut extra);
+    let extra = monic_scale(fp, &extra);
+    let mut expected = vec![1];
+    for (xi, factors) in events {
+        let gain = gcd_gain(factors);
+        if gain > 0 {
+            expected = polynomial_multiply(
+                fp,
+                &expected,
+                &polynomial_pow(fp, &vec![fp.neg(*xi), 1], gain),
+            );
+        }
+    }
+    assert_eq!(extra, expected, "{label}: extra collision factor");
+    let dim = 16 * 16;
+    for (xi, factors) in events.iter().chain(zero_events.iter()) {
+        let xi = *xi;
+        let v_det = poly_valuation(fp, &profile.determinant, xi);
+        let v_cof = poly_valuation(fp, &profile.cofactor, xi);
+        let v_gcd = poly_valuation(fp, &profile.gcd, xi);
+        let v_tmp = poly_valuation(fp, &template, xi);
+        let pred_det: usize = factors
+            .iter()
+            .map(|&(cat, m_r, m_s)| factor_det_val(&cat, m_r, m_s))
+            .sum();
+        let pole_max: usize = factors
+            .iter()
+            .map(|&(cat, m_r, m_s)| pole_order(&cat, m_r, m_s))
+            .max()
+            .expect("at least one factor");
+        let pred_nullity: usize = factors
+            .iter()
+            .map(|&(cat, m_r, m_s)| factor_nullity(&cat, m_r, m_s))
+            .sum();
+        assert_eq!(v_det, pred_det, "{label} root {xi}: det valuation");
+        assert_eq!(v_cof, v_det - pole_max, "{label} root {xi}: cofactor law");
+        assert_eq!(
+            v_gcd - v_tmp,
+            gcd_gain(factors),
+            "{label} root {xi}: gain law"
+        );
+        let matrix = semaev_matrix_at(fp, &replay.m0, &replay.m1, &replay.m2, xi);
+        let nullity = nullity_of(fp, &matrix, dim);
+        assert_eq!(nullity, pred_nullity, "{label} root {xi}: nullity");
+    }
+    println!(
+        "{label}: det={det_deg} cofactor={cof_deg} gcd={gcd_deg} events={} det_only={}",
+        events.len(),
+        zero_events.len()
+    );
+}
+
 fn assert_profile_n(
     label: &str,
     fp: Fp,
@@ -1035,7 +1632,7 @@ fn monic_scale(fp: Fp, polynomial: &[Field]) -> Vec<Field> {
 
 fn main() {
     println!("=== diagonal gcd replay (toy split moduli only) ===");
-    println!("schema=aux-torus-diagonal-gcd-replay/v7");
+    println!("schema=aux-torus-diagonal-gcd-replay/v8");
     println!("standing=repository-native independent replay; no PCC claim");
 
     let fp191 = Fp::new(191);
@@ -1698,6 +2295,117 @@ fn main() {
             collision_roots,
         );
     }
+
+    // ---- Collision locus census (schema v8) ----
+    // Build the 738 collision-condition loci as symbolic polynomials in `a`
+    // on the endpoint line b = -(a+1), assert the exact degree census and
+    // properness, then reproduce the full measured census at a = 1..40 from
+    // the locus roots: predicted events with pole-law gains must match the
+    // measured gcd at every curve, and the independent event scan must find
+    // exactly the predicted event roots.
+    let locus_census = build_locus_census(fp991, &roots16);
+    {
+        let mut counts = [0_usize; 4];
+        let mut triangle_deg3 = 0_usize;
+        for locus in &locus_census {
+            let d = degree(&locus.poly);
+            match locus.kind {
+                LocusKind::Torsion => {
+                    assert_eq!(d, 3, "torsion locus degree");
+                    counts[0] += 1;
+                }
+                LocusKind::Rectangle => {
+                    assert_eq!(d, 4, "rectangle locus degree");
+                    counts[1] += 1;
+                }
+                LocusKind::Triangle => {
+                    assert!(d == 3 || d == 4, "triangle locus degree");
+                    counts[2] += 1;
+                    if d == 3 {
+                        triangle_deg3 += 1;
+                    }
+                }
+                LocusKind::Tripling => {
+                    assert_eq!(d, 4, "tripling locus degree");
+                    counts[3] += 1;
+                }
+            }
+        }
+        assert_eq!(counts[0], 36, "torsion locus count");
+        assert_eq!(counts[1], 378, "rectangle locus count");
+        assert_eq!(counts[2], 252, "triangle locus count");
+        assert_eq!(triangle_deg3, 2, "degree-3 triangle loci");
+        assert_eq!(counts[3], 72, "tripling locus count");
+        println!(
+            "p991 N16 locus census: 738 loci proper; degrees torsion 3, rectangle 4, triangle 4 (two at 3), tripling 4"
+        );
+    }
+    // Expected total gains per carrier from the locus model; the measured
+    // gcd degrees below independently confirm every entry.
+    let expected_gains: [(u64, usize); 23] = [
+        (1, 6),
+        (2, 6),
+        (4, 12),
+        (7, 6),
+        (8, 12),
+        (9, 7),
+        (11, 7),
+        (13, 18),
+        (15, 4),
+        (16, 6),
+        (18, 10),
+        (21, 6),
+        (23, 6),
+        (25, 6),
+        (27, 6),
+        (28, 11),
+        (30, 6),
+        (32, 7),
+        (33, 8),
+        (34, 10),
+        (37, 10),
+        (39, 6),
+        (40, 6),
+    ];
+    for a in 1..=40_u64 {
+        let b = fp991.neg(fp991.add(a, 1));
+        let (events, zero_events) =
+            predicted_collision_events(fp991, a, b, &roots16, &mult16, &locus_census);
+        let total: usize = events.iter().map(|(_, table)| gcd_gain(table)).sum();
+        let expected_total = expected_gains
+            .iter()
+            .find(|(x, _)| *x == a)
+            .map(|(_, gain)| *gain)
+            .unwrap_or(0);
+        assert_eq!(total, expected_total, "locus census a={a}: total gain");
+        assert!(
+            zero_events.is_empty(),
+            "locus census a={a}: no zero-gain events"
+        );
+        let (det_deg, cof_deg, baseline) = if a == 32 {
+            (477, 479, 287)
+        } else {
+            (481, 481, 282)
+        };
+        assert_locus_census_case(
+            &format!("p991 N16 locus census a={a}"),
+            fp991,
+            a,
+            b,
+            &roots16,
+            &mult16,
+            &double16,
+            &events,
+            &zero_events,
+            (det_deg, cof_deg, baseline + total),
+        );
+        let measured = measured_event_roots(fp991, a, b, &roots16, &mult16);
+        let predicted: Vec<Field> = events.iter().map(|(xi, _)| *xi).collect();
+        assert_eq!(measured, predicted, "locus census a={a}: event roots");
+    }
+    println!(
+        "p991 N16 locus census: 23 carriers and 17 silent curves reproduced; no zero-gain events"
+    );
 
     println!("replay_status=pass");
     println!("scope=toy split moduli p=191,239,991; small-modulus extra cancellations excluded");
