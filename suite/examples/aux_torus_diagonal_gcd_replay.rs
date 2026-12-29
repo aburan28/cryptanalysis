@@ -341,7 +341,7 @@ fn determinant_and_solution(
                 continue;
             }
             for k in col..dim {
-                let delta = fp.mul(factor, a[row * dim + k]);
+                let delta = fp.mul(factor, a[col * dim + k]);
                 a[row * dim + k] = fp.sub(a[row * dim + k], delta);
             }
             b[row] = fp.sub(b[row], fp.mul(factor, b[col]));
@@ -610,6 +610,87 @@ fn f2_neg(fp: Fp, x: F2) -> F2 {
     F2 {
         re: fp.sub(0, x.re),
         im: fp.sub(0, x.im),
+    }
+}
+
+fn f2_pow(fp: Fp, x: F2, mut e: u64) -> F2 {
+    let mut out = F2 { re: 1, im: 0 };
+    let mut base = x;
+    while e != 0 {
+        if e & 1 != 0 {
+            out = f2_mul(fp, out, base);
+        }
+        base = f2_mul(fp, base, base);
+        e >>= 1;
+    }
+    out
+}
+
+// Tonelli-Shanks in F_{p^2}: every element of F_p is a square in F_{p^2}, so
+// the torus-root points lift to E over F_{p^2} with either the real or the
+// twist component as the quadratic character of Q(r) dictates.
+fn f2_sqrt(fp: Fp, x: F2) -> Option<F2> {
+    let zero = F2 { re: 0, im: 0 };
+    let one = F2 { re: 1, im: 0 };
+    let neg_one = F2 {
+        re: fp.p - 1,
+        im: 0,
+    };
+    if x == zero {
+        return Some(zero);
+    }
+    let p2m1: u64 = fp.p * fp.p - 1;
+    if f2_pow(fp, x, p2m1 / 2) != one {
+        return None;
+    }
+    let mut q = p2m1;
+    let mut s = 0_u32;
+    while q & 1 == 0 {
+        q >>= 1;
+        s += 1;
+    }
+    let mut z = zero;
+    for k in 0..fp.p {
+        let cand = F2 { re: k, im: 1 };
+        if f2_pow(fp, cand, p2m1 / 2) == neg_one {
+            z = cand;
+            break;
+        }
+    }
+    assert_ne!(z, zero, "F_p^2 has nonsquares with nonzero imaginary part");
+    let mut c = f2_pow(fp, z, q);
+    let mut t = f2_pow(fp, x, q);
+    let mut r = f2_pow(fp, x, (q + 1) / 2);
+    let mut m = s;
+    loop {
+        if t == one {
+            return Some(r);
+        }
+        let mut i = 1_u32;
+        let mut t2 = f2_mul(fp, t, t);
+        while t2 != one {
+            t2 = f2_mul(fp, t2, t2);
+            i += 1;
+            assert!(i < m, "Tonelli-Shanks order bound");
+        }
+        let mut b = c;
+        for _ in 0..(m - i - 1) {
+            b = f2_mul(fp, b, b);
+        }
+        let b2 = f2_mul(fp, b, b);
+        r = f2_mul(fp, r, b);
+        t = f2_mul(fp, t, b2);
+        c = b2;
+        m = i;
+    }
+}
+
+fn lift_root_point(fp: Fp, a: Field, b: Field, r: Field) -> EcPoint {
+    let q = curve_cubic_at(fp, a, b, r);
+    let y = f2_sqrt(fp, F2 { re: q, im: 0 }).expect("F_p elements are squares in F_p^2");
+    EcPoint {
+        x: F2 { re: r, im: 0 },
+        y,
     }
 }
 
@@ -1465,6 +1546,172 @@ fn measured_event_roots(
     event_roots
 }
 
+// --- Schema v9: O(N^2) group-law collision certificate ---
+//
+// Every collision event is a duplicate value in the explicit set
+//   V = { x(P_r + P_s), x(P_r - P_s) : r < s }  union  { x(2 P_r) : r not
+//   2-torsion }  union  { x in F_p : Q(x) = 0 }
+// of size K^2 + |Q(F_p)| (K = N/2+1 = |roots|).  Computing V costs K^2
+// point operations over F_{p^2} plus duplicate detection, replacing the
+// O(N^4) pairwise-resultant (S4) scan.  Duplicates classify by tag:
+//   diag + diag                 torsion shift LL (2P_r = +-2P_s)
+//   diag_r + pair(s,t), r in    tripling (3P_r = -+P_t)
+//   diag_r + pair(s,t), r not   triangle (2P_r = -+P_s +- P_t)
+//   pair + pair, disjoint       rectangle (S4 relation)
+//   pair + pair, adjacent       triangle
+//   plain pair + Q-root         torsion singleton (P_r + P_s = +-T)
+// The zero-gain duplicates are exactly the square-pair degeneracy
+// (x(P_r+P_s) = x(P_r-P_s) iff a pair member is 2-torsion); when Q has
+// three F_p-roots, the structural coincidence x(P_z+P_w) = x(T) for z,w
+// both 2-torsion (a square pair at the third torsion root); and the
+// diag+Q-root coincidence x(2P_r) = x(T), a 4-torsion point with
+// 2P_r = +-T.  The last class is zero-gain because the Q-root value is
+// not a determinant factor, so the cluster carries a single det-only
+// factor (generic pole = actual pole); one occurs in the census
+// (a=1: x(2P_990) = 1, i.e. 4P_990 = O).  The scan returns per-root
+// (root, pole-law gain) pairs matching the locus-model events, the
+// structural zero-gain roots, and the 4-torsion zero-gain roots.
+fn group_law_event_scan(
+    fp: Fp,
+    a: Field,
+    b: Field,
+    roots: &[Field],
+    mults: &[usize],
+) -> (Vec<(Field, usize)>, Vec<Field>, Vec<Field>) {
+    let zset: Vec<Field> = roots
+        .iter()
+        .copied()
+        .filter(|&r| curve_cubic_at(fp, a, b, r) == 0)
+        .collect();
+    let mut torsion_roots = Vec::new();
+    for x in 0..fp.p {
+        if curve_cubic_at(fp, a, b, x) == 0 {
+            torsion_roots.push(x);
+        }
+    }
+    let pts: Vec<EcPoint> = roots
+        .iter()
+        .map(|&r| lift_root_point(fp, a, b, r))
+        .collect();
+    // Tags: kind 0 = diag x(2P_r), 1 = x(P_r+P_s), 2 = x(P_r-P_s), 3 = Q-root.
+    let mut vals: Vec<(F2, u8, Field, Field)> = Vec::new();
+    for (i, &r) in roots.iter().enumerate() {
+        if !zset.contains(&r) {
+            let d = ec_double(fp, a, Some(pts[i])).expect("2P_r is not O off zset");
+            vals.push((d.x, 0, r, 0));
+        }
+    }
+    for i in 0..roots.len() {
+        for j in i + 1..roots.len() {
+            let r = roots[i];
+            let s = roots[j];
+            let sum = ec_add(fp, a, Some(pts[i]), Some(pts[j])).expect("sum is not O");
+            vals.push((sum.x, 1, r, s));
+            let diff =
+                ec_add(fp, a, Some(pts[i]), ec_neg(fp, Some(pts[j]))).expect("diff is not O");
+            vals.push((diff.x, 2, r, s));
+        }
+    }
+    for &t in &torsion_roots {
+        vals.push((F2 { re: t, im: 0 }, 3, t, 0));
+    }
+    let n = vals.len();
+    let mut used = vec![false; n];
+    let mut events: Vec<(Field, usize)> = Vec::new();
+    let mut structural_zero: Vec<Field> = Vec::new();
+    let mut four_torsion: Vec<Field> = Vec::new();
+    for i in 0..n {
+        if used[i] {
+            continue;
+        }
+        let mut group = vec![i];
+        for j in i + 1..n {
+            if !used[j] && vals[j].0 == vals[i].0 {
+                used[j] = true;
+                group.push(j);
+            }
+        }
+        if group.len() == 1 {
+            continue;
+        }
+        // Dedup the square-pair degeneracy: a pair touching zset has
+        // x(P_r+P_s) = x(P_r-P_s); keep one representative tag.
+        let mut tags: Vec<(u8, Field, Field)> = Vec::new();
+        for &k in &group {
+            let (_, kind, r, s) = vals[k];
+            if kind == 2 && tags.contains(&(1, r, s)) {
+                continue;
+            }
+            tags.push((kind, r, s));
+        }
+        if tags.len() == 1 {
+            continue;
+        }
+        let diags: Vec<Field> = tags.iter().filter(|t| t.0 == 0).map(|t| t.1).collect();
+        let mut pairs: Vec<(Field, Field)> = Vec::new();
+        for t in &tags {
+            if t.0 == 1 || t.0 == 2 {
+                let pr = (t.1, t.2);
+                if !pairs.contains(&pr) {
+                    pairs.push(pr);
+                }
+            }
+        }
+        let torsions: Vec<Field> = tags.iter().filter(|t| t.0 == 3).map(|t| t.1).collect();
+        let xi_f2 = vals[i].0;
+        assert_eq!(xi_f2.im, 0, "collision roots are rational over F_p");
+        let xi = xi_f2.re;
+        // Structural zero-gain: a pair with both members 2-torsion meets
+        // the third torsion root (square pair at x(T)); pole gain is zero.
+        // The same value shape with at least one non-2-torsion endpoint is
+        // a genuine torsion-singleton event (P_r + P_s = +-T) and falls
+        // through to the PairAt2Torsion factor table below.
+        if !torsions.is_empty() && pairs.len() == 1 && diags.is_empty() {
+            let (r, s) = pairs[0];
+            if zset.contains(&r) && zset.contains(&s) {
+                structural_zero.push(xi);
+                continue;
+            }
+        }
+        // 4-torsion coincidence: x(2P_r) = x(T) for a single diagonal.  Zero
+        // gain: the torsion value is not a determinant factor, so the table
+        // is the single simple diagonal and its generic pole equals its
+        // actual pole.  Two diagonals at one root would be a torsion shift
+        // (an event), so the diagonal must be unique here.
+        if !diags.is_empty() && !torsions.is_empty() && pairs.is_empty() {
+            assert_eq!(diags.len(), 1, "diag-torsion cluster has one diagonal");
+            let r = diags[0];
+            let table = [(FactorCat::Diag, mult_of(r, roots, mults), 0)];
+            assert_eq!(gcd_gain(&table), 0, "diag-torsion is zero gain");
+            four_torsion.push(xi);
+            continue;
+        }
+        // Factor table for the pole-law gain.
+        let mut table: Vec<(FactorCat, usize, usize)> = Vec::new();
+        for &r in &diags {
+            table.push((FactorCat::Diag, mult_of(r, roots, mults), 0));
+        }
+        let has_torsion = !torsions.is_empty();
+        for &(r, s) in &pairs {
+            if has_torsion && !zset.contains(&r) && !zset.contains(&s) {
+                table.push((
+                    FactorCat::PairAt2Torsion,
+                    mult_of(r, roots, mults),
+                    mult_of(s, roots, mults),
+                ));
+            } else {
+                for (cat, mr, ms, _, _) in quad_event_factors(&zset, r, s, roots, mults) {
+                    table.push((cat, mr, ms));
+                }
+            }
+        }
+        let gain = gcd_gain(&table);
+        events.push((xi, gain));
+    }
+    events.sort();
+    (events, structural_zero, four_torsion)
+}
+
 // Combined v8 census-case assertion: one interpolation profile per curve
 // checks the degrees, determinant blindness, the structural template
 // division, the exact extra collision factor predicted by the locus model,
@@ -1564,7 +1811,7 @@ fn assert_locus_census_case(
             "{label} root {xi}: gain law"
         );
         let matrix = semaev_matrix_at(fp, &replay.m0, &replay.m1, &replay.m2, xi);
-        let nullity = nullity_of(fp, &matrix, dim);
+        let nullity = nullity_of(fp, &matrix, xi);
         assert_eq!(nullity, pred_nullity, "{label} root {xi}: nullity");
     }
     println!(
@@ -1632,7 +1879,7 @@ fn monic_scale(fp: Fp, polynomial: &[Field]) -> Vec<Field> {
 
 fn main() {
     println!("=== diagonal gcd replay (toy split moduli only) ===");
-    println!("schema=aux-torus-diagonal-gcd-replay/v8");
+    println!("schema=aux-torus-diagonal-gcd-replay/v9");
     println!("standing=repository-native independent replay; no PCC claim");
 
     let fp191 = Fp::new(191);
@@ -2402,9 +2649,33 @@ fn main() {
         let measured = measured_event_roots(fp991, a, b, &roots16, &mult16);
         let predicted: Vec<Field> = events.iter().map(|(xi, _)| *xi).collect();
         assert_eq!(measured, predicted, "locus census a={a}: event roots");
+        // Schema v9: the O(N^2) group-law certificate scan reproduces the
+        // same events with the same per-root pole-law gains. Zero-gain
+        // duplicates are structural (square pair at the third torsion root)
+        // or 4-torsion (single diagonal meeting a Q-root; the Q-root is not
+        // a determinant factor, so a single det-only factor gives gain 0).
+        let (scan_events, structural_zero, four_torsion) =
+            group_law_event_scan(fp991, a, b, &roots16, &mult16);
+        let expected_events: Vec<(Field, usize)> = events
+            .iter()
+            .map(|(xi, table)| (*xi, gcd_gain(table)))
+            .collect();
+        assert_eq!(
+            scan_events, expected_events,
+            "locus census a={a}: group-law certificate scan"
+        );
+        if !structural_zero.is_empty() {
+            println!("p991 N16 locus scan a={a}: structural zero-gain roots {structural_zero:?}");
+        }
+        if !four_torsion.is_empty() {
+            println!("p991 N16 locus scan a={a}: 4-torsion zero-gain roots {four_torsion:?}");
+        }
     }
     println!(
         "p991 N16 locus census: 23 carriers and 17 silent curves reproduced; no zero-gain events"
+    );
+    println!(
+        "p991 N16 certificate scan: O(K^2) point operations (K=9, |V|=81+|Q(F_p)|) reproduce the census at a=1..40"
     );
 
     println!("replay_status=pass");
