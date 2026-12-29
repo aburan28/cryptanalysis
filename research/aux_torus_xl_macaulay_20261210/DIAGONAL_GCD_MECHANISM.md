@@ -1,11 +1,11 @@
 # Diagonal gcd mechanism and even-`N` replacement rule
 
-- **Date:** 2026-12-22; local valuation argument added 2026-12-23; replacement derivation added 2026-12-24; endpoint-residue collision added 2026-12-25; general-even-`N` rule, `N=16` replay, secondary-collision layer, collision-relation identification, and collision census/taxonomy added 2026-12-26; four-type taxonomy, full census extra-factor content, and the `a=28`/`a=32` closures added 2026-12-27; determinant blindness and the pole-order law added 2026-12-27; explicit collision loci with degree bounds and the complete locus-driven census added 2026-12-28
-- **Status:** generic exponent template, the `N=8` replacement factors, and the general even-`N` replacement-degree rule have local derivations; the full template and degree rule are replayed at `N=16`; secondary collisions are identified as summation-relation loci with a four-type taxonomy (rectangle, triangle, torsion shift, tripling); every census case has its complete extra-factor content and generating relations replayed natively; the determinant is replay-verified to be a unit times the plain block product at every collision root, and the cofactor gain obeys the pole-order law `gain = (pole-order sum) - (max pole order)` with the pole table derived from the local algebra
+- **Date:** 2026-12-22; local valuation argument added 2026-12-23; replacement derivation added 2026-12-24; endpoint-residue collision added 2026-12-25; general-even-`N` rule, `N=16` replay, secondary-collision layer, collision-relation identification, and collision census/taxonomy added 2026-12-26; four-type taxonomy, full census extra-factor content, and the `a=28`/`a=32` closures added 2026-12-27; determinant blindness and the pole-order law added 2026-12-27; explicit collision loci with degree bounds and the complete locus-driven census added 2026-12-28; `O(N^2)` group-law certificate scan and the zero-gain duplicate classes added 2026-12-29
+- **Status:** generic exponent template, the `N=8` replacement factors, and the general even-`N` replacement-degree rule have local derivations; the full template and degree rule are replayed at `N=16`; secondary collisions are identified as summation-relation loci with a four-type taxonomy (rectangle, triangle, torsion shift, tripling); every census case has its complete extra-factor content and generating relations replayed natively; the determinant is replay-verified to be a unit times the plain block product at every collision root, and the cofactor gain obeys the pole-order law `gain = (pole-order sum) - (max pole order)` with the pole table derived from the local algebra; the full collision census is reproduced by an `O(N^2)` group-law certificate scan over `F_{p^2}`, and the zero-gain duplicates are classified (square-pair degeneracy, structural both-2-torsion pair, 4-torsion diagonal-torsion coincidence)
 - **Scope:** determinant/top-cofactor gcd of toy Chebyshev quotients; no PCC, deployed-curve, or cube-root claim
 - **Source:** `suite/examples/aux_torus_diagonal_gcd_replay.rs`
-- **Source SHA-256:** `5a2c5d801a61d840bdef5ea4cba935cd962fbd719faa5c144d1774f41048dc13`
-- **Replay-output SHA-256:** `17b564676727000aa4db60c88cdec774fbda65ffb75d0fe54fd1c116c190504f`
+- **Source SHA-256:** `1b0381bf5882c03d452d5131bcf9bb99f25fbf33f8f4ccbd0705ce59166dc70e`
+- **Replay-output SHA-256:** `b5d5f46949f3d29cbaa1f76a83972c3709d5697f77dff7518b37b081fa1815de`
 
 ## Setup
 
@@ -587,6 +587,63 @@ v_gcd=3` against template `2`) and at `a=37` root 414 (triangle
 `5`).  The pole-order law is thus fully uniform over determinant factors;
 no gain-zero events exist.
 
+### `O(N^2)` group-law certificate scan (schema v9)
+
+The locus census exhibits the collision conditions as `O(N^4)`
+bounded-degree polynomials, but evaluating all of them is itself an
+`O(N^4)`-evaluation certificate.  The group-law structure supports an
+`O(N^2)` scan instead: every collision event is a duplicate value in
+
+```text
+V = { x(P_r + P_s), x(P_r - P_s) : r < s }
+    ∪ { x(2 P_r) : r not 2-torsion }
+    ∪ { x in F_p : Q(x) = 0 }
+```
+
+with `|V| = K^2 + |Q(F_p)|`, `K = N/2 + 1`; building `V` costs `K^2`
+point operations over `F_{p^2}` (point lifts by Tonelli-Shanks square
+roots, the torus-twist component carrying the nonresidue `y` values).
+Duplicates classify by tag:
+
+```text
+diag + diag                   torsion shift LL   (2 P_r = ±2 P_s)
+diag_r + pair(s,t), r in      tripling           (3 P_r = ∓ P_t)
+diag_r + pair(s,t), r not in  triangle           (2 P_r = ±P_s ± P_t)
+pair + pair, disjoint         rectangle          (S4 relation)
+pair + pair, adjacent         triangle
+plain pair + Q-root           torsion singleton  (P_r + P_s = ±T)
+```
+
+The scan reproduces the full census at `a=1..40` with identical per-root
+pole-law gains: every predicted event is a duplicate group with at least
+two non-degenerate tags, and the factor table (`Diag` / `PairSimple` /
+`PairDouble{ell}` / `PairAt2Torsion`) is read off the tags.
+
+The zero-gain duplicates are exactly classified and never enter the gcd:
+(i) the square-pair degeneracy `x(P_r+P_s) = x(P_r-P_s)`, which holds
+iff a pair member is 2-torsion — one tag is discarded, so it is not a
+collision; (ii) the structural coincidence of a both-endpoints-2-torsion
+pair with the third torsion root — automatic, since the three 2-torsion
+points sum to `O` (observed at `a=32`, root 633); and (iii) the
+4-torsion coincidence `x(2 P_r) = x(T)` of a single diagonal with a
+`Q`-root (observed at `a=1`, root 1, i.e. `2 P_990 = ±P_1` and
+`4 P_990 = O`): the `Q`-root value is not a determinant factor, so the
+cluster carries a single det-only simple diagonal whose generic pole
+equals its actual pole, gain 0.  A plain pair meeting a `Q`-root with at
+least one non-2-torsion endpoint is instead a genuine torsion-singleton
+event (pole `m_r + m_s - 2`), e.g. at `a=9`.
+
+Deterministic per-curve relation bounds follow from the group law alone:
+rectangles are `O(K^3)` (three members determine the fourth up to sign),
+triangles `O(K^2)` (`2 P_r = ±P_s ± P_t` determines `t` from `(r,s)` up
+to sign), torsion shifts `O(K)` (`P_r + P_s` in `E[2]`, at most four
+targets per `r`), and triplings `O(K)` (`3 P_r = ±P_s`).  Hence a fixed
+curve has `O(K^3)` relations in the worst case, all detected by the
+`Õ(K^2) = Õ(N^2)` scan; at the certificate scale `N ~ r^{1/3}` this is
+`Õ(r^{2/3})` — a two-order improvement over locus evaluation, but still
+above the `r^{1/3}` target, so a subquadratic (or batched, amortized)
+certificate remains the open gap.
+
 ### Collision accounting
 
 The counting is favorable to the certificate program.  With `K=N/2+1`
@@ -610,8 +667,10 @@ loss is `O(N)` against the `Theta(N^2)` template degree — a lower-order
 perturbation of the certificate degrees.  Markov's inequality gives
 collision count `<=N^(1+epsilon)` on all but an `o(1)` fraction of curves.
 What remains open is cheap certification for a *fixed* deployed curve:
-verifying zero (or few) collisions directly costs `O(N^4)` `S4` evaluations,
-and a structural bound on collisions per curve is not yet available.
+verifying zero (or few) collisions directly costs `O(N^4)` `S4` evaluations
+or, after schema v9, `Õ(N^2)` group-law operations (see the certificate
+section above), with the deterministic `O(K^3)` per-curve relation bound in
+hand; a subquadratic certificate is the remaining gap.
 
 The replay verifies the square structure directly: `extra` divides the
 actual gcd, `deg extra=6`, and `extra = gcd(extra, extra')^2`.
@@ -791,7 +850,24 @@ interior-product, and zero-root-product identities added on 2026-12-24 were
 rechecked symbolically.  The endpoint normalizers and residue cancellation
 added on 2026-12-25 were also rechecked symbolically.  Known small-modulus
 extra cancellations, such as the previously noted off-line degree drops, are
-excluded rather than promoted to a stable family.
+excluded rather than promoted to a stable family.  The 2026-12-29 schema
+`aux-torus-diagonal-gcd-replay/v9` adds the group-law certificate scan: the
+replay lifts every `N=16` root to an `F_{991}^2` point by Tonelli-Shanks,
+builds the value set `V`, groups duplicate values, discards the square-pair
+degeneracy, and asserts that the scan events equal the locus-census events
+with identical per-root pole-law gains at every `a=1..40`; the zero-gain
+duplicates are asserted to be exactly the structural class (observed at
+`a=32`, root 633) and the 4-torsion class (observed at `a=1`, root 1), each
+checked to carry pole-law gain 0.  The v9 source also repairs a single-token
+transcription error introduced in the 2026-12-28 push of schema v8 (commit
+`0e23e4b9`): the elimination update in `determinant_and_solution` read
+`a[row * dim + k]` where the pivot row `a[col * dim + k]` was intended, so
+every determinant computed by the committed v8 file was wrong.  The error
+surfaced on replay after a clean re-clone, was isolated by an independent
+numpy reimplementation plus a pivot trace, and is fixed in the v9 source;
+the previously recorded v8 hash fields described the intended (uncorrupted)
+v8 source, and the fields above now record the repaired v9 source and its
+passing output.
 
 ## Consequence
 
@@ -832,14 +908,17 @@ exhibited bounded degree (torsion exactly 3, the rest at most 4 on any root
 line, none identically zero) with `O(1)` gain per relation (largest observed
 `+7`), so collisions are an `O(N)` expected degree perturbation against the
 `Theta(N^2)` template at scale `N~r^(1/3)`, not a threat to the certificate
-degree asymptotics; cheap fixed-curve certification of the collision count
-is the remaining gap.
+degree asymptotics; and the certificate itself is now an `Õ(N^2)` group-law
+scan (schema v9) with the zero-gain duplicates classified, leaving the
+subquadratic certificate as the remaining cost gap.
 
 This still does not establish an `O(r^(1/3))` single-target algorithm or an
 auxiliary-torus impossibility result.  The explicit collision-locus degree
 formulas are now in place (torsion degree 3, rectangle/triangle/tripling
 degree at most 4 per condition on any root line, with properness verified),
-so the exceptional-set count has an exhibited constant; the next
-discriminating obligations are a structural bound on summation relations per
-curve (the additive-combinatorial content behind a cheap fixed-curve
-certificate) and repository-native rank-profile generator replay.
+so the exceptional-set count has an exhibited constant; the per-curve
+relation count is now deterministically `O(K^3)` with an `Õ(N^2)` group-law
+scan detecting every relation (schema v9), and the next discriminating
+obligations are a subquadratic (batched or amortized) certificate — the
+`Õ(N^2)` scan is `Õ(r^{2/3})` at the certificate scale, still above the
+`r^{1/3}` target — and repository-native rank-profile generator replay.
