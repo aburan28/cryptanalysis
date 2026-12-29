@@ -1811,7 +1811,7 @@ fn assert_locus_census_case(
             "{label} root {xi}: gain law"
         );
         let matrix = semaev_matrix_at(fp, &replay.m0, &replay.m1, &replay.m2, xi);
-        let nullity = nullity_of(fp, &matrix, xi);
+        let nullity = nullity_of(fp, &matrix, dim);
         assert_eq!(nullity, pred_nullity, "{label} root {xi}: nullity");
     }
     println!(
