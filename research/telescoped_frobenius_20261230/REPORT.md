@@ -18,7 +18,8 @@ The acceptance criterion for a future useful oracle remains strict: at m=4 its c
 
 ## 2. Exact two-summand trace family
 
-For a nontrivial additive character ψ of F_p, define S_R(s,t) = ∑_{P∈E(F_p), P≠O,R} ψ(s·x(P) + t·x(R−P)).
+For a nontrivial additive character ψ of F_p, define
+S_R(s,t) = ∑_{P∈E(F_p), P≠O,R} ψ(s·x(P) + t·x(R−P)).
 
 Interval indicators are exact additive-Fourier sums:
 
@@ -91,7 +92,7 @@ This is intermediate-sum/meet-in-the-middle factorization. Scalar contraction st
 The target family was then tested for a reusable basis. Its dimension is exactly the number of Kummer classes x(R):
 
 | p | Box X | Target-family rank | Kummer upper bound |
-| ---: | ---: | ---: | --- |
+| ---: | ---: | ---: | ---: |
 | 43 | 43 | 17 | 17 |
 | 61 | 61 | 25 | 25 |
 | 43 | 21 | 17 | 17 |
