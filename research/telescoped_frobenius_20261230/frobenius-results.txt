@@ -1,0 +1,10 @@
+{"schema":"telescoped-frobenius-replay/v1","kind":"start","mathematics":"m=2 additive-character traces; no group-character oracle"}
+{"schema":"telescoped-frobenius-replay/v1","kind":"l_family","case":"p5_generic","p":5,"degree":6,"leading":[125,0,0,0],"s1_counts":[2,3,0,0,2],"trace_checks":2,"curve_order_control":"pass","integral_coefficients":true}
+{"schema":"telescoped-frobenius-replay/v1","kind":"l_family","case":"p5_second_target","p":5,"degree":6,"leading":[125,0,0,0],"s1_counts":[1,1,2,2,1],"trace_checks":2,"curve_order_control":"pass","integral_coefficients":true}
+{"schema":"telescoped-frobenius-replay/v1","kind":"l_family","case":"p5_axis_s0","p":5,"degree":3,"leading":[-5,0,-10,-10],"s1_counts":[2,0,2,2,2],"trace_checks":2,"curve_order_control":"pass","integral_coefficients":true}
+{"schema":"telescoped-frobenius-replay/v1","kind":"l_family","case":"p5_axis_t0","p":5,"degree":3,"leading":[-5,0,-10,-10],"s1_counts":[2,0,2,2,2],"trace_checks":2,"curve_order_control":"pass","integral_coefficients":true}
+{"schema":"telescoped-frobenius-replay/v1","kind":"l_family","case":"p7_generic","p":7,"degree":6,"leading":[-343,0,0,0,0,0],"s1_counts":[0,0,2,0,1,0,0],"trace_checks":0,"curve_order_control":"pass","integral_coefficients":true}
+{"schema":"telescoped-frobenius-replay/v1","kind":"l_family","case":"p11_generic","p":11,"degree":6,"leading":[1331,0,0,0,0,0,0,0,0,0],"s1_counts":[1,0,1,1,0,0,2,2,2,1,2],"trace_checks":0,"curve_order_control":"pass","integral_coefficients":true}
+{"schema":"telescoped-frobenius-replay/v1","kind":"target_family","p":5,"targets":8,"distinct_l_polynomials":4,"sign_pairing":"pass","curve_order":9}
+{"schema":"telescoped-frobenius-replay/v1","kind":"target_family","p":7,"targets":4,"distinct_l_polynomials":2,"sign_pairing":"pass","curve_order":5}
+{"schema":"telescoped-frobenius-replay/v1","kind":"complete","status":"pass"}

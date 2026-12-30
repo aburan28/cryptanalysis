@@ -1,0 +1,31 @@
+{"schema":"telescoped-tensor-replay/v1","kind":"start","f64_diagnostics":"box Fourier and dual support only"}
+{"schema":"telescoped-tensor-replay/v1","kind":"box_fourier","p":43,"X":5,"direct":0,"fourier_real":-0.00000000000000185268467234323,"abs_error":0.000000000000001869449283969396}
+{"schema":"telescoped-tensor-replay/v1","kind":"box_fourier","p":43,"X":10,"direct":0,"fourier_real":-0.00000000000000033306690738754696,"abs_error":0.0000000000000005662749647834299}
+{"schema":"telescoped-tensor-replay/v1","kind":"box_fourier","p":43,"X":21,"direct":4,"fourier_real":3.9999999999999867,"abs_error":0.000000000000013323138880397957}
+{"schema":"telescoped-tensor-replay/v1","kind":"box_fourier","p":61,"X":7,"direct":0,"fourier_real":-0.0000000000000026229018956769323,"abs_error":0.0000000000000028932774673852353}
+{"schema":"telescoped-tensor-replay/v1","kind":"box_fourier","p":61,"X":15,"direct":0,"fourier_real":0.0000000000000010547118733938987,"abs_error":0.0000000000000022596516254855392}
+{"schema":"telescoped-tensor-replay/v1","kind":"box_fourier","p":61,"X":30,"direct":8,"fourier_real":7.999999999999959,"abs_error":0.000000000000040857564893327375}
+{"schema":"telescoped-tensor-replay/v1","kind":"box_fourier","p":101,"X":12,"direct":0,"fourier_real":0.0000000000000033306690738754696,"abs_error":0.000000000000003350156614833261}
+{"schema":"telescoped-tensor-replay/v1","kind":"box_fourier","p":101,"X":25,"direct":2,"fourier_real":1.9999999999999827,"abs_error":0.000000000000017342238036525468}
+{"schema":"telescoped-tensor-replay/v1","kind":"box_fourier","p":101,"X":50,"direct":14,"fourier_real":13.999999999999936,"abs_error":0.00000000000006401521915701353}
+{"schema":"telescoped-tensor-replay/v1","kind":"rank2","p":43,"exact_rank":16,"frobenius_sq":32,"schur_upper":2,"rank_lower_bound_check":"pass"}
+{"schema":"telescoped-tensor-replay/v1","kind":"rank2","p":61,"exact_rank":24,"frobenius_sq":48,"schur_upper":2,"rank_lower_bound_check":"pass"}
+{"schema":"telescoped-tensor-replay/v1","kind":"rank2","p":101,"exact_rank":52,"frobenius_sq":103,"schur_upper":2,"rank_lower_bound_check":"pass"}
+{"schema":"telescoped-tensor-replay/v1","kind":"rank2","p":151,"exact_rank":76,"frobenius_sq":152,"schur_upper":2,"rank_lower_bound_check":"pass"}
+{"schema":"telescoped-tensor-replay/v1","kind":"rank2","p":251,"exact_rank":140,"frobenius_sq":280,"schur_upper":2,"rank_lower_bound_check":"pass"}
+{"schema":"telescoped-tensor-replay/v1","kind":"tensor4","p":43,"x_support":17,"entries":34880,"exact_rank":18}
+{"schema":"telescoped-tensor-replay/v1","kind":"tensor4","p":61,"x_support":25,"entries":115296,"exact_rank":26}
+{"schema":"telescoped-tensor-replay/v1","kind":"tensor4_minor","p":101,"x_support":52,"entries":1114151,"minor_rank":53,"minor_shape":[128,128]}
+{"schema":"telescoped-tensor-replay/v1","kind":"target_span","p":43,"X":43,"targets":33,"exact_span_rank":17}
+{"schema":"telescoped-tensor-replay/v1","kind":"target_span","p":61,"X":61,"targets":49,"exact_span_rank":25}
+{"schema":"telescoped-tensor-replay/v1","kind":"target_span","p":43,"X":21,"targets":33,"exact_span_rank":17}
+{"schema":"telescoped-tensor-replay/v1","kind":"target_span","p":61,"X":30,"targets":49,"exact_span_rank":25}
+{"schema":"telescoped-tensor-replay/v1","kind":"target_span_minor","p":101,"X":50,"targets":104,"minor_rank":52,"kummer_upper":52,"saturates":true}
+{"schema":"telescoped-tensor-replay/v1","kind":"target_span_minor","p":101,"X":25,"targets":104,"minor_rank":52,"kummer_upper":52,"saturates":true}
+{"schema":"telescoped-tensor-replay/v1","kind":"target_span_minor","p":101,"X":12,"targets":104,"minor_rank":52,"kummer_upper":52,"saturates":true}
+{"schema":"telescoped-tensor-replay/v1","kind":"dual","p":43,"order":34,"cyclic":true,"generator":Some((0, 1)),"support":34,"parseval_relative_error":0.000000000000000235950470631652,"nontrivial_abs_mean":31.193157427012203}
+{"schema":"telescoped-tensor-replay/v1","kind":"dual","p":61,"order":50,"cyclic":true,"generator":Some((0, 1)),"support":50,"parseval_relative_error":0.0000000000000004619156036528949,"nontrivial_abs_mean":49.54646099700973}
+{"schema":"telescoped-tensor-replay/v1","kind":"dual","p":101,"order":105,"cyclic":true,"generator":Some((6, 18)),"support":105,"parseval_relative_error":0.000000000000000456202272035946,"nontrivial_abs_mean":104.35231432487059}
+{"schema":"telescoped-tensor-replay/v1","kind":"dual","p":151,"order":154,"cyclic":true,"generator":Some((0, 1)),"support":154,"parseval_relative_error":0.0000000000000007805389375285183,"nontrivial_abs_mean":153.00598507879474}
+{"schema":"telescoped-tensor-replay/v1","kind":"dual","p":251,"order":282,"cyclic":true,"generator":Some((0, 1)),"support":282,"parseval_relative_error":0.00000000000000016919883753571223,"nontrivial_abs_mean":281.8067194635894}
+{"schema":"telescoped-tensor-replay/v1","kind":"complete","status":"pass"}
