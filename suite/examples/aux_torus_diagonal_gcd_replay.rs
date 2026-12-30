@@ -1271,7 +1271,7 @@ fn mult_of(r: Field, roots: &[Field], mults: &[usize]) -> usize {
 
 fn curve_cubic_at(fp: Fp, a: Field, b: Field, r: Field) -> Field {
     let r3 = fp.mul(fp.mul(r, r), r);
-    fp.add(fp.add(r3, fp.mul(a, r)), b)
+    fp.add(fp.add(r3, fp.mul(a, r), ), b)
 }
 
 fn doubling_numerator(fp: Fp, a: Field, b: Field, r: Field) -> Field {
@@ -1570,14 +1570,18 @@ fn measured_event_roots(
 // factor (generic pole = actual pole); one occurs in the census
 // (a=1: x(2P_990) = 1, i.e. 4P_990 = O).  The scan returns per-root
 // (root, pole-law gain) pairs matching the locus-model events, the
-// structural zero-gain roots, and the 4-torsion zero-gain roots.
+// structural zero-gain roots, and the 4-torsion zero-gain roots.  Roots
+// are returned as F_{p^2} elements: every event observed on the endpoint
+// line is F_p-rational, but the caller decides how to handle a
+// non-rational group (Galois symmetry forces those into conjugate pairs).
+#[allow(clippy::type_complexity)]
 fn group_law_event_scan(
     fp: Fp,
     a: Field,
     b: Field,
     roots: &[Field],
     mults: &[usize],
-) -> (Vec<(Field, usize)>, Vec<Field>, Vec<Field>) {
+) -> (Vec<(F2, usize)>, Vec<F2>, Vec<F2>) {
     let zset: Vec<Field> = roots
         .iter()
         .copied()
@@ -1617,9 +1621,9 @@ fn group_law_event_scan(
     }
     let n = vals.len();
     let mut used = vec![false; n];
-    let mut events: Vec<(Field, usize)> = Vec::new();
-    let mut structural_zero: Vec<Field> = Vec::new();
-    let mut four_torsion: Vec<Field> = Vec::new();
+    let mut events: Vec<(F2, usize)> = Vec::new();
+    let mut structural_zero: Vec<F2> = Vec::new();
+    let mut four_torsion: Vec<F2> = Vec::new();
     for i in 0..n {
         if used[i] {
             continue;
@@ -1658,9 +1662,7 @@ fn group_law_event_scan(
             }
         }
         let torsions: Vec<Field> = tags.iter().filter(|t| t.0 == 3).map(|t| t.1).collect();
-        let xi_f2 = vals[i].0;
-        assert_eq!(xi_f2.im, 0, "collision roots are rational over F_p");
-        let xi = xi_f2.re;
+        let xi = vals[i].0;
         // Structural zero-gain: a pair with both members 2-torsion meets
         // the third torsion root (square pair at x(T)); pole gain is zero.
         // The same value shape with at least one non-2-torsion endpoint is
@@ -1708,7 +1710,9 @@ fn group_law_event_scan(
         let gain = gcd_gain(&table);
         events.push((xi, gain));
     }
-    events.sort();
+    events.sort_by_key(|(x, _)| (x.re, x.im));
+    structural_zero.sort_by_key(|x| (x.re, x.im));
+    four_torsion.sort_by_key(|x| (x.re, x.im));
     (events, structural_zero, four_torsion)
 }
 
@@ -1879,7 +1883,7 @@ fn monic_scale(fp: Fp, polynomial: &[Field]) -> Vec<Field> {
 
 fn main() {
     println!("=== diagonal gcd replay (toy split moduli only) ===");
-    println!("schema=aux-torus-diagonal-gcd-replay/v9");
+    println!("schema=aux-torus-diagonal-gcd-replay/v10");
     println!("standing=repository-native independent replay; no PCC claim");
 
     let fp191 = Fp::new(191);
@@ -1990,7 +1994,7 @@ fn main() {
     let mult239 = [2_usize, 1, 2, 2, 1];
     for (u, other, stable_a) in [(70, 169, [2_u64, 3, 6, 7]), (169, 70, [2, 3, 6, 7])] {
         for a in stable_a {
-            let b = fp239.neg(fp239.mul(u, fp239.add(fp239.mul(u, u), a)));
+            let b = fp239.neg(fp239.mul(u, fp239.mul(u, u), a)));
             let mut expected = generic_gcd_template(fp239, a, b, &roots239, &mult239, Some(u));
             expected =
                 polynomial_multiply(fp239, &expected, &replacement_interior(fp239, other, a, b));
@@ -2006,7 +2010,7 @@ fn main() {
     }
     for u in [1, 238] {
         for a in 1..=3 {
-            let b = fp239.neg(fp239.mul(u, fp239.add(fp239.mul(u, u), a)));
+            let b = fp239.neg(fp239.mul(u, fp239.mul(u, u), a)));
             let mut expected = generic_gcd_template(fp239, a, b, &roots239, &mult239, Some(u));
             expected = polynomial_multiply(fp239, &expected, &replacement_endpoint(fp239, u, a, b));
             assert_profile(
@@ -2656,14 +2660,33 @@ fn main() {
         // a determinant factor, so a single det-only factor gives gain 0).
         let (scan_events, structural_zero, four_torsion) =
             group_law_event_scan(fp991, a, b, &roots16, &mult16);
+        let rational = |v: &[(F2, usize)]| -> Vec<(Field, usize)> {
+            v.iter()
+                .map(|(x, g)| {
+                    assert_eq!(x.im, 0, "locus census a={a}: event roots are rational");
+                    (x.re, *g)
+                })
+                .collect()
+        };
+        let zero_re = |v: &[F2]| -> Vec<Field> {
+            v.iter()
+                .map(|x| {
+                    assert_eq!(x.im, 0, "locus census a={a}: zero-gain roots rational");
+                    x.re
+                })
+                .collect()
+        };
         let expected_events: Vec<(Field, usize)> = events
             .iter()
             .map(|(xi, table)| (*xi, gcd_gain(table)))
             .collect();
         assert_eq!(
-            scan_events, expected_events,
+            rational(&scan_events),
+            expected_events,
             "locus census a={a}: group-law certificate scan"
         );
+        let structural_zero = zero_re(&structural_zero);
+        let four_torsion = zero_re(&four_torsion);
         if !structural_zero.is_empty() {
             println!("p991 N16 locus scan a={a}: structural zero-gain roots {structural_zero:?}");
         }
@@ -2677,6 +2700,158 @@ fn main() {
     println!(
         "p991 N16 certificate scan: O(K^2) point operations (K=9, |V|=81+|Q(F_p)|) reproduce the census at a=1..40"
     );
+
+    // ---- Loss-distribution census (schema v10) ----
+    // Certificate role reduction: downstream stages consume the reduced
+    // fraction q_top = C/D, and gcd reduction never changes the function;
+    // collision events only shrink the reduced representation.  The
+    // certificate's sole job is therefore to bound the loss
+    //   L(curve) = baseline_gcd_degree - actual_gcd_degree
+    // away from total collapse (the top-socle vanishing locus, controlled
+    // independently by the nonvanishing theorem and target shifts).  By
+    // the pole-order law with root multiplicities m <= 2, every event root
+    // carries gain O(1) whenever O(1) factors meet there; under the
+    // equidistribution heuristic H2 for the values x(P_r +- P_s) the
+    // duplicate pairs are Poisson with mean Theta(N^4/p) = Theta(N) at
+    // scale p = Theta(N^3), so Markov gives L <= N^{1+eps} w.h.p.  The
+    // exact O(N^2) scan is thus demoted to a diagnostic; the critical
+    // path uses an O(N) structural baseline plus an O(1) post-hoc degree
+    // readout with retry on excess loss.  This census measures the actual
+    // loss distribution over the FULL endpoint line a = 1..p-1 to
+    // validate the equidistribution input and the tail.
+    let mut curves = 0_usize;
+    let mut singular = 0_usize;
+    let mut carriers = 0_usize;
+    let mut total_loss = 0_usize;
+    let mut total_roots = 0_usize;
+    let mut max_loss = 0_usize;
+    let mut max_loss_at: Vec<u64> = Vec::new();
+    let mut max_loss_events: Vec<(F2, usize)> = Vec::new();
+    let mut structural_total = 0_usize;
+    let mut four_torsion_total = 0_usize;
+    let mut nonrational = 0_usize;
+    let mut loss_hist = [0_usize; 64];
+    let mut root_hist = [0_usize; 16];
+    let mut locus_hits_total = 0_usize;
+    let mut locus_zero_curves = 0_usize;
+    for a in 1..fp991.p {
+        let b = fp991.neg(fp991.add(a, 1));
+        let a3 = fp991.mul(fp991.mul(a, a), a);
+        let b2 = fp991.mul(b, b);
+        if fp991.add(fp991.mul(4, a3), fp991.mul(27, b2)) == 0 {
+            singular += 1;
+            continue;
+        }
+        curves += 1;
+        let (events, structural_zero, four_torsion) =
+            group_law_event_scan(fp991, a, b, &roots16, &mult16);
+        structural_total += structural_zero.len();
+        four_torsion_total += four_torsion.len();
+        let mut loss = 0_usize;
+        for (x, g) in &events {
+            if x.im != 0 {
+                nonrational += 1;
+            }
+            loss += *g;
+        }
+        total_roots += events.len();
+        total_loss += loss;
+        if loss > 0 {
+            carriers += 1;
+        }
+        if loss > max_loss {
+            max_loss = loss;
+            max_loss_at = vec![a];
+            max_loss_events = events.clone();
+        } else if loss == max_loss {
+            max_loss_at.push(a);
+        }
+        loss_hist[loss.min(63)] += 1;
+        root_hist[events.len().min(15)] += 1;
+        // Consistency with the verified a=1..40 table.
+        let expected = expected_gains
+            .iter()
+            .find(|(x, _)| *x == a)
+            .map(|(_, g)| *g)
+            .unwrap_or(0);
+        if a <= 40 {
+            assert_eq!(loss, expected, "loss census a={a}: matches v9 table");
+        }
+        // Locus-model cross-check: count the symbolic loci vanishing at
+        // this curve, to compare with the measured event-root count.
+        let hits = locus_census
+            .iter()
+            .filter(|l| poly_eval(fp991, &l.poly, a) == 0)
+            .count();
+        locus_hits_total += hits;
+        if hits == 0 {
+            locus_zero_curves += 1;
+        }
+    }
+    let mean_roots = total_roots as f64 / curves as f64;
+    let mean_loss = total_loss as f64 / curves as f64;
+    println!(
+        "p991 N16 loss census: {curves} nonsingular curves on the endpoint line ({singular} singular skipped)"
+    );
+    println!(
+        "p991 N16 loss census: {carriers} carriers ({:.1}%), {total_roots} event roots, mean roots {mean_roots:.3}, mean loss {mean_loss:.2}",
+        100.0 * carriers as f64 / curves as f64
+    );
+    let hist: Vec<String> = loss_hist
+        .iter()
+        .enumerate()
+        .filter(|(_, c)| **c > 0)
+        .map(|(l, c)| format!("{l}:{c}"))
+        .collect();
+    println!(
+        "p991 N16 loss census: loss histogram (loss:curves) {}",
+        hist.join(" ")
+    );
+    let rhist: Vec<String> = root_hist
+        .iter()
+        .enumerate()
+        .filter(|(_, c)| **c > 0)
+        .map(|(l, c)| format!("{l}:{c}"))
+        .collect();
+    println!(
+        "p991 N16 loss census: event-root histogram (roots:curves) {}",
+        rhist.join(" ")
+    );
+    println!(
+        "p991 N16 loss census: max loss {max_loss} at a={max_loss_at:?}; structural zero-gain {structural_total}, 4-torsion zero-gain {four_torsion_total}, nonrational {nonrational}"
+    );
+    let max_ev: Vec<String> = max_loss_events
+        .iter()
+        .map(|(x, g)| format!("({},{g})", x.re))
+        .collect();
+    println!(
+        "p991 N16 loss census: max-loss event profile (root,gain) {}",
+        max_ev.join(" ")
+    );
+    let p0 = root_hist[0] as f64 / curves as f64;
+    println!(
+        "p991 N16 loss census: P(0 event roots) {p0:.3} vs Poisson exp(-{mean_roots:.3}) = {:.3}",
+        (-mean_roots).exp()
+    );
+    let mean_hits = locus_hits_total as f64 / curves as f64;
+    println!(
+        "p991 N16 loss census: locus model mean hits {mean_hits:.3} (degree sum/p = {:.3}), P(0 locus hits) {:.3}",
+        2916.0 / 991.0,
+        locus_zero_curves as f64 / curves as f64
+    );
+    println!(
+        "p991 N16 loss census: mean loss fraction of the 282-degree line template {:.2}%, max {:.2}%",
+        100.0 * mean_loss / 282.0,
+        100.0 * max_loss as f64 / 282.0
+    );
+    for tau in [0_usize, 6, 12, 18, 24, 30] {
+        let ok: usize = loss_hist[..=tau].iter().sum();
+        let q = 1.0 - ok as f64 / curves as f64;
+        println!(
+            "p991 N16 loss census: retry tau={tau}: P(loss>tau)={q:.4}, expected trials {:.4}",
+            1.0 / (1.0 - q)
+        );
+    }
 
     println!("replay_status=pass");
     println!("scope=toy split moduli p=191,239,991; small-modulus extra cancellations excluded");
