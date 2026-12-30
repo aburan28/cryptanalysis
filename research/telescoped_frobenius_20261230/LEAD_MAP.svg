@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+    </marker>
+    <style>
+      .title { font: 700 28px sans-serif; fill: #172033; }
+      .head { font: 700 18px sans-serif; fill: #172033; }
+      .body { font: 14px sans-serif; fill: #334155; }
+      .small { font: 12px sans-serif; fill: #475569; }
+      .box { stroke-width: 2; rx: 14; }
+      .arrow { stroke: #475569; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="760" fill="#f8fafc"/>
+  <text x="600" y="44" text-anchor="middle" class="title">Telescoped Frobenius decomposition: what survived measurement</text>
+  <text x="600" y="72" text-anchor="middle" class="small">Exact local traces are not yet an exact decomposition oracle · all results pcc:unverified</text>
+
+  <rect x="420" y="100" width="360" height="74" class="box" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="600" y="130" text-anchor="middle" class="head">Goal: exact box-weighted count N_m(R)</text>
+  <text x="600" y="154" text-anchor="middle" class="body">m=4 requires total cost strictly below B</text>
+
+  <path d="M500 174 L250 220" class="arrow"/>
+  <path d="M600 174 L600 220" class="arrow"/>
+  <path d="M700 174 L950 220" class="arrow"/>
+
+  <rect x="55" y="220" width="390" height="160" class="box" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="250" y="250" text-anchor="middle" class="head">Local trace family: retained</text>
+  <text x="250" y="280" text-anchor="middle" class="body">Generic L-degree 6; axes degree 3</text>
+  <text x="250" y="305" text-anchor="middle" class="body">Integral coefficients; later traces predicted</text>
+  <text x="250" y="330" text-anchor="middle" class="body">Target dependence through x(R)</text>
+  <text x="250" y="358" text-anchor="middle" class="small">Structural result, not an evaluator</text>
+
+  <rect x="405" y="220" width="390" height="160" class="box" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="600" y="250" text-anchor="middle" class="head">Primal and dual compression</text>
+  <text x="600" y="280" text-anchor="middle" class="body">rank(C) ≥ ||C||_F² / 4</text>
+  <text x="600" y="305" text-anchor="middle" class="body">Dual support: full in all five groups</text>
+  <text x="600" y="330" text-anchor="middle" class="body">Box identities verify; no cheap contraction</text>
+  <text x="600" y="358" text-anchor="middle" class="small">No sparse-dual or constant-rank shortcut</text>
+
+  <rect x="755" y="220" width="390" height="160" class="box" fill="#fef3c7" stroke="#d97706"/>
+  <text x="950" y="250" text-anchor="middle" class="head">Four-summand tensors</text>
+  <text x="950" y="280" text-anchor="middle" class="body">Single A_R: rank n+1</text>
+  <text x="950" y="305" text-anchor="middle" class="body">Explanation: intermediate-sum MITM</text>
+  <text x="950" y="330" text-anchor="middle" class="body">Target family: Kummer saturation</text>
+  <text x="950" y="358" text-anchor="middle" class="small">Even X=12 at p=101 reaches rank 52</text>
+
+  <path d="M250 380 L250 435" class="arrow"/>
+  <path d="M600 380 L600 435" class="arrow"/>
+  <path d="M950 380 L950 435" class="arrow"/>
+
+  <rect x="150" y="435" width="900" height="112" class="box" fill="#e2e8f0" stroke="#64748b"/>
+  <text x="600" y="468" text-anchor="middle" class="head">Common missing bridge</text>
+  <text x="600" y="496" text-anchor="middle" class="body">An explicit non-low-rank analytic telescoper for the Dirichlet-weighted family</text>
+  <text x="600" y="522" text-anchor="middle" class="body">Must bound basis, connection coefficients, p-adic precision, failed targets, and sub-box recovery</text>
+
+  <path d="M600 547 L600 598" class="arrow"/>
+  <rect x="280" y="598" width="640" height="92" class="box" fill="#f1f5f9" stroke="#475569"/>
+  <text x="600" y="632" text-anchor="middle" class="head">Current decision</text>
+  <text x="600" y="658" text-anchor="middle" class="body">No decomposition oracle, no end-to-end measurement, no ECDLP speedup</text>
+  <text x="600" y="680" text-anchor="middle" class="small">Open record: problems/telescoped-frobenius-telescoper.md</text>
+
+  <text x="600" y="728" text-anchor="middle" class="small">Corrections retained: axis boundary, second-target leading coefficient, and P1+P2+P3=O totals</text>
+</svg>

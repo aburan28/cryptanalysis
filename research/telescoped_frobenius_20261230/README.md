@@ -4,13 +4,23 @@ Status: draft research; all results `[pcc:unverified]`.
 
 ## Question
 
-Can additive-character trace families, group convolution, or low-rank configuration tensors yield a prime-field point-decomposition oracle cheaper than the established enumeration and meet-in-the-middle bounds?
+Can additive-character trace families, group convolution, or low-rank configuration tensors yield a prime-field point-decomposition oracle cheaper than established enumeration and meet-in-the-middle bounds?
 
-## Scope
+## Outcome
 
-This directory will retain a Rust-native replay, exact finite-field controls, a source-linked report, an explanatory diagram, and a combined PDF. The work is limited to toy curves and structural/complexity diagnostics. It does not implement or claim a Semaev/Nagao replacement algorithm, a Pollard-rho improvement, a production-curve attack, PCC standing, or literature-wide novelty.
+The generic two-summand local L-family has degree 6 (degree 3 on either coefficient axis) and nontrivial x(R)-dependence. The tested algorithmic compressions do not follow: dual support is full, two-summand rank has a linear Frobenius-mass lower bound, four-summand balanced low rank is intermediate-sum factorization, and the target family saturates the Kummer dimension even for small boxes. No Semaev/Nagao replacement algorithm, Pollard-rho improvement, production-curve attack, PCC standing, or literature-wide novelty claim is made.
 
-The report separates the positive fixed-rank local exponential-sum family from the negative dual-support, low-rank approximation, and Kummer-saturation results. The remaining obstruction is an explicit non-low-rank analytic telescoper with bounded total cost.
+## Artifacts
+
+- `REPORT.md`: construction, corrected measurements, proof and complexity boundaries.
+- `LEAD_MAP.svg`: explanatory route and obstruction map.
+- `REPORT.pdf`: report and map, produced by `render_report.py`.
+- `frobenius-results.txt`, `tensor-results.txt`: raw replay outputs.
+- `VALIDATION.md`: commands, environment, controls, corrections, and limitations.
+- `SHA256SUMS`: hashes of published source and evidence files.
+- `../../problems/telescoped-frobenius-telescoper.md`: remaining analytic-telescoper obstruction.
+
+Rust-native replay sources are `suite/examples/telescoped_frobenius_replay.rs` and `suite/examples/telescoped_tensor_replay.rs`. `render_report.py` is non-arithmetic document glue only.
 
 ## Administrative limitations
 
