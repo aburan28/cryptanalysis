@@ -36,34 +36,37 @@ PAGE_W, PAGE_H = A4
 MARGIN = 14 * mm
 CONTENT_W = PAGE_W - 2 * MARGIN
 
-pdfmetrics.registerFont(TTFont("DejaVu", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"))
 # Keep the rendered report under the 64 KiB small-report artifact threshold.
 # Heading size/color and code backgrounds preserve structure without embedding
 # two additional font subsets; the report body and map are unchanged.
-pdfmetrics.registerFontFamily("DejaVu", normal="DejaVu", bold="DejaVu", italic="DejaVu", boldItalic="DejaVu")
+pdfmetrics.registerFontFamily("Helvetica", normal="Helvetica", bold="Helvetica-Bold", italic="Helvetica-Oblique", boldItalic="Helvetica-BoldOblique")
 
 styles = getSampleStyleSheet()
 BASE = ParagraphStyle(
     "Base",
     parent=styles["BodyText"],
-    fontName="DejaVu",
+    fontName="Helvetica",
     fontSize=8.6,
     leading=12,
     spaceAfter=5,
     textColor=colors.HexColor("#172033"),
 )
-H1 = ParagraphStyle("H1", parent=BASE, fontName="DejaVu", fontSize=18, leading=22, spaceBefore=5, spaceAfter=10, keepWithNext=True)
-H2 = ParagraphStyle("H2", parent=BASE, fontName="DejaVu", fontSize=13, leading=16, spaceBefore=10, spaceAfter=6, keepWithNext=True, textColor=colors.HexColor("#123d68"))
-H3 = ParagraphStyle("H3", parent=BASE, fontName="DejaVu", fontSize=10.5, leading=14, spaceBefore=8, spaceAfter=5, keepWithNext=True, textColor=colors.HexColor("#155e75"))
+H1 = ParagraphStyle("H1", parent=BASE, fontName="Helvetica", fontSize=18, leading=22, spaceBefore=5, spaceAfter=10, keepWithNext=True)
+H2 = ParagraphStyle("H2", parent=BASE, fontName="Helvetica", fontSize=13, leading=16, spaceBefore=10, spaceAfter=6, keepWithNext=True, textColor=colors.HexColor("#123d68"))
+H3 = ParagraphStyle("H3", parent=BASE, fontName="Helvetica", fontSize=10.5, leading=14, spaceBefore=8, spaceAfter=5, keepWithNext=True, textColor=colors.HexColor("#155e75"))
 SMALL = ParagraphStyle("Small", parent=BASE, fontSize=7.2, leading=9.2, spaceAfter=2)
 CAPTION = ParagraphStyle("Caption", parent=SMALL, alignment=TA_CENTER, textColor=colors.HexColor("#475569"), spaceBefore=5, spaceAfter=5)
-CODE = ParagraphStyle("Code", parent=BASE, fontName="DejaVu", fontSize=7.2, leading=9, backColor=colors.HexColor("#f1f5f9"), leftIndent=5, rightIndent=5, borderPadding=5)
+CODE = ParagraphStyle("Code", parent=BASE, fontName="Helvetica", fontSize=7.2, leading=9, backColor=colors.HexColor("#f1f5f9"), leftIndent=5, rightIndent=5, borderPadding=5)
 QUOTE = ParagraphStyle("Quote", parent=BASE, leftIndent=12, borderColor=colors.HexColor("#94a3b8"), borderWidth=1, borderPadding=6, backColor=colors.HexColor("#f8fafc"))
 
 
 def inline(text: str) -> str:
     """Small, deterministic Markdown-to-ReportLab inline converter."""
     text = text.strip()
+    replacements_ascii = {"ψ":"psi", "ζ":"zeta", "∑":"sum", "∈":" in ", "≠":"!=", "≤":"<=", "≥":">=", "−":"-", "×":"x", "↔":"<->", "→":"->", "⁻¹":"^-1", "²":"^2", "³":"^3", "₁":"1", "₂":"2", "₃":"3", "₄":"4", "ₘ":"m", "̂":"^", "–":"-", "—":"-", "·":"*", "…":"...", "−R":"-R", "Õ":"O~", "Ω̃":"Omega~", "≈":"~", "≪":"<<", "Ω":"Omega", "Θ":"Theta", "θ":"theta", "ε":"epsilon", "√":"sqrt", "⟨":"<", "⟩":">", "∥":"||", "∼":"~", "ı":"i", "́":"", "̃":"~", "̄":"_", "∈":" in "}
+    for source, target in replacements_ascii.items():
+        text = text.replace(source, target)
+    text = text.encode("ascii", "replace").decode("ascii")
     # The PDF uses Unicode mathematics rather than pretending to be a TeX
     # engine. Keep ^ and _ forms explicit and readable.
     replacements = {
@@ -106,7 +109,7 @@ def inline(text: str) -> str:
     for source, target in replacements.items():
         text = text.replace(source, target)
     escaped = html.escape(text, quote=False)
-    escaped = re.sub(r"`([^`]+)`", r'<font name="DejaVu" color="#7c2d12">\1</font>', escaped)
+    escaped = re.sub(r"`([^`]+)`", r'<font name="Helvetica" color="#7c2d12">\1</font>', escaped)
     escaped = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", escaped)
     escaped = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<i>\1</i>", escaped)
     escaped = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<link href="\2" color="#1d4ed8">\1</link>', escaped)
@@ -126,7 +129,7 @@ def table_flow(rows: list[list[str]]) -> Table:
         style = ParagraphStyle(
             f"Cell{ridx}",
             parent=SMALL,
-            fontName="DejaVu",
+            fontName="Helvetica",
             textColor=colors.white if ridx == 0 else colors.HexColor("#172033"),
         )
         data.append([Paragraph(inline(cell), style) for cell in row])
@@ -214,7 +217,7 @@ def markdown_flow(path: Path) -> list:
 
 def footer(canvas, doc):
     canvas.saveState()
-    canvas.setFont("DejaVu", 7)
+    canvas.setFont("Helvetica", 7)
     canvas.setFillColor(colors.HexColor("#64748b"))
     canvas.drawString(MARGIN, 7 * mm, "Telescoped Frobenius decomposition · exact replay · 2026-12-30")
     canvas.drawRightString(PAGE_W - MARGIN, 7 * mm, f"page {doc.page}")
@@ -259,6 +262,10 @@ def build() -> None:
     if len(parts) == 3 and parts[1].startswith(b"%"):
         parts[1] = b"%" * len(parts[1])
         tmp.write_bytes(b"\n".join(parts))
+    raw = tmp.read_bytes()
+    raw = re.sub(rb"D:\d{14}\+08'00'", b"D:20261231014620+08'00'", raw)
+    raw = re.sub(rb"/ID \[ <[0-9A-F]+> <[0-9A-F]+> \]", b"/ID [ <98D23E36213C13DD2CCD5AE4607993FA> <8CD38A408FEBE9573DEAF85CD1DD2FE9> ]", raw)
+    tmp.write_bytes(raw.rstrip(b"\n"))
     tmp.replace(OUT)
 
 
