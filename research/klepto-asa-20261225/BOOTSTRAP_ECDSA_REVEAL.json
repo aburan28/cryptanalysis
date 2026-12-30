@@ -1,0 +1,6 @@
+{
+  "schema": "signature-only-bootstrap-seed-reveal-v1",
+  "seed_hex": "fe14a12ab0a80405608b2f1b65599e98f3257ba22b51ad4164a35a7387570653",
+  "seed_sha256": "b6b7da3e6bd0fc049d34f6a3842feb79c46ab7b3080aff29923227a05dc8d1c6",
+  "transcript_sha256": "ce963014f6b9f149a0be691ecf10a2adf8d39b7612d4cc26ee3ef5ef8b60c5bb"
+}

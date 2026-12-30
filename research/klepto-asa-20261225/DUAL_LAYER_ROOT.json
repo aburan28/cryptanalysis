@@ -1,0 +1,8 @@
+{
+  "schema": "dual-layer-root-v1",
+  "source_commit": "46c2be21b51881d603c59689d3717ed90d872b52",
+  "seed_sha256": "238f62cae0dc9fb3a8ba989343fda232d69dd63084b5db55275198cd50d37129",
+  "output_bytes": 71854,
+  "output_sha256": "994d5f66e48870f181be252cee4f38d3b290709b1ec34a8018aabbce3feb6e4f",
+  "frozen_at_utc": "2026-12-25T19:48:59Z"
+}
