@@ -1271,7 +1271,7 @@ fn mult_of(r: Field, roots: &[Field], mults: &[usize]) -> usize {
 
 fn curve_cubic_at(fp: Fp, a: Field, b: Field, r: Field) -> Field {
     let r3 = fp.mul(fp.mul(r, r), r);
-    fp.add(fp.add(r3, fp.mul(a, r), ), b)
+    fp.add(fp.add(r3, fp.mul(a, r)), b)
 }
 
 fn doubling_numerator(fp: Fp, a: Field, b: Field, r: Field) -> Field {
@@ -1994,7 +1994,7 @@ fn main() {
     let mult239 = [2_usize, 1, 2, 2, 1];
     for (u, other, stable_a) in [(70, 169, [2_u64, 3, 6, 7]), (169, 70, [2, 3, 6, 7])] {
         for a in stable_a {
-            let b = fp239.neg(fp239.mul(u, fp239.mul(u, u), a)));
+            let b = fp239.neg(fp239.mul(u, fp239.add(fp239.mul(u, u), a)));
             let mut expected = generic_gcd_template(fp239, a, b, &roots239, &mult239, Some(u));
             expected =
                 polynomial_multiply(fp239, &expected, &replacement_interior(fp239, other, a, b));
@@ -2010,7 +2010,7 @@ fn main() {
     }
     for u in [1, 238] {
         for a in 1..=3 {
-            let b = fp239.neg(fp239.mul(u, fp239.mul(u, u), a)));
+            let b = fp239.neg(fp239.mul(u, fp239.add(fp239.mul(u, u), a)));
             let mut expected = generic_gcd_template(fp239, a, b, &roots239, &mult239, Some(u));
             expected = polynomial_multiply(fp239, &expected, &replacement_endpoint(fp239, u, a, b));
             assert_profile(
