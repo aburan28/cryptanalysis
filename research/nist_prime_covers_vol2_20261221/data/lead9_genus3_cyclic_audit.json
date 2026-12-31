@@ -1,0 +1,351 @@
+{
+  "summary": {
+    "n_instances": 16,
+    "p_1_mod_3_count": 4,
+    "p_1_mod_3_mean_lift_rate": 0.3519,
+    "p_2_mod_3_count": 12,
+    "p_2_mod_3_mean_lift_rate": 0.9992,
+    "total_hits_on_E": 2701,
+    "total_hits_lifted_C3": 2428,
+    "elapsed_sec": 0.58,
+    "evidence_taxonomy": "DOMINATED_MECHANISM / SCOPED_NEGATIVE (genus-3 cyclic deg-3 lift rate matches exact 1/3 for p=1 mod 3 and 1.0 for p=2 mod 3; lifting imposes a strict subset filter on E(F_p) relations with zero smoothness enhancement)"
+  },
+  "instances": [
+    {
+      "p_mod_3": 2,
+      "B": 38,
+      "n_samples": 2000,
+      "obs_lift_rate": 0.998,
+      "expected_lift_rate": 1.0,
+      "hits_on_E": 221,
+      "hits_lifted_C3": 221,
+      "ops": {
+        "M": 139037,
+        "S": 85365,
+        "A": 296054,
+        "I": 51675,
+        "L": 87,
+        "R": 39,
+        "M_eq": 1774856.7
+      },
+      "rung_bits": 10,
+      "p": 641,
+      "b": 1
+    },
+    {
+      "p_mod_3": 2,
+      "B": 38,
+      "n_samples": 2000,
+      "obs_lift_rate": 0.9985,
+      "expected_lift_rate": 1.0,
+      "hits_on_E": 239,
+      "hits_lifted_C3": 239,
+      "ops": {
+        "M": 139571,
+        "S": 85667,
+        "A": 297282,
+        "I": 51906,
+        "L": 87,
+        "R": 39,
+        "M_eq": 1782623.7
+      },
+      "rung_bits": 10,
+      "p": 641,
+      "b": 1
+    },
+    {
+      "p_mod_3": 2,
+      "B": 36,
+      "n_samples": 2000,
+      "obs_lift_rate": 0.9985,
+      "expected_lift_rate": 1.0,
+      "hits_on_E": 258,
+      "hits_lifted_C3": 258,
+      "ops": {
+        "M": 137372,
+        "S": 84329,
+        "A": 292500,
+        "I": 51045,
+        "L": 66,
+        "R": 37,
+        "M_eq": 1752910.2
+      },
+      "rung_bits": 10,
+      "p": 587,
+      "b": 9
+    },
+    {
+      "p_mod_3": 2,
+      "B": 36,
+      "n_samples": 2000,
+      "obs_lift_rate": 0.999,
+      "expected_lift_rate": 1.0,
+      "hits_on_E": 244,
+      "hits_lifted_C3": 244,
+      "ops": {
+        "M": 137564,
+        "S": 84445,
+        "A": 292918,
+        "I": 51120,
+        "L": 66,
+        "R": 37,
+        "M_eq": 1755465.9
+      },
+      "rung_bits": 10,
+      "p": 587,
+      "b": 9
+    },
+    {
+      "p_mod_3": 2,
+      "B": 44,
+      "n_samples": 2000,
+      "obs_lift_rate": 0.9985,
+      "expected_lift_rate": 1.0,
+      "hits_on_E": 194,
+      "hits_lifted_C3": 194,
+      "ops": {
+        "M": 145667,
+        "S": 89470,
+        "A": 310257,
+        "I": 54199,
+        "L": 93,
+        "R": 45,
+        "M_eq": 1861470.85
+      },
+      "rung_bits": 10,
+      "p": 881,
+      "b": 36
+    },
+    {
+      "p_mod_3": 2,
+      "B": 44,
+      "n_samples": 2000,
+      "obs_lift_rate": 1.0,
+      "expected_lift_rate": 1.0,
+      "hits_on_E": 205,
+      "hits_lifted_C3": 205,
+      "ops": {
+        "M": 146531,
+        "S": 90003,
+        "A": 312108,
+        "I": 54527,
+        "L": 93,
+        "R": 45,
+        "M_eq": 1872693.8
+      },
+      "rung_bits": 10,
+      "p": 881,
+      "b": 36
+    },
+    {
+      "p_mod_3": 1,
+      "B": 39,
+      "n_samples": 2000,
+      "obs_lift_rate": 0.3745,
+      "expected_lift_rate": 0.3333,
+      "hits_on_E": 223,
+      "hits_lifted_C3": 142,
+      "ops": {
+        "M": 140547,
+        "S": 86338,
+        "A": 299169,
+        "I": 52209,
+        "L": 2467,
+        "R": 71,
+        "M_eq": 1829980.85
+      },
+      "rung_bits": 10,
+      "p": 709,
+      "b": 9
+    },
+    {
+      "p_mod_3": 1,
+      "B": 39,
+      "n_samples": 2000,
+      "obs_lift_rate": 0.3735,
+      "expected_lift_rate": 0.3333,
+      "hits_on_E": 237,
+      "hits_lifted_C3": 139,
+      "ops": {
+        "M": 140296,
+        "S": 86166,
+        "A": 298679,
+        "I": 52129,
+        "L": 2485,
+        "R": 71,
+        "M_eq": 1827437.75
+      },
+      "rung_bits": 10,
+      "p": 709,
+      "b": 9
+    },
+    {
+      "p_mod_3": 2,
+      "B": 88,
+      "n_samples": 2000,
+      "obs_lift_rate": 0.9995,
+      "expected_lift_rate": 1.0,
+      "hits_on_E": 112,
+      "hits_lifted_C3": 112,
+      "ops": {
+        "M": 178201,
+        "S": 109795,
+        "A": 379414,
+        "I": 66406,
+        "L": 188,
+        "R": 89,
+        "M_eq": 2282677.7
+      },
+      "rung_bits": 12,
+      "p": 3581,
+      "b": 8
+    },
+    {
+      "p_mod_3": 2,
+      "B": 88,
+      "n_samples": 2000,
+      "obs_lift_rate": 1.0,
+      "expected_lift_rate": 1.0,
+      "hits_on_E": 91,
+      "hits_lifted_C3": 91,
+      "ops": {
+        "M": 178458,
+        "S": 109963,
+        "A": 379936,
+        "I": 66494,
+        "L": 188,
+        "R": 89,
+        "M_eq": 2285735.2
+      },
+      "rung_bits": 12,
+      "p": 3581,
+      "b": 8
+    },
+    {
+      "p_mod_3": 2,
+      "B": 76,
+      "n_samples": 2000,
+      "obs_lift_rate": 1.0,
+      "expected_lift_rate": 1.0,
+      "hits_on_E": 126,
+      "hits_lifted_C3": 126,
+      "ops": {
+        "M": 171954,
+        "S": 105928,
+        "A": 366025,
+        "I": 64025,
+        "L": 162,
+        "R": 77,
+        "M_eq": 2200487.65
+      },
+      "rung_bits": 12,
+      "p": 2621,
+      "b": 6
+    },
+    {
+      "p_mod_3": 2,
+      "B": 76,
+      "n_samples": 2000,
+      "obs_lift_rate": 0.9995,
+      "expected_lift_rate": 1.0,
+      "hits_on_E": 102,
+      "hits_lifted_C3": 102,
+      "ops": {
+        "M": 172676,
+        "S": 106393,
+        "A": 367520,
+        "I": 64283,
+        "L": 162,
+        "R": 77,
+        "M_eq": 2209396.4
+      },
+      "rung_bits": 12,
+      "p": 2621,
+      "b": 6
+    },
+    {
+      "p_mod_3": 2,
+      "B": 76,
+      "n_samples": 2000,
+      "obs_lift_rate": 0.9995,
+      "expected_lift_rate": 1.0,
+      "hits_on_E": 112,
+      "hits_lifted_C3": 112,
+      "ops": {
+        "M": 171745,
+        "S": 105835,
+        "A": 365470,
+        "I": 63910,
+        "L": 147,
+        "R": 77,
+        "M_eq": 2196501.5
+      },
+      "rung_bits": 12,
+      "p": 2657,
+      "b": 25
+    },
+    {
+      "p_mod_3": 2,
+      "B": 76,
+      "n_samples": 2000,
+      "obs_lift_rate": 0.999,
+      "expected_lift_rate": 1.0,
+      "hits_on_E": 109,
+      "hits_lifted_C3": 109,
+      "ops": {
+        "M": 171054,
+        "S": 105405,
+        "A": 363998,
+        "I": 63650,
+        "L": 147,
+        "R": 77,
+        "M_eq": 2187592.9
+      },
+      "rung_bits": 12,
+      "p": 2657,
+      "b": 25
+    },
+    {
+      "p_mod_3": 1,
+      "B": 82,
+      "n_samples": 2000,
+      "obs_lift_rate": 0.325,
+      "expected_lift_rate": 0.3333,
+      "hits_on_E": 109,
+      "hits_lifted_C3": 62,
+      "ops": {
+        "M": 175408,
+        "S": 108082,
+        "A": 373381,
+        "I": 65326,
+        "L": 2689,
+        "R": 160,
+        "M_eq": 2285457.65
+      },
+      "rung_bits": 12,
+      "p": 3061,
+      "b": 27
+    },
+    {
+      "p_mod_3": 1,
+      "B": 82,
+      "n_samples": 2000,
+      "obs_lift_rate": 0.3345,
+      "expected_lift_rate": 0.3333,
+      "hits_on_E": 119,
+      "hits_lifted_C3": 72,
+      "ops": {
+        "M": 175420,
+        "S": 108050,
+        "A": 373523,
+        "I": 65369,
+        "L": 2699,
+        "R": 160,
+        "M_eq": 2286891.15
+      },
+      "rung_bits": 12,
+      "p": 3061,
+      "b": 27
+    }
+  ]
+}

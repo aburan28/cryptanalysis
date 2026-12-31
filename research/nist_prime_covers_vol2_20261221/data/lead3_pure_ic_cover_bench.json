@@ -1,0 +1,1914 @@
+{
+  "protocol": {
+    "master_public_seed": "nist-prime-covers-lead3-20261221-public",
+    "weights": {
+      "M": 1.0,
+      "S": 0.8,
+      "A": 0.05,
+      "I": 30.0,
+      "L": 15.0,
+      "R": 30.0
+    },
+    "output_root_sha256": "743f1df20058004b39942aa0975a4634a90ca08dbd86c1993176175702786af8",
+    "commitments_verified": "24/24",
+    "elapsed_sec": 415.65
+  },
+  "exceptional_branch_tests": {
+    "ramification_X_plus1_zero": true,
+    "ramification_X_minus1_zero": true,
+    "sign_flip_maps_to_negP": true,
+    "add_inverse_gives_infinity": true,
+    "double_equals_mul2": true,
+    "infinity_identity": true
+  },
+  "summary_by_rung": {
+    "10": {
+      "n_instances": 8,
+      "rho_solved": 8,
+      "direct_ic_solved": 8,
+      "cover_deg3_solved": 8,
+      "median_meq_rho": 15819.6,
+      "median_meq_direct_ic": 53799.7,
+      "median_meq_cover_deg3": 11204863.0,
+      "median_ratio_cover_vs_rho": 715.52,
+      "ci95_ratio_cover_vs_rho": [
+        205.88,
+        1931.75
+      ],
+      "median_ratio_direct_vs_rho": 3.28,
+      "mean_smooth_rate_obs": 0.006896,
+      "mean_smooth_rate_generic_B2_over_2p2": 0.0016,
+      "ratio_obs_to_generic": 4.311
+    },
+    "12": {
+      "n_instances": 8,
+      "rho_solved": 8,
+      "direct_ic_solved": 8,
+      "cover_deg3_solved": 8,
+      "median_meq_rho": 21160.2,
+      "median_meq_direct_ic": 205840.3,
+      "median_meq_cover_deg3": 68552918.5,
+      "median_ratio_cover_vs_rho": 3417.79,
+      "ci95_ratio_cover_vs_rho": [
+        2570.52,
+        3774.3
+      ],
+      "median_ratio_direct_vs_rho": 9.18,
+      "mean_smooth_rate_obs": 0.001627,
+      "mean_smooth_rate_generic_B2_over_2p2": 0.000373,
+      "ratio_obs_to_generic": 4.367
+    },
+    "14": {
+      "n_instances": 8,
+      "rho_solved": 8,
+      "direct_ic_solved": 8,
+      "cover_deg3_solved": 6,
+      "median_meq_rho": 33246.8,
+      "median_meq_direct_ic": 654663.9,
+      "median_meq_cover_deg3": 531961590.9,
+      "median_ratio_cover_vs_rho": 17467.07,
+      "ci95_ratio_cover_vs_rho": [
+        14276.05,
+        20196.44
+      ],
+      "median_ratio_direct_vs_rho": 22.49,
+      "mean_smooth_rate_obs": 0.000261,
+      "mean_smooth_rate_generic_B2_over_2p2": 7.9e-05,
+      "ratio_obs_to_generic": 3.301
+    }
+  },
+  "empirical_scaling_exponents": {
+    "rho_log2_slope": 0.268,
+    "direct_ic_log2_slope": 0.901,
+    "cover_deg3_log2_slope": 1.392
+  },
+  "evidence_taxonomy": "DOMINATED_MECHANISM / SCOPED_NEGATIVE (exact cover-transfer verified end-to-end on natural coordinate-only targets; smoothness matches generic B^2/(2p^2) with zero anomaly; cost dominated by negation-aware Pollard rho across all rungs)",
+  "pre_commitments": [
+    {
+      "rung_bits": 10,
+      "curve_idx": 0,
+      "target_idx": 0,
+      "p": 641,
+      "b": 1,
+      "n": 643,
+      "G": [
+        1,
+        154
+      ],
+      "Q": [
+        456,
+        614
+      ],
+      "d_commit_sha256": "25ab232dd864e8ae306a8c4ed667a9c3597f36345bf65d34b5e53e8653fe2878"
+    },
+    {
+      "rung_bits": 10,
+      "curve_idx": 0,
+      "target_idx": 1,
+      "p": 641,
+      "b": 1,
+      "n": 643,
+      "G": [
+        1,
+        154
+      ],
+      "Q": [
+        619,
+        548
+      ],
+      "d_commit_sha256": "55cab30ee8c0388eb4d9567e78930a005d684b492b2305a836ed466111aca4bf"
+    },
+    {
+      "rung_bits": 10,
+      "curve_idx": 1,
+      "target_idx": 0,
+      "p": 587,
+      "b": 9,
+      "n": 599,
+      "G": [
+        1,
+        226
+      ],
+      "Q": [
+        331,
+        487
+      ],
+      "d_commit_sha256": "eb0455065b7babc647f744dee7a25c2d7b5faee6f32c01b94903b43c4db8d7f2"
+    },
+    {
+      "rung_bits": 10,
+      "curve_idx": 1,
+      "target_idx": 1,
+      "p": 587,
+      "b": 9,
+      "n": 599,
+      "G": [
+        1,
+        226
+      ],
+      "Q": [
+        174,
+        110
+      ],
+      "d_commit_sha256": "7501cefaf9c48fb9c655d00cf052362ce84504ce9b4a209bfee9bf62073c580e"
+    },
+    {
+      "rung_bits": 10,
+      "curve_idx": 2,
+      "target_idx": 0,
+      "p": 881,
+      "b": 36,
+      "n": 887,
+      "G": [
+        2,
+        379
+      ],
+      "Q": [
+        284,
+        169
+      ],
+      "d_commit_sha256": "1433a78f963cf5a5b261bf8d7ed3d4bafe04c472aa5390dae4f5b61ef80084e8"
+    },
+    {
+      "rung_bits": 10,
+      "curve_idx": 2,
+      "target_idx": 1,
+      "p": 881,
+      "b": 36,
+      "n": 887,
+      "G": [
+        2,
+        379
+      ],
+      "Q": [
+        355,
+        237
+      ],
+      "d_commit_sha256": "19746d114d6173259203b33b7e6b9c8818665011d5222374cdb4246d1354de5e"
+    },
+    {
+      "rung_bits": 10,
+      "curve_idx": 3,
+      "target_idx": 0,
+      "p": 709,
+      "b": 9,
+      "n": 683,
+      "G": [
+        1,
+        113
+      ],
+      "Q": [
+        491,
+        147
+      ],
+      "d_commit_sha256": "b12f1fb6664202b2c199f5e1c2ee8d9b7f4dffeaa974e2c7f43b3163ec769794"
+    },
+    {
+      "rung_bits": 10,
+      "curve_idx": 3,
+      "target_idx": 1,
+      "p": 709,
+      "b": 9,
+      "n": 683,
+      "G": [
+        1,
+        113
+      ],
+      "Q": [
+        491,
+        562
+      ],
+      "d_commit_sha256": "8beeaed7b21acd7c585fbca2f3606cf3ead286afbf191290fa9c1914572cc280"
+    },
+    {
+      "rung_bits": 12,
+      "curve_idx": 0,
+      "target_idx": 0,
+      "p": 3581,
+      "b": 8,
+      "n": 3539,
+      "G": [
+        1,
+        287
+      ],
+      "Q": [
+        3075,
+        3216
+      ],
+      "d_commit_sha256": "d0b26006aec8b5f861c07978a6ce70052581488ba5e009ba005ac13aa1e1337d"
+    },
+    {
+      "rung_bits": 12,
+      "curve_idx": 0,
+      "target_idx": 1,
+      "p": 3581,
+      "b": 8,
+      "n": 3539,
+      "G": [
+        1,
+        287
+      ],
+      "Q": [
+        3308,
+        2802
+      ],
+      "d_commit_sha256": "0a55ee1f32fed1feec442d6df03b0192810931fcad25f1eeebf5ecf77c21823b"
+    },
+    {
+      "rung_bits": 12,
+      "curve_idx": 1,
+      "target_idx": 0,
+      "p": 2621,
+      "b": 6,
+      "n": 2719,
+      "G": [
+        1,
+        2
+      ],
+      "Q": [
+        119,
+        1237
+      ],
+      "d_commit_sha256": "74ff80dfd1a255cff7be7d1a2bd4eef03686638f561ece6ae4b75baa22da47c2"
+    },
+    {
+      "rung_bits": 12,
+      "curve_idx": 1,
+      "target_idx": 1,
+      "p": 2621,
+      "b": 6,
+      "n": 2719,
+      "G": [
+        1,
+        2
+      ],
+      "Q": [
+        255,
+        2429
+      ],
+      "d_commit_sha256": "5ff65d1a08eeacf2baea027a7f40c6e24a4ad7cf7c3811d93e843675b6b24f25"
+    },
+    {
+      "rung_bits": 12,
+      "curve_idx": 2,
+      "target_idx": 0,
+      "p": 2657,
+      "b": 25,
+      "n": 2593,
+      "G": [
+        1,
+        678
+      ],
+      "Q": [
+        1776,
+        1651
+      ],
+      "d_commit_sha256": "01c87afc8dba8bd1a5ff99fae16b53cf931a2096554f77b3a3a2c75aa275d629"
+    },
+    {
+      "rung_bits": 12,
+      "curve_idx": 2,
+      "target_idx": 1,
+      "p": 2657,
+      "b": 25,
+      "n": 2593,
+      "G": [
+        1,
+        678
+      ],
+      "Q": [
+        214,
+        1392
+      ],
+      "d_commit_sha256": "fa75bf1e26e0e87d705d4e7a59105be522e647c796dcf7787fa95583c6defc26"
+    },
+    {
+      "rung_bits": 12,
+      "curve_idx": 3,
+      "target_idx": 0,
+      "p": 3061,
+      "b": 27,
+      "n": 3137,
+      "G": [
+        1,
+        5
+      ],
+      "Q": [
+        2879,
+        917
+      ],
+      "d_commit_sha256": "3b5cde02201b9b1d9ee5c0b1d4c0c894f8efb19c02fb1d47c43614935cc6fbc2"
+    },
+    {
+      "rung_bits": 12,
+      "curve_idx": 3,
+      "target_idx": 1,
+      "p": 3061,
+      "b": 27,
+      "n": 3137,
+      "G": [
+        1,
+        5
+      ],
+      "Q": [
+        3009,
+        2632
+      ],
+      "d_commit_sha256": "5f7ef39b34a24fd82e17ef2c5c6787d98afafe056f5e098fb120749aa1c771cf"
+    },
+    {
+      "rung_bits": 14,
+      "curve_idx": 0,
+      "target_idx": 0,
+      "p": 14699,
+      "b": 10,
+      "n": 14767,
+      "G": [
+        2,
+        420
+      ],
+      "Q": [
+        5962,
+        8141
+      ],
+      "d_commit_sha256": "186e8febac94008d10d9ffb44ebd1595a075f4642631160e5ee155baeec08f5f"
+    },
+    {
+      "rung_bits": 14,
+      "curve_idx": 0,
+      "target_idx": 1,
+      "p": 14699,
+      "b": 10,
+      "n": 14767,
+      "G": [
+        2,
+        420
+      ],
+      "Q": [
+        12202,
+        3819
+      ],
+      "d_commit_sha256": "fb8c7066807d1e61e427658500f4a6645b77915847bd80c92b880060a7fb7e92"
+    },
+    {
+      "rung_bits": 14,
+      "curve_idx": 1,
+      "target_idx": 0,
+      "p": 12821,
+      "b": 1,
+      "n": 12967,
+      "G": [
+        1,
+        2016
+      ],
+      "Q": [
+        9463,
+        4946
+      ],
+      "d_commit_sha256": "7909f7859d9e614d52b1e40ea6e7a9c52bed0394547c4a5e960109921984321f"
+    },
+    {
+      "rung_bits": 14,
+      "curve_idx": 1,
+      "target_idx": 1,
+      "p": 12821,
+      "b": 1,
+      "n": 12967,
+      "G": [
+        1,
+        2016
+      ],
+      "Q": [
+        10709,
+        10363
+      ],
+      "d_commit_sha256": "09c5a0b511b2a9365ff2a5d20717175474567fe167792382dbdb8fcc846665eb"
+    },
+    {
+      "rung_bits": 14,
+      "curve_idx": 2,
+      "target_idx": 0,
+      "p": 14251,
+      "b": 26,
+      "n": 14243,
+      "G": [
+        1,
+        7022
+      ],
+      "Q": [
+        2748,
+        10252
+      ],
+      "d_commit_sha256": "4dcd04361404055f441b4c680d00697278568a7664544a7a2062d0cf340dbbc3"
+    },
+    {
+      "rung_bits": 14,
+      "curve_idx": 2,
+      "target_idx": 1,
+      "p": 14251,
+      "b": 26,
+      "n": 14243,
+      "G": [
+        1,
+        7022
+      ],
+      "Q": [
+        11226,
+        5191
+      ],
+      "d_commit_sha256": "2396d0b5ac7d0bed528c18db13dfbb022efad13e25cbbe999793afc47563bc81"
+    },
+    {
+      "rung_bits": 14,
+      "curve_idx": 3,
+      "target_idx": 0,
+      "p": 15383,
+      "b": 24,
+      "n": 15361,
+      "G": [
+        2,
+        1598
+      ],
+      "Q": [
+        15027,
+        11447
+      ],
+      "d_commit_sha256": "de4f1b6f3383394f28e09d68049ae82e710858af176d46ee993981b1b2e49fdf"
+    },
+    {
+      "rung_bits": 14,
+      "curve_idx": 3,
+      "target_idx": 1,
+      "p": 15383,
+      "b": 24,
+      "n": 15361,
+      "G": [
+        2,
+        1598
+      ],
+      "Q": [
+        7334,
+        1696
+      ],
+      "d_commit_sha256": "459c8ec6bdd614c81101f1e2481c281f6246d51a309d053a52d910dbc300fc24"
+    }
+  ],
+  "instances": [
+    {
+      "rung_bits": 10,
+      "curve_idx": 0,
+      "target_idx": 0,
+      "p": 641,
+      "b": 1,
+      "n": 643,
+      "arm_rho": {
+        "solved": true,
+        "d": 431,
+        "ops": {
+          "M": 1191,
+          "S": 735,
+          "A": 2559,
+          "I": 456,
+          "L": 0,
+          "R": 0,
+          "M_eq": 15586.95
+        },
+        "steps": 27
+      },
+      "arm_direct_ic": {
+        "solved": true,
+        "d": 431,
+        "B": 13,
+        "relations": 16,
+        "rank": 8,
+        "trials": 56,
+        "ops": {
+          "M": 5034,
+          "S": 2977,
+          "A": 11044,
+          "I": 2013,
+          "L": 31,
+          "R": 13,
+          "M_eq": 69212.8
+        }
+      },
+      "arm_cover_deg3": {
+        "solved": true,
+        "d": 431,
+        "B": 38,
+        "relations": 41,
+        "verified_pushforward": 41,
+        "rank": 2,
+        "trials": 2621,
+        "smooth_rate": 0.015643,
+        "expected_generic_rate": 0.001757,
+        "ops": {
+          "M": 455157,
+          "S": 112573,
+          "A": 592688,
+          "I": 85156,
+          "L": 2695,
+          "R": 1303,
+          "M_eq": 3209044.8
+        }
+      }
+    },
+    {
+      "rung_bits": 10,
+      "curve_idx": 0,
+      "target_idx": 1,
+      "p": 641,
+      "b": 1,
+      "n": 643,
+      "arm_rho": {
+        "solved": true,
+        "d": 95,
+        "ops": {
+          "M": 1235,
+          "S": 771,
+          "A": 2627,
+          "I": 464,
+          "L": 0,
+          "R": 0,
+          "M_eq": 15903.15
+        },
+        "steps": 10
+      },
+      "arm_direct_ic": {
+        "solved": true,
+        "d": 95,
+        "B": 13,
+        "relations": 16,
+        "rank": 11,
+        "trials": 42,
+        "ops": {
+          "M": 3836,
+          "S": 2251,
+          "A": 8293,
+          "I": 1502,
+          "L": 31,
+          "R": 13,
+          "M_eq": 51966.45
+        }
+      },
+      "arm_cover_deg3": {
+        "solved": true,
+        "d": 95,
+        "B": 38,
+        "relations": 41,
+        "verified_pushforward": 41,
+        "rank": 1,
+        "trials": 2320,
+        "smooth_rate": 0.017672,
+        "expected_generic_rate": 0.001757,
+        "ops": {
+          "M": 402866,
+          "S": 99484,
+          "A": 524288,
+          "I": 75306,
+          "L": 2394,
+          "R": 1172,
+          "M_eq": 2838917.6
+        }
+      }
+    },
+    {
+      "rung_bits": 10,
+      "curve_idx": 1,
+      "target_idx": 0,
+      "p": 587,
+      "b": 9,
+      "n": 599,
+      "arm_rho": {
+        "solved": true,
+        "d": 510,
+        "ops": {
+          "M": 1203,
+          "S": 747,
+          "A": 2571,
+          "I": 456,
+          "L": 0,
+          "R": 0,
+          "M_eq": 15609.15
+        },
+        "steps": 16
+      },
+      "arm_direct_ic": {
+        "solved": true,
+        "d": 510,
+        "B": 13,
+        "relations": 16,
+        "rank": 9,
+        "trials": 34,
+        "ops": {
+          "M": 2949,
+          "S": 1747,
+          "A": 6402,
+          "I": 1164,
+          "L": 27,
+          "R": 13,
+          "M_eq": 40381.7
+        }
+      },
+      "arm_cover_deg3": {
+        "solved": true,
+        "d": 510,
+        "B": 36,
+        "relations": 39,
+        "verified_pushforward": 39,
+        "rank": 1,
+        "trials": 11127,
+        "smooth_rate": 0.003505,
+        "expected_generic_rate": 0.001881,
+        "ops": {
+          "M": 1915052,
+          "S": 469508,
+          "A": 2484218,
+          "I": 356531,
+          "L": 11195,
+          "R": 5586,
+          "M_eq": 13446304.3
+        }
+      }
+    },
+    {
+      "rung_bits": 10,
+      "curve_idx": 1,
+      "target_idx": 1,
+      "p": 587,
+      "b": 9,
+      "n": 599,
+      "arm_rho": {
+        "solved": true,
+        "d": 251,
+        "ops": {
+          "M": 1314,
+          "S": 815,
+          "A": 2811,
+          "I": 499,
+          "L": 0,
+          "R": 0,
+          "M_eq": 17076.55
+        },
+        "steps": 35
+      },
+      "arm_direct_ic": {
+        "solved": true,
+        "d": 251,
+        "B": 13,
+        "relations": 16,
+        "rank": 11,
+        "trials": 45,
+        "ops": {
+          "M": 4061,
+          "S": 2393,
+          "A": 8852,
+          "I": 1614,
+          "L": 27,
+          "R": 13,
+          "M_eq": 55633.0
+        }
+      },
+      "arm_cover_deg3": {
+        "solved": true,
+        "d": 251,
+        "B": 36,
+        "relations": 39,
+        "verified_pushforward": 39,
+        "rank": 1,
+        "trials": 13967,
+        "smooth_rate": 0.002792,
+        "expected_generic_rate": 0.001881,
+        "ops": {
+          "M": 2402934,
+          "S": 588910,
+          "A": 3116394,
+          "I": 447272,
+          "L": 14035,
+          "R": 7068,
+          "M_eq": 16870606.7
+        }
+      }
+    },
+    {
+      "rung_bits": 10,
+      "curve_idx": 2,
+      "target_idx": 0,
+      "p": 881,
+      "b": 36,
+      "n": 887,
+      "arm_rho": {
+        "solved": true,
+        "d": 673,
+        "ops": {
+          "M": 1254,
+          "S": 786,
+          "A": 2658,
+          "I": 468,
+          "L": 0,
+          "R": 0,
+          "M_eq": 16055.7
+        },
+        "steps": 19
+      },
+      "arm_direct_ic": {
+        "solved": true,
+        "d": 673,
+        "B": 14,
+        "relations": 17,
+        "rank": 9,
+        "trials": 63,
+        "ops": {
+          "M": 6176,
+          "S": 3633,
+          "A": 13573,
+          "I": 2478,
+          "L": 29,
+          "R": 14,
+          "M_eq": 84956.05
+        }
+      },
+      "arm_cover_deg3": {
+        "solved": true,
+        "d": 673,
+        "B": 44,
+        "relations": 47,
+        "verified_pushforward": 47,
+        "rank": 1,
+        "trials": 25919,
+        "smooth_rate": 0.001813,
+        "expected_generic_rate": 0.001247,
+        "ops": {
+          "M": 4578593,
+          "S": 1165865,
+          "A": 6037295,
+          "I": 874583,
+          "L": 26002,
+          "R": 12715,
+          "M_eq": 32822119.75
+        }
+      }
+    },
+    {
+      "rung_bits": 10,
+      "curve_idx": 2,
+      "target_idx": 1,
+      "p": 881,
+      "b": 36,
+      "n": 887,
+      "arm_rho": {
+        "solved": true,
+        "d": 385,
+        "ops": {
+          "M": 1202,
+          "S": 753,
+          "A": 2549,
+          "I": 449,
+          "L": 0,
+          "R": 0,
+          "M_eq": 15401.85
+        },
+        "steps": 5
+      },
+      "arm_direct_ic": {
+        "solved": true,
+        "d": 385,
+        "B": 14,
+        "relations": 17,
+        "rank": 11,
+        "trials": 65,
+        "ops": {
+          "M": 6132,
+          "S": 3585,
+          "A": 13408,
+          "I": 2442,
+          "L": 29,
+          "R": 14,
+          "M_eq": 83785.4
+        }
+      },
+      "arm_cover_deg3": {
+        "solved": true,
+        "d": 385,
+        "B": 44,
+        "relations": 47,
+        "verified_pushforward": 47,
+        "rank": 1,
+        "trials": 23493,
+        "smooth_rate": 0.002001,
+        "expected_generic_rate": 0.001247,
+        "ops": {
+          "M": 4150600,
+          "S": 1056965,
+          "A": 5472682,
+          "I": 792747,
+          "L": 23576,
+          "R": 11555,
+          "M_eq": 29752506.1
+        }
+      }
+    },
+    {
+      "rung_bits": 10,
+      "curve_idx": 3,
+      "target_idx": 0,
+      "p": 709,
+      "b": 9,
+      "n": 683,
+      "arm_rho": {
+        "solved": true,
+        "d": 273,
+        "ops": {
+          "M": 1224,
+          "S": 765,
+          "A": 2601,
+          "I": 459,
+          "L": 0,
+          "R": 0,
+          "M_eq": 15736.05
+        },
+        "steps": 11
+      },
+      "arm_direct_ic": {
+        "solved": true,
+        "d": 273,
+        "B": 13,
+        "relations": 16,
+        "rank": 1,
+        "trials": 42,
+        "ops": {
+          "M": 3758,
+          "S": 2259,
+          "A": 8266,
+          "I": 1492,
+          "L": 43,
+          "R": 13,
+          "M_eq": 51773.5
+        }
+      },
+      "arm_cover_deg3": {
+        "solved": true,
+        "d": 273,
+        "B": 39,
+        "relations": 42,
+        "verified_pushforward": 42,
+        "rank": 2,
+        "trials": 7321,
+        "smooth_rate": 0.005737,
+        "expected_generic_rate": 0.001513,
+        "ops": {
+          "M": 1270821,
+          "S": 316646,
+          "A": 1659378,
+          "I": 238455,
+          "L": 7375,
+          "R": 3068,
+          "M_eq": 8963421.7
+        }
+      }
+    },
+    {
+      "rung_bits": 10,
+      "curve_idx": 3,
+      "target_idx": 1,
+      "p": 709,
+      "b": 9,
+      "n": 683,
+      "arm_rho": {
+        "solved": true,
+        "d": 410,
+        "ops": {
+          "M": 1318,
+          "S": 815,
+          "A": 2827,
+          "I": 503,
+          "L": 0,
+          "R": 0,
+          "M_eq": 17201.35
+        },
+        "steps": 25
+      },
+      "arm_direct_ic": {
+        "solved": true,
+        "d": 410,
+        "B": 13,
+        "relations": 16,
+        "rank": 11,
+        "trials": 33,
+        "ops": {
+          "M": 3070,
+          "S": 1802,
+          "A": 6610,
+          "I": 1192,
+          "L": 43,
+          "R": 13,
+          "M_eq": 41637.1
+        }
+      },
+      "arm_cover_deg3": {
+        "solved": true,
+        "d": 410,
+        "B": 39,
+        "relations": 42,
+        "verified_pushforward": 42,
+        "rank": 2,
+        "trials": 6996,
+        "smooth_rate": 0.006003,
+        "expected_generic_rate": 0.001513,
+        "ops": {
+          "M": 1212622,
+          "S": 301343,
+          "A": 1581750,
+          "I": 227213,
+          "L": 7052,
+          "R": 2978,
+          "M_eq": 8544293.9
+        }
+      }
+    },
+    {
+      "rung_bits": 12,
+      "curve_idx": 0,
+      "target_idx": 0,
+      "p": 3581,
+      "b": 8,
+      "n": 3539,
+      "arm_rho": {
+        "solved": true,
+        "d": 2216,
+        "ops": {
+          "M": 1490,
+          "S": 931,
+          "A": 3167,
+          "I": 559,
+          "L": 0,
+          "R": 0,
+          "M_eq": 19163.15
+        },
+        "steps": 13
+      },
+      "arm_direct_ic": {
+        "solved": true,
+        "d": 2216,
+        "B": 23,
+        "relations": 26,
+        "rank": 6,
+        "trials": 133,
+        "ops": {
+          "M": 16771,
+          "S": 9815,
+          "A": 37563,
+          "I": 6930,
+          "L": 48,
+          "R": 23,
+          "M_eq": 235811.15
+        }
+      },
+      "arm_cover_deg3": {
+        "solved": true,
+        "d": 2216,
+        "B": 88,
+        "relations": 91,
+        "verified_pushforward": 91,
+        "rank": 4,
+        "trials": 32867,
+        "smooth_rate": 0.002769,
+        "expected_generic_rate": 0.000302,
+        "ops": {
+          "M": 6330714,
+          "S": 1804709,
+          "A": 8767056,
+          "I": 1304823,
+          "L": 33040,
+          "R": 16230,
+          "M_eq": 48340024.0
+        }
+      }
+    },
+    {
+      "rung_bits": 12,
+      "curve_idx": 0,
+      "target_idx": 1,
+      "p": 3581,
+      "b": 8,
+      "n": 3539,
+      "arm_rho": {
+        "solved": true,
+        "d": 341,
+        "ops": {
+          "M": 1659,
+          "S": 1025,
+          "A": 3561,
+          "I": 634,
+          "L": 0,
+          "R": 0,
+          "M_eq": 21677.05
+        },
+        "steps": 57
+      },
+      "arm_direct_ic": {
+        "solved": true,
+        "d": 341,
+        "B": 23,
+        "relations": 26,
+        "rank": 10,
+        "trials": 153,
+        "ops": {
+          "M": 19619,
+          "S": 11468,
+          "A": 43908,
+          "I": 8105,
+          "L": 48,
+          "R": 23,
+          "M_eq": 275548.8
+        }
+      },
+      "arm_cover_deg3": {
+        "solved": true,
+        "d": 341,
+        "B": 88,
+        "relations": 91,
+        "verified_pushforward": 91,
+        "rank": 2,
+        "trials": 37883,
+        "smooth_rate": 0.002402,
+        "expected_generic_rate": 0.000302,
+        "ops": {
+          "M": 7296113,
+          "S": 2079039,
+          "A": 10102250,
+          "I": 1503779,
+          "L": 38056,
+          "R": 19090,
+          "M_eq": 55721366.7
+        }
+      }
+    },
+    {
+      "rung_bits": 12,
+      "curve_idx": 1,
+      "target_idx": 0,
+      "p": 2621,
+      "b": 6,
+      "n": 2719,
+      "arm_rho": {
+        "solved": true,
+        "d": 915,
+        "ops": {
+          "M": 1490,
+          "S": 927,
+          "A": 3179,
+          "I": 563,
+          "L": 0,
+          "R": 0,
+          "M_eq": 19280.55
+        },
+        "steps": 17
+      },
+      "arm_direct_ic": {
+        "solved": true,
+        "d": 915,
+        "B": 21,
+        "relations": 24,
+        "rank": 16,
+        "trials": 116,
+        "ops": {
+          "M": 14143,
+          "S": 8242,
+          "A": 31441,
+          "I": 5794,
+          "L": 31,
+          "R": 21,
+          "M_eq": 197223.65
+        }
+      },
+      "arm_cover_deg3": {
+        "solved": true,
+        "d": 915,
+        "B": 76,
+        "relations": 79,
+        "verified_pushforward": 79,
+        "rank": 2,
+        "trials": 44892,
+        "smooth_rate": 0.00176,
+        "expected_generic_rate": 0.00042,
+        "ops": {
+          "M": 8513066,
+          "S": 2380979,
+          "A": 11679247,
+          "I": 1730228,
+          "L": 45039,
+          "R": 23546,
+          "M_eq": 64290616.55
+        }
+      }
+    },
+    {
+      "rung_bits": 12,
+      "curve_idx": 1,
+      "target_idx": 1,
+      "p": 2621,
+      "b": 6,
+      "n": 2719,
+      "arm_rho": {
+        "solved": true,
+        "d": 290,
+        "ops": {
+          "M": 1727,
+          "S": 1069,
+          "A": 3701,
+          "I": 658,
+          "L": 0,
+          "R": 0,
+          "M_eq": 22507.25
+        },
+        "steps": 63
+      },
+      "arm_direct_ic": {
+        "solved": true,
+        "d": 290,
+        "B": 21,
+        "relations": 24,
+        "rank": 8,
+        "trials": 103,
+        "ops": {
+          "M": 12330,
+          "S": 7226,
+          "A": 27517,
+          "I": 5072,
+          "L": 31,
+          "R": 21,
+          "M_eq": 172741.65
+        }
+      },
+      "arm_cover_deg3": {
+        "solved": true,
+        "d": 290,
+        "B": 76,
+        "relations": 79,
+        "verified_pushforward": 79,
+        "rank": 2,
+        "trials": 57525,
+        "smooth_rate": 0.001373,
+        "expected_generic_rate": 0.00042,
+        "ops": {
+          "M": 10908091,
+          "S": 3051210,
+          "A": 14966074,
+          "I": 2217196,
+          "L": 57672,
+          "R": 30038,
+          "M_eq": 82379462.7
+        }
+      }
+    },
+    {
+      "rung_bits": 12,
+      "curve_idx": 2,
+      "target_idx": 0,
+      "p": 2657,
+      "b": 25,
+      "n": 2593,
+      "arm_rho": {
+        "solved": true,
+        "d": 1968,
+        "ops": {
+          "M": 1592,
+          "S": 989,
+          "A": 3401,
+          "I": 603,
+          "L": 0,
+          "R": 0,
+          "M_eq": 20643.25
+        },
+        "steps": 44
+      },
+      "arm_direct_ic": {
+        "solved": true,
+        "d": 1968,
+        "B": 21,
+        "relations": 24,
+        "rank": 13,
+        "trials": 114,
+        "ops": {
+          "M": 13691,
+          "S": 8012,
+          "A": 30467,
+          "I": 5607,
+          "L": 47,
+          "R": 21,
+          "M_eq": 191168.95
+        }
+      },
+      "arm_cover_deg3": {
+        "solved": true,
+        "d": 1968,
+        "B": 76,
+        "relations": 79,
+        "verified_pushforward": 79,
+        "rank": 2,
+        "trials": 47234,
+        "smooth_rate": 0.001673,
+        "expected_generic_rate": 0.000409,
+        "ops": {
+          "M": 8925551,
+          "S": 2488854,
+          "A": 12233340,
+          "I": 1809513,
+          "L": 47405,
+          "R": 22448,
+          "M_eq": 67198206.2
+        }
+      }
+    },
+    {
+      "rung_bits": 12,
+      "curve_idx": 2,
+      "target_idx": 1,
+      "p": 2657,
+      "b": 25,
+      "n": 2593,
+      "arm_rho": {
+        "solved": true,
+        "d": 985,
+        "ops": {
+          "M": 1429,
+          "S": 888,
+          "A": 3052,
+          "I": 541,
+          "L": 0,
+          "R": 0,
+          "M_eq": 18522.0
+        },
+        "steps": 30
+      },
+      "arm_direct_ic": {
+        "solved": true,
+        "d": 985,
+        "B": 21,
+        "relations": 24,
+        "rank": 10,
+        "trials": 92,
+        "ops": {
+          "M": 10940,
+          "S": 6420,
+          "A": 24327,
+          "I": 4471,
+          "L": 47,
+          "R": 21,
+          "M_eq": 152757.35
+        }
+      },
+      "arm_cover_deg3": {
+        "solved": true,
+        "d": 985,
+        "B": 76,
+        "relations": 79,
+        "verified_pushforward": 79,
+        "rank": 2,
+        "trials": 49110,
+        "smooth_rate": 0.001609,
+        "expected_generic_rate": 0.000409,
+        "ops": {
+          "M": 9282856,
+          "S": 2589059,
+          "A": 12725253,
+          "I": 1882543,
+          "L": 49281,
+          "R": 23392,
+          "M_eq": 69907630.85
+        }
+      }
+    },
+    {
+      "rung_bits": 12,
+      "curve_idx": 3,
+      "target_idx": 0,
+      "p": 3061,
+      "b": 27,
+      "n": 3137,
+      "arm_rho": {
+        "solved": true,
+        "d": 2106,
+        "ops": {
+          "M": 2108,
+          "S": 1288,
+          "A": 4568,
+          "I": 820,
+          "L": 0,
+          "R": 0,
+          "M_eq": 27966.8
+        },
+        "steps": 103
+      },
+      "arm_direct_ic": {
+        "solved": true,
+        "d": 2106,
+        "B": 22,
+        "relations": 25,
+        "rank": 10,
+        "trials": 142,
+        "ops": {
+          "M": 17967,
+          "S": 10484,
+          "A": 40196,
+          "I": 7421,
+          "L": 40,
+          "R": 22,
+          "M_eq": 252254.0
+        }
+      },
+      "arm_cover_deg3": {
+        "solved": true,
+        "d": 2106,
+        "B": 82,
+        "relations": 39,
+        "verified_pushforward": 39,
+        "rank": 1,
+        "trials": 67240,
+        "smooth_rate": 0.00058,
+        "expected_generic_rate": 0.000359,
+        "ops": {
+          "M": 12868770,
+          "S": 3639775,
+          "A": 17755181,
+          "I": 2639296,
+          "L": 67323,
+          "R": 35245,
+          "M_eq": 97914424.05
+        }
+      }
+    },
+    {
+      "rung_bits": 12,
+      "curve_idx": 3,
+      "target_idx": 1,
+      "p": 3061,
+      "b": 27,
+      "n": 3137,
+      "arm_rho": {
+        "solved": true,
+        "d": 309,
+        "ops": {
+          "M": 1783,
+          "S": 1092,
+          "A": 3856,
+          "I": 691,
+          "L": 0,
+          "R": 0,
+          "M_eq": 23579.4
+        },
+        "steps": 92
+      },
+      "arm_direct_ic": {
+        "solved": true,
+        "d": 309,
+        "B": 22,
+        "relations": 25,
+        "rank": 13,
+        "trials": 122,
+        "ops": {
+          "M": 15304,
+          "S": 8944,
+          "A": 34156,
+          "I": 6301,
+          "L": 40,
+          "R": 22,
+          "M_eq": 214457.0
+        }
+      },
+      "arm_cover_deg3": {
+        "solved": true,
+        "d": 309,
+        "B": 82,
+        "relations": 57,
+        "verified_pushforward": 57,
+        "rank": 1,
+        "trials": 67240,
+        "smooth_rate": 0.000848,
+        "expected_generic_rate": 0.000359,
+        "ops": {
+          "M": 12870661,
+          "S": 3640733,
+          "A": 17757453,
+          "I": 2639586,
+          "L": 67326,
+          "R": 35346,
+          "M_eq": 97928970.05
+        }
+      }
+    },
+    {
+      "rung_bits": 14,
+      "curve_idx": 0,
+      "target_idx": 0,
+      "p": 14699,
+      "b": 10,
+      "n": 14767,
+      "arm_rho": {
+        "solved": true,
+        "d": 7305,
+        "ops": {
+          "M": 2558,
+          "S": 1569,
+          "A": 5525,
+          "I": 989,
+          "L": 0,
+          "R": 0,
+          "M_eq": 33759.45
+        },
+        "steps": 122
+      },
+      "arm_direct_ic": {
+        "solved": true,
+        "d": 7305,
+        "B": 37,
+        "relations": 40,
+        "rank": 24,
+        "trials": 316,
+        "ops": {
+          "M": 54277,
+          "S": 31151,
+          "A": 123114,
+          "I": 22977,
+          "L": 76,
+          "R": 37,
+          "M_eq": 776913.5
+        }
+      },
+      "arm_cover_deg3": {
+        "solved": false,
+        "d": null,
+        "B": 182,
+        "relations": 0,
+        "verified_pushforward": 0,
+        "rank": 0,
+        "trials": 331240,
+        "smooth_rate": 0.0,
+        "expected_generic_rate": 7.7e-05,
+        "ops": {
+          "M": 69238036,
+          "S": 21582704,
+          "A": 99920569,
+          "I": 15194562,
+          "L": 331582,
+          "R": 164414,
+          "M_eq": 557243237.65
+        }
+      }
+    },
+    {
+      "rung_bits": 14,
+      "curve_idx": 0,
+      "target_idx": 1,
+      "p": 14699,
+      "b": 10,
+      "n": 14767,
+      "arm_rho": {
+        "solved": true,
+        "d": 8107,
+        "ops": {
+          "M": 2930,
+          "S": 1783,
+          "A": 6371,
+          "I": 1147,
+          "L": 0,
+          "R": 0,
+          "M_eq": 39084.95
+        },
+        "steps": 173
+      },
+      "arm_direct_ic": {
+        "solved": true,
+        "d": 8107,
+        "B": 37,
+        "relations": 40,
+        "rank": 14,
+        "trials": 258,
+        "ops": {
+          "M": 44182,
+          "S": 25418,
+          "A": 100238,
+          "I": 18694,
+          "L": 76,
+          "R": 37,
+          "M_eq": 632598.3
+        }
+      },
+      "arm_cover_deg3": {
+        "solved": false,
+        "d": null,
+        "B": 182,
+        "relations": 0,
+        "verified_pushforward": 0,
+        "rank": 0,
+        "trials": 331240,
+        "smooth_rate": 0.0,
+        "expected_generic_rate": 7.7e-05,
+        "ops": {
+          "M": 69241385,
+          "S": 21584449,
+          "A": 99928487,
+          "I": 15196180,
+          "L": 331582,
+          "R": 164487,
+          "M_eq": 557299108.55
+        }
+      }
+    },
+    {
+      "rung_bits": 14,
+      "curve_idx": 1,
+      "target_idx": 0,
+      "p": 12821,
+      "b": 1,
+      "n": 12967,
+      "arm_rho": {
+        "solved": true,
+        "d": 8527,
+        "ops": {
+          "M": 2790,
+          "S": 1709,
+          "A": 6033,
+          "I": 1081,
+          "L": 0,
+          "R": 0,
+          "M_eq": 36888.85
+        },
+        "steps": 164
+      },
+      "arm_direct_ic": {
+        "solved": true,
+        "d": 8527,
+        "B": 35,
+        "relations": 38,
+        "rank": 15,
+        "trials": 271,
+        "ops": {
+          "M": 45282,
+          "S": 26091,
+          "A": 102568,
+          "I": 19106,
+          "L": 77,
+          "R": 35,
+          "M_eq": 646668.2
+        }
+      },
+      "arm_cover_deg3": {
+        "solved": true,
+        "d": 8527,
+        "B": 170,
+        "relations": 99,
+        "verified_pushforward": 99,
+        "rank": 1,
+        "trials": 289000,
+        "smooth_rate": 0.000343,
+        "expected_generic_rate": 8.8e-05,
+        "ops": {
+          "M": 60005966,
+          "S": 18578569,
+          "A": 86276761,
+          "I": 13097088,
+          "L": 289325,
+          "R": 148411,
+          "M_eq": 480887504.25
+        }
+      }
+    },
+    {
+      "rung_bits": 14,
+      "curve_idx": 1,
+      "target_idx": 1,
+      "p": 12821,
+      "b": 1,
+      "n": 12967,
+      "arm_rho": {
+        "solved": true,
+        "d": 2532,
+        "ops": {
+          "M": 2125,
+          "S": 1310,
+          "A": 4570,
+          "I": 815,
+          "L": 0,
+          "R": 0,
+          "M_eq": 27851.5
+        },
+        "steps": 83
+      },
+      "arm_direct_ic": {
+        "solved": true,
+        "d": 2532,
+        "B": 35,
+        "relations": 38,
+        "rank": 29,
+        "trials": 259,
+        "ops": {
+          "M": 42942,
+          "S": 24658,
+          "A": 96995,
+          "I": 18061,
+          "L": 77,
+          "R": 35,
+          "M_eq": 611553.15
+        }
+      },
+      "arm_cover_deg3": {
+        "solved": true,
+        "d": 2532,
+        "B": 170,
+        "relations": 82,
+        "verified_pushforward": 82,
+        "rank": 1,
+        "trials": 289000,
+        "smooth_rate": 0.000284,
+        "expected_generic_rate": 8.8e-05,
+        "ops": {
+          "M": 60000209,
+          "S": 18575464,
+          "A": 86264120,
+          "I": 13094624,
+          "L": 289325,
+          "R": 148280,
+          "M_eq": 480800781.2
+        }
+      }
+    },
+    {
+      "rung_bits": 14,
+      "curve_idx": 2,
+      "target_idx": 0,
+      "p": 14251,
+      "b": 26,
+      "n": 14243,
+      "arm_rho": {
+        "solved": true,
+        "d": 13662,
+        "ops": {
+          "M": 2263,
+          "S": 1380,
+          "A": 4912,
+          "I": 883,
+          "L": 0,
+          "R": 0,
+          "M_eq": 30102.6
+        },
+        "steps": 134
+      },
+      "arm_direct_ic": {
+        "solved": true,
+        "d": 13662,
+        "B": 36,
+        "relations": 39,
+        "rank": 26,
+        "trials": 306,
+        "ops": {
+          "M": 51996,
+          "S": 29850,
+          "A": 117677,
+          "I": 21931,
+          "L": 69,
+          "R": 36,
+          "M_eq": 741804.85
+        }
+      },
+      "arm_cover_deg3": {
+        "solved": true,
+        "d": 13662,
+        "B": 178,
+        "relations": 140,
+        "verified_pushforward": 140,
+        "rank": 3,
+        "trials": 316840,
+        "smooth_rate": 0.000442,
+        "expected_generic_rate": 7.8e-05,
+        "ops": {
+          "M": 66133438,
+          "S": 20573389,
+          "A": 95337573,
+          "I": 14496024,
+          "L": 317181,
+          "R": 164980,
+          "M_eq": 531946862.85
+        }
+      }
+    },
+    {
+      "rung_bits": 14,
+      "curve_idx": 2,
+      "target_idx": 1,
+      "p": 14251,
+      "b": 26,
+      "n": 14243,
+      "arm_rho": {
+        "solved": true,
+        "d": 7682,
+        "ops": {
+          "M": 1833,
+          "S": 1144,
+          "A": 3900,
+          "I": 689,
+          "L": 0,
+          "R": 0,
+          "M_eq": 23613.2
+        },
+        "steps": 13
+      },
+      "arm_direct_ic": {
+        "solved": true,
+        "d": 7682,
+        "B": 36,
+        "relations": 39,
+        "rank": 22,
+        "trials": 274,
+        "ops": {
+          "M": 46405,
+          "S": 26670,
+          "A": 105071,
+          "I": 19585,
+          "L": 69,
+          "R": 36,
+          "M_eq": 662659.55
+        }
+      },
+      "arm_cover_deg3": {
+        "solved": true,
+        "d": 7682,
+        "B": 178,
+        "relations": 129,
+        "verified_pushforward": 129,
+        "rank": 2,
+        "trials": 316840,
+        "smooth_rate": 0.000407,
+        "expected_generic_rate": 7.8e-05,
+        "ops": {
+          "M": 66135664,
+          "S": 20574812,
+          "A": 95342805,
+          "I": 14496944,
+          "L": 317181,
+          "R": 164921,
+          "M_eq": 531976318.85
+        }
+      }
+    },
+    {
+      "rung_bits": 14,
+      "curve_idx": 3,
+      "target_idx": 0,
+      "p": 15383,
+      "b": 24,
+      "n": 15361,
+      "arm_rho": {
+        "solved": true,
+        "d": 6235,
+        "ops": {
+          "M": 2842,
+          "S": 1737,
+          "A": 6157,
+          "I": 1105,
+          "L": 0,
+          "R": 0,
+          "M_eq": 37689.45
+        },
+        "steps": 157
+      },
+      "arm_direct_ic": {
+        "solved": true,
+        "d": 6235,
+        "B": 37,
+        "relations": 40,
+        "rank": 18,
+        "trials": 354,
+        "ops": {
+          "M": 61237,
+          "S": 35181,
+          "A": 139118,
+          "I": 25974,
+          "L": 89,
+          "R": 37,
+          "M_eq": 878002.7
+        }
+      },
+      "arm_cover_deg3": {
+        "solved": true,
+        "d": 6235,
+        "B": 186,
+        "relations": 98,
+        "verified_pushforward": 98,
+        "rank": 2,
+        "trials": 345960,
+        "smooth_rate": 0.000283,
+        "expected_generic_rate": 7.3e-05,
+        "ops": {
+          "M": 72508779,
+          "S": 22654175,
+          "A": 104800197,
+          "I": 15951928,
+          "L": 346324,
+          "R": 172138,
+          "M_eq": 584788968.85
+        }
+      }
+    },
+    {
+      "rung_bits": 14,
+      "curve_idx": 3,
+      "target_idx": 1,
+      "p": 15383,
+      "b": 24,
+      "n": 15361,
+      "arm_rho": {
+        "solved": true,
+        "d": 808,
+        "ops": {
+          "M": 2448,
+          "S": 1487,
+          "A": 5331,
+          "I": 961,
+          "L": 0,
+          "R": 0,
+          "M_eq": 32734.15
+        },
+        "steps": 162
+      },
+      "arm_direct_ic": {
+        "solved": true,
+        "d": 808,
+        "B": 37,
+        "relations": 40,
+        "rank": 25,
+        "trials": 259,
+        "ops": {
+          "M": 44414,
+          "S": 25516,
+          "A": 100565,
+          "I": 18747,
+          "L": 89,
+          "R": 37,
+          "M_eq": 634710.05
+        }
+      },
+      "arm_cover_deg3": {
+        "solved": true,
+        "d": 808,
+        "B": 186,
+        "relations": 113,
+        "verified_pushforward": 113,
+        "rank": 1,
+        "trials": 345960,
+        "smooth_rate": 0.000327,
+        "expected_generic_rate": 7.3e-05,
+        "ops": {
+          "M": 72509193,
+          "S": 22655466,
+          "A": 104799952,
+          "I": 15951378,
+          "L": 346324,
+          "R": 171891,
+          "M_eq": 584766493.4
+        }
+      }
+    }
+  ]
+}

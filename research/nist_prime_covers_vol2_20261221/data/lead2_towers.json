@@ -1,0 +1,711 @@
+{
+  "curves": {
+    "P-192": {
+      "spectrum": {
+        "elkies": [
+          13,
+          23,
+          37,
+          43,
+          73,
+          89
+        ],
+        "ramified": [
+          5,
+          11,
+          31
+        ],
+        "volc_ge2": [],
+        "n_atkin": 16
+      },
+      "towers": [
+        {
+          "l": 5,
+          "v_l": 1,
+          "kr": 0,
+          "n_roots": 1,
+          "walks": [
+            {
+              "l": 5,
+              "branch": 1,
+              "steps": 2,
+              "distinct": 2,
+              "is_2cycle": 1,
+              "phi_ok": 1,
+              "j_chain": [
+                "0xfe40fc48ef4b5633d091b1a2707da063644b08bb896f560b",
+                "0x15c7ce9d3f6f3efc7855e67212c6e9c9d4e606b62c01d215",
+                "0xfe40fc48ef4b5633d091b1a2707da063644b08bb896f560b"
+              ]
+            }
+          ]
+        },
+        {
+          "l": 11,
+          "v_l": 1,
+          "kr": 0,
+          "n_roots": 1,
+          "walks": [
+            {
+              "l": 11,
+              "branch": 1,
+              "steps": 2,
+              "distinct": 2,
+              "is_2cycle": 1,
+              "phi_ok": 1,
+              "j_chain": [
+                "0xfe40fc48ef4b5633d091b1a2707da063644b08bb896f560b",
+                "0xdac9f56abf186263b696171163aa9daf576786d2fcae532a",
+                "0xfe40fc48ef4b5633d091b1a2707da063644b08bb896f560b"
+              ]
+            }
+          ]
+        },
+        {
+          "l": 13,
+          "v_l": 0,
+          "kr": 1,
+          "n_roots": 2,
+          "walks": [
+            {
+              "l": 13,
+              "branch": 1,
+              "steps": 4,
+              "distinct": 5,
+              "is_2cycle": 0,
+              "phi_ok": 1,
+              "j_chain": [
+                "0xfe40fc48ef4b5633d091b1a2707da063644b08bb896f560b",
+                "0x5b197928beb91fc0455aab4edacf68d1c5520b4b8a09843b",
+                "0x6e83c4dca50792ca8b7640746ac792c50b9a6ef976042bfb",
+                "0xe3afa5d1e9c742c8b9b8d9d26d3da4dea61438e456afe585",
+                "0x167947ffd7ecebbaf5e0abe4b907d653f65b43571bae78ec"
+              ]
+            },
+            {
+              "l": 13,
+              "branch": 2,
+              "steps": 4,
+              "distinct": 5,
+              "is_2cycle": 0,
+              "phi_ok": 1,
+              "j_chain": [
+                "0xfe40fc48ef4b5633d091b1a2707da063644b08bb896f560b",
+                "0xf6b60e84755bcdd27f6d4a299a21320667d21963a96d41d7",
+                "0xfcd88a2a67acbaef21212ed9d6f1fcbf0da1df1b50e95874",
+                "0x8592615ecaff25ba7e7ed56a01e09eadad213c33551561aa",
+                "0x2e461777b017f594853e450d281d123474193220af25ab94"
+              ]
+            }
+          ]
+        },
+        {
+          "l": 23,
+          "v_l": 0,
+          "kr": 1,
+          "n_roots": 2,
+          "walks": [
+            {
+              "l": 23,
+              "branch": 1,
+              "steps": 4,
+              "distinct": 5,
+              "is_2cycle": 0,
+              "phi_ok": 1,
+              "j_chain": [
+                "0xfe40fc48ef4b5633d091b1a2707da063644b08bb896f560b",
+                "0x4a3fc5cdd3b2163fd7c9b2c987253921fc2409cc14f8c403",
+                "0x143fe045a5d7397996c30cdbf36f357400342a4ff832db8e",
+                "0x313be94062c70e5b06e8dc5b00f9ac6dffa04bcc5497dfb4",
+                "0x117832c693c8f74d8ce83190b083ef0604838a164c7d54fa"
+              ]
+            },
+            {
+              "l": 23,
+              "branch": 2,
+              "steps": 4,
+              "distinct": 5,
+              "is_2cycle": 0,
+              "phi_ok": 1,
+              "j_chain": [
+                "0xfe40fc48ef4b5633d091b1a2707da063644b08bb896f560b",
+                "0xf4a160dbdfb2ed099c0537c782a4372350b6380e3f2a44e7",
+                "0x923bd55ef3e70958b5bf9bde9a78eb059b5bee152d294ad",
+                "0x90652a8616ab5a44fdbd3f2fc45c7b65a6a9a30e58e0550c",
+                "0x39e38f211b47b5f76b4f89fc5b01667c26301b534593b026"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "P-224": {
+      "spectrum": {
+        "elkies": [
+          11,
+          47,
+          59,
+          61,
+          97
+        ],
+        "ramified": [
+          29,
+          79
+        ],
+        "volc_ge2": [
+          [
+            3,
+            3
+          ]
+        ],
+        "n_atkin": 17
+      },
+      "towers": [
+        {
+          "l": 3,
+          "v_l": 3,
+          "kr": 0,
+          "n_roots": 4,
+          "walks": [
+            {
+              "l": 3,
+              "branch": 1,
+              "steps": 3,
+              "distinct": 3,
+              "is_2cycle": 0,
+              "phi_ok": 1,
+              "j_chain": [
+                "0xc55630164a29a17b465f4a532fa010aabe1ffc9fdea639fc47307d75",
+                "0x43048c83bb7d2335649775f3d8c5063d93072300292b080c1ef201cd",
+                "0x8d84bcdb06b7c8cb0c97b6969b0764f7fd3322f9a91b2535c7e5067",
+                "0x43048c83bb7d2335649775f3d8c5063d93072300292b080c1ef201cd"
+              ]
+            },
+            {
+              "l": 3,
+              "branch": 2,
+              "steps": 2,
+              "distinct": 2,
+              "is_2cycle": 1,
+              "phi_ok": 1,
+              "j_chain": [
+                "0xc55630164a29a17b465f4a532fa010aabe1ffc9fdea639fc47307d75",
+                "0x54db34b022c936701a51346437e1ef0c450767c12dc0e5a0b27f8148",
+                "0xc55630164a29a17b465f4a532fa010aabe1ffc9fdea639fc47307d75"
+              ]
+            }
+          ]
+        },
+        {
+          "l": 11,
+          "v_l": 0,
+          "kr": 1,
+          "n_roots": 2,
+          "walks": [
+            {
+              "l": 11,
+              "branch": 1,
+              "steps": 4,
+              "distinct": 5,
+              "is_2cycle": 0,
+              "phi_ok": 1,
+              "j_chain": [
+                "0xc55630164a29a17b465f4a532fa010aabe1ffc9fdea639fc47307d75",
+                "0xb0362421d405466e0c537d3c28c4e164d0a89efafcd57f37ca2c2df9",
+                "0x351de1ca185640b77c7d557c0a4c4b888b949cf691281daee471b77e",
+                "0x6c1b366e029d1c1d5306b8cd0eb6174e4436751ad5297733d1afb809",
+                "0xa6f9206a15489f98d0e3f7fd9c7a14427cfe32f300ab5cdec24a193d"
+              ]
+            },
+            {
+              "l": 11,
+              "branch": 2,
+              "steps": 4,
+              "distinct": 5,
+              "is_2cycle": 0,
+              "phi_ok": 1,
+              "j_chain": [
+                "0xc55630164a29a17b465f4a532fa010aabe1ffc9fdea639fc47307d75",
+                "0xb1c69ca7437bcf8ed4a2abaacb03d877a82fa59de5f8073a590e8aca",
+                "0xf509d5eb55eee45ca6ae35979158e485551a49bc4cf2b411ac26f157",
+                "0xe1c5608dfecb796b8309b0ce73b5e2cb09461ae4e131d31dabd500ae",
+                "0x90fceb88ffb5251fcfa28c4ca3b419d24b0419e8e4acc85a08e533a8"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "P-256": {
+      "spectrum": {
+        "elkies": [
+          11,
+          13,
+          17,
+          23,
+          29,
+          37,
+          41,
+          43,
+          47,
+          59,
+          97
+        ],
+        "ramified": [
+          3,
+          5
+        ],
+        "volc_ge2": [],
+        "n_atkin": 12
+      },
+      "towers": [
+        {
+          "l": 3,
+          "v_l": 1,
+          "kr": 0,
+          "n_roots": 1,
+          "walks": [
+            {
+              "l": 3,
+              "branch": 1,
+              "steps": 2,
+              "distinct": 2,
+              "is_2cycle": 1,
+              "phi_ok": 1,
+              "j_chain": [
+                "0x1198954424ebb0f8479de43131caece8ee0a9b13a558c21e0b2f74e3fcd36aa3",
+                "0x85726f0ba76c40b5df1df6c8c7e1e5ad1570158b97aee9070fac06403e92ccb4",
+                "0x1198954424ebb0f8479de43131caece8ee0a9b13a558c21e0b2f74e3fcd36aa3"
+              ]
+            }
+          ]
+        },
+        {
+          "l": 5,
+          "v_l": 1,
+          "kr": 0,
+          "n_roots": 1,
+          "walks": [
+            {
+              "l": 5,
+              "branch": 1,
+              "steps": 2,
+              "distinct": 2,
+              "is_2cycle": 1,
+              "phi_ok": 1,
+              "j_chain": [
+                "0x1198954424ebb0f8479de43131caece8ee0a9b13a558c21e0b2f74e3fcd36aa3",
+                "0x44ea33bc96fd18c2cb5d1269e80c55a414efe367c406cef722bcd8af1ee4b29a",
+                "0x1198954424ebb0f8479de43131caece8ee0a9b13a558c21e0b2f74e3fcd36aa3"
+              ]
+            }
+          ]
+        },
+        {
+          "l": 11,
+          "v_l": 0,
+          "kr": 1,
+          "n_roots": 2,
+          "walks": [
+            {
+              "l": 11,
+              "branch": 1,
+              "steps": 4,
+              "distinct": 5,
+              "is_2cycle": 0,
+              "phi_ok": 1,
+              "j_chain": [
+                "0x1198954424ebb0f8479de43131caece8ee0a9b13a558c21e0b2f74e3fcd36aa3",
+                "0x1e83ce42e311c91e26e534220f6c8af76ef81a2c22246611462ef9b5b044ff88",
+                "0xc0ec50b574b7a87606e413e38ba04b62cf6d155a0fb291fc3f50088050b6a349",
+                "0x2fd45326c0e79b1f679ac624a781ea9daf85fee8f76427c480c4238387ccab2",
+                "0xd7965175715490cf4f292ce4185b6a495759d100984b6a8261b835c36f7e9254"
+              ]
+            },
+            {
+              "l": 11,
+              "branch": 2,
+              "steps": 4,
+              "distinct": 5,
+              "is_2cycle": 0,
+              "phi_ok": 1,
+              "j_chain": [
+                "0x1198954424ebb0f8479de43131caece8ee0a9b13a558c21e0b2f74e3fcd36aa3",
+                "0xf17b32fb5796946d1d2b09fd642c7661428bf217216ae83fb6354a5c87fefbc0",
+                "0x61dc8603f377ab97106d6bfdeada20f34f61b6a9c1ace09fba568bb970d2df63",
+                "0x32d3a72645f200dc9954e77763f661c104cae675e8cc485749aee5921e332b3b",
+                "0x9f497eb3c5f74a0f6adb0c08d80145c17f9a335aecb2b354a9c66c81b1654bc6"
+              ]
+            }
+          ]
+        },
+        {
+          "l": 13,
+          "v_l": 0,
+          "kr": 1,
+          "n_roots": 2,
+          "walks": [
+            {
+              "l": 13,
+              "branch": 1,
+              "steps": 4,
+              "distinct": 5,
+              "is_2cycle": 0,
+              "phi_ok": 1,
+              "j_chain": [
+                "0x1198954424ebb0f8479de43131caece8ee0a9b13a558c21e0b2f74e3fcd36aa3",
+                "0x7c6bc324377928d598abd184703ce3d809b1363cbe2a0b7ab1119ff53320f9ad",
+                "0xe3d60b61e3c24f7db815feeed7977396ccb31df70c9759a6a018298f80c68468",
+                "0x77114d64dae438f5dcfeee1b3f4cc9d56d3cc1b0ffe2aac8223afbc9ba8a6a8e",
+                "0xd3a8e94dae106a25f79eeb83bb10e7af4cbd6738e64e592e51cf79af39a67b56"
+              ]
+            },
+            {
+              "l": 13,
+              "branch": 2,
+              "steps": 4,
+              "distinct": 5,
+              "is_2cycle": 0,
+              "phi_ok": 1,
+              "j_chain": [
+                "0x1198954424ebb0f8479de43131caece8ee0a9b13a558c21e0b2f74e3fcd36aa3",
+                "0xe1f8c184483c541600c6b49fc9151da06a54e008146da6af66c7cc689d168059",
+                "0x696a0e62d3166c6ae339616a510598cb5e66249d98846cf231a9dfbdf9ebfb43",
+                "0x5eceb776c8a9680135488af8058f858495bf7063fcb6dec07f5ff1334a40ce07",
+                "0xfd92873fa74663687b6d7017087d474c8fddf68412aeadcd5ac56d5bd0bc4fd2"
+              ]
+            }
+          ]
+        },
+        {
+          "l": 17,
+          "v_l": 0,
+          "kr": 1,
+          "n_roots": 2,
+          "walks": [
+            {
+              "l": 17,
+              "branch": 1,
+              "steps": 4,
+              "distinct": 5,
+              "is_2cycle": 0,
+              "phi_ok": 1,
+              "j_chain": [
+                "0x1198954424ebb0f8479de43131caece8ee0a9b13a558c21e0b2f74e3fcd36aa3",
+                "0x2578b0a0de77a03a26edad6b66e8679e5203419a524c8abd5e231731ffc7242d",
+                "0x4a05f3dd4204d98d93184506c921dde48e10a60f7232377a2f8b402d3ecde1ee",
+                "0x101cdf9167aae9c364b66c08ab5aaf85b26bbbf4ffbbe7e3d245369fa2f0af72",
+                "0x5a3132060feefc49243fbc7eb4d7b8f366e43c2b0646b7bbc5a573e37369544"
+              ]
+            },
+            {
+              "l": 17,
+              "branch": 2,
+              "steps": 4,
+              "distinct": 5,
+              "is_2cycle": 0,
+              "phi_ok": 1,
+              "j_chain": [
+                "0x1198954424ebb0f8479de43131caece8ee0a9b13a558c21e0b2f74e3fcd36aa3",
+                "0xf722f242fda2f20f3e5ef1ff9db14c9690e80bffc219c7609dcf59791194c486",
+                "0x71b954747b578dea28d279bcb300674b136728de8722ddb3a2b7f9cfc7abcab3",
+                "0x763869e52af2d74d5f55fddc4916af457279b358a0ab880ef546235befad8322",
+                "0x59a772a73621d658a4c8a7777585f3b622efb75b9f81368e32acc58eb3397ecc"
+              ]
+            }
+          ]
+        },
+        {
+          "l": 23,
+          "v_l": 0,
+          "kr": 1,
+          "n_roots": 2,
+          "walks": [
+            {
+              "l": 23,
+              "branch": 1,
+              "steps": 4,
+              "distinct": 5,
+              "is_2cycle": 0,
+              "phi_ok": 1,
+              "j_chain": [
+                "0x1198954424ebb0f8479de43131caece8ee0a9b13a558c21e0b2f74e3fcd36aa3",
+                "0x8abe94e296a7db152fdd74b80bee99631d1defc5ef1d756fc7306b5f5b669d53",
+                "0xf2a0519e2a0149d139da1c2a03f4182ba8386fe73909faa74e3baf8fd5187aea",
+                "0x82b331fc849200cb193c35ea6f68c7aadbf0497b56df192154a34bfdf59611ae",
+                "0x12bfe22ffc8a916c2ce99be084a17bc512239d1d880bff6209ebb67f658a5653"
+              ]
+            },
+            {
+              "l": 23,
+              "branch": 2,
+              "steps": 4,
+              "distinct": 5,
+              "is_2cycle": 0,
+              "phi_ok": 1,
+              "j_chain": [
+                "0x1198954424ebb0f8479de43131caece8ee0a9b13a558c21e0b2f74e3fcd36aa3",
+                "0xcb8a23cde1c9c315190ec58ea9172aff1d8d8b2366a07d50aa311d23100a3d31",
+                "0xe3ee97572d6c7006ac6b9ca1256a758990ebfd0596b54459766f29fa77560532",
+                "0x29e5aa6c8e1c93954f053b74167c5a3fdfd770b97384146ead9db1ff19256473",
+                "0xe41bd83e3410f60aab1606c67415b2d73e99312a66b4b71c5575687575a32932"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "P-384": {
+      "spectrum": {
+        "elkies": [
+          19,
+          31,
+          41,
+          43,
+          53,
+          61
+        ],
+        "ramified": [],
+        "volc_ge2": [],
+        "n_atkin": 19
+      },
+      "towers": [
+        {
+          "l": 19,
+          "v_l": 0,
+          "kr": 1,
+          "n_roots": 2,
+          "walks": [
+            {
+              "l": 19,
+              "branch": 1,
+              "steps": 4,
+              "distinct": 5,
+              "is_2cycle": 0,
+              "phi_ok": 1,
+              "j_chain": [
+                "0x518a082af8607c03213839c2b6efae43d5cd8c65cd5865926ed9160babd0375237286aca1f65c23db03a303b04a2855b",
+                "0x5c41a4629955eed756c9114cdd628d34c3190acc52ee3783fd97c26ee0b767788ea6d57b939ebbdb8d00513fee6106fb",
+                "0x3d40720fb4d155664ccc7948ac1fb4ad5ae6e38a1e314cab84d9aab1e0eb10a312a25639c4f8e8046b1f54713acb3385",
+                "0xa5eabb175d56999de4acabdee404e4874ecd749508d0557e4562b1f12f4e403d4df92439ce0e3347c8018ab99bc93d8c",
+                "0x6eae1ad1e70039ee295f757b25365fa599726eb88d17e642fec0a3853f70233b9d2beb0e07cf5c2e34439ada5e09ab3c"
+              ]
+            },
+            {
+              "l": 19,
+              "branch": 2,
+              "steps": 4,
+              "distinct": 5,
+              "is_2cycle": 0,
+              "phi_ok": 1,
+              "j_chain": [
+                "0x518a082af8607c03213839c2b6efae43d5cd8c65cd5865926ed9160babd0375237286aca1f65c23db03a303b04a2855b",
+                "0x8f9b8c00335e1ccbd75ddea42f71a7bdc77204a46d62fd326247b5448a1602387d84b743f90aa9beeda06e89434d57da",
+                "0x7c2a652619766f75052e0f02e31aca3d7dccbef0e8960355bfc1bb90a33dfd1374fff4e62681f1b423da0d0e20bc9a7",
+                "0xded9300f9c58025401cdc9acce2da7eedc508cb2ab0e1e8e787a241a6e54f7f9a0ab700a9c8e6bcefec79e7b57ef42e7",
+                "0x2872c2579673d1b36ba4dd209ba2ff44b37281718a7b9a09f0fb7469b8bac5bada0aa275e34b5ace22fcca6247c20640"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "P-521": {
+      "spectrum": {
+        "elkies": [
+          7,
+          13,
+          17,
+          19,
+          29,
+          53,
+          59,
+          73,
+          79,
+          89,
+          97
+        ],
+        "ramified": [
+          5
+        ],
+        "volc_ge2": [],
+        "n_atkin": 13
+      },
+      "towers": [
+        {
+          "l": 5,
+          "v_l": 1,
+          "kr": 0,
+          "n_roots": 1,
+          "walks": [
+            {
+              "l": 5,
+              "branch": 1,
+              "steps": 2,
+              "distinct": 2,
+              "is_2cycle": 1,
+              "phi_ok": 1,
+              "j_chain": [
+                "0x10dec9284c5dafd5ade693a4b878916bbf99b97b51a91684867740b8730466241c32a294645557b3915d9c1a5c1c9cf144f3b79a41c70f8bc76ed5928da5e3f69cd",
+                "0x196feeeedea7da948204c3995a6a758a08b2f7e000eca59a42693bc597671b331269e7d3969de25a9fa5d53e7aae6dc494f809190dc498e39c02ead112fa4177fe8",
+                "0x10dec9284c5dafd5ade693a4b878916bbf99b97b51a91684867740b8730466241c32a294645557b3915d9c1a5c1c9cf144f3b79a41c70f8bc76ed5928da5e3f69cd"
+              ]
+            }
+          ]
+        },
+        {
+          "l": 7,
+          "v_l": 0,
+          "kr": 1,
+          "n_roots": 2,
+          "walks": [
+            {
+              "l": 7,
+              "branch": 1,
+              "steps": 4,
+              "distinct": 5,
+              "is_2cycle": 0,
+              "phi_ok": 1,
+              "j_chain": [
+                "0x10dec9284c5dafd5ade693a4b878916bbf99b97b51a91684867740b8730466241c32a294645557b3915d9c1a5c1c9cf144f3b79a41c70f8bc76ed5928da5e3f69cd",
+                "0x6aa6b66b1766ed50c44f8833b0c2e0c29cc9f831959ea9c9f671957c143e98ce561c23f16a74da2201424a2327671c0737d633ffe470c0b2581c39b3a044745e77",
+                "0xc40713bf4b23f2fca2006133415be1caceb9227ec4bdf8c2e6f7da6435b1b7f701cbd42d41b94119db5799c9ee3e72a21e19f8b08cfe7e837739cfd16e17265f4b",
+                "0x2150600859383f35300c3a1a0e34579a764388ae08e380755a6f81feabf379f4db20694227452d52f761132b8a065d4a5719a8ce242db9898d9d57a18fa8aedd18",
+                "0x12aa6cb64429e0cf4de564b9b8880762eba617189ca19fd36a80e7c6c2d58918052b286a79087eaeb9e643e8fce2e664e853a51c410ff99de2b9ca47ddb57af1993"
+              ]
+            },
+            {
+              "l": 7,
+              "branch": 2,
+              "steps": 4,
+              "distinct": 5,
+              "is_2cycle": 0,
+              "phi_ok": 1,
+              "j_chain": [
+                "0x10dec9284c5dafd5ade693a4b878916bbf99b97b51a91684867740b8730466241c32a294645557b3915d9c1a5c1c9cf144f3b79a41c70f8bc76ed5928da5e3f69cd",
+                "0x15b1a3d465c533eaf66a6f5475e6eca3d7636f49ed332b1c41a1c6e5564d81e1b3c890cef48cd2bd93905788cf22bfa9f05c27dd60dae6fcc47f85eae95b0a15df1",
+                "0xe18daa804b60ab66e7591e8c69b55c0f9444ff86b8741df91e51de7e7947a10359f9d55d5f89633fe38abd0cdf40ebf4f5561270899e16e0fc197640d99e2fbdc2",
+                "0x1e6b759153a3431b1aaa3b89a424ba965e36f1a6f5308963e913cddf2ef53a3264ae9c8122f22a2a3b272dcc38bfe869de895a5562863f887313e5daca7a0f42ec1",
+                "0x30dcf98cad05eabe7ab4c1118680b3b7fe82888c3121ed854f9b336a8f2276482a2ec97ba0d1ba111a7ab74bc4eac21ace158fa43fc7d94f7aa7661861a323eaf9"
+              ]
+            }
+          ]
+        },
+        {
+          "l": 13,
+          "v_l": 0,
+          "kr": 1,
+          "n_roots": 2,
+          "walks": [
+            {
+              "l": 13,
+              "branch": 1,
+              "steps": 4,
+              "distinct": 5,
+              "is_2cycle": 0,
+              "phi_ok": 1,
+              "j_chain": [
+                "0x10dec9284c5dafd5ade693a4b878916bbf99b97b51a91684867740b8730466241c32a294645557b3915d9c1a5c1c9cf144f3b79a41c70f8bc76ed5928da5e3f69cd",
+                "0x2bfd0f928dd5504d972d32a2e5b18267a663142cfb5a847b4a0669b819315efcab4a5d5bce9e07a066de1014bd99dd89928e81d6e83850187127d4f6b6a4769c6e",
+                "0xed2c91a7691cd9ffaa45fc977474ec77a7fd05554311fe89947c9083c50eeed878f2a07f5537718db7cb3570d5d91170a32acdeefea5c6bdc32b27a0d676892954",
+                "0x148036f8d92a06a27a677e301f311b50f8b4a61c4ee5695ba2e3bbbb3194e46126b23efe0b7f59ea9efe1bcc0e893ce17f7cbb6f4a8e6f20bcfd8daaf02a3ca8e65",
+                "0x1461bcf7a99336c42a1f007dbcd4240007967f357a56d5d12c42d125dd51e5260568b459ef9f79c6507666dcee07a3c5e51b8d1cbfedfe458b9c004ab628091518a"
+              ]
+            },
+            {
+              "l": 13,
+              "branch": 2,
+              "steps": 4,
+              "distinct": 5,
+              "is_2cycle": 0,
+              "phi_ok": 1,
+              "j_chain": [
+                "0x10dec9284c5dafd5ade693a4b878916bbf99b97b51a91684867740b8730466241c32a294645557b3915d9c1a5c1c9cf144f3b79a41c70f8bc76ed5928da5e3f69cd",
+                "0x1e76d3910152eeaef8215aaf99dfbc5f48303c9732c0ac9f359da864c7dfa1c88c1f526b2d4c8eb2b4c408824dae1bd03658c7c6e7559b051559493f4434be5c218",
+                "0x180c02f9d1f3a2136b2d2a219a51f1bd0d875aa6363647af282d0a89b3c27bf4c797cea2e281fd4de410d631623854e40a3558054476a3efbe7c4615d26e4be0831",
+                "0x189572a93cdbe279c005aa359d80fca0db71ba49d5f6a3990585f4f2524f216e24be6f2e01823b054887db09b3302d8723ad3b04d9743dd8973e15100eac8668309",
+                "0x22df39e3832049ce5e557976cc91922147de30d94dbe26de427951ff407ea2ce2586307839c029d295f5982ee0c07471dac46823f69985b1642399f5a95832ecf"
+              ]
+            }
+          ]
+        },
+        {
+          "l": 17,
+          "v_l": 0,
+          "kr": 1,
+          "n_roots": 2,
+          "walks": [
+            {
+              "l": 17,
+              "branch": 1,
+              "steps": 4,
+              "distinct": 5,
+              "is_2cycle": 0,
+              "phi_ok": 1,
+              "j_chain": [
+                "0x10dec9284c5dafd5ade693a4b878916bbf99b97b51a91684867740b8730466241c32a294645557b3915d9c1a5c1c9cf144f3b79a41c70f8bc76ed5928da5e3f69cd",
+                "0xd835dd375a4f3431d8dd65254d137d1a0b21f23c5c87cad99b5e144ad0d76338185ddd66b64bdd7b06e4f95c72ef89089cdf26461a8397e8e59cf0f1171b98a12b",
+                "0xd074821b35cc08d0eb2bca824446262f405148153d6cb47fcaaad0d2b2a9c080674df55aba5ec48b50419d0d98441e8d198cde4cdcc9823a60b6b0f56e0f966efe",
+                "0x62f23a4c98b4960d9899e112e19238e4bb47f980371e8f3bd25f1cadf275c9c1a4ecb416db793a2d7e76dcc6876a5aaf8ff1cf081a4ef0ebac972d5304044b5142",
+                "0x11ed37388ae2f8b4f6bf5d5cb75bca4e5cb3e80e9ba1d35cdfc6a0e9dc249a2693fd468423debfeef249a4623d66a95b6665363e8dfb5def73fa48e27f43e4a43ef"
+              ]
+            },
+            {
+              "l": 17,
+              "branch": 2,
+              "steps": 4,
+              "distinct": 5,
+              "is_2cycle": 0,
+              "phi_ok": 1,
+              "j_chain": [
+                "0x10dec9284c5dafd5ade693a4b878916bbf99b97b51a91684867740b8730466241c32a294645557b3915d9c1a5c1c9cf144f3b79a41c70f8bc76ed5928da5e3f69cd",
+                "0x167f05c43717c772591f9f5bb3a6ebeefe73b02eca013a1d2f4d13ab099205d6b16d7e57c7270b3ca1913a9370fa219bdbda0dee205061f744265fc5afebc7aabcf",
+                "0x19a92d8d263080144907a85ceda5ae7a50a53851551603673903a70fcf16a9a921909bab44ecfb41707ff8edb7fa8e000882c06205bbfd5469a799b5828bb0e77d3",
+                "0x12d6f5c435999ce1166c18d4d3c4db811266a082bc6289e0b1ea67f6a0f1a82ba0e07203d037a9b3ef9dfabd432889793fb49eabb9ddf311afb93eb6a89447895d9",
+                "0x129147a3580649097e7635949205b7134079c38fd13a3efc21eb269340e943acaaf1512f62b4c5dfa5cf925a41b59383cf49123b3b6a018634548a2e70b3f7f9658"
+              ]
+            }
+          ]
+        },
+        {
+          "l": 19,
+          "v_l": 0,
+          "kr": 1,
+          "n_roots": 2,
+          "walks": [
+            {
+              "l": 19,
+              "branch": 1,
+              "steps": 4,
+              "distinct": 5,
+              "is_2cycle": 0,
+              "phi_ok": 1,
+              "j_chain": [
+                "0x10dec9284c5dafd5ade693a4b878916bbf99b97b51a91684867740b8730466241c32a294645557b3915d9c1a5c1c9cf144f3b79a41c70f8bc76ed5928da5e3f69cd",
+                "0x7ff7bbf19d8b86b65b2e69b2ada8fa5ec8b52cd0f13e3ee54c1282f0f3d97060d82206b3003e6cf033fb9ebe6e2beb61ea3a3958405e4b720eab74466bb23c6edf",
+                "0x18c4c5f058e19a15fd96054ac0732f67072f03d0a0b8c3d834fb214679bb301a0a90f8b264cf8114aa456912d17ccaf850011a3775af8fe9727b1b3e79327026c75",
+                "0x561f0a035e6ec0d365df247bc163f94174fef1fedaac3affd6aebefa241e9e3c51e0378242ce357d2830272ff7685bfb203e7d39217173e8b299b679f3f525aeaa",
+                "0xe97532296adb1ec816a6a38aaaa25c3ec0d360cd198a7fd0809f34bd7645dfd5eab4c420e47b555fece7d599319c6430b409dea1f3e8f79311f1f29561d918b18c"
+              ]
+            },
+            {
+              "l": 19,
+              "branch": 2,
+              "steps": 4,
+              "distinct": 5,
+              "is_2cycle": 0,
+              "phi_ok": 1,
+              "j_chain": [
+                "0x10dec9284c5dafd5ade693a4b878916bbf99b97b51a91684867740b8730466241c32a294645557b3915d9c1a5c1c9cf144f3b79a41c70f8bc76ed5928da5e3f69cd",
+                "0xa2aeb40a9aec984ec0aaec1c44017a4b575127f13ce63594e0bf5fa137eb7cba2b22cf0e0bb3f67bb7289776de70651e4221c82f576fe8ba8a54e115e9f307348b",
+                "0xd9fa5c44865f0d079ab71a40ad1ff295bc2f3379efa6797c87c9d7b9dff4ce1227c959495139cd337e578d039c54317d8ec0ec2c986d15d06b109ab32bc6f55288",
+                "0x1d218dbc2fab0b8836d58182e7aa2edb0bbae7046d53bc8276e157ddba442cceba32dee561ce6e986e60cc0464addc83b4e8403333987e4092fa9d5d5785485c055",
+                "0x1ca348668e13ec681c929341c2326acc92f51040d37f1260697dbd434153fe7cbe8135e2663e4b5f4a38d128717dd427c4717375378462caa0154abf484e8bdb365"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

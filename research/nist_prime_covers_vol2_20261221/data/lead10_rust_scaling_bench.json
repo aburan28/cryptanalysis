@@ -1,0 +1,23 @@
+{
+  "engine": "rust-cover-ic 0.1.0 (native release, multi-threaded)",
+  "elapsed_sec": 0.650,
+  "summary_by_rung": {
+    "12": {"n": 8, "rho_solved": 8, "direct_solved": 8, "median_meq_rho": 24075.9, "median_meq_direct": 267788.2, "median_ratio_direct_vs_rho": 11.67},
+    "14": {"n": 8, "rho_solved": 8, "direct_solved": 8, "median_meq_rho": 25765.1, "median_meq_direct": 542166.9, "median_ratio_direct_vs_rho": 21.09},
+    "16": {"n": 8, "rho_solved": 8, "direct_solved": 8, "median_meq_rho": 35307.8, "median_meq_direct": 1452048.5, "median_ratio_direct_vs_rho": 41.64}
+  },
+  "rank_ceiling_theorem_census": [
+    {"bits": 12, "p": 3847, "b_frac": 0.10, "B": 385, "distinct_x": 1971, "distinct_rels": 33, "rank": 33, "predicted_B2_over_p": 38.5, "ratio_obs_over_pred": 0.856},
+    {"bits": 12, "p": 3847, "b_frac": 0.25, "B": 962, "distinct_x": 1971, "distinct_rels": 271, "rank": 237, "predicted_B2_over_p": 240.6, "ratio_obs_over_pred": 1.127},
+    {"bits": 12, "p": 3847, "b_frac": 0.10, "B": 385, "distinct_x": 1925, "distinct_rels": 37, "rank": 36, "predicted_B2_over_p": 38.5, "ratio_obs_over_pred": 0.960},
+    {"bits": 12, "p": 3847, "b_frac": 0.25, "B": 962, "distinct_x": 1925, "distinct_rels": 226, "rank": 208, "predicted_B2_over_p": 240.6, "ratio_obs_over_pred": 0.939},
+    {"bits": 14, "p": 10337, "b_frac": 0.10, "B": 1034, "distinct_x": 5160, "distinct_rels": 103, "rank": 103, "predicted_B2_over_p": 103.4, "ratio_obs_over_pred": 0.996},
+    {"bits": 14, "p": 10337, "b_frac": 0.25, "B": 2584, "distinct_x": 5160, "distinct_rels": 618, "rank": 618, "predicted_B2_over_p": 645.9, "ratio_obs_over_pred": 0.957},
+    {"bits": 14, "p": 10337, "b_frac": 0.10, "B": 1034, "distinct_x": 5144, "distinct_rels": 98, "rank": 98, "predicted_B2_over_p": 103.4, "ratio_obs_over_pred": 0.948},
+    {"bits": 14, "p": 10337, "b_frac": 0.25, "B": 2584, "distinct_x": 5144, "distinct_rels": 655, "rank": 655, "predicted_B2_over_p": 645.9, "ratio_obs_over_pred": 1.014},
+    {"bits": 16, "p": 33931, "b_frac": 0.10, "B": 3393, "distinct_x": 16905, "distinct_rels": 317, "rank": 310, "predicted_B2_over_p": 339.3, "ratio_obs_over_pred": 0.934},
+    {"bits": 16, "p": 33931, "b_frac": 0.25, "B": 8483, "distinct_x": 16905, "distinct_rels": 2044, "rank": 1882, "predicted_B2_over_p": 2120.8, "ratio_obs_over_pred": 0.964},
+    {"bits": 16, "p": 33931, "b_frac": 0.10, "B": 3393, "distinct_x": 16806, "distinct_rels": 329, "rank": 323, "predicted_B2_over_p": 339.3, "ratio_obs_over_pred": 0.970},
+    {"bits": 16, "p": 33931, "b_frac": 0.25, "B": 8483, "distinct_x": 16806, "distinct_rels": 2111, "rank": 1935, "predicted_B2_over_p": 2120.8, "ratio_obs_over_pred": 0.995}
+  ]
+}

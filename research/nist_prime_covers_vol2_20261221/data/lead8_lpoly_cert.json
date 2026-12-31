@@ -1,0 +1,40 @@
+{
+  "certifications": [
+    {
+      "b": 3,
+      "s": 2,
+      "apE": 4,
+      "apEp": -4,
+      "diff_mod4": 0,
+      "N1": 104,
+      "N2_obs": 10990,
+      "N2_pred": 10990,
+      "L_split_exact": 1,
+      "p": 103
+    },
+    {
+      "b": 1,
+      "s": 3,
+      "apE": -12,
+      "apEp": 12,
+      "diff_mod4": 0,
+      "N1": 108,
+      "N2_obs": 11590,
+      "N2_pred": 11590,
+      "L_split_exact": 1,
+      "p": 107
+    },
+    {
+      "b": 3,
+      "s": 0,
+      "apE": -6,
+      "apEp": 18,
+      "diff_mod4": 0,
+      "N1": 102,
+      "N2_obs": 12862,
+      "N2_pred": 12862,
+      "L_split_exact": 1,
+      "p": 113
+    }
+  ]
+}

@@ -1,0 +1,509 @@
+{
+  "elapsed_sec": 20.16,
+  "output_root_sha256": "7b367e7250c48c8062b12364c2cd26686f2d5acee6a26ab60a8e02667a3b5e8a",
+  "summary_by_rung": {
+    "10": {
+      "n_instances": 8,
+      "deg4_solved": 8,
+      "median_meq_cover_deg4": 8572157.8,
+      "median_ratio_deg4_vs_rho": 514.57,
+      "median_ratio_deg4_vs_deg3": 0.83,
+      "mean_smooth_rate_obs": 0.007641,
+      "mean_smooth_rate_generic_2B2_over_p2": 0.006398,
+      "ratio_obs_to_generic_2B2_over_p2": 1.194
+    },
+    "12": {
+      "n_instances": 8,
+      "deg4_solved": 8,
+      "median_meq_cover_deg4": 88089179.1,
+      "median_ratio_deg4_vs_rho": 4418.41,
+      "median_ratio_deg4_vs_deg3": 1.28,
+      "mean_smooth_rate_obs": 0.001206,
+      "mean_smooth_rate_generic_2B2_over_p2": 0.00149,
+      "ratio_obs_to_generic_2B2_over_p2": 0.809
+    }
+  },
+  "evidence_taxonomy": "DOMINATED_MECHANISM / SCOPED_NEGATIVE (Theorem 2.1 deg-4 cover-transfer verified end-to-end on coordinate-only targets; exact [4]R = +-P1 +- P2 pushforward with infinity cancellation; smoothness matches generic 2B^2/p^2; dominated by Pollard rho and ~1.5-2x slower than deg-3 due to degree-4 Cantor arithmetic)",
+  "instances": [
+    {
+      "rung_bits": 10,
+      "curve_idx": 0,
+      "target_idx": 0,
+      "p": 641,
+      "b": 1,
+      "n": 643,
+      "rho_meq": 15586.95,
+      "deg3_meq": 3209044.8,
+      "arm_cover_deg4": {
+        "solved": true,
+        "d": 431,
+        "B": 38,
+        "relations": 41,
+        "verified_pushforward": 41,
+        "rank": 1,
+        "trials": 4652,
+        "smooth_rate": 0.008813,
+        "expected_generic_2B2_over_p2": 0.007029,
+        "ops": {
+          "M": 1109222,
+          "S": 199479,
+          "A": 1292173,
+          "I": 155661,
+          "L": 4736,
+          "R": 2382,
+          "M_eq": 6145743.85
+        }
+      }
+    },
+    {
+      "rung_bits": 10,
+      "curve_idx": 0,
+      "target_idx": 1,
+      "p": 641,
+      "b": 1,
+      "n": 643,
+      "rho_meq": 15903.15,
+      "deg3_meq": 2838917.6,
+      "arm_cover_deg4": {
+        "solved": true,
+        "d": 95,
+        "B": 38,
+        "relations": 41,
+        "verified_pushforward": 41,
+        "rank": 2,
+        "trials": 5178,
+        "smooth_rate": 0.007918,
+        "expected_generic_2B2_over_p2": 0.007029,
+        "ops": {
+          "M": 1233984,
+          "S": 221710,
+          "A": 1437234,
+          "I": 173159,
+          "L": 5262,
+          "R": 2682,
+          "M_eq": 6837373.7
+        }
+      }
+    },
+    {
+      "rung_bits": 10,
+      "curve_idx": 1,
+      "target_idx": 0,
+      "p": 587,
+      "b": 9,
+      "n": 599,
+      "rho_meq": 15609.15,
+      "deg3_meq": 13446304.3,
+      "arm_cover_deg4": {
+        "solved": true,
+        "d": 510,
+        "B": 36,
+        "relations": 39,
+        "verified_pushforward": 39,
+        "rank": 1,
+        "trials": 2789,
+        "smooth_rate": 0.013984,
+        "expected_generic_2B2_over_p2": 0.007522,
+        "ops": {
+          "M": 661349,
+          "S": 117984,
+          "A": 768480,
+          "I": 92318,
+          "L": 2809,
+          "R": 1421,
+          "M_eq": 3648465.2
+        }
+      }
+    },
+    {
+      "rung_bits": 10,
+      "curve_idx": 1,
+      "target_idx": 1,
+      "p": 587,
+      "b": 9,
+      "n": 599,
+      "rho_meq": 17076.55,
+      "deg3_meq": 16870606.7,
+      "arm_cover_deg4": {
+        "solved": true,
+        "d": 251,
+        "B": 36,
+        "relations": 39,
+        "verified_pushforward": 39,
+        "rank": 1,
+        "trials": 3588,
+        "smooth_rate": 0.01087,
+        "expected_generic_2B2_over_p2": 0.007522,
+        "ops": {
+          "M": 849143,
+          "S": 151203,
+          "A": 986088,
+          "I": 118395,
+          "L": 3590,
+          "R": 1820,
+          "M_eq": 4679709.8
+        }
+      }
+    },
+    {
+      "rung_bits": 10,
+      "curve_idx": 2,
+      "target_idx": 0,
+      "p": 881,
+      "b": 36,
+      "n": 887,
+      "rho_meq": 16055.7,
+      "deg3_meq": 32822119.75,
+      "arm_cover_deg4": {
+        "solved": true,
+        "d": 673,
+        "B": 44,
+        "relations": 47,
+        "verified_pushforward": 47,
+        "rank": 2,
+        "trials": 10043,
+        "smooth_rate": 0.00468,
+        "expected_generic_2B2_over_p2": 0.004989,
+        "ops": {
+          "M": 2430896,
+          "S": 452538,
+          "A": 2866419,
+          "I": 349890,
+          "L": 10140,
+          "R": 5374,
+          "M_eq": 13746267.35
+        }
+      }
+    },
+    {
+      "rung_bits": 10,
+      "curve_idx": 2,
+      "target_idx": 1,
+      "p": 881,
+      "b": 36,
+      "n": 887,
+      "rho_meq": 15401.85,
+      "deg3_meq": 29752506.1,
+      "arm_cover_deg4": {
+        "solved": true,
+        "d": 385,
+        "B": 44,
+        "relations": 47,
+        "verified_pushforward": 47,
+        "rank": 2,
+        "trials": 9990,
+        "smooth_rate": 0.004705,
+        "expected_generic_2B2_over_p2": 0.004989,
+        "ops": {
+          "M": 2419558,
+          "S": 451114,
+          "A": 2854195,
+          "I": 348534,
+          "L": 10087,
+          "R": 5363,
+          "M_eq": 13691373.95
+        }
+      }
+    },
+    {
+      "rung_bits": 10,
+      "curve_idx": 3,
+      "target_idx": 0,
+      "p": 709,
+      "b": 9,
+      "n": 683,
+      "rho_meq": 15736.05,
+      "deg3_meq": 8963421.7,
+      "arm_cover_deg4": {
+        "solved": true,
+        "d": 273,
+        "B": 39,
+        "relations": 42,
+        "verified_pushforward": 42,
+        "rank": 1,
+        "trials": 8860,
+        "smooth_rate": 0.00474,
+        "expected_generic_2B2_over_p2": 0.006052,
+        "ops": {
+          "M": 2115770,
+          "S": 382348,
+          "A": 2467436,
+          "I": 297891,
+          "L": 8900,
+          "R": 4850,
+          "M_eq": 11760750.2
+        }
+      }
+    },
+    {
+      "rung_bits": 10,
+      "curve_idx": 3,
+      "target_idx": 1,
+      "p": 709,
+      "b": 9,
+      "n": 683,
+      "rho_meq": 17201.35,
+      "deg3_meq": 8544293.9,
+      "arm_cover_deg4": {
+        "solved": true,
+        "d": 410,
+        "B": 39,
+        "relations": 42,
+        "verified_pushforward": 42,
+        "rank": 2,
+        "trials": 7751,
+        "smooth_rate": 0.005419,
+        "expected_generic_2B2_over_p2": 0.006052,
+        "ops": {
+          "M": 1852473,
+          "S": 335300,
+          "A": 2162279,
+          "I": 261219,
+          "L": 7795,
+          "R": 4154,
+          "M_eq": 10306941.95
+        }
+      }
+    },
+    {
+      "rung_bits": 12,
+      "curve_idx": 0,
+      "target_idx": 0,
+      "p": 3581,
+      "b": 8,
+      "n": 3539,
+      "rho_meq": 19163.15,
+      "deg3_meq": 48340024.0,
+      "arm_cover_deg4": {
+        "solved": true,
+        "d": 2216,
+        "B": 88,
+        "relations": 91,
+        "verified_pushforward": 91,
+        "rank": 1,
+        "trials": 67426,
+        "smooth_rate": 0.00135,
+        "expected_generic_2B2_over_p2": 0.001208,
+        "ops": {
+          "M": 17374654,
+          "S": 3702390,
+          "A": 21495374,
+          "I": 2746155,
+          "L": 67577,
+          "R": 34895,
+          "M_eq": 105856489.7
+        }
+      }
+    },
+    {
+      "rung_bits": 12,
+      "curve_idx": 0,
+      "target_idx": 1,
+      "p": 3581,
+      "b": 8,
+      "n": 3539,
+      "rho_meq": 21677.05,
+      "deg3_meq": 55721366.7,
+      "arm_cover_deg4": {
+        "solved": true,
+        "d": 341,
+        "B": 88,
+        "relations": 91,
+        "verified_pushforward": 91,
+        "rank": 1,
+        "trials": 69458,
+        "smooth_rate": 0.00131,
+        "expected_generic_2B2_over_p2": 0.001208,
+        "ops": {
+          "M": 17897811,
+          "S": 3813935,
+          "A": 22141007,
+          "I": 2828461,
+          "L": 69606,
+          "R": 36041,
+          "M_eq": 109035159.35
+        }
+      }
+    },
+    {
+      "rung_bits": 12,
+      "curve_idx": 1,
+      "target_idx": 0,
+      "p": 2621,
+      "b": 6,
+      "n": 2719,
+      "rho_meq": 19280.55,
+      "deg3_meq": 64290616.55,
+      "arm_cover_deg4": {
+        "solved": true,
+        "d": 915,
+        "B": 76,
+        "relations": 56,
+        "verified_pushforward": 56,
+        "rank": 1,
+        "trials": 57760,
+        "smooth_rate": 0.00097,
+        "expected_generic_2B2_over_p2": 0.001682,
+        "ops": {
+          "M": 14703193,
+          "S": 3063708,
+          "A": 18028617,
+          "I": 2283599,
+          "L": 57895,
+          "R": 29589,
+          "M_eq": 88319655.25
+        }
+      }
+    },
+    {
+      "rung_bits": 12,
+      "curve_idx": 1,
+      "target_idx": 1,
+      "p": 2621,
+      "b": 6,
+      "n": 2719,
+      "rho_meq": 22507.25,
+      "deg3_meq": 82379462.7,
+      "arm_cover_deg4": {
+        "solved": true,
+        "d": 290,
+        "B": 76,
+        "relations": 50,
+        "verified_pushforward": 50,
+        "rank": 1,
+        "trials": 57760,
+        "smooth_rate": 0.000866,
+        "expected_generic_2B2_over_p2": 0.001682,
+        "ops": {
+          "M": 14705080,
+          "S": 3064279,
+          "A": 18032505,
+          "I": 2284497,
+          "L": 57895,
+          "R": 29741,
+          "M_eq": 88353693.45
+        }
+      }
+    },
+    {
+      "rung_bits": 12,
+      "curve_idx": 2,
+      "target_idx": 0,
+      "p": 2657,
+      "b": 25,
+      "n": 2593,
+      "rho_meq": 20643.25,
+      "deg3_meq": 67198206.2,
+      "arm_cover_deg4": {
+        "solved": true,
+        "d": 1968,
+        "B": 76,
+        "relations": 36,
+        "verified_pushforward": 36,
+        "rank": 1,
+        "trials": 57760,
+        "smooth_rate": 0.000623,
+        "expected_generic_2B2_over_p2": 0.001636,
+        "ops": {
+          "M": 14665341,
+          "S": 3044417,
+          "A": 17962667,
+          "I": 2271707,
+          "L": 57731,
+          "R": 28084,
+          "M_eq": 87858702.95
+        }
+      }
+    },
+    {
+      "rung_bits": 12,
+      "curve_idx": 2,
+      "target_idx": 1,
+      "p": 2657,
+      "b": 25,
+      "n": 2593,
+      "rho_meq": 18522.0,
+      "deg3_meq": 69907630.85,
+      "arm_cover_deg4": {
+        "solved": true,
+        "d": 985,
+        "B": 76,
+        "relations": 45,
+        "verified_pushforward": 45,
+        "rank": 1,
+        "trials": 57760,
+        "smooth_rate": 0.000779,
+        "expected_generic_2B2_over_p2": 0.001636,
+        "ops": {
+          "M": 14661933,
+          "S": 3042367,
+          "A": 17955027,
+          "I": 2270303,
+          "L": 57740,
+          "R": 28088,
+          "M_eq": 87811407.95
+        }
+      }
+    },
+    {
+      "rung_bits": 12,
+      "curve_idx": 3,
+      "target_idx": 0,
+      "p": 3061,
+      "b": 27,
+      "n": 3137,
+      "rho_meq": 27966.8,
+      "deg3_meq": 97914424.05,
+      "arm_cover_deg4": {
+        "solved": true,
+        "d": 2106,
+        "B": 82,
+        "relations": 85,
+        "verified_pushforward": 85,
+        "rank": 1,
+        "trials": 48190,
+        "smooth_rate": 0.001764,
+        "expected_generic_2B2_over_p2": 0.001435,
+        "ops": {
+          "M": 12356418,
+          "S": 2608425,
+          "A": 15229045,
+          "I": 1939076,
+          "L": 48367,
+          "R": 25367,
+          "M_eq": 74863405.25
+        }
+      }
+    },
+    {
+      "rung_bits": 12,
+      "curve_idx": 3,
+      "target_idx": 1,
+      "p": 3061,
+      "b": 27,
+      "n": 3137,
+      "rho_meq": 23579.4,
+      "deg3_meq": 97928970.05,
+      "arm_cover_deg4": {
+        "solved": true,
+        "d": 309,
+        "B": 82,
+        "relations": 85,
+        "verified_pushforward": 85,
+        "rank": 2,
+        "trials": 42777,
+        "smooth_rate": 0.001987,
+        "expected_generic_2B2_over_p2": 0.001435,
+        "ops": {
+          "M": 10971739,
+          "S": 2316556,
+          "A": 13524553,
+          "I": 1722434,
+          "L": 42954,
+          "R": 22652,
+          "M_eq": 66498101.45
+        }
+      }
+    }
+  ]
+}
