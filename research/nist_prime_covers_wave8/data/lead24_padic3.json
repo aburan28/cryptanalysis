@@ -1,0 +1,39 @@
+{
+  "curves": [
+    {
+      "curve": "P-192",
+      "ok": 1,
+      "a0": "0x662107c8eb94364e4b2dd7cf",
+      "a1": "0x4c270304c15b9a18e2194ce5366281eef08abbbd492e2fad",
+      "a2": "0x2ef4dcd87da07c0f50ccd53a7da73a77c8e560c94bf1f43"
+    },
+    {
+      "curve": "P-224",
+      "ok": 1,
+      "a0": "0xe95c1f470fc1ec22d6baa3a3d5c5",
+      "a1": "0x7a1ec7ba8fac37c52fdc3e052b332d214b6efd2a4af95d5b8cba6bd5",
+      "a2": "0xf7818a8cb339aef360e2c1716b6fb67fb4f3c043062d92bd9b2dea41"
+    },
+    {
+      "curve": "P-256",
+      "ok": 1,
+      "a0": "0x4319055358e8617b0c46353d039cdaaf",
+      "a1": "0x5d989b974f49761eb1011435874aa99aa2bbfe0bb8eba30f4d6d50a67498f72c",
+      "a2": "0xb499cf9d0426bb6e8dac60a7a9015a65c164bf61ae13e1080cd8c28b50c2d5af"
+    },
+    {
+      "curve": "P-384",
+      "ok": 1,
+      "a0": "0x389cb27e0bc8d21fa7e5f24cb74f58851313e696333ad68d",
+      "a1": "0xe9bac198e76226345fecc17528c031a09ca5e89a687d54bbdffbeb347cc7cdf55697cc023e36af4556d6293d20c1c8e0",
+      "a2": "0x5f04b1e7db75615f605ffa45d68528d6425b40792daa72f2c0f46626b5f71d4105d79246dcefc704fee183486eaabd36"
+    },
+    {
+      "curve": "P-521",
+      "ok": 1,
+      "a0": "0x5ae79787c40d069948033feb708f65a2fc44a36477663b851449048e16ec79bf7",
+      "a1": "0x50f2b1cde8d3bbde684dbd97349c321a2e7b8771357f4c58d737ad572c5a1e8cc2f00e132e16df2fe00355ed2569777ce9775acf55cbee72141a7977ebac4bb7a",
+      "a2": "0x3c11db556571492da5456feb827cfa8d64c94e11004b4a3da4cad0fb290e3bb0875bb4abd965c205321c4636485a36c801a66fc747c4c113286409657c9d1942b7"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "P-192": {
+    "p_minus_1": {
+      "fid": 1100000000036221148,
+      "status": "FF",
+      "max_digits": 27,
+      "date_fetched": "2026-12-25"
+    },
+    "p_plus_1": {
+      "fid": 1100000002579463245,
+      "status": "FF",
+      "max_digits": 14,
+      "date_fetched": "2026-12-25"
+    }
+  },
+  "P-224": {
+    "p_minus_1": {
+      "fid": 1100000005821197131,
+      "status": "FF",
+      "max_digits": 14,
+      "date_fetched": "2026-12-25"
+    },
+    "p_plus_1": {
+      "fid": 1100000008666865715,
+      "status": "FF",
+      "max_digits": 48,
+      "date_fetched": "2026-12-25"
+    }
+  },
+  "P-256": {
+    "p_minus_1": {
+      "fid": 1100000000644324729,
+      "status": "FF",
+      "max_digits": 48,
+      "date_fetched": "2026-12-25"
+    },
+    "p_plus_1": {
+      "fid": 1100000000806775544,
+      "status": "FF",
+      "max_digits": 29,
+      "date_fetched": "2026-12-25"
+    }
+  },
+  "P-384": {
+    "p_minus_1": {
+      "fid": 1100000002593577098,
+      "status": "FF",
+      "max_digits": 101,
+      "date_fetched": "2026-12-25"
+    },
+    "p_plus_1": {
+      "fid": 1100000002593578827,
+      "status": "FF",
+      "max_digits": 57,
+      "date_fetched": "2026-12-25"
+    }
+  },
+  "P-521": {
+    "p_minus_1": {
+      "fid": 1100000000042579055,
+      "status": "FF",
+      "max_digits": 27,
+      "date_fetched": "2026-12-25"
+    },
+    "p_plus_1": {
+      "fid": 2,
+      "status": "FF",
+      "max_digits": 1,
+      "date_fetched": "2026-12-25"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "elapsed_sec": 0.018,
+  "lead22_semaev_m3_rust": [
+    {"bits": 10, "p": 709, "solved": 4, "median_meq_rho": 16711.7, "median_meq_m2": 64298.1, "median_meq_semaev_m3": 60583.6, "ratio_m3_vs_rho": 3.63, "ratio_m3_vs_m2": 0.94},
+    {"bits": 12, "p": 2551, "solved": 4, "median_meq_rho": 23273.0, "median_meq_m2": 196318.0, "median_meq_semaev_m3": 188551.2, "ratio_m3_vs_rho": 8.10, "ratio_m3_vs_m2": 0.96},
+    {"bits": 14, "p": 9619, "solved": 4, "median_meq_rho": 28194.5, "median_meq_m2": 530878.1, "median_meq_semaev_m3": 558637.4, "ratio_m3_vs_rho": 19.81, "ratio_m3_vs_m2": 1.05}
+  ]
+}
