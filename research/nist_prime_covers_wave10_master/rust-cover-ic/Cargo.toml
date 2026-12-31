@@ -1,0 +1,10 @@
+[package]
+name = "rust-cover-ic"
+version = "0.1.0"
+edition = "2021"
+description = "Coordinate-only Pure-IC cover-transfer (deg-3 Kuhn-Frey-Kani & deg-4 Theorem 2.1) and negation-aware Pollard rho benchmark for NIST-form prime curves"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
