@@ -1,0 +1,11 @@
+{
+  "elapsed_sec": 0.071,
+  "lead16_bielliptic_rank_ceiling": [
+    {"bits": 12, "p": 3769, "b_frac": 0.10, "B": 189, "distinct_x": 1845, "lifted": 902, "distinct_rels": 16, "rank": 10, "pred_B2_p": 9.5},
+    {"bits": 12, "p": 3769, "b_frac": 0.25, "B": 472, "distinct_x": 1845, "lifted": 902, "distinct_rels": 120, "rank": 83, "pred_B2_p": 59.1},
+    {"bits": 14, "p": 9973, "b_frac": 0.10, "B": 499, "distinct_x": 4929, "lifted": 2447, "distinct_rels": 40, "rank": 29, "pred_B2_p": 25.0},
+    {"bits": 14, "p": 9973, "b_frac": 0.25, "B": 1247, "distinct_x": 4929, "lifted": 2447, "distinct_rels": 298, "rank": 226, "pred_B2_p": 155.9},
+    {"bits": 16, "p": 59023, "b_frac": 0.10, "B": 2952, "distinct_x": 29514, "lifted": 14656, "distinct_rels": 305, "rank": 227, "pred_B2_p": 147.6},
+    {"bits": 16, "p": 59023, "b_frac": 0.25, "B": 7379, "distinct_x": 29514, "lifted": 14656, "distinct_rels": 1843, "rank": 1384, "pred_B2_p": 922.5}
+  ]
+}
