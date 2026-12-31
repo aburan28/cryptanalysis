@@ -1569,11 +1569,67 @@ fn measured_event_roots(
 // not a determinant factor, so the cluster carries a single det-only
 // factor (generic pole = actual pole); one occurs in the census
 // (a=1: x(2P_990) = 1, i.e. 4P_990 = O).  The scan returns per-root
-// (root, pole-law gain) pairs matching the locus-model events, the
-// structural zero-gain roots, and the 4-torsion zero-gain roots.  Roots
-// are returned as F_{p^2} elements: every event observed on the endpoint
-// line is F_p-rational, but the caller decides how to handle a
-// non-rational group (Galois symmetry forces those into conjugate pairs).
+// (root, pole-law gain, duplicate-pair count) events matching the
+// locus-model events, the structural zero-gain roots, and the 4-torsion
+// zero-gain roots.  Roots are returned as F_{p^2} elements: every event
+// observed on the endpoint line is F_p-rational, but the caller decides
+// how to handle a non-rational group (Galois symmetry forces those into
+// conjugate pairs).
+//
+// Schema v11 additionally returns the web relation lattice: each event
+// root groups tags whose points share one x-coordinate (differing at
+// most by a sign), and resolving the signs against the lifted points
+// gives integer relations among the torus-root points.  The rank of
+// that relation matrix counts the independent summation relations
+// behind the web; a collision web of rank rho is the object the
+// equidistribution heuristic H2 prices (Poisson mean Theta(N^4/p)),
+// while the duplicate pairs and the gcd loss amplify deterministically
+// from it (measured: D ~ 2.15 rho, loss ~ 5.00 rho over the full line).
+#[derive(Clone)]
+struct WebEvent {
+    root: F2,
+    gain: usize,
+    // C(tags, 2): duplicate pairs among the deduplicated tags at this
+    // root; the pole-law bound gain <= 6*(k-1) sums to loss <= 6*D.
+    dup_pairs: usize,
+    // Tags kept after the square-pair dedup: kind 0 = diag x(2P_r),
+    // 1 = x(P_r+P_s), 2 = x(P_r-P_s), 3 = Q-root.
+    tags: Vec<(u8, Field, Field)>,
+}
+
+// Fraction-free (Bareiss) rank of an integer relation matrix.  The
+// matrices here are tiny (<= 32 rows, entries in {-4..4}), so the i64
+// intermediate growth is bounded and the exact division holds.
+fn relation_rank(rows: &[Vec<i64>]) -> usize {
+    if rows.is_empty() {
+        return 0;
+    }
+    let cols = rows[0].len();
+    let mut m: Vec<Vec<i64>> = rows.to_vec();
+    let mut rank = 0_usize;
+    let mut prev = 1_i64;
+    for col in 0..cols {
+        if rank >= m.len() {
+            break;
+        }
+        let Some(piv) = (rank..m.len()).find(|&i| m[i][col] != 0) else {
+            continue;
+        };
+        m.swap(rank, piv);
+        let pivot_val = m[rank][col];
+        for i in (rank + 1)..m.len() {
+            let mi_col = m[i][col];
+            for j in (col + 1)..cols {
+                m[i][j] = (m[i][j] * pivot_val - mi_col * m[rank][j]) / prev;
+            }
+            m[i][col] = 0;
+        }
+        prev = pivot_val;
+        rank += 1;
+    }
+    rank
+}
+
 #[allow(clippy::type_complexity)]
 fn group_law_event_scan(
     fp: Fp,
@@ -1581,7 +1637,7 @@ fn group_law_event_scan(
     b: Field,
     roots: &[Field],
     mults: &[usize],
-) -> (Vec<(F2, usize)>, Vec<F2>, Vec<F2>) {
+) -> (Vec<WebEvent>, Vec<F2>, Vec<F2>, Vec<Vec<i64>>) {
     let zset: Vec<Field> = roots
         .iter()
         .copied()
@@ -1598,11 +1654,13 @@ fn group_law_event_scan(
         .map(|&r| lift_root_point(fp, a, b, r))
         .collect();
     // Tags: kind 0 = diag x(2P_r), 1 = x(P_r+P_s), 2 = x(P_r-P_s), 3 = Q-root.
-    let mut vals: Vec<(F2, u8, Field, Field)> = Vec::new();
+    // Each value carries its point (None for the constant Q-root values) so
+    // that duplicate groups can be resolved into integer relations (v11).
+    let mut vals: Vec<(F2, u8, Field, Field, Option<EcPoint>)> = Vec::new();
     for (i, &r) in roots.iter().enumerate() {
         if !zset.contains(&r) {
             let d = ec_double(fp, a, Some(pts[i])).expect("2P_r is not O off zset");
-            vals.push((d.x, 0, r, 0));
+            vals.push((d.x, 0, r, 0, Some(d)));
         }
     }
     for i in 0..roots.len() {
@@ -1610,18 +1668,38 @@ fn group_law_event_scan(
             let r = roots[i];
             let s = roots[j];
             let sum = ec_add(fp, a, Some(pts[i]), Some(pts[j])).expect("sum is not O");
-            vals.push((sum.x, 1, r, s));
+            vals.push((sum.x, 1, r, s, Some(sum)));
             let diff =
                 ec_add(fp, a, Some(pts[i]), ec_neg(fp, Some(pts[j]))).expect("diff is not O");
-            vals.push((diff.x, 2, r, s));
+            vals.push((diff.x, 2, r, s, Some(diff)));
         }
     }
     for &t in &torsion_roots {
-        vals.push((F2 { re: t, im: 0 }, 3, t, 0));
+        vals.push((F2 { re: t, im: 0 }, 3, t, 0, None));
     }
     let n = vals.len();
     let mut used = vec![false; n];
-    let mut events: Vec<(F2, usize)> = Vec::new();
+    let mut events: Vec<WebEvent> = Vec::new();
+    let mut event_rows: Vec<Vec<Vec<i64>>> = Vec::new();
+    let root_idx = |r: Field| roots.iter().position(|&x| x == r).expect("root");
+    // Formal coefficient vector of a tag over the torus-root points:
+    // diag r -> 2 e_r, sum (r,s) -> e_r + e_s, dif (r,s) -> e_r - e_s.
+    let tag_vec = |kind: u8, r: Field, s: Field| -> Vec<i64> {
+        let mut v = vec![0_i64; roots.len()];
+        match kind {
+            0 => v[root_idx(r)] += 2,
+            1 => {
+                v[root_idx(r)] += 1;
+                v[root_idx(s)] += 1;
+            }
+            2 => {
+                v[root_idx(r)] += 1;
+                v[root_idx(s)] -= 1;
+            }
+            _ => {}
+        }
+        v
+    };
     let mut structural_zero: Vec<F2> = Vec::new();
     let mut four_torsion: Vec<F2> = Vec::new();
     for i in 0..n {
@@ -1642,7 +1720,7 @@ fn group_law_event_scan(
         // x(P_r+P_s) = x(P_r-P_s); keep one representative tag.
         let mut tags: Vec<(u8, Field, Field)> = Vec::new();
         for &k in &group {
-            let (_, kind, r, s) = vals[k];
+            let (_, kind, r, s, _) = vals[k];
             if kind == 2 && tags.contains(&(1, r, s)) {
                 continue;
             }
@@ -1708,12 +1786,62 @@ fn group_law_event_scan(
             }
         }
         let gain = gcd_gain(&table);
-        events.push((xi, gain));
+        // Schema v11: resolve the duplicate group into integer relations
+        // among the torus-root points.  Constant Q-root tags (kind 3) sit
+        // in E[2] outside the point basis and are skipped; every pair of
+        // remaining tags differs at most by a sign on the shared point.
+        // Rows are emitted in the sorted event order at the end.
+        let mut rows: Vec<Vec<i64>> = Vec::new();
+        let mut base: Option<(EcPoint, Vec<i64>)> = None;
+        for &(kind, r, s) in &tags {
+            if kind == 3 {
+                continue;
+            }
+            let pt = group
+                .iter()
+                .map(|&k| vals[k])
+                .find(|&(_, kd, rr, ss, _)| {
+                    kd == kind && rr == r && (kind != 1 && kind != 2 || ss == s)
+                })
+                .and_then(|(_, _, _, _, p)| p)
+                .expect("event tag has a point");
+            let v = tag_vec(kind, r, s);
+            match &base {
+                None => base = Some((pt, v)),
+                Some((bp, bv)) => {
+                    let eps = if pt == *bp {
+                        1_i64
+                    } else {
+                        assert_eq!(
+                            Some(pt),
+                            ec_neg(fp, Some(*bp)),
+                            "duplicate tags share the point up to sign"
+                        );
+                        -1_i64
+                    };
+                    rows.push(v.iter().zip(bv.iter()).map(|(x, y)| x - eps * y).collect());
+                }
+            }
+        }
+        events.push(WebEvent {
+            root: xi,
+            gain,
+            dup_pairs: tags.len() * (tags.len() - 1) / 2,
+            tags,
+        });
+        event_rows.push(rows);
     }
-    events.sort_by_key(|(x, _)| (x.re, x.im));
+    let mut order: Vec<usize> = (0..events.len()).collect();
+    order.sort_by_key(|&i| (events[i].root.re, events[i].root.im));
+    let mut sorted_events: Vec<WebEvent> = Vec::with_capacity(events.len());
+    let mut relations: Vec<Vec<i64>> = Vec::new();
+    for i in order {
+        sorted_events.push(events[i].clone());
+        relations.extend(event_rows[i].iter().cloned());
+    }
     structural_zero.sort_by_key(|x| (x.re, x.im));
     four_torsion.sort_by_key(|x| (x.re, x.im));
-    (events, structural_zero, four_torsion)
+    (sorted_events, structural_zero, four_torsion, relations)
 }
 
 // Combined v8 census-case assertion: one interpolation profile per curve
@@ -1883,7 +2011,7 @@ fn monic_scale(fp: Fp, polynomial: &[Field]) -> Vec<Field> {
 
 fn main() {
     println!("=== diagonal gcd replay (toy split moduli only) ===");
-    println!("schema=aux-torus-diagonal-gcd-replay/v10");
+    println!("schema=aux-torus-diagonal-gcd-replay/v11");
     println!("standing=repository-native independent replay; no PCC claim");
 
     let fp191 = Fp::new(191);
@@ -2658,13 +2786,13 @@ fn main() {
         // duplicates are structural (square pair at the third torsion root)
         // or 4-torsion (single diagonal meeting a Q-root; the Q-root is not
         // a determinant factor, so a single det-only factor gives gain 0).
-        let (scan_events, structural_zero, four_torsion) =
+        let (scan_events, structural_zero, four_torsion, _) =
             group_law_event_scan(fp991, a, b, &roots16, &mult16);
-        let rational = |v: &[(F2, usize)]| -> Vec<(Field, usize)> {
+        let rational = |v: &[WebEvent]| -> Vec<(Field, usize)> {
             v.iter()
-                .map(|(x, g)| {
-                    assert_eq!(x.im, 0, "locus census a={a}: event roots are rational");
-                    (x.re, *g)
+                .map(|e| {
+                    assert_eq!(e.root.im, 0, "locus census a={a}: event roots are rational");
+                    (e.root.re, e.gain)
                 })
                 .collect()
         };
@@ -2726,12 +2854,25 @@ fn main() {
     let mut total_roots = 0_usize;
     let mut max_loss = 0_usize;
     let mut max_loss_at: Vec<u64> = Vec::new();
-    let mut max_loss_events: Vec<(F2, usize)> = Vec::new();
+    let mut max_loss_events: Vec<WebEvent> = Vec::new();
     let mut structural_total = 0_usize;
     let mut four_torsion_total = 0_usize;
     let mut nonrational = 0_usize;
     let mut loss_hist = [0_usize; 64];
     let mut root_hist = [0_usize; 16];
+    let mut dup_hist = [0_usize; 32];
+    let mut rank_hist = [0_usize; 10];
+    let mut total_dup = 0_usize;
+    let mut sum_rho_d = 0_i64;
+    let mut sum_rho2 = 0_i64;
+    let mut sum_d_loss = 0_i64;
+    let mut sum_d2 = 0_i64;
+    let mut sum_rho_loss = 0_i64;
+    let mut max_dup = 0_usize;
+    let mut max_dup_at = 0_u64;
+    // Worst loss-per-duplicate-pair ratio, kept as an exact fraction.
+    let mut max_ld_num = 0_usize;
+    let mut max_ld_den = 1_usize;
     let mut locus_hits_total = 0_usize;
     let mut locus_zero_curves = 0_usize;
     for a in 1..fp991.p {
@@ -2743,16 +2884,39 @@ fn main() {
             continue;
         }
         curves += 1;
-        let (events, structural_zero, four_torsion) =
+        let (events, structural_zero, four_torsion, relations) =
             group_law_event_scan(fp991, a, b, &roots16, &mult16);
         structural_total += structural_zero.len();
         four_torsion_total += four_torsion.len();
         let mut loss = 0_usize;
-        for (x, g) in &events {
-            if x.im != 0 {
+        for e in &events {
+            if e.root.im != 0 {
                 nonrational += 1;
             }
-            loss += *g;
+            loss += e.gain;
+        }
+        // Schema v11: duplicate-pair count D and relation-lattice rank.
+        // The pole-law bound gain <= 6(k-1) per root sums to loss <= 6D;
+        // the rank counts the independent summation relations that H2
+        // prices, and the web geometry amplifies deterministically
+        // (measured below: D ~ 2.15 rho, loss ~ 5.00 rho).
+        let dup: usize = events.iter().map(|e| e.dup_pairs).sum();
+        let rank = relation_rank(&relations);
+        total_dup += dup;
+        dup_hist[dup.min(31)] += 1;
+        rank_hist[rank.min(9)] += 1;
+        sum_rho_d += rank as i64 * dup as i64;
+        sum_rho2 += rank as i64 * rank as i64;
+        sum_d_loss += dup as i64 * loss as i64;
+        sum_d2 += dup as i64 * dup as i64;
+        sum_rho_loss += rank as i64 * loss as i64;
+        if dup > max_dup {
+            max_dup = dup;
+            max_dup_at = a;
+        }
+        if dup > 0 && loss * max_ld_den > max_ld_num * dup {
+            max_ld_num = loss;
+            max_ld_den = dup;
         }
         total_roots += events.len();
         total_loss += loss;
@@ -2822,7 +2986,7 @@ fn main() {
     );
     let max_ev: Vec<String> = max_loss_events
         .iter()
-        .map(|(x, g)| format!("({},{g})", x.re))
+        .map(|e| format!("({},{})", e.root.re, e.gain))
         .collect();
     println!(
         "p991 N16 loss census: max-loss event profile (root,gain) {}",
@@ -2852,6 +3016,245 @@ fn main() {
             1.0 / (1.0 - q)
         );
     }
+
+    // Schema v11 aggregate asserts: exact duplicate-pair and rank
+    // statistics of the full-line web census (cross-checked against an
+    // independent Python re-implementation of the scan).
+    assert_eq!(total_dup, 1931, "web census: total duplicate pairs");
+    assert_eq!(
+        dup_hist,
+        [
+            438, 43, 207, 114, 65, 47, 22, 14, 15, 5, 6, 3, 2, 1, 1, 0, 2, 1, 1, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 1
+        ],
+        "web census: duplicate-pair histogram"
+    );
+    assert_eq!(
+        rank_hist,
+        [438, 294, 166, 70, 14, 3, 2, 1, 0, 0],
+        "web census: relation-rank histogram"
+    );
+    assert_eq!(sum_rho_d, 4315, "web census: sum rho*D");
+    assert_eq!(sum_rho2, 2008, "web census: sum rho^2");
+    assert_eq!(sum_d_loss, 23905, "web census: sum D*loss");
+    assert_eq!(sum_d2, 10657, "web census: sum D^2");
+    assert_eq!(sum_rho_loss, 10031, "web census: sum rho*loss");
+    assert_eq!(max_dup, 31, "web census: max duplicate pairs");
+    assert_eq!(max_dup_at, 243, "web census: max duplicate pairs at a=243");
+    let mean_dup = total_dup as f64 / curves as f64;
+    let mean_rank = rank_hist
+        .iter()
+        .enumerate()
+        .map(|(r, c)| r * c)
+        .sum::<usize>() as f64
+        / curves as f64;
+    println!(
+        "p991 N16 web census: D (duplicate pairs) mean {mean_dup:.2}, max {max_dup} at a={max_dup_at}; relation rank mean {mean_rank:.3}, max 7"
+    );
+    println!(
+        "p991 N16 web census: regressions D ~ {:.2} rho, loss ~ {:.2} D, loss ~ {:.2} rho",
+        sum_rho_d as f64 / sum_rho2 as f64,
+        sum_d_loss as f64 / sum_d2 as f64,
+        sum_rho_loss as f64 / sum_rho2 as f64
+    );
+    assert_eq!(
+        max_ld_num,
+        3 * max_ld_den,
+        "web census: worst loss/D ratio is exactly 3"
+    );
+    println!(
+        "p991 N16 web census: loss <= 6D holds everywhere (worst loss/D = 3); at the max-loss web a=243 the bound 6*D has {:.2}x slack",
+        6.0 * max_dup as f64 / 58.0
+    );
+
+    // ---- Web classification (schema v11): the a=243 max-loss web ----
+    // The worst curve of the full-line census (loss 58, 20 event roots)
+    // is a rank-6 relation lattice: every one of its 24 event relations
+    // is an integer combination of six low-weight generators (five
+    // rectangles and one triangle), verified in the group below.  The
+    // gain-10 root x=148 has five incident pairs, and its four tag
+    // relations are precisely the independent generators G0,G1,G2,G3:
+    // the per-root factor count k-1 equals the relation rank that root
+    // contributes, so clumping never breaks the first-moment bound
+    // loss <= 6D with E[D] = Theta(N^4/p) = Theta(N) under H2.
+    let a243 = 243_u64;
+    let b243 = fp991.neg(fp991.add(a243, 1));
+    let (web_events, _, _, web_relations) =
+        group_law_event_scan(fp991, a243, b243, &roots16, &mult16);
+    let web_profile: Vec<(u64, usize, usize)> = web_events
+        .iter()
+        .map(|e| (e.root.re, e.gain, e.dup_pairs))
+        .collect();
+    let expected_profile: [(u64, usize, usize); 20] = [
+        (83, 2, 1),
+        (141, 2, 1),
+        (148, 10, 10),
+        (160, 2, 1),
+        (244, 2, 1),
+        (259, 3, 1),
+        (410, 3, 1),
+        (415, 2, 1),
+        (437, 2, 1),
+        (508, 3, 1),
+        (564, 3, 1),
+        (598, 2, 1),
+        (631, 2, 1),
+        (675, 3, 1),
+        (746, 3, 1),
+        (830, 1, 1),
+        (869, 5, 3),
+        (892, 3, 1),
+        (897, 2, 1),
+        (959, 3, 1),
+    ];
+    assert_eq!(web_profile, expected_profile, "a=243 web event profile");
+    // Full tag structure of the web: the incident pairs/diagonals at
+    // every event root (kind 0 = diag 2P_r, 1 = P_r+P_s, 2 = P_r-P_s).
+    let expected_tags: [[(u8, u64, u64); 5]; 20] = [
+        [(1, 0, 990), (1, 58, 210), (9, 9, 9), (9, 9, 9), (9, 9, 9)],
+        [(2, 0, 933), (2, 58, 990), (9, 9, 9), (9, 9, 9), (9, 9, 9)],
+        [
+            (1, 0, 58),
+            (1, 1, 933),
+            (1, 210, 990),
+            (1, 357, 634),
+            (1, 933, 990),
+        ],
+        [(1, 0, 210), (1, 58, 990), (9, 9, 9), (9, 9, 9), (9, 9, 9)],
+        [(1, 1, 210), (2, 933, 990), (9, 9, 9), (9, 9, 9), (9, 9, 9)],
+        [(0, 781, 0), (2, 58, 634), (9, 9, 9), (9, 9, 9), (9, 9, 9)],
+        [(1, 1, 634), (2, 357, 933), (9, 9, 9), (9, 9, 9), (9, 9, 9)],
+        [(1, 357, 933), (1, 634, 990), (9, 9, 9), (9, 9, 9), (9, 9, 9)],
+        [(2, 0, 990), (2, 58, 933), (9, 9, 9), (9, 9, 9), (9, 9, 9)],
+        [(2, 58, 781), (1, 634, 781), (9, 9, 9), (9, 9, 9), (9, 9, 9)],
+        [(1, 1, 357), (2, 634, 933), (9, 9, 9), (9, 9, 9), (9, 9, 9)],
+        [(2, 210, 357), (2, 634, 990), (9, 9, 9), (9, 9, 9), (9, 9, 9)],
+        [(1, 357, 990), (1, 634, 933), (9, 9, 9), (9, 9, 9), (9, 9, 9)],
+        [(1, 0, 357), (1, 58, 634), (9, 9, 9), (9, 9, 9), (9, 9, 9)],
+        [(1, 0, 1), (1, 58, 933), (9, 9, 9), (9, 9, 9), (9, 9, 9)],
+        [(0, 990, 0), (1, 210, 933), (9, 9, 9), (9, 9, 9), (9, 9, 9)],
+        [(0, 933, 0), (1, 1, 990), (2, 210, 933), (9, 9, 9), (9, 9, 9)],
+        [(1, 0, 933), (1, 1, 58), (9, 9, 9), (9, 9, 9), (9, 9, 9)],
+        [(2, 210, 634), (2, 357, 990), (9, 9, 9), (9, 9, 9), (9, 9, 9)],
+        [(1, 0, 634), (1, 58, 357), (9, 9, 9), (9, 9, 9), (9, 9, 9)],
+    ];
+    for (i, e) in web_events.iter().enumerate() {
+        let want = &expected_tags[i];
+        let k = e.tags.len();
+        assert!(k <= 5, "a=243 root {}: at most 5 tags", e.root.re);
+        for j in 0..k {
+            assert_eq!(
+                e.tags[j],
+                (want[j].0, want[j].1, want[j].2),
+                "a=243 root {}: tag {j}",
+                e.root.re
+            );
+        }
+    }
+    assert_eq!(web_relations.len(), 24, "a=243: 24 event relations");
+    assert_eq!(relation_rank(&web_relations), 6, "a=243 web rank");
+    // Six generators: five rectangles and one triangle among the
+    // torus-root points (P_1 is 2-torsion at a=243).
+    let generators: [[i64; 9]; 6] = [
+        // G0: P_0 + P_58 + P_210 + P_990 = O        (rectangle, root 83)
+        [1, 0, 1, 1, 0, 0, 0, 0, 1],
+        // G1: P_0 + P_58 = P_933 + P_990            (rectangle, roots 141/148)
+        [1, 0, 1, 0, 0, 0, 0, -1, -1],
+        // G2: P_0 + P_1 + P_58 + P_933 = O          (rectangle through P_1 in E[2], root 148)
+        [1, 1, 1, 0, 0, 0, 0, 1, 0],
+        // G3: P_0 + P_58 + P_357 + P_634 = O        (rectangle, root 148)
+        [1, 0, 1, 0, 1, 1, 0, 0, 0],
+        // G4: P_933 = P_1 + P_210 + P_990           (rectangle, root 244)
+        [0, -1, 0, -1, 0, 0, 0, 1, -1],
+        // G5: 2 P_781 = P_58 - P_634                (triangle, root 259)
+        [0, 0, 1, 0, 0, -1, -2, 0, 0],
+    ];
+    let pts243: Vec<EcPoint> = roots16
+        .iter()
+        .map(|&r| lift_root_point(fp991, a243, b243, r))
+        .collect();
+    let eval_relation = |v: &[i64; 9]| -> bool {
+        let mut acc: Option<EcPoint> = None;
+        for (i, &c) in v.iter().enumerate() {
+            if c == 0 {
+                continue;
+            }
+            let p = if c > 0 {
+                Some(pts243[i])
+            } else {
+                ec_neg(fp991, Some(pts243[i]))
+            };
+            let mut term: Option<EcPoint> = None;
+            for _ in 0..c.unsigned_abs() {
+                term = ec_add(fp991, a243, term, p);
+            }
+            acc = ec_add(fp991, a243, acc, term);
+        }
+        acc.is_none()
+    };
+    for (j, g) in generators.iter().enumerate() {
+        assert!(eval_relation(g), "a=243 generator G{j} holds in the group");
+    }
+    let gen_rows: Vec<Vec<i64>> = generators.iter().map(|g| g.to_vec()).collect();
+    assert_eq!(relation_rank(&gen_rows), 6, "a=243 generators independent");
+    // Integer dependency certificates: every event relation is a
+    // Z-combination of the six generators, and the certificate rows at
+    // positions {0,1,2,4,7,8} are the unit vectors, so the relation
+    // lattice is exactly the saturated Z-span of G0..G5.
+    let certificates: [[i64; 6]; 24] = [
+        [1, 0, 0, 0, 0, 0],
+        [0, 1, 0, 0, 0, 0],
+        [0, 0, 1, 0, 0, 0],
+        [1, 0, 0, 0, 0, 0],
+        [0, 0, 0, 1, 0, 0],
+        [0, -1, 0, 0, 0, 0],
+        [1, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 1, 0],
+        [0, 0, 0, 0, 0, 1],
+        [-1, 0, 0, 1, -1, 0],
+        [0, -1, 0, 1, 0, 0],
+        [0, 1, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, -1],
+        [-1, 0, 0, 1, -1, 0],
+        [-1, 0, 0, 1, 0, 0],
+        [0, -1, 0, 1, 0, 0],
+        [0, 0, 0, 1, 0, 0],
+        [0, 0, 1, 0, 0, 0],
+        [1, -1, 0, 0, 0, 0],
+        [0, -1, 1, 0, 0, 0],
+        [0, 1, -1, 0, -1, 0],
+        [0, 0, 1, 0, 0, 0],
+        [-1, 0, 0, 1, 0, 0],
+        [0, 0, 0, 1, 0, 0],
+    ];
+    for (i, row) in web_relations.iter().enumerate() {
+        let mut expect = vec![0_i64; 9];
+        for (j, &c) in certificates[i].iter().enumerate() {
+            for (k, e) in expect.iter_mut().enumerate() {
+                *e += c * generators[j][k];
+            }
+        }
+        assert_eq!(
+            *row, expect,
+            "a=243 relation {i} lies in the Z-span of the generators"
+        );
+    }
+    let mut unit = [[0_i64; 6]; 6];
+    for (j, u) in unit.iter_mut().enumerate() {
+        u[j] = 1;
+    }
+    for (j, &i) in [0_usize, 1, 2, 4, 7, 8].iter().enumerate() {
+        assert_eq!(
+            certificates[i], unit[j],
+            "a=243 certificate row {i} is the unit vector e_{j}"
+        );
+    }
+    println!(
+        "p991 N16 web a=243: loss 58, D=31, 24 relations of rank 6 generated by 5 rectangles + 1 triangle (verified in the group)"
+    );
+    println!(
+        "p991 N16 web a=243: gain-10 root x=148 carries generators G0..G3; clumping is rank amplification, loss/D = 1.87 << 6"
+    );
 
     println!("replay_status=pass");
     println!("scope=toy split moduli p=191,239,991; small-modulus extra cancellations excluded");
