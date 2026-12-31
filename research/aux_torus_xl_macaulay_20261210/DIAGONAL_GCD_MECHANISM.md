@@ -532,7 +532,7 @@ the `a=28` web root `(3+3+2)-3 = 5`, and the `a=32` partitions
 ### Collision loci are explicit: degree bounds and the full census (schema v8)
 
 On any root line the curve parameter is affine, `b = b(a)`, and the monic
-Semaev coefficients `F_rs = x^2 - 2 T_rs x + U` are affine resp.
+Semaev coefficients `F_rs = x^2 - 2 T_rs x + U_rs` are affine resp.
 quadratic in `a`, while the doubling numerator `B(r)` is quadratic and the
 curve cubic `Q(r)` is affine.  Every collision condition is therefore an
 explicit polynomial in `a` of bounded degree (replay schema v8 builds all of
