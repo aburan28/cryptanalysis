@@ -1,0 +1,9 @@
+{
+  "elapsed_sec": 47.041,
+  "lead19_dp_rho_16_22bit": [
+    {"bits": 16, "dp_bits": 3, "p": 38749, "n": 38431, "solved": 4, "median_meq": 58887.9, "log2_meq": 15.846, "mean_dp_stored": 36.0},
+    {"bits": 18, "dp_bits": 4, "p": 132331, "n": 132403, "solved": 4, "median_meq": 114808.6, "log2_meq": 16.809, "mean_dp_stored": 30.5},
+    {"bits": 20, "dp_bits": 5, "p": 783953, "n": 784753, "solved": 4, "median_meq": 535603.1, "log2_meq": 19.031, "mean_dp_stored": 49.0},
+    {"bits": 22, "dp_bits": 6, "p": 3910559, "n": 3908339, "solved": 4, "median_meq": 1052775.7, "log2_meq": 20.006, "mean_dp_stored": 43.2}
+  ]
+}

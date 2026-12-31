@@ -1,0 +1,94 @@
+{
+  "towers": [
+    {
+      "curve": "P-192",
+      "l": 13,
+      "branch": 1,
+      "steps": 16,
+      "distinct": 17,
+      "phi_ok": 1,
+      "j16": "0xf4b79ad6a0852b34d3445a2f0b0d32ce471571e09e23fdde"
+    },
+    {
+      "curve": "P-192",
+      "l": 13,
+      "branch": 2,
+      "steps": 16,
+      "distinct": 17,
+      "phi_ok": 1,
+      "j16": "0xd1d01aca164865a4d2fb12fd6d4fc3213e63ad90ba3eb2b4"
+    },
+    {
+      "curve": "P-224",
+      "l": 11,
+      "branch": 1,
+      "steps": 16,
+      "distinct": 17,
+      "phi_ok": 1,
+      "j16": "0x92e0ec9bd1623b6863724f332d7eabccb80395a989afec46d30695b4"
+    },
+    {
+      "curve": "P-224",
+      "l": 11,
+      "branch": 2,
+      "steps": 16,
+      "distinct": 17,
+      "phi_ok": 1,
+      "j16": "0xbb2d0f203c2269e0326bdca31e401898d182fe195e4e8cf1f38f2e8c"
+    },
+    {
+      "curve": "P-256",
+      "l": 11,
+      "branch": 1,
+      "steps": 16,
+      "distinct": 17,
+      "phi_ok": 1,
+      "j16": "0xc1a8b40e6155b4303a05771872c833212fcbeac14ef94ed1e253fa0f48b3bda7"
+    },
+    {
+      "curve": "P-256",
+      "l": 11,
+      "branch": 2,
+      "steps": 16,
+      "distinct": 17,
+      "phi_ok": 1,
+      "j16": "0x6547912a2fc059ca8d4bcd9e726cf303fbc6a7d3686c835db6ddb83e037542bf"
+    },
+    {
+      "curve": "P-384",
+      "l": 19,
+      "branch": 1,
+      "steps": 16,
+      "distinct": 17,
+      "phi_ok": 1,
+      "j16": "0xe470e557428e9ba201e4c4c8a5dfb620d119de9642c0541fedc1dd38b870d6f39283b7dad4029fc8f37a494eebd0a04b"
+    },
+    {
+      "curve": "P-384",
+      "l": 19,
+      "branch": 2,
+      "steps": 16,
+      "distinct": 17,
+      "phi_ok": 1,
+      "j16": "0xa45515694f7ac97a8ddfddbf70de25c2aa4b8046d77def6b7b4934f8346a698cae289a8558bc6a98b4c3d86617273255"
+    },
+    {
+      "curve": "P-521",
+      "l": 7,
+      "branch": 1,
+      "steps": 16,
+      "distinct": 17,
+      "phi_ok": 1,
+      "j16": "0x1cc138f21affdb67557429f3b0176bc3ffa0e6b847302970f85309045d071cfba6923068df4151e1f516c9f0fa0dc05b77d925ee51b0c901d06ba63613b62a645c5"
+    },
+    {
+      "curve": "P-521",
+      "l": 7,
+      "branch": 2,
+      "steps": 16,
+      "distinct": 17,
+      "phi_ok": 1,
+      "j16": "0xfb5268934af5316a4ee5b1d4b8078161f98864c5883ad53e86346cadf1964cb127a9595425bf750670fed8a711146cf1de4df3b8d5145adedb87c1dd61dcd1e84f"
+    }
+  ]
+}
