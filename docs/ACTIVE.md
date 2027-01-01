@@ -1633,3 +1633,4 @@ has to be re-derived. Full findings:
 - The rank-decay panel additionally needs licensed pinned Magma, a trusted execution-verifier/keyring, an integrated authorizing freeze, a natural `r=7..9` constructor/global map certificate, a trusted full saturated-basis route, fresh replication primes, and committed powered compute. The current runner diagnostic is intentionally `BLOCKED_NON_PRODUCTION` with zero rows. [pcc:unverified]
 
 - Controlled representation comparison PR #1767: real S3 checkpoint upload/gate failed with AllAccessDisabled; explicit CPU/Git exception question is pending. Source/protocol preparation is not a measured panel. [pcc:unverified]
+- Cartesian-grid all-witness multirow extraction, Conductor T-14395, draft PR #4167: frozen microbenchmark and independent replay pending. [pcc:unverified]

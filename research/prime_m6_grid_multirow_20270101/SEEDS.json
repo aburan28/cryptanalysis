@@ -1,0 +1,11 @@
+{
+  "schema": "prime-m6-grid-multirow/seeds-v1",
+  "rho_domain": "prime-m6-grid-multirow-20270101/rho/v1",
+  "source_domain": "prime-m6-cartesian-grid-20270101/source/v1",
+  "panel": [[4099,3368,1303,4073,3,4],[65519,35217,65113,65831,4,5],[131071,35095,108302,131009,5,5],[524287,45093,323012,524497,5,6]],
+  "seed_law": "G=first even-y point; A_i=first H even-y points from [0,p/4); B_j=first L even-y points from [p/3,p/2); P_ij=A_i+B_j",
+  "target_law": "First even-y point in [p/2,p) outside base; coordinates only",
+  "source_law": "32 SHA-256 public u, R=Q+[u]G, same as PR #4166; exact census excludes O and base",
+  "primary_endpoint": "setup plus (H+L) times mean counted Fp query cost divided by exact expected per-source native signature rank; compare cold rho and prior one-row arm",
+  "limits": "Toy-only component diagnostic; no solver speedup claim without certified global rank, sparse LA, descent, family-disjoint holdouts"
+}
