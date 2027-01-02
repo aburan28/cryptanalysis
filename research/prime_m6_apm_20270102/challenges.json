@@ -1,0 +1,23 @@
+{
+  "mont_c25519_L18": {
+    "Q": [
+      59875,
+      37886
+    ],
+    "commitment_sha256": "d77e267b21e87a69d3930d40f17322c7c173ff5d48e3097678b74d583cb4cb34"
+  },
+  "mont_c25519_L21": {
+    "Q": [
+      1143562,
+      19415
+    ],
+    "commitment_sha256": "50155d9611089a16c8f47fabf75f0e3e2b6b999f4ea9fb5d87b6e8944fb481bb"
+  },
+  "mont_c25519_L24": {
+    "Q": [
+      11768847,
+      6588302
+    ],
+    "commitment_sha256": "bc09a9c2888ceda5c86b045099a8f51be41cf4dc875dcd1799d7f321c60e60d7"
+  }
+}
