@@ -1,0 +1,7 @@
+{
+ "schema": "artifacts.manifest/v1",
+ "files": {
+  "raw-controls.jsonl": {"sha256": "42a152f6b072fb919cfabb19749d188cadd308599f89341356bcfaea6be0e909", "bytes": 4890, "store": "gcs"},
+  "raw-micro.json": {"sha256": "60cf83fa6635e1252cefb24cda7e4f5a84fd3a3842efa455caffcc55776deea2", "bytes": 1570920, "store": "gcs"}
+ }
+}
