@@ -1,0 +1,11 @@
+{
+  "frozen_utc": "2027-01-02T03:21:05Z",
+  "curves": [
+    {"name":"mont_c25519_L18","p":262139,"a":259440,"b":53970,"h":4,"r":65551,"gx":188956,"gy":81672,"B":12},
+    {"name":"mont_c25519_L21","p":2097143,"a":1394895,"b":613389,"h":8,"r":262079,"gx":2033327,"gy":638126,"B":14},
+    {"name":"mont_c25519_L24","p":16777213,"a":5591284,"b":6228216,"h":8,"r":2096971,"gx":15641485,"gy":11273515,"B":16}
+  ],
+  "algebraic_degree_controls": [2,4,8,16],
+  "source_law":"uniform full-point source in E(F_p)[r]",
+  "relation_semantics":"six distinct labels; positive full-point sum; first B distinct nonzero [h]-projected canonical short-x points"
+}
