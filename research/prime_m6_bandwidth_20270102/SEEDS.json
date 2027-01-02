@@ -1,0 +1,15 @@
+{
+  "schema": "prime-m6-bandwidth/seeds-v1",
+  "source_pr": "https://github.com/isogeny-labs/cryptanalysis/pull/4171",
+  "source_candidate_sha256": "10041b6073eb35aa1b895ad27154786039e4bfc257f900b6bc9870d94ad6e77e",
+  "source_seed_manifest": "research/prime_m6_relation_peeling_20270102/SEEDS.json at commit e727ddda8b",
+  "source_sage_audit_sha256": "7b6d2940b8caca1d8e2f5055174d48c7a59bb6190d631e73145a707334fc6c56",
+  "new_randomness": "none; deterministic reanalysis of the frozen public source stream",
+  "panel": [[4099,3368,1303,4073,12],[65519,35217,65113,65831,16],[131071,35095,108302,131009,20],[524287,45093,323012,524497,24]],
+  "widths": [6,8,12],
+  "factor_base_law": "G=first even-y point by increasing x; F=next B distinct even-y points with x<p/2, all full points; Q=first even-y point with x>=p/2 outside F",
+  "source_law": "frozen prior accepted coordinate-input sources R=[u]G+[v]Q with u,v public, v nonzero and varying; same-target rho stored in predecessor record",
+  "primary_endpoint": "cold explicit window support setup plus (B+1)/exact p_rel times mean source and membership Fp cost, against sqrt(r) and same-target cold rho",
+  "candidate_stop": "evaluate every width on all four rungs and all predecessor accepted sources; no selection or tuning after outcomes",
+  "scope": "component and toy-only; do not use planted scalars, audit support, or rho logs in candidate"
+}
